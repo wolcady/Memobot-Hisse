@@ -1,0 +1,107 @@
+MEMOBOT HİSSE v1 · WINDOWS x64
+
+MemoBot-Hisse-v1 klasöründe Baslat.cmd dosyasını aç.
+
+PowerShell'den başlatmak için aynı klasörde şu komutu çalıştır:
+
+  .\Baslat.cmd
+
+Tarayıcı Otomatik BIST 100 Taraması ekranını açar. Varsayılan yerel port
+3017'dir. MemoBot aynı portta açıksa başlatıcı çalışan oturumu kullanır.
+Uygulamayı durdurmak için başlatma penceresinde Ctrl+C tuşlarına bas.
+
+Otomatik BIST 100
+
+Program açıldığında BIST 100 listesini ve günlük fiyat geçmişini borsapy
+üzerinden hazırlar. Temel puan için İş Yatırım mali tablolarına bakar.
+Otomatik tarama API anahtarı istemez. Seans içi fiyatlar yaklaşık 15 dakika
+gecikmelidir. Raporlar ekranında açılış öncesi, saatlik, fırsat değişikliği,
+kapanış ve haftalık sonuçlar toplanır.
+
+Temel Stratejiler ekranı son mali dönemin temel puanını gösterir. Otomatik
+tarama teknik aşamayı temel filtreyi geçen hisselerde çalıştırır.
+Teknik Stratejiler ekranında borsapy ile kapanmış BIST mumları değerlendirilir.
+
+Kişisel izleme listeleri bu tarayıcı ve yerel adres için kayıtlı kalır.
+
+BIST 100 mumları
+
+Piyasa Fiyatları ekranında hisseyi ve mum periyodunu seç. TradingView’de
+grafiği aç bağlantısı seçilen hisse ve periyodu TradingView’in sitesinde açar.
+Kullanılabilir aralıklar 15 dakika, 30 dakika, 1 saat, 4 saat, günlük ve haftalık.
+BIST 100 Mumlarını Getir, seçilen aralık için aynı mumdaki hisse kapsamını gösterir.
+
+Varsayılan borsapy seçeneği API anahtarı istemez. BIST 100 listesi güncel olarak
+alınır. BIST Tüm listesinden bir hisse seçip Mum geçmişini getir veya Mali
+tabloları getir düğmesini kullanabilirsin. Bilanço, gelir tablosu ve varsa
+nakit akışının son dört dönemi İş Yatırım’dan gelir.
+
+Paket başka bir bilgisayara taşınırsa Python 3.10 veya üzerini kur ve
+Borsapy-Kur.cmd dosyasını çalıştır. Ardından Baslat.cmd ile uygulamayı aç.
+
+DataCedar seçeneği Explorer anahtarını kullanır. Tek taramada 100 hisse
+34 grupta sorgulanır. 30 dakika, 1 saat ve 4 saat aynı seanstaki kapanmış
+15 dakikalık mumlardan hesaplanır. Bürküt ile haftalık tarama hesap anahtarını kullanır
+ve yaklaşık iki dakika sürer. Anahtarlar Ayarlar > API, Gmail ve Telegram
+bağlantıları ekranına kaydedilir.
+
+Bürküt gün sonu
+
+Ücretsiz hesaptan aldığın anahtarı Ayarlar > API, Gmail ve Telegram
+bağlantıları > Bürküt · Günlük ve haftalık bölümünden kaydet. Piyasa Fiyatları
+ekranında Gün Sonu Verisini Getir düğmesine bas. Tablo, son kesinleşmiş
+seansı ve BIST 100 için fiyat ile lot kapsamını gösterir.
+
+DataCedar BIST 100 kapsam testi
+
+https://datacedar.com/signup üzerinden ücretsiz Explorer hesabı ve API
+anahtarı oluştur. Memobot’ta Ayarlar > API, Gmail ve Telegram bağlantıları >
+DataCedar · BIST 100 gün içi bölümünden anahtarı kaydet. BIST 100 Kapsamını Test Et
+düğmesi 27 Kasım 2026 bileşen listesindeki 100 hisseyi sorgular. Yaklaşık
+bir dakika sonra geçerli 15 dakikalık mum bulunan hisse sayısını gösterir.
+
+Matriks IQ deneme hesabı
+
+Aynı bilgisayarda Matriks IQ’yu aç ve Portföy İşlemleri’nde Matriks Deneme
+hesabına giriş yap. Dışarıdan Emir Kabulü API erişimi etkin olmalı.
+Memobot’ta Ayarlar > API, Gmail ve Telegram bağlantıları > Matriks IQ
+bölümünde 18890 portuyla Bağlantıyı Test Et’e bas. Terminal başka bir port
+kullanıyorsa o portu kaydet ve testi tekrarla. Test yalnızca hesap listesini okur.
+
+Günlük e-posta bültenleri
+
+Gmail hesabında 2 Adımlı Doğrulama açıkken bir uygulama parolası oluştur.
+Gmail'de Osmanlı ve İnfo bültenlerinin tam gönderen adreslerini kontrol et.
+Uygulama klasöründe şu komutu çalıştır:
+
+  .\Baslat.cmd -BultenPostasi
+
+Gmail adresi, gönderenler ve uygulama parolası yerel pencerede girilir.
+Gelen Kutusu için klasör alanını boş bırak. PDF e-postaya ekliyse alan adı
+alanlarını da boş bırak. E-posta bir PDF bağlantısı içeriyorsa yalnızca
+yayıncının tanıdığın alan adını gir.
+
+Bağlantı başarıyla sınanınca ayar kaydedilir. Baslat.cmd dosyasını tekrar
+aç. Genel Bakış ekranında Günlük bültenler bölümü görünür. Uygulama açıkken
+posta kutusu yaklaşık 20 dakikada bir kontrol edilir. Google uygulama
+parolası ve ek ayarlar docs\bist-bulletins.md kılavuzunda açıklanır.
+
+Piyasa Fiyatları
+
+TradingView’de grafiği aç bağlantısı internet bağlantısı kullanır.
+
+Günlük fiyat tablosu EODHD'nin belgeli API'sini kullanır. Ücretsiz hesabın BIST
+günlük verisine erişimi ve kişisel API kullanım izni varsa şu komutu çalıştır:
+
+  .\Baslat.cmd -FiyatAnahtari
+
+Komut girilen anahtarla THYAO'nun günlük kayıtlarını ister. Yakın tarihli kayıt
+alınırsa anahtar Windows kullanıcı profiline şifreli olarak kaydedilir.
+Bağlantı başarılı olunca uygulamayı yeniden başlat. Ücretsiz planın BIST
+kapsamı doğrulanamadı. Bağlantı sonucunu ekranda görebilirsin.
+
+Otomatik taramanın ölçütleri ve rapor saatleri docs\bist-monitor.md kılavuzunda
+açıklanır. Analiz ajanları için PostgreSQL ayarları docs klasöründedir.
+
+Node.js 24.22.3 ve çalışma bağımlılıkları pakete dahildir.
+Node.js lisansı runtime\NODE-LICENSE.txt dosyasındadır.

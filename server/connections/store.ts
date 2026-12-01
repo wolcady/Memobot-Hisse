@@ -1,0 +1,139 @@
+import { spawn } from 'node:child_process'
+import { createCipheriv, createDecipheriv, randomBytes } from 'node:crypto'
+import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
+import { homedir } from 'node:os'
+import { join } from 'node:path'
+import { connectionGroups, newsTokenName } from '../../shared/connections.ts'
+
+export type ConnectionValues = Record<string, string | null>
+export type ConnectionEnvironment = Record<string, string | undefined>
+
+const keys = new Set(Object.values(connectionGroups).flatMap(({ fields }) => fields.map(({ key }) => key)))
+const retiredBulletinFields = new Set(['BIST_BULLETIN_INFO_FROM', 'BIST_BULLETIN_INFO_SUBJECT', 'BIST_BULLETIN_INFO_PDF_HOST'])
+const appId = Buffer.from('Memobot Hisse connections v1')
+const maxStored = 256_000
+
+function isMissing(error: unknown) {
+  return Boolean(error && typeof error === 'object' && 'code' in error && error.code === 'ENOENT')
+}
+
+function protectWindows(data: Buffer, decrypt: boolean) {
+  const operation = decrypt ? 'Unprotect' : 'Protect'
+  const script = "$ErrorActionPreference='Stop'; Add-Type -AssemblyName System.Security; " +
+    '$data=[Convert]::FromBase64String([Console]::In.ReadToEnd()); ' +
+    "$entropy=[Text.Encoding]::UTF8.GetBytes('Memobot Hisse connections v1'); " +
+    '$protected=[Security.Cryptography.ProtectedData]::' + operation +
+    '($data,$entropy,[Security.Cryptography.DataProtectionScope]::CurrentUser); ' +
+    '[Console]::Write([Convert]::ToBase64String($protected))'
+
+  return new Promise<Buffer>((resolve, reject) => {
+    const child = spawn('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', script],
+      { windowsHide: true, stdio: ['pipe', 'pipe', 'ignore'] })
+    let output = ''
+    const timeout = setTimeout(() => child.kill(), 10_000)
+    child.stdout.setEncoding('ascii').on('data', (chunk: string) => {
+      output += chunk
+      if (output.length > maxStored * 2) child.kill()
+    })
+    child.once('error', () => { clearTimeout(timeout); reject(new Error('DPAPI')) })
+    child.once('close', (code) => {
+      clearTimeout(timeout)
+      if (code !== 0 || !/^[A-Za-z0-9+/]+=*$/.test(output.trim())) reject(new Error('DPAPI'))
+      else resolve(Buffer.from(output.trim(), 'base64'))
+    })
+    child.stdin.on('error', () => {})
+    child.stdin.end(data.toString('base64'))
+  })
+}
+
+export function connectionStore(env: ConnectionEnvironment) {
+  const windows = process.platform === 'win32'
+  const directory = env.MEMOBOT_CONNECTIONS_DIR || (windows
+    ? join(env.LOCALAPPDATA || homedir(), 'Memobot-Hisse')
+    : join(env.XDG_STATE_HOME || join(homedir(), '.local', 'state'), 'memobot-hisse'))
+  const path = join(directory, 'connections.v1.enc')
+  const keyPath = join(directory, 'connections.v1.key')
+  let lastValue: Buffer | null = null
+
+  async function localKey(create: boolean) {
+    try {
+      const value = await readFile(keyPath)
+      if (value.length !== 32) throw new Error('Invalid storage key')
+      return value
+    } catch (error) {
+      if (!create || !isMissing(error)) throw error
+      const value = randomBytes(32)
+      await writeFile(keyPath, value, { flag: 'wx', mode: 0o600 })
+      return value
+    }
+  }
+
+  async function encrypt(data: Buffer) {
+    if (windows) return protectWindows(data, false)
+    const nonce = randomBytes(12)
+    const cipher = createCipheriv('aes-256-gcm', await localKey(true), nonce).setAAD(appId)
+    const encrypted = Buffer.concat([cipher.update(data), cipher.final()])
+    return Buffer.concat([nonce, cipher.getAuthTag(), encrypted])
+  }
+
+  async function decrypt(data: Buffer) {
+    if (windows) return protectWindows(data, true)
+    if (data.length < 29) throw new Error('Invalid storage')
+    const decipher = createDecipheriv('aes-256-gcm', await localKey(false), data.subarray(0, 12))
+      .setAAD(appId).setAuthTag(data.subarray(12, 28))
+    return Buffer.concat([decipher.update(data.subarray(28)), decipher.final()])
+  }
+
+  async function read() {
+    try {
+      const value = await readFile(path)
+      if (!value.length || value.length > maxStored) throw new Error('Invalid storage')
+      return value
+    } catch (error) {
+      if (isMissing(error)) return null
+      throw error
+    }
+  }
+
+  return {
+    async load(): Promise<ConnectionValues> {
+      const saved = await read()
+      if (!saved) return {}
+      const value = JSON.parse((await decrypt(saved)).toString('utf8')) as { version?: unknown; values?: unknown }
+      if (value?.version !== 1 || !value.values || typeof value.values !== 'object' || Array.isArray(value.values)) {
+        throw new Error('Invalid storage')
+      }
+      const values: ConnectionValues = {}
+      for (const [key, item] of Object.entries(value.values)) {
+        if (retiredBulletinFields.has(key)) continue
+        if ((!keys.has(key) && !newsTokenName.test(key)) || (item !== null && typeof item !== 'string')) {
+          throw new Error('Invalid storage')
+        }
+        values[key] = item
+      }
+      lastValue = saved
+      return values
+    },
+    async save(values: ConnectionValues) {
+      const text = Buffer.from(JSON.stringify({ version: 1, values }), 'utf8')
+      if (text.length > maxStored - 4096) throw new Error('Settings too large')
+      await mkdir(directory, { recursive: true, mode: 0o700 })
+      const marker = join(directory, 'connections.v1.lock')
+      const temporary = join(directory, 'connections-' + randomBytes(10).toString('hex') + '.tmp')
+      await writeFile(marker, '', { flag: 'wx', mode: 0o600 })
+      try {
+        const current = await read()
+        if ((current === null) !== (lastValue === null) || (current && lastValue && !current.equals(lastValue))) {
+          throw new Error('Settings changed')
+        }
+        const encrypted = await encrypt(text)
+        await writeFile(temporary, encrypted, { flag: 'wx', mode: 0o600 })
+        await rename(temporary, path)
+        lastValue = encrypted
+      } finally {
+        await rm(temporary, { force: true }).catch(() => {})
+        await rm(marker, { force: true }).catch(() => {})
+      }
+    },
+  }
+}
