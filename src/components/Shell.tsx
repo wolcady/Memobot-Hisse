@@ -23,7 +23,8 @@ const navGroups: { label: string; items: NavItem[] }[] = [
       { to: '/abd-opsiyon', label: 'ABD Opsiyonları', icon: Target },
       { to: '/izleme-listem', label: 'İzleme Listem', icon: Bookmark },
       { to: '/portfoy', label: 'Portföy', icon: Wallet },
-      { to: '/model-portfoy', label: 'Model Portföy', icon: Target },
+      { to: '/model-portfoy', label: 'BIST Model Portföy', icon: Target },
+      { to: '/abd-model-portfoy', label: 'ABD Model Portföy', icon: Target },
     ],
   },
   {
