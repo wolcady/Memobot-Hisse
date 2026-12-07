@@ -31,6 +31,10 @@ import { SecRequestError, startSec } from './sec.ts'
 import { startUsNotices, usNoticeSchema } from './telegram.ts'
 import { createUsTechnicalHistoryCache, initialUsScanSettings, parseUsScanSettings, prioritizeUsCandidates, runUsTechnicalScan, UsScanInputError } from './technical.ts'
 
+import { buildUsUniverseRanking, usUniverseRankVersion } from './universe-ranking.ts'
+
+type UniverseRanking = Awaited<ReturnType<typeof buildUsUniverseRanking>>
+
 interface AssetSnapshot {
   at: string
   assets: UsAsset[]
@@ -110,6 +114,12 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
   let queuedPaperReport: UsScanReport | undefined
   let paperError: string | null = null
   let nextReconciliation = 0
+  let rankingTask: Promise<void> | undefined
+  let rankingController: AbortController | undefined
+  let rankingError: string | null = null
+  let rankingProgress: { processed: number; total: number } | null = null
+  let nextRankingAttempt = 0
+  let checkingRanking = false
   let attemptedSlot = ''
   let attemptedFilingsDay = ''
   let closing = false
@@ -577,6 +587,68 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
       scanError = error instanceof AlpacaRequestError || error instanceof MarketInputError ? error.message : 'Otomatik ABD taraması başlatılamadı.'
     }
   }
+  async function scheduledRanking() {
+    if (closing || rankingTask || checkingRanking || Date.now() < nextRankingAttempt || !credentials() ||
+      (file !== ':memory:' && !existsSync(file))) return
+    const settings = scanSettings()
+    if (!settings.automatic) return
+    const now = Date.now()
+    const day = marketDate.format(now)
+    const weekday = new Date(day + 'T12:00:00Z').getUTCDay()
+    if (weekday === 0 || weekday === 6 || marketTime.format(now) < '09:45') return
+    checkingRanking = true
+    nextRankingAttempt = now + 60_000
+    try {
+      let sessions = hoursByDay.get(day)
+      if (!sessions) {
+        sessions = await broker().calendar('NYSE', day, day)
+        hoursByDay.set(day, sessions)
+      }
+      const session = sessions.find(row => row.date === day)
+      if (!session || closing) return
+      const close = Date.parse(session.core_end)
+      const open = Date.parse(session.core_start)
+      // Opening daily baseline uses the preceding completed session; closing uses today's completed daily bar.
+      const phase = now >= close + slotMs + 30_000 ? 'close' :
+        now >= open + slotMs + 30_000 && now < close ? 'open' : null
+      if (!phase) return
+      const { policy, decisions } = screen(now)
+      if (!policy) return
+      const eligible = new Set(decisions.filter(row => row.state === 'PASS').map(row => row.symbol))
+      const candidates = catalog().assets.filter(asset => eligible.has(asset.symbol))
+      if (!candidates.length) return
+      const scope = createHash('sha256').update(JSON.stringify([usUniverseRankVersion, settings.feed, policy.version, candidates.map(row => row.symbol).sort()])).digest('hex').slice(0, 20)
+      const key = ['universe-ranking', day, phase, scope].join('/')
+      if (read<UniverseRanking>(key)) return
+      const abort = new AbortController()
+      rankingController = abort
+      rankingProgress = { processed: 0, total: candidates.length }
+      rankingError = null
+      rankingTask = buildUsUniverseRanking({ client: broker(), candidates, feed: settings.feed, now, signal: abort.signal,
+        onProgress: (processed, total) => { rankingProgress = { processed, total } },
+      }).then(result => {
+        abort.signal.throwIfAborted()
+        if (phase === 'close' && result.session !== day) throw new Error('Kapanış günlük mumu henüz hazır değil.')
+        // Insufficient coverage cannot replace the active list.
+        if (result.ranked.length < Math.min(100, candidates.length) || result.ranked.length / candidates.length < 0.8) {
+          throw new Error('Geniş evren kapsamı yetersiz; mevcut liste korundu.')
+        }
+        const snapshot = { ...result, phase, tradingDay: day, policyVersion: policy.version, scope,
+          top: result.ranked.slice(0, 100).map(row => row.symbol) }
+        const sql = database()
+        sql.exec('BEGIN IMMEDIATE')
+        try {
+          save(key, snapshot)
+          save('universe-ranking/latest/' + settings.feed, snapshot)
+          sql.exec('COMMIT')
+        } catch (error) { sql.exec('ROLLBACK'); throw error }
+      }).catch(error => {
+        if (!abort.signal.aborted) rankingError = error instanceof Error ? error.message : 'Geniş evren puanlaması tamamlanamadı.'
+        nextRankingAttempt = Date.now() + 5 * 60_000
+      }).finally(() => { rankingTask = undefined; rankingController = undefined; rankingProgress = null })
+    } finally { checkingRanking = false }
+  }
+
   let checkingFundamentalSession = false
   async function scheduledFundamentals() {
     if (closing || batchTask || checkingFundamentalSession || !secContact() || (file !== ':memory:' && !existsSync(file))) return
@@ -610,6 +682,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     finally { checkingFundamentalSession = false }
   }
   const timer = automate ? setInterval(() => {
+    void scheduledRanking().catch(() => { rankingError = 'Geniş evren zamanlaması başarısız.' })
     void scheduledScan().catch(() => { scanError = 'Otomatik tarama ayarları okunamadı.' })
     void scheduledFundamentals().catch(() => { /* A later UI request can report the local storage error. */ })
     try { startPaperWork() } catch { paperError = 'PAPER arşivinin durumu okunamadı.' }
@@ -976,9 +1049,10 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
       closing = true
       if (timer) clearInterval(timer)
       scanController?.abort()
+      rankingController?.abort()
       noticeController.abort()
       if (batch?.state === 'running') batch.state = 'stopping'
-      await Promise.all([batchTask, scanTask, paperTask, noticeTask, optionsTask, forwardTask, rangeTask, disclosureTask,
+      await Promise.all([rankingTask, batchTask, scanTask, paperTask, noticeTask, optionsTask, forwardTask, rangeTask, disclosureTask,
         disclosures.close(), researchTask?.catch(() => {})])
       db?.close()
       db = undefined
