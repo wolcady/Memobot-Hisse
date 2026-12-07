@@ -6,7 +6,7 @@ import { DatabaseSync } from 'node:sqlite'
 import { usDecisionSignals, usExchanges, usMarketPath, usResearchMetrics } from '../../shared/us-market.ts'
 import type {
   UsAsset, UsExchange, UsFundamental, UsFundamentalBatch, UsFundamentalPolicy, UsFundamentalResearch, UsFundamentalScreen, UsMarketView, UsPriceHistory,
-  UsScanReport, UsScanSettings, UsScanView,
+  UsScanReport, UsScanSettings, UsScanView, UsScanPerformance,
   UsPaperLimits, UsPaperPreflight, UsPaperSettingsView,
 } from '../../shared/us-market.ts'
 import type { BorsapyWorker } from '../bist/borsapy.ts'
@@ -475,13 +475,24 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     const abort = new AbortController()
     scanController = abort
     scanError = null
-    scanTask = prioritizeUsCandidates({ client: provider, candidates, feed: settings.feed, now, limit: settings.maxSymbols, signal: abort.signal, priority: selectedKeys })
-      .catch(error => { if (abort.signal.aborted) throw error; return candidates.slice(0, settings.maxSymbols) })
-      .then(selected => runUsTechnicalScan({
+    const started = performance.now()
+    let deepStarted = started
+    const metrics: UsScanPerformance = { previewCandidates: candidates.length, deepCandidates: 0, previewMs: 0, deepMs: 0, totalMs: 0, previewFallback: false, intradayBatches: 0, calendarCalls: 0, cacheHits: 0, cacheMisses: 0, returnedBars: 0 }
+    scanTask = prioritizeUsCandidates({ client: provider, candidates, feed: settings.feed, now, limit: settings.maxSymbols, signal: abort.signal, priority: selectedKeys, metrics })
+      .catch(error => { if (abort.signal.aborted) throw error; metrics.previewFallback = true; return candidates.slice(0, settings.maxSymbols) })
+      .then(selected => {
+      deepStarted = performance.now()
+      metrics.previewMs = Math.round(deepStarted - started)
+      metrics.deepCandidates = selected.length
+      return runUsTechnicalScan({
       client: provider, worker, settings, candidates: selected, policyVersion: policy.version, fundamentalScores: eligible,
       fundamentalsSic: new Map(candidates.map(asset => [asset.symbol, fundamentals.get(asset.symbol)?.sic])),
-      eligible: eligible.size, now, signal: abort.signal, historyCache: technicalHistoryCache,
-    })).then(({ report, tape, sessions }) => {
+      eligible: eligible.size, now, signal: abort.signal, historyCache: technicalHistoryCache, metrics,
+      })
+    }).then(({ report, tape, sessions }) => {
+      metrics.deepMs = Math.round(performance.now() - deepStarted)
+      metrics.totalMs = Math.round(performance.now() - started)
+      report.performance = metrics
       abort.signal.throwIfAborted()
       const sql = database()
       sql.exec('BEGIN IMMEDIATE')
