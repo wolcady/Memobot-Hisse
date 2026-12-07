@@ -116,6 +116,8 @@ export function UsTechnicalScan() {
         </select></Field>}
         {report ? <>
           <p>{time.format(new Date(report.at))} · {report.settings.feed.toUpperCase()} · {report.results.length}/{report.eligible} aday · {report.policyVersion}</p>
+          <p>Rapor yayımlanma zamanı: {report.publishedAt ? time.format(new Date(report.publishedAt)) : '—'}
+            {' · '}{saved ? 'Arşiv kaydı — canlı sinyal değil' : 'Son tarama kaydı'}</p>
           <p>SPY ve QQQ kısa vadeli rejim göstergesi · Son tamamlanmış mum {report.marketBarEnd ? time.format(new Date(report.marketBarEnd)) : '—'}</p>
           {report.benchmarks?.map(item => <p key={item.symbol}>{item.symbol} · 50/200 EMA {money(item.fast)} / {money(item.slow)}
             {' · EMA eğimi ' + money(item.slope) + ' · ATR ' + (item.volatilityPercent === null ? '—' : '%' + ratio.format(item.volatilityPercent))
