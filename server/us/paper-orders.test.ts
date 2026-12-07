@@ -89,3 +89,23 @@ test('Belirsiz emir yanıtı yeniden gönderilmez ve sıradaki girişi engeller'
     db.close()
   }
 })
+
+test('PAPER dolum miktarı geriye giderse kayıt korunur ve yeni giriş engellenir', async () => {
+  const { db, orders } = setup()
+  try {
+    let id = ''
+    const provider = alpacaPaperClient({ key: 'test', secret: 'test' }, async (_url, init) => {
+      const post = init?.method === 'POST'
+      if (post) id = JSON.parse(String(init.body)).client_order_id
+      return Response.json({ id: parentId, asset_class: 'us_equity', client_order_id: id, order_class: 'bracket',
+        symbol: 'ACME', side: 'buy', type: 'limit', status: 'partially_filled',
+        filled_qty: post ? '2' : '1', filled_avg_price: '10' })
+    })
+    const input = { provider, check, accountRef, marketBarEnd: '2025-11-28T15:30:00Z', feed: 'iex' as const }
+    assert.equal(await orders.submit(input), true)
+    await orders.reconcile(provider, portfolio, true, now + 10000)
+    assert.equal(orders.active()?.state, 'ATTENTION')
+    assert.equal(orders.active()?.filledQty, 2)
+    assert.equal(await orders.submit({ ...input, marketBarEnd: '2025-11-28T15:45:00Z' }), false)
+  } finally { db.close() }
+})
