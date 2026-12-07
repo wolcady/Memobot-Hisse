@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { rankUsDaily } from './universe-ranking.ts'
+import { applyUsOpeningRank, rankUsDaily } from './universe-ranking.ts'
 
 const bars = Array.from({ length: 252 }, (_, index) => {
   const close = 100 + index / 2
@@ -20,4 +20,16 @@ test('universe ranking needs complete valid recent history and a matching final 
   assert.equal(rankUsDaily('ABC', bars, day, NaN), null)
   assert.equal(rankUsDaily('ABC', [...bars.slice(0, -1), { ...bars.at(-1)!, volume: NaN }], day, 0), null)
   assert.equal(rankUsDaily('ABC', [...bars.slice(0, -1), bars.at(-2)!], day, 0), null)
+})
+
+test('opening overlay uses one exact completed candle and preserves daily evidence', () => {
+  const base = rankUsDaily('ABC', bars, day, 0)!
+  const open = Date.parse('2026-01-05T14:30:00Z')
+  const candle = { t: new Date(open).toISOString(), o: base.close, h: base.close * 1.03, l: base.close * 0.99, c: base.close * 1.02, v: 50000 }
+  const result = applyUsOpeningRank(base, [candle], open, 0.01)
+  assert.ok(result)
+  assert.equal(result.dailyScore, base.score)
+  assert.ok(Math.abs(result.openingRelativeReturn! - 0.01) < 1e-9)
+  assert.equal(applyUsOpeningRank(base, [candle, candle], open, 0), null)
+  assert.equal(applyUsOpeningRank(base, [candle], open + 900000, 0), null)
 })
