@@ -504,7 +504,22 @@ export interface UsRangeArchive {
   missingSessions: number | null
 }
 
+export interface UsScanPerformance {
+  previewCandidates: number
+  deepCandidates: number
+  previewMs: number
+  deepMs: number
+  totalMs: number
+  previewFallback: boolean
+  intradayBatches: number
+  calendarCalls: number
+  cacheHits: number
+  cacheMisses: number
+  returnedBars: number
+}
+
 export interface UsScanReport {
+  performance?: UsScanPerformance
   id: string
   at: string
   publishedAt?: string
