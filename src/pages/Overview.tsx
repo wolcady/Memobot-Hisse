@@ -15,6 +15,7 @@ import { change, dateText, decimal, number, shortTime, timeText } from '../data/
 import { monitorStatus } from '../data/monitor'
 import type { Tone } from '../data/types'
 import { useWorkspace } from '../workspace'
+import { usTechnicalStrategyLabels } from '../../shared/us-market'
 import type { UsScanView, UsScanReport } from '../../shared/us-market'
 import { usMarketRequest } from '../data/us-market'
 import { CandleChart } from '../components/Charts'
@@ -258,7 +259,7 @@ function NearMisses({ evaluations }: { evaluations: MonitorEvaluation[] }) {
 
 const usUsd = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'USD' })
 const usMoney = (n: number | null | undefined) => n == null ? '—' : usUsd.format(n)
-const usStrategyLabels = { ALPHA_V2: 'AlphaTrend V2', EMA_V2: 'EMA V2', SUPERTREND: 'SuperTrend' } as const
+const usStrategyLabels = usTechnicalStrategyLabels
 
 function UsCandidateCard({ row, report }: { row: UsScanReport['results'][number]; report: UsScanReport }) {
   const decision = row.decision!
