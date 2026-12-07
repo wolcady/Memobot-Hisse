@@ -81,7 +81,7 @@ export function assessUsForwardModel(model: UsFrozenForwardModel, records: reado
   const baselineLoss: number[] = []
   const modelLoss: number[] = []
   for (const { score, session, win } of examples) {
-    const probability = model.buckets.findLast(bucket => score >= bucket.minimum)?.probability ?? model.baselineProbability
+    const probability = [...model.buckets].reverse().find(bucket => score >= bucket.minimum)?.probability ?? model.baselineProbability
     const baseline = (win - model.baselineProbability) ** 2
     const modeled = (win - probability) ** 2
     baselineLoss.push(baseline)
