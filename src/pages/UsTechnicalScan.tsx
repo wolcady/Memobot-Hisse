@@ -28,6 +28,8 @@ export function UsTechnicalScan() {
   const [message, setMessage] = useState('')
   const [chartSymbol, setChartSymbol] = useState('')
   const running = view?.running ?? false
+  const ranking = view?.ranking
+  const rankingRunning = ranking?.running ?? false
   const report = saved ?? view?.report
   const chartRows = report?.results.filter(row => row.decision?.plan && row.chart?.length) ?? []
   const chartRow = chartRows.find(row => row.symbol === chartSymbol) ?? chartRows[0]
@@ -45,12 +47,12 @@ export function UsTechnicalScan() {
       } catch (error) {
         if (active) setMessage(error instanceof Error ? error.message : 'Tarama durumu okunamadı.')
       } finally {
-        if (active) timer = setTimeout(() => void read(), running ? 4000 : 15_000)
+        if (active) timer = setTimeout(() => void read(), running || rankingRunning ? 4000 : 15_000)
       }
     }
     void read()
     return () => { active = false; clearTimeout(timer) }
-  }, [running])
+  }, [running, rankingRunning])
 
   async function run(action: 'scan' | 'scanSettings' | 'scanReport', id?: string) {
     setBusy(true)
@@ -76,7 +78,7 @@ export function UsTechnicalScan() {
       <Link className="button secondary" to="/strateji-tekrar?piyasa=us">Strateji doğrulama</Link>
     </>} />
     <section className="panel">
-      <PanelHeading title="Tarama ayarları" description="Normal seansın tamamlanmış 15 dakikalık mumları · Yalnızca temel filtreden geçen adaylar" />
+      <PanelHeading title="Tarama ayarları" description="Normal seansın tamamlanmış 15 dakikalık mumları · Otomatik Top 100 ve korunan aktif takipler" />
       <div className="settings-body">
         {settings && <form onSubmit={event => { event.preventDefault(); void run('scanSettings') }}>
           <div className="settings-fields">
@@ -84,7 +86,7 @@ export function UsTechnicalScan() {
               onChange={event => setSettings({ ...settings, feed: event.target.value === 'sip' ? 'sip' : 'iex' })}>
               <option value="iex">IEX</option><option value="sip">SIP · 15 dakika beklemeli</option>
             </select></Field>
-            <Field label="Bir taramadaki azami aday"><input type="number" min="1" max="24" required
+            <Field label="Strateji işlem paketi (hisse)"><input type="number" min="1" max="24" required
               disabled={busy || running} value={settings.maxSymbols || ''} onChange={event => setSettings({ ...settings, maxSymbols: Number(event.target.value) })} /></Field>
           </div>
           <fieldset disabled={busy || running}><legend>Stratejiler</legend>
@@ -98,10 +100,33 @@ export function UsTechnicalScan() {
             onChange={event => setSettings({ ...settings, automatic: event.target.checked })} /> Normal seansta otomatik tarama</label></p>
           <div className="settings-connection-actions">
             <button type="submit" className="button secondary small" disabled={busy || running || !changed || !settings.strategies.length}>Ayarları kaydet</button>
-            <button type="button" className="button primary small" disabled={busy || running || changed} onClick={() => void run('scan')}>Şimdi tara</button>
+            
           </div>
         </form>}
         <p role="status">{running ? 'Teknik tarama çalışıyor…' : message || view?.error}</p>
+      </div>
+    </section>
+    <section className="panel">
+      <PanelHeading title="Otomatik Top 100" description="Geniş evren teknik puanlaması · Açılış ve kapanış · Tek başına AL sinyali değildir." />
+      <div className="settings-body">
+        {rankingRunning && <p role="status">Geniş evren puanlanıyor: {ranking?.progress?.processed ?? 0}/{ranking?.progress?.total ?? '—'}</p>}
+        {ranking?.error && <p role="alert">{ranking.error}</p>}
+        {ranking?.latest ? <>
+          <p>{ranking.latest.tradingDay} · {ranking.latest.phase === 'open' ? 'Açılış' : 'Kapanış'} · {ranking.latest.feed.toUpperCase()} · {time.format(new Date(ranking.latest.observedAt))}</p>
+          <p>{ranking.latest.rankedCount}/{ranking.latest.eligible} puanlandı · {ranking.latest.unavailableCount} veri eksik · {ranking.latest.top.length} takip adayı</p>
+          <details><summary>Teknik sıralama ve 52 haftalık seviyeler</summary>
+            <div className="fundamental-table-wrap"><table className="fundamental-table">
+              <thead><tr><th>Sıra</th><th>Hisse</th><th>Puan</th><th>Günlük / Açılış</th><th>52 hafta zirve / dip</th><th>Zirveden / dipten uzaklık</th><th>52 hafta puanı</th><th>MA50 / MA200</th></tr></thead>
+              <tbody>{ranking.latest.top.map((row, index) => <tr key={row.symbol}>
+                <td>{index + 1}</td><th scope="row">{row.symbol}</th><td>{row.score}/100</td>
+                <td>{row.dailyScore ?? row.score} / {row.openingReturn === undefined ? '—' : percent(row.openingReturn * 100)}</td>
+                <td>{money(row.high52)} / {money(row.low52)}</td>
+                <td>{percent(row.distanceFromHigh52 === null ? null : row.distanceFromHigh52 * 100)} / {percent(row.distanceFromLow52 === null ? null : row.distanceFromLow52 * 100)}</td>
+                <td>{row.range52Score}/15 · {row.range52State}</td><td>{row.above50 ? 'Üstünde' : 'Altında'} / {row.above200 ? 'Üstünde' : 'Altında'}</td>
+              </tr>)}</tbody>
+            </table></div>
+          </details>
+        </> : <p>İlk otomatik geniş evren puanlaması bekleniyor.</p>}
       </div>
     </section>
     <section className="panel">
