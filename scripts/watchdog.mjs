@@ -68,6 +68,20 @@ function configuredPython() {
   }
   return result
 }
+// Record installed distributions and interpreter version locally; never upload environment details.
+function capturePython(path, source, hash, adopted = false) {
+  const evidence = execFileSync(path, ['-I', '-c',
+    'import sys,json,importlib.metadata as m; print(json.dumps({"python":sys.version.split()[0],"packages":sorted({(d.metadata["Name"] or "",d.version) for d in m.distributions() if d.metadata["Name"]})}))'],
+    { cwd: source, encoding: 'utf8', timeout: 60000, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] })
+  const observed = JSON.parse(evidence)
+  return { path: resolve(path), hash, adopted, python: observed.python, packages: observed.packages, verifiedAt: new Date().toISOString() }
+}
+async function verifyPython(path, item, manifest, source) {
+  await run(path, ['-I', '-c', item.imports], source, 60000)
+  await run(path, ['-I', '-c',
+    'import sys; from pathlib import Path; from importlib.metadata import version; from pip._vendor.packaging.requirements import Requirement; reqs=[Requirement(line.strip()) for line in Path(sys.argv[1]).read_text(encoding="utf-8").splitlines() if line.strip() and not line.lstrip().startswith("#")]; assert all(not r.url and r.specifier.contains(version(r.name), prereleases=True) for r in reqs if r.marker is None or r.marker.evaluate()), "Installed versions do not match requirements"',
+    manifest], source, 60000)
+}
 async function preparePython(source, initial = false) {
   const previous = read(pythonConfigPath) ?? {}
   const next = {}
@@ -78,42 +92,37 @@ async function preparePython(source, initial = false) {
     const folder = join(dir, 'python-' + item.key.toLowerCase() + '-' + hash)
     const path = pythonExecutable(folder)
     const marker = join(folder, '.memobot-ready')
-    if (previous[item.key]?.hash === hash && typeof previous[item.key].path === 'string' && existsSync(previous[item.key].path)) {
-      await run(previous[item.key].path, ['-I', '-c', item.imports], source, 60000)
-      next[item.key] = previous[item.key]
-      continue
-    }
-    // On first adoption, reuse a working existing environment without reinstalling it.
-    // Verify the actual declared requirements using pip's installed metadata.
     const legacy = process.env[item.key]?.trim() || pythonExecutable(item.legacy)
-    if (!previous[item.key] && initial && existsSync(legacy)) {
+    // A changed manifest does not require installation when the exact requirements
+    // are already met by a functioning interpreter. Never upgrade it in place.
+    const candidates = [...new Set([previous[item.key]?.path, initial ? legacy : undefined].filter(p => typeof p === 'string' && existsSync(p)))]
+    for (const candidate of candidates) {
       try {
-        await run(legacy, ['-I', '-c', item.imports], source, 60000)
-        // Legacy adoption: unrelated metadata conflicts must not prevent a working bot from starting.
-        // New environments still require a clean pip check.
-        try { await run(legacy, ['-m', 'pip', 'check'], source, 60000) } catch { console.warn('Mevcut ortamda paket uyari veya cakismalari var; ana paketler ve import testi kontrol ediliyor.') }
-        await run(legacy, ['-c', 'import sys; from pathlib import Path; from importlib.metadata import version; from pip._vendor.packaging.requirements import Requirement; reqs=[Requirement(line.strip()) for line in Path(sys.argv[1]).read_text(encoding="utf-8").splitlines() if line.strip() and not line.lstrip().startswith("#")]; assert all(r.specifier.contains(version(r.name), prereleases=True) for r in reqs if r.marker is None or r.marker.evaluate())', manifest], source, 60000)
-        next[item.key] = { path: resolve(legacy), hash, adopted: true }
-        console.log('Mevcut Python ortami kullaniliyor: ' + item.key)
-        continue
-      } catch { console.warn('Mevcut Python ortami gereksinimleri karsilamiyor: ' + item.key) }
+        await verifyPython(candidate, item, manifest, source)
+        const snapshot = capturePython(candidate, source, hash, candidate === legacy || previous[item.key]?.adopted === true)
+        next[item.key] = snapshot
+        console.log('Dogrulanmis Python ortami: ' + item.key + ' / ' + snapshot.python + ' / ' + snapshot.packages.length + ' paket')
+        break
+      } catch { console.warn('Python ortamı yeni gereksinimleri karsilamiyor: ' + item.key) }
     }
+    if (next[item.key]) continue
     try {
-    if (!existsSync(marker) || !existsSync(path)) {
-      // Virtual environments stay at their original absolute paths; never relocate them.
-      rmSync(folder, { recursive: true, force: true })
-      const python = process.env.MEMOBOT_BOOTSTRAP_PYTHON?.trim() || 'py.exe'
-      const prefix = python === 'py.exe' ? ['-3.12'] : []
-      await run(python, [...prefix, '-c', 'import sys; assert sys.version_info[:2] == (3, 12), "Python 3.12 required"'], source, 60000)
-      await run(python, [...prefix, '-m', 'venv', folder], source)
-      await run(path, ['-m', 'pip', 'install', '--disable-pip-version-check', '-r', manifest], source)
-      await run(path, ['-m', 'pip', 'check'], source)
-      await run(path, ['-I', '-c', item.imports], source, 60000)
-      writeFileSync(marker, hash)
-    } else {
-      await run(path, ['-I', '-c', item.imports], source, 60000)
-    }
-    next[item.key] = { path, hash }
+      if (!existsSync(marker) || !existsSync(path)) {
+        // Do not touch the current environment or move a virtual environment.
+        if (previous[item.key]?.path === path) throw Error('Etkin Python ortamı yeniden kurulum gerektiriyor; otomatik olarak silinmeyecek.')
+        rmSync(folder, { recursive: true, force: true })
+        const python = process.env.MEMOBOT_BOOTSTRAP_PYTHON?.trim() || 'py.exe'
+        const prefix = python === 'py.exe' ? ['-3.12'] : []
+        await run(python, [...prefix, '-c', 'import sys; assert sys.version_info[:2] == (3, 12), "Python 3.12 required"'], source, 60000)
+        await run(python, [...prefix, '-m', 'venv', folder], source)
+        await run(path, ['-m', 'pip', 'install', '--disable-pip-version-check', '-r', manifest], source)
+        await run(path, ['-m', 'pip', 'check'], source)
+        await verifyPython(path, item, manifest, source)
+        writeFileSync(marker, hash)
+      } else {
+        await verifyPython(path, item, manifest, source)
+      }
+      next[item.key] = capturePython(path, source, hash)
     } catch (error) {
       if (item.key !== 'MEMOBOT_US_RESEARCH_PYTHON' || !initial) throw error
       console.warn('Opsiyonel ABD arastirma ortami kurulamadi; ana bot baslatilacak: ' + error.message)
