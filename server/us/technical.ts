@@ -133,6 +133,9 @@ function benchmarkEvidence(symbol: string, frames: Frames) {
   const recent = bars.slice(-20)
   return {
     symbol, fast, slow: ema(bars, 200).at(-1) ?? null,
+    price: last?.close ?? null, observedAt: last?.end ?? null,
+    sessionChangePercent: sessionPulse(bars, last?.end ?? null).changePercent,
+    sessionVolume: sessionPulse(bars, last?.end ?? null).volume,
     slope: fast !== null && earlier !== null ? fast - earlier : null,
     volatilityPercent: range !== null && last && last.close > 0 ? range * 100 / last.close : null,
     averageDollarVolume: recent.length === 20 ? recent.reduce((sum, bar) => sum + (bar.volume ?? 0) * bar.close, 0) / 20 : null,
