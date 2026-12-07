@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { closedDailyBars, alpacaPaperClient, AlpacaRequestError } from './alpaca.ts'
 import { annualFundamental } from './sec.ts'
-import { defaultUsFundamentalPolicy, evaluateUsFundamental, parseUsFundamentalPolicy } from './fundamental-filter.ts'
+import { defaultUsFundamentalPolicy, excludedUsFundamentalAsset, needsExpandedUsFundamental, usAnnualMetrics, evaluateUsFundamental, parseUsFundamentalPolicy } from './fundamental-filter.ts'
 import { regularUsFrames } from './technical.ts'
 import { parseUsPaperLimits, usPaperPreflight } from './paper-risk.ts'
 
@@ -124,4 +124,39 @@ test('Automatic sector defaults distinguish operating and financial companies', 
   assert.deepEqual(parseUsFundamentalPolicy(input), input)
   assert.ok(input.profiles.find(p => p.sicPrefix === '35')?.rules.some(r => r.metric === 'liabilitiesRatio' && r.role === 'gate'))
   assert.ok(!input.profiles.find(p => p.sicPrefix === '60')?.rules.some(r => r.metric === 'liabilitiesRatio'))
+})
+
+test('Expanded annual metrics preserve missing values and calculate audited ratios', () => {
+  const annual = { revenue: 100, revenueGrowth: 0.1, netIncome: 10, operatingCashFlow: 15,
+    cashAndEquivalents: 20, assets: 100, liabilities: 40, grossProfit: 40, operatingIncome: 20,
+    equity: 60, currentAssets: 30, currentLiabilities: 15, capitalExpenditure: 5, interestExpense: 4,
+    priorAssets: 80, priorEquity: 40, priorNetIncome: 8, priorOperatingIncome: 10, priorOperatingCashFlow: 10 }
+  const metrics = usAnnualMetrics(annual)
+  assert.equal(Object.keys(metrics).length, 20)
+  assert.equal(metrics.returnOnEquity, 0.2)
+  assert.equal(metrics.freeCashFlowMargin, 0.1)
+  assert.equal(metrics.currentRatio, 2)
+  assert.equal(metrics.interestCoverage, 5)
+  assert.equal(usAnnualMetrics({ ...annual, capitalExpenditure: undefined }).freeCashFlowMargin, null)
+  assert.equal(usAnnualMetrics({ ...annual, priorNetIncome: -5 }).netIncomeGrowth, null)
+  const now = Date.parse('2025-05-02T14:30:00Z')
+  const row = { symbol: 'ABC', cik: '0000000010', sic: '3571', fiscalEnd: '2024-12-31',
+    observedAt: '2025-04-01T10:00:00Z', annual,
+    sources: [{ filed: '2025-02-01', accession: '0000000010-25-000001', url: 'https://www.sec.gov' }] }
+  const policy = { ...defaultUsFundamentalPolicy(), version: 'test', savedAt: row.observedAt }
+  assert.equal(evaluateUsFundamental('ABC', row, policy, now).state, 'PASS')
+  assert.equal(needsExpandedUsFundamental(row), false)
+  const { grossProfit, ...legacy } = annual
+  assert.equal(needsExpandedUsFundamental({ ...row, annual: legacy }), true)
+  assert.equal(evaluateUsFundamental('ABC', { ...row, annual: {
+    revenue: 100, revenueGrowth: null, netIncome: 10, operatingCashFlow: null,
+    cashAndEquivalents: null, assets: 100, liabilities: 40 } }, policy, now).state, 'REVIEW')
+})
+test('Fundamental universe excludes explicitly named ETFs and warrants without guessing ticker suffixes', () => {
+  const asset = { symbol: 'ABC', exchange: 'NYSE' as const, paperTradable: true, name: 'Acme Common Stock' }
+  assert.equal(excludedUsFundamentalAsset(asset), null)
+  assert.ok(excludedUsFundamentalAsset({ ...asset, name: 'Acme Growth ETF' }))
+  assert.ok(excludedUsFundamentalAsset({ ...asset, name: 'Acme Acquisition Warrants' }))
+  assert.ok(excludedUsFundamentalAsset({ ...asset, name: 'Acme Acquisition Units' }))
+  assert.equal(excludedUsFundamentalAsset({ ...asset, symbol: 'ABC.W', name: 'Acme Common Stock' }), null)
 })
