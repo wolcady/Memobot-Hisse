@@ -252,7 +252,7 @@ export const supplyDemand: Rule = ({ bars, higher, selection, settings = legacyR
   const candidate = hit ?? candidates.at(-1)
   const zone = candidate?.zone
   const side = hit?.zone.side
-  if (side === 'up' && !now.tickSize && !swing) return unavailable('Demand stop tamponu için sağlayıcının doğrulanmış fiyat adımı gerekli.')
+  if (side === 'up' && !now.tickSize && !swing && settings.requireHistoricalTick) return unavailable('Demand stop tamponu için sağlayıcının doğrulanmış fiyat adımı gerekli.')
   return evaluate(
     { ...zoneIndicators(zone), 'Base mum sayısı': zone?.baseCount ?? null, 'BOS seviyesi': zone?.pivot.value ?? null,
       [`BOS ATR${upperAtr}`]: zone?.bosRange ?? null, 'BOS gövdesi': zone?.bosBody ?? null,
