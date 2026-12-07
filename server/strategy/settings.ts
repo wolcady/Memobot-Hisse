@@ -6,6 +6,7 @@ const weeklyTrend = { entry: 4, fast: 10, slow: 40 }
 
 export const legacyRuleSettings = {
   swing: false,
+  requireHistoricalTick: true,
   atr: 14,
   upperAtr: 14,
   trend: dailyTrend,
@@ -34,6 +35,7 @@ export function ruleSettings(frame: AnalysisFrame | '1m', higher?: AnalysisFrame
   const weekly = frame === '1w'
   return {
     swing: true,
+    requireHistoricalTick: false,
     atr: weekly ? 10 : 21,
     upperAtr: higher === '1w' ? 10 : 21,
     trend: weekly ? weeklyTrend : dailyTrend,
