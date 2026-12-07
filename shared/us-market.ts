@@ -482,6 +482,7 @@ export interface UsScanReport {
   policyVersion: string
   decisionVersion?: string
   marketPulse?: UsMarketPulse
+  sectorParticipation?: { coverage: number; netBreadthPercent: number | null; state: 'INSUFFICIENT' | 'POSITIVE' | 'NEGATIVE' | 'MIXED' }
   settings: UsScanSettings
   eligible: number
   results: {
