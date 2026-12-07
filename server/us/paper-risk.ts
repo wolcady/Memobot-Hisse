@@ -60,8 +60,10 @@ export function usPaperPreflight(input: {
     !Number.isFinite(limits.minDollarVolumeUsd) || row.averageDollarVolume < limits.minDollarVolumeUsd) {
     return blocked('Ortalama işlem tutarı likidite eşiğini karşılamıyor.')
   }
-  if (row.decision && row.decision.direction !== 'AL') return blocked(row.decision.reason)
-  if (row.decision && !row.decision.episode) return blocked('Yeni veya devam eden kurulumun kayıt zinciri doğrulanamadı.')
+  if (row.reason) return blocked('Tarama veri kalitesi doğrulanamadı.')
+  if (!row.decision) return blocked('PAPER için güncel Karar V2 kaydı gerekli.')
+  if (row.decision.direction !== 'AL') return blocked(row.decision.reason)
+  if (!row.decision.episode || !row.decision.plan) return blocked('Yeni veya devam eden kurulumun kayıt zinciri doğrulanamadı.')
   const signals = usDecisionSignals(row)
   const buys = signals.filter(signal => signal.direction === 'AL')
   if (buys.length === 0 || signals.some(signal => signal.direction === 'SAT')) return blocked('Teyitli ve çelişkisiz AL tetiği yok.')
@@ -84,7 +86,7 @@ export function usPaperPreflight(input: {
     orders.some(order => order.symbol === asset.symbol || order.side === 'buy')) {
     return blocked('Aynı sembolde pozisyon veya hesapta açık alış emri var.')
   }
-  if (account.equityUsd === null || account.priorEquityUsd === null || account.priorEquityUsd <= 0 ||
+  if (account.equityUsd === null || account.priorEquityUsd === null || !Number.isFinite(account.equityUsd) || !Number.isFinite(account.priorEquityUsd) || account.priorEquityUsd <= 0 ||
     account.priorEquityUsd - account.equityUsd >= limits.maxDayLossUsd) {
     return blocked('Günlük kayıp sınırı aşıldı veya özsermaye doğrulanamadı.')
   }
@@ -94,7 +96,7 @@ export function usPaperPreflight(input: {
   let sectorTotal = 0
   for (const position of positions) {
     const grouping = sectorOf(position.symbol)
-    if (!grouping || position.side !== 'long' || position.marketValueUsd === null || position.marketValueUsd < 0) {
+    if (!grouping || position.side !== 'long' || position.marketValueUsd === null || !Number.isFinite(position.marketValueUsd) || position.marketValueUsd < 0) {
       return blocked('Açık pozisyonların sektör dağılımı doğrulanamadı.')
     }
     total += position.marketValueUsd
