@@ -68,8 +68,10 @@ export function startClosingReports({ view, evaluations, trades, manual, portfol
   const nyDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/New_York', dateStyle: 'short' })
   async function step() {
     const now = clock()
-    const day = usClosing ? nyDate.format(now) : localDay(now)
+    const today = usClosing ? nyDate.format(now) : localDay(now)
     const sql = database()
+    const pending = usClosing ? sql.prepare("SELECT day FROM reports WHERE day<? AND state IN ('WAITING','PENDING','RETRY') AND next<=? ORDER BY day LIMIT 1").get(today, now) : undefined
+    const day = pending ? String(pending.day) : today
     let files = get(day)
     if (!files) {
       let analysis = view(day)
@@ -95,7 +97,11 @@ export function startClosingReports({ view, evaluations, trades, manual, portfol
     }
     if (usClosing && files && status(day).state === 'WAITING') {
       const us = await usClosing(day).catch(() => ({ state: 'UNAVAILABLE' as const, report: undefined }))
-      if (us.state === 'WAITING' || us.state === 'UNAVAILABLE' || stopped) return
+      if (stopped) return
+      if (us.state === 'WAITING' || us.state === 'UNAVAILABLE') {
+        sql.prepare('UPDATE reports SET next=? WHERE day=?').run(now + 5 * 60_000, day)
+        return
+      }
       const bist = JSON.parse(files.json)
       const combined = { ...bist, report_type: 'memobot_bist_us_daily_v1', schema_version: 3,
         BIST: bist, US: us.report ? { ...us.report, modelPortfolioSummary: us.report.modelPortfolio ? usModelSummary(day, us.report.modelPortfolio) : null } : { day, state: us.state }, SYSTEM: { generatedAt: iso(clock()), usState: us.state } }
