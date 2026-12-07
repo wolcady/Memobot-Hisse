@@ -5,6 +5,8 @@ import type { LucideIcon } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { bulletinMarketLabels } from '../../shared/bulletins'
+import { modelPortfolioPath } from '../../shared/model-portfolio'
+import type { ModelPortfolioView } from '../../shared/model-portfolio'
 import { monitorRules } from '../../shared/monitor'
 import type { MonitorCandidate, MonitorEvaluation, MonitorView } from '../../shared/monitor'
 import { WatchdogPanel } from '../components/WatchdogPanel'
@@ -406,6 +408,36 @@ function UsDisclosuresSummary({data}:{data?:UsOverviewView}) {
   return <section className="panel"><PanelHeading title="ABD şirket bildirimleri" description="Son taramada kayıtlı SEC bildirimleri"/><div className="overview-market-panel-body">{data?.disclosures.length?<ul className="overview-market-list">{data.disclosures.map((row,i)=><li key={row.symbol+'/'+i}><strong>{row.symbol}</strong> · {row.filed} {row.important&&<Badge tone="orange">Önemli</Badge>}<p><a href={row.url} target="_blank" rel="noreferrer">{row.headline}</a></p></li>)}</ul>:<EmptyState compact title="Kayıtlı SEC bildirimi bekleniyor"/>}</div></section>
 }
 
+function ModelPortfolioSummary({data}:{data?:UsOverviewView}) {
+  const [bist,setBist]=useState<ModelPortfolioView>()
+  const [failed,setFailed]=useState(false)
+  useEffect(()=>{
+    const abort=new AbortController()
+    let timer:ReturnType<typeof setTimeout>
+    async function refresh(){
+      try {
+        const response=await fetch(modelPortfolioPath,{cache:'no-store',signal:AbortSignal.any([abort.signal,AbortSignal.timeout(15000)])})
+        if(!response.ok)throw Error('Model portföy okunamadı')
+        const result=await response.json() as ModelPortfolioView
+        if(!abort.signal.aborted){setBist(result);setFailed(false)}
+      }catch{if(!abort.signal.aborted)setFailed(true)}
+      finally{if(!abort.signal.aborted)timer=setTimeout(refresh,60000)}
+    }
+    void refresh()
+    return()=>{abort.abort();clearTimeout(timer)}
+  },[])
+  const account=bist?.account
+  const us=data?.model
+  const revisions=(bist?.revisions??[]).filter(row=>row.settledAt&&row.value!==null&&row.settledBenchmark!=null&&row.settledBenchmark>0).sort((a,b)=>a.executeDay.localeCompare(b.executeDay))
+  const first=revisions[0],last=revisions.at(-1)
+  const ratio=(a:number|null|undefined,b:number|null|undefined)=>typeof a==='number'&&typeof b==='number'&&Number.isFinite(a)&&Number.isFinite(b)&&b>0?change((a/b-1)*100):'—'
+  return <section className="panel"><PanelHeading title="Model portföy özeti" description="Bağımsız sanal portföyler · gerçek emir göndermez"/>
+    <div className="overview-market-panel-body overview-market-grid">
+      <div><small>Türkiye · TRY</small><strong>{account?number(account.value)+' ₺':'—'}</strong><span>Başlangıçtan beri {ratio(account?.value,account?.startingCash)}</span><span>Nakit {account?number(account.cash)+' ₺':'—'}</span><span>{account?account.positions.length+' hisse':'Veri bekleniyor'}</span><span>BIST 100 ortak revizyon dönemi {revisions.length>1?ratio(last?.settledBenchmark,first?.settledBenchmark):'—'}</span><span>Portföy aynı dönem {revisions.length>1?ratio(last?.value,first?.value):'—'}</span>{last&&<span>Son ölçüm {dateText(last.executeDay)}</span>}<Link className="text-link" to="/model-portfoy">BIST Model Portföy</Link>{failed&&<span role="status">Son kayıt · bağlantı hatası</span>}</div>
+      <div><small>ABD · USD</small><strong>{us?.mark?usMoney(us.mark.value):'—'}</strong><span>Başlangıçtan beri {ratio(us?.mark?.value,us?.startingCash)}</span><span>Nakit {us?usMoney(us.cash):'—'}</span><span>{us?us.holdings+' hisse':'Veri bekleniyor'}</span><span>Son iki doğrulanmış değerleme arası {ratio(us?.mark?.value,us?.previousMark?.value)}</span><span>SPY aynı dönem {ratio(us?.mark?.benchmark,us?.previousMark?.benchmark)}</span><span>{us?.mark?dateText(us.mark.day):'İlk kapanış değerlemesi bekleniyor'}</span><Link className="text-link" to="/abd-model-portfoy">ABD Model Portföy</Link></div>
+    </div>
+  </section>
+}
 export function Overview() {
   const { monitor } = useWorkspace()
   const { view, unavailable } = monitor
@@ -529,6 +561,7 @@ export function Overview() {
           </div>
         </section>
         <UsRankingPanel data={us}/>
+        <ModelPortfolioSummary data={us}/>
         <UsActivity data={us} bistCandidates={view.candidates.length}/>
       </>}
 
