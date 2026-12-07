@@ -613,3 +613,22 @@ export interface UsScanView {
   error: string | null
   archive: { id: string; at: string }[]
 }
+
+/** Read-only, bounded overview projection. No provider requests are triggered by polling. */
+export interface UsOverviewView {
+  observedAt: string
+  configured: boolean
+  scan: UsScanView
+  fundamental: { eligible: number; stored: number; excluded: number; passed: number; failed: number; review: number; policyVersion: string | null; batch: UsFundamentalBatch | null } | null
+  session: { day: string; open: string; close: string; halfDay: boolean } | null
+  sessionState: 'KNOWN' | 'HOLIDAY' | 'UNKNOWN'
+  candidates: UsScanReport['results']
+  technical: { evaluated: number; passed: number; total: number } | null
+  recent: { id: string; at: string; barEnd: string | null; evaluated: number; buys: number; sells: number; missing: number }[]
+  closing: { day: string; generatedAt: string; scans: number; buys: number; sells: number; missingRows: number; rankingCoverage: number; market: UsMarketPulse | null }[]
+  rankingChanges: { added: string[]; removed: string[]; moved: { symbol: string; previous: number; current: number }[] } | null
+  paper: { automatic: boolean; active: number; attention: number; realizedGrossUsd: number; closed: number }
+  options: { open: number; closed: number }
+  model: { value: number; cash: number; holdings: number; startingCash: number; mark: { day: string; value: number; benchmark: number; complete: boolean } | null; previousMark: { day: string; value: number; benchmark: number; complete: boolean } | null } | null
+  disclosures: { symbol: string; headline: string; filed: string; seenAt: string; url: string; important: boolean }[]
+}
