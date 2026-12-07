@@ -72,6 +72,8 @@ export function UsFundamentalFilters() {
     <PageHeader title="ABD Temel Filtre" actions={<Link className="button secondary" to="/abd-teknik-tarama">Teknik tarama</Link>} />
     <section className="panel">
       <PanelHeading title="Sektör profilleri" description={screen?.policy ? 'Etkin sürüm · ' + screen.policy.version : 'Etkin filtre profili bekleniyor.'} />
+      <div className="settings-body"><p>Hazır sektör profilleri otomatik uygulanır. SEC iletişim adresi kaydedildiğinde eksik finansallar otomatik yüklenir.</p><Link className="button secondary small" to="/abd-piyasasi">Finansal veri yükleme durumunu aç</Link></div>
+      <details className="settings-schedule"><summary>Gelişmiş sektör ayarları</summary>
       <form className="settings-body" onSubmit={event => { event.preventDefault(); void save('fundamentalPolicy') }}>
         <p>Profiller SEC SIC kodunun ilk iki hanesine göre uygulanır. Profil veya eleme verisi eksikse hisse incelemeye kalır.</p>
         <Field label="Finansal dönem için azami yaş (gün)">
@@ -106,13 +108,14 @@ export function UsFundamentalFilters() {
           </div>
         </fieldset>)}
         <div className="settings-connection-actions">
-          <button type="button" className="button secondary small" disabled={busy || profiles.length >= 30}
+          <button type="button" className="button secondary small" disabled={busy || profiles.length >= 100}
             onClick={() => setProfiles(current => [...current, { sicPrefix: '', rules: [{ metric: 'revenueGrowth', role: 'gate', threshold: '' }] }])}>Sektör ekle</button>
           <button type="submit" className="button primary small" disabled={busy || profiles.length === 0}>Filtreyi kaydet ve uygula</button>
           {screen?.policy && <button type="button" className="button secondary small" disabled={busy} onClick={() => void save('disableFundamentalPolicy')}>Filtreyi kapat</button>}
         </div>
         <p role="status">{busy ? 'İşlem sürüyor…' : message}</p>
       </form>
+      </details>
     </section>
     <section className="panel">
       <PanelHeading title="Temel filtre sonuçları" actions={<button type="button" className="button secondary small" disabled={busy}
