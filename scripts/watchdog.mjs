@@ -170,7 +170,7 @@ function run(command, args, cwd, timeout = 900000, extraEnv = {}) {
     const actual = npm ? [npmJs, ...args] : args
     if (npm && !existsSync(npmJs)) return fail(Error('Node kurulumunda npm-cli.js bulunamadı.'))
     const job = spawn(executable, actual, { cwd, stdio: 'inherit', windowsHide: true,
-      env: { ...process.env, GIT_TERMINAL_PROMPT: '0' } })
+      env: { ...process.env, ...extraEnv, GIT_TERMINAL_PROMPT: '0' } })
     const timer = setTimeout(() => { job.kill(); fail(Error('Kurulum veya test zaman aşımı.')) }, timeout)
     job.once('error', error => { clearTimeout(timer); fail(error) })
     job.once('exit', code => { clearTimeout(timer); code === 0 ? ok() : fail(Error(command + ' başarısız (' + code + ')')) })
