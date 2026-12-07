@@ -185,6 +185,7 @@ export function UsTechnicalScan() {
                         {row.rangeArchive.observedAt && ' · Arşiv gözlemi ' + time.format(new Date(row.rangeArchive.observedAt))}</span> :
                         row.rangeArchive && <span>52 hafta · {rangeStatus[row.rangeArchive.status]}</span>}</td>
                   <td>{decision.reason}<span>{regimes[row.regime]} · Hacim {decision.volumeRatio === null ? '—' : ratio.format(decision.volumeRatio) + '×'}</span>
+                    {decision.marketContextPreview && <span>Piyasa bağlamı (gölge mod) {decision.marketContextPreview.score ?? '—'}/±100 · {({ RISK_ON: 'Alım lehine', RISK_OFF: 'Riskli', MIXED: 'Karışık', INSUFFICIENT: 'Yetersiz veri' })[decision.marketContextPreview.state]}</span>}
                     {row.sectorContext && <span>Sektör göstergesi {row.sectorContext.proxy} {percent(row.sectorContext.changePercent)}
                       {row.sectorContext.relativePoints !== null && ' · Hisse farkı ' + ratio.format(row.sectorContext.relativePoints) + ' yüzde puan'}</span>}</td>
                 </tr>
