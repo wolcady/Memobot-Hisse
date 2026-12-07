@@ -80,3 +80,12 @@ test('ABD Karar V2 geç veya geçersiz gözlemleri ve sayısal verileri reddeder
   }
   assert.equal(decideUsScan(input).direction, 'AL')
 })
+
+ test('Combined shadow score is normalized and cannot override a risk veto', () => {
+  const result = decideUsScan(input)
+  assert.equal(result.combinedPreview?.score, 85)
+  assert.equal(result.combinedPreview?.normalizedTechnical, 100)
+  assert.equal(decideUsScan({ ...input, fundamentalScore: 100, regime: 'RİSKLİ' }).direction, 'BEKLE')
+  assert.equal(decideUsScan({ ...input, fundamentalScore: NaN }).combinedPreview, undefined)
+  assert.equal(decideUsScan({ ...input, fundamentalScore: 101 }).combinedPreview, undefined)
+})
