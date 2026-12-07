@@ -11,7 +11,7 @@ type ResearchRequest =
 export class UsResearchError extends Error {}
 
 export function researchPython() {
-  return resolve('runtime', 'us-research-venv', process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python')
+  return process.env.MEMOBOT_US_RESEARCH_PYTHON?.trim() || resolve('runtime', 'us-research-venv', process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python')
 }
 
 export function researchAvailable() {
