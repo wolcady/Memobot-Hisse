@@ -476,6 +476,7 @@ export interface UsScanDecision {
   breakdown: { setup: number; statistics: number; levels: number; market: number; liquidity: number }
   statisticsStatus: 'UNAPPROVED'
   fundamentalScore: number | null
+  combinedPreview?: { version: string; score: number; normalizedTechnical: number; fundamentalWeight: number; status: 'SHADOW' }
   volumeRatio: number | null
   plan: (UsTechnicalSignal & { rewardRisk: number; targetSource: 'STRATEGY' | 'LEVEL' | 'RISK_MULTIPLE' }) | null
   episode?: { since: string; state: 'FIRST' | 'CONTINUES' | 'REENTRY'; id: string }
