@@ -1,0 +1,22 @@
+/* Only the overview additions: retain existing panel, card and theme tokens. */
+.overview-kpi-markets{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.overview-kpi-markets>div{display:flex;flex-direction:column;min-width:0;gap:5px}
+.overview-kpi-markets>div+div{border-inline-start:1px solid var(--line, #80808030);padding-inline-start:10px}
+.overview-kpi-markets .kpi-value{font-size:clamp(16px,2vw,24px);overflow-wrap:anywhere}
+.overview-kpi-markets small{white-space:normal;overflow-wrap:anywhere}
+.overview-market-tabs{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line,#80808030)}
+.overview-market-tabs button{font:inherit;cursor:pointer;border:1px solid var(--line,#80808050);border-radius:8px;padding:6px 16px;color:inherit;background:transparent}
+.overview-market-tabs button[aria-pressed=true]{background:var(--surface-2,#80808018);border-color:currentColor;font-weight:600}
+.overview-market-note{padding:10px 14px;margin:0;overflow-wrap:anywhere}
+.overview-market-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+.overview-market-grid>div{min-width:0;padding:10px;border:1px solid var(--line,#80808030);border-radius:8px;display:flex;flex-direction:column;gap:5px}
+.overview-market-grid strong,.overview-market-grid span{overflow-wrap:anywhere}
+.overview-market-panel-body{padding:14px;min-width:0}
+.overview-market-panel-body h3{margin:12px 0 8px;font-size:inherit}
+.overview-market-panel-body details{margin-top:10px}
+.overview-market-table{overflow-x:auto}
+.overview-market-table table{min-width:480px}
+.overview-market-list{display:grid;gap:8px;padding:0;list-style:none}
+.overview-market-list li{overflow-wrap:anywhere}
+.overview-market-list a{word-break:break-word}
+@media(max-width:480px){.overview-kpi-markets{gap:6px}.overview-kpi-markets>div+div{padding-inline-start:6px}.overview-kpi-markets .kpi-value{font-size:16px}.overview-market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.overview-market-tabs button{flex:1}.overview-market-panel-body{padding:10px}}
