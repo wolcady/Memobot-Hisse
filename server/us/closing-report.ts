@@ -1,7 +1,9 @@
 import type { UsScanReport, UsForwardView, UsPaperOrder, UsUniverseRankingView } from '../../shared/us-market.ts'
 
+import type { UsModelState } from './model-portfolio.ts'
+
 export function buildUsClosingReport(day: string, ranking: UsUniverseRankingView, scans: UsScanReport[],
-  forward: UsForwardView, orders: UsPaperOrder[], modelPortfolio: unknown, generatedAt: string) {
+  forward: UsForwardView, orders: UsPaperOrder[], modelPortfolio: UsModelState | null, generatedAt: string) {
   const signals = scans.flatMap(scan => scan.results.flatMap(row => row.decision?.episode && row.decision.plan ?
     [{ symbol: row.symbol, episode: row.decision.episode.id, at: scan.publishedAt ?? scan.at,
       direction: row.decision.direction, strategy: row.decision.plan.strategy, plan: row.decision.plan,
