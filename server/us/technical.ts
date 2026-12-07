@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { usTechnicalStrategies } from '../../shared/us-market.ts'
-import type { UsAsset, UsScanReport, UsScanSettings, UsTechnicalSignal, UsTechnicalStrategy } from '../../shared/us-market.ts'
+import type { UsAsset, UsScanReport, UsScanSettings, UsTechnicalSignal, UsTechnicalStrategy, UsScanPerformance } from '../../shared/us-market.ts'
 import type { BorsapyWorker } from '../bist/borsapy.ts'
 import { alphaV2EvidenceVersion, evaluateAlphaV2Batch } from '../strategy/alpha-trend-v2.ts'
 import { emaV2EvidenceVersion, evaluateEmaV2Batch } from '../strategy/ema-v2.ts'
@@ -161,7 +161,7 @@ export function createUsTechnicalHistoryCache() {
   const entries = new Map<string, { day: string; expires: number; rows: AlpacaBar[] }>()
   return {
     async load(client: Pick<ReturnType<typeof alpacaPaperClient>, 'intraday'>, symbols: readonly string[],
-      feed: UsScanSettings['feed'], start: string, day: string, cutoff: number, signal: AbortSignal) {
+      feed: UsScanSettings['feed'], start: string, day: string, cutoff: number, signal: AbortSignal, metrics?: UsScanPerformance) {
       const result = new Map<string, AlpacaBar[]>()
       const missing: string[] = []
       const now = Date.now()
@@ -171,11 +171,14 @@ export function createUsTechnicalHistoryCache() {
         if (entry) result.set(symbol, entry.rows)
         else missing.push(symbol)
       }
+      if (metrics) { metrics.cacheMisses += missing.length; metrics.cacheHits += symbols.length - missing.length }
       const through = new Date(cutoff).toISOString()
       for (let offset = 0; offset < missing.length; offset += 12) {
         signal.throwIfAborted()
         const group = missing.slice(offset, offset + 12)
+        if (metrics) metrics.intradayBatches++
         const loaded = await client.intraday(group, feed, start, through)
+        if (metrics) for (const rows of loaded.values()) metrics.returnedBars += rows.length
         signal.throwIfAborted()
         for (const symbol of group) {
           const rows = loaded.get(symbol) ?? []
@@ -191,7 +194,9 @@ export function createUsTechnicalHistoryCache() {
       for (let offset = 0; offset < cached.length; offset += 24) {
         signal.throwIfAborted()
         const group = cached.slice(offset, offset + 24)
+        if (metrics) metrics.intradayBatches++
         const fresh = await client.intraday(group, feed, day, through)
+        if (metrics) for (const rows of fresh.values()) metrics.returnedBars += rows.length
         signal.throwIfAborted()
         for (const symbol of group) result.set(symbol, [...(result.get(symbol) ?? []),
           ...(fresh.get(symbol) ?? []).filter(row => Number.isFinite(Date.parse(row.t)) && marketDate.format(Date.parse(row.t)) === day)])
@@ -218,7 +223,7 @@ export function rankUsPreview(rows: readonly AlpacaBar[], cutoff: number) {
 
 export async function prioritizeUsCandidates(input: {
   client: Pick<ReturnType<typeof alpacaPaperClient>, 'intraday'>
-  candidates: UsAsset[]; feed: UsScanSettings['feed']; now: number; limit: number; signal: AbortSignal; priority?: ReadonlySet<string>
+  candidates: UsAsset[]; feed: UsScanSettings['feed']; now: number; limit: number; signal: AbortSignal; priority?: ReadonlySet<string>; metrics?: UsScanPerformance
 }) {
   const { client, candidates, feed, now, limit, signal } = input
   if (candidates.length <= limit) return candidates
@@ -228,7 +233,9 @@ export async function prioritizeUsCandidates(input: {
   for (let offset = 0; offset < candidates.length; offset += 48) {
     signal.throwIfAborted()
     const group = candidates.slice(offset, offset + 48)
+    if (input.metrics) input.metrics.intradayBatches++
     const bars = await client.intraday(group.map(asset => asset.symbol), feed, day, new Date(cutoff).toISOString())
+    if (input.metrics) for (const rows of bars.values()) input.metrics.returnedBars += rows.length
     for (const asset of group) {
       const score = rankUsPreview(bars.get(asset.symbol) ?? [], cutoff)
       if (score !== null) scores.set(asset.symbol, score)
@@ -256,6 +263,7 @@ export async function runUsTechnicalScan(input: {
   now: number
   signal: AbortSignal
   historyCache?: ReturnType<typeof createUsTechnicalHistoryCache>
+  metrics?: UsScanPerformance
 }) {
   const { candidates, client, worker, settings, policyVersion, fundamentalScores, fundamentalsSic, eligible, now, signal } = input
   const at = new Date(now).toISOString()
@@ -263,9 +271,10 @@ export async function runUsTechnicalScan(input: {
   const start = marketDate.format(now - 25 * dayMs)
   const end = marketDate.format(now)
   const exchanges = [...new Set(candidates.map(asset => asset.exchange))]
+  if (input.metrics) input.metrics.calendarCalls += exchanges.length
   const schedules = new Map(await Promise.all(exchanges.map(async exchange => [exchange, await client.calendar(exchange, start, end)] as const)))
   const symbols = [...new Set([...candidates.map(asset => asset.symbol), 'SPY', 'QQQ'])]
-  const bars = input.historyCache ? await input.historyCache.load(client, symbols, settings.feed, start, end, cutoff, signal) :
+  const bars = input.historyCache ? await input.historyCache.load(client, symbols, settings.feed, start, end, cutoff, signal, input.metrics) :
     await client.intraday(symbols, settings.feed, start, new Date(cutoff).toISOString())
   signal.throwIfAborted()
   const receivedAt = new Date(Math.max(now, Date.now())).toISOString()
@@ -277,10 +286,13 @@ export async function runUsTechnicalScan(input: {
   const todaySchedule = benchmarkSchedule.filter(session => session.date === end)
   const pulseTask = todaySchedule.length && marketBarEnd && marketBar !== undefined &&
     todaySchedule.some(session => marketBar >= Date.parse(session.core_start))
-    ? client.intraday(pulseSymbols, settings.feed, end, new Date(cutoff).toISOString()).then(rows => {
+    ? (async () => {
+      if (input.metrics) input.metrics.intradayBatches++
+      const rows = await client.intraday(pulseSymbols, settings.feed, end, new Date(cutoff).toISOString())
+      if (input.metrics) for (const values of rows.values()) input.metrics.returnedBars += values.length
       const pulseReceivedAt = new Date(Math.max(now, Date.now())).toISOString()
       return new Map(pulseSymbols.map(symbol => [symbol, regularUsFrames(rows.get(symbol) ?? [], todaySchedule, cutoff, pulseReceivedAt)['15m'].bars] as const))
-    }).catch(() => new Map<string, Bar[]>()) : Promise.resolve(new Map<string, Bar[]>())
+    })().catch(() => new Map<string, Bar[]>()) : Promise.resolve(new Map<string, Bar[]>())
   const benchmarks = ['SPY', 'QQQ'].map(symbol => regularUsFrames(bars.get(symbol) ?? [], benchmarkSchedule, cutoff, receivedAt))
   const benchmarkData = benchmarks.map((frames, index) => benchmarkEvidence(index === 0 ? 'SPY' : 'QQQ', frames))
   const regime = marketRegime(benchmarkData)
