@@ -33,7 +33,7 @@ writeFileSync(lock, String(process.pid))
 closeSync(lock)
 process.on('exit', () => { try { rmSync(lockPath) } catch {} })
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', timeout: 20000,
-  env: { ...process.env, ...extraEnv, GIT_TERMINAL_PROMPT: '0' }, stdio: ['ignore', 'pipe', 'pipe'] }).trim()
+  env: { ...process.env, GIT_TERMINAL_PROMPT: '0' }, stdio: ['ignore', 'pipe', 'pipe'] }).trim()
 const sha = value => typeof value === 'string' && /^[0-9a-f]{40}$/.test(value)
 const origin = git('remote', 'get-url', 'origin')
 if (!/^(https:\/\/github\.com\/|git@github\.com:)wolcady\/memobot-hisse(?:\.git)?$/i.test(origin)) throw Error('Beklenmeyen GitHub origin.')
