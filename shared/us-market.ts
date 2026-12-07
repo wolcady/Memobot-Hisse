@@ -22,6 +22,8 @@ export interface UsForwardRecord {
   strategy: UsTechnicalStrategy
   strategyVersion: string
   score: number
+  combinedPreview?: UsScanDecision['combinedPreview']
+  marketContextPreview?: UsScanDecision['marketContextPreview']
   entry: number
   stop: number
   target: number
@@ -40,7 +42,12 @@ export interface UsForwardView {
   totals: { pending: number; timely: number; late: number; insufficient: number; noTrigger: number }
   cohorts: (UsForwardCohort & { id: string; sample: number; sessions: number; winPercent: number; meanNetR: number; conservativeStops: number })[]
   records: UsForwardRecord[]
+  shadowComparison?: { cohort: UsForwardCohort; combinedVersion: string; sample: number; sessions: number;
+    technicalHigh: UsShadowGroup; technicalLow: UsShadowGroup; combinedHigh: UsShadowGroup; combinedLow: UsShadowGroup;
+    marketOn: UsShadowGroup; marketOff: UsShadowGroup; marketMixed: UsShadowGroup }[]
 }
+
+export interface UsShadowGroup { sample: number; winPercent: number | null; meanNetR: number | null }
 
 export interface UsForwardCohort {
   strategy: UsTechnicalStrategy
