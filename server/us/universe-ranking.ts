@@ -1,7 +1,7 @@
 import type { UsAsset, UsDailyBar, UsStockFeed } from '../../shared/us-market.ts'
-import { closedDailyBars, type alpacaPaperClient } from './alpaca.ts'
+import { closedDailyBars, validStockBar, type AlpacaBar, type alpacaPaperClient } from './alpaca.ts'
 
-export const usUniverseRankVersion = 'us-universe-daily-pilot-2'
+export const usUniverseRankVersion = 'us-universe-daily-pilot-3'
 const dayMs = 86_400_000
 const marketDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/New_York', dateStyle: 'short' })
 const average = (values: readonly number[]) => values.reduce((sum, value) => sum + value, 0) / values.length
@@ -22,6 +22,10 @@ export interface UsUniverseRank {
   low52: number | null
   distanceFromHigh52: number | null
   distanceFromLow52: number | null
+  dailyScore?: number
+  openingReturn?: number
+  openingRelativeReturn?: number
+  openingBarEnd?: string
   range52Score: number
   range52State: 'BREAKOUT' | 'NEAR_HIGH' | 'RECOVERY' | 'NEAR_LOW' | 'MID_RANGE' | 'EXTENDED' | 'INSUFFICIENT'
 }
@@ -89,11 +93,26 @@ export function rankUsDaily(symbol: string, bars: readonly UsDailyBar[], expecte
   return { symbol, score, close: last.close, asOf: last.at, above50, above200, dollarVolume, return20, volatility20, drawdown52, high52, low52, distanceFromHigh52, distanceFromLow52, range52Score, range52State }
 }
 
+// Opening overlay uses exactly the first completed regular-session candle, never a partial daily candle.
+export function applyUsOpeningRank(rank: UsUniverseRank, rows: readonly AlpacaBar[], open: number, benchmarkReturn: number): UsUniverseRank | null {
+  const matching = rows.filter(row => Date.parse(row.t) === open)
+  if (matching.length !== 1 || !validStockBar(matching[0]) || !Number.isFinite(benchmarkReturn)) return null
+  const bar = matching[0]
+  if (bar.v <= 0) return null
+  const openingReturn = bar.c / rank.close - 1
+  const relative = openingReturn - benchmarkReturn
+  const openingScore = 50 * clamp(0.5 + relative / 0.06) + 30 * clamp(0.5 + (bar.c / bar.o - 1) / 0.04) +
+    20 * clamp((Math.log10(bar.c * bar.v) - 4) / 3)
+  return { ...rank, dailyScore: rank.score, score: Math.round(rank.score * 0.8 + openingScore * 0.2),
+    openingReturn, openingRelativeReturn: relative, openingBarEnd: new Date(open + 900_000).toISOString() }
+}
+
 export async function buildUsUniverseRanking(input: {
-  client: Pick<ReturnType<typeof alpacaPaperClient>, 'dailyBatch' | 'calendar'>
+  client: Pick<ReturnType<typeof alpacaPaperClient>, 'dailyBatch' | 'calendar' | 'intraday'>
   candidates: readonly UsAsset[]
   feed: UsStockFeed
   now: number
+  phase?: 'open' | 'close'
   signal: AbortSignal
   onProgress?: (processed: number, total: number) => void
 }) {
@@ -112,12 +131,25 @@ export async function buildUsUniverseRanking(input: {
   const benchmark = closedDailyBars(benchmarkRows.get('SPY') ?? [], benchmarkSessions, cutoff)
   const reference = rankUsDaily('SPY', benchmark.bars, benchmarkDay, 0)
   if (!reference || benchmark.missingSessions !== 0) throw new Error('Günlük SPY kıyas verisi eksik.')
+  const opening = input.phase === 'open' ? benchmarkSessions.find(session => session.date === day) : undefined
+  const openingAt = opening ? Date.parse(opening.core_start) : null
+  let benchmarkOpeningReturn = 0
+  if (input.phase === 'open') {
+    if (openingAt === null || now - (feed === 'sip' ? 900_000 : 0) - 30_000 < openingAt + 900_000) throw new Error('Açılış mumu henüz tamamlanmadı.')
+    const rows = await client.intraday(['SPY'], feed, new Date(openingAt).toISOString(), new Date(openingAt + 900_000).toISOString())
+    const openingRank = applyUsOpeningRank(reference, rows.get('SPY') ?? [], openingAt, 0)
+    if (!openingRank || openingRank.openingReturn === undefined) throw new Error('SPY açılış mumu eksik.')
+    benchmarkOpeningReturn = openingRank.openingReturn
+  }
   const ranked: UsUniverseRank[] = []
   const unavailable: string[] = []
   for (let offset = 0; offset < candidates.length; offset += 32) {
     signal.throwIfAborted()
     const batch = candidates.slice(offset, offset + 32)
     const rows = await client.dailyBatch(batch.map(asset => asset.symbol), feed, start, end)
+    signal.throwIfAborted()
+    const openingRows = openingAt === null ? null : await client.intraday(batch.map(asset => asset.symbol), feed,
+      new Date(openingAt).toISOString(), new Date(openingAt + 900_000).toISOString())
     signal.throwIfAborted()
     for (const asset of batch) {
       const sessions = schedules.get(asset.exchange) ?? []
@@ -129,7 +161,8 @@ export async function buildUsUniverseRanking(input: {
       const known = new Set(daily.bars.map(bar => marketDate.format(Date.parse(bar.at))))
       const result = expected === benchmarkDay && tail.length >= 240 && tail.every(session => known.has(session.date))
         ? rankUsDaily(asset.symbol, daily.bars, expected, reference.return20) : null
-      if (result) ranked.push(result)
+      const openingResult = result && openingAt !== null ? applyUsOpeningRank(result, openingRows?.get(asset.symbol) ?? [], openingAt, benchmarkOpeningReturn) : result
+      if (openingResult) ranked.push(openingResult)
       else unavailable.push(asset.symbol)
     }
     input.onProgress?.(Math.min(offset + batch.length, candidates.length), candidates.length)
