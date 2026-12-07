@@ -447,10 +447,27 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     const timestamps = new Map(database().prepare('SELECT symbol, scanned_at FROM us_scan_cursor').all()
       .map(row => [String(row.symbol), String(row.scanned_at)]))
     const eligible = new Map(decisions.filter(row => row.state === 'PASS').map(row => [row.symbol, row.score]))
-    const candidates = catalog().assets.filter(asset => eligible.has(asset.symbol)).sort((left, right) =>
+    const activeSymbol = paper.active()?.symbol
+    const priority = new Set<string>()
+    if (activeSymbol && eligible.has(activeSymbol)) priority.add(activeSymbol)
+    const recentReports = database().prepare('SELECT value FROM us_scan_reports ORDER BY at DESC LIMIT 4').all()
+    const seenRecent = new Set<string>()
+    for (const entry of recentReports) {
+      const report = JSON.parse(String(entry.value)) as UsScanReport
+      if (report.policyVersion !== policy.version || report.settings.feed !== settings.feed || now - Date.parse(report.at) > 60 * 60_000) continue
+      for (const row of report.results) {
+        if (seenRecent.has(row.symbol)) continue
+        seenRecent.add(row.symbol)
+        if (eligible.has(row.symbol) && !row.reason && row.decision?.episode && row.decision.plan && row.decision.direction !== 'BEKLE') priority.add(row.symbol)
+      }
+    }
+    const ordered = catalog().assets.filter(asset => eligible.has(asset.symbol)).sort((left, right) =>
       (timestamps.get(left.symbol) ?? '').localeCompare(timestamps.get(right.symbol) ?? '') ||
       (eligible.get(right.symbol) ?? 0) - (eligible.get(left.symbol) ?? 0) || left.symbol.localeCompare(right.symbol))
-      .slice(0, Math.min(96, settings.maxSymbols * 4))
+    const cap = Math.min(96, settings.maxSymbols * 4)
+    const prioritized = [...priority].flatMap(symbol => ordered.find(asset => asset.symbol === symbol) ?? []).slice(0, Math.max(1, Math.floor(settings.maxSymbols / 4)))
+    const selectedKeys = new Set(prioritized.map(asset => asset.symbol))
+    const candidates = [...prioritized, ...ordered.filter(asset => !selectedKeys.has(asset.symbol))].slice(0, cap)
     const knownDisclosures = new Map(candidates.flatMap(asset => {
       const cik = fundamentals.get(asset.symbol)?.cik
       return cik ? [[asset.symbol, disclosures.view(cik, now)] as const] : []
@@ -458,7 +475,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     const abort = new AbortController()
     scanController = abort
     scanError = null
-    scanTask = prioritizeUsCandidates({ client: provider, candidates, feed: settings.feed, now, limit: settings.maxSymbols, signal: abort.signal })
+    scanTask = prioritizeUsCandidates({ client: provider, candidates, feed: settings.feed, now, limit: settings.maxSymbols, signal: abort.signal, priority: selectedKeys })
       .catch(error => { if (abort.signal.aborted) throw error; return candidates.slice(0, settings.maxSymbols) })
       .then(selected => runUsTechnicalScan({
       client: provider, worker, settings, candidates: selected, policyVersion: policy.version, fundamentalScores: eligible,
