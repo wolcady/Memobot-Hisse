@@ -1,3 +1,4 @@
+import { serveWatchdog, supervisorSecret, watchdogEvent } from './watchdog.ts'
 import { cache } from './research/storage.ts'
 import { startResearch } from './research/runtime.ts'
 import { serveResearch } from './research/http.ts'
@@ -108,6 +109,7 @@ const closingReports = startClosingReports({ research: day => research.report(da
   bistModel: day => ({ view: modelPortfolio.view(), mark: modelPortfolio.dailyMark(day) }),
 })
 const server = createServer(async (request, response) => {
+  if (await serveWatchdog(request, response, usMarket.updateSafe)) return
   if (await serveResearch(request,response,research) || await connections.serve(request, response) ||
     await usMarket.serve(request, response) || await strategyReplay.serve(request, response) ||
     await servePortfolio(request, response, portfolio)) return
@@ -161,12 +163,33 @@ const server = createServer(async (request, response) => {
 })
 
 server.listen(port, host, () => console.log(`Memobot Hisse · ${port}`))
-const stop = () => server.close(() => {
+let shuttingDown = false
+const stop = () => {
+  if (shuttingDown) return
+  shuttingDown = true
+  clearInterval(watchdogNotices)
+  server.close(() => {
   modelPortfolio.stop()
   void research.stop().then(()=>closingReports.stop()).finally(() => Promise.all([
     dailyAnalysis.stop().finally(() => monitor.stop()), brokerMail.stop(), runtime.stop(), news.stop(), bulletins.stop(),
     strategy.stop(), fundamental.stop(), decisions.stop(), backtests.stop(), portfolio.stop(), intradayPilot.stop(), usMarket.close(), strategyReplay.close(),
-  ]))
+  ])).finally(() => process.exit(0))
+  })
+  server.closeIdleConnections()
+}
+let lastWatchdogEvent: string | undefined
+const watchdogNotices = setInterval(() => {
+  const event = watchdogEvent()
+  if (event && event.id !== lastWatchdogEvent && process.env.MEMOBOT_WATCHDOG_SECRET && telegram.target()) {
+    lastWatchdogEvent = event.id
+    void telegram.notify?.(event.message, AbortSignal.timeout(30000))
+  }
+}, 15000)
+watchdogNotices.unref()
+process.on('message', (message: unknown) => {
+  const data = message as { type?: string; secret?: string } | null
+  if (data?.type === 'watchdog-stop' && supervisorSecret(data.secret)) stop()
 })
+process.once('disconnect', () => { if (process.env.MEMOBOT_WATCHDOG_SECRET) stop() })
 process.once('SIGINT', stop)
 process.once('SIGTERM', stop)
