@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import type { Bar } from '../strategy/data.ts'
-import { sessionPulse, usMarketPulse, usSectorProxy, sectorParticipation, sectorEtfs } from './market-pulse.ts'
+import { sessionPulse, usMarketPulse, usSectorProxy, sectorParticipation, sectorEtfs, usMarketContextPreview } from './market-pulse.ts'
 
 const first = '2026-12-04T14:45:00.000Z'
 const second = '2026-12-04T15:00:00.000Z'
@@ -38,4 +38,14 @@ test('sector participation remains diagnostic and rejects insufficient coverage'
   const full = usMarketPulse(new Map(sectorEtfs.map(symbol => [symbol, [bar, following]])), second)
   assert.equal(sectorParticipation(full).state, 'POSITIVE')
   assert.equal(sectorParticipation(full).netBreadthPercent, 100)
+})
+
+test('market context shadow score requires aligned observations and never substitutes missing data', () => {
+  const pulse = usMarketPulse(new Map([...sectorEtfs, 'IWM'].map(symbol => [symbol, [bar, following]])), second)
+  const input = { regime: 'ALIM_LEHİNE' as const, pulse, marketBarEnd: second, sectorChange: 2, relativePoints: 1 }
+  assert.equal(usMarketContextPreview(input).score, 100)
+  assert.equal(usMarketContextPreview(input).state, 'RISK_ON')
+  assert.equal(usMarketContextPreview({ ...input, relativePoints: null }).state, 'INSUFFICIENT')
+  assert.equal(usMarketContextPreview({ ...input, marketBarEnd: first }).score, null)
+  assert.equal(usMarketContextPreview({ ...input, regime: 'VERİ_EKSİK' }).score, null)
 })
