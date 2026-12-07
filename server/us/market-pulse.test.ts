@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import type { Bar } from '../strategy/data.ts'
-import { sessionPulse, usMarketPulse, usSectorProxy } from './market-pulse.ts'
+import { sessionPulse, usMarketPulse, usSectorProxy, sectorParticipation, sectorEtfs } from './market-pulse.ts'
 
 const first = '2026-12-04T14:45:00.000Z'
 const second = '2026-12-04T15:00:00.000Z'
@@ -29,4 +29,13 @@ test('sector pulse rejects duplicate slots and preserves missing volume', () => 
   assert.equal(missingVolume.changePercent, sessionPulse([bar, following], second).changePercent)
   assert.equal(missingVolume.volume, null)
   assert.equal(missingVolume.dollarVolume, null)
+})
+
+test('sector participation remains diagnostic and rejects insufficient coverage', () => {
+  const sparse = usMarketPulse(new Map([['XLK', [bar, following]]]), second)
+  assert.equal(sectorParticipation(sparse).state, 'INSUFFICIENT')
+  assert.equal(sectorParticipation(sparse).netBreadthPercent, null)
+  const full = usMarketPulse(new Map(sectorEtfs.map(symbol => [symbol, [bar, following]])), second)
+  assert.equal(sectorParticipation(full).state, 'POSITIVE')
+  assert.equal(sectorParticipation(full).netBreadthPercent, 100)
 })
