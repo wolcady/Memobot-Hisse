@@ -19,6 +19,7 @@ export function UsFundamentalFilters() {
   const [query, setQuery] = useState('')
   const [page, setPage] = useState(0)
   const [busy, setBusy] = useState(true)
+  const [expanded, setExpanded] = useState<string | null>(null)
   const [message, setMessage] = useState('')
 
   function update(next: UsFundamentalScreen) {
@@ -40,7 +41,21 @@ export function UsFundamentalFilters() {
     return () => { active = false }
   }, [])
 
-  async function save(action?: 'fundamentalPolicy' | 'disableFundamentalPolicy') {
+  useEffect(() => {
+    if (!screen?.progress?.autoUpdates || busy) return
+    let active = true
+    let pending = false
+    const timer = setInterval(() => {
+      if (pending) return
+      pending = true
+      void usMarketRequest<UsFundamentalScreen>(undefined, undefined, 'screen')
+        .then(next => { if (active) setScreen(next) })
+        .catch(() => {}).finally(() => { pending = false })
+    }, 30_000)
+    return () => { active = false; clearInterval(timer) }
+  }, [screen?.progress?.autoUpdates, busy])
+
+  async function save(action?: 'fundamentalPolicy' | 'disableFundamentalPolicy' | 'resetFundamentalPolicy') {
     setBusy(true)
     setMessage('')
     try {
@@ -55,7 +70,7 @@ export function UsFundamentalFilters() {
       }
       const next = await usMarketRequest<UsFundamentalScreen>(action, action === 'fundamentalPolicy' ? { policy } : undefined, 'screen')
       update(next)
-      if (action) setMessage(action === 'fundamentalPolicy' ? 'Sektör filtreleri kaydedildi.' : 'Etkin temel filtre kaldırıldı.')
+      if (action) setMessage(action === 'fundamentalPolicy' ? 'Sektör filtreleri kaydedildi.' : action === 'resetFundamentalPolicy' ? 'Otomatik profiller yeniden etkinleştirildi.' : 'Etkin temel filtre kaldırıldı.')
     } catch (error) { setMessage(error instanceof Error ? error.message : 'Temel filtre kaydedilemedi.') }
     finally { setBusy(false) }
   }
@@ -73,6 +88,13 @@ export function UsFundamentalFilters() {
     <section className="panel">
       <PanelHeading title="Sektör profilleri" description={screen?.policy ? 'Etkin sürüm · ' + screen.policy.version : 'Etkin filtre profili bekleniyor.'} />
       <div className="settings-body"><p>Hazır sektör profilleri otomatik uygulanır. SEC iletişim adresi kaydedildiğinde eksik finansallar otomatik yüklenir.</p><Link className="button secondary small" to="/abd-piyasasi">Finansal veri yükleme durumunu aç</Link></div>
+      {screen?.progress && <div className="settings-body">
+        <p>Finansal kapsam: {screen.progress.stored} / {screen.progress.eligible} · Kapsam dışı araç: {screen.progress.excluded}</p>
+        <progress max={Math.max(1, screen.progress.eligible)} value={screen.progress.stored} aria-label="Finansal veri kapsamı" />
+        <p>{!screen.progress.secConfigured ? 'SEC iletişim adresi gerekli.' : screen.progress.autoUpdates ? 'Otomatik finansal güncelleme açık.' : 'Otomatik güncelleme kapalı.'}</p>
+        {screen.progress.batch && <p role="status">SEC: {screen.progress.batch.processed} / {screen.progress.batch.total} · {screen.progress.batch.stored} kayıt · {screen.progress.batch.unavailable} sonuçsuz · {screen.progress.batch.message ?? screen.progress.batch.state}</p>}
+        <button type="button" className="button secondary small" disabled={busy} onClick={() => void save('resetFundamentalPolicy')}>Otomatik profilleri geri yükle</button>
+      </div>}
       <details className="settings-schedule"><summary>Gelişmiş sektör ayarları</summary>
       <form className="settings-body" onSubmit={event => { event.preventDefault(); void save('fundamentalPolicy') }}>
         <p>Profiller SEC SIC kodunun ilk iki hanesine göre uygulanır. Profil veya eleme verisi eksikse hisse incelemeye kalır.</p>
@@ -127,12 +149,25 @@ export function UsFundamentalFilters() {
               onClick={() => { setFilter(state); setPage(0) }}>{states[state]} · {screen?.counts[state] ?? 0}</button>)}
         </div>
         <Field label="Sembol"><input type="search" value={query} onChange={event => { setQuery(event.target.value); setPage(0) }} /></Field>
+        {expanded && (() => {
+          const row = screen?.decisions.find(item => item.symbol === expanded)
+          if (!row?.metrics) return null
+          return <section className="settings-body">
+            <PanelHeading title={row.symbol + ' · Finansal göstergeler'} />
+            <p>Finansal dönem: {row.fiscalEnd ?? '—'} · Gözlem: {row.observedAt ?? '—'}</p>
+            <table className="fundamental-table"><tbody>{metrics.map(metric => <tr key={metric}>
+              <th scope="row">{usFundamentalMetrics[metric]}</th><td>{row.metrics?.[metric] == null ? 'Ölçülemedi' :
+                ['currentRatio', 'cashRatio', 'assetTurnover', 'cashConversion', 'interestCoverage'].includes(metric) ?
+                  row.metrics[metric]!.toFixed(2) + '×' : '%' + (row.metrics[metric]! * 100).toFixed(2)}</td>
+            </tr>)}</tbody></table>
+          </section>
+        })()}
         {rows.length ? <>
           <div className="fundamental-table-wrap"><table className="fundamental-table">
-            <thead><tr><th scope="col">Sembol</th><th scope="col">SIC</th><th scope="col">Karar</th><th scope="col">Puan</th><th scope="col">Gerekçe</th></tr></thead>
+            <thead><tr><th scope="col">Sembol</th><th scope="col">SIC</th><th scope="col">Karar</th><th scope="col">Puan</th><th scope="col">Kapsam / dönem</th><th scope="col">Gerekçe</th></tr></thead>
             <tbody>{rows.slice(page * pageSize, (page + 1) * pageSize).map(row => <tr key={row.symbol}>
               <td>{row.symbol}</td><td>{row.sic ?? '—'}</td><td><Badge tone={row.state === 'PASS' ? 'teal' : 'muted'}>{states[row.state]}</Badge></td>
-              <td>{row.score ?? '—'}</td><td>{row.reasons.join(' ')}</td>
+              <td>{row.score ?? '—'}</td><td>{row.coverage == null ? '—' : '%' + Math.round(row.coverage * 100)} · {row.fiscalEnd ?? '—'}</td><td>{row.reasons.join(' ')} {row.metrics && <button type="button" className="button secondary small" onClick={() => setExpanded(current => current === row.symbol ? null : row.symbol)}>20 gösterge</button>}</td>
             </tr>)}</tbody>
           </table></div>
           <div className="settings-connection-actions">
