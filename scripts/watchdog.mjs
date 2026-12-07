@@ -181,7 +181,10 @@ function inspect() {
   git('fetch', '--no-tags', 'origin', 'main')
   const target = git('rev-parse', 'FETCH_HEAD')
   state.checkedAt = new Date().toISOString()
-  if (target === head) { update = null; return }
+  if (target === head) { update = null; return 'Yerel sürüm GitHub main ile güncel.' }
+  let ahead = false
+  try { git('merge-base', '--is-ancestor', target, head); ahead = true } catch {}
+  if (ahead) { update = null; return 'Yerel sürüm GitHub main sürümünden ileride; güncelleme gerekmiyor.' }
   try { git('merge-base', '--is-ancestor', head, target) } catch { update = null; throw Error('main ile yerel geçmiş ayrışmış; otomatik güncelleme kapalı.') }
   if (!sha(target)) throw Error('Geçersiz sürüm.')
   update = { sha: target, base: head, notes: git('log', '--format=%s', '-20', head + '..' + target).split('\n').filter(Boolean) }
@@ -270,7 +273,7 @@ while (!stopping) {
     } else failures = 0
     if (Date.now() >= nextCheck) {
       nextCheck = Date.now() + 300000
-      try { inspect(); status(update ? 'AVAILABLE' : 'RUNNING') }
+      try { const detail = inspect(); status(update ? 'AVAILABLE' : 'RUNNING', detail ?? '') }
       catch { status('CHECK_ERROR', 'GitHub kontrolü başarısız veya geçmiş ayrışmış.') }
     }
     const approval = read(approvalPath)
