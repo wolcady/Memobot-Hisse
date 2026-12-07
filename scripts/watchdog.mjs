@@ -47,9 +47,9 @@ function status(phase, message = '') {
   write(statePath, state)
 }
 function event(message) { write(eventPath, { id: randomUUID(), message, at: new Date().toISOString() }) }
-async function health() {
+async function health(checkUpdate = false) {
   try {
-    const res = await fetch('http://127.0.0.1:' + port + '/api/watchdog/health', { headers: { 'x-memobot-supervisor': secret }, signal: AbortSignal.timeout(4000) })
+    const res = await fetch('http://127.0.0.1:' + port + '/api/watchdog/health', { headers: { 'x-memobot-supervisor': secret, 'x-memobot-check-update': checkUpdate ? '1' : '0' }, signal: AbortSignal.timeout(checkUpdate ? 30000 : 4000) })
     return res.ok ? await res.json() : null
   } catch { return null }
 }
@@ -137,7 +137,7 @@ async function apply(target) {
       throw Error('Python bağımlılık tanımı değişti; doğrulanmış yeni sanal ortam gerekli, çalışan sürüm korundu.')
     }
     if (!clean() || current() !== tx.base) throw Error('Yerel kod hazırlık sırasında değişti.')
-    const safe = await health()
+    const safe = await health(true)
     if (!safe?.ready || !safe?.updateSafe) throw Error('PAPER otomasyonunu kapat ve açık emir/pozisyonları kontrol et; güncelleme ertelendi.')
     status('INSTALLING', 'Bot güvenli kapatılıyor.')
     await stopChild()
