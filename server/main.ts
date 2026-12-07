@@ -84,6 +84,7 @@ const closingReports = startClosingReports({ research: day => research.report(da
   trades: monitor.journal.trades, manual: portfolio.records, portfolio: portfolio.view, signals: monitor.journal.signals,
   snapshot: monitor.journal.snapshot, candles: (symbols, day) => intradayPilot.reportCandles(symbols, day), mail: connections.gmailSettings,
   refreshNews: brokerMail.tick,
+  usClosing: usMarket.closingReport,
 })
 const strategy = startStrategyRuntime(env, runtime, borsapy, monitor.strategyVersion)
 const fundamental = startFundamentalRuntime(env)
