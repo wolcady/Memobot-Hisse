@@ -74,7 +74,7 @@ async function preparePython(source, initial = false) {
   for (const item of environments) {
     const manifest = join(source, item.manifest)
     if (!existsSync(manifest)) throw Error('Python gereksinim dosyası eksik: ' + item.manifest)
-    const hash = createHash('sha256').update(readFileSync(manifest)).digest('hex').slice(0, 24)
+    const hash = createHash('sha256').update('python312-v2\n').update(readFileSync(manifest)).digest('hex').slice(0, 24)
     const folder = join(dir, 'python-' + item.key.toLowerCase() + '-' + hash)
     const path = pythonExecutable(folder)
     const marker = join(folder, '.memobot-ready')
@@ -98,8 +98,10 @@ async function preparePython(source, initial = false) {
     if (!existsSync(marker) || !existsSync(path)) {
       // Virtual environments stay at their original absolute paths; never relocate them.
       rmSync(folder, { recursive: true, force: true })
-      const python = process.env.MEMOBOT_BOOTSTRAP_PYTHON?.trim() || (existsSync(legacy) ? legacy : 'py.exe')
-      await run(python, [...(python === 'py.exe' ? ['-3.12'] : []), '-m', 'venv', folder], source)
+      const python = process.env.MEMOBOT_BOOTSTRAP_PYTHON?.trim() || 'py.exe'
+      const prefix = python === 'py.exe' ? ['-3.12'] : []
+      await run(python, [...prefix, '-c', 'import sys; assert sys.version_info[:2] == (3, 12), "Python 3.12 required"'], source, 60000)
+      await run(python, [...prefix, '-m', 'venv', folder], source)
       await run(path, ['-m', 'pip', 'install', '--disable-pip-version-check', '-r', manifest], source)
       await run(path, ['-m', 'pip', 'check'], source)
       await run(path, ['-I', '-c', item.imports], source, 60000)
