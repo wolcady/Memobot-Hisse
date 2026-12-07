@@ -155,6 +155,53 @@ function technicalSignal(strategy: UsTechnicalStrategy, report: RuleEvaluation |
   }
 }
 
+// Cache only completed historical sessions; current-session bars are always fetched again.
+// A short TTL forces periodic split-adjusted history refresh and bounds stale corrections.
+export function createUsTechnicalHistoryCache() {
+  const entries = new Map<string, { day: string; expires: number; rows: AlpacaBar[] }>()
+  return {
+    async load(client: Pick<ReturnType<typeof alpacaPaperClient>, 'intraday'>, symbols: readonly string[],
+      feed: UsScanSettings['feed'], start: string, day: string, cutoff: number, signal: AbortSignal) {
+      const result = new Map<string, AlpacaBar[]>()
+      const missing: string[] = []
+      const now = Date.now()
+      for (const [key, value] of entries) if (value.day !== day || value.expires <= now) entries.delete(key)
+      for (const symbol of symbols) {
+        const entry = entries.get(feed + '/' + symbol)
+        if (entry) result.set(symbol, entry.rows)
+        else missing.push(symbol)
+      }
+      const through = new Date(cutoff).toISOString()
+      for (let offset = 0; offset < missing.length; offset += 12) {
+        signal.throwIfAborted()
+        const group = missing.slice(offset, offset + 12)
+        const loaded = await client.intraday(group, feed, start, through)
+        signal.throwIfAborted()
+        for (const symbol of group) {
+          const rows = loaded.get(symbol) ?? []
+          result.set(symbol, rows)
+          const historical = rows.filter(row => Number.isFinite(Date.parse(row.t)) && marketDate.format(Date.parse(row.t)) < day)
+          if (historical.length >= 200) {
+            entries.set(feed + '/' + symbol, { day, expires: now + 60 * 60_000, rows: historical })
+            if (entries.size > 256) entries.delete(entries.keys().next().value!)
+          }
+        }
+      }
+      const cached = symbols.filter(symbol => !missing.includes(symbol))
+      for (let offset = 0; offset < cached.length; offset += 24) {
+        signal.throwIfAborted()
+        const group = cached.slice(offset, offset + 24)
+        const fresh = await client.intraday(group, feed, day, through)
+        signal.throwIfAborted()
+        for (const symbol of group) result.set(symbol, [...(result.get(symbol) ?? []),
+          ...(fresh.get(symbol) ?? []).filter(row => Number.isFinite(Date.parse(row.t)) && marketDate.format(Date.parse(row.t)) === day)])
+      }
+      return result
+    },
+    clear() { entries.clear() },
+  }
+}
+
 export async function runUsTechnicalScan(input: {
   client: ReturnType<typeof alpacaPaperClient>
   worker: BorsapyWorker
@@ -166,6 +213,7 @@ export async function runUsTechnicalScan(input: {
   eligible: number
   now: number
   signal: AbortSignal
+  historyCache?: ReturnType<typeof createUsTechnicalHistoryCache>
 }) {
   const { candidates, client, worker, settings, policyVersion, fundamentalScores, fundamentalsSic, eligible, now, signal } = input
   const at = new Date(now).toISOString()
@@ -175,7 +223,8 @@ export async function runUsTechnicalScan(input: {
   const exchanges = [...new Set(candidates.map(asset => asset.exchange))]
   const schedules = new Map(await Promise.all(exchanges.map(async exchange => [exchange, await client.calendar(exchange, start, end)] as const)))
   const symbols = [...new Set([...candidates.map(asset => asset.symbol), 'SPY', 'QQQ'])]
-  const bars = await client.intraday(symbols, settings.feed, start, new Date(cutoff).toISOString())
+  const bars = input.historyCache ? await input.historyCache.load(client, symbols, settings.feed, start, end, cutoff, signal) :
+    await client.intraday(symbols, settings.feed, start, new Date(cutoff).toISOString())
   signal.throwIfAborted()
   const receivedAt = new Date(Math.max(now, Date.now())).toISOString()
   const frames = new Map<string, Frames>()
