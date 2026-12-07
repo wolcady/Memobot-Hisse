@@ -1,8 +1,8 @@
 import { spawn, execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync, renameSync, rmSync, openSync, closeSync } from 'node:fs'
-import { resolve, join } from 'node:path'
+import { resolve, join, isAbsolute } from 'node:path'
 import { setTimeout as wait } from 'node:timers/promises'
-import { randomUUID } from 'node:crypto'
+import { randomUUID, createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
@@ -53,10 +53,57 @@ async function health(checkUpdate = false) {
     return res.ok ? await res.json() : null
   } catch { return null }
 }
+const pythonConfigPath = join(dir, 'python-environments.json')
+const pythonExecutable = folder => join(folder, 'Scripts', 'python.exe')
+const environments = [
+  { key: 'BORSAPY_PYTHON', manifest: 'requirements-borsapy.txt', legacy: resolve('runtime/borsapy-venv'), imports: 'import borsapy, PIL, openpyxl' },
+  { key: 'MEMOBOT_US_RESEARCH_PYTHON', manifest: 'requirements-us-research.txt', legacy: resolve('runtime/us-research-venv'), imports: 'import openbb_sec, tradingagents, langchain_openai' },
+]
+function configuredPython() {
+  const saved = read(pythonConfigPath) ?? {}
+  const result = {}
+  for (const item of environments) {
+    const path = saved[item.key]?.path
+    if (typeof path === 'string' && isAbsolute(path) && existsSync(path)) result[item.key] = path
+  }
+  return result
+}
+async function preparePython(source, initial = false) {
+  const previous = read(pythonConfigPath) ?? {}
+  const next = {}
+  for (const item of environments) {
+    const manifest = join(source, item.manifest)
+    if (!existsSync(manifest)) throw Error('Python gereksinim dosyası eksik: ' + item.manifest)
+    const hash = createHash('sha256').update(readFileSync(manifest)).digest('hex').slice(0, 24)
+    const folder = join(dir, 'python-' + item.key.toLowerCase() + '-' + hash)
+    const path = pythonExecutable(folder)
+    const marker = join(folder, '.memobot-ready')
+    if (previous[item.key]?.hash === hash && existsSync(previous[item.key].path)) {
+      await run(previous[item.key].path, ['-I', '-c', item.imports], source, 60000)
+      next[item.key] = previous[item.key]
+      continue
+    }
+    if (!existsSync(marker) || !existsSync(path)) {
+      // Virtual environments stay at their original absolute paths; never relocate them.
+      rmSync(folder, { recursive: true, force: true })
+      const python = process.env.MEMOBOT_BOOTSTRAP_PYTHON?.trim() || 'py.exe'
+      await run(python, [...(python === 'py.exe' ? ['-3'] : []), '-m', 'venv', folder], source)
+      await run(path, ['-m', 'pip', 'install', '--disable-pip-version-check', '-r', manifest], source)
+      await run(path, ['-m', 'pip', 'check'], source)
+      await run(path, ['-I', '-c', item.imports], source, 60000)
+      writeFileSync(marker, hash)
+    } else {
+      await run(path, ['-I', '-c', item.imports], source, 60000)
+    }
+    next[item.key] = { path, hash }
+  }
+  if (initial) write(pythonConfigPath, next)
+  return next
+}
 function start() {
   if (child && child.exitCode === null && child.signalCode === null) return
   child = spawn(process.execPath, ['--env-file-if-exists=.env', 'server/main.ts'], {
-    cwd: root, env: { ...process.env, HOST: '127.0.0.1', PORT: String(port), MEMOBOT_WATCHDOG_SECRET: secret },
+    cwd: root, env: { ...process.env, ...configuredPython(), HOST: '127.0.0.1', PORT: String(port), MEMOBOT_WATCHDOG_SECRET: secret },
     stdio: ['ignore', 'inherit', 'inherit', 'ipc'], windowsHide: true,
   })
   child.on('error', () => { failures++; nextStart = Date.now() + 30000 })
@@ -118,11 +165,13 @@ function rollback(tx) {
       renameSync(backup, resolve(name))
     }
   }
+  if (tx.python) write(pythonConfigPath, tx.python)
+  else rmSync(pythonConfigPath, { force: true })
   rmSync(journalPath, { force: true })
 }
 async function apply(target) {
   if (!clean() || !update || update.sha !== target || current() !== update.base) throw Error('Çalışma ağacı temiz main değil veya onaylanan sürüm değişti.')
-  const tx = { id: randomUUID(), base: current(), target }
+  const tx = { id: randomUUID(), base: current(), target, python: read(pythonConfigPath) }
   const stage = join(dir, 'stage-' + tx.id)
   let changed = false
   try {
@@ -131,11 +180,7 @@ async function apply(target) {
     await run('npm.cmd', ['ci'], stage)
     await run('npm.cmd', ['test'], stage)
     await run('npm.cmd', ['run', 'build'], stage)
-    // Python requirements are never changed in-place. Explicit project manifest changes require a separately validated environment.
-    const files = git('diff', '--name-only', tx.base, target).split('\n')
-    if (files.some(name => /(^|\/)(requirements[^/]*\.txt|pyproject\.toml|Borsapy-Kur\.cmd|.*python.*lock)$/i.test(name))) {
-      throw Error('Python bağımlılık tanımı değişti; doğrulanmış yeni sanal ortam gerekli, çalışan sürüm korundu.')
-    }
+    const python = await preparePython(stage)
     if (!clean() || current() !== tx.base) throw Error('Yerel kod hazırlık sırasında değişti.')
     const safe = await health(true)
     if (!safe?.ready || !safe?.updateSafe) throw Error('PAPER otomasyonunu kapat ve açık emir/pozisyonları kontrol et; güncelleme ertelendi.')
@@ -148,6 +193,7 @@ async function apply(target) {
     }
     git('merge', '--ff-only', target)
     for (const name of ['node_modules', 'dist']) renameSync(join(stage, name), resolve(name))
+    write(pythonConfigPath, python)
     start()
     if (!await ready()) throw Error('Yeni sürüm sağlık kontrolünden geçmedi.')
     rmSync(journalPath, { force: true })
@@ -179,6 +225,8 @@ try {
   const response = await fetch('http://127.0.0.1:' + port + '/', { signal: AbortSignal.timeout(2000) })
   if (response) throw Error('Port dolu; mevcut MemoBot sürecini kapat.')
 } catch (error) { if (error.message === 'Port dolu; mevcut MemoBot sürecini kapat.') throw error }
+status('VALIDATING', 'Python çalışma ortamları kontrol ediliyor.')
+await preparePython(root, true)
 start()
 if (await ready()) status('RUNNING')
 while (!stopping) {
