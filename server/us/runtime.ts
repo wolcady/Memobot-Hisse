@@ -694,7 +694,23 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     } catch { /* Avoid repeated provider requests; a manual refresh remains available. */ }
     finally { checkingFundamentalSession = false }
   }
+  let calendarRefresh: Promise<void> | undefined
+  let nextCalendarRefresh = 0
+  function refreshOverviewCalendar() {
+    const now = Date.now()
+    if (closing || calendarRefresh || now < nextCalendarRefresh || !credentials()) return
+    const day = marketDate.format(now)
+    if (hoursByDay.has(day)) return
+    nextCalendarRefresh = now + 5 * 60_000
+    calendarRefresh = broker().calendar('NYSE', day, day).then(sessions => {
+      if (closing) return
+      hoursByDay.set(day, sessions)
+      save('overview-calendar/' + day, sessions)
+      overviewCache = undefined
+    }).catch(() => {}).finally(() => { calendarRefresh = undefined })
+  }
   const timer = automate ? setInterval(() => {
+    refreshOverviewCalendar()
     scheduledModelPortfolio()
     void scheduledRanking().catch(() => { rankingError = 'Geniş evren zamanlaması başarısız.' })
     void scheduledScan().catch(() => { scanError = 'Otomatik tarama ayarları okunamadı.' })
@@ -1034,7 +1050,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
         policyVersion: fundamentals.policy?.version ?? null, batch: fundamentals.progress.batch } : null,
       session: session ? { day, open: session.core_start, close: session.core_end, halfDay: Date.parse(session.core_end) - Date.parse(session.core_start) < 6.5 * 3600000 } : null,
       sessionState: session ? 'KNOWN' : hours ? 'HOLIDAY' : 'UNKNOWN',
-      candidates, technical: aligned ? { evaluated: evaluated.length, passed: evaluated.filter(row => row.signals.some(signal => signal.available !== false && signal.direction === 'AL')).length, total: top.size } : null,
+      candidates, evaluatedRows: evaluated, technical: aligned ? { evaluated: evaluated.length, passed: evaluated.filter(row => row.signals.some(signal => signal.available !== false && signal.direction === 'AL')).length, total: top.size } : null,
       recent, closing, rankingChanges: previousRanking ? { added: [...current.keys()].filter(symbol => !prior.has(symbol)),
         removed: [...prior.keys()].filter(symbol => !current.has(symbol)),
         moved: [...current].flatMap(([symbol,position]) => prior.has(symbol) && prior.get(symbol) !== position ? [{ symbol, previous: prior.get(symbol)!, current: position }] : []) } : null,
@@ -1080,13 +1096,14 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
       response.setHeader('Cache-Control', 'no-store')
       const reply = (status: number, body: unknown) =>
         response.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' }).end(JSON.stringify(body))
-      const overviewRead = request.method === 'GET' && request.url === usMarketPath + '?overview=1' && uiRequest(request)
+      const overviewRead = request.method === 'GET' && [usMarketPath + '?overview=1', usMarketPath + '?search=1'].includes(request.url ?? '') && uiRequest(request)
       if ((!localBulletinRequest(request) && !overviewRead) || !uiRequest(request)) {
         reply(403, { error: 'ABD piyasasına yerel uygulamadan erişilebilir.' })
         return true
       }
       try {
         if (request.method === 'GET') {
+          if (request.url === usMarketPath + '?search=1') { reply(200, catalog().assets.map(({symbol,name,exchange}) => ({symbol,name,exchange}))); return true }
           if (request.url === usMarketPath + '?overview=1') { reply(200, overview()); return true }
           if (request.url === usMarketPath + '?modelPortfolio=1') { reply(200, modelView()); return true }
           if (request.url === usMarketPath + '?screen=1') { reply(200, screen()); return true }
