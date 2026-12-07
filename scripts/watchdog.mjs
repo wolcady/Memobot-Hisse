@@ -33,7 +33,7 @@ writeFileSync(lock, String(process.pid))
 closeSync(lock)
 process.on('exit', () => { try { rmSync(lockPath) } catch {} })
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', timeout: 20000,
-  env: { ...process.env, GIT_TERMINAL_PROMPT: '0' }, stdio: ['ignore', 'pipe', 'pipe'] }).trim()
+  env: { ...process.env, ...extraEnv, GIT_TERMINAL_PROMPT: '0' }, stdio: ['ignore', 'pipe', 'pipe'] }).trim()
 const sha = value => typeof value === 'string' && /^[0-9a-f]{40}$/.test(value)
 const origin = git('remote', 'get-url', 'origin')
 if (!/^(https:\/\/github\.com\/|git@github\.com:)wolcady\/memobot-hisse(?:\.git)?$/i.test(origin)) throw Error('Beklenmeyen GitHub origin.')
@@ -161,7 +161,7 @@ async function stopChild(force = false) {
     if (child.exitCode === null && child.signalCode === null) throw Error('Bot süreci kapanmadı.')
   }
 }
-function run(command, args, cwd, timeout = 900000) {
+function run(command, args, cwd, timeout = 900000, extraEnv = {}) {
   return new Promise((ok, fail) => {
     const npm = command === 'npm.cmd'
     // On Windows launch npm via its bundled JS entry; no shell interpretation of GitHub text.
@@ -213,9 +213,10 @@ async function apply(target) {
     status('VALIDATING', 'Onaylanan sürüm ayrı çalışma alanında hazırlanıyor.')
     git('worktree', 'add', '--detach', stage, target)
     await run('npm.cmd', ['ci'], stage)
-    await run('npm.cmd', ['test'], stage)
-    await run('npm.cmd', ['run', 'build'], stage)
     const python = await preparePython(stage)
+    const testEnv = Object.fromEntries(Object.entries(python).filter(([, value]) => typeof value.path === 'string').map(([key, value]) => [key, value.path]))
+    await run('npm.cmd', ['test'], stage, 900000, testEnv)
+    await run('npm.cmd', ['run', 'build'], stage, 900000, testEnv)
     if (!clean() || current() !== tx.base) throw Error('Yerel kod hazırlık sırasında değişti.')
     const safe = await health(true)
     if (!safe?.ready || !safe?.updateSafe) throw Error('PAPER otomasyonunu kapat ve açık emir/pozisyonları kontrol et; güncelleme ertelendi.')
