@@ -11,7 +11,7 @@ import { evaluateSupertrendBatch, supertrendEvidenceVersion } from '../strategy/
 import type { alpacaPaperClient, AlpacaBar, UsSession } from './alpaca.ts'
 import { validStockBar } from './alpaca.ts'
 import { decideUsScan, usDecisionVersion } from './decision-v2.ts'
-import { pulseSymbols, sessionPulse, usMarketPulse, usSectorProxy } from './market-pulse.ts'
+import { pulseSymbols, sessionPulse, usMarketPulse, usSectorProxy, sectorParticipation } from './market-pulse.ts'
 
 const dayMs = 86_400_000
 const slotMs = 15 * 60_000
@@ -206,7 +206,7 @@ export async function runUsTechnicalScan(input: {
   const publishedAt = new Date(Math.max(now, Date.now())).toISOString()
   const report: UsScanReport = {
     id: randomUUID(), at, publishedAt, policyVersion, decisionVersion: usDecisionVersion, settings, eligible, marketBarEnd,
-    benchmarks: benchmarkData, marketPulse,
+    benchmarks: benchmarkData, marketPulse, sectorParticipation: sectorParticipation(marketPulse),
     results: candidates.map(asset => {
       const series = frames.get(asset.symbol)!['15m']
       const prior = series.bars.slice(-21, -1)
