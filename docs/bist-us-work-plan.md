@@ -160,3 +160,18 @@ Normal kurulum, günlük kullanım ve inceleme MemoBot arayüzünden yapılır. 
 ## İlk sürüm sonrası koşullu canlı açılış
 
 - [ ] **L01 · Kullanıcı onayı ve canlı uygunluk.** Bu madde ilk sürüm teslim şartı değildir. Kullanıcı açıkça “LIVE’ı aç” dediğinde canlı hesap ve ülke/KYC uygunluğu, seçili veri akışı, PAPER kanıtı, hesap ayarları, ayrı LIVE anahtarı, manuel yetki ve risk limitleri doğrulanır. Koşullar sağlandığında canlı kilidi açılır.
+
+
+## V3 genişletilmiş uygulama planı (08.12.2026)
+
+24 sembol sınırı günlük evren sınırı değildir. Kullanıcının onayladığı hedef, temel filtreden geçen tüm ABD hisselerinin açılış ve kapanış değerlendirmesi, ilk 100 hissenin otomatik strateji takibi ve ayrı BIST/ABD portföyleridir.
+
+- [ ] **V3-011 · Geniş evren puanlama.** Günlük geçmiş ve açılışta tamamlanan mum, kapanışta tamamlanan günlük veri; bütün uygun adaylar paketler halinde değerlendirilir. İlk günlük puanlama çekirdeği kodlandı; açılış gözlemi, kalıcı kayıt, zamanlama, kapsam ve sağlayıcı testi bekliyor.
+- [ ] **V3-012 · Top 100.** Sürümlü, zaman damgalı liste; eksik veri ayrı, kısmi tarama eski listeyi sessizce değiştirmez. Önceki kapanış listesi açılışa taşınır, yeni liste tamamlanınca değiştirilir.
+- [ ] **V3-013 · Otomatik stratejiler.** Etkin ve ABD uyumlu stratejiler Top 100 tamamını işler. Paket sınırı toplam aday sınırı olmaz. Geciken sinyal emir üretmez. Açık pozisyon ve emirler temel filtre veya liste dışına çıksa da risk takibi sürer.
+- [ ] **V3-014 · Ortak kaynak yönetimi.** Borsa takvimleri, çakışan seanslar, adil kaynak tahsisi ve öncelikli emir uzlaştırması; CPU/RAM ve kota ölçümü. Ağır arka plan işleri emir kontrolünü engellemez.
+- [ ] **V3-015 · ABD kapanış raporu.** Piyasa, sektör, temel/teknik, liste değişimi, strateji sonuçları, SEC, PAPER, veri ve sistem kalitesi; eksik alanlar açıkça etiketlenir.
+- [ ] **V3-016 · Birleşik e-posta.** BIST kapanışında orijinal kayıt sabitlenir; ABD kapanışı ve veri hazır olunca işlem günü bazında tek Markdown/JSON e-posta gönderilir. Tatil, erken kapanış, DST, Türkiye gece yarısı ve yeniden başlatma dikkate alınır. Mevcut dosya ve konu sözleşmesi korunur; çift gönderim önlenir.
+- [ ] **V3-017 · ABD Model Portföy.** BIST modelinin uygun ortak mantığını yeniden kullan, ayrı USD defteri ve SPY kıyası; haftalık revizyon, sonraki uygun seans sanal dolumu, gerçek emir yok.
+- [ ] **V3-018 · Model Portföy arayüzü.** Piyasa bazında ağırlık, seçim gerekçesi, işlem geçmişi, getiri ve risk; BIST ve ABD kayıtları birbirine karışmaz.
+- [ ] **V3-019 · Model Portföy raporu.** İki portföyün günlük/haftalık/aylık ve başlangıçtan beri sonuçları, kıyas ölçütleri ve liste değişimleri; para birimleri ayrı, ortak para birimi karşılaştırması yalnız doğrulanmış kur verisi ile.
