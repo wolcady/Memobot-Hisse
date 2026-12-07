@@ -626,8 +626,8 @@ export interface UsOverviewView {
   candidates: UsScanReport['results']
   evaluatedRows: UsScanReport['results']
   technical: { evaluated: number; passed: number; total: number } | null
-  recent: { id: string; at: string; barEnd: string | null; evaluated: number; buys: number; sells: number; missing: number }[]
-  closing: { day: string; generatedAt: string; scans: number; buys: number; sells: number; missingRows: number; rankingCoverage: number; market: UsMarketPulse | null }[]
+  recent: { id: string; at: string; barEnd: string | null; evaluated: number; buys: number; sells: number; missing: number; benchmarks?: UsScanReport['benchmarks']; pulse?: UsMarketPulse }[]
+  closing: { day: string; generatedAt: string; scans: number; buys: number; sells: number; missingRows: number; rankingCoverage: number; market: UsMarketPulse | null; benchmarks?: UsScanReport['benchmarks'] }[]
   rankingChanges: { added: string[]; removed: string[]; moved: { symbol: string; previous: number; current: number }[] } | null
   paper: { automatic: boolean; active: number; attention: number; realizedGrossUsd: number; closed: number }
   options: { open: number; closed: number }
