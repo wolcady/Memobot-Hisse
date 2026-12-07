@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { closedDailyBars, alpacaPaperClient, AlpacaRequestError } from './alpaca.ts'
-import { annualFundamental } from './sec.ts'
+import { annualFundamental, startSec, SecRequestError } from './sec.ts'
 import { defaultUsFundamentalPolicy, excludedUsFundamentalAsset, needsExpandedUsFundamental, usAnnualMetrics, evaluateUsFundamental, parseUsFundamentalPolicy } from './fundamental-filter.ts'
 import { regularUsFrames } from './technical.ts'
 import { parseUsPaperLimits, usPaperPreflight } from './paper-risk.ts'
@@ -159,4 +159,21 @@ test('Fundamental universe excludes explicitly named ETFs and warrants without g
   assert.ok(excludedUsFundamentalAsset({ ...asset, name: 'Acme Acquisition Warrants' }))
   assert.ok(excludedUsFundamentalAsset({ ...asset, name: 'Acme Acquisition Units' }))
   assert.equal(excludedUsFundamentalAsset({ ...asset, symbol: 'ABC.W', name: 'Acme Common Stock' }), null)
+})
+
+test('SEC accepts numeric and zero-padded string CIKs but rejects mismatched issuers', async () => {
+  let returnedCik: string | number = '0000000010'
+  const sec = startSec(() => 'test@example.com', async input => {
+    const url = new URL(String(input))
+    if (url.pathname.endsWith('company_tickers.json')) return Response.json({ 0: { cik_str: '0000000010', ticker: 'ABC' }, 1: { cik_str: 11, ticker: 'DEF' } })
+    if (url.pathname.includes('/companyfacts/')) return Response.json({ cik: returnedCik, facts: {} })
+    if (url.pathname.includes('/submissions/')) return Response.json({ cik: '0000000010', sic: '3571' })
+    throw new Error('Unexpected test endpoint')
+  })
+  const row = await sec.fundamental('ABC')
+  assert.equal(row.cik, '0000000010')
+  assert.equal(row.sic, '3571')
+  returnedCik = 12
+  await assert.rejects(sec.fundamental('DEF'), error =>
+    error instanceof SecRequestError && error.unavailable && error.message.includes('0000000011') && error.message.includes('0000000012'))
 })
