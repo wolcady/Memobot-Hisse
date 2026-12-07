@@ -202,6 +202,46 @@ export function createUsTechnicalHistoryCache() {
   }
 }
 
+// Lightweight liquidity/momentum ranking is advisory: missing observations never become trade signals.
+export function rankUsPreview(rows: readonly AlpacaBar[], cutoff: number) {
+  const valid = rows.filter(row => row && validStockBar(row) && Number.isFinite(Date.parse(row.t)) &&
+    Date.parse(row.t) + slotMs <= cutoff).sort((a, b) => Date.parse(a.t) - Date.parse(b.t))
+  const last = valid.at(-1)
+  if (!last || cutoff - Date.parse(last.t) - slotMs > 2 * slotMs || valid.length < 2) return null
+  const prior = valid.at(-2)!
+  if (Date.parse(last.t) - Date.parse(prior.t) !== slotMs) return null
+  const turnover = last.c * last.v
+  if (!Number.isFinite(turnover) || turnover <= 0) return null
+  const momentum = Math.abs(last.c / prior.c - 1)
+  return Math.log10(1 + turnover) + Math.min(momentum * 100, 5)
+}
+
+export async function prioritizeUsCandidates(input: {
+  client: Pick<ReturnType<typeof alpacaPaperClient>, 'intraday'>
+  candidates: UsAsset[]; feed: UsScanSettings['feed']; now: number; limit: number; signal: AbortSignal
+}) {
+  const { client, candidates, feed, now, limit, signal } = input
+  if (candidates.length <= limit) return candidates
+  const cutoff = now - (feed === 'sip' ? slotMs + 30_000 : 30_000)
+  const day = marketDate.format(cutoff)
+  const scores = new Map<string, number>()
+  for (let offset = 0; offset < candidates.length; offset += 48) {
+    signal.throwIfAborted()
+    const group = candidates.slice(offset, offset + 48)
+    const bars = await client.intraday(group.map(asset => asset.symbol), feed, day, new Date(cutoff).toISOString())
+    for (const asset of group) {
+      const score = rankUsPreview(bars.get(asset.symbol) ?? [], cutoff)
+      if (score !== null) scores.set(asset.symbol, score)
+    }
+  }
+  // Reserve half the slots for the existing oldest-first rotation to prevent starvation.
+  const reserved = candidates.slice(0, Math.ceil(limit / 2))
+  const seen = new Set(reserved.map(asset => asset.symbol))
+  const ranked = candidates.filter(asset => !seen.has(asset.symbol)).sort((a, b) =>
+    (scores.get(b.symbol) ?? -Infinity) - (scores.get(a.symbol) ?? -Infinity))
+  return [...reserved, ...ranked].slice(0, limit)
+}
+
 export async function runUsTechnicalScan(input: {
   client: ReturnType<typeof alpacaPaperClient>
   worker: BorsapyWorker
