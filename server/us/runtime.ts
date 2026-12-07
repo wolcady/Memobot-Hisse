@@ -32,6 +32,7 @@ import { startUsNotices, usNoticeSchema } from './telegram.ts'
 import { createUsTechnicalHistoryCache, initialUsScanSettings, parseUsScanSettings, runUsTechnicalScan, UsScanInputError } from './technical.ts'
 
 import { initialUsModel, markUsModel, planUsModel, settleUsModel, type UsModelState } from './model-portfolio.ts'
+import { overviewScanMetrics } from './overview-metrics.ts'
 import { buildUsClosingReport, type UsClosingReport } from './closing-report.ts'
 import { buildUsUniverseRanking, usUniverseRankVersion } from './universe-ranking.ts'
 
@@ -1004,14 +1005,8 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     const catalogReady = Boolean(catalog().snapshot)
     const ranking = scan.ranking?.latest
     const report = scan.report
-    const top = new Set(ranking?.top.map(row => row.symbol) ?? [])
     const passed = new Set(fundamentals.decisions.filter(row => row.state === 'PASS').map(row => row.symbol))
-    const aligned = Boolean(report && ranking && report.policyVersion === ranking.policyVersion &&
-      report.policyVersion === fundamentals.policy?.version && report.settings.feed === ranking.feed)
-    const rows = aligned && report ? report.results.filter(row => top.has(row.symbol) && passed.has(row.symbol)) : []
-    const evaluated = rows.filter(row => !row.reason && row.barEnd && row.barEnd === report?.marketBarEnd &&
-      row.signals.some(signal => signal.available !== false && signal.applicability !== 'NOT_APPLICABLE' && signal.applicability !== 'SOURCE_UNAVAILABLE'))
-    const candidates = evaluated.filter(row => row.decision?.direction === 'AL' && row.decision.plan && row.decision.episode)
+    const metrics = overviewScanMetrics(report, ranking, fundamentals.policy?.version, passed)
     const day = marketDate.format(now)
     const hours = hoursByDay.get(day) ?? read<Awaited<ReturnType<ReturnType<typeof alpacaPaperClient>['calendar']>>>('overview-calendar/' + day)
     const session = hours?.find(row => row.date === day)
@@ -1051,7 +1046,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
         policyVersion: fundamentals.policy?.version ?? null, batch: fundamentals.progress.batch } : null,
       session: session ? { day, open: session.core_start, close: session.core_end, halfDay: Date.parse(session.core_end) - Date.parse(session.core_start) < 6.5 * 3600000 } : null,
       sessionState: session ? 'KNOWN' : hours ? 'HOLIDAY' : 'UNKNOWN',
-      candidates, evaluatedRows: evaluated, technical: aligned ? { evaluated: evaluated.length, passed: evaluated.filter(row => row.signals.some(signal => signal.available !== false && signal.direction === 'AL')).length, total: top.size } : null,
+      ...metrics,
       recent, closing, rankingChanges: previousRanking ? { added: [...current.keys()].filter(symbol => !prior.has(symbol)),
         removed: [...prior.keys()].filter(symbol => !current.has(symbol)),
         moved: [...current].flatMap(([symbol,position]) => prior.has(symbol) && prior.get(symbol) !== position ? [{ symbol, previous: prior.get(symbol)!, current: position }] : []) } : null,
