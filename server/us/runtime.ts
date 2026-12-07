@@ -218,7 +218,15 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     save('fundamental-policy', policy)
   }
   function scanSettings() {
-    return read<UsScanSettings>('scan-settings') ?? initialUsScanSettings
+    const saved = read<UsScanSettings>('scan-settings')
+    if (!saved) return initialUsScanSettings
+    if (!read<boolean>('full-strategy-catalog-v1')) {
+      const next = { ...saved, strategies: [...initialUsScanSettings.strategies] }
+      save('scan-settings', next)
+      save('full-strategy-catalog-v1', true)
+      return next
+    }
+    return saved
   }
   function readScan(id: string) {
     const row = database().prepare('SELECT value FROM us_scan_reports WHERE id = ?').get(id)
