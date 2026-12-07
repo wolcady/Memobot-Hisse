@@ -370,11 +370,21 @@ function UsMarketSummary({data}:{data?:UsOverviewView}) {
     </div>
   </section>
 }
+function ArchivedUsIndicators({benchmarks,pulse}:{benchmarks?:UsScanReport['benchmarks'];pulse?:UsScanReport['marketPulse']|null}) {
+  return <div className="overview-market-grid">
+    {['SPY','QQQ'].map(symbol=>{
+      const row=benchmarks?.find(item=>item.symbol===symbol)
+      return <div key={symbol}><small>{symbol==='SPY'?'S&P 500 · SPY':'Nasdaq 100 · QQQ'}</small><strong>{usMoney(row?.price)}</strong><span>{row?.sessionChangePercent==null?'—':change(row.sessionChangePercent)} · Açılışa göre</span>{row?.observedAt&&<span>{shortTime(row.observedAt)}</span>}</div>
+    })}
+    <div><small>Russell 2000 · IWM</small><strong>{pulse?.smallCapsPercent==null?'—':change(pulse.smallCapsPercent)}</strong><span>Açılışa göre</span></div>
+    <div><small>VIX</small><strong>—</strong><span>Doğrulanmış kaynak bekleniyor</span></div>
+  </div>
+}
 function UsSessionReports({data}:{data?:UsOverviewView}) {
   if(!data||(!data.closing.length&&!data.recent.length))return <EmptyState compact title="ABD seans raporu bekleniyor"/>
   return <div className="monitor-feed">
-    {data.closing.map((row,i)=><details className="monitor-report" key={row.day} open={i===0?true:undefined}><summary className="monitor-report-summary"><Badge tone="green">ABD kapanış</Badge><span>{row.buys} AL · {row.sells} SAT · {row.scans} tarama</span><time>{dateText(row.day)}</time></summary><div className="monitor-report-body"><p>Yayın {shortTime(row.generatedAt)} · Sıralama kapsamı %{decimal(row.rankingCoverage*100)} · {row.missingRows} eksik satır</p>{row.market&&<p>Sektör ETF: {row.market.rising} yükselen, {row.market.falling} düşen, {row.market.missing} eksik.</p>}</div></details>)}
-    {data.recent.map(row=><details key={row.id} className="monitor-report"><summary className="monitor-report-summary"><Badge tone="teal">ABD 15 dk</Badge><span>{row.evaluated} değerlendirildi · {row.buys} AL · {row.sells} SAT</span><time>{shortTime(row.at)}</time></summary><div className="monitor-report-body"><p>Mum kapanışı {row.barEnd?shortTime(row.barEnd):'—'} · {row.missing} eksik kayıt.</p><Link to="/abd-teknik-tarama" className="text-link">ABD tarama arşivi</Link></div></details>)}
+    {data.closing.map((row,i)=><details className="monitor-report" key={row.day} open={i===0?true:undefined}><summary className="monitor-report-summary"><Badge tone="green">ABD kapanış</Badge><span>{row.buys} AL · {row.sells} SAT · {row.scans} tarama</span><time>{dateText(row.day)}</time></summary><div className="monitor-report-body"><p>Yayın {shortTime(row.generatedAt)} · Sıralama kapsamı %{decimal(row.rankingCoverage*100)} · {row.missingRows} eksik satır</p><ArchivedUsIndicators benchmarks={row.benchmarks} pulse={row.market}/>{row.market&&<p>Sektör ETF: {row.market.rising} yükselen, {row.market.falling} düşen, {row.market.missing} eksik.</p>}</div></details>)}
+    {data.recent.map(row=><details key={row.id} className="monitor-report"><summary className="monitor-report-summary"><Badge tone="teal">ABD 15 dk</Badge><span>{row.evaluated} değerlendirildi · {row.buys} AL · {row.sells} SAT</span><time>{shortTime(row.at)}</time></summary><div className="monitor-report-body"><p>Mum kapanışı {row.barEnd?shortTime(row.barEnd):'—'} · {row.missing} eksik kayıt.</p><ArchivedUsIndicators benchmarks={row.benchmarks} pulse={row.pulse}/><Link to="/abd-teknik-tarama" className="text-link">ABD tarama arşivi</Link></div></details>)}
   </div>
 }
 function UsRules({data}:{data?:UsOverviewView}) {
@@ -526,6 +536,7 @@ export function Overview() {
             <PanelHeading title="Seans raporları" actions={<Link to="/bildirimler" className="text-link">Tüm raporlar <ArrowRight size={13} /></Link>} />
             <div className="fundamental-body">
               <MarketTabs market={reportMarket} onChange={setReportMarket}/>
+              {reportMarket==="US"&&!!view.marketContext?.quotes.length&&<details className="fundamental-details"><summary>Genel göstergeler · son Osmanlı bülteni (ABD raporundan bağımsız)</summary><dl className="quote-grid">{view.marketContext.quotes.map(quote=><div key={quote.label}><dt>{quote.label}</dt><dd className="mono">{quoteValue.format(quote.value)}</dd><dd>{change(quote.change)}</dd></div>)}</dl></details>}
               {reportMarket==="TR"?<ReportList reports={view.reports.slice(0, 4)} preview />:<UsSessionReports data={us}/>}
             </div>
           </section>
