@@ -80,7 +80,7 @@ export function usAnnualMetrics(annual: UsFundamental['annual']): Record<UsFunda
 export function evaluateUsFundamental(symbol: string, row: UsFundamental | undefined, policy: UsFundamentalPolicy | null,
   now: number): UsFundamentalDecision {
   const sic = row?.sic ?? null
-  const review = (reason: string): UsFundamentalDecision => ({ symbol, state: 'REVIEW', sic, score: null, reasons: [reason] })
+  const review = (reason: string): UsFundamentalDecision => ({ symbol, state: 'REVIEW', sic, score: null, reasons: [reason], fiscalEnd: row?.fiscalEnd, observedAt: row?.observedAt })
   if (!policy) return review('Temel filtre profili kaydedilmedi.')
   if (!row?.fiscalEnd || !row.sources.length) return review('Yayımlanmış finansal tablo bulunamadı.')
   const cutoff = marketDate.format(now)
@@ -120,6 +120,8 @@ export function evaluateUsFundamental(symbol: string, row: UsFundamental | undef
   }
   return {
     symbol, sic, state: failed ? 'FAIL' : missing ? 'REVIEW' : 'PASS',
+    metrics, fiscalEnd: row.fiscalEnd, observedAt: row.observedAt,
+    coverage: scoreRules.length ? observedScores / scoreRules.length : 1,
     score: scoreRules.length && observedScores / scoreRules.length >= 0.6 ? Math.round(points / scoreRules.length * 100) : null,
     reasons: reasons.length ? reasons : ['Sektör profili koşulları karşılandı.'],
   }
