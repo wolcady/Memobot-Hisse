@@ -170,6 +170,7 @@ export function startSec(contact: () => string | undefined, request: typeof fetc
       const delay = nextRequest - Date.now()
       if (delay > 0) await new Promise(resolve => setTimeout(resolve, delay))
       nextRequest = Date.now() + 250
+      const endpoint = new URL(url).pathname
       try {
         const response = await request(url, {
           headers: { 'User-Agent': 'MemoBot Hisse ' + email },
@@ -177,11 +178,13 @@ export function startSec(contact: () => string | undefined, request: typeof fetc
         })
         if (response.status === 429) nextRequest = Date.now() + 60_000
         if (response.status === 404) throw new SecRequestError('SEC EDGAR şirket finansalı bulunamadı.', true)
-        if (!response.ok) throw new Error()
-        return await decode(response)
+        if (!response.ok) throw new SecRequestError('SEC HTTP ' + response.status + ' · ' + endpoint)
+        try { return await decode(response) } catch { throw new SecRequestError('SEC yanıtı çözümlenemedi · ' + endpoint) }
       } catch (error) {
         if (error instanceof SecRequestError) throw error
-        throw new SecRequestError('SEC EDGAR verisi alınamadı. Kaynak erişimini kontrol edip yeniden dene.')
+        const cause = error instanceof Error && error.cause && typeof error.cause === 'object' && 'code' in error.cause ? String(error.cause.code) : ''
+        const code = /^[A-Z0-9_]{1,60}$/.test(cause) ? ' · ' + cause : ''
+        throw new SecRequestError('SEC bağlantı hatası · ' + endpoint + ' · ' + (error instanceof Error && error.name === 'TimeoutError' ? 'Zaman aşımı' : 'Ağ hatası') + code)
       }
     })
     pending = task.then(() => undefined, () => undefined)
