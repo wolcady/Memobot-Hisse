@@ -99,11 +99,20 @@ test('PAPER ön kontrolü nakit ve risk sınırına göre tam pay boyutlandırı
   }
   const limits = parseUsPaperLimits({ maxPositionUsd: 500, maxTradeRiskUsd: 5, maxExposureUsd: 1000, maxSectorUsd: 500,
     maxDayLossUsd: 100, maxSpreadPercent: 1, minRewardRisk: 2, minDollarVolumeUsd: 50_000 })
-  const args = { asset, row, scan, portfolio, limits, currentPolicyVersion: 'p1', sectorOf: () => '35',
+  const confirmedRow = { ...row, decision: {
+    version: 'us-decision-v2-pilot-1', direction: 'AL' as const, reason: 'Teyitli', score: 80, threshold: 65,
+    breakdown: { setup: 25, statistics: 0, levels: 25, market: 15, liquidity: 15 },
+    statisticsStatus: 'UNAPPROVED' as const, fundamentalScore: 80, volumeRatio: 1.5,
+    plan: { ...row.signals[0], rewardRisk: 4, targetSource: 'LEVEL' as const },
+    episode: { since: end, state: 'FIRST' as const, id: 'test-episode' },
+  } }
+  const args = { asset, row: confirmedRow, scan: { ...scan, results: [confirmedRow] }, portfolio, limits, currentPolicyVersion: 'p1', sectorOf: () => '35',
     now: Date.parse(at), quote: { bid: 9.98, ask: 10, at } }
   const result = usPaperPreflight(args)
   assert.equal(result.status, 'READY')
   assert.equal(result.plan?.qty, 3)
+  assert.equal(usPaperPreflight({ ...args, row }).status, 'BLOCKED')
+  assert.equal(usPaperPreflight({ ...args, row: { ...confirmedRow, decision: { ...confirmedRow.decision, episode: undefined } } }).status, 'BLOCKED')
   assert.equal(usPaperPreflight({ ...args, quote: { ...args.quote, at: end } }).status, 'BLOCKED')
 })
 
