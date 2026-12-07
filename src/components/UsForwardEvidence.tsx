@@ -57,6 +57,19 @@ export function UsForwardEvidence() {
           </table></div>
         </>}
         <UsForwardModels cohorts={view.cohorts} />
+        <h3>Birleşik puan ve piyasa bağlamı · Gölge mod</h3>
+        <p>Yalnız zamanında kapanan yeni sanal AL işlemleri; teknik ve birleşik puan aynı örneklemde karşılaştırılır.
+          80/100 pilot ayrım eşiği, sonuçlar tanısaldır; emir koşullarını değiştirmez.</p>
+        {view.shadowComparison?.length ? view.shadowComparison.map((group, index) => <details key={index}>
+          <summary>{group.cohort.strategy} · {group.cohort.feed.toUpperCase()} · {group.sample} örnek / {group.sessions} seans
+            {group.sample < 30 || group.sessions < 10 ? ' · Örnek yetersiz' : ' · Tanısal karşılaştırma'}</summary>
+          <p>{group.cohort.strategyVersion} · {group.cohort.decisionVersion} · {group.cohort.policyVersion} · {group.combinedVersion}</p>
+          <table className="fundamental-table"><thead><tr><th>Grup</th><th>Örnek</th><th>Başarı %</th><th>Ortalama net R</th></tr></thead>
+            <tbody>{([['Teknik ≥80', group.technicalHigh], ['Teknik <80', group.technicalLow],
+              ['Birleşik ≥80', group.combinedHigh], ['Birleşik <80', group.combinedLow],
+              ['Piyasa alım lehine', group.marketOn], ['Piyasa riskli', group.marketOff], ['Piyasa karışık', group.marketMixed]] as const).map(([label, item]) =>
+                <tr key={label}><th>{label}</th><td>{item.sample}</td><td>{fmt(item.winPercent)}</td><td>{fmt(item.meanNetR)}</td></tr>)}</tbody></table>
+        </details>) : <p>Henüz karşılaştırılabilir gölge mod kapanışı yok.</p>
         {view.records.length ? <>
           <h3>Son {view.records.length} kurulum</h3>
           <div className="fundamental-table-wrap"><table className="fundamental-table">
