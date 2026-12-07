@@ -83,11 +83,23 @@ async function preparePython(source, initial = false) {
       next[item.key] = previous[item.key]
       continue
     }
+    // On first adoption, reuse a working existing environment without reinstalling it.
+    // Verify the actual declared requirements using pip's installed metadata.
+    const legacy = process.env[item.key]?.trim() || pythonExecutable(item.legacy)
+    if (!previous[item.key] && initial && existsSync(legacy)) {
+      try {
+        await run(legacy, ['-I', '-c', item.imports], source, 60000)
+        await run(legacy, ['-m', 'pip', 'check'], source, 60000)
+        await run(legacy, ['-c', 'import sys; from pathlib import Path; from importlib.metadata import version; from pip._vendor.packaging.requirements import Requirement; reqs=[Requirement(line.strip()) for line in Path(sys.argv[1]).read_text(encoding="utf-8").splitlines() if line.strip() and not line.lstrip().startswith("#")]; assert all(r.specifier.contains(version(r.name), prereleases=True) for r in reqs if r.marker is None or r.marker.evaluate())', manifest], source, 60000)
+        next[item.key] = { path: resolve(legacy), hash }
+        continue
+      } catch { console.warn('Mevcut Python ortami gereksinimleri karsilamiyor: ' + item.key) }
+    }
     if (!existsSync(marker) || !existsSync(path)) {
       // Virtual environments stay at their original absolute paths; never relocate them.
       rmSync(folder, { recursive: true, force: true })
-      const python = process.env.MEMOBOT_BOOTSTRAP_PYTHON?.trim() || 'py.exe'
-      await run(python, [...(python === 'py.exe' ? ['-3'] : []), '-m', 'venv', folder], source)
+      const python = process.env.MEMOBOT_BOOTSTRAP_PYTHON?.trim() || (existsSync(legacy) ? legacy : 'py.exe')
+      await run(python, [...(python === 'py.exe' ? ['-3.12'] : []), '-m', 'venv', folder], source)
       await run(path, ['-m', 'pip', 'install', '--disable-pip-version-check', '-r', manifest], source)
       await run(path, ['-m', 'pip', 'check'], source)
       await run(path, ['-I', '-c', item.imports], source, 60000)
