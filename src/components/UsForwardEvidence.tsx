@@ -69,7 +69,7 @@ export function UsForwardEvidence() {
               ['Birleşik ≥80', group.combinedHigh], ['Birleşik <80', group.combinedLow],
               ['Piyasa alım lehine', group.marketOn], ['Piyasa riskli', group.marketOff], ['Piyasa karışık', group.marketMixed]] as const).map(([label, item]) =>
                 <tr key={label}><th>{label}</th><td>{item.sample}</td><td>{fmt(item.winPercent)}</td><td>{fmt(item.meanNetR)}</td></tr>)}</tbody></table>
-        </details>) : <p>Henüz karşılaştırılabilir gölge mod kapanışı yok.</p>
+        </details>) : <p>Henüz karşılaştırılabilir gölge mod kapanışı yok.</p>}
         {view.records.length ? <>
           <h3>Son {view.records.length} kurulum</h3>
           <div className="fundamental-table-wrap"><table className="fundamental-table">
