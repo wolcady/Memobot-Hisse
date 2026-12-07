@@ -1,6 +1,6 @@
 import { usMarketPath } from '../../shared/us-market'
 
-export async function usMarketRequest<T>(action?: string, values?: Record<string, unknown>, section?: 'progress' | 'screen' | 'scan' | 'paper' | 'notices' | 'options' | 'forward' | 'forwardModels' | 'modelPortfolio' | 'overview'): Promise<T> {
+export async function usMarketRequest<T>(action?: string, values?: Record<string, unknown>, section?: 'progress' | 'screen' | 'scan' | 'paper' | 'notices' | 'options' | 'forward' | 'forwardModels' | 'modelPortfolio' | 'overview' | 'search'): Promise<T> {
   const response = await fetch(usMarketPath + (section ? '?' + section + '=1' : ''), action ? {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action, ...values }),
   } : { cache: 'no-store' })
