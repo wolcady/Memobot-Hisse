@@ -60,7 +60,7 @@ function toBar(row: AlpacaBar, slot: Slot, observedAt: string): Bar {
   const start = new Date(slot.at).toISOString()
   const end = new Date(slot.at + slotMs).toISOString()
   return {
-    start, end, sourceAt: end, receivedAt: observedAt, delaySeconds: 0,
+    start, end, sourceAt: end, receivedAt: observedAt, delaySeconds: Math.floor((Date.parse(observedAt) - Date.parse(end)) / 1000),
     open: row.o, high: row.h, low: row.l, close: row.c, volume: row.v,
     session: slot.date, sessionSize: slot.size, sessionIndex: slot.index,
   }
@@ -75,7 +75,8 @@ function hourly(bars: readonly Bar[]) {
     const last = group[3]
     if (first.session !== last.session || last.sessionIndex !== first.sessionIndex + 3) continue
     result.push({
-      ...first, end: last.end, sourceAt: last.end, close: last.close,
+      ...first, end: last.end, sourceAt: last.end, receivedAt: last.receivedAt,
+      delaySeconds: last.delaySeconds, close: last.close,
       high: Math.max(...group.map(bar => bar.high)), low: Math.min(...group.map(bar => bar.low)),
       volume: group.reduce((sum, bar) => sum + (bar.volume ?? 0), 0),
       sessionIndex: Math.floor(first.sessionIndex / 4), sessionSize: Math.floor(first.sessionSize / 4),
@@ -85,7 +86,8 @@ function hourly(bars: readonly Bar[]) {
 }
 
 export function regularUsFrames(rows: readonly AlpacaBar[], sessions: readonly UsSession[], cutoff: number, observedAt: string): Frames {
-  const expected = slots(sessions, cutoff)
+  const observation = Date.parse(observedAt)
+  const expected = slots(sessions, Number.isFinite(observation) ? Math.min(cutoff, observation) : NaN)
   const byStart = new Map<number, AlpacaBar>()
   const unavailable = new Set<number>()
   const expectedTimes = new Set(expected.map(slot => slot.at))
@@ -175,26 +177,28 @@ export async function runUsTechnicalScan(input: {
   const symbols = [...new Set([...candidates.map(asset => asset.symbol), 'SPY', 'QQQ'])]
   const bars = await client.intraday(symbols, settings.feed, start, new Date(cutoff).toISOString())
   signal.throwIfAborted()
+  const receivedAt = new Date(Math.max(now, Date.now())).toISOString()
   const frames = new Map<string, Frames>()
-  for (const asset of candidates) frames.set(asset.symbol, regularUsFrames(bars.get(asset.symbol) ?? [], schedules.get(asset.exchange)!, cutoff, at))
+  for (const asset of candidates) frames.set(asset.symbol, regularUsFrames(bars.get(asset.symbol) ?? [], schedules.get(asset.exchange)!, cutoff, receivedAt))
   const benchmarkSchedule = schedules.get('NASDAQ') ?? schedules.get('NYSE') ?? []
   const marketBar = slots(benchmarkSchedule, cutoff).at(-1)?.at
   const marketBarEnd = marketBar === undefined ? null : new Date(marketBar + slotMs).toISOString()
   const todaySchedule = benchmarkSchedule.filter(session => session.date === end)
   const pulseTask = todaySchedule.length && marketBarEnd && marketBar !== undefined &&
     todaySchedule.some(session => marketBar >= Date.parse(session.core_start))
-    ? client.intraday(pulseSymbols, settings.feed, end, new Date(cutoff).toISOString()).then(rows =>
-      new Map(pulseSymbols.map(symbol => [symbol, regularUsFrames(rows.get(symbol) ?? [], todaySchedule, cutoff, at)['15m'].bars] as const))
-    ).catch(() => new Map<string, Bar[]>()) : Promise.resolve(new Map<string, Bar[]>())
-  const benchmarks = ['SPY', 'QQQ'].map(symbol => regularUsFrames(bars.get(symbol) ?? [], benchmarkSchedule, cutoff, at))
+    ? client.intraday(pulseSymbols, settings.feed, end, new Date(cutoff).toISOString()).then(rows => {
+      const pulseReceivedAt = new Date(Math.max(now, Date.now())).toISOString()
+      return new Map(pulseSymbols.map(symbol => [symbol, regularUsFrames(rows.get(symbol) ?? [], todaySchedule, cutoff, pulseReceivedAt)['15m'].bars] as const))
+    }).catch(() => new Map<string, Bar[]>()) : Promise.resolve(new Map<string, Bar[]>())
+  const benchmarks = ['SPY', 'QQQ'].map(symbol => regularUsFrames(bars.get(symbol) ?? [], benchmarkSchedule, cutoff, receivedAt))
   const benchmarkData = benchmarks.map((frames, index) => benchmarkEvidence(index === 0 ? 'SPY' : 'QQQ', frames))
   const regime = marketRegime(benchmarkData)
   const evaluated = new Map<UsTechnicalStrategy, Map<string, RuleEvaluation>>()
   for (const strategy of settings.strategies) {
     signal.throwIfAborted()
-    const results = strategy === 'ALPHA_V2' ? await evaluateAlphaV2Batch(worker, frames, at, '15m', signal) :
-      strategy === 'EMA_V2' ? await evaluateEmaV2Batch(worker, frames, at, '15m', false, signal) :
-        await evaluateSupertrendBatch(worker, frames, at, '15m', '1h', signal)
+    const results = strategy === 'ALPHA_V2' ? await evaluateAlphaV2Batch(worker, frames, receivedAt, '15m', signal) :
+      strategy === 'EMA_V2' ? await evaluateEmaV2Batch(worker, frames, receivedAt, '15m', false, signal) :
+        await evaluateSupertrendBatch(worker, frames, receivedAt, '15m', '1h', signal)
     evaluated.set(strategy, results)
   }
   const marketPulse = usMarketPulse(await pulseTask, marketBarEnd)
