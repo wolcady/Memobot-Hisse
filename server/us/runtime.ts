@@ -226,8 +226,16 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     const latest = database().prepare('SELECT value FROM us_scan_reports ORDER BY at DESC, id DESC LIMIT 1').get()
     const archive = database().prepare('SELECT id, at FROM us_scan_reports ORDER BY at DESC, id DESC LIMIT 30').all()
       .map(row => ({ id: String(row.id), at: String(row.at) }))
-    return { settings: scanSettings(), report: latest ? ranges.observe(JSON.parse(String(latest.value)) as UsScanReport) : null,
-      running: Boolean(scanTask), error: scanError, archive }
+    const settings = scanSettings()
+    const ranking = read<UniverseSnapshot>('universe-ranking/latest/' + settings.feed)
+    const top = new Set(ranking?.top ?? [])
+    return { settings, report: latest ? ranges.observe(JSON.parse(String(latest.value)) as UsScanReport) : null,
+      running: Boolean(scanTask), error: scanError, archive,
+      ranking: { running: Boolean(rankingTask), progress: rankingProgress, error: rankingError,
+        latest: ranking ? { version: ranking.version, tradingDay: ranking.tradingDay, session: ranking.session,
+          phase: ranking.phase, observedAt: ranking.observedAt, feed: ranking.feed, policyVersion: ranking.policyVersion,
+          eligible: ranking.eligible, rankedCount: ranking.ranked.length, unavailableCount: ranking.unavailable.length,
+          top: ranking.ranked.filter(row => top.has(row.symbol)) } : null } }
   }
   function researchView(symbol: string) {
     const report = scanView().report
