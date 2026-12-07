@@ -33,7 +33,7 @@ export interface UsUniverseRank {
 /** Daily ranking only; a high rank is not an entry signal. No imputation of missing evidence. */
 export function rankUsDaily(symbol: string, bars: readonly UsDailyBar[], expectedDay: string, benchmarkReturn20: number): UsUniverseRank | null {
   if (bars.length < 200 || !Number.isFinite(benchmarkReturn20)) return null
-  const values = bars.slice(-252)
+  const values = bars
   if (values.some((bar, i) => ![bar.open, bar.high, bar.low, bar.close, bar.volume].every(Number.isFinite) ||
     bar.low <= 0 || bar.high < Math.max(bar.open, bar.close) || bar.low > Math.min(bar.open, bar.close) || bar.volume < 0 ||
     !Number.isFinite(Date.parse(bar.at)) || (i > 0 && Date.parse(bar.at) <= Date.parse(values[i - 1].at)))) return null
@@ -61,7 +61,8 @@ export function rankUsDaily(symbol: string, bars: readonly UsDailyBar[], expecte
   const low52 = complete ? Math.min(...annual.map(row => row.low)) : null
   const distanceFromHigh52 = high52 === null ? null : 1 - last.close / high52
   const distanceFromLow52 = low52 === null ? null : last.close / low52 - 1
-  const volumeRatio = last.volume / average(recent.slice(0, -1).map(row => row.volume))
+  const priorVolume = average(recent.slice(0, -1).map(row => row.volume))
+  const volumeRatio = priorVolume > 0 ? last.volume / priorVolume : 0
   const previousHigh = Math.max(...annual.slice(0, -1).map(row => row.high))
   let range52Score = 0
   let range52State: UsUniverseRank['range52State'] = 'INSUFFICIENT'
