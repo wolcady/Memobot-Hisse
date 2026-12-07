@@ -371,6 +371,27 @@ export function alpacaPaperClient(access: Credentials, request: typeof fetch = f
         low52: complete ? Math.min(...bars.map(bar => bar.low)) : null,
       }
     },
+    async dailyBatch(symbols: readonly string[], feed: UsStockFeed, start: string, end: string) {
+      if (!symbols.length || symbols.length > 32) throw new AlpacaRequestError('Günlük fiyat paketi geçersiz.')
+      const query = new URLSearchParams({ symbols: symbols.join(','), timeframe: '1Day', start, end,
+        limit: '10000', adjustment: 'split', feed })
+      const result = new Map(symbols.map(symbol => [symbol, [] as AlpacaBar[]]))
+      const tokens = new Set<string>()
+      for (;;) {
+        const page = await get<{ bars?: Record<string, AlpacaBar[]>; next_page_token?: string }>(dataOrigin, '/v2/stocks/bars', query)
+        if (!page || !page.bars || typeof page.bars !== 'object' || Array.isArray(page.bars)) {
+          throw new AlpacaRequestError('Günlük fiyat paketi doğrulanamadı.')
+        }
+        for (const [symbol, rows] of Object.entries(page.bars)) {
+          if (Array.isArray(rows)) result.get(symbol)?.push(...rows)
+        }
+        const token = page.next_page_token
+        if (!token) return result
+        if (tokens.has(token) || tokens.size >= 6) throw new AlpacaRequestError('Günlük fiyat paketi sayfalaması tamamlanamadı.')
+        tokens.add(token)
+        query.set('page_token', token)
+      }
+    },
     async intraday(symbols: readonly string[], feed: UsStockFeed, start: string, end: string) {
       const query = new URLSearchParams({ symbols: symbols.join(','), timeframe: '15Min', start, end,
         limit: '10000', adjustment: 'split', feed })
