@@ -218,7 +218,7 @@ export function rankUsPreview(rows: readonly AlpacaBar[], cutoff: number) {
 
 export async function prioritizeUsCandidates(input: {
   client: Pick<ReturnType<typeof alpacaPaperClient>, 'intraday'>
-  candidates: UsAsset[]; feed: UsScanSettings['feed']; now: number; limit: number; signal: AbortSignal
+  candidates: UsAsset[]; feed: UsScanSettings['feed']; now: number; limit: number; signal: AbortSignal; priority?: ReadonlySet<string>
 }) {
   const { client, candidates, feed, now, limit, signal } = input
   if (candidates.length <= limit) return candidates
@@ -235,7 +235,9 @@ export async function prioritizeUsCandidates(input: {
     }
   }
   // Reserve half the slots for the existing oldest-first rotation to prevent starvation.
-  const reserved = candidates.slice(0, Math.ceil(limit / 2))
+  const priority = candidates.filter(asset => input.priority?.has(asset.symbol)).slice(0, Math.max(1, Math.floor(limit / 4)))
+  const priorityKeys = new Set(priority.map(asset => asset.symbol))
+  const reserved = [...priority, ...candidates.filter(asset => !priorityKeys.has(asset.symbol)).slice(0, Math.ceil((limit - priority.length) / 2))]
   const seen = new Set(reserved.map(asset => asset.symbol))
   const ranked = candidates.filter(asset => !seen.has(asset.symbol)).sort((a, b) =>
     (scores.get(b.symbol) ?? -Infinity) - (scores.get(a.symbol) ?? -Infinity))
