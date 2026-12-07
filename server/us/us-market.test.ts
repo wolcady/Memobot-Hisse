@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { closedDailyBars, alpacaPaperClient, AlpacaRequestError } from './alpaca.ts'
 import { annualFundamental } from './sec.ts'
-import { evaluateUsFundamental, parseUsFundamentalPolicy } from './fundamental-filter.ts'
+import { defaultUsFundamentalPolicy, evaluateUsFundamental, parseUsFundamentalPolicy } from './fundamental-filter.ts'
 import { regularUsFrames } from './technical.ts'
 import { parseUsPaperLimits, usPaperPreflight } from './paper-risk.ts'
 
@@ -116,4 +116,12 @@ test('ABD takvimi tarih aralığını ve seans tekilliğini doğrular', async ()
   await assert.rejects(client([winter, winter]).calendar('NYSE', '2025-11-28', '2025-11-28'), AlpacaRequestError)
   await assert.rejects(client([summer]).calendar('NYSE', '2025-11-28', '2025-11-28'), AlpacaRequestError)
   await assert.rejects(client([{ ...winter, core_end: '2025-11-29T18:00:00Z' }]).calendar('NYSE', '2025-11-28', '2025-11-28'), AlpacaRequestError)
+})
+
+test('Automatic sector defaults distinguish operating and financial companies', () => {
+  const input = defaultUsFundamentalPolicy()
+  assert.ok(input.profiles.length > 30)
+  assert.deepEqual(parseUsFundamentalPolicy(input), input)
+  assert.ok(input.profiles.find(p => p.sicPrefix === '35')?.rules.some(r => r.metric === 'liabilitiesRatio' && r.role === 'gate'))
+  assert.ok(!input.profiles.find(p => p.sicPrefix === '60')?.rules.some(r => r.metric === 'liabilitiesRatio'))
 })
