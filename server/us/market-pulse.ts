@@ -42,3 +42,13 @@ export function usMarketPulse(rows: ReadonlyMap<string, readonly Bar[]>, asOf: s
     smallCapsPercent: sessionPulse(rows.get('IWM') ?? [], asOf).changePercent,
   }
 }
+
+/** Diagnostic only: sector ETF participation is a proxy, not stock-universe breadth. */
+export function sectorParticipation(pulse: UsMarketPulse) {
+  const observed = pulse.total - pulse.missing
+  const coverage = pulse.total > 0 ? observed / pulse.total : 0
+  if (observed < 8 || coverage < 0.7) return { coverage, netBreadthPercent: null, state: 'INSUFFICIENT' as const }
+  const netBreadthPercent = 100 * (pulse.rising - pulse.falling) / observed
+  const state = netBreadthPercent >= 40 ? 'POSITIVE' as const : netBreadthPercent <= -40 ? 'NEGATIVE' as const : 'MIXED' as const
+  return { coverage, netBreadthPercent, state }
+}
