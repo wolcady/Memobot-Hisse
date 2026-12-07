@@ -1,0 +1,208 @@
+import { spawn, execFileSync } from 'node:child_process'
+import { existsSync, mkdirSync, readFileSync, writeFileSync, renameSync, rmSync, openSync, closeSync } from 'node:fs'
+import { resolve, join } from 'node:path'
+import { setTimeout as wait } from 'node:timers/promises'
+import { randomUUID } from 'node:crypto'
+import { fileURLToPath } from 'node:url'
+
+const root = fileURLToPath(new URL('../', import.meta.url))
+process.chdir(root)
+if (existsSync('.env')) process.loadEnvFile('.env')
+const dir = resolve('runtime', 'watchdog')
+mkdirSync(dir, { recursive: true })
+const port = Number(process.env.PORT ?? 3017)
+if (!Number.isInteger(port) || port < 1 || port > 65535) throw Error('PORT geçersiz.')
+const statePath = join(dir, 'state.json'), approvalPath = join(dir, 'approval.json'), eventPath = join(dir, 'event.json')
+const lockPath = join(dir, 'owner.pid')
+const read = path => { try { return JSON.parse(readFileSync(path, 'utf8')) } catch { return null } }
+function write(path, value) {
+  const tmp = path + '.' + randomUUID() + '.tmp'
+  writeFileSync(tmp, JSON.stringify(value), { flag: 'wx' })
+  renameSync(tmp, path)
+}
+function alive(pid) { try { process.kill(pid, 0); return true } catch (error) { return error.code !== 'ESRCH' } }
+let lock
+try { lock = openSync(lockPath, 'wx') }
+catch {
+  const owner = Number(readFileSync(lockPath, 'utf8'))
+  if (!Number.isInteger(owner) || owner <= 0 || alive(owner)) throw Error('Bekçi zaten çalışıyor veya kilit kontrolü gerekli.')
+  rmSync(lockPath)
+  lock = openSync(lockPath, 'wx')
+}
+writeFileSync(lock, String(process.pid))
+closeSync(lock)
+process.on('exit', () => { try { rmSync(lockPath) } catch {} })
+const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', timeout: 20000,
+  env: { ...process.env, GIT_TERMINAL_PROMPT: '0' }, stdio: ['ignore', 'pipe', 'pipe'] }).trim()
+const sha = value => typeof value === 'string' && /^[0-9a-f]{40}$/.test(value)
+const origin = git('remote', 'get-url', 'origin')
+if (!/^(https:\/\/github\.com\/|git@github\.com:)wolcady\/memobot-hisse(?:\.git)?$/i.test(origin)) throw Error('Beklenmeyen GitHub origin.')
+const current = () => git('rev-parse', 'HEAD')
+const clean = () => !git('status', '--porcelain', '--untracked-files=normal') && git('branch', '--show-current') === 'main'
+const secret = randomUUID()
+let child, stopping = false, failures = 0, update = null, nextCheck = 0, nextStart = 0
+let state = { running: true, phase: 'STARTING', current: current(), update: null, message: '', checkedAt: null }
+function status(phase, message = '') {
+  state = { ...state, phase, message, current: current(), update, updatedAt: new Date().toISOString() }
+  write(statePath, state)
+}
+function event(message) { write(eventPath, { id: randomUUID(), message, at: new Date().toISOString() }) }
+async function health() {
+  try {
+    const res = await fetch('http://127.0.0.1:' + port + '/api/watchdog/health', { headers: { 'x-memobot-supervisor': secret }, signal: AbortSignal.timeout(4000) })
+    return res.ok ? await res.json() : null
+  } catch { return null }
+}
+function start() {
+  if (child && child.exitCode === null && child.signalCode === null) return
+  child = spawn(process.execPath, ['--env-file-if-exists=.env', 'server/main.ts'], {
+    cwd: root, env: { ...process.env, HOST: '127.0.0.1', PORT: String(port), MEMOBOT_WATCHDOG_SECRET: secret },
+    stdio: ['ignore', 'inherit', 'inherit', 'ipc'], windowsHide: true,
+  })
+  child.on('error', () => { failures++; nextStart = Date.now() + 30000 })
+  child.on('exit', () => { nextStart = Date.now() + 10000 })
+}
+async function ready(ms = 60000) {
+  const until = Date.now() + ms
+  while (Date.now() < until && child?.exitCode === null && child?.signalCode === null) {
+    if ((await health())?.ready) return true
+    await wait(1000)
+  }
+  return false
+}
+async function stopChild(force = false) {
+  if (!child || child.exitCode !== null || child.signalCode !== null) return
+  if (child.connected) child.send({ type: 'watchdog-stop', secret })
+  const until = Date.now() + 90000
+  while (child.exitCode === null && child.signalCode === null && Date.now() < until) await wait(500)
+  if (child.exitCode === null && child.signalCode === null) {
+    if (!force) throw Error('Güvenli kapanış tamamlanmadı.')
+    child.kill()
+    for (let n = 0; n < 20 && child.exitCode === null && child.signalCode === null; n++) await wait(500)
+    if (child.exitCode === null && child.signalCode === null) throw Error('Bot süreci kapanmadı.')
+  }
+}
+function run(command, args, cwd, timeout = 900000) {
+  return new Promise((ok, fail) => {
+    const npm = command === 'npm.cmd'
+    // On Windows launch npm via its bundled JS entry; no shell interpretation of GitHub text.
+    const npmJs = join(resolve(process.execPath, '..'), 'node_modules', 'npm', 'bin', 'npm-cli.js')
+    const executable = npm ? process.execPath : command
+    const actual = npm ? [npmJs, ...args] : args
+    if (npm && !existsSync(npmJs)) return fail(Error('Node kurulumunda npm-cli.js bulunamadı.'))
+    const job = spawn(executable, actual, { cwd, stdio: 'inherit', windowsHide: true,
+      env: { ...process.env, GIT_TERMINAL_PROMPT: '0' } })
+    const timer = setTimeout(() => { job.kill(); fail(Error('Kurulum veya test zaman aşımı.')) }, timeout)
+    job.once('error', error => { clearTimeout(timer); fail(error) })
+    job.once('exit', code => { clearTimeout(timer); code === 0 ? ok() : fail(Error(command + ' başarısız (' + code + ')')) })
+  })
+}
+function inspect() {
+  const head = current()
+  git('fetch', '--no-tags', 'origin', 'main')
+  const target = git('rev-parse', 'FETCH_HEAD')
+  state.checkedAt = new Date().toISOString()
+  if (target === head) { update = null; return }
+  try { git('merge-base', '--is-ancestor', head, target) } catch { update = null; throw Error('main ile yerel geçmiş ayrışmış; otomatik güncelleme kapalı.') }
+  if (!sha(target)) throw Error('Geçersiz sürüm.')
+  update = { sha: target, base: head, notes: git('log', '--format=%s', '-20', head + '..' + target).split('\n').filter(Boolean) }
+}
+const journalPath = join(dir, 'transaction.json')
+function rollback(tx) {
+  // Only tracked code and staged dependency/build directories; runtime and .env are never reset.
+  if (current() === tx.target) git('reset', '--keep', tx.base)
+  for (const name of ['node_modules', 'dist']) {
+    const backup = join(dir, tx.id + '-' + name)
+    if (existsSync(backup)) {
+      rmSync(resolve(name), { recursive: true, force: true })
+      renameSync(backup, resolve(name))
+    }
+  }
+  rmSync(journalPath, { force: true })
+}
+async function apply(target) {
+  if (!clean() || !update || update.sha !== target || current() !== update.base) throw Error('Çalışma ağacı temiz main değil veya onaylanan sürüm değişti.')
+  const tx = { id: randomUUID(), base: current(), target }
+  const stage = join(dir, 'stage-' + tx.id)
+  let changed = false
+  try {
+    status('VALIDATING', 'Onaylanan sürüm ayrı çalışma alanında hazırlanıyor.')
+    git('worktree', 'add', '--detach', stage, target)
+    await run('npm.cmd', ['ci'], stage)
+    await run('npm.cmd', ['test'], stage)
+    await run('npm.cmd', ['run', 'build'], stage)
+    // Python requirements are never changed in-place. Explicit project manifest changes require a separately validated environment.
+    const files = git('diff', '--name-only', tx.base, target).split('\n')
+    if (files.some(name => /(^|\/)(requirements[^/]*\.txt|pyproject\.toml|Borsapy-Kur\.cmd|.*python.*lock)$/i.test(name))) {
+      throw Error('Python bağımlılık tanımı değişti; doğrulanmış yeni sanal ortam gerekli, çalışan sürüm korundu.')
+    }
+    if (!clean() || current() !== tx.base) throw Error('Yerel kod hazırlık sırasında değişti.')
+    const safe = await health()
+    if (!safe?.ready || !safe?.updateSafe) throw Error('PAPER otomasyonunu kapat ve açık emir/pozisyonları kontrol et; güncelleme ertelendi.')
+    status('INSTALLING', 'Bot güvenli kapatılıyor.')
+    await stopChild()
+    write(journalPath, tx)
+    changed = true
+    for (const name of ['node_modules', 'dist']) {
+      if (existsSync(resolve(name))) renameSync(resolve(name), join(dir, tx.id + '-' + name))
+    }
+    git('merge', '--ff-only', target)
+    for (const name of ['node_modules', 'dist']) renameSync(join(stage, name), resolve(name))
+    start()
+    if (!await ready()) throw Error('Yeni sürüm sağlık kontrolünden geçmedi.')
+    rmSync(journalPath, { force: true })
+    changed = false
+    update = null
+    status('RUNNING', 'Güncelleme tamamlandı.')
+    event('MemoBot Hisse güncellendi: ' + target.slice(0, 8))
+  } catch (error) {
+    if (changed) {
+      await stopChild()
+      rollback(tx)
+      start()
+      if (!await ready()) throw Error('Geri dönüş sonrası bot açılmadı.')
+    } else if (!child || child.exitCode !== null || child.signalCode !== null) start()
+    throw error
+  } finally {
+    try { if (existsSync(stage)) git('worktree', 'remove', '--force', stage) } catch {}
+  }
+}
+process.on('SIGINT', () => { stopping = true })
+process.on('SIGTERM', () => { stopping = true })
+const interrupted = read(journalPath)
+if (interrupted) {
+  if (!sha(interrupted.base) || !sha(interrupted.target) || !/^[0-9a-f-]{36}$/.test(interrupted.id)) throw Error('Güncelleme günlüğü geçersiz.')
+  rollback(interrupted)
+}
+// Existing unmanaged service is not killed; require the user to stop it once before taking ownership.
+try {
+  const response = await fetch('http://127.0.0.1:' + port + '/', { signal: AbortSignal.timeout(2000) })
+  if (response) throw Error('Port dolu; mevcut MemoBot sürecini kapat.')
+} catch (error) { if (error.message === 'Port dolu; mevcut MemoBot sürecini kapat.') throw error }
+start()
+if (await ready()) status('RUNNING')
+while (!stopping) {
+  try {
+    if (!child || child.exitCode !== null || child.signalCode !== null) {
+      if (Date.now() >= nextStart) { start(); event('MemoBot Hisse süreci yeniden başlatıldı.'); if (await ready()) failures = 0 }
+    } else if (!(await health())?.ready) {
+      if (++failures >= 3) { await stopChild(true); start(); failures = 0; event('MemoBot Hisse sağlık kontrolü sonrası yeniden başlatıldı.') }
+    } else failures = 0
+    if (Date.now() >= nextCheck) {
+      nextCheck = Date.now() + 300000
+      try { inspect(); status(update ? 'AVAILABLE' : 'RUNNING') }
+      catch { status('CHECK_ERROR', 'GitHub kontrolü başarısız veya geçmiş ayrışmış.') }
+    }
+    const approval = read(approvalPath)
+    if (approval) {
+      rmSync(approvalPath, { force: true })
+      if (sha(approval.sha) && approval.sha === update?.sha) {
+        try { await apply(approval.sha) }
+        catch (error) { status('FAILED', error.message); event('MemoBot Hisse güncellemesi tamamlanmadı; bekçi durumunu kontrol et.') }
+      }
+    }
+  } catch (error) { status('ERROR', error.message) }
+  await wait(10000)
+}
+await stopChild()
+status('STOPPED')
