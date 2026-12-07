@@ -12,6 +12,9 @@ import type { ClosingReportStatus, ReportDeliveryState } from '../../shared/clos
 import { iso, localDay, shiftDay } from '../bist/calendar.ts'
 import type { BulletinMailbox } from '../bulletins/config.ts'
 import { uiRequest } from '../ui-request.ts'
+import type { ModelPortfolioView } from '../../shared/model-portfolio.ts'
+import { modelSummary, modelMarkdown, type ModelMark } from './model-summary.ts'
+import { usModelSummary } from './model-summary.ts'
 import type { UsClosingReport } from '../us/closing-report.ts'
 import { buildReport, markdownReport } from './content.ts'
 import { reportNames, sendClosingReport } from './smtp.ts'
@@ -19,7 +22,7 @@ import type { ReportFiles } from './smtp.ts'
 
 interface Options {
   usClosing?: (day: string) => Promise<{ state: 'WAITING' | 'CLOSED' | 'HOLIDAY' | 'UNAVAILABLE'; report?: UsClosingReport }>
-  bistModel?: () => unknown
+  bistModel?: (day: string) => { view: ModelPortfolioView; mark: ModelMark | null }
   research?: (day:string)=>ReturnType<ReturnType<typeof import('../research/runtime.ts').startResearch>['report']>
   view(day: string): DailyAnalysisView
   evaluations(day: string): MonitorEvaluation[]
@@ -49,6 +52,7 @@ export function startClosingReports({ view, evaluations, trades, manual, portfol
     const next = new DatabaseSync(file)
     next.exec("PRAGMA busy_timeout=3000; CREATE TABLE IF NOT EXISTS reports (day TEXT PRIMARY KEY, created TEXT NOT NULL," +
       "json TEXT NOT NULL, markdown TEXT NOT NULL, state TEXT NOT NULL, delivered TEXT, next INTEGER NOT NULL DEFAULT 0);")
+    next.exec('CREATE TABLE IF NOT EXISTS bist_model_marks(day TEXT PRIMARY KEY, value TEXT NOT NULL)')
     if (auto) next.exec("UPDATE reports SET state='UNCERTAIN' WHERE state='SENDING'")
     return db = next
   }
@@ -80,9 +84,13 @@ export function startClosingReports({ view, evaluations, trades, manual, portfol
       if (stopped) return
       const document = buildReport({ day, research:research?.(day), generatedAt: iso(clock()), view: analysis, evaluations: evaluations(day),
         trades: trades(), manual: manual(day), portfolio: positions, signals: signals?.(day), snapshot, candles, historyView: view })
-      const frozen = { ...document, model_portfolio: bistModel?.() ?? null }
+      const model = bistModel?.(day)
+      if (model?.mark) sql.prepare('INSERT OR REPLACE INTO bist_model_marks VALUES (?,?)').run(day, JSON.stringify(model.mark))
+      const marks = sql.prepare('SELECT value FROM bist_model_marks WHERE day<=? ORDER BY day').all(day).map(row => JSON.parse(String(row.value)) as ModelMark)
+      const modelReport = model ? modelSummary('TRY', day, model.view.account, marks, model.view.revisions ?? []) : null
+      const frozen = { ...document, model_portfolio: modelReport }
       sql.prepare("INSERT OR IGNORE INTO reports(day,created,json,markdown,state) VALUES (?,?,?, ?,?)")
-        .run(day, document.generated_at, JSON.stringify(frozen, null, 2), markdownReport(document), usClosing ? 'WAITING' : 'PENDING')
+        .run(day, document.generated_at, JSON.stringify(frozen, null, 2), markdownReport(document) + (modelReport ? modelMarkdown('BIST Model Portföy', modelReport) : ''), usClosing ? 'WAITING' : 'PENDING')
       files = get(day)
     }
     if (usClosing && files && status(day).state === 'WAITING') {
@@ -90,8 +98,9 @@ export function startClosingReports({ view, evaluations, trades, manual, portfol
       if (us.state === 'WAITING' || us.state === 'UNAVAILABLE' || stopped) return
       const bist = JSON.parse(files.json)
       const combined = { ...bist, report_type: 'memobot_bist_us_daily_v1', schema_version: 3,
-        BIST: bist, US: us.report ?? { day, state: us.state }, SYSTEM: { generatedAt: iso(clock()), usState: us.state } }
+        BIST: bist, US: us.report ? { ...us.report, modelPortfolioSummary: us.report.modelPortfolio ? usModelSummary(day, us.report.modelPortfolio) : null } : { day, state: us.state }, SYSTEM: { generatedAt: iso(clock()), usState: us.state } }
       const report = us.report
+      const modelReport = report?.modelPortfolio ? usModelSummary(day, report.modelPortfolio) : null
       const extra = report ? [
         '', '## ABD · ' + day + ' (USD)', '',
         'Tarama: ' + report.summary.scans + ' · Benzersiz sinyal: ' + report.summary.uniqueSignals,
@@ -105,7 +114,7 @@ export function startClosingReports({ view, evaluations, trades, manual, portfol
         '', 'Ayrıntılı taramalar, ileri izleme ve piyasa verileri JSON ekinde.'
       ].join('\n') : '\n## ABD\nResmî seans yok (tatil).\n'
       sql.prepare("UPDATE reports SET json=?,markdown=?,state='PENDING' WHERE day=? AND state='WAITING'")
-        .run(JSON.stringify(combined, null, 2), files.markdown + extra + '\n', day)
+        .run(JSON.stringify(combined, null, 2), files.markdown + extra + '\n' + (modelReport ? modelMarkdown('ABD Model Portföy', modelReport) : ''), day)
       files = get(day)
     }
     const config = mail()
