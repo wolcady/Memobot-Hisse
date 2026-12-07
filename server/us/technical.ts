@@ -11,7 +11,7 @@ import { evaluateSupertrendBatch, supertrendEvidenceVersion } from '../strategy/
 import type { alpacaPaperClient, AlpacaBar, UsSession } from './alpaca.ts'
 import { validStockBar } from './alpaca.ts'
 import { decideUsScan, usDecisionVersion } from './decision-v2.ts'
-import { pulseSymbols, sessionPulse, usMarketPulse, usSectorProxy, sectorParticipation } from './market-pulse.ts'
+import { pulseSymbols, sessionPulse, usMarketPulse, usSectorProxy, sectorParticipation, usMarketContextPreview } from './market-pulse.ts'
 
 const dayMs = 86_400_000
 const slotMs = 15 * 60_000
@@ -327,6 +327,8 @@ export async function runUsTechnicalScan(input: {
       } : undefined
       const decision = decideUsScan({ bar: last, signals, prior, support, resistance, regime, marketBarEnd, decisionAt: publishedAt,
         fundamentalScore: fundamentalScores?.get(asset.symbol) ?? null })
+      decision.marketContextPreview = usMarketContextPreview({ regime, pulse: marketPulse, marketBarEnd,
+        sectorChange, relativePoints: sectorContext?.relativePoints ?? null })
       const chart = signals.some(item => item.direction !== 'BEKLE') ? series.bars.slice(-60).map(bar => ({
         at: bar.start, end: bar.end, open: bar.open, high: bar.high, low: bar.low, close: bar.close, volume: bar.volume ?? 0,
       })) : undefined
