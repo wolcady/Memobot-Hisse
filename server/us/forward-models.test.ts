@@ -59,3 +59,15 @@ test('held-out evaluation counts future sessions only and waits for the fixed wi
   assert.equal(completed.state, 'IMPROVED')
   assert.ok(completed.pairedSessionGain! > 0)
 })
+
+test('model fitting rejects duplicated, old or cross-cohort evidence', () => {
+  assert.throws(() => fitUsForwardModel(cohort, [...training.slice(0, 29), training[0]], freezeAt), /30/)
+  assert.throws(() => fitUsForwardModel(cohort, [{ ...training[0], feed: 'sip' }, ...training.slice(1)], freezeAt), /30/)
+  assert.throws(() => fitUsForwardModel(cohort, [decision('2026-08-01', 0, 65, -1), ...training.slice(1)], freezeAt), /30/)
+  const model = fitUsForwardModel(cohort, training, freezeAt)
+  const next = decision('2026-12-07', 0, 85, 1)
+  const now = Date.parse('2026-12-08T18:00:00Z')
+  assert.equal(assessUsForwardModel(model, [next, next], now).sample, 0)
+  assert.equal(assessUsForwardModel(model, [{ ...next, feed: 'sip' }], now).sample, 0)
+  assert.equal(assessUsForwardModel(model, [next], now).sample, 1)
+})
