@@ -1,6 +1,6 @@
 import { usFundamentalMetrics } from '../../shared/us-market.ts'
 import type {
-  UsFundamental, UsFundamentalDecision, UsFundamentalMetric, UsFundamentalPolicy, UsFundamentalPolicyInput, UsFundamentalRule,
+  UsAsset, UsFundamental, UsFundamentalDecision, UsFundamentalMetric, UsFundamentalPolicy, UsFundamentalPolicyInput, UsFundamentalRule,
 } from '../../shared/us-market.ts'
 
 const dayMs = 86_400_000
@@ -152,4 +152,19 @@ export function defaultUsFundamentalPolicy(): UsFundamentalPolicyInput {
     profiles.push({ sicPrefix: String(code).padStart(2, '0'), rules })
   }
   return parseUsFundamentalPolicy({ maxReportDays: 550, profiles })
+}
+
+/** Explicit provider-name evidence only; unknown instruments still require SEC issuer verification. */
+export function excludedUsFundamentalAsset(asset: UsAsset): string | null {
+  const name = asset.name.trim()
+  if (/\b(?:ETF|ETN|exchange.traded (?:fund|note)|warrants?|rights|preferred (?:stock|shares)|depositary shares representing preferred)\b/i.test(name)) {
+    return 'Şirket adi hissesi dışındaki araç, temel analiz kapsamına alınmadı.'
+  }
+  if (/\bunits?\b/i.test(name) && /\b(?:acquisition|SPAC|warrant|right|ordinary share|common stock)\b/i.test(name)) {
+    return 'Birleşik menkul kıymet, temel analiz kapsamına alınmadı.'
+  }
+  return null
+}
+export function needsExpandedUsFundamental(row: UsFundamental | undefined): boolean {
+  return !row || row.sic === undefined || !Object.hasOwn(row.annual, 'grossProfit')
 }
