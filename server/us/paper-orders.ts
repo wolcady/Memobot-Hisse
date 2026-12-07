@@ -37,13 +37,15 @@ function safeLegs(entry: AlpacaOrder, protection?: AlpacaOrder): AlpacaOrderLeg[
 function evolve(record: PaperRecord, entry: AlpacaOrder, portfolio: UsPaperPortfolio, now: string, protection?: AlpacaOrder): PaperRecord {
   const updated: PaperRecord = { ...record, updatedAt: now }
   if (entry.clientId !== record.id || entry.symbol !== record.symbol || entry.side !== 'buy' || entry.orderClass !== 'bracket' ||
-    entry.filledQty > record.plan.qty ||
+    entry.filledQty > record.plan.qty || entry.filledQty < record.filledQty ||
+    (entry.filledQty > 0 && entry.filledAvg === null) ||
     (protection && (protection.clientId !== record.protectionId || protection.symbol !== record.symbol ||
       protection.side !== 'sell' || protection.orderClass !== 'oco'))) {
     return { ...updated, state: 'ATTENTION', detail: 'Alpaca emir kimliği veya dolumu yerel planla eşleşmiyor.' }
   }
   const legs = safeLegs(entry, protection)
   const exitQty = legs.reduce((total, leg) => total + leg.filledQty, 0)
+  if (exitQty < record.exitQty) return { ...updated, state: 'ATTENTION', detail: 'Alpaca çıkış dolumu önceki doğrulanmış kayıttan düşük.' }
   const exitAvg = exitQty > 0 && legs.every(leg => leg.filledQty === 0 || leg.filledAvg !== null)
     ? legs.reduce((total, leg) => total + leg.filledQty * (leg.filledAvg ?? 0), 0) / exitQty : null
   const filled = {
@@ -54,7 +56,7 @@ function evolve(record: PaperRecord, entry: AlpacaOrder, portfolio: UsPaperPortf
   }
   if (exitQty > entry.filledQty) return { ...filled, state: 'ATTENTION', detail: 'Çıkış dolumları giriş adedini aştı.' }
   const position = portfolio.positions.find(row => row.symbol === record.symbol)
-  if (entry.filledQty > 0 && exitQty === entry.filledQty && !position) return { ...filled, state: 'CLOSED', detail: 'Giriş ve kapanış dolumları uzlaştırıldı.' }
+  if (entry.filledQty > 0 && exitQty === entry.filledQty && !position && exitAvg !== null && entry.filledAvg !== null) return { ...filled, state: 'CLOSED', detail: 'Giriş ve kapanış dolumları uzlaştırıldı.' }
   if (terminal.has(entry.status) && entry.filledQty === 0 && !position) {
     return { ...filled, state: 'VOID', detail: entry.status === 'rejected' ? 'Alpaca giriş emrini reddetti.' : 'Giriş emri dolumsuz kapandı.' }
   }
@@ -180,7 +182,8 @@ export function startPaperOrders(database: () => DatabaseSync) {
     if (!claimed) return false
     try {
       const result = await provider.submitPaperBracket(record)
-      if (result.clientId !== id || result.symbol !== record.symbol || result.side !== 'buy' || result.orderClass !== 'bracket') {
+      if (result.clientId !== id || result.symbol !== record.symbol || result.side !== 'buy' || result.orderClass !== 'bracket' ||
+        result.filledQty > record.plan.qty || (result.filledQty > 0 && result.filledAvg === null)) {
         throw new AlpacaRequestError('Alpaca gönderim yanıtı yerel emirle eşleşmedi.')
       }
       const state = result.filledQty === record.plan.qty ? 'ENTRY_FILLED' : result.filledQty > 0 ? 'ENTRY_PARTIAL' : 'ENTRY_PENDING'
