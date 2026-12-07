@@ -169,12 +169,19 @@ export function alpacaPaperClient(access: Credentials, request: typeof fetch = f
   async function calendar(exchange: UsExchange, start: string, end: string) {
     const response = await get<{ calendar: UsSession[] }>(paperOrigin, '/v3/calendar/' + exchange,
       new URLSearchParams({ start, end, timezone: 'UTC' }))
-    if (!Array.isArray(response?.calendar) ||
-      response.calendar.some(session => !session?.date || !Number.isFinite(Date.parse(session.core_start)) ||
-        !(Date.parse(session.core_end) > Date.parse(session.core_start)))) {
-      throw new AlpacaRequestError('İşlem takvimi doğrulanamadı.')
+    if (!Array.isArray(response?.calendar)) throw new AlpacaRequestError('İşlem takvimi doğrulanamadı.')
+    const dates = new Set<string>()
+    for (const session of response.calendar) {
+      const open = Date.parse(session?.core_start)
+      const close = Date.parse(session?.core_end)
+      if (!session || typeof session.date !== 'string' || session.date < start || session.date > end ||
+        !Number.isFinite(open) || !Number.isFinite(close) || close <= open ||
+        newYorkDate.format(open) !== session.date || newYorkDate.format(close) !== session.date || dates.has(session.date)) {
+        throw new AlpacaRequestError('İşlem takvimi doğrulanamadı.')
+      }
+      dates.add(session.date)
     }
-    return response.calendar
+    return [...response.calendar].sort((left, right) => left.date.localeCompare(right.date))
   }
 
   async function optionContracts(underlying: string, query: URLSearchParams) {
