@@ -21,11 +21,15 @@ export function sessionPulse(bars: readonly Bar[], asOf: string | null) {
   if (!latest || latest.end !== asOf) return missing
   const session = bars.filter(bar => bar.session === latest.session)
   const start = session[0]
-  if (!start || start.sessionIndex !== 0 || session.length !== latest.sessionIndex + 1 || start.open <= 0) return missing
+  if (!start || start.sessionIndex !== 0 || session.length !== latest.sessionIndex + 1 ||
+    session.some((bar, index) => bar.sessionIndex !== index || bar.sessionSize !== latest.sessionSize ||
+      !Number.isFinite(bar.open) || !Number.isFinite(bar.close) || bar.open <= 0 || bar.close <= 0 ||
+      (index > 0 && bar.start !== session[index - 1].end))) return missing
+  const volumeKnown = session.every(bar => bar.volume !== null && Number.isFinite(bar.volume) && bar.volume >= 0)
   return {
     changePercent: (latest.close / start.open - 1) * 100,
-    volume: session.reduce((sum, bar) => sum + (bar.volume ?? 0), 0),
-    dollarVolume: session.reduce((sum, bar) => sum + (bar.volume ?? 0) * bar.close, 0),
+    volume: volumeKnown ? session.reduce((sum, bar) => sum + (bar.volume ?? 0), 0) : null,
+    dollarVolume: volumeKnown ? session.reduce((sum, bar) => sum + (bar.volume ?? 0) * bar.close, 0) : null,
   }
 }
 
@@ -37,4 +41,14 @@ export function usMarketPulse(rows: ReadonlyMap<string, readonly Bar[]>, asOf: s
     flat: changes.filter(value => value === 0).length, missing: sectors.length - changes.length, sectors,
     smallCapsPercent: sessionPulse(rows.get('IWM') ?? [], asOf).changePercent,
   }
+}
+
+/** Diagnostic only: sector ETF participation is a proxy, not stock-universe breadth. */
+export function sectorParticipation(pulse: UsMarketPulse) {
+  const observed = pulse.total - pulse.missing
+  const coverage = pulse.total > 0 ? observed / pulse.total : 0
+  if (observed < 8 || coverage < 0.7) return { coverage, netBreadthPercent: null, state: 'INSUFFICIENT' as const }
+  const netBreadthPercent = 100 * (pulse.rising - pulse.falling) / observed
+  const state = netBreadthPercent >= 40 ? 'POSITIVE' as const : netBreadthPercent <= -40 ? 'NEGATIVE' as const : 'MIXED' as const
+  return { coverage, netBreadthPercent, state }
 }
