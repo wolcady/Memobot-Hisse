@@ -1,4 +1,4 @@
-import type { UsMarketPulse } from '../../shared/us-market.ts'
+import type { UsMarketPulse, UsScanDecision, UsScanReport } from '../../shared/us-market.ts'
 import type { Bar } from '../strategy/data.ts'
 
 export const sectorEtfs = ['XLB', 'XLC', 'XLE', 'XLF', 'XLI', 'XLK', 'XLP', 'XLRE', 'XLU', 'XLV', 'XLY'] as const
@@ -51,4 +51,34 @@ export function sectorParticipation(pulse: UsMarketPulse) {
   const netBreadthPercent = 100 * (pulse.rising - pulse.falling) / observed
   const state = netBreadthPercent >= 40 ? 'POSITIVE' as const : netBreadthPercent <= -40 ? 'NEGATIVE' as const : 'MIXED' as const
   return { coverage, netBreadthPercent, state }
+}
+
+
+/** Signed context score: positive supports upside, negative supports downside.
+ * Diagnostic only; ETF breadth is not full-market constituent breadth.
+ */
+export function usMarketContextPreview(input: {
+  regime: UsScanReport['results'][number]['regime']
+  pulse: UsMarketPulse
+  marketBarEnd: string | null
+  sectorChange: number | null
+  relativePoints: number | null
+}): NonNullable<UsScanDecision['marketContextPreview']> {
+  const { regime, pulse, marketBarEnd } = input
+  const participation = sectorParticipation(pulse)
+  const finite = (value: number | null) => value !== null && Number.isFinite(value) ? value : null
+  const fresh = marketBarEnd !== null && pulse.asOf === marketBarEnd
+  const breadth = fresh ? finite(participation.netBreadthPercent) : null
+  const smallCaps = fresh ? finite(pulse.smallCapsPercent) : null
+  const sector = fresh ? finite(input.sectorChange) : null
+  const relative = fresh ? finite(input.relativePoints) : null
+  const base = { version: 'us-market-context-shadow-1', status: 'SHADOW' as const, breadth, smallCaps, sector, relative }
+  if (regime === 'VERİ_EKSİK' || breadth === null || smallCaps === null || sector === null || relative === null) {
+    return { ...base, state: 'INSUFFICIENT', score: null }
+  }
+  const clamp = (n: number) => Math.max(-1, Math.min(1, n))
+  const benchmark = regime === 'ALIM_LEHİNE' ? 1 : regime === 'RİSKLİ' ? -1 : 0
+  const score = Math.round(35 * benchmark + 25 * clamp(breadth / 100) + 15 * clamp(smallCaps / 1) +
+    15 * clamp(sector / 1) + 10 * clamp(relative / 1))
+  return { ...base, score, state: score >= 35 ? 'RISK_ON' : score <= -35 ? 'RISK_OFF' : 'MIXED' }
 }
