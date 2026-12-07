@@ -34,11 +34,11 @@ type Payload = {
 const fmt = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 3 })
 const time = new Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul', dateStyle: 'short', timeStyle: 'short' })
 const chartTime = new Intl.DateTimeFormat('tr-TR', { timeZone: 'America/New_York', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
-const price = (value: number | null) => value === null ? '—' : fmt.format(value)
+const price = (value: number | null) => value === null || !Number.isFinite(value) ? '—' : fmt.format(value)
 const defaultPreferences: UsNoticePreferences = { signals: false, paper: false, options: false }
 
 function statistics(orders: readonly UsPaperOrder[], signal?: UsTechnicalSignal) {
-  const closed = orders.filter(order => order.state === 'CLOSED' && order.realizedGrossUsd !== null &&
+  const closed = orders.filter(order => order.state === 'CLOSED' && order.realizedGrossUsd !== null && Number.isFinite(order.realizedGrossUsd) &&
     (!signal || (order.plan.strategy === signal.strategy && order.plan.strategyVersion === signal.version)))
   const count = closed.length
   if (count < 3) return 'PAPER kapanış istatistiği · n=' + count + ' · örnek yetersiz'
@@ -96,14 +96,14 @@ export function startUsNotices(database: () => DatabaseSync, telegram?: MonitorT
     db.exec('BEGIN IMMEDIATE')
     try {
       for (const row of report.results) {
-        if (!row.barEnd || row.reason) continue
-        const prefix = 'signal/' + row.symbol + '/'
+        if (!row.barEnd || row.barEnd !== report.marketBarEnd || row.reason) continue
+        const prefix = 'signal/' + row.symbol + '/' + row.exchange + '/' + report.settings.feed + '/' + report.policyVersion + '/'
         if (row.decision?.direction === 'BEKLE') setting(prefix + 'decision', { plan: 'BEKLE' })
         const recent = row.decision?.disclosures?.filings.find(filing => filing.important &&
           Date.parse(filing.filed) >= Date.parse(row.barEnd!) - 7 * 86_400_000)
         for (const signal of usDecisionSignals(row)) {
           const key = prefix + (row.decision ? 'decision' : signal.strategy)
-          const plan = [signal.direction, signal.strategy, signal.version, signal.entry, signal.stop, signal.target].join('/')
+          const plan = row.decision?.episode?.id ?? [signal.direction, signal.strategy, signal.version, signal.entry, signal.stop, signal.target].join('/')
           const previous = db.prepare('SELECT value FROM us_notice_settings WHERE key = ?').get(key)
           if (previous && JSON.parse(String(previous.value)).plan === plan) continue
           setting(key, { plan })
@@ -137,7 +137,7 @@ export function startUsNotices(database: () => DatabaseSync, telegram?: MonitorT
       { qty: order.exitQty, at: order.exitObservedAt, name: 'PAPER çıkış dolumu', value: order.exitAvg },
     ]
     for (const event of events) {
-      if (!event.at || !event.qty || Date.now() - Date.parse(event.at) > 60 * 60_000) continue
+      if (!event.at || !Number.isFinite(Date.parse(event.at)) || !event.qty || Date.parse(event.at) > Date.now() || Date.now() - Date.parse(event.at) > 60 * 60_000) continue
       const label = order.symbol + ' · ' + event.name
       enqueue(order.id + '/' + event.name + '/' + event.qty, 'paper', label, {
         ...details(row, report), at: event.at, entry: order.plan.limit, stop: order.plan.stop, target: order.plan.target,
@@ -220,7 +220,13 @@ export function startUsNotices(database: () => DatabaseSync, telegram?: MonitorT
       mark('skipped', 'Gönderimden önce bağlantı, tercih veya çalışma durumu değişti.')
       return
     }
-    const result = await telegram.notify([...payload.lines, ...levels, picture ? '' : 'Grafik verisi kullanılamadı.'].filter(Boolean).join('\n'), signal, picture)
+    let result: Awaited<ReturnType<NonNullable<MonitorTelegram['notify']>>>
+    try {
+      result = await telegram.notify([...payload.lines, ...levels, picture ? '' : 'Grafik verisi kullanılamadı.'].filter(Boolean).join('\n'), signal, picture)
+    } catch {
+      mark('uncertain', 'Telegram teslimi doğrulanamadı; tekrar gönderilmeyecek.')
+      return
+    }
     if (result === 'sent') mark('sent', '')
     else if (result.uncertain) mark('uncertain', result.reason ?? 'Telegram teslimi doğrulanamadı.')
     else if (result.permanent || Number(row.attempts) >= 4) mark('failed', result.reason ?? 'Telegram isteği tamamlanamadı.')
