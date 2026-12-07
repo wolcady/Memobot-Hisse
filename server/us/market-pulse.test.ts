@@ -19,3 +19,14 @@ test('sector breadth excludes partial or stale sessions', () => {
   assert.equal(usSectorProxy('3674'), 'XLK')
   assert.equal(usSectorProxy('9999'), undefined)
 })
+
+
+test('sector pulse rejects duplicate slots and preserves missing volume', () => {
+  const third = { ...following, start: second, end: '2026-12-04T15:15:00.000Z', sessionIndex: 2 }
+  assert.equal(sessionPulse([bar, bar, third], third.end).changePercent, null)
+  assert.equal(sessionPulse([bar, { ...following, start: bar.start }], second).changePercent, null)
+  const missingVolume = sessionPulse([bar, { ...following, volume: null }], second)
+  assert.equal(missingVolume.changePercent, sessionPulse([bar, following], second).changePercent)
+  assert.equal(missingVolume.volume, null)
+  assert.equal(missingVolume.dollarVolume, null)
+})
