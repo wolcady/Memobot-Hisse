@@ -29,7 +29,7 @@ import { parseUsPaperLimits, usPaperPreflight, UsPaperRiskInputError } from './p
 import { startUsRangeArchive, usRangeArchiveSchema } from './range-archive.ts'
 import { SecRequestError, startSec } from './sec.ts'
 import { startUsNotices, usNoticeSchema } from './telegram.ts'
-import { initialUsScanSettings, parseUsScanSettings, runUsTechnicalScan, UsScanInputError } from './technical.ts'
+import { createUsTechnicalHistoryCache, initialUsScanSettings, parseUsScanSettings, runUsTechnicalScan, UsScanInputError } from './technical.ts'
 
 interface AssetSnapshot {
   at: string
@@ -84,6 +84,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
   let batchTask: Promise<void> | undefined
   let researchTask: Promise<void> | undefined
   let batch: UsFundamentalBatch | undefined
+  const technicalHistoryCache = createUsTechnicalHistoryCache()
   let scanTask: Promise<void> | undefined
   let scanController: AbortController | undefined
   let scanError: string | null = null
@@ -460,7 +461,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     scanTask = runUsTechnicalScan({
       client: provider, worker, settings, candidates, policyVersion: policy.version, fundamentalScores: eligible,
       fundamentalsSic: new Map(candidates.map(asset => [asset.symbol, fundamentals.get(asset.symbol)?.sic])),
-      eligible: eligible.size, now, signal: abort.signal,
+      eligible: eligible.size, now, signal: abort.signal, historyCache: technicalHistoryCache,
     }).then(({ report, tape, sessions }) => {
       abort.signal.throwIfAborted()
       const sql = database()
