@@ -40,7 +40,7 @@ test('ABD Karar V2 yeniden girişi yeni kapanışa bağlar', () => {
     settings: { feed: 'iex', maxSymbols: 1, strategies: ['ALPHA_V2'], automatic: false }, eligible: 1, results: [] }
   function at(barEnd: string, triggered: boolean) {
     const signals = triggered ? [buy] : [{ ...buy, direction: 'BEKLE' as const }]
-    const decision = decideUsScan({ ...input, bar: { ...bar, end: barEnd }, signals, decisionAt: barEnd, marketBarEnd: barEnd })
+    const decision = decideUsScan({ ...input, bar: { ...bar, end: barEnd, receivedAt: barEnd, sourceAt: barEnd }, signals, decisionAt: barEnd, marketBarEnd: barEnd })
     return { symbol: 'ABC', exchange: 'NYSE', barEnd, support: 99, resistance: 101,
       regime: 'ALIM_LEHİNE', decision, signals } satisfies UsScanReport['results'][number]
   }
@@ -60,4 +60,23 @@ test('ABD Karar V2 yeniden girişi yeni kapanışa bağlar', () => {
   trackUsDecision(reentry, { ...report, marketBarEnd: reentryAt }, reset)
   assert.equal(reentry.decision.episode?.state, 'REENTRY')
   assert.notEqual(reentry.decision.episode?.id, first.decision.episode?.id)
+})
+
+test('ABD Karar V2 geç veya geçersiz gözlemleri ve sayısal verileri reddeder', () => {
+  const future = '2026-12-04T15:01:00.000Z'
+  for (const changed of [
+    { ...input, bar: { ...bar, receivedAt: future } },
+    { ...input, prior: input.prior.map(candle => ({ ...candle, receivedAt: future })) },
+    { ...input, bar: { ...bar, volume: NaN } },
+    { ...input, bar: { ...bar, volume: Infinity } },
+    { ...input, prior: input.prior.map(candle => ({ ...candle, volume: Infinity })) },
+    { ...input, support: NaN },
+    { ...input, resistance: 98 },
+    { ...input, decisionAt: 'invalid' },
+  ]) {
+    const decision = decideUsScan(changed)
+    assert.equal(decision.direction, 'BEKLE')
+    assert.equal(decision.plan, null)
+  }
+  assert.equal(decideUsScan(input).direction, 'AL')
 })

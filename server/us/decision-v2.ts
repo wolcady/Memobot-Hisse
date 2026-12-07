@@ -67,9 +67,10 @@ export function decideUsScan({ bar, prior, support, resistance, signals, regime,
   decisionAt: string
   marketBarEnd: string | null
 }): UsScanDecision {
-  const baseline = prior.length === 20 && prior.every(candle => candle.volume !== null && candle.volume > 0) ?
+  const baseline = prior.length === 20 && prior.every(candle => candle.volume !== null && Number.isFinite(candle.volume) && candle.volume > 0) ?
     prior.reduce((sum, candle) => sum + (candle.volume ?? 0), 0) / prior.length : null
-  const volumeRatio = bar?.volume != null && baseline ? bar.volume / baseline : null
+  const volumeRatio = bar?.volume != null && Number.isFinite(bar.volume) && bar.volume >= 0 &&
+    baseline !== null && Number.isFinite(baseline) && baseline > 0 && Number.isFinite(bar.volume / baseline) ? bar.volume / baseline : null
   const empty: UsScanDecision = {
     version: usDecisionVersion, direction: 'BEKLE', reason: '', score: null, threshold: null,
     breakdown: { setup: 0, statistics: 0, levels: 0, market: 0, liquidity: 0 },
@@ -78,6 +79,17 @@ export function decideUsScan({ bar, prior, support, resistance, signals, regime,
   const wait = (reason: string) => ({ ...empty, reason })
   if (!bar || bar.end !== marketBarEnd || support === null || resistance === null || volumeRatio === null || regime === 'VERİ_EKSİK') {
     return wait('Güncel kapanış, piyasa bağlamı, hacim veya kritik seviyeler eksik.')
+  }
+  const cutoff = Date.parse(decisionAt)
+  const observedInTime = (candle: Bar) => {
+    const closed = Date.parse(candle.end)
+    const observed = Date.parse(candle.receivedAt)
+    return Number.isFinite(closed) && Number.isFinite(observed) && closed <= observed && observed <= cutoff
+  }
+  if (!Number.isFinite(cutoff) || !observedInTime(bar) || prior.some(candle => !observedInTime(candle)) ||
+    !Number.isFinite(bar.open) || !Number.isFinite(bar.close) || bar.open <= 0 || bar.close <= 0 ||
+    !Number.isFinite(support) || !Number.isFinite(resistance) || support <= 0 || resistance < support) {
+    return wait('Karar anı, fiyat veya gözlem zamanları doğrulanamadı.')
   }
   if (signals.some(signal => signal.available === false)) return wait('Seçili stratejilerin tümünden doğrulanabilir çıktı alınamadı.')
   const active = signals.filter(signal => signal.direction !== 'BEKLE')
