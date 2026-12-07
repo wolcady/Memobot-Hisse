@@ -299,9 +299,16 @@ export async function runUsTechnicalScan(input: {
   const evaluated = new Map<UsTechnicalStrategy, Map<string, RuleEvaluation>>()
   for (const strategy of settings.strategies) {
     signal.throwIfAborted()
-    const results = strategy === 'ALPHA_V2' ? await evaluateAlphaV2Batch(worker, frames, receivedAt, '15m', signal) :
-      strategy === 'EMA_V2' ? await evaluateEmaV2Batch(worker, frames, receivedAt, '15m', false, signal) :
-        await evaluateSupertrendBatch(worker, frames, receivedAt, '15m', '1h', signal)
+    const results = new Map<string, RuleEvaluation>()
+    const entries = [...frames]
+    for (let offset = 0; offset < entries.length; offset += settings.maxSymbols) {
+      signal.throwIfAborted()
+      const group = new Map(entries.slice(offset, offset + settings.maxSymbols))
+      const batch = strategy === 'ALPHA_V2' ? await evaluateAlphaV2Batch(worker, group, receivedAt, '15m', signal) :
+        strategy === 'EMA_V2' ? await evaluateEmaV2Batch(worker, group, receivedAt, '15m', false, signal) :
+          await evaluateSupertrendBatch(worker, group, receivedAt, '15m', '1h', signal)
+      for (const [symbol, result] of batch) results.set(symbol, result)
+    }
     evaluated.set(strategy, results)
   }
   const marketPulse = usMarketPulse(await pulseTask, marketBarEnd)
