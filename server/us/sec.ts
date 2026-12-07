@@ -105,8 +105,37 @@ export function annualFundamental(symbol: string, document: SecFacts, cutoffDay:
   const currentRevenue = end ? revenue.get(end) : undefined
   const priorRevenue = earlierRevenue ? revenue.get(earlierRevenue) : undefined
   const metrics = [income, cashFlow, cash, assets, liabilities].map(rows => end ? rows.get(end) : undefined)
+  const extraSeries = {
+    grossProfit: factsByPeriod(document, ['GrossProfit'], cutoffDay, true),
+    operatingIncome: factsByPeriod(document, ['OperatingIncomeLoss', 'ProfitLossFromOperatingActivities'], cutoffDay, true),
+    equity: factsByPeriod(document, ['StockholdersEquity', 'Equity'], cutoffDay, false),
+    currentAssets: factsByPeriod(document, ['AssetsCurrent', 'CurrentAssets'], cutoffDay, false),
+    currentLiabilities: factsByPeriod(document, ['LiabilitiesCurrent', 'CurrentLiabilities'], cutoffDay, false),
+    capitalExpenditure: factsByPeriod(document, ['PaymentsToAcquirePropertyPlantAndEquipment', 'PurchaseOfPropertyPlantAndEquipment'], cutoffDay, true),
+    interestExpense: factsByPeriod(document, ['InterestExpense', 'InterestAndDebtExpense'], cutoffDay, true),
+  }
+  const previous = (series: Map<string, Fact>) => {
+    if (!end) return undefined
+    const date = [...series.keys()].filter(date => {
+      const days = (Date.parse(end) - Date.parse(date)) / dayMs
+      return days >= 330 && days <= 400
+    }).sort().at(-1)
+    return date ? series.get(date) : undefined
+  }
+  const extra = {
+    grossProfit: end ? extraSeries.grossProfit.get(end) : undefined,
+    operatingIncome: end ? extraSeries.operatingIncome.get(end) : undefined,
+    equity: end ? extraSeries.equity.get(end) : undefined,
+    currentAssets: end ? extraSeries.currentAssets.get(end) : undefined,
+    currentLiabilities: end ? extraSeries.currentLiabilities.get(end) : undefined,
+    capitalExpenditure: end ? extraSeries.capitalExpenditure.get(end) : undefined,
+    interestExpense: end ? extraSeries.interestExpense.get(end) : undefined,
+    priorAssets: previous(assets), priorEquity: previous(extraSeries.equity),
+    priorNetIncome: previous(income), priorOperatingIncome: previous(extraSeries.operatingIncome),
+    priorOperatingCashFlow: previous(cashFlow),
+  }
   const sources = new Map<string, UsFundamental['sources'][number]>()
-  for (const fact of [currentRevenue, priorRevenue, ...metrics]) {
+  for (const fact of [currentRevenue, priorRevenue, ...metrics, ...Object.values(extra)]) {
     if (!fact) continue
     sources.set(fact.accn, {
       filed: fact.filed, accession: fact.accn,
@@ -116,6 +145,7 @@ export function annualFundamental(symbol: string, document: SecFacts, cutoffDay:
   return {
     symbol, cik: String(document.cik).padStart(10, '0'), fiscalEnd: end ?? null, observedAt,
     annual: {
+      ...Object.fromEntries(Object.entries(extra).map(([key, fact]) => [key, fact?.val ?? null])),
       revenue: currentRevenue?.val ?? null,
       revenueGrowth: currentRevenue && priorRevenue && priorRevenue.val > 0 ? currentRevenue.val / priorRevenue.val - 1 : null,
       netIncome: metrics[0]?.val ?? null, operatingCashFlow: metrics[1]?.val ?? null,
