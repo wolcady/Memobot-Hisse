@@ -345,10 +345,65 @@ function UsSessionTimeline({ data, now }: { data?: UsOverviewView; now: number }
 function UsNearMisses({data}:{data?:UsOverviewView}) {
   const report = data?.scan.report
   const top = new Set(data?.scan.ranking?.latest?.top.map(row=>row.symbol)??[])
-  const rows = (report?.results??[]).filter(row=>top.has(row.symbol)&&!row.reason&&row.barEnd===report?.marketBarEnd&&row.decision?.direction==='BEKLE'&&row.decision.score!=null&&row.decision.threshold!=null)
+  const rows = (data?.evaluatedRows??[]).filter(row=>top.has(row.symbol)&&!row.reason&&row.barEnd===report?.marketBarEnd&&row.decision?.direction==='BEKLE'&&row.decision.score!=null&&row.decision.threshold!=null)
     .sort((a,b)=>Math.abs(a.decision!.threshold!-a.decision!.score!)-Math.abs(b.decision!.threshold!-b.decision!.score!)).slice(0,8)
   return <><p className="overview-market-note muted-text">ABD Karar V2 · Karar eşiğine uzaklık · Gölge birleşik puan kullanılmaz.</p>
     {rows.length?<ol className="leaderboard">{rows.map((row,i)=><li key={row.symbol}><span className="rank mono">{i+1}</span><Link className="leader-id" to={'/abd-teknik-tarama?symbol='+encodeURIComponent(row.symbol)}><strong>{row.symbol}</strong><span>{row.decision!.reason}</span></Link><strong className="mono leader-score">{decimal(row.decision!.score!)} / {row.decision!.threshold}</strong></li>)}</ol>:<EmptyState compact title="Eşiğe yakın ABD hissesi yok veya veri bekleniyor"/>}</>
+}
+
+function UsMarketSummary({data}:{data?:UsOverviewView}) {
+  const report=data?.scan.report
+  const pulse=report?.marketPulse
+  return <section className="panel mood-panel">
+    <PanelHeading title="ABD piyasa görünümü" description={report?.marketBarEnd?'Son doğrulanmış mum · '+shortTime(report.marketBarEnd):'ETF göstergeleri · USD'}/>
+    <div className="overview-market-panel-body">
+      <p>{report?.results[0]?.regime?.replaceAll('_',' ')??'Piyasa rejimi bekleniyor'}</p>
+      <div className="overview-market-grid">
+        {(report?.benchmarks??[]).map(row=><div key={row.symbol}><small>{row.symbol==='SPY'?'S&P 500 · SPY':row.symbol==='QQQ'?'Nasdaq 100 · QQQ':row.symbol}</small><strong>{usMoney(row.price)}</strong><span>{row.sessionChangePercent==null?'—':change(row.sessionChangePercent)} · Açılışa göre</span><span>Hacim {row.sessionVolume==null?'—':number(row.sessionVolume)}</span><span>ATR %{row.volatilityPercent==null?'—':decimal(row.volatilityPercent)}</span><span>EMA50/200 {row.fast==null||row.slow==null?'—':row.fast>row.slow?'Yukarı':'Aşağı'}</span></div>)}
+        <div><small>Russell 2000 · IWM</small><strong>{pulse?.smallCapsPercent==null?'—':change(pulse.smallCapsPercent)}</strong><span>Açılışa göre</span></div>
+        <div><small>Sektör ETF katılımı</small><strong>{pulse?pulse.rising+'↑ / '+pulse.falling+'↓':'—'}</strong><span>{pulse?pulse.missing+' eksik':'Veri bekleniyor'}</span></div>
+      </div>
+      {!!pulse?.sectors.length&&<details><summary>Sektörler</summary><div className="overview-market-grid">{pulse.sectors.map(row=><div key={row.symbol}><small>{row.symbol}</small><strong>{row.changePercent==null?'—':change(row.changePercent)}</strong><span>Hacim {row.volume==null?'—':number(row.volume)}</span></div>)}</div></details>}
+      <p className="muted-text">ETF göstergeleri endeksin kendisi değildir. VIX doğrulanmış kaynak bekliyor.</p>
+    </div>
+  </section>
+}
+function UsSessionReports({data}:{data?:UsOverviewView}) {
+  if(!data||(!data.closing.length&&!data.recent.length))return <EmptyState compact title="ABD seans raporu bekleniyor"/>
+  return <div className="monitor-feed">
+    {data.closing.map((row,i)=><details className="monitor-report" key={row.day} open={i===0?true:undefined}><summary className="monitor-report-summary"><Badge tone="green">ABD kapanış</Badge><span>{row.buys} AL · {row.sells} SAT · {row.scans} tarama</span><time>{dateText(row.day)}</time></summary><div className="monitor-report-body"><p>Yayın {shortTime(row.generatedAt)} · Sıralama kapsamı %{decimal(row.rankingCoverage*100)} · {row.missingRows} eksik satır</p>{row.market&&<p>Sektör ETF: {row.market.rising} yükselen, {row.market.falling} düşen, {row.market.missing} eksik.</p>}</div></details>)}
+    {data.recent.map(row=><details key={row.id} className="monitor-report"><summary className="monitor-report-summary"><Badge tone="teal">ABD 15 dk</Badge><span>{row.evaluated} değerlendirildi · {row.buys} AL · {row.sells} SAT</span><time>{shortTime(row.at)}</time></summary><div className="monitor-report-body"><p>Mum kapanışı {row.barEnd?shortTime(row.barEnd):'—'} · {row.missing} eksik kayıt.</p><Link to="/abd-teknik-tarama" className="text-link">ABD tarama arşivi</Link></div></details>)}
+  </div>
+}
+function UsRules({data}:{data?:UsOverviewView}) {
+  const rows=data?.evaluatedRows??[]
+  return <>
+    <div className="rule-grid"><div><small>Temel filtre</small><strong>SEC</strong><span>SIC sektör profili · 20 ölçüt</span></div><div><small>Karar eşiği</small><strong>60 / 65</strong><span>Rejim uyumuna göre · azami 85</span></div><div><small>Gölge birleşik</small><strong>30 / 70</strong><span>Temel / normalize teknik · emir ölçütü değil</span></div><div><small>Hacim teyidi</small><strong>≥ 1×</strong><span>Önceki 20 mum</span></div><div><small>Risk/getiri</small><strong>≥ 1,5R</strong><span>Strateji ve kritik seviyeler</span></div></div>
+    <p><Link className="text-link" to="/abd-temel-filtre">Tüm temel değerlendirmeler</Link> · <Link className="text-link" to="/abd-teknik-tarama">Strateji ve karar arşivi</Link></p>
+    <details className="fundamental-details"><summary>Son doğrulanmış teknik değerlendirmeler ({rows.length})</summary><div className="overview-market-table"><table className="fundamental-table"><thead><tr><th>Hisse</th><th>Temel</th><th>Karar / eşik</th><th>Sonuç</th><th>Gerekçe</th></tr></thead><tbody>{rows.map(row=><tr key={row.symbol}><th>{row.symbol}</th><td>{row.decision?.fundamentalScore??'—'}</td><td>{row.decision?.score??'—'} / {row.decision?.threshold??'—'}</td><td>{row.decision?.direction??'—'}</td><td>{row.decision?.reason??row.reason??'—'}</td></tr>)}</tbody></table></div></details>
+  </>
+}
+function UsRankingPanel({data}:{data?:UsOverviewView}) {
+  const ranking=data?.scan.ranking, latest=ranking?.latest, changes=data?.rankingChanges
+  return <section className="panel"><PanelHeading title="ABD Top 100 takibi" description="Geniş evren sıralaması ve strateji taraması" actions={<Link to="/abd-teknik-tarama" className="text-link">Ayrıntılar</Link>}/><div className="overview-market-panel-body">
+    {ranking?.running&&<p role="status">Sıralama: {ranking.progress?.processed??'—'} / {ranking.progress?.total??'—'}</p>}
+    {ranking?.error&&<p className="notice tone-orange">{ranking.error}</p>}{data?.scan.error&&<p className="notice tone-orange">{data.scan.error}</p>}
+    {latest?<><p>{dateText(latest.tradingDay)} · {latest.phase==='open'?'Açılış':'Kapanış'} · {shortTime(latest.observedAt)}</p><div className="overview-market-grid"><div><small>Geniş evren</small><strong>{latest.rankedCount}/{latest.eligible}</strong></div><div><small>Eksik</small><strong>{latest.unavailableCount}</strong></div><div><small>Top liste</small><strong>{latest.top.length}</strong></div><div><small>Teknik tarama</small><strong>{data?.scan.running?'Sürüyor':data?.technical?data.technical.evaluated+'/'+data.technical.total:'—'}</strong></div></div>
+    {changes?<><p>Girenler: {changes.added.join(', ')||'—'}</p><p>Çıkanlar: {changes.removed.join(', ')||'—'}</p><details><summary>Sırası değişenler ({changes.moved.length})</summary><ul>{changes.moved.map(row=><li key={row.symbol}>{row.symbol}: {row.previous} → {row.current}</li>)}</ul></details></>:<p>Önceki karşılaştırılabilir liste bekleniyor.</p>}
+    <details><summary>Top {latest.top.length} sıralaması</summary><ol>{latest.top.map(row=><li key={row.symbol}>{row.symbol} · {decimal(row.score)}</li>)}</ol></details></>:<EmptyState compact title="İlk geniş evren sıralaması bekleniyor"/>}
+    {data?.scan.report?.performance&&<p>Son tarama {decimal(data.scan.report.performance.totalMs/1000)} sn · {data.scan.report.performance.intradayBatches} paket · {data.scan.report.performance.cacheHits} önbellek isabeti</p>}
+  </div></section>
+}
+function UsActivity({data,bistCandidates}:{data?:UsOverviewView;bistCandidates:number}) {
+  return <section className="panel"><PanelHeading title="İşlem ve öneri özeti" description="BIST önerileri, PAPER ve sanal opsiyon kayıtları ayrıdır."/><div className="overview-market-panel-body overview-market-grid">
+    <div><small>BIST alım adayları</small><strong>{bistCandidates}</strong><span>Sinyal · gerçek emir yok</span></div>
+    <div><small>ABD PAPER</small><strong>{data?.configured?data.paper.active:'—'}</strong><span>{data?.configured?(data.paper.automatic?'Otomatik açık':'Otomatik kapalı')+' · '+data.paper.attention+' inceleme':'Bağlantı bekleniyor'}</span><Link to="/abd-paper-risk" className="text-link">Emir kayıtları</Link></div>
+    <div><small>Son yerel PAPER kapanışları</small><strong>{data?.configured&&data.paper.closed?usMoney(data.paper.realizedGrossUsd):'—'}</strong><span>Brüt gerçekleşen · hesap net PnL değil</span></div>
+    <div><small>Sanal opsiyonlar</small><strong>{data?data.options.open:'—'}</strong><span>{data?data.options.closed+' kapanmış':'Veri bekleniyor'}</span><Link to="/abd-opsiyon" className="text-link">Öneriler</Link></div>
+  </div></section>
+}
+function UsDisclosuresSummary({data}:{data?:UsOverviewView}) {
+  return <section className="panel"><PanelHeading title="ABD şirket bildirimleri" description="Son taramada kayıtlı SEC bildirimleri"/><div className="overview-market-panel-body">{data?.disclosures.length?<ul className="overview-market-list">{data.disclosures.map((row,i)=><li key={row.symbol+'/'+i}><strong>{row.symbol}</strong> · {row.filed} {row.important&&<Badge tone="orange">Önemli</Badge>}<p><a href={row.url} target="_blank" rel="noreferrer">{row.headline}</a></p></li>)}</ul>:<EmptyState compact title="Kayıtlı SEC bildirimi bekleniyor"/>}</div></section>
 }
 
 export function Overview() {
@@ -427,6 +482,7 @@ export function Overview() {
           </section>
           <div className="side-stack">
             <MarketMood view={view} />
+            <UsMarketSummary data={us}/>
             <SessionTimeline view={view} now={now} />
             <UsSessionTimeline data={us} now={now}/>
           </div>
@@ -437,7 +493,8 @@ export function Overview() {
           <section className="panel fundamental-panel">
             <PanelHeading title="Seans raporları" actions={<Link to="/bildirimler" className="text-link">Tüm raporlar <ArrowRight size={13} /></Link>} />
             <div className="fundamental-body">
-              <ReportList reports={view.reports.slice(0, 4)} preview />
+              <MarketTabs market={reportMarket} onChange={setReportMarket}/>
+              {reportMarket==="TR"?<ReportList reports={view.reports.slice(0, 4)} preview />:<UsSessionReports data={us}/>}
             </div>
           </section>
         </div>
@@ -445,7 +502,9 @@ export function Overview() {
         <section className="panel fundamental-panel">
           <PanelHeading title="Puanlama ve tüm değerlendirmeler"
             description={prepared && view.preparedThrough ? dateText(view.preparedThrough) + ' kapanışıyla hazırlık · ' + prepared.evaluated + '/' + prepared.total + ' hisse hazır' : undefined} />
+          <MarketTabs market={rulesMarket} onChange={setRulesMarket}/>
           <div className="fundamental-body">
+            {rulesMarket==="US"?<UsRules data={us}/>:<>
             <div className="rule-grid">
               <div><small>Temel puan</small><strong className="mono">≥ {monitorRules.fundamentalMin}</strong><span>%{monitorRules.fundamentalWeight * 100} ağırlık</span></div>
               <div><small>Teknik puan</small><strong className="mono">≥ {monitorRules.technicalMin}</strong><span>%{monitorRules.technicalWeight * 100} ağırlık</span></div>
@@ -466,11 +525,15 @@ export function Overview() {
               <summary>Tüm hisse değerlendirmeleri ({view.universe?.length ?? view.evaluations.length})</summary>
               <EvaluationTable universe={view.universe} evaluations={view.evaluations} />
             </details>}
+            </>}
           </div>
         </section>
+        <UsRankingPanel data={us}/>
+        <UsActivity data={us} bistCandidates={view.candidates.length}/>
       </>}
 
       <BulletinPanel />
+      <UsDisclosuresSummary data={us}/>
     </div>
   )
 }
