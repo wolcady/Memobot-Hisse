@@ -1,0 +1,515 @@
+import type { ReplayObservedTrade } from './strategy-replay.ts'
+
+export const usMarketPath = '/api/us/market'
+
+export interface UsForwardRule {
+  version: string
+  commissionBps: number
+  slippageBps: number
+  maxHoldBars: number
+}
+
+export interface UsForwardRecord {
+  id: string
+  scanId: string
+  symbol: string
+  exchange: UsExchange
+  feed: UsStockFeed
+  session: string
+  publishedAt: string
+  decisionVersion: string
+  policyVersion: string
+  strategy: UsTechnicalStrategy
+  strategyVersion: string
+  score: number
+  entry: number
+  stop: number
+  target: number
+  rule: UsForwardRule
+  firstBar: number
+  regular: { open: number; close: number }
+  status: 'OPEN' | ReplayObservedTrade['status']
+  coverage: 'PENDING' | 'TIMELY' | 'LATE' | 'INSUFFICIENT'
+  outcome: ReplayObservedTrade | null
+  resolvedAt: string | null
+}
+
+export interface UsForwardView {
+  rule: UsForwardRule
+  error: string | null
+  totals: { pending: number; timely: number; late: number; insufficient: number; noTrigger: number }
+  cohorts: (UsForwardCohort & { id: string; sample: number; sessions: number; winPercent: number; meanNetR: number; conservativeStops: number })[]
+  records: UsForwardRecord[]
+}
+
+export interface UsForwardCohort {
+  strategy: UsTechnicalStrategy
+  strategyVersion: string
+  decisionVersion: string
+  policyVersion: string
+  ruleVersion: string
+  feed: UsStockFeed
+}
+
+export interface UsFrozenForwardModel {
+  id: string
+  cohort: UsForwardCohort
+  version: string
+  frozenAt: string
+  evaluateFrom: string
+  evaluateThrough: string
+  trainingFrom: string
+  trainingFingerprint: string
+  trainingSample: number
+  trainingSessions: number
+  baselineProbability: number
+  buckets: { minimum: number; sample: number; probability: number; shadowPoints: number }[]
+}
+
+export interface UsForwardModelView {
+  minimumSamples: number
+  minimumSessions: number
+  models: {
+    model: UsFrozenForwardModel
+    evaluation: {
+      state: 'COLLECTING' | 'INSUFFICIENT' | 'IMPROVED' | 'NO_GAIN'
+      sample: number; sessions: number; baselineBrier: number | null; modelBrier: number | null
+      pairedSessionGain: number | null
+    }
+  }[]
+}
+export const usExchanges = ['NYSE', 'NASDAQ'] as const
+export type UsExchange = typeof usExchanges[number]
+export type UsStockFeed = 'iex' | 'sip'
+export type UsOptionFeed = 'indicative' | 'opra'
+
+export interface UsAsset {
+  symbol: string
+  name: string
+  exchange: UsExchange
+  paperTradable: boolean
+}
+
+export interface UsPaperStatus {
+  accountRef?: string
+  accountStatus: string
+  blocked: boolean
+  cashUsd: number | null
+  buyingPowerUsd: number | null
+  equityUsd: number | null
+  priorEquityUsd: number | null
+  session: { open: boolean; at: string; nextOpen: string; nextClose: string }
+}
+
+export interface UsPaperPortfolio {
+  account: UsPaperStatus
+  positions: { symbol: string; side: string; quantity: number | null; marketValueUsd: number | null; unrealizedUsd: number | null }[]
+  orders: { id: string; symbol: string; side: string; status: string; quantity: number | null; filledQuantity: number | null }[]
+  orderLimitReached: boolean
+  hasOtherAssets: boolean
+}
+
+export const usPaperLimits = {
+  maxPositionUsd: 'İşlem başına azami tutar (USD)',
+  maxTradeRiskUsd: 'İşlem başına azami planlı risk (USD)',
+  maxExposureUsd: 'Toplam azami maruziyet (USD)',
+  maxSectorUsd: 'Sektör başına azami maruziyet (USD)',
+  maxDayLossUsd: 'Günlük azami kayıp (USD)',
+  maxSpreadPercent: 'Azami alış-satış farkı (%)',
+  minDollarVolumeUsd: 'Asgari 15 dakikalık ortalama işlem tutarı (USD)',
+  minRewardRisk: 'Asgari kâr / risk oranı',
+} as const
+
+export type UsPaperLimits = Record<keyof typeof usPaperLimits, number>
+
+export interface UsPaperPreflight {
+  symbol: string
+  at: string
+  scanId: string
+  status: 'READY' | 'BLOCKED'
+  decisionEpisodeId?: string
+  reasons: string[]
+  plan: { qty: number; limit: number; stop: number; target: number; exposureUsd: number; plannedRiskUsd: number;
+    strategy?: UsTechnicalStrategy; strategyVersion?: string } | null
+}
+
+export interface UsPaperSettingsView {
+  limits: UsPaperLimits | null
+  scanId: string | null
+  symbols: string[]
+  last: UsPaperPreflight | null
+  automatic: boolean
+  orderError: string | null
+  canAutomate: boolean
+  reconciling: boolean
+  orders: UsPaperOrder[]
+}
+
+export type UsPaperOrderState = 'SUBMITTING' | 'ENTRY_PENDING' | 'ENTRY_PARTIAL' | 'ENTRY_FILLED' | 'CANCEL_PENDING' |
+  'PROTECTED' | 'CLOSED' | 'VOID' | 'UNKNOWN' | 'ATTENTION'
+
+export interface UsPaperOrder {
+  id: string
+  symbol: string
+  createdAt: string
+  updatedAt: string
+  marketBarEnd: string
+  scanId: string
+  state: UsPaperOrderState
+  plan: NonNullable<UsPaperPreflight['plan']>
+  filledQty: number
+  entryAvg: number | null
+  exitQty: number
+  exitAvg: number | null
+  realizedGrossUsd: number | null
+  fillObservedAt?: string
+  exitObservedAt?: string
+  brokerStatus: string | null
+  detail: string
+}
+
+export interface UsMarketView {
+  exchanges: UsExchange[]
+  paperConfigured: boolean
+  secConfigured: boolean
+  exchangeCounts: Record<UsExchange, number> | null
+  refreshedAt: string | null
+  assets: UsAsset[]
+  fundamentals: { stored: number; batch: UsFundamentalBatch | null; autoUpdates: boolean }
+}
+
+export const usFundamentalMetrics = {
+  revenueGrowth: 'Yıllık gelir büyümesi',
+  netMargin: 'Net kâr marjı',
+  cashFlowMargin: 'Faaliyet nakit akışı marjı',
+  liabilitiesRatio: 'Yükümlülük / varlık',
+} as const
+
+export type UsFundamentalMetric = keyof typeof usFundamentalMetrics
+
+export interface UsFundamentalRule {
+  metric: UsFundamentalMetric
+  role: 'gate' | 'score'
+  threshold: number
+}
+
+export interface UsFundamentalPolicyInput {
+  maxReportDays: number
+  profiles: { sicPrefix: string; rules: UsFundamentalRule[] }[]
+}
+
+export interface UsFundamentalPolicy extends UsFundamentalPolicyInput {
+  version: string
+  savedAt: string
+}
+
+export interface UsFundamentalDecision {
+  symbol: string
+  state: 'PASS' | 'FAIL' | 'REVIEW'
+  sic: string | null
+  score: number | null
+  reasons: string[]
+}
+
+export interface UsFundamentalScreen {
+  policy: UsFundamentalPolicy | null
+  counts: Record<UsFundamentalDecision['state'], number>
+  decisions: UsFundamentalDecision[]
+}
+
+export interface UsFundamentalBatch {
+  startedAt: string
+  finishedAt: string | null
+  total: number
+  processed: number
+  stored: number
+  unavailable: number
+  state: 'running' | 'stopping' | 'stopped' | 'completed'
+  message: string | null
+}
+
+export interface UsFundamental {
+  symbol: string
+  cik: string
+  fiscalEnd: string | null
+  observedAt: string
+  sic?: string
+  sicDescription?: string
+  annual: {
+    revenue: number | null
+    revenueGrowth: number | null
+    netIncome: number | null
+    operatingCashFlow: number | null
+    cashAndEquivalents: number | null
+    assets: number | null
+    liabilities: number | null
+  }
+  sources: { filed: string; accession: string; url: string }[]
+}
+
+export interface UsSecDisclosure {
+  accession: string
+  form: string
+  filed: string
+  acceptedSource: string | null
+  items: string[]
+  headline: string
+  important: boolean
+  url: string
+}
+
+export interface UsDisclosureView {
+  observedAt: string | null
+  status: 'CURRENT' | 'STALE' | 'NOT_CHECKED'
+  error: string | null
+  filings: (UsSecDisclosure & { seenAt: string })[]
+}
+
+export const usResearchMetrics = {
+  revenue: 'Gelir', netIncome: 'Net kâr', operatingCashFlow: 'Faaliyet nakit akışı',
+  cashAndEquivalents: 'Nakit ve nakit benzerleri', assets: 'Varlıklar', liabilities: 'Yükümlülükler',
+} as const
+
+export interface UsFundamentalResearch {
+  pythonAvailable: boolean
+  agentsConfigured: boolean
+  eligible: boolean
+  usedToday: number
+  openbb?: {
+    at: string; fiscalEnd: string; version: string; secObservedAt: string
+    comparisons: { metric: keyof typeof usResearchMetrics; edgar: number | null; openbb: number | null }[]
+  }
+  agents?: {
+    at: string; version: string; model: string; scanId: string; text: string; sources: UsFundamental['sources']
+  }
+}
+
+export interface UsDailyBar {
+  at: string
+  open: number
+  high: number
+  low: number
+  close: number
+  volume: number
+}
+
+export interface UsPriceHistory {
+  symbol: string
+  feed: UsStockFeed
+  observedAt: string
+  bars: UsDailyBar[]
+  missingSessions: number
+  high52: number | null
+  low52: number | null
+}
+
+export interface UsOptionChain {
+  underlying: string
+  feed: UsOptionFeed
+  observedAt: string
+  expiration: string
+  truncated: boolean
+  contracts: UsOptionContract[]
+}
+
+export interface UsOptionContract {
+  symbol: string
+  side: 'CALL' | 'PUT'
+  expiration: string
+  strike: number
+  bid: number | null
+  ask: number | null
+  quoteAt: string | null
+  delta: number | null
+}
+
+export interface UsOptionSettings {
+  automatic: boolean
+  feed: UsOptionFeed
+  minDays: number
+  maxDays: number
+  maxSpreadPercent: number
+  stopPercent: number
+  targetPercent: number
+}
+
+export const defaultUsOptionSettings: UsOptionSettings = {
+  automatic: false, feed: 'indicative', minDays: 14, maxDays: 45, maxSpreadPercent: 15, stopPercent: 30, targetPercent: 60,
+}
+
+export interface UsOptionModel {
+  version: string
+  completed: number
+  holdout: number
+  baselineBrier: number | null
+  modelBrier: number | null
+  active: boolean
+}
+
+export interface UsOptionRecommendation {
+  id: string
+  symbol: string
+  exchange: UsExchange
+  scanId: string
+  strategy: UsTechnicalStrategy
+  strategyVersion: string
+  at: string
+  signalAt: string
+  stockFeed: UsStockFeed
+  optionFeed: UsOptionFeed
+  contract: UsOptionContract
+  days: number
+  underlyingPrice: number
+  invalidation: number
+  support: number | null
+  resistance: number | null
+  high52: number | null
+  low52: number | null
+  entry: number
+  stop: number
+  target: number
+  spreadPercent: number
+  reason: string
+  model: UsOptionModel
+  cohortSample: number
+  targetFrequency: number | null
+  observedWinPercent: number | null
+  observedMeanReturn: number | null
+  settings: UsOptionSettings
+  status: 'OPEN' | 'TARGET' | 'STOP' | 'INVALIDATED' | 'EXPIRED_UNMEASURED'
+  closedAt: string | null
+  exitBid: number | null
+  returnPercent: number | null
+  underlyingExit: number | null
+  directionCorrect: boolean | null
+  history: { at: string; bid: number; ask: number }[]
+  chart: UsDailyBar[]
+}
+
+export interface UsOptionDecision {
+  action: 'CALL' | 'PUT' | 'BEKLE'
+  reason: string
+  recommendation: UsOptionRecommendation | null
+}
+
+export interface UsOptionView {
+  settings: UsOptionSettings
+  records: UsOptionRecommendation[]
+  model: UsOptionModel
+  error: string | null
+}
+
+export interface UsNoticePreferences {
+  signals: boolean
+  paper: boolean
+  options: boolean
+}
+
+export interface UsNoticeView {
+  preferences: UsNoticePreferences
+  configured: boolean
+  records: { id: string; label: string; state: string; at: string; detail: string }[]
+}
+
+export const usTechnicalStrategies = ['ALPHA_V2', 'EMA_V2', 'SUPERTREND'] as const
+export type UsTechnicalStrategy = typeof usTechnicalStrategies[number]
+
+export interface UsScanSettings {
+  feed: UsStockFeed
+  maxSymbols: number
+  strategies: UsTechnicalStrategy[]
+  automatic: boolean
+}
+
+export interface UsTechnicalSignal {
+  strategy: UsTechnicalStrategy
+  version: string
+  direction: 'AL' | 'SAT' | 'BEKLE'
+  score: number | null
+  reason: string
+  entry: number | null
+  stop: number | null
+  target: number | null
+  indicatorLevel?: number
+  available?: boolean
+}
+
+export interface UsScanDecision {
+  version: string
+  direction: UsTechnicalSignal['direction']
+  reason: string
+  score: number | null
+  threshold: number | null
+  breakdown: { setup: number; statistics: number; levels: number; market: number; liquidity: number }
+  statisticsStatus: 'UNAPPROVED'
+  fundamentalScore: number | null
+  volumeRatio: number | null
+  plan: (UsTechnicalSignal & { rewardRisk: number; targetSource: 'STRATEGY' | 'LEVEL' | 'RISK_MULTIPLE' }) | null
+  episode?: { since: string; state: 'FIRST' | 'CONTINUES' | 'REENTRY'; id: string }
+  fundamentals?: { fiscalEnd: string | null; latestFiling: string | null; observedAt: string }
+  disclosures?: UsDisclosureView
+}
+
+export interface UsMarketPulse {
+  asOf: string | null
+  total: number
+  rising: number
+  falling: number
+  flat: number
+  missing: number
+  smallCapsPercent: number | null
+  sectors: { symbol: string; changePercent: number | null; volume: number | null; dollarVolume: number | null }[]
+}
+
+export interface UsRangeArchive {
+  session: string
+  status: 'PENDING' | 'READY' | 'INSUFFICIENT' | 'UNAVAILABLE'
+  high: number | null
+  low: number | null
+  observedAt: string | null
+  missingSessions: number | null
+}
+
+export interface UsScanReport {
+  id: string
+  at: string
+  publishedAt?: string
+  marketBarEnd: string | null
+  benchmarks?: {
+    symbol: string; fast: number | null; slow: number | null; slope: number | null
+    volatilityPercent: number | null; averageDollarVolume: number | null
+  }[]
+  policyVersion: string
+  decisionVersion?: string
+  marketPulse?: UsMarketPulse
+  settings: UsScanSettings
+  eligible: number
+  results: {
+    symbol: string
+    exchange: UsExchange
+    barEnd: string | null
+    support: number | null
+    resistance: number | null
+    averageDollarVolume?: number | null
+    range52?: { high: number; low: number; observedAt: string }
+    rangeArchive?: UsRangeArchive
+    sectorContext?: { proxy: string; changePercent: number | null; stockChangePercent: number | null; relativePoints: number | null }
+    chart?: (UsDailyBar & { end: string })[]
+    regime: 'ALIM_LEHİNE' | 'RİSKLİ' | 'NÖTR' | 'VERİ_EKSİK'
+    signals: UsTechnicalSignal[]
+    decision?: UsScanDecision
+    reason?: string
+  }[]
+}
+
+export function usDecisionSignals(row: UsScanReport['results'][number]) {
+  return row.decision ? row.decision.plan ? [row.decision.plan] : [] : row.signals
+}
+
+export interface UsScanView {
+  settings: UsScanSettings
+  report: UsScanReport | null
+  running: boolean
+  error: string | null
+  archive: { id: string; at: string }[]
+}

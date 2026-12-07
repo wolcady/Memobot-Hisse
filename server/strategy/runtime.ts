@@ -2,10 +2,10 @@ import { createHash, randomUUID } from 'node:crypto'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import {
   bistSwingProfile, bistSwingStrategies, initialBistSwingSelection, initialStrategySelection, strategyCatalog,
-  strategyParameters, strategyPath,
+  strategyParameters, strategyPath, supertrendId,
 } from '../../shared/strategy.ts'
 import type {
-  AnalysisFrame, StrategyId, StrategyPageData, StrategyParameters, StrategySelection, TechnicalRun, TechnicalScope,
+  StrategyVersion, VersionedStrategyId, AnalysisFrame, StrategyId, StrategyPageData, StrategyParameters, StrategySelection, TechnicalRun, TechnicalScope,
 } from '../../shared/strategy.ts'
 import { initialBistStatus } from '../../shared/bist.ts'
 import type { BistAgentStatus, BistInstrument, DecisionFrame } from '../../shared/bist.ts'
@@ -19,6 +19,11 @@ import { localBulletinRequest } from '../bulletins/runtime.ts'
 import { borsapyQuality, latestClosedDaily, previewFrames } from './borsapy.ts'
 import { prepareFrames, sourceFailure } from './data.ts'
 import { bistSwingRuleVersion, effectiveFrame, evaluateStrategies, ruleVersion } from './engine.ts'
+import { evaluateSupertrendBatch } from './supertrend.ts'
+import { pythonWorker } from '../bist/borsapy.ts'
+import { evaluateAlphaV2Batch } from './alpha-trend-v2.ts'
+import { emaV2History, evaluateEmaV2Batch } from './ema-v2.ts'
+import type { Frames } from './data.ts'
 import { technicalStore } from './store.ts'
 
 const ids = new Set(strategyCatalog.map(({ id }) => id))
@@ -74,11 +79,25 @@ class RequestFailure extends Error {
 
 type PreviewSource = Pick<ReturnType<typeof startBorsapy>, 'catalog' | 'closedHistory' | 'history'>
 
-export function startStrategyRuntime(env: Record<string, string | undefined>, data: AgentRuntime, borsapy?: PreviewSource) {
+export function startStrategyRuntime(env: Record<string, string | undefined>, data: AgentRuntime, borsapy?: PreviewSource,
+  selectedVersion: (id: VersionedStrategyId) => StrategyVersion = () => 'V1') {
   const database = env.DATABASE_URL && /^postgres(?:ql)?:\/\//.test(env.DATABASE_URL) ? env.DATABASE_URL : undefined
   const store = database ? technicalStore(database) : undefined
   const running = new Set<string>()
   const previews = new Map<string, Promise<TechnicalRun>>()
+  const worker = pythonWorker(env)
+
+  async function scoreEmaV2(symbol: string, frames: Frames, at: string, frame: AnalysisFrame, selection: StrategySelection) {
+    const report = selection.enabled.includes('S02')
+      ? (await evaluateEmaV2Batch(worker, new Map([[symbol, frames]]), at, frame, selection.holding)).get(symbol) : undefined
+    return { frames, report }
+  }
+
+  async function scoreAlphaV2(symbol: string, frames: Frames, at: string, frame: AnalysisFrame, selection: StrategySelection) {
+    const report = selection.enabled.includes('S01')
+      ? (await evaluateAlphaV2Batch(worker, new Map([[symbol, frames]]), at, frame)).get(symbol) : undefined
+    return { frames, report }
+  }
 
   function symbolsFor(scope: TechnicalScope) {
     const catalog = data.analysisContext().catalog
@@ -145,7 +164,9 @@ export function startStrategyRuntime(env: Record<string, string | undefined>, da
       if (!(await previewUniverse(scope)).symbols.some((item) => item.symbol === symbol)) {
         throw new RequestFailure(400, 'Sembol seçili BIST evreninde veya izleme listesinde bulunmalı.')
       }
-      const requestKey = JSON.stringify([scope, symbol, selection])
+      const alphaVersion = selectedVersion('S01')
+      const emaVersion = selectedVersion('S02')
+      const requestKey = JSON.stringify([scope, symbol, selection, alphaVersion, emaVersion])
       const existing = previews.get(requestKey)
       if (existing) return await existing
       if (previews.size >= 4) throw new RequestFailure(409, 'Başka bir teknik değerlendirme tamamlanıyor.')
@@ -155,12 +176,22 @@ export function startStrategyRuntime(env: Record<string, string | undefined>, da
         const wantsIntraday = bistSwingStrategies.some(item => selection.enabled.includes(item.id as StrategyId) &&
           (effectiveFrame(item, selection) === '15m' || item.higher === '15m'))
         const [daily, intraday] = await Promise.all([
-          completed ? borsapy.closedHistory(symbol, completed.date) : { status: 'NO_DATA' as const, rows: [] },
+          completed ? borsapy.closedHistory(symbol, completed.date, emaVersion === 'V2' && selection.enabled.includes('S02') ? emaV2History : undefined) : { status: 'NO_DATA' as const, rows: [] },
           completed && wantsIntraday ? borsapy.history(symbol, '15m') : null,
         ])
         const decidedAt = iso(Date.now())
         const { frames, status } = previewFrames(symbol, scope.universe, startedAt, daily, intraday)
-        const { decisions } = evaluateStrategies({ symbol, decisionAt: decidedAt, source: status, frames, selection, profile: bistSwingProfile })
+        const supertrend = selection.enabled.includes(supertrendId)
+          ? (await evaluateSupertrendBatch(worker, new Map([[symbol, frames]]), decidedAt, '1d', '1w')).get(symbol) : undefined
+        const [S01, S02] = await Promise.all([
+          alphaVersion === 'V2' ? scoreAlphaV2(symbol, frames, decidedAt, selection.eodFrames.S01 ?? '1d', selection) : undefined,
+          emaVersion === 'V2' ? scoreEmaV2(symbol,
+            previewFrames(symbol, scope.universe, startedAt, daily, intraday, emaV2History).frames, decidedAt,
+            selection.eodFrames.S02 ?? '1d', selection) : undefined,
+        ])
+        const { decisions } = evaluateStrategies({
+          symbol, decisionAt: decidedAt, source: status, frames, selection, profile: bistSwingProfile, supertrend, versionsV2: { S01, S02 },
+        })
         return { id: randomUUID(), symbol, scope, selection, decidedAt, decisions, ruleVersion: bistSwingRuleVersion }
       })().finally(() => previews.delete(requestKey))
       previews.set(requestKey, run)
@@ -186,7 +217,15 @@ export function startStrategyRuntime(env: Record<string, string | undefined>, da
           status, rows, schedule, symbol, asOf: decidedAt, documentedDelaySeconds: catalog?.documentedDelaySeconds ?? 0,
           nativeIntervals: catalog?.intervals,
         })
-        const { decisions, used } = evaluateStrategies({ symbol, decisionAt: decidedAt, source: status, frames, selection })
+        const supertrend = selection.enabled.includes(supertrendId)
+          ? (await evaluateSupertrendBatch(worker, new Map([[symbol, frames]]), decidedAt, '15m', '1h')).get(symbol) : undefined
+        const [S01, S02] = await Promise.all([
+          selectedVersion('S01') === 'V2' ? scoreAlphaV2(symbol, frames, decidedAt, selection.eodFrames.S01 ?? '1h', selection) : undefined,
+          selectedVersion('S02') === 'V2' ? scoreEmaV2(symbol, frames, decidedAt, selection.eodFrames.S02 ?? '15m', selection) : undefined,
+        ])
+        const { decisions, used } = evaluateStrategies({
+          symbol, decisionAt: decidedAt, source: status, frames, selection, supertrend, versionsV2: { S01, S02 },
+        })
         const run = { id: randomUUID(), symbol, scope, selection, decidedAt, decisions, ruleVersion,
           market_snapshots: marketSnapshots(symbol, decidedAt, status, { schedule, catalog }, rows), recordedAt: iso(Date.now()) }
         await store.append(key, run, used)

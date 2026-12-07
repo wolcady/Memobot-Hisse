@@ -1,6 +1,6 @@
-export interface ScanSymbol {
-  symbol: string
-  name: string
+import type { MonitorInstrument } from '../../shared/monitor.ts'
+
+export interface ScanSymbol extends MonitorInstrument {
   indexes: string[]
 }
 
@@ -14,6 +14,8 @@ export interface DailyBar {
 }
 
 export interface FundamentalSnapshot {
+  publishedAt?: string | null
+  invalidMetrics?: string[]
   periodEnd: string
   observedAt: string
   finance: boolean
@@ -26,6 +28,12 @@ export interface FundamentalSnapshot {
   currentRatio?: number | null
   netDebtToEquity?: number | null
   netProfitMargin?: number | null
+  /** Aynı dönemin bir yıl önceki birikimli net kârı. */
+  priorProfit?: number | null
+  /** Yıllık (aynı dönem) net kâr değişimi, %. */
+  profitGrowth?: number | null
+  /** Yıllık (aynı dönem) hasılat değişimi, %. */
+  revenueGrowth?: number | null
 }
 
 export interface ScanQuote {
@@ -34,6 +42,11 @@ export interface ScanQuote {
   priceAt: string
   previousClose: number | null
   volume: number | null
+  marketCap?: number
+  pe?: number
+  dayHigh?: number
+  high52?: number
+  low52?: number
 }
 
 export type FeedFailureCode = 'ACCESS_DENIED' | 'RATE_LIMITED' | 'SOURCE_UNAVAILABLE' | 'SOURCE_REQUIRED'
@@ -54,6 +67,9 @@ export interface MonitorFeed {
   daily(symbols: string[], through: string, limit: number, signal: AbortSignal): Promise<Map<string, DailyBar[]>>
   fundamentals(symbols: ScanSymbol[], signal: AbortSignal): Promise<Map<string, FundamentalSnapshot>>
   quotes(symbols: string[], signal: AbortSignal): Promise<ScanQuote[]>
+  /** XU100 günlük mumları (piyasa rejimi ve karşılaştırma için). İsteğe bağlı. */
+  index?(through: string, limit: number, signal: AbortSignal): Promise<DailyBar[]>
+  usdTry?(through: string, limit: number, signal: AbortSignal): Promise<{date: string; close: number}[]>
 }
 
 export interface MonitorSource {

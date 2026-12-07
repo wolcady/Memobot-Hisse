@@ -1,38 +1,45 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { connectionIds, connectionsPath, validConnectionId } from '../../shared/connections.ts'
-import type { ConnectionId, ConnectionTest } from '../../shared/connections.ts'
-import { testDataCedarConnection, validDataCedarKey } from '../bist/datacedar.ts'
 import { pacedRequest } from '../bist/provider.ts'
+import { bulletinMailbox } from '../bulletins/config.ts'
 import { localBulletinRequest } from '../bulletins/runtime.ts'
+import { startMonitorTelegram } from '../monitor/telegram.ts'
 import { connectionChange, ConnectionInputError, effectiveConnections, publicConnection } from './config.ts'
-import { matriksPort, testMatriksConnection } from './matriks.ts'
 import { connectionStore } from './store.ts'
 import type { ConnectionEnvironment, ConnectionValues } from './store.ts'
+import { alpacaPaperClient, alpacaPaperCredentials, AlpacaRequestError } from '../us/alpaca.ts'
 
 export async function startConnections(base: ConnectionEnvironment) {
   const store = connectionStore(base)
   let values: ConnectionValues = {}
   let issue: string | undefined
   let busy = false
-  const tests: Partial<Record<ConnectionId, ConnectionTest>> = {}
   try { values = await store.load() } catch { issue = 'Kayıtlı bağlantılar okunamadı. Güvenli depoyu kontrol edin.' }
   const env = effectiveConnections(base, values)
-  const requestDataCedar = pacedRequest(1_100)
   const requestBurkut = pacedRequest(6_200)
+  function telegramSettings() {
+    const current = effectiveConnections(base, values)
+    return { token: current.TELEGRAM_BOT_TOKEN, chat: current.TELEGRAM_CHAT_ID }
+  }
+  function researchCredentials() {
+    const current = effectiveConnections(base, values)
+    const key = current.US_RESEARCH_OPENAI_API_KEY
+    const model = current.US_RESEARCH_OPENAI_MODEL
+    return key && model ? { key, model } : undefined
+  }
   function view() {
     const current = effectiveConnections(base, values)
-    const groups = Object.fromEntries(connectionIds.map(id => [id, { ...publicConnection(id, current), test: tests[id] }]))
+    const groups = Object.fromEntries(connectionIds.map(id => [id, publicConnection(id, current)]))
     return { editable: !issue, issue, groups }
   }
   return {
     env,
-    telegramSettings: () => {
-      const current = effectiveConnections(base, values)
-      return { token: current.TELEGRAM_BOT_TOKEN, chat: current.TELEGRAM_CHAT_ID }
-    },
+    gmailSettings: () => bulletinMailbox(effectiveConnections(base, values)),
+    telegramSettings,
     burkutKey: () => effectiveConnections(base, values).BIST_BURKUT_API_KEY,
-    dataCedarKey: () => effectiveConnections(base, values).BIST_DATACEDAR_API_KEY,
-    requestDataCedar,
+    paperCredentials: () => alpacaPaperCredentials(effectiveConnections(base, values)),
+    secContact: () => effectiveConnections(base, values).US_SEC_CONTACT_EMAIL,
+    researchCredentials,
     requestBurkut,
     async serve(request: IncomingMessage, response: ServerResponse) {
       if (request.url?.split('?')[0] !== connectionsPath) return false
@@ -58,43 +65,50 @@ export async function startConnections(base: ConnectionEnvironment) {
         try { input = JSON.parse(body) } catch { throw new ConnectionInputError('Geçersiz JSON.') }
         if (!input || !validConnectionId(input.id)) throw new ConnectionInputError('Geçersiz bağlantı.')
         const id = input.id
-        const current = effectiveConnections(base, values)
-        if (input.action === 'test' && (id === 'matriks' || id === 'datacedar')) {
-          if (id === 'matriks') {
-            const port = matriksPort(current.MATRIKS_IQ_PORT)
-            if (port === undefined) throw new ConnectionInputError('Matriks IQ için 1 ile 65535 arasında bir port kaydet.')
-            tests.matriks = await testMatriksConnection(port)
+        if (input.action === 'test' && id === 'tradingAgents') {
+          const credentials = researchCredentials()
+          if (!credentials) throw new ConnectionInputError('Önce TradingAgents bağlantısını kaydet.')
+          const checked = await fetch('https://api.openai.com/v1/models/' + encodeURIComponent(credentials.model), {
+            headers: { Authorization: 'Bearer ' + credentials.key }, signal: AbortSignal.timeout(10_000), redirect: 'error',
+          }).catch(() => undefined)
+          await checked?.body?.cancel().catch(() => {})
+          if (!checked?.ok) reply(502, { error: 'OpenAI model erişimi doğrulanamadı. Anahtarı ve model kimliğini kontrol et.' })
+          else reply(200, { ...view(), checkedAt: new Date().toISOString(), message: 'OpenAI model erişimi doğrulandı.' })
+          return true
+        }
+        if (input.action === 'test' && id === 'alpacaPaper') {
+          const credentials = alpacaPaperCredentials(effectiveConnections(base, values))
+          if (!credentials) throw new ConnectionInputError('Önce PAPER anahtarlarını kaydet.')
+          const account = await alpacaPaperClient(credentials).account()
+          reply(200, { ...view(), checkedAt: new Date().toISOString(),
+            message: account.blocked ? 'PAPER bağlantısı doğrulandı. Hesap işlemlere kapalı.' : 'PAPER bağlantısı ve seans bilgisi doğrulandı.' })
+          return true
+        }
+        if (input.action === 'test' && id === 'telegram') {
+          const telegram = startMonitorTelegram(telegramSettings)
+          if (!telegram.target()) throw new ConnectionInputError('Önce Telegram bot tokenını ve sohbet kimliğini kaydet.')
+          const outcome = await telegram.check?.(AbortSignal.timeout(20_000))
+          if (outcome === 'sent') {
+            reply(200, { ...view(), checkedAt: new Date().toISOString(), message: 'Telegram botu hedef sohbeti doğruladı.' })
           } else {
-            const key = current.BIST_DATACEDAR_API_KEY
-            if (!validDataCedarKey(key)) throw new ConnectionInputError('Önce DataCedar API anahtarını kaydet.')
-            const retryAt = tests.datacedar?.retryAt
-            if (!retryAt || Date.parse(retryAt) <= Date.now()) {
-              const controller = new AbortController()
-              const cancel = () => controller.abort()
-              response.once('close', cancel)
-              try {
-                tests.datacedar = await testDataCedarConnection(key, { signal: controller.signal, request: requestDataCedar })
-              } finally {
-                response.off('close', cancel)
-              }
-            }
+            reply(502, { error: outcome?.reason ?? 'Telegram bağlantısı doğrulanamadı.' })
           }
-          if (!response.destroyed) reply(200, view())
           return true
         }
         if (input.action !== undefined) throw new ConnectionInputError('Desteklenmeyen bağlantı işlemi.')
         const next = connectionChange(id, input.values, base, values)
         await store.save(next.values)
         values = next.values
-        if (matriksPort(current.MATRIKS_IQ_PORT) !== matriksPort(next.env.MATRIKS_IQ_PORT)) delete tests.matriks
-        if (current.BIST_DATACEDAR_API_KEY !== next.env.BIST_DATACEDAR_API_KEY) delete tests.datacedar
-        const message = id === 'matriks' ? 'Port kaydedildi. Bağlantıyı test edebilirsin.'
-          : id === 'datacedar' ? 'Ayar kaydedildi. Piyasa Fiyatları ekranında gün içi mumları sorgulayabilirsin.'
-            : id === 'burkut' ? 'Ayar kaydedildi. Piyasa Fiyatları ekranında günlük ve haftalık mumları sorgulayabilirsin.'
+        const message = id === 'burkut' ? 'Ayar kaydedildi. Piyasa Fiyatları ekranında gün içi mumları sorgulayabilirsin.'
+            : id === 'alpacaPaper' || id === 'secEdgar' || id === 'tradingAgents' ? 'Bağlantı ayarları kaydedildi.'
             : 'Kaydedildi. Ajanların yeni ayarları kullanması için uygulama sunucusunu yeniden başlatın.'
         reply(200, { ...view(), message })
       } catch (error) {
-        reply(error instanceof ConnectionInputError ? 400 : 500, { error: error instanceof ConnectionInputError ? error.message : 'Ayarlar kaydedilemedi. Depolama erişimini kontrol edin; başka bir uygulama açıksa kapatıp yeniden başlatın.' })
+        const inputError = error instanceof ConnectionInputError
+        const alpacaError = error instanceof AlpacaRequestError
+        reply(inputError ? 400 : alpacaError ? 502 : 500, {
+          error: inputError || alpacaError ? error.message : 'Ayarlar kaydedilemedi. Depolama erişimini kontrol edin; başka bir uygulama açıksa kapatıp yeniden başlatın.',
+        })
       } finally { busy = false }
       return true
     },

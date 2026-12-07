@@ -58,11 +58,12 @@ test('daily price strategies can run when volume remains unavailable for the cur
 
 test('catalog preserves all identifiers, default S15 off, crypto exclusions and CVD source dependency', () => {
   assert.deepEqual(strategies.map(({ id }) => id), [
-    ...Array.from({ length: 15 }, (_, i) => `S${String(i + 1).padStart(2, '0')}`), 'S16_SMART_MONEY_STRUCTURE_LIQUIDITY',
+    ...Array.from({ length: 15 }, (_, i) => `S${String(i + 1).padStart(2, '0')}`), 'S16_SMART_MONEY_STRUCTURE_LIQUIDITY', 'S17_SUPERTREND',
   ])
   assert.equal(decision({}, 'S08').status, 'NOT_APPLICABLE')
   assert.equal(decision({}, 'S11').frame, '1m')
   assert.equal(decision({}, 'S15').status, 'DISABLED')
+  assert.equal(decision({}, 'S17_SUPERTREND').status, 'DISABLED')
   assert.equal(decision({ '15m': barsOf(flat(10)) }, 'S10').status, 'DATA_UNAVAILABLE')
   const daily = barsOf(flat(30), 1440)
   assert.equal(decision({ '1d': daily }, 'S04').status, 'DATA_UNAVAILABLE')

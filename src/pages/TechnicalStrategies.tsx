@@ -1,8 +1,9 @@
 import { Activity, Play, SlidersHorizontal } from 'lucide-react'
 import { monitorRules } from '../../shared/monitor'
+import { modelDefinitions, modelStrategyId, strategyModels } from '../../shared/models'
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { bistSwingStrategies, bistSwingStrategyParameters, frameLabels, strategyPath, structureNotice } from '../../shared/strategy'
+import { bistSwingStrategies, bistSwingStrategyParameters, frameLabels, strategyPath, structureNotice, supertrendId, isVersionedStrategy, versionedStrategies } from '../../shared/strategy'
 import type {
   AnalysisFrame, StrategyDecision, StrategyDefinition, StrategyId, StrategyPageData, StrategyParameters, TechnicalRun,
 } from '../../shared/strategy'
@@ -30,6 +31,9 @@ function DecisionDetails({ value, archived }: { value: StrategyDecision; archive
   return (
     <details className="strategy-details">
       <summary>{archived ? 'Karar kaydı' : 'Mumlar, göstergeler ve seviyeler'}</summary>
+      {value.observations?.length ? <dl className="detail-metrics">{value.observations.map(row =>
+        <div key={row.id + row.metric}><dt>{row.id} · {row.metric}</dt><dd>{typeof row.value === 'number' ? decimal(row.value) : row.value} · N={row.sample}</dd></div>
+      )}</dl> : null}
       <dl className="detail-metrics">
         <div><dt>Karar zamanı</dt><dd title={value.decisionAt}>{stamp(value.decisionAt)}</dd></div>
         <div><dt>Karar mumu kapanışı</dt><dd title={value.candleClosedAt ?? ''}>{stamp(value.candleClosedAt)}</dd></div>
@@ -72,12 +76,40 @@ function DecisionDetails({ value, archived }: { value: StrategyDecision; archive
   )
 }
 
+const versionDetails = {
+  S01: 'İki mum gecikmeli AlphaTrend kesişimi, güven puanı, stop çizgisi ve risk vetoları.',
+  S02: 'EMA kırılımı, beş bileşenli güven puanı, ATR stopu ve risk vetoları.',
+}
+
 function StrategyCard({ item, decision, available, archived }: {
   item: StrategyDefinition; decision?: StrategyDecision; available: AnalysisFrame[]; archived: boolean
 }) {
-  const { technicalSelection: selection, setTechnicalSelection } = useWorkspace()
+  const { technicalSelection: selection, setTechnicalSelection, monitor } = useWorkspace()
   const id = item.id as StrategyId
-  const enabled = selection.enabled.includes(id)
+  const [saving, setSaving] = useState(false)
+  const [saveError, setSaveError] = useState(false)
+  const automatic = id === supertrendId
+  const versioned = isVersionedStrategy(id)
+  const selectedVersion = versioned ? monitor.view?.strategyVersions?.[id] ?? 'V1' : undefined
+  const scan = monitor.view?.supertrend
+  const scanDecision = monitor.view?.evaluations?.find(row => row.decision)?.decision
+  const observedVersion = isVersionedStrategy(id) ? scanDecision?.selectedVersions?.[id] : undefined
+  const modelIds = strategyModels[modelStrategyId(id) as keyof typeof strategyModels] ?? []
+  const models = modelDefinitions.filter(model => modelIds.includes(model.id))
+  const enabled = automatic ? scan?.enabled ?? false : selection.enabled.includes(id)
+  async function toggleAutomatic() {
+    setSaving(true)
+    setSaveError(false)
+    try { await monitor.setSupertrendEnabled(!enabled) } catch { setSaveError(true) }
+    finally { setSaving(false) }
+  }
+  async function changeVersion(value: string) {
+    if (!isVersionedStrategy(id) || (value !== 'V1' && value !== 'V2')) return
+    setSaving(true)
+    setSaveError(false)
+    try { await monitor.setStrategyVersion(id, value) } catch { setSaveError(true) }
+    finally { setSaving(false) }
+  }
   const frame = decision?.frame ?? selection.eodFrames[id] ?? item.frame
   const supported = frame !== '1m' && available.includes(frame) && (!item.higher || available.includes(item.higher))
   const conclusion = decision?.status === 'DISABLED' ? 'Kapalı' :
@@ -101,7 +133,7 @@ function StrategyCard({ item, decision, available, archived }: {
         <Badge tone={tone}>{conclusion}</Badge>
       </div>
       <h2>{item.name}</h2>
-      {!archived && <p>{item.detail}</p>}
+      {!archived && <p>{selectedVersion === 'V2' && versioned ? versionDetails[id] : item.detail}</p>}
       <dl className="detail-metrics">
         <div><dt>Karar mumu aralığı</dt><dd>{frameLabels[frame]}</dd></div>
         {(decision?.inputs[1] || (!archived && item.higher)) && <div>
@@ -110,17 +142,36 @@ function StrategyCard({ item, decision, available, archived }: {
         {!!decision?.inputs[0]?.count && <div><dt>Kullanılan mum</dt><dd>{decision.inputs[0].count}</dd></div>}
         <div><dt>Durum</dt><dd>{status}</dd></div>
       </dl>
-      {!archived && !item.unavailable && <Switch label={`${number} etkin`} checked={enabled} onToggle={() =>
+      {!archived && automatic && <div>
+        <Switch label="SuperTrend · BIST Tüm taraması" checked={enabled} disabled={saving || !scan}
+          onToggle={() => void toggleAutomatic()} />
+        {enabled && scan && <p>BIST Tüm · {scan.evaluated}/{scan.total} hisse hesaplandı.</p>}
+        {saveError && <p className="form-error" role="alert">SuperTrend tarama ayarı kaydedilemedi.</p>}
+      </div>}
+      {!archived && !automatic && !item.unavailable && <Switch label={`${number} etkin`} checked={enabled} onToggle={() =>
         setTechnicalSelection((current) => ({
           ...current, enabled: enabled ? current.enabled.filter((value) => value !== id) : [...current.enabled, id],
         }))} />}
+      {archived && versioned && <p>Sürüm {decision?.version ?? 'V1'}</p>}
+      {!archived && versioned && <Field label={`${number} sürümü · Otomatik tarama`}>
+        <Select value={selectedVersion ?? 'V1'} disabled={saving || !monitor.view?.strategyVersions}
+          onChange={value => void changeVersion(value)}
+          options={versionedStrategies[id].map(version => ({ value: version, label: version }))} />
+      </Field>}
+      {!archived && versioned && saveError && <p className="form-error" role="alert">Strateji sürümü kaydedilemedi.</p>}
       {!archived && item.eod && <Field label={`${number} mum aralığı`}>
         <Select value={selection.eodFrames[id] ?? ''} onChange={changeFrame}
           options={[{ value: '', label: `Varsayılan · ${frameLabels[item.frame]}` },
-            { value: '1d', label: 'Günlük' }, { value: '1w', label: 'Haftalık' }]} />
+            { value: '1d', label: 'Günlük' }, { value: '1w', label: id === 'S02' && selectedVersion === 'V2'
+              ? 'Haftalık · 200 kapanış gerekir' : 'Haftalık' }]} />
       </Field>}
       <div className={`agent-issue tone-${tone}`}>{item.unavailable ??
         (decision?.explanation ?? (!enabled ? 'Strateji kapalı.' : supported ? 'Hisse verisi değerlendirilecek.' : 'Kaynak kapsamı bekleniyor.'))}</div>
+      {!archived && (models.length > 0 || observedVersion) && <details className="strategy-details">
+        <summary>İstatistik bağlantıları ve son tarama</summary>
+        {observedVersion && <p>Son otomatik taramada kullanılan seçim · {observedVersion} · {stamp(scanDecision?.decidedAt)}</p>}
+        {models.length > 0 && <ul className="strategy-facts">{models.map(model => <li key={model.id}>{model.id} · {model.name}</li>)}</ul>}
+      </details>}
       {decision && <DecisionDetails value={decision} archived={archived} />}
     </article>
   )
@@ -139,7 +190,7 @@ interface PreviewRequest {
 }
 
 export function TechnicalStrategies() {
-  const { activeWatchlist, technicalSelection: selection, setTechnicalSelection } = useWorkspace()
+  const { activeWatchlist, technicalSelection: selection, setTechnicalSelection, monitor } = useWorkspace()
   const [query] = useSearchParams()
   const [universe, setUniverse] = useState<Universe>('bist100')
   const [symbol, setSymbol] = useState(query.get('symbol') ?? 'THYAO')
@@ -157,8 +208,10 @@ export function TechnicalStrategies() {
   const page = fetched?.key === path ? fetched.page : undefined
   const activeSymbol = page?.symbols.find(candidate => candidate.symbol === symbol)?.symbol ??
     (page?.symbols.find(candidate => candidate.symbol === 'THYAO') ?? page?.symbols[0])?.symbol ?? ''
-  const request = activeSymbol && !historyId ? JSON.stringify({ scope, symbol: activeSymbol, selection, preview: true }) : ''
-  const requestKey = `${refresh}/${request}`
+  const activeSelection = monitor.view?.supertrend?.enabled
+    ? { ...selection, enabled: [...selection.enabled, supertrendId] } : selection
+  const request = activeSymbol && !historyId ? JSON.stringify({ scope, symbol: activeSymbol, selection: activeSelection, preview: true }) : ''
+  const requestKey = `${refresh}/${monitor.view?.strategyVersions?.S01 ?? 'V1'}/${monitor.view?.strategyVersions?.S02 ?? 'V1'}/${request}`
   const current = preview?.key === requestKey ? preview : undefined
   const running = Boolean(request && !current?.run && !current?.error)
   const run = historyId ? page?.run : current?.run

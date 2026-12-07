@@ -4,6 +4,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http'
 import { resolve } from 'node:path'
 import { bist100PilotDate, bist100PilotSymbols } from '../../shared/bist100.ts'
 import { borsapyPath } from '../../shared/borsapy.ts'
+import type { IntradayBatch, IntradayRequestRow } from '../../shared/intraday-pilot.ts'
 import type { BorsapyCatalog, BorsapyFinancials, BorsapyHistory, BorsapyStatus } from '../../shared/borsapy.ts'
 import { isMarketCandleFrame } from '../../shared/market-candles.ts'
 import type { MarketCandle, MarketCandleFrame, MarketCandleReport } from '../../shared/market-candles.ts'
@@ -13,6 +14,9 @@ import { summarize } from './market-candles.ts'
 import type { MeasuredPeriod } from './opportunities.ts'
 import type { OpportunityPeriod } from '../../shared/opportunities.ts'
 import { validSymbol } from './provider.ts'
+import type { AlphaV2BatchInput, AlphaV2Summary } from '../strategy/alpha-trend-v2.ts'
+import type { EmaV2BatchInput, EmaV2Summary } from '../strategy/ema-v2.ts'
+import type { SupertrendBatchInput, SupertrendSummary } from '../strategy/supertrend.ts'
 import type { FundamentalSnapshot, ScanQuote } from '../monitor/source.ts'
 
 type Environment = Record<string, string | undefined>
@@ -21,17 +25,27 @@ type Input = { view: 'catalog' | 'monitor-catalog' } | { view: 'scan'; symbols: 
   { view: 'history'; symbol: string; frame: MarketCandleFrame } | { view: 'financials'; symbol: string; group: 'XI_29' | 'UFRS' } |
   { view: 'monitor-daily'; symbols: string[]; through: string; limit: number } |
   { view: 'monitor-financials'; symbols: string[]; regulated: string[] } |
-  { view: 'monitor-quotes'; symbols: string[] }
+  { view: 'monitor-quotes'; symbols: string[] } |
+  { view: 'monitor-index' | 'monitor-fx'; through: string; limit: number } |
+  { view: 'archive-intraday'; requests: IntradayRequestRow[] } | SupertrendBatchInput | EmaV2BatchInput | AlphaV2BatchInput
 interface Output extends BorsapyFinancials {
   members?: string[]
   names?: Record<string, string>
   all?: string[]
   bist30?: string[]
+  bist100?: string[]
+  indexMembers?: Record<string,string[]>
+  sectorIndexes?: Record<string, string[]>
+  sectors?: Record<string, string>
   banks?: string[]
   insurers?: string[]
   rows?: MarketCandle[]
+  fxCloses?: {date: string; close: number}[]
   checked?: number
   sampledAt?: string
+  supertrend?: Record<string, SupertrendSummary>
+  emaV2?: Record<string, EmaV2Summary>
+  alphaV2?: Record<string, AlphaV2Summary>
   periods?: Record<OpportunityPeriod, MeasuredPeriod>
   series?: Record<string, MarketCandle[]>
   snapshots?: Record<string, FundamentalSnapshot>
@@ -49,10 +63,16 @@ export function pythonWorker(env: Environment): BorsapyWorker {
     /^(path|systemroot|windir|userprofile|home|localappdata|appdata|temp|tmp|tmpdir|lang|https?_proxy|all_proxy|no_proxy|ssl_cert_file|ssl_cert_dir|systemdrive)$/i.test(key)))
   return (input, signal) => new Promise(settle => {
     const batch = input.view === 'scan' || input.view === 'opportunities' ||
-      input.view === 'monitor-daily' || input.view === 'monitor-financials'
-    const child = execFile(python, ['-I', '-B', '-X', 'utf8', script], {
-      windowsHide: true, timeout: batch ? 240_000 : 42_000, signal,
-      maxBuffer: (input.view === 'monitor-daily' ? 8 : 2) * 1024 * 1024, encoding: 'utf8', env: childEnv,
+      input.view === 'monitor-daily' || input.view === 'monitor-financials' || input.view === 'archive-intraday'
+    const technical = input.view === 'supertrend' || input.view === 'ema-v2' || input.view === 'alpha-v2'
+    const engineScript = input.view === 'ema-v2' ? 'ema_v2.py' : input.view === 'alpha-v2' ? 'alpha_trend_v2.py' : undefined
+    const command = engineScript ? [
+      '-c', 'import runpy, sys; sys.path.insert(0, sys.argv[1]); runpy.run_path(sys.argv[2], run_name="__main__")',
+      resolve('server/strategy'), resolve('server/strategy', engineScript),
+    ] : input.view === 'supertrend' ? [resolve('server/strategy/supertrend.py'), '--batch'] : [script]
+    const child = execFile(python, ['-I', '-B', '-X', 'utf8', ...command], {
+      windowsHide: true, timeout: technical ? 120_000 : batch ? 240_000 : 42_000, signal,
+      maxBuffer: (input.view === 'monitor-daily' || input.view === 'archive-intraday' ? 8 : 2) * 1024 * 1024, encoding: 'utf8', env: childEnv,
     }, (error, stdout, stderr) => {
       if (error) {
         const missing = error.code === 'ENOENT' || error.code === 9009 || /ModuleNotFoundError:|No Python at|Python was not found/i.test(stderr)
@@ -87,7 +107,7 @@ export function startBorsapy(env: Environment, run = pythonWorker(env), clock = 
     const existing = pending.get(key)
     if (existing) return existing
     const bulk = input.view === 'scan' || input.view === 'opportunities'
-    const source = input.view === 'history' || input.view === 'monitor-daily' || bulk ? 'prices' : input.view
+    const source = input.view === 'history' || input.view === 'monitor-daily' || input.view === 'archive-intraday' || bulk ? 'prices' : input.view
     if ((limitedUntil.get(source) ?? 0) > clock()) return { status: 'RATE_LIMITED' }
     if (pending.size >= 3 || (bulk && [...pending.keys()].some(k => k.startsWith('scan/')))) {
       return { status: 'BUSY' }
@@ -149,9 +169,14 @@ export function startBorsapy(env: Environment, run = pythonWorker(env), clock = 
       const status = raw.status === 'READY' && rows[0] && stale(rows[0].start, frame, clock()) ? 'STALE' : raw.status
       return { status, fetchedAt: raw.fetchedAt, rows }
     },
-    async closedHistory(symbol: string, through: string): Promise<BorsapyHistory> {
-      const raw = await query('closed-history/' + symbol + '/' + through,
-        { view: 'monitor-daily', symbols: [symbol], through, limit: 240 }, 5 * minute)
+    async intradayBatch(requests: IntradayRequestRow[]): Promise<IntradayBatch> {
+      const key = 'archive-intraday/' + requests.map(row => row.symbol + ':' + (row.since ?? '')).join(',')
+      const raw = await query(key, { view: 'archive-intraday', requests }, 60_000)
+      return { status: raw.status, series: raw.series ?? {} }
+    },
+    async closedHistory(symbol: string, through: string, limit = 240): Promise<BorsapyHistory> {
+      const raw = await query('closed-history/' + symbol + '/' + through + '/' + limit,
+        { view: 'monitor-daily', symbols: [symbol], through, limit }, 5 * minute)
       return { status: raw.status, fetchedAt: raw.fetchedAt, rows: raw.series?.[symbol] ?? [] }
     },
     async financials(symbol: string): Promise<BorsapyFinancials> {

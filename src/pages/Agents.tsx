@@ -19,7 +19,7 @@ export function Agents() {
         <article className="panel agent-card">
           <div className="agent-card-heading"><ToneIcon icon={ListChecks} tone="teal" size={20} />
             {status && <Badge tone={status.tone} dot>{status.label}</Badge>}</div>
-          <div className="agent-title"><h2>Otomatik BIST 100 Taraması</h2></div>
+          <div className="agent-title"><h2>Otomatik BIST Tüm Taraması</h2></div>
           <p>{monitor.unavailable ? 'Yerel tarama durumuna ulaşılamadı.' : status?.detail ?? 'Tarama durumu yükleniyor…'}</p>
           <dl className="detail-metrics">
             <div><dt>Son tarama</dt><dd>{shortTime(monitor.view?.lastScanAt ?? undefined)}</dd></div>

@@ -4,10 +4,8 @@ import { createServer } from 'node:net'
 import { createInterface } from 'node:readline/promises'
 import { setTimeout as wait } from 'node:timers/promises'
 import { fileURLToPath } from 'node:url'
-import { startEodPrices } from './server/bist/eod-prices.ts'
 
 const localAddress = '127.0.0.1'
-const verifyEodKey = process.argv.includes('--verify-eod-key')
 const verifyBulletins = process.argv.includes('--verify-bulletin-mailbox')
 process.chdir(fileURLToPath(new URL('.', import.meta.url)))
 
@@ -23,26 +21,6 @@ function freePort(preferred) {
       })
     })
   })
-}
-
-async function verifyDailyAccess() {
-  const result = await startEodPrices(process.env).read('THYAO')
-  if (result.status === 'READY' && result.rows.length) {
-    console.log(`EODHD, THYAO için günlük veri döndürdü. Son kayıt ${result.rows[0].date}.`)
-    return
-  }
-  const messages = {
-    SOURCE_NOT_CONFIGURED: 'Anahtar boş.',
-    ACCESS_UNVERIFIED: 'Anahtar biçimi geçersiz.',
-    ACCESS_DENIED: 'EODHD isteği reddetti. Anahtarı ve hesabın BIST günlük veri yetkisini kontrol et.',
-    RATE_LIMITED: 'EODHD istek sınırına ulaşıldı. Daha sonra tekrar dene.',
-    SOURCE_UNAVAILABLE: 'EODHD ile bağlantı kurulamadı.',
-    NO_DATA: 'THYAO için günlük kayıt dönmedi.',
-    SCHEMA_ERROR: 'EODHD yanıtındaki günlük fiyatlar doğrulanamadı.',
-    STALE: 'THYAO için gelen son kayıt bir haftadan eski.',
-  }
-  console.error(messages[result.status] ?? 'THYAO günlük fiyat erişimi doğrulanamadı.')
-  process.exitCode = 1
 }
 
 async function verifyBulletinMailbox() {
@@ -134,8 +112,7 @@ async function start() {
 }
 
 try {
-  if (verifyEodKey) await verifyDailyAccess()
-  else if (verifyBulletins) await verifyBulletinMailbox()
+  if (verifyBulletins) await verifyBulletinMailbox()
   else await start()
 } catch (error) {
   console.error(verifyEodKey ? 'Fiyat erişimi kontrol edilemedi.' : verifyBulletins ? 'Gmail bağlantısı kontrol edilemedi.'

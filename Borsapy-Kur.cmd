@@ -9,7 +9,7 @@ if errorlevel 1 (
     py -3 -m venv "runtime\borsapy-venv"
 )
 if errorlevel 1 exit /b 1
-"runtime\borsapy-venv\Scripts\python.exe" -m pip install --force-reinstall --only-binary=:all: "borsapy==0.11.0"
+"runtime\borsapy-venv\Scripts\python.exe" -m pip install --force-reinstall --only-binary=:all: "borsapy==0.11.0" "Pillow==13.0.0" "openpyxl>=3.1,<4"
 if errorlevel 1 exit /b 1
 echo borsapy hazir. Baslat.cmd ile MemoBot'u acabilirsiniz.
 popd

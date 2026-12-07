@@ -13,18 +13,6 @@ Veri Ajanı'nın varsayılan durumu `SOURCE_NOT_CONFIGURED`. Kullanım şartı r
 - [Twelve Data BIST kapsamı](https://twelvedata.com/exchanges/XIST) · [API](https://twelvedata.com/docs) · [Planlar](https://twelvedata.com/pricing) · [Koşullar](https://twelvedata.com/terms)
 - [Alpha Vantage API](https://www.alphavantage.co/documentation/) · [Koşullar](https://www.alphavantage.co/terms_of_service/)
 
-### BIST 100 gün içi kapsam testi
-
-27 Kasım 2026 tarihli KAP XU100 listesi resmî Borsa İstanbul bültenindeki 100 endeks üyesiyle eşleşti. DataCedar’ın açık hisse sayfalarında THYAO, ASELS ve GARAN için 27 Kasım’a kadar gün içi mum bulundu. Sağlayıcının belgeli toplu mum API’si ücretsiz Explorer planında bir istekte üç hisse ve saniyede bir istek kabul ediyor. Planın gün içi sorgu penceresi, eldeki veriler için son yedi gün. Plan tablosunda aylık istek sayısı belirtilmiyor. [KAP endeksleri](https://www.kap.org.tr/tr/Endeksler) · [DataCedar dokümantasyonu](https://datacedar.com/docs#ep-bars) · [Explorer planı](https://datacedar.com/pricing)
-
-Ayarlar → API, Gmail ve Telegram bağlantıları → DataCedar · BIST 100 bölümünde Explorer anahtarını kaydedip **BIST 100 Kapsamını Test Et** düğmesine bas. Test, 27 Kasım bileşen listesindeki 100 kodu 34 grupta sorgular. Sağlayıcının tanımadığı kodlar varsa ilgili grubu tekil sorgulara böler. Son altı günde süresi dolmuş 15 dakikalık OHLCV örneklerini denetler. Son gözlenen oturumda kaç hissenin geçerli kaydı olduğunu, her hissenin son mum kapanış saatlerinin aralığını ve veri boşluklarını gösterir. Anahtar olmadan sağlayıcı `401 AUTH_MISSING` döndürdü. Gerçek 100 hisse kapsamı hesap anahtarıyla ölçülebilir.
-
-Test için PostgreSQL gerekmez. 15 dakika mum aralığıdır. Yayın gecikmesi ve oturum takvimine göre eksiksiz seri kapsamı için ayrıca doğrulama gerekir. DataCedar koşulları kişisel ve kurum içi sorgu sonuçlarını makul ölçüde saklamaya izin veriyor, büyük ölçekli arşiv kopyalamayı sınırlıyor. Kayıtlı anahtar Piyasa Fiyatları’ndaki gün içi mum taramasında da kullanılır. [DataCedar koşulları](https://datacedar.com/terms)
-
-Explorer günlük sorgular için bir yıla kadar izin veriyor. İncelenen açık hisse sayfalarından ASELS ve GARAN’da günlük kayıt görünmedi. BIST 100’ün günlük ve haftalık geçmişi ayrıca doğrulanmalı. [Explorer planı](https://datacedar.com/pricing) · [ASELS](https://datacedar.com/markets/bist/asels) · [GARAN](https://datacedar.com/markets/bist/garan)
-
-27 Kasım resmî günlük bülteninde 627 geçerli pay fiyat kaydı ve 100 BIST 100 üyesinin tamamı bulundu. Bülten dosyası günlük açılış, en yüksek, en düşük, kapanış ve işlem adedi içeriyor. Uygulama içinde otomatik kullanım ve saklama için Borsa İstanbul’un yazılı izni gerekiyor. [BIST bültenleri](https://www.borsaistanbul.com/veriler/pay-piyasasi-verileri/bulten-verileri) · [Telif hakkı ve çekince ihbarı](https://www.borsaistanbul.com/telif-hakki-ve-cekince-ihbari)
-
 ### Bürküt ile toplu gün sonu verisi
 
 28 Kasım 2026’da sağlayıcının geliştirici sayfasından ücretsiz planın 1.000 kredi/ay ve 10 istek/dakika sınırları doğrulandı. Şartlar bireysel geliştiricilerin kişisel takip ve ticari olmayan araştırma amacıyla API kullanımını kapsıyor. Anahtar ücretsiz hesapta oluşturuluyor. [Geliştirici planı](https://burkutportfoy.com/developers) · [Kullanım şartları](https://burkutportfoy.com/kullanim-sartlari)
@@ -44,9 +32,9 @@ Varsayılan **borsapy** seçeneği güncel `XU100` üyelerini kullanır. Hisse s
 
 Yerel okuma ekranı sorguları kullanıcı düğmesine basıldığında yapar. Fiyat kaynağı TradingView, borsapy belgelerine göre yaklaşık 15 dakika gecikmelidir. TradingView hükümleri otomatik veri toplamayı ve verinin algoritmik karar veya emir üretiminde kullanımını kısıtlar. [TradingView koşulları, madde 3 ve 12](https://www.tradingview.com/policies/)
 
-**DataCedar** seçildiğinde uygulama 15 dakikalık mumları alır. 30 dakika, 1 saat ve 4 saatlik mumları sürekli işlem seansının eksiksiz, sıralı 15 dakikalık mumlarından hesaplar. **Bürküt** seçildiğinde uygulama haftalık veriyi `interval=1wk` uç noktasından alır ve lot miktarı için `shareVolume` alanını kullanır. [DataCedar toplu mum API’si](https://datacedar.com/docs#ep-bars) · [Bürküt toplu tarihçe API’si](https://burkutportfoy.com/burkut-api.postman_collection.json)
+**Bürküt** seçildiğinde uygulama haftalık veriyi `interval=1wk` uç noktasından alır ve lot miktarı için `shareVolume` alanını kullanır. [Bürküt toplu tarihçe API’si](https://burkutportfoy.com/burkut-api.postman_collection.json)
 
-DataCedar ve Bürküt taramaları 27 Kasım 2026 tarihli BIST 100 bileşen listesiyle çalışır. Bu kaynakların hesap anahtarları Ayarlar ekranından yüklenir. V1 fiyat ve mali tablo ekranı PostgreSQL olmadan çalışır. Teknik Stratejiler ve Tarihsel Doğrulama aşağıdaki adaptör ve PostgreSQL yapılandırmasını kullanır.
+Bürküt haftalık taraması 27 Kasım 2026 tarihli BIST 100 bileşen listesiyle çalışır. Hesap anahtarı Ayarlar > Bağlantılar ekranına kaydedilir. V1 fiyat ve mali tablo ekranı PostgreSQL olmadan çalışır. Teknik Stratejiler ve Tarihsel Doğrulama aşağıdaki adaptör ve PostgreSQL yapılandırmasını kullanır.
 
 ### Fırsat Listeleri
 
@@ -79,11 +67,7 @@ Investing’de BIST 100 bileşen tablosu ve tekil hisselerin günlük fiyat geç
 
 TradingView bağlantısı seçilen BIST sembolünü ve mum periyodunu sağlayıcının kendi grafik ekranında açar. Tarayıcı testinde sağlayıcının gömülü bileşeni BIST sembolü için kendi grafik ekranına yönlendirdi. Günlük BIST tablosu Bürküt API’sini kullanır. [TradingView bileşen kapsamı](https://www.tradingview.com/widget-docs/markets/) · [Kullanım koşulları](https://www.tradingview.com/policies/)
 
-EODHD günlük fiyat bağlantısı, hesabın kişisel API kullanımına ve İstanbul hisse verisine izin vermesi halinde kullanılabilir. Sağlayıcının resmî istemcisi günlük OHLCV uç noktasını belgeliyor. Ücretsiz hesabın BIST kapsamı, tarihçe sınırı ve kotası doğrulanamadı. [EODHD resmî istemcisi](https://github.com/EodHistoricalData/EODHD-APIs-Python-Financial-Library) · [Günlük fiyat API’si](https://eodhd.com/financial-apis/api-for-historical-data-and-volumes/) · [Planlar](https://eodhd.com/pricing)
-
-Windows paketinde `.\Baslat.cmd -FiyatAnahtari` komutu girilen anahtarla THYAO günlük fiyatını kontrol eder. Son yedi gün içinde tarihli kayıt alınırsa anahtarı Windows kullanıcısı için şifreler. Sonraki başlatmada kaydı okur. Kaynak koddan çalıştırırken sunucu ortamındaki `BIST_EODHD_API_KEY` kullanılabilir.
-
-EODHD tablosu bir hisse için önceki İstanbul takvim gününe kadar en fazla bir yıllık veri ister ve son 30 kaydı gösterir. Süreç başına günde en fazla sekiz sağlayıcı isteği yapılır. Kaynağın kota yanıtı uygulanır ve sonuçlar bellekte önbelleklenir. Bu ekran PostgreSQL gerektirmez. Teknik Stratejiler ve Tarihsel Doğrulama için aşağıdaki takvim ve veri sözleşmesi geçerlidir.
+Seçili hisse için günlük mum geçmişini görmek üzere mum periyodunu **Günlük** seç ve **Mum geçmişini getir** düğmesine bas. BIST kapanış tablosuna **Gün Sonu Verisini Getir** düğmesiyle ulaşabilirsin.
 
 ## Çalıştırma
 

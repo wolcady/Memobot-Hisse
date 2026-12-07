@@ -1,4 +1,5 @@
 import { simpleParser } from 'mailparser'
+import type { ParsedMail } from 'mailparser'
 import { analyzeBulletin } from './analysis.ts'
 import type { BulletinAnalysis, BulletinDocument, BulletinOpinion, BulletinPoint } from '../../shared/bulletins.ts'
 import type { Sender } from './config.ts'
@@ -139,11 +140,10 @@ async function linkedPdf(url: URL, signal: AbortSignal) {
   return pdfText(Buffer.concat(chunks), signal)
 }
 
-export async function bulletinText(source: Sender, raw: Buffer, signal: AbortSignal, gmail = false) {
-  const mail = await simpleParser(raw, { skipTextToHtml: true, skipImageLinks: true, maxHtmlLengthToParse: 250_000 })
-  const googleResult = gmail && mail.headerLines.find(({ key, line }) =>
+export function gmailSenderAuthenticated(mail: ParsedMail, email: string) {
+  const googleResult = mail.headerLines.find(({ key, line }) =>
     key === 'authentication-results' && /^authentication-results:\s*mx\.google\.com\s*;/i.test(line))
-  const senderDomain = source.email.split('@')[1]
+  const senderDomain = email.split('@')[1]
   const methods = googleResult ? googleResult.line.split(';').slice(1) : []
   const fromDomain = methods.filter(method => /^\s*dmarc=pass\b/i.test(method))
     .map(method => /\bheader\.from=([a-zA-Z0-9.-]+)/i.exec(method)?.[1].toLowerCase())
@@ -151,8 +151,13 @@ export async function bulletinText(source: Sender, raw: Buffer, signal: AbortSig
   const exactDkim = methods.some(method => /^\s*dkim=pass\b/i.test(method) &&
     [...method.matchAll(/\bheader\.(?:d|i)=@?([a-zA-Z0-9.-]+)(?=\s|$)/gi)]
       .some(match => match[1].toLowerCase() === senderDomain))
-  const authenticated = Boolean(fromDomain && (fromDomain === senderDomain ||
+  return Boolean(fromDomain && (fromDomain === senderDomain ||
     (exactDkim && senderDomain.endsWith('.' + fromDomain))))
+}
+
+export async function bulletinText(source: Sender, raw: Buffer, signal: AbortSignal, gmail = false) {
+  const mail = await simpleParser(raw, { skipTextToHtml: true, skipImageLinks: true, maxHtmlLengthToParse: 250_000 })
+  const authenticated = gmail && gmailSenderAuthenticated(mail, source.email)
   const plain = mail.text ?? ''
   const points: ReturnType<typeof pointsFrom> = []
   const fullText: BulletinDocument[] = []

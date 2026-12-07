@@ -53,7 +53,7 @@ function weeklyBars(daily: Bar[]): Bar[] {
   return weekly
 }
 
-export function closeFrames(rows: DailyBar[], through: string, receivedAt: string): Frames {
+export function closeFrames(rows: DailyBar[], through: string, receivedAt: string, limit = historyLimit): Frames {
   const intraday = empty('Bu değerlendirmede seans içi mum kullanılmadı.')
   const frames: Frames = {
     '15m': intraday, '30m': intraday, '1h': intraday, '4h': intraday,
@@ -68,7 +68,7 @@ export function closeFrames(rows: DailyBar[], through: string, receivedAt: strin
   }
   const descending: Bar[] = []
   let session = /^\d{4}-\d\d-\d\d$/.test(through) && sessionFor(through)
-  while (session && descending.length < historyLimit) {
+  while (session && descending.length < limit) {
     const row = byDate.get(session.date)
     if (!row || !validPrices(row) || Date.parse(session.closeAt) + delay > received) break
     const later = descending.at(-1)
@@ -151,11 +151,11 @@ function providerFailure(status: BorsapyStatus, period: string): FrameInput {
   return empty(`${period} veri · ${why[status] ?? 'borsapy kaynağına ulaşılamadı.'}`)
 }
 
-export function previewFrames(symbol: string, universe: BistUniverse, at: number, daily: BorsapyHistory, intraday: BorsapyHistory | null) {
+export function previewFrames(symbol: string, universe: BistUniverse, at: number, daily: BorsapyHistory, intraday: BorsapyHistory | null, limit = historyLimit) {
   const session = latestClosedDaily(at)
   const frames = closeFrames(
     usableHistory(daily) ? daily.rows.filter(row => row.symbol === symbol).map(({ start, ...row }) => ({ ...row, date: start })) : [],
-    session?.date ?? '', daily.fetchedAt ?? '',
+    session?.date ?? '', daily.fetchedAt ?? '', limit,
   )
   if (!session) {
     frames['1d'] = empty('Bu tarih için tamamlanmış BIST seans takvimi doğrulanamadı.')

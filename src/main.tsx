@@ -10,15 +10,29 @@ import { Shell } from './components/Shell'
 import { EmptyState } from './components/ui'
 import { Agents } from './pages/Agents'
 import { Backtest } from './pages/Backtest'
+import { ModelLibrary } from './pages/ModelLibrary'
+import { Portfolio } from './pages/Portfolio'
+import { ModelPortfolio } from './pages/ModelPortfolio'
+import { DailyAnalysis } from './pages/DailyAnalysis'
 import { FundamentalStrategies } from './pages/FundamentalStrategies'
 import { MarketPrices } from './pages/MarketPrices'
 import { Notifications } from './pages/Notifications'
 import { Opportunities } from './pages/Opportunities'
 import { Overview } from './pages/Overview'
+import { Performance } from './pages/Performance'
 import { Scanner } from './pages/Scanner'
+import { Research } from './pages/Research'
+import { RecommendationMemory } from './pages/RecommendationMemory'
 import { Settings } from './pages/Settings'
 import { StockDetail } from './pages/StockDetail'
+import { StrategyReplay } from './pages/StrategyReplay'
 import { TechnicalStrategies } from './pages/TechnicalStrategies'
+import { UsMarket } from './pages/UsMarket'
+import { UsOptions } from './pages/UsOptions'
+import { UsFundamentalFilters } from './pages/UsFundamentalFilters'
+import { UsTechnicalScan } from './pages/UsTechnicalScan'
+import { UsPaperRisk } from './pages/UsPaperRisk'
+import { UsNotifications } from './pages/UsNotifications'
 import { Watchlist } from './pages/Watchlist'
 import { WorkspaceProvider } from './workspace'
 import './styles.css'
@@ -30,7 +44,17 @@ createRoot(document.getElementById('root')!).render(
         <Routes>
           <Route element={<Shell />}>
             <Route index element={<Overview />} />
+            <Route path="gunluk-analiz" element={<DailyAnalysis />} />
+            <Route path="istatistiksel-modeller" element={<ModelLibrary />} />
+            <Route path="portfoy" element={<Portfolio />} />
+            <Route path="model-portfoy" element={<ModelPortfolio />} />
             <Route path="fiyatlar" element={<MarketPrices />} />
+            <Route path="abd-piyasasi" element={<UsMarket />} />
+            <Route path="abd-opsiyon" element={<UsOptions />} />
+            <Route path="abd-temel-filtre" element={<UsFundamentalFilters />} />
+            <Route path="abd-teknik-tarama" element={<UsTechnicalScan />} />
+            <Route path="abd-paper-risk" element={<UsPaperRisk />} />
+            <Route path="abd-bildirimler" element={<UsNotifications />} />
             <Route path="firsatlar" element={<Navigate replace to="/" />} />
             <Route path="kapanis-listeleri" element={<Opportunities />} />
             <Route path="tarama" element={<Scanner />} />
@@ -39,7 +63,14 @@ createRoot(document.getElementById('root')!).render(
             <Route path="temel-stratejiler" element={<FundamentalStrategies />} />
             <Route path="teknik-stratejiler" element={<TechnicalStrategies />} />
             <Route path="backtest" element={<Backtest />} />
+            <Route path="strateji-tekrar" element={<StrategyReplay />} />
             <Route path="bildirimler" element={<Notifications />} />
+            <Route path="performans" element={<Performance />} />
+            <Route path="gelismis-tarama" element={<Research key="gelismis-tarama" mode="scan" />} />
+            <Route path="takip" element={<Research key="takip" mode="track" />} />
+            <Route path="tahmin-arsivi" element={<Research key="tahmin-arsivi" mode="archive" />} />
+            <Route path="oneri-hafizasi" element={<RecommendationMemory />} />
+            <Route path="tahmin-performansi" element={<Research key="tahmin-performansi" mode="stats" />} />
             <Route path="ayarlar" element={<Settings />} />
             <Route path="hisse/:symbol" element={<StockDetail />} />
             <Route path="*" element={<section className="panel"><EmptyState title="Sayfa bulunamadı"

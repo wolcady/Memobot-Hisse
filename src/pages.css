@@ -16,7 +16,7 @@
   border-radius: 8px;
 }
 .filter-section summary::-webkit-details-marker { display: none; }
-.filter-section summary:hover { background: #132031; }
+.filter-section summary:hover { background: var(--hover); }
 .filter-summary { flex: 1; min-width: 0; }
 .filter-summary strong { display: block; color: var(--text); font-size: 12px; font-weight: 670; }
 .filter-summary small { display: block; margin-top: 2px; color: var(--quiet); font-size: 10.5px; }
@@ -60,9 +60,9 @@
   min-width: 37px;
   height: 21px;
   position: relative;
-  border: 1px solid #46566e;
+  border: 1px solid var(--line-strong);
   border-radius: 15px;
-  background: #222e42;
+  background: var(--raised);
 }
 .switch > span {
   position: absolute;
@@ -70,11 +70,11 @@
   left: 3px;
   width: 13px;
   height: 13px;
-  background: #a1aec2;
+  background: var(--muted);
   border-radius: 50%;
   transition: transform .14s;
 }
-.switch[aria-checked="true"] { background: #204c48; border-color: #35756b; }
+.switch[aria-checked="true"] { background: color-mix(in srgb, var(--accent) 35%, var(--raised)); border-color: var(--accent); }
 .switch[aria-checked="true"] span { transform: translateX(16px); background: var(--teal); }
 .notifications-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 14px; align-items: start; }
 .notification-tools { display: flex; align-items: center; gap: 8px; padding: 0 16px 11px; }
@@ -131,11 +131,11 @@
   font-weight: 630;
 }
 .indicator-button span { width: 8px; height: 4px; border-radius: 3px; background: var(--indicator); opacity: .55; }
-.indicator-button[aria-pressed="true"] { border-color: #37455c; color: var(--text); }
+.indicator-button[aria-pressed="true"] { border-color: var(--line-strong); color: var(--text); }
 .indicator-button[aria-pressed="true"] span { opacity: 1; }
-.ema-20 { --indicator: #46d5c1; }
-.ema-50 { --indicator: #a997f6; }
-.ema-200 { --indicator: #f6b56b; }
+.ema-20 { --indicator: #2dd4bf; }
+.ema-50 { --indicator: #a78bfa; }
+.ema-200 { --indicator: #fbbf24; }
 .candle-chart { height: 297px; }
 .history-content .empty-state, .history-content .loading-state { min-height: 331px; }
 .candle-readings {
@@ -148,20 +148,20 @@
   font-size: 10.5px;
 }
 .candle-readings time, .candle-readings abbr { color: var(--quiet); text-decoration: none; }
-.support-band { fill: #68c8d327; stroke: #68c8d365; stroke-width: .8px; }
-.resistance-band { fill: #f8856630; stroke: #f8856670; stroke-width: .8px; }
-.candle-up { fill: #4dd4a5; stroke: #4dd4a5; }
-.candle-down { fill: #ef7c8c; stroke: #ef7c8c; }
+.support-band { fill: color-mix(in srgb, var(--green) 14%, transparent); stroke: color-mix(in srgb, var(--green) 40%, transparent); stroke-width: .8px; }
+.resistance-band { fill: color-mix(in srgb, var(--red) 16%, transparent); stroke: color-mix(in srgb, var(--red) 42%, transparent); stroke-width: .8px; }
+.candle-up { fill: var(--green); stroke: var(--green); }
+.candle-down { fill: var(--red); stroke: var(--red); }
 .candle-up .volume-bar, .candle-down .volume-bar { opacity: .43; }
-.price-line { stroke: #55d8bc80; stroke-width: 1px; stroke-dasharray: 3 4; }
-.price-flag { fill: #1b3c46; }
+.price-line { stroke: color-mix(in srgb, var(--accent) 60%, transparent); stroke-width: 1px; stroke-dasharray: 3 4; }
+.price-flag { fill: var(--accent-strong); }
 .flag-text { fill: var(--teal); }
 .chart-zone-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 11px; padding-top: 9px; border-top: 1px solid var(--line); }
 .chart-zone-legend > span { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; color: var(--quiet); }
 .chart-zone-legend b { color: var(--secondary); font-weight: 400; }
 .chart-zone-legend i { width: 8px; height: 8px; border-radius: 2px; }
-.legend-support { background: #68c8d3; }
-.legend-resistance { background: #f88566; }
+.legend-support { background: var(--green); }
+.legend-resistance { background: var(--red); }
 
 .analysis-body { display: flex; flex-direction: column; align-items: center; padding: 14px 13px 12px; }
 .score-ring { width: 109px; height: 109px; display: grid; place-items: center; border-radius: 50%; }
@@ -470,3 +470,4 @@
 .bulletin-points small { display: block; margin-top: 2px; }
 
 .bulletin-full-text { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; line-height: 1.65; }
+.nowrap { white-space: nowrap; }

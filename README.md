@@ -4,7 +4,7 @@
 
 **Temel Stratejiler** son mali dönemin on göstergeyle nasıl puanlandığını gösterir. **Teknik Stratejiler** gerçek BIST kapanışlarıyla günlük ve haftalık stratejileri değerlendirir. [Teknik stratejiler](docs/bist-technical-strategy.md)
 
-**Piyasa Fiyatları** ekranında borsapy ile kapanmış fiyat mumları ve İş Yatırım’dan dönemsel mali tablolar görüntülenir. DataCedar ve Bürküt hesap bağlantıları da fiyat ekranında kullanılabilir.
+**Piyasa Fiyatları** ekranında borsapy ile kapanmış fiyat mumları ve İş Yatırım’dan dönemsel mali tablolar görüntülenir. Bürküt bağlantısı toplu gün sonu verisi ve haftalık mumlar için kullanılabilir.
 
 ## Windows x64
 

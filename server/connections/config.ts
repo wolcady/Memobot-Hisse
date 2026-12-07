@@ -1,11 +1,8 @@
-import { connectionGroups, defaultMatriksPort, newsTokenNames } from '../../shared/connections.ts'
+import { connectionGroups, newsTokenNames } from '../../shared/connections.ts'
 import type { ConnectionField, ConnectionId, ConnectionSummary } from '../../shared/connections.ts'
 import { validBurkutKey } from '../bist/burkut-eod.ts'
-import { validDataCedarKey } from '../bist/datacedar.ts'
-import { validEodToken } from '../bist/eod-prices.ts'
 import { bulletinMailbox } from '../bulletins/config.ts'
 import { parseSources } from '../news/provider.ts'
-import { matriksPort } from './matriks.ts'
 import type { ConnectionEnvironment, ConnectionValues } from './store.ts'
 
 const newsProperties = new Set([
@@ -62,7 +59,6 @@ function readNews(text: string | undefined, strict = false) {
 export function effectiveConnections(base: ConnectionEnvironment, values: ConnectionValues): ConnectionEnvironment {
   const env = { ...base }
   for (const [key, value] of Object.entries(values)) env[key] = value ?? undefined
-  if (!env.MATRIKS_IQ_PORT?.trim()) env.MATRIKS_IQ_PORT = String(defaultMatriksPort)
   if (!env.BIST_BULLETIN_IMAP_HOST &&
     (env.BIST_BULLETIN_IMAP_USER || env.BIST_BULLETIN_IMAP_PASSWORD || env.BIST_BULLETIN_OSMANLI_FROM)) {
     env.BIST_BULLETIN_IMAP_HOST = 'imap.gmail.com'
@@ -87,12 +83,17 @@ function validateField(field: ConnectionField, input: unknown): string | null {
     }
   }
   if (key === 'TELEGRAM_BOT_TOKEN' && !telegramToken(value)) throw new ConnectionInputError('Telegram bot tokenı biçimi geçersiz.')
+  if ((key === 'US_RESEARCH_OPENAI_API_KEY' && !/^sk-[A-Za-z0-9_-]{16,500}$/.test(value)) ||
+      (key === 'US_RESEARCH_OPENAI_MODEL' && !/^[a-z0-9][a-z0-9._-]{0,99}$/i.test(value))) {
+    throw new ConnectionInputError(field.label + ' biçimi geçersiz.')
+  }
   if (key === 'TELEGRAM_CHAT_ID' && !telegramChat(value)) throw new ConnectionInputError('Sohbet kimliği sayı veya @kanaladi biçiminde olmalı.')
+  if (key.startsWith('ALPACA_PAPER_') && !/^[A-Za-z0-9_-]{8,128}$/.test(value)) {
+    throw new ConnectionInputError(field.label + ' biçimi geçersiz.')
+  }
   if (key === 'DATABASE_URL' && !postgresConnection(value)) throw new ConnectionInputError('PostgreSQL bağlantı adresi geçersiz.')
-  if (key === 'BIST_EODHD_API_KEY' && !validEodToken(value)) throw new ConnectionInputError('EODHD API anahtarının biçimi geçersiz.')
   if (key === 'BIST_BURKUT_API_KEY' && !validBurkutKey(value)) throw new ConnectionInputError('Bürküt API anahtarının biçimi geçersiz.')
-  if (key === 'BIST_DATACEDAR_API_KEY' && !validDataCedarKey(value)) throw new ConnectionInputError('DataCedar API anahtarının biçimi geçersiz.')
-  if ((key.endsWith('_FROM') || key === 'BIST_BULLETIN_IMAP_USER') && !email.test(value)) {
+  if ((key.endsWith('_FROM') || key === 'BIST_BULLETIN_IMAP_USER' || key === 'US_SEC_CONTACT_EMAIL') && !email.test(value)) {
     throw new ConnectionInputError(field.label + ' için tam e-posta adresini gir.')
   }
   if ((key.endsWith('_HOST') && !serverName.test(value)) || (key.endsWith('_SUBJECT') && value.length > 120)) {
@@ -158,10 +159,11 @@ export function connectionChange(id: ConnectionId, input: unknown, base: Connect
 export function connectionConfigured(id: ConnectionId, env: ConnectionEnvironment) {
   switch (id) {
     case 'burkut': return validBurkutKey(env.BIST_BURKUT_API_KEY)
-    case 'datacedar': return validDataCedarKey(env.BIST_DATACEDAR_API_KEY)
     case 'telegram': return telegramToken(env.TELEGRAM_BOT_TOKEN) && telegramChat(env.TELEGRAM_CHAT_ID)
+    case 'alpacaPaper': return Boolean(env.ALPACA_PAPER_KEY_ID && env.ALPACA_PAPER_SECRET_KEY)
+    case 'secEdgar': return email.test(env.US_SEC_CONTACT_EMAIL ?? '')
+    case 'tradingAgents': return Boolean(env.US_RESEARCH_OPENAI_API_KEY && env.US_RESEARCH_OPENAI_MODEL)
     case 'gmail': return typeof bulletinMailbox(env) !== 'string'
-    case 'eodhd': return validEodToken(env.BIST_EODHD_API_KEY)
     case 'postgres': return Boolean(postgresConnection(env.DATABASE_URL))
     case 'bist': return Boolean(env.BIST_SOURCE_ID && httpsConnection(env.BIST_SOURCE_URL) &&
       httpsConnection(env.BIST_USAGE_REFERENCE) && httpsConnection(env.BIST_CALENDAR_REFERENCE) && Number(env.BIST_REQUESTS_PER_DAY) > 0)
@@ -169,7 +171,6 @@ export function connectionConfigured(id: ConnectionId, env: ConnectionEnvironmen
     case 'fundamental': return Boolean(env.BIST_FUNDAMENTAL_SNAPSHOT_DIR ||
       (httpsConnection(env.BIST_FUNDAMENTAL_SOURCE_URL) && httpsConnection(env.BIST_FUNDAMENTAL_USAGE_REFERENCE)))
     case 'history': return Boolean(env.BIST_BACKTEST_HISTORY_FILE)
-    case 'matriks': return matriksPort(env.MATRIKS_IQ_PORT) !== undefined
   }
 }
 

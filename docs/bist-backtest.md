@@ -57,3 +57,14 @@ Günler `YYYY-MM-DD`, zaman damgaları ofsetli RFC 3339 biçimindedir. Gün sonu
 `POST /api/bist/backtests` gövdesi `{ action: "prepare" | "run", config }`. Hazırlık kontrolü kapsamı döndürür. Çalıştırma aynı kontrolleri yeniden uygular ve raporu PostgreSQL'e ekler. `GET /api/bist/backtests?run=<UUID>&offset=0` arşivlenmiş raporu ve gözlemleri döndürür. `&observation=<anahtar>` gözlemin özgün ajan görüntüsünü açar. [Ortak veri sözleşmesi](../shared/backtest.ts)
 
 `npm test` zaman uyumunu, ileri ufukları, eksik ve işlemsiz seansları, kurumsal düzeltmeyi, benchmarkları, maliyetleri, örtüşmeleri ve tarihsel kaynak sürümlerini sınar. PostgreSQL entegrasyonu ayrı test veritabanına `BIST_TEST_DATABASE_URL` ile bağlanır. Test fiyatları uygulamada gerçek veri olarak kullanılmaz.
+
+## BIST ve ABD strateji ve model doğrulama planı
+
+MemoBot'un kendi stratejileri ve istatistik modelleri aynı yöntemle BIST ve ABD için sınanacak. İlk BIST denemesi SuperTrend veya AlphaTrend/EMA V2 stratejilerinden biriyle başlayacak. PyBroker, zaman sıralı geçmiş test ve ileri dönem doğrulaması için ilk adaydır. Çok sayıda gösterge, stop ve kâr al ayarını topluca karşılaştırmak gerektiğinde vectorbt değerlendirilecek. [PyBroker walk-forward](https://www.pybroker.com/en/latest/reference/pybroker.strategy.html) · [VectorBT örnekleri](https://vectorbt.dev/getting-started/usage/)
+
+- MemoBot zaman damgalı sinyali, strateji ve model sürümünü, giriş koşulunu, varsa zarar kes ve kâr al seviyelerini test için sağlar. Geçmiş veriyle yeniden üretilen sinyaller simülasyon kaydı olarak etiketlenir. Özgün karar kayıtları ileri takipte kendi zaman damgalarıyla ölçülür.
+- Karar V2'nin referans sürümü, istatistik katkısı çıkarılmış hali ve önceden belirlenmiş tek bir model eklenmiş hali aynı veri, dönem ve maliyet varsayımları altında kıyaslanır. Model yeniden eğitiliyorsa yalnızca test döneminden önce sonucu tamamlanmış örnekleri kullanır.
+- BIST ve ABD sonuçları kendi tarihsel hisse evreni, seans takvimi, kurumsal işlemleri, işlem kısıtları ve kıyas endeksiyle ayrı hesaplanır. Örnek sayısı, başarı oranı, maliyet sonrası ortalama sonuç ve azami düşüş raporlanır. Aynı mumda stop ve hedefe ulaşılırsa, daha ince veri yokken stopa öncelik verilmesi önerilen test varsayımıdır.
+- Geçmiş simülasyon, BIST ileri sinyal takibi ve ABD Alpaca PAPER dolumları ayrı kanıt olarak raporlanır. Doğrulama sonuçları çalışan strateji sürümünü veya eşikleri otomatik değiştirmez.
+
+Bu bölüm tasarım kaydıdır. Uygulama kullanıcı “çalış” dediğinde başlar.

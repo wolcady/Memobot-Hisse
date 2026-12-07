@@ -1,0 +1,898 @@
+import { createHash, randomUUID } from 'node:crypto'
+import { existsSync, mkdirSync } from 'node:fs'
+import type { IncomingMessage, ServerResponse } from 'node:http'
+import { dirname, resolve } from 'node:path'
+import { DatabaseSync } from 'node:sqlite'
+import { usDecisionSignals, usExchanges, usMarketPath, usResearchMetrics } from '../../shared/us-market.ts'
+import type {
+  UsAsset, UsExchange, UsFundamental, UsFundamentalBatch, UsFundamentalPolicy, UsFundamentalResearch, UsFundamentalScreen, UsMarketView, UsPriceHistory,
+  UsScanReport, UsScanSettings, UsScanView,
+  UsPaperLimits, UsPaperPreflight, UsPaperSettingsView,
+} from '../../shared/us-market.ts'
+import type { BorsapyWorker } from '../bist/borsapy.ts'
+import type { ReplayBar } from '../backtest/strategy-replay.ts'
+import { localBulletinRequest } from '../bulletins/runtime.ts'
+import type { MonitorTelegram } from '../monitor/telegram.ts'
+import { uiRequest } from '../ui-request.ts'
+import { alpacaPaperClient, alpacaPaperCredentials, AlpacaRequestError } from './alpaca.ts'
+import { trackUsDecision, type UsDecisionMemory } from './decision-v2.ts'
+import { startUsDisclosures, usDisclosureSchema } from './disclosures.ts'
+import { evaluateUsFundamental, parseUsFundamentalPolicy, UsPolicyError } from './fundamental-filter.ts'
+import { startUsForward, usForwardSchema } from './forward.ts'
+import { startUsForwardModels, UsForwardModelError, usForwardModelSchema } from './forward-models.ts'
+import { researchAvailable, runFundamentalResearch, UsResearchError } from './fundamental-research.ts'
+import type { ResearchCredentials } from './fundamental-research.ts'
+import { startUsOptions, usOptionSchema } from './options-ledger.ts'
+import { UsOptionInputError } from './options-strategy.ts'
+import { paperOrderSchema, startPaperOrders } from './paper-orders.ts'
+import { parseUsPaperLimits, usPaperPreflight, UsPaperRiskInputError } from './paper-risk.ts'
+import { startUsRangeArchive, usRangeArchiveSchema } from './range-archive.ts'
+import { SecRequestError, startSec } from './sec.ts'
+import { startUsNotices, usNoticeSchema } from './telegram.ts'
+import { initialUsScanSettings, parseUsScanSettings, runUsTechnicalScan, UsScanInputError } from './technical.ts'
+
+interface AssetSnapshot {
+  at: string
+  assets: UsAsset[]
+}
+
+class MarketInputError extends Error {}
+const marketDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/New_York', dateStyle: 'short' })
+const marketTime = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+const slotMs = 15 * 60_000
+
+function selectedExchanges(value: unknown): UsExchange[] {
+  if (!Array.isArray(value) || !value.length || value.length > usExchanges.length ||
+    value.some(exchange => !usExchanges.some(valid => valid === exchange)) || new Set(value).size !== value.length) {
+    throw new MarketInputError('En az bir geçerli borsa seç.')
+  }
+  return usExchanges.filter(exchange => value.includes(exchange))
+}
+
+async function readBody(request: IncomingMessage): Promise<{
+  action?: unknown; exchanges?: unknown; symbol?: unknown; feed?: unknown; expiration?: unknown; policy?: unknown; settings?: unknown; reportId?: unknown; enabled?: unknown
+  cohortId?: unknown
+}> {
+  if (!request.headers['content-type']?.startsWith('application/json')) throw new MarketInputError('JSON gerekli.')
+  let body = ''
+  request.setEncoding('utf8')
+  for await (const part of request) {
+    body += part
+    if (Buffer.byteLength(body) > 16_384) throw new MarketInputError('İstek çok büyük.')
+  }
+  try {
+    const input = JSON.parse(body) as unknown
+    if (typeof input !== 'object' || !input || Array.isArray(input)) throw new Error()
+    return input
+  } catch {
+    throw new MarketInputError('Geçersiz istek.')
+  }
+}
+
+export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCredentials>,
+  secContact: () => string | undefined, worker: BorsapyWorker, {
+    file = resolve('runtime', 'us-market.sqlite'), client = alpacaPaperClient, automate = true, telegram, researchCredentials,
+  }: { file?: string; client?: typeof alpacaPaperClient; automate?: boolean; telegram?: MonitorTelegram; researchCredentials?: () => ResearchCredentials | undefined } = {}) {
+  let db: DatabaseSync | undefined
+  let refreshing: Promise<void> | undefined
+  const sec = startSec(secContact)
+  const disclosures = startUsDisclosures(database, sec)
+  let disclosureTask: Promise<void> | undefined
+  let nextDisclosureCycle = 0
+  const fundamentalRequests = new Map<string, Promise<UsFundamental>>()
+  const historyRequests = new Map<string, Promise<UsPriceHistory>>()
+  let batchTask: Promise<void> | undefined
+  let researchTask: Promise<void> | undefined
+  let batch: UsFundamentalBatch | undefined
+  let scanTask: Promise<void> | undefined
+  let scanController: AbortController | undefined
+  let scanError: string | null = null
+  const forward = startUsForward(database)
+  const forwardModels = startUsForwardModels(database)
+  let forwardTask: Promise<void> | undefined
+  let forwardError: string | null = null
+  let nextForwardCycle = 0
+  const ranges = startUsRangeArchive(database)
+  let rangeTask: Promise<void> | undefined
+  let nextRangeCycle = 0
+  const paper = startPaperOrders(database)
+  const notices = startUsNotices(database, telegram)
+  const options = startUsOptions(database)
+  let optionsTask: Promise<void> | undefined
+  let queuedOptionsScan: UsScanReport | undefined
+  let nextOptionCheck = 0
+  let optionError: string | null = null
+  const noticeController = new AbortController()
+  let noticeTask: Promise<void> | undefined
+  const paperOwner = randomUUID()
+  let paperTask: Promise<void> | undefined
+  let queuedPaperReport: UsScanReport | undefined
+  let paperError: string | null = null
+  let nextReconciliation = 0
+  let attemptedSlot = ''
+  let attemptedFilingsDay = ''
+  let closing = false
+  const hoursByDay = new Map<string, Awaited<ReturnType<ReturnType<typeof alpacaPaperClient>['calendar']>>>()
+
+  function database() {
+    if (db) return db
+    if (file !== ':memory:') mkdirSync(dirname(file), { recursive: true })
+    const next = new DatabaseSync(file)
+    next.exec(`
+      PRAGMA busy_timeout=3000;
+      CREATE TABLE IF NOT EXISTS market_state (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+      CREATE TABLE IF NOT EXISTS us_fundamental_versions (
+        symbol TEXT NOT NULL,
+        observed_at TEXT NOT NULL,
+        value TEXT NOT NULL,
+        PRIMARY KEY(symbol, observed_at)
+      );
+      CREATE TABLE IF NOT EXISTS us_scan_reports (
+        id TEXT PRIMARY KEY,
+        at TEXT NOT NULL,
+        value TEXT NOT NULL
+      );
+      CREATE TABLE IF NOT EXISTS us_scan_cursor (
+        symbol TEXT PRIMARY KEY,
+        scanned_at TEXT NOT NULL
+      );
+      CREATE TABLE IF NOT EXISTS us_replay_sessions (
+        exchange TEXT NOT NULL, day TEXT NOT NULL, open INTEGER NOT NULL, close INTEGER NOT NULL,
+        PRIMARY KEY(exchange, day)
+      );
+      CREATE TABLE IF NOT EXISTS us_replay_bars (
+        symbol TEXT NOT NULL, day TEXT NOT NULL, feed TEXT NOT NULL, start TEXT NOT NULL, value TEXT NOT NULL,
+        PRIMARY KEY(symbol, day, feed, start)
+      );
+    `)
+    next.exec(paperOrderSchema)
+    next.exec(usNoticeSchema)
+    next.exec(usOptionSchema)
+    next.exec(usForwardSchema)
+    next.exec(usForwardModelSchema)
+    next.exec(usRangeArchiveSchema)
+    next.exec(usDisclosureSchema)
+    return db = next
+  }
+  function read<T>(key: string): T | undefined {
+    const row = database().prepare('SELECT value FROM market_state WHERE key = ?').get(key)
+    return row ? JSON.parse(String(row.value)) as T : undefined
+  }
+  function save(key: string, value: unknown) {
+    database().prepare('INSERT INTO market_state (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value')
+      .run(key, JSON.stringify(value))
+  }
+  function catalog() {
+    const exchanges = read<UsExchange[]>('exchanges') ?? [...usExchanges]
+    const snapshot = read<AssetSnapshot>('assets')
+    const assets = snapshot?.assets.filter(asset => exchanges.includes(asset.exchange)) ?? []
+    return { exchanges, snapshot, assets }
+  }
+  function fundamentalRows() {
+    return new Map(database().prepare("SELECT substr(key, 5) AS symbol, value FROM market_state WHERE key LIKE 'sec/%'").all()
+      .map(row => [String(row.symbol), JSON.parse(String(row.value)) as UsFundamental]))
+  }
+  function screen(now = Date.now()): UsFundamentalScreen {
+    const policy = read<UsFundamentalPolicy>('fundamental-policy') ?? null
+    const saved = fundamentalRows()
+    const decisions = catalog().assets.map(asset => evaluateUsFundamental(asset.symbol, saved.get(asset.symbol), policy, now))
+    const counts: UsFundamentalScreen['counts'] = { PASS: 0, FAIL: 0, REVIEW: 0 }
+    for (const decision of decisions) counts[decision.state]++
+    return { policy, counts, decisions }
+  }
+  function savePolicy(value: unknown) {
+    const input = parseUsFundamentalPolicy(value)
+    const version = 'us-sec-' + createHash('sha256').update(JSON.stringify(input)).digest('hex').slice(0, 16)
+    const key = 'fundamental-policy/' + version
+    const policy = read<UsFundamentalPolicy>(key) ?? { ...input, version, savedAt: new Date().toISOString() }
+    save(key, policy)
+    save('fundamental-policy', policy)
+  }
+  function scanSettings() {
+    return read<UsScanSettings>('scan-settings') ?? initialUsScanSettings
+  }
+  function readScan(id: string) {
+    const row = database().prepare('SELECT value FROM us_scan_reports WHERE id = ?').get(id)
+    return row ? ranges.observe(JSON.parse(String(row.value)) as UsScanReport) : undefined
+  }
+  function scanView(): UsScanView {
+    const latest = database().prepare('SELECT value FROM us_scan_reports ORDER BY at DESC, id DESC LIMIT 1').get()
+    const archive = database().prepare('SELECT id, at FROM us_scan_reports ORDER BY at DESC, id DESC LIMIT 30').all()
+      .map(row => ({ id: String(row.id), at: String(row.at) }))
+    return { settings: scanSettings(), report: latest ? ranges.observe(JSON.parse(String(latest.value)) as UsScanReport) : null,
+      running: Boolean(scanTask), error: scanError, archive }
+  }
+  function researchView(symbol: string) {
+    const report = scanView().report
+    const saved = read<UsFundamental>('sec/' + symbol)
+    const policy = read<UsFundamentalPolicy>('fundamental-policy') ?? null
+    const day = marketDate.format(Date.now())
+    const quotaKey = 'agents-attempts/' + day
+    const eligible = Boolean(report && policy && report.policyVersion === policy.version &&
+      marketDate.format(Date.parse(report.at)) === day &&
+      report.results.some(row => row.symbol === symbol && usDecisionSignals(row).some(signal => signal.direction !== 'BEKLE')) &&
+      evaluateUsFundamental(symbol, saved, policy, Date.now()).state === 'PASS')
+    const view: UsFundamentalResearch = {
+      pythonAvailable: researchAvailable(), agentsConfigured: Boolean(researchCredentials?.()), eligible,
+      usedToday: read<number>(quotaKey) ?? 0,
+      openbb: read<UsFundamentalResearch['openbb']>('openbb/' + symbol),
+      agents: read<UsFundamentalResearch['agents']>('agents/' + symbol),
+    }
+    return { view, report, saved, day, quotaKey }
+  }
+  async function runResearch(symbol: string, action: 'openbb' | 'agents') {
+    const { view, report, saved, day, quotaKey } = researchView(symbol)
+    if (closing || researchTask) throw new MarketInputError('Devam eden araştırmanın tamamlanmasını bekle.')
+    if (!view.pythonAvailable) throw new UsResearchError('ABD araştırma Python ortamı henüz kurulmadı.')
+    if (action === 'openbb') {
+      const contact = secContact()
+      if (!contact) throw new MarketInputError('Ayarlar → Bağlantılar bölümünden SEC iletişim adresini kaydet.')
+      if (!saved?.fiscalEnd) throw new MarketInputError('Karşılaştırma için yıllık USD finansalları gerekli.')
+      const fiscalEnd = saved.fiscalEnd
+      if (view.openbb?.secObservedAt === saved.observedAt && Date.now() - Date.parse(view.openbb.at) < 3_600_000) return view
+      researchTask = runFundamentalResearch({ action: 'openbb', symbol, fiscalEnd, contact }).then(result => {
+        const metrics = result.metrics as Record<string, unknown> | undefined
+        if (!metrics || typeof result.version !== 'string') throw new UsResearchError('OpenBB ölçümleri okunamadı.')
+        const comparisons = (Object.keys(usResearchMetrics) as (keyof typeof usResearchMetrics)[]).map(metric => {
+          const value = metrics[metric]
+          return { metric, edgar: saved.annual[metric], openbb: typeof value === 'number' && Number.isFinite(value) ? value : null }
+        })
+        if (!comparisons.some(row => row.openbb !== null)) throw new UsResearchError('OpenBB aynı döneme ait USD ölçümü döndürmedi.')
+        save('openbb/' + symbol, { at: new Date().toISOString(), fiscalEnd, version: result.version,
+          secObservedAt: saved.observedAt, comparisons })
+      })
+    } else {
+      const credentials = researchCredentials?.()
+      if (!credentials) throw new MarketInputError('Ayarlar → Bağlantılar bölümünden TradingAgents bağlantısını kaydet.')
+      if (!view.eligible || !report || !saved) throw new MarketInputError('Bugünkü teknik taramada sinyal üreten ve temel filtreden geçen bir hisse seç.')
+      if (view.agents?.scanId === report.id) return view
+      const attempt = database().prepare(`
+        INSERT INTO market_state(key, value) VALUES (?, '1')
+        ON CONFLICT(key) DO UPDATE SET value = CAST(value AS INTEGER) + 1 WHERE CAST(value AS INTEGER) < 3
+      `).run(quotaKey)
+      if (!attempt.changes) throw new MarketInputError('Günlük üç TradingAgents araştırma denemesi kullanıldı.')
+      const filings = report.results.find(row => row.symbol === symbol)?.decision?.disclosures?.filings ?? []
+      researchTask = runFundamentalResearch({ action: 'tradingagents', evidence: saved, filings, day, ...credentials }).then(result => {
+        if (typeof result.text !== 'string' || typeof result.version !== 'string') throw new UsResearchError('TradingAgents raporu okunamadı.')
+        const sources = new Map(saved.sources.map(source => [source.accession, source]))
+        for (const { accession, filed, url } of filings) sources.set(accession, { accession, filed, url })
+        save('agents/' + symbol, { at: new Date().toISOString(), version: result.version, model: credentials.model,
+          scanId: report.id, text: result.text, sources: [...sources.values()] })
+      })
+    }
+    try { await researchTask } finally { researchTask = undefined }
+    return researchView(symbol).view
+  }
+  function paperSettings(): UsPaperSettingsView {
+    const report = scanView().report
+    return {
+      limits: read<UsPaperLimits>('paper-risk-limits') ?? null,
+      scanId: report?.id ?? null,
+      symbols: report?.results.filter(row => usDecisionSignals(row).some(strategy => strategy.direction === 'AL')).map(row => row.symbol) ?? [],
+      last: read<UsPaperPreflight>('paper-last-check') ?? null,
+      automatic: paperEnabled(),
+      canAutomate: automate,
+      orderError: paperError,
+      reconciling: Boolean(paperTask),
+      orders: paper.list(),
+    }
+  }
+  async function paperPreflight(symbol: unknown, reportId: unknown) {
+    const asset = selectedAsset(symbol)
+    const report = scanView().report
+    const row = report?.results.find(item => item.symbol === asset.symbol)
+    if (!report || !row || reportId !== report.id) throw new MarketInputError('Önce son taramadaki bir hisseyi seç.')
+    const limits = read<UsPaperLimits>('paper-risk-limits')
+    if (!limits) throw new MarketInputError('Önce PAPER risk limitlerini kaydet.')
+    const policy = read<UsFundamentalPolicy>('fundamental-policy') ?? null
+    const saved = fundamentalRows()
+    const at = Date.now()
+    const fundamental = evaluateUsFundamental(asset.symbol, saved.get(asset.symbol), policy, at)
+    if (fundamental.state !== 'PASS' || !policy) throw new MarketInputError('Hisse artık etkin temel filtreyi geçmiyor.')
+    const provider = broker()
+    const [portfolio, quote] = await Promise.all([provider.portfolio(), provider.quote(asset.symbol, report.settings.feed)])
+    const currentPolicyVersion = read<UsFundamentalPolicy>('fundamental-policy')?.version ?? ''
+    const check = usPaperPreflight({
+      asset, scan: report, row, currentPolicyVersion, portfolio, quote, limits,
+      now: Date.now(), sectorOf: key => saved.get(key)?.sic?.slice(0, 2),
+    })
+    save('paper-last-check', check)
+    return check
+  }
+  function paperEnabled() {
+    return automate && read<boolean>('paper-auto') === true
+  }
+  function setPaperMode(enabled: unknown) {
+    if (typeof enabled !== 'boolean') throw new MarketInputError('Geçerli bir PAPER çalışma modu seç.')
+    if (enabled) {
+      if (!automate || !credentials() || !scanSettings().automatic || !read<UsFundamentalPolicy>('fundamental-policy')) {
+        throw new MarketInputError('PAPER otomasyonu için yerel hizmet, PAPER bağlantısı, temel filtre ve otomatik teknik tarama gerekli.')
+      }
+      parseUsPaperLimits(read('paper-risk-limits'))
+    }
+    save('paper-auto', enabled)
+    if (!enabled) queuedPaperReport = undefined
+    startPaperWork(true)
+  }
+  function startPaperWork(force = false) {
+    if (closing || paperTask || !automate || (file !== ':memory:' && !existsSync(file))) return
+    const now = Date.now()
+    const report = queuedPaperReport
+    const active = paper.active()
+    if ((!active && !report) || (!force && !report && now < nextReconciliation)) return
+    const access = credentials()
+    if (!access) {
+      paperError = 'PAPER bağlantısı eksik. Bekleyen emirlerin uzlaştırılması durdu.'
+      return
+    }
+    if (!paper.withLease(paperOwner, now)) return
+    queuedPaperReport = undefined
+    nextReconciliation = now + 60_000
+    paperError = null
+    const provider = client(access)
+    paperTask = (async () => {
+      const portfolio = await provider.portfolio()
+      if (active) await paper.reconcile(provider, portfolio, paperEnabled())
+      if (!report?.marketBarEnd || paper.active() || !paperEnabled() || !portfolio.account.accountRef || closing) return
+      const limits = read<UsPaperLimits>('paper-risk-limits')
+      const policy = read<UsFundamentalPolicy>('fundamental-policy')
+      if (!limits || !policy || policy.version !== report.policyVersion) return
+      const stored = fundamentalRows()
+      const assets = new Map(catalog().assets.map(asset => [asset.symbol, asset]))
+      const candidates = report.results.filter(row => usDecisionSignals(row).some(signal => signal.direction === 'AL')).slice(0, 4)
+      for (const row of candidates) {
+        const asset = assets.get(row.symbol)
+        if (!asset || evaluateUsFundamental(row.symbol, stored.get(row.symbol), policy, Date.now()).state !== 'PASS') continue
+        let quote
+        try { quote = await provider.quote(asset.symbol, report.settings.feed) } catch (error) {
+          paperError = error instanceof AlpacaRequestError ? error.message : 'PAPER kotasyon isteği tamamlanamadı.'
+          continue
+        }
+        const currentAccess = credentials()
+        if (closing || !paperEnabled() || !scanSettings().automatic || currentAccess?.key !== access.key || currentAccess?.secret !== access.secret ||
+          JSON.stringify(read('paper-risk-limits')) !== JSON.stringify(limits) || !catalog().assets.some(value => value.symbol === asset.symbol)) return
+        const currentVersion = read<UsFundamentalPolicy>('fundamental-policy')?.version ?? ''
+        const current = fundamentalRows()
+        if (evaluateUsFundamental(row.symbol, current.get(row.symbol), policy, Date.now()).state !== 'PASS') continue
+        const check = usPaperPreflight({
+          asset, scan: report, row, currentPolicyVersion: currentVersion, portfolio, quote, limits, now: Date.now(),
+          sectorOf: symbol => current.get(symbol)?.sic?.slice(0, 2),
+        })
+        save('paper-last-check', check)
+        if (check.status === 'READY' && await paper.submit({
+          provider, check, accountRef: portfolio.account.accountRef, marketBarEnd: report.marketBarEnd, feed: report.settings.feed,
+        })) return
+      }
+    })().catch(error => {
+      paperError = error instanceof AlpacaRequestError ? error.message : 'PAPER emir uzlaştırması tamamlanamadı.'
+    }).finally(() => {
+      try { paper.releaseLease(paperOwner) } catch { paperError = 'PAPER emir kilidi geçici olarak bırakılamadı.' }
+      paperTask = undefined
+      if (telegram?.target()) {
+        try {
+          const orders = paper.list()
+          for (const order of orders.slice(0, 5)) {
+            const report = readScan(order.scanId)
+            if (report) notices.paper(order, report, orders)
+          }
+        } catch { /* Emir arşivi Telegram kaydından bağımsız ilerler. */ }
+      }
+    })
+  }
+  function startNoticeWork() {
+    if (closing || noticeTask || !telegram?.target() || (file !== ':memory:' && !existsSync(file))) return
+    noticeTask = notices.send(payload => broker().history(payload.symbol, payload.exchange, payload.feed, Date.parse(payload.at)),
+      noticeController.signal).catch(() => {}).finally(() => { noticeTask = undefined })
+  }
+  function startOptionWork(manual = false) {
+    if (closing || optionsTask || (!manual && !automate) || (file !== ':memory:' && !existsSync(file))) return
+    const now = Date.now()
+    const report = queuedOptionsScan
+    const open = options.hasOpen()
+    if ((!report && !open) || (!manual && !report && now < nextOptionCheck)) return
+    queuedOptionsScan = undefined
+    nextOptionCheck = now + 60_000
+    optionError = null
+    const access = credentials()
+    const provider = access ? client(access) : undefined
+    optionsTask = (async () => {
+      let failure: unknown
+      if (open) try { await options.follow(provider, notices.option, now) } catch (error) { failure = error }
+      if (provider && report && options.settings().automatic && !closing) {
+        const assets = new Map(catalog().assets.map(asset => [asset.symbol, asset]))
+        const candidates = report.results.filter(row => usDecisionSignals(row).some(signal => signal.direction !== 'BEKLE')).slice(0, 3)
+        for (const row of candidates) {
+          const asset = assets.get(row.symbol)
+          if (closing || !options.settings().automatic) break
+          const policy = read<UsFundamentalPolicy>('fundamental-policy') ?? null
+          if (!asset || !policy || policy.version !== report.policyVersion ||
+            evaluateUsFundamental(asset.symbol, read<UsFundamental>('sec/' + asset.symbol), policy, Date.now()).state !== 'PASS') continue
+          try {
+            const result = await options.recommend(provider, asset, row, report, undefined, undefined)
+            if (result.recommendation?.status === 'OPEN') notices.option(result.recommendation)
+          } catch (error) { failure = error }
+        }
+      }
+      if (failure) throw failure
+      if (open && !provider) optionError = 'Opsiyon kotasyonları için Alpaca PAPER veri bağlantısı bekleniyor.'
+    })().catch(error => {
+      optionError = error instanceof AlpacaRequestError ? error.message : 'Sanal opsiyon takibi güncellenemedi.'
+    }).finally(() => { optionsTask = undefined })
+  }
+  function startScan(now: number, automatic = false) {
+    if (scanTask || closing) throw new MarketInputError('Bir ABD taraması çalışıyor ya da uygulama kapanıyor.')
+    const { policy, counts, decisions } = screen(now)
+    if (!policy) throw new MarketInputError('Teknik tarama için önce bir sektör filtresi kaydet.')
+    if (!counts.PASS) throw new MarketInputError('Temel filtreden geçen hisse bulunamadı.')
+    const settings = scanSettings()
+    const provider = broker()
+    const fundamentals = fundamentalRows()
+    const timestamps = new Map(database().prepare('SELECT symbol, scanned_at FROM us_scan_cursor').all()
+      .map(row => [String(row.symbol), String(row.scanned_at)]))
+    const eligible = new Map(decisions.filter(row => row.state === 'PASS').map(row => [row.symbol, row.score]))
+    const candidates = catalog().assets.filter(asset => eligible.has(asset.symbol)).sort((left, right) =>
+      (timestamps.get(left.symbol) ?? '').localeCompare(timestamps.get(right.symbol) ?? '') ||
+      (eligible.get(right.symbol) ?? 0) - (eligible.get(left.symbol) ?? 0) || left.symbol.localeCompare(right.symbol))
+      .slice(0, settings.maxSymbols)
+    const knownDisclosures = new Map(candidates.flatMap(asset => {
+      const cik = fundamentals.get(asset.symbol)?.cik
+      return cik ? [[asset.symbol, disclosures.view(cik, now)] as const] : []
+    }))
+    const abort = new AbortController()
+    scanController = abort
+    scanError = null
+    scanTask = runUsTechnicalScan({
+      client: provider, worker, settings, candidates, policyVersion: policy.version, fundamentalScores: eligible,
+      fundamentalsSic: new Map(candidates.map(asset => [asset.symbol, fundamentals.get(asset.symbol)?.sic])),
+      eligible: eligible.size, now, signal: abort.signal,
+    }).then(({ report, tape, sessions }) => {
+      abort.signal.throwIfAborted()
+      const sql = database()
+      sql.exec('BEGIN IMMEDIATE')
+      try {
+        for (const row of report.results) {
+          const facts = fundamentals.get(row.symbol)
+          if (row.decision && facts) row.decision.fundamentals = {
+            fiscalEnd: facts.fiscalEnd, latestFiling: facts.sources.map(source => source.filed).sort().at(-1) ?? null,
+            observedAt: facts.observedAt,
+          }
+          if (row.decision) row.decision.disclosures = knownDisclosures.get(row.symbol)
+          if (row.decision?.plan && facts?.cik) disclosures.enroll(facts.cik, Date.parse(report.publishedAt ?? report.at))
+          const prices = read<UsPriceHistory>(['history', row.exchange, row.symbol, settings.feed].join('/'))
+          if (prices?.high52 != null && prices.low52 != null && prices.observedAt <= report.at &&
+            marketDate.format(Date.parse(prices.observedAt)) === marketDate.format(now)) {
+            row.range52 = { high: prices.high52, low: prices.low52, observedAt: prices.observedAt }
+          }
+          const key = 'decision-memory/' + row.symbol
+          const next = trackUsDecision(row, report, read<UsDecisionMemory>(key))
+          if (next) save(key, next)
+        }
+        sql.prepare('INSERT INTO us_scan_reports (id, at, value) VALUES (?, ?, ?)').run(report.id, report.at, JSON.stringify(report))
+        const advance = sql.prepare('INSERT INTO us_scan_cursor (symbol, scanned_at) VALUES (?, ?) ON CONFLICT(symbol) DO UPDATE SET scanned_at=excluded.scanned_at')
+        for (const row of report.results) advance.run(row.symbol, report.at)
+        const session = sql.prepare('INSERT OR IGNORE INTO us_replay_sessions(exchange, day, open, close) VALUES (?, ?, ?, ?)')
+        for (const day of sessions) session.run(day.exchange, day.day, day.open, day.close)
+        const candle = sql.prepare('INSERT OR IGNORE INTO us_replay_bars(symbol, day, feed, start, value) VALUES (?, ?, ?, ?, ?)')
+        for (const item of tape) for (const bar of item.bars) {
+          const { start, end, open, high, low, close, volume, session: day } = bar
+          candle.run(item.symbol, day, settings.feed, start, JSON.stringify({
+            start, end, observedAt: report.publishedAt ?? report.at, open, high, low, close, volume,
+          } satisfies ReplayBar))
+        }
+        forward.enroll(report, sessions)
+        ranges.enroll(report)
+        sql.exec('COMMIT')
+      } catch (error) {
+        sql.exec('ROLLBACK')
+        throw error
+      }
+      if (telegram?.target()) {
+        try { notices.signals(report, paper.list()) } catch { /* Tarama arşivi Telegram kaydından bağımsız ilerler. */ }
+      }
+      if (automatic && options.settings().automatic) {
+        queuedOptionsScan = report
+        startOptionWork()
+      }
+      if (automatic && paperEnabled()) {
+        queuedPaperReport = report
+        startPaperWork()
+      }
+    }).catch(error => {
+      if (!abort.signal.aborted) scanError = error instanceof AlpacaRequestError ? error.message : 'Teknik tarama tamamlanamadı.'
+    }).finally(() => { scanTask = undefined; scanController = undefined })
+  }
+  async function scheduledScan() {
+    if (closing || scanTask || (file !== ':memory:' && !existsSync(file))) return
+    const now = Date.now()
+    const time = marketTime.format(now)
+    if (time < '09:45' || time > '16:17' || !credentials()) return
+    const settings = scanSettings()
+    if (!settings.automatic || !read<UsFundamentalPolicy>('fundamental-policy')) return
+    const day = marketDate.format(now)
+    const weekday = new Date(day + 'T12:00:00Z').getUTCDay()
+    if (weekday === 0 || weekday === 6) return
+    const delayed = settings.feed === 'sip' ? slotMs : 0
+    const readyAt = now - delayed - 30_000
+    const slot = Math.floor(readyAt / slotMs) * slotMs
+    if (attemptedSlot === day + '/' + slot) return
+    attemptedSlot = day + '/' + slot
+    try {
+      let sessions = hoursByDay.get(day)
+      if (!sessions) {
+        sessions = await broker().calendar('NYSE', day, day)
+        hoursByDay.clear()
+        hoursByDay.set(day, sessions)
+      }
+      if (!closing && sessions.some(session => slot >= Date.parse(session.core_start) + slotMs && slot <= Date.parse(session.core_end))) {
+        startScan(now, true)
+      }
+    } catch (error) {
+      scanError = error instanceof AlpacaRequestError || error instanceof MarketInputError ? error.message : 'Otomatik ABD taraması başlatılamadı.'
+    }
+  }
+  function scheduledFundamentals() {
+    if (closing || batchTask || !secContact() || (file !== ':memory:' && !existsSync(file))) return
+    const now = Date.now()
+    const time = marketTime.format(now)
+    if (time < '08:00' || time >= '09:25') return
+    const date = marketDate.format(now)
+    const weekday = new Date(date + 'T12:00:00Z').getUTCDay()
+    if (weekday === 0 || weekday === 6 || attemptedFilingsDay === date || read<string>('sec-auto-day') === date ||
+      read<boolean>('sec-auto-updates') !== true || !catalog().assets.length) return
+    attemptedFilingsDay = date
+    startFundamentalBatch(true, date)
+  }
+  const timer = automate ? setInterval(() => {
+    void scheduledScan().catch(() => { scanError = 'Otomatik tarama ayarları okunamadı.' })
+    try { scheduledFundamentals() } catch { /* A later UI request can report the local storage error. */ }
+    try { startPaperWork() } catch { paperError = 'PAPER arşivinin durumu okunamadı.' }
+    startNoticeWork()
+    try { startOptionWork() } catch { optionError = 'Opsiyon arşivi okunamadı.' }
+    const now = Date.now()
+    if (!closing && !scanTask && !forwardTask && now >= nextForwardCycle && (file === ':memory:' || existsSync(file))) {
+      nextForwardCycle = now + 60_000
+      const access = credentials()
+      forwardTask = forward.follow(access ? client(access) : undefined, now).then(() => { forwardError = null }).catch(() => {
+        forwardError = access ? 'İleri izleme fiyat arşivi güncellenemedi.' : 'İleri izleme, Alpaca veri bağlantısını bekliyor.'
+      }).finally(() => { forwardTask = undefined })
+    }
+    if (!closing && !scanTask && !rangeTask && now >= nextRangeCycle && (file === ':memory:' || existsSync(file))) {
+      nextRangeCycle = now + 20_000
+      const access = credentials()
+      if (access) rangeTask = ranges.follow(client(access), now).catch(() => {}).finally(() => { rangeTask = undefined })
+    }
+    if (!closing && !disclosureTask && !batchTask && secContact() && now >= nextDisclosureCycle && (file === ':memory:' || existsSync(file))) {
+      nextDisclosureCycle = now + 20_000
+      disclosureTask = disclosures.follow(now).catch(() => {}).finally(() => { disclosureTask = undefined })
+    }
+  }, 10_000) : undefined
+  timer?.unref()
+  function view(): UsMarketView {
+    const { exchanges, snapshot, assets } = catalog()
+    const exchangeCounts: UsMarketView['exchangeCounts'] = snapshot ? { NYSE: 0, NASDAQ: 0 } : null
+    if (snapshot && exchangeCounts) for (const asset of snapshot.assets) exchangeCounts[asset.exchange]++
+    const saved = new Set(database().prepare("SELECT substr(key, 5) AS symbol FROM market_state WHERE key LIKE 'sec/%'").all()
+      .map(row => row.symbol))
+    const previous = read<UsFundamentalBatch>('sec-batch')
+    return {
+      exchanges,
+      paperConfigured: Boolean(credentials()),
+      secConfigured: Boolean(secContact()),
+      exchangeCounts,
+      refreshedAt: snapshot?.at ?? null,
+      assets,
+      fundamentals: {
+        stored: assets.filter(asset => saved.has(asset.symbol)).length,
+        autoUpdates: read<boolean>('sec-auto-updates') === true,
+        batch: batch ?? (previous && (previous.state === 'running' || previous.state === 'stopping') ? {
+          ...previous, state: 'stopped', message: 'Uygulama kapatıldı. Kayıtlı sonuçlardan devam edebilirsin.',
+        } : previous ?? null),
+      },
+    }
+  }
+  function broker() {
+    const access = credentials()
+    if (!access) throw new MarketInputError('Ayarlar → Bağlantılar bölümünden Alpaca PAPER anahtarlarını kaydet.')
+    return client(access)
+  }
+  async function refresh() {
+    if (!refreshing) {
+      refreshing = broker().assets().then(assets => {
+        save('assets', { at: new Date().toISOString(), assets } satisfies AssetSnapshot)
+      }).finally(() => { refreshing = undefined })
+    }
+    await refreshing
+  }
+  function selectedAsset(value: unknown) {
+    const asset = typeof value === 'string' ? catalog().assets.find(entry => entry.symbol === value) : undefined
+    if (!asset) throw new MarketInputError('Seçili borsalardan bir varlık seç.')
+    return asset
+  }
+  async function loadFundamental(symbol: string, mode: 'missing' | 'recent' | 'refresh') {
+    const key = 'sec/' + symbol
+    const cached = read<UsFundamental>(key)
+    if (cached?.sic !== undefined && (mode === 'missing' ||
+      (mode === 'recent' && Date.now() - Date.parse(cached.observedAt) < 60 * 60_000))) return cached
+    const existing = fundamentalRequests.get(symbol)
+    if (existing) return existing
+    if (fundamentalRequests.size >= 4) throw new MarketInputError('Önce açık SEC sorgularının tamamlanmasını bekle.')
+    const pending = sec.fundamental(symbol).then(result => {
+      const sql = database()
+      sql.exec('BEGIN IMMEDIATE')
+      try {
+        save(key, result)
+        const recent = sec.cachedDisclosures(result.cik)
+        if (recent) disclosures.write(result.cik, recent, Date.now())
+        if (cached?.sic !== result.sic || JSON.stringify(cached?.annual) !== JSON.stringify(result.annual) ||
+          JSON.stringify(cached?.sources) !== JSON.stringify(result.sources)) {
+          sql.prepare('INSERT OR IGNORE INTO us_fundamental_versions(symbol, observed_at, value) VALUES (?, ?, ?)')
+            .run(symbol, result.observedAt, JSON.stringify(result))
+        }
+        sql.exec('COMMIT')
+      } catch (error) {
+        sql.exec('ROLLBACK')
+        throw error
+      }
+      return result
+    }).finally(() => { fundamentalRequests.delete(symbol) })
+    fundamentalRequests.set(symbol, pending)
+    return pending
+  }
+  function startFundamentalBatch(incremental = false, autoDay?: string) {
+    if (batchTask) throw new MarketInputError('Bir SEC yüklemesi zaten çalışıyor.')
+    if (!secContact()) throw new MarketInputError('Ayarlar → Bağlantılar bölümünden SEC iletişim adresini kaydet.')
+    const assets = catalog().assets
+    if (!assets.length) throw new MarketInputError('Önce seçili borsaların varlık listesini güncelle.')
+    const retryAfter = Date.now() - 86_400_000
+    const stored = fundamentalRows()
+    const symbols = incremental ? [] : assets.map(asset => asset.symbol).filter(symbol =>
+      stored.get(symbol)?.sic === undefined && (read<number>('sec-unavailable/' + symbol) ?? 0) < retryAfter)
+    const job: UsFundamentalBatch = {
+      startedAt: new Date().toISOString(), finishedAt: null, total: symbols.length, processed: 0, stored: 0,
+      unavailable: 0, state: 'running', message: null,
+    }
+    batch = job
+    save('sec-batch', job)
+    let errors = 0
+    batchTask = (async () => {
+      if (incremental) {
+        job.message = 'SEC bildirim dizini okunuyor.'
+        const now = Date.now()
+        const from = new Date(Date.parse(marketDate.format(now)) - 14 * 86_400_000).toISOString().slice(0, 10)
+        const changed = await sec.changedIssuers(from, now)
+        for (const asset of assets) {
+          const row = stored.get(asset.symbol)
+          const filed = row && changed.get(row.cik)
+          if (row && filed && filed >= marketDate.format(Date.parse(row.observedAt))) symbols.push(asset.symbol)
+        }
+        job.total = symbols.length
+        if (job.state === 'running') job.message = symbols.length ? null : 'Son 14 günde kayıtlı şirketler için işlenecek yeni bildirim bulunamadı.'
+      }
+      for (const symbol of symbols) {
+        if (job.state !== 'running') break
+        try {
+          await loadFundamental(symbol, incremental ? 'refresh' : 'missing')
+          job.stored++
+          errors = 0
+        } catch (error) {
+          job.unavailable++
+          if (error instanceof SecRequestError && error.unavailable) {
+            save('sec-unavailable/' + symbol, Date.now())
+            errors = 0
+          } else if (++errors >= 3) {
+            job.state = 'stopping'
+            job.message = 'Arka arkaya üç sorgu sonuçlanmadı. SEC bağlantısını kontrol edip devam et.'
+          }
+        }
+        job.processed++
+        save('sec-batch', job)
+      }
+      job.state = job.state === 'running' ? 'completed' : 'stopped'
+      if (autoDay && job.state === 'completed') save('sec-auto-day', autoDay)
+    })().catch(error => {
+      job.state = 'stopped'
+      job.message = error instanceof SecRequestError ? error.message : 'Yükleme durdu. Yerel kayıt erişimini kontrol et.'
+    }).finally(() => {
+      job.finishedAt = new Date().toISOString()
+      try { save('sec-batch', job) } catch { /* Final state remains visible in memory. */ }
+      batchTask = undefined
+    })
+  }
+  async function history(value: unknown, feed: unknown) {
+    const asset = selectedAsset(value)
+    if (feed !== 'iex' && feed !== 'sip') throw new MarketInputError('IEX veya SIP fiyat akışını seç.')
+    const key = ['history', asset.exchange, asset.symbol, feed].join('/')
+    const cached = read<UsPriceHistory>(key)
+    if (cached && Date.now() - Date.parse(cached.observedAt) < 5 * 60_000) return cached
+    const existing = historyRequests.get(key)
+    if (existing) return existing
+    if (historyRequests.size >= 4) throw new MarketInputError('Önce açık fiyat sorgularının tamamlanmasını bekle.')
+    const pending = broker().history(asset.symbol, asset.exchange, feed).then(result => {
+      save(key, result)
+      return result
+    }).finally(() => { historyRequests.delete(key) })
+    historyRequests.set(key, pending)
+    return pending
+  }
+  return {
+    replay: {
+      reports(from: string, through: string) {
+        return database().prepare('SELECT value FROM us_scan_reports WHERE at BETWEEN ? AND ? ORDER BY at, id')
+          .all(from + 'T00:00:00Z', through + 'T23:59:59.999Z').map(row => JSON.parse(String(row.value)) as UsScanReport)
+      },
+      day(at: string) { return marketDate.format(new Date(at)) },
+      regular(exchange: UsExchange, day: string) {
+        const row = database().prepare('SELECT open, close FROM us_replay_sessions WHERE exchange = ? AND day = ?').get(exchange, day)
+        return row ? { open: Number(row.open), close: Number(row.close) } : null
+      },
+      bars(symbol: string, day: string, feed: UsScanSettings['feed']) {
+        return database().prepare('SELECT value FROM us_replay_bars WHERE symbol = ? AND day = ? AND feed = ? ORDER BY start')
+          .all(symbol, day, feed).map(row => JSON.parse(String(row.value)) as ReplayBar)
+      },
+    },
+    async serve(request: IncomingMessage, response: ServerResponse) {
+      if (request.url?.split('?')[0] !== usMarketPath) return false
+      response.setHeader('Cache-Control', 'no-store')
+      const reply = (status: number, body: unknown) =>
+        response.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' }).end(JSON.stringify(body))
+      if (!localBulletinRequest(request) || !uiRequest(request)) {
+        reply(403, { error: 'ABD piyasasına yerel uygulamadan erişilebilir.' })
+        return true
+      }
+      try {
+        if (request.method === 'GET') {
+          if (request.url === usMarketPath + '?screen=1') { reply(200, screen()); return true }
+          if (request.url === usMarketPath + '?scan=1') { reply(200, scanView()); return true }
+          if (request.url === usMarketPath + '?paper=1') { reply(200, paperSettings()); return true }
+          if (request.url === usMarketPath + '?notices=1') { reply(200, notices.view()); return true }
+          if (request.url === usMarketPath + '?options=1') { reply(200, options.view(optionError)); return true }
+          if (request.url === usMarketPath + '?forward=1') { reply(200, forward.view(Date.now(), forwardError)); return true }
+          if (request.url === usMarketPath + '?forwardModels=1') { reply(200, forwardModels.view(Date.now())); return true }
+          const market = view()
+          reply(200, request.url === usMarketPath + '?progress=1' ? market.fundamentals : market)
+        } else if (request.method === 'POST') {
+          const { action, exchanges, symbol, feed, expiration, policy, settings, reportId, enabled, cohortId } = await readBody(request)
+          if (action === 'exchanges') save('exchanges', selectedExchanges(exchanges))
+          else if (action === 'refresh') await refresh()
+          else if (action === 'freezeForwardModel') {
+            const now = Date.now()
+            const cohort = typeof cohortId === 'string' && /^[0-9a-f]{64}$/.test(cohortId) ?
+              forward.cohorts(now).find(item => item.id === cohortId) : undefined
+            if (!cohort || closing) throw new MarketInputError('İleri izleme arşivinden bir strateji ve veri grubu seç.')
+            const { strategy, strategyVersion, decisionVersion, policyVersion, ruleVersion, feed } = cohort
+            forwardModels.freeze({ strategy, strategyVersion, decisionVersion, policyVersion, ruleVersion, feed }, now)
+            reply(200, forwardModels.view(now))
+            return true
+          }
+          else if (action === 'account') {
+            reply(200, await broker().portfolio())
+            return true
+          } else if (action === 'fundamental') {
+            reply(200, await loadFundamental(selectedAsset(symbol).symbol, 'recent'))
+            return true
+          } else if (action === 'disclosureView' || action === 'refreshDisclosures') {
+            const selected = selectedAsset(symbol).symbol
+            const funds = read<UsFundamental>('sec/' + selected)
+            if (!funds?.cik) throw new MarketInputError('Önce hissenin SEC finansallarını yükle.')
+            if (action === 'refreshDisclosures' && (!secContact() || closing)) {
+              throw new MarketInputError('SEC iletişim e-postasını ve yerel hizmeti kontrol et.')
+            }
+            reply(200, action === 'refreshDisclosures' ? await disclosures.refresh(funds.cik) : disclosures.view(funds.cik, Date.now()))
+            return true
+          } else if (action === 'fundamentalResearch' || action === 'openbb' || action === 'agents') {
+            const selected = selectedAsset(symbol).symbol
+            reply(200, action === 'fundamentalResearch' ? researchView(selected).view : await runResearch(selected, action))
+            return true
+          } else if (action === 'fundamentalPolicy') {
+            savePolicy(policy)
+            reply(200, screen())
+            return true
+          } else if (action === 'disableFundamentalPolicy') {
+            save('fundamental-policy', null)
+            reply(200, screen())
+            return true
+          } else if (action === 'scanSettings') {
+            save('scan-settings', parseUsScanSettings(settings))
+            attemptedSlot = ''
+            reply(200, scanView())
+            return true
+          } else if (action === 'scan') {
+            startScan(Date.now())
+            reply(200, scanView())
+            return true
+          } else if (action === 'scanReport') {
+            if (typeof reportId !== 'string' || !/^[0-9a-f-]{36}$/.test(reportId)) throw new MarketInputError('Bir tarama kaydı seç.')
+            const report = readScan(reportId)
+            if (!report) throw new MarketInputError('Tarama kaydı bulunamadı.')
+            reply(200, report)
+            return true
+          } else if (action === 'paperLimits') {
+            save('paper-risk-limits', parseUsPaperLimits(settings))
+            reply(200, paperSettings())
+            return true
+          } else if (action === 'paperPreflight') {
+            reply(200, await paperPreflight(symbol, reportId))
+            return true
+          } else if (action === 'paperMode') {
+            setPaperMode(enabled)
+            reply(200, paperSettings())
+            return true
+          } else if (action === 'paperReconcile') {
+            startPaperWork(true)
+            reply(200, paperSettings())
+            return true
+          } else if (action === 'noticePreferences') {
+            if (!notices.save(settings)) throw new MarketInputError('Geçerli bildirim tercihlerini kaydet.')
+            reply(200, notices.view())
+            return true
+          } else if (action === 'optionSettings') {
+            options.saveSettings(settings)
+            reply(200, options.view(optionError))
+            return true
+          } else if (action === 'optionRecommend') {
+            const asset = selectedAsset(symbol)
+            const report = scanView().report ?? undefined
+            const row = report?.results.find(item => item.symbol === asset.symbol)
+            const policy = read<UsFundamentalPolicy>('fundamental-policy') ?? null
+            const allowed = policy && policy.version === report?.policyVersion &&
+              evaluateUsFundamental(asset.symbol, read<UsFundamental>('sec/' + asset.symbol), policy, Date.now()).state === 'PASS'
+            const result = await options.recommend(broker(), asset, allowed ? row : undefined, report, feed, expiration)
+            if (result.recommendation?.status === 'OPEN') notices.option(result.recommendation)
+            reply(200, result)
+            return true
+          } else if (action === 'optionFollow') {
+            startOptionWork(true)
+            await optionsTask
+            reply(200, options.view(optionError))
+            return true
+          } else if (action === 'history') {
+            reply(200, await history(symbol, feed))
+            return true
+          } else if (action === 'optionChain') {
+            const underlying = selectedAsset(symbol).symbol
+            if (feed !== 'indicative' && feed !== 'opra') throw new MarketInputError('Gösterge veya OPRA opsiyon akışını seç.')
+            const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/New_York', dateStyle: 'short' }).format(new Date())
+            const at = typeof expiration === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(expiration) ? Date.parse(expiration) : NaN
+            if (typeof expiration !== 'string' || !Number.isFinite(at) || new Date(at).toISOString().slice(0, 10) !== expiration ||
+              expiration < today || at > Date.parse(today) + 366 * 86_400_000) {
+              throw new MarketInputError('Bugünden sonraki bir yıl içinden geçerli bir vade seç.')
+            }
+            reply(200, await broker().options(underlying, expiration, feed))
+            return true
+          } else if (action === 'fundamentalBatch') startFundamentalBatch()
+          else if (action === 'refreshFundamentals') startFundamentalBatch(true)
+          else if (action === 'fundamentalAutoUpdates') {
+            if (typeof enabled !== 'boolean') throw new MarketInputError('Geçerli bir finansal güncelleme ayarı seç.')
+            save('sec-auto-updates', enabled)
+          }
+          else if (action === 'stopFundamentalBatch') {
+            if (batch?.state === 'running') batch.state = 'stopping'
+          } else throw new MarketInputError('Geçersiz işlem.')
+          reply(200, view())
+        } else {
+          response.setHeader('Allow', 'GET, POST')
+          reply(405, { error: 'Desteklenmeyen işlem.' })
+        }
+      } catch (error) {
+        const inputError = error instanceof MarketInputError || error instanceof UsPolicyError || error instanceof UsScanInputError ||
+          error instanceof UsPaperRiskInputError || error instanceof UsOptionInputError || error instanceof UsForwardModelError
+        const brokerError = error instanceof AlpacaRequestError || error instanceof SecRequestError || error instanceof UsResearchError
+        reply(inputError ? 400 : brokerError ? 502 : 500, {
+          error: inputError || brokerError ? error.message : 'ABD piyasa kaydı okunamadı veya güncellenemedi.',
+        })
+      }
+      return true
+    },
+    async close() {
+      closing = true
+      if (timer) clearInterval(timer)
+      scanController?.abort()
+      noticeController.abort()
+      if (batch?.state === 'running') batch.state = 'stopping'
+      await Promise.all([batchTask, scanTask, paperTask, noticeTask, optionsTask, forwardTask, rangeTask, disclosureTask,
+        disclosures.close(), researchTask?.catch(() => {})])
+      db?.close()
+      db = undefined
+    },
+  }
+}

@@ -12,7 +12,6 @@ export const marketCandleFrames = {
 } as const
 
 export type MarketCandleFrame = keyof typeof marketCandleFrames
-export type MarketCandleScope = 'intraday' | 'weekly'
 export type MarketCandleStatus = EodPricesStatus | 'PARTIAL' | 'RUNTIME_MISSING' | 'BUSY'
 
 export function isMarketCandleFrame(value: unknown): value is MarketCandleFrame {
@@ -36,7 +35,7 @@ export interface MarketCandleFrameResult {
 }
 
 export interface MarketCandleReport {
-  source: 'DataCedar' | 'Bürküt' | 'borsapy'
+  source: 'Bürküt' | 'borsapy'
   status: MarketCandleStatus
   checked: number
   total: number

@@ -1,0 +1,412 @@
+import { createHash } from 'node:crypto'
+import { usExchanges } from '../../shared/us-market.ts'
+import type {
+  UsAsset, UsDailyBar, UsExchange, UsOptionChain, UsOptionFeed, UsPaperOrder, UsPaperPortfolio, UsPaperStatus, UsPriceHistory, UsStockFeed,
+} from '../../shared/us-market.ts'
+import type { ConnectionEnvironment } from '../connections/store.ts'
+
+const paperOrigin = 'https://paper-api.alpaca.markets'
+const dataOrigin = 'https://data.alpaca.markets'
+const listedExchanges = new Set<string>(usExchanges)
+export const usSymbol = /^[A-Z][A-Z0-9./-]{0,19}$/
+const newYorkDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/New_York', dateStyle: 'short' })
+const dayMs = 86_400_000
+
+export interface AlpacaBar { t: string; o: number; h: number; l: number; c: number; v: number }
+export interface UsSession { date: string; core_start: string; core_end: string }
+interface OptionSnapshot {
+  latestQuote?: { bp?: number; ap?: number; t?: string }
+  greeks?: { delta?: number }
+}
+
+function stockQuote(value?: { bp?: number; ap?: number; t?: string }) {
+  const { bp, ap, t } = value ?? {}
+  return typeof bp === 'number' && typeof ap === 'number' && Number.isFinite(bp) && Number.isFinite(ap) &&
+    bp > 0 && ap >= bp && typeof t === 'string' && Number.isFinite(Date.parse(t)) ? { bid: bp, ask: ap, at: t } : null
+}
+
+function optionContract(symbol: string, snapshot: OptionSnapshot, now: number): UsOptionChain['contracts'][number] | null {
+  const encoded = /^[A-Z0-9.]{1,6}(\d{6})([CP])(\d{8})$/.exec(symbol)
+  const strike = encoded ? Number(encoded[3]) / 1000 : NaN
+  if (!encoded || !(strike > 0)) return null
+  const code = encoded[1]
+  const expiration = '20' + code.slice(0, 2) + '-' + code.slice(2, 4) + '-' + code.slice(4)
+  const expirationAt = Date.parse(expiration)
+  if (!Number.isFinite(expirationAt) || new Date(expirationAt).toISOString().slice(0, 10) !== expiration) return null
+  const quote = snapshot?.latestQuote
+  const at = typeof quote?.t === 'string' ? Date.parse(quote.t) : NaN
+  const bid = quote?.bp
+  const ask = quote?.ap
+  const quoted = Number.isFinite(at) && at <= now && typeof bid === 'number' && typeof ask === 'number' &&
+    Number.isFinite(bid) && Number.isFinite(ask) && bid >= 0 && ask > 0 && ask >= bid
+  const delta = snapshot?.greeks?.delta
+  return {
+    symbol, side: encoded[2] === 'C' ? 'CALL' : 'PUT', expiration, strike, bid: quoted ? bid : null,
+    ask: quoted ? ask : null, quoteAt: quoted ? new Date(at).toISOString() : null,
+    delta: typeof delta === 'number' && Number.isFinite(delta) && Math.abs(delta) <= 1 ? delta : null,
+  }
+}
+
+export function validStockBar(row: AlpacaBar) {
+  return [row.o, row.h, row.l, row.c, row.v].every(Number.isFinite) && row.v >= 0 && row.l > 0 &&
+    row.l <= Math.min(row.o, row.c) && row.h >= Math.max(row.o, row.c)
+}
+
+export function closedDailyBars(input: readonly AlpacaBar[], sessions: readonly UsSession[], cutoff: number) {
+  const expected = new Set(sessions.filter(session => Date.parse(session.core_end) <= cutoff).map(session => session.date))
+  const found = new Map<string, UsDailyBar>()
+  const rejected = new Set<string>()
+  for (const row of input) {
+    if (!row || typeof row.t !== 'string') continue
+    const at = Date.parse(row.t)
+    if (!Number.isFinite(at)) continue
+    const date = newYorkDate.format(at)
+    if (!expected.has(date) || rejected.has(date)) continue
+    if (!validStockBar(row) || found.has(date)) {
+      rejected.add(date)
+      found.delete(date)
+      continue
+    }
+    found.set(date, { at: new Date(at).toISOString(), open: row.o, high: row.h, low: row.l, close: row.c, volume: row.v })
+  }
+  return {
+    bars: [...found.values()].sort((left, right) => left.at.localeCompare(right.at)),
+    missingSessions: expected.size - found.size,
+  }
+}
+
+export function alpacaPaperCredentials(env: ConnectionEnvironment) {
+  const key = env.ALPACA_PAPER_KEY_ID
+  const secret = env.ALPACA_PAPER_SECRET_KEY
+  return key && secret ? { key, secret } : undefined
+}
+
+export class AlpacaRequestError extends Error {
+  readonly status: number | undefined
+  constructor(message: string, status?: number) {
+    super(message)
+    this.status = status
+  }
+}
+
+export interface AlpacaOrderLeg {
+  id: string
+  symbol: string
+  side: string
+  type: string
+  status: string
+  filledQty: number
+  filledAvg: number | null
+}
+
+export interface AlpacaOrder extends AlpacaOrderLeg {
+  clientId: string
+  orderClass: string
+  legs: AlpacaOrderLeg[]
+}
+
+const orderUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
+function providerMessage(status: number) {
+  if (status === 401 || status === 403) return 'Alpaca erişimi reddetti. PAPER anahtarlarını ve veri yetkisini kontrol et.'
+  if (status === 429) return 'Alpaca istek sınırına ulaşıldı. Bir süre sonra yeniden dene.'
+  return 'Alpaca isteği tamamlanamadı.'
+}
+
+type Credentials = NonNullable<ReturnType<typeof alpacaPaperCredentials>>
+export function alpacaPaperClient(access: Credentials, request: typeof fetch = fetch) {
+  async function exchange<T>(origin: string, path: string, query?: URLSearchParams,
+    method: 'GET' | 'POST' | 'DELETE' = 'GET', body?: object): Promise<T> {
+    const url = new URL(path, origin)
+    if (query) url.search = query.toString()
+    try {
+      const response = await request(url, {
+        method, body: body ? JSON.stringify(body) : undefined,
+        headers: { 'APCA-API-KEY-ID': access.key, 'APCA-API-SECRET-KEY': access.secret, Accept: 'application/json',
+          ...(body ? { 'Content-Type': 'application/json' } : {}) },
+        redirect: 'error',
+        signal: AbortSignal.timeout(12_000),
+      })
+      if (!response.ok) throw new AlpacaRequestError(providerMessage(response.status), response.status)
+      if (response.status === 204) return undefined as T
+      return await response.json() as T
+    } catch (error) {
+      if (error instanceof AlpacaRequestError) throw error
+      throw new AlpacaRequestError('Alpaca yanıtı alınamadı. Bağlantıyı kontrol edip yeniden dene.')
+    }
+  }
+  const get = <T>(origin: string, path: string, query?: URLSearchParams) => exchange<T>(origin, path, query)
+
+  function cash(value: unknown) {
+    if ((typeof value !== 'string' && typeof value !== 'number') || value === '') return null
+    const amount = Number(value)
+    return Number.isFinite(amount) ? amount : null
+  }
+
+  function parseLeg(value: unknown): AlpacaOrderLeg {
+    const row = value as Record<string, unknown> | null
+    const quantity = cash(row?.filled_qty)
+    if (!row || typeof row.id !== 'string' || !orderUuid.test(row.id) || typeof row.symbol !== 'string' ||
+      !usSymbol.test(row.symbol) || (row.side !== 'buy' && row.side !== 'sell') || typeof row.status !== 'string' ||
+      typeof row.type !== 'string' || quantity === null || quantity < 0) {
+      throw new AlpacaRequestError('Alpaca hisse emri yanıtında gerekli alanlar eksik.')
+    }
+    const price = cash(row.filled_avg_price)
+    return { id: row.id, symbol: row.symbol, side: row.side, status: row.status, type: row.type,
+      filledQty: quantity, filledAvg: price !== null && price > 0 ? price : null }
+  }
+
+  function parseOrder(value: unknown): AlpacaOrder {
+    const parent = parseLeg(value)
+    const row = value as Record<string, unknown>
+    if (row.asset_class !== 'us_equity' || typeof row.client_order_id !== 'string' || typeof row.order_class !== 'string') {
+      throw new AlpacaRequestError('Alpaca emir kimliği veya varlık sınıfı doğrulanamadı.')
+    }
+    const legs = Array.isArray(row.legs) ? row.legs.map(parseLeg) : []
+    return { ...parent, clientId: row.client_order_id, orderClass: row.order_class, legs }
+  }
+
+  async function calendar(exchange: UsExchange, start: string, end: string) {
+    const response = await get<{ calendar: UsSession[] }>(paperOrigin, '/v3/calendar/' + exchange,
+      new URLSearchParams({ start, end, timezone: 'UTC' }))
+    if (!Array.isArray(response?.calendar) ||
+      response.calendar.some(session => !session?.date || !Number.isFinite(Date.parse(session.core_start)) ||
+        !(Date.parse(session.core_end) > Date.parse(session.core_start)))) {
+      throw new AlpacaRequestError('İşlem takvimi doğrulanamadı.')
+    }
+    return response.calendar
+  }
+
+  async function optionContracts(underlying: string, query: URLSearchParams) {
+    const contracts = new Map<string, UsOptionChain['contracts'][number]>()
+    const tokens = new Set<string>()
+    let truncated = false
+    for (;;) {
+      const page = await get<{ snapshots?: Record<string, OptionSnapshot>; next_page_token?: string }>(
+        dataOrigin, '/v1beta1/options/snapshots/' + encodeURIComponent(underlying), query)
+      if (!page || typeof page !== 'object') throw new AlpacaRequestError('Opsiyon zinciri yanıtı doğrulanamadı.')
+      const observed = Date.now()
+      for (const [symbol, snapshot] of Object.entries(page.snapshots ?? {})) {
+        const contract = optionContract(symbol, snapshot, observed)
+        if (contract) contracts.set(symbol, contract)
+      }
+      const token = page.next_page_token
+      if (!token) break
+      if (tokens.has(token) || tokens.size >= 2) {
+        truncated = true
+        break
+      }
+      tokens.add(token)
+      query.set('page_token', token)
+    }
+    return { truncated, contracts: [...contracts.values()].sort((left, right) => left.expiration.localeCompare(right.expiration) ||
+      left.strike - right.strike || left.side.localeCompare(right.side)) }
+  }
+
+  async function account(): Promise<UsPaperStatus> {
+      const [account, clock] = await Promise.all([
+        get<{ id?: string; status?: unknown; trading_blocked?: boolean; account_blocked?: boolean; cash?: unknown; buying_power?: unknown;
+          equity?: unknown; last_equity?: unknown }>(paperOrigin, '/v2/account'),
+        get<{ is_open?: boolean; timestamp?: string; next_open?: string; next_close?: string }>(paperOrigin, '/v2/clock'),
+      ])
+      if (typeof account?.status !== 'string' || typeof clock?.is_open !== 'boolean' ||
+        !clock.timestamp || !clock.next_open || !clock.next_close ||
+        ![clock.timestamp, clock.next_open, clock.next_close].every(value => Number.isFinite(Date.parse(value)))) {
+        throw new AlpacaRequestError('Alpaca hesap veya seans yanıtı eksik.')
+      }
+      return {
+        accountRef: typeof account.id === 'string' && orderUuid.test(account.id) ? createHash('sha256').update(account.id).digest('hex') : undefined,
+        accountStatus: account.status, blocked: account.status !== 'ACTIVE' || account.trading_blocked === true || account.account_blocked === true,
+        cashUsd: cash(account.cash), buyingPowerUsd: cash(account.buying_power),
+        equityUsd: cash(account.equity), priorEquityUsd: cash(account.last_equity),
+        session: { open: clock.is_open, at: clock.timestamp, nextOpen: clock.next_open, nextClose: clock.next_close },
+      }
+  }
+
+  return {
+    account,
+    calendar,
+    async submitPaperBracket(order: Pick<UsPaperOrder, 'id' | 'symbol' | 'plan'>) {
+      const { id, symbol, plan } = order
+      if (!/^mbp-[0-9a-f]{40}$/.test(id) || !usSymbol.test(symbol) || !Number.isSafeInteger(plan.qty) || plan.qty <= 0 ||
+        ![plan.limit, plan.stop, plan.target].every(Number.isFinite) || !(plan.stop > 0 && plan.stop < plan.limit && plan.limit < plan.target)) {
+        throw new AlpacaRequestError('PAPER alış emri alanları geçersiz.')
+      }
+      const price = (value: number) => value.toFixed(value >= 1 ? 2 : 4)
+      const result = await exchange<unknown>(paperOrigin, '/v2/orders', undefined, 'POST', {
+        client_order_id: id, symbol, qty: String(plan.qty), side: 'buy', type: 'limit', limit_price: price(plan.limit),
+        order_class: 'bracket', time_in_force: 'gtc', extended_hours: false,
+        take_profit: { limit_price: price(plan.target) }, stop_loss: { stop_price: price(plan.stop) },
+      })
+      return parseOrder(result)
+    },
+    async paperOrder(clientId: string) {
+      let order: AlpacaOrder
+      try {
+        order = parseOrder(await get<unknown>(paperOrigin, '/v2/orders:by_client_order_id',
+          new URLSearchParams({ client_order_id: clientId })))
+      } catch (error) {
+        if (error instanceof AlpacaRequestError && error.status === 404) return null
+        throw error
+      }
+      if (order.clientId !== clientId) throw new AlpacaRequestError('Aranan PAPER emir kimliği eşleşmedi.')
+      const full = parseOrder(await get<unknown>(paperOrigin, '/v2/orders/' + order.id, new URLSearchParams({ nested: 'true' })))
+      if (full.id !== order.id || full.clientId !== clientId) throw new AlpacaRequestError('PAPER emir detayı doğrulanamadı.')
+      return full
+    },
+    async submitPaperProtection(id: string, symbol: string, qty: number, stop: number, target: number) {
+      if (!/^mbp-[0-9a-f]{40}$/.test(id) || !usSymbol.test(symbol) || !Number.isSafeInteger(qty) ||
+        qty <= 0 || !Number.isFinite(stop) || !Number.isFinite(target) || !(stop > 0 && stop < target)) {
+        throw new AlpacaRequestError('PAPER koruma emri alanları geçersiz.')
+      }
+      const price = (value: number) => value.toFixed(value >= 1 ? 2 : 4)
+      const result = await exchange<unknown>(paperOrigin, '/v2/orders', undefined, 'POST', {
+        client_order_id: id, symbol, qty: String(qty), side: 'sell', type: 'limit', order_class: 'oco',
+        time_in_force: 'gtc', extended_hours: false,
+        take_profit: { limit_price: price(target) }, stop_loss: { stop_price: price(stop) },
+      })
+      return parseOrder(result)
+    },
+    async cancelPaperEntry(brokerId: string) {
+      if (!orderUuid.test(brokerId)) throw new AlpacaRequestError('Alpaca emir kimliği geçersiz.')
+      await exchange<void>(paperOrigin, '/v2/orders/' + brokerId, undefined, 'DELETE')
+    },
+    async portfolio(): Promise<UsPaperPortfolio> {
+      const [status, positions, orders] = await Promise.all([
+        account(),
+        get<unknown>(paperOrigin, '/v2/positions'),
+        get<unknown>(paperOrigin, '/v2/orders', new URLSearchParams({ status: 'open', limit: '500' })),
+      ])
+      if (!Array.isArray(positions) || !Array.isArray(orders)) {
+        throw new AlpacaRequestError('Alpaca açık emir veya pozisyon listesi doğrulanamadı.')
+      }
+      const equityPositions = positions.filter(row => row?.asset_class === 'us_equity')
+      const equityOrders = orders.filter(row => row?.asset_class === 'us_equity')
+      if (equityPositions.some(row => typeof row.symbol !== 'string' || typeof row.side !== 'string') ||
+        equityOrders.some(row => typeof row.id !== 'string' || typeof row.symbol !== 'string' ||
+          typeof row.side !== 'string' || typeof row.status !== 'string')) {
+        throw new AlpacaRequestError('Alpaca açık emir veya pozisyon alanları eksik.')
+      }
+      return {
+        account: status,
+        positions: equityPositions.map(row => ({
+          symbol: row.symbol, side: row.side, quantity: cash(row.qty), marketValueUsd: cash(row.market_value),
+          unrealizedUsd: cash(row.unrealized_pl),
+        })),
+        orders: equityOrders.map(row => ({
+          id: row.id, symbol: row.symbol, side: row.side, status: row.status, quantity: cash(row.qty), filledQuantity: cash(row.filled_qty),
+        })),
+        orderLimitReached: orders.length === 500,
+        hasOtherAssets: equityPositions.length !== positions.length || equityOrders.length !== orders.length,
+      }
+    },
+    async quote(symbol: string, feed: UsStockFeed) {
+      const result = await get<{ quote?: { bp?: number; ap?: number; t?: string } }>(dataOrigin,
+        '/v2/stocks/' + encodeURIComponent(symbol) + '/quotes/latest', new URLSearchParams({ feed }))
+      const quote = stockQuote(result?.quote)
+      if (!quote) {
+        throw new AlpacaRequestError('Güncel hisse kotasyonu doğrulanamadı.')
+      }
+      return quote
+    },
+    async quotes(symbols: readonly string[], feed: UsStockFeed) {
+      if (!symbols.length || symbols.length > 100) throw new AlpacaRequestError('Hisse kotasyon paketi geçersiz.')
+      const data = await get<{ quotes?: Record<string, { bp?: number; ap?: number; t?: string }> }>(dataOrigin, '/v2/stocks/quotes/latest',
+        new URLSearchParams({ symbols: symbols.join(','), feed }))
+      if (!data?.quotes || typeof data.quotes !== 'object' || Array.isArray(data.quotes)) throw new AlpacaRequestError('Hisse kotasyon paketi doğrulanamadı.')
+      return new Map(symbols.flatMap(symbol => {
+        const quote = stockQuote(data.quotes?.[symbol])
+        return quote ? [[symbol, quote] as const] : []
+      }))
+    },
+    async assets(): Promise<UsAsset[]> {
+      const query = new URLSearchParams({ status: 'active', asset_class: 'us_equity', exchange: usExchanges.join(',') })
+      const rows = await get<unknown>(paperOrigin, '/v2/assets', query)
+      if (!Array.isArray(rows)) throw new AlpacaRequestError('Alpaca varlık listesi alınamadı.')
+      const assets = new Map<string, UsAsset>()
+      for (const row of rows) {
+        if (row?.status !== 'active' || row.class !== 'us_equity' || !listedExchanges.has(row.exchange) ||
+          typeof row.symbol !== 'string' || !usSymbol.test(row.symbol) || typeof row.name !== 'string') continue
+        const asset = { symbol: row.symbol, name: row.name, exchange: row.exchange as UsExchange, paperTradable: row.tradable === true }
+        const existing = assets.get(asset.symbol)
+        if (existing && existing.exchange !== asset.exchange) {
+          throw new AlpacaRequestError('Varlık listesinde bir sembol birden fazla kotasyona bağlı.')
+        }
+        assets.set(asset.symbol, asset)
+      }
+      if (!assets.size) throw new AlpacaRequestError('NYSE ve Nasdaq için etkin varlık bulunamadı.')
+      return [...assets.values()].sort((left, right) => left.symbol.localeCompare(right.symbol))
+    },
+    async history(symbol: string, exchange: UsExchange, feed: UsStockFeed, now = Date.now()): Promise<UsPriceHistory> {
+      const end = newYorkDate.format(now)
+      const start = newYorkDate.format(now - 364 * dayMs)
+      const sessions = await calendar(exchange, start, end)
+      const query = new URLSearchParams({ symbols: symbol, timeframe: '1Day', start, limit: '500', adjustment: 'split', feed })
+      const input: AlpacaBar[] = []
+      const tokens = new Set<string>()
+      for (;;) {
+        const page = await get<{ bars?: Record<string, AlpacaBar[]>; next_page_token?: string }>(dataOrigin, '/v2/stocks/bars', query)
+        const rows = page?.bars?.[symbol]
+        if (Array.isArray(rows)) input.push(...rows)
+        const token = page?.next_page_token
+        if (!token) break
+        if (tokens.has(token) || tokens.size >= 4) throw new AlpacaRequestError('Fiyat arşivi sayfaları tamamlanamadı.')
+        tokens.add(token)
+        query.set('page_token', token)
+      }
+      // The most recent session may be absent while the daily bar is being finalized.
+      const { bars, missingSessions } = closedDailyBars(input, sessions, now - 15 * 60_000)
+      if (!bars.length) throw new AlpacaRequestError('Bu fiyat akışında tamamlanmış günlük mum bulunamadı.')
+      const complete = missingSessions === 0 && bars.length >= 245
+      return {
+        symbol, feed, observedAt: new Date(now).toISOString(), bars, missingSessions,
+        high52: complete ? Math.max(...bars.map(bar => bar.high)) : null,
+        low52: complete ? Math.min(...bars.map(bar => bar.low)) : null,
+      }
+    },
+    async intraday(symbols: readonly string[], feed: UsStockFeed, start: string, end: string) {
+      const query = new URLSearchParams({ symbols: symbols.join(','), timeframe: '15Min', start, end,
+        limit: '10000', adjustment: 'split', feed })
+      const bySymbol = new Map(symbols.map(symbol => [symbol, [] as AlpacaBar[]]))
+      const tokens = new Set<string>()
+      for (;;) {
+        const page = await get<{ bars?: Record<string, AlpacaBar[]>; next_page_token?: string }>(dataOrigin, '/v2/stocks/bars', query)
+        if (!page || typeof page !== 'object') throw new AlpacaRequestError('15 dakikalık fiyat yanıtı doğrulanamadı.')
+        for (const [symbol, values] of Object.entries(page.bars ?? {})) {
+          if (Array.isArray(values)) bySymbol.get(symbol)?.push(...values)
+        }
+        const token = page.next_page_token
+        if (!token) return bySymbol
+        if (tokens.has(token) || tokens.size >= 6) throw new AlpacaRequestError('15 dakikalık fiyat arşivi sayfaları tamamlanamadı.')
+        tokens.add(token)
+        query.set('page_token', token)
+      }
+    },
+    async options(underlying: string, expiration: string, feed: UsOptionFeed): Promise<UsOptionChain> {
+      const query = new URLSearchParams({ feed, expiration_date: expiration, limit: '400' })
+      const result = await optionContracts(underlying, query)
+      return {
+        underlying, feed, observedAt: new Date().toISOString(), expiration,
+        truncated: result.truncated, contracts: result.contracts.filter(contract => contract.expiration === expiration),
+      }
+    },
+    optionWindow(underlying: string, side: 'CALL' | 'PUT', feed: UsOptionFeed, low: number, high: number, from: string, through: string) {
+      return optionContracts(underlying, new URLSearchParams({ feed, type: side.toLowerCase(), limit: '400',
+        expiration_date_gte: from, expiration_date_lte: through, strike_price_gte: String(low), strike_price_lte: String(high) }))
+    },
+    async optionQuotes(symbols: readonly string[], feed: UsOptionFeed) {
+      if (symbols.length === 0 || symbols.length > 100) throw new AlpacaRequestError('Opsiyon kotasyon paketi geçersiz.')
+      const data = await get<{ quotes?: Record<string, OptionSnapshot['latestQuote']> }>(dataOrigin, '/v1beta1/options/quotes/latest',
+        new URLSearchParams({ symbols: symbols.join(','), feed }))
+      if (!data?.quotes || typeof data.quotes !== 'object' || Array.isArray(data.quotes)) {
+        throw new AlpacaRequestError('Opsiyon kotasyonları doğrulanamadı.')
+      }
+      const now = Date.now()
+      return new Map(symbols.flatMap(symbol => {
+        const quote = optionContract(symbol, { latestQuote: data.quotes?.[symbol] }, now)
+        return quote && quote.bid !== null && quote.ask !== null && quote.quoteAt
+          ? [[symbol, { at: quote.quoteAt, bid: quote.bid, ask: quote.ask }] as const] : []
+      }))
+    },
+  }
+}

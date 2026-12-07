@@ -4,7 +4,7 @@ import { iso, shiftDay } from './calendar.ts'
 import { adjacentSession, sessionFor, weekEnd } from '../monitor/calendar.ts'
 import { startMonitor } from '../monitor/runtime.ts'
 import { fundamentalScore } from '../monitor/fundamental.ts'
-import { combinedScore, issuerActivities, issuerAdjustedScore, opportunity, technicalBaseline, verifiedBulletinOpinion } from '../monitor/scoring.ts'
+import { applyStrategyV2, combinedScore, issuerActivities, issuerAdjustedScore, opportunity, technicalBaseline, verifiedBulletinOpinion } from '../monitor/scoring.ts'
 import { FeedFailure } from '../monitor/source.ts'
 import { telegramReportText } from '../monitor/telegram.ts'
 import type { DailyBar, FundamentalSnapshot, MonitorFeed, ScanSymbol } from '../monitor/source.ts'
@@ -27,8 +27,8 @@ function lastSessions(last: string, count: number): DailyBar[] {
 
 const instrument = { symbol: candidate, name: 'Test company', indexes: ['XU100'] }
 const goodFundamentals: FundamentalSnapshot = { periodEnd: '2026-09-30', observedAt: '2026-11-09T09:00:00.000Z', finance: false,
-  profit: 1_000_000, equity: 1_000_000, roe: 14, roa: 2, equityRatio: 22, operatingCash: 1_100_000,
-  currentRatio: 1.5, netDebtToEquity: 50, netProfitMargin: 8 }
+  profit: 1_000_000, equity: 1_000_000, roe: 20, roa: 6, equityRatio: 40, operatingCash: 1_300_000,
+  currentRatio: 1.8, netDebtToEquity: 0, netProfitMargin: 15 }
 const longHistory = lastSessions(prev, 240)
 const bar = longHistory.at(-1)!
 const latest = bar.close + 6
@@ -55,7 +55,7 @@ test('requires dated fundamental evidence and consecutive completed technical se
   assert.equal(fundamentalScore(instrument, { ...goodFundamentals, operatingCash: null }, cutoff)?.value, 80)
   const bank = { ...instrument, indexes: ['XU100', 'XBANK'] }
   assert.equal(fundamentalScore(bank, goodFundamentals, cutoff), null)
-  assert.equal(fundamentalScore(bank, { ...goodFundamentals, finance: true, operatingCash: null, equityRatio: 6 }, cutoff)?.value, 100)
+  assert.equal(fundamentalScore(bank, { ...goodFundamentals, finance: true, operatingCash: null, equityRatio: 10 }, cutoff)?.value, 100)
   assert.equal(fundamentalScore(instrument, { ...goodFundamentals, observedAt: iso(local(day, '10:00')) }, cutoff), null)
   assert.equal(fundamentalScore(instrument, { ...goodFundamentals, roe: null, equity: -1, equityRatio: -2 }, cutoff)?.eligible, false)
   const history = lastSessions(prev, 55)
@@ -66,7 +66,136 @@ test('requires dated fundamental evidence and consecutive completed technical se
   assert.equal(technicalBaseline(altered, prev, candidate, cutoff), null)
 })
 
-test('refreshes fundamental evidence each quarter hour and keeps daily reports', async t => {
+test('SuperTrend switch scores the full catalogue before the candidate fundamentals filter', async t => {
+  const symbols: ScanSymbol[] = Array.from({ length: 105 }, (_, i) => ({
+    ...instrument, symbol: 'A' + String(i).padStart(3, '0'),
+    indexes: i < 100 ? ['XUTUM', 'XU100'] : ['XUTUM'],
+  }))
+  const priceRequests: string[][] = []
+  const scoreRequests: string[][] = []
+  const feed: MonitorFeed = {
+    delayMinutes: 15,
+    async symbols() { return symbols },
+    async fundamentals() { return new Map([[candidate, goodFundamentals]]) },
+    async daily(requested) {
+      priceRequests.push(requested)
+      return new Map(requested.map(symbol => [symbol, longHistory]))
+    },
+    async quotes() { return [] },
+  }
+  const runtime = startMonitor({ async connect() { return feed } }, {
+    file: ':memory:', clock: () => local(day, '09:00'), auto: false,
+    async supertrendWorker(input) {
+      assert.equal(input.view, 'supertrend')
+      if (input.view !== 'supertrend') return { status: 'NO_DATA' }
+      scoreRequests.push(Object.keys(input.series))
+      return { status: 'READY', supertrend: Object.fromEntries(Object.entries(input.series).map(([symbol, { main }]) => [
+        symbol, { status: 'OK', bar_close_time: main.at(-1)![0], signal: 'NONE', raw_score: 0, penalty: 0, final_score: 0,
+          grade: 'C', action: 'NO_TRADE', veto_reason: '', risk_multiplier: 0, breakout_score: 0, adx_score: 0,
+          rsi_score: 0, rvol_score: 0, structure_score: 0, stop_loss_price: null, stop_distance_atr: null,
+          atr: 1, rsi: 50, rvol: 1, adx: 24, ema_200: 50, htf_st_trend: 1 },
+      ])) }
+    },
+  })
+  t.after(() => runtime.stop())
+
+  await runtime.tick()
+  assert.deepEqual(priceRequests, [[candidate]])
+  assert.equal(scoreRequests.length, 0)
+  assert.equal(runtime.setSupertrendEnabled(true), true)
+  await runtime.tick()
+  const universe = symbols.map(row => row.symbol)
+  assert.deepEqual(priceRequests[1], universe)
+  assert.deepEqual(scoreRequests, [universe])
+  assert.deepEqual(runtime.view().supertrend, { enabled: true, evaluated: universe.length, total: universe.length })
+  assert.equal(runtime.view().preparedCoverage?.fundamentalPassed, 1)
+  assert.equal(runtime.setSupertrendEnabled(false), false)
+  await runtime.tick()
+  assert.equal(scoreRequests.length, 1)
+})
+
+test('automatic candidates record only the selected AlphaTrend and EMA versions', async t => {
+  let now = local(day, '09:00')
+  let runs = 0
+  let alphaRuns = 0
+  const feed: MonitorFeed = {
+    delayMinutes: 15,
+    async symbols() { return [instrument] },
+    async fundamentals() { return new Map([[candidate, goodFundamentals]]) },
+    async daily(requested) { return new Map(requested.map(symbol => [symbol, longHistory])) },
+    async quotes() { return [] },
+  }
+  const runtime = startMonitor({ async connect() { return feed } }, {
+    file: ':memory:', clock: () => now, auto: false,
+    async alphaWorker(input) {
+      assert.equal(input.view, 'alpha-v2')
+      if (input.view !== 'alpha-v2') return { status: 'NO_DATA' }
+      alphaRuns++
+      const last = input.series[candidate].main.at(-1)!
+      return { status: 'READY', alphaV2: { [candidate]: {
+        status: 'OK', ready: true, bar_close_time: last[0], signal_direction: 'BUY',
+        action: 'EXECUTE_FULL', setup_grade: 'A+', final_score: 85, initial_stop_loss: last[4] - 2,
+        close_line_confirmed: true, veto_status: false, veto_reason: '',
+      } } }
+    },
+    async emaWorker(input) {
+      assert.equal(input.view, 'ema-v2')
+      if (input.view !== 'ema-v2') return { status: 'NO_DATA' }
+      runs++
+      const last = input.series[candidate].main.at(-1)!
+      return { status: 'READY', emaV2: { [candidate]: {
+        status: 'OK', ready: true, bar_close_time: last[0], signal: 'BUY',
+        action: 'EXECUTE_FULL', grade: 'A+', final_score: 85, stop_loss_price: last[4] - 2,
+      } } }
+    },
+  })
+  t.after(() => runtime.stop())
+  await runtime.tick()
+  assert.equal(runtime.strategyVersion('S01'), 'V1')
+  assert.equal(runtime.strategyVersion('S02'), 'V1')
+  assert.equal(runs, 0)
+  assert.equal(alphaRuns, 0)
+
+  assert.equal(runtime.setStrategyVersion('S01', 'V2'), 'V2')
+  assert.equal(runtime.setStrategyVersion('S02', 'V2'), 'V2')
+  now = local(day, '09:40')
+  await runtime.tick()
+  assert.deepEqual(runtime.view().strategyVersions, { S01: 'V2', S02: 'V2' })
+  assert.equal(runs, 1)
+  assert.equal(alphaRuns, 1)
+  const first = runtime.view().candidates[0]
+  assert.ok(first)
+  assert.ok([first.primaryStrategy, ...(first.supportingStrategies ?? [])]
+    .some(signal => signal?.strategy_id === 'S02' && signal.nativeScore !== undefined))
+  assert.equal(first.decision?.policyVersion, 'monitor-legacy-1')
+  assert.deepEqual(first.decision?.selectedVersions, { S01: 'V2', S02: 'V2' })
+  assert.ok(first.decision?.priceAt && first.decision.priceAt <= first.decision.decidedAt)
+  assert.equal(runtime.view().evaluations?.find(row => row.symbol === candidate)?.decision?.scanId, first.decision?.scanId)
+  const scanId = first.decision!.scanId
+  const audit = runtime.store.decisionAudit(scanId)
+  assert.equal(audit?.accepted[0]?.decision?.scanId, scanId)
+  assert.equal(runtime.store.earlierEpisodes(shiftDay(day, 1)).get(candidate)?.signal_id, first.signal_id)
+  assert.equal(audit?.evaluations[0]?.decision?.scanId, scanId)
+  await runtime.tick()
+  assert.equal(runtime.store.open().prepare('SELECT count(*) AS count FROM scan_decision_audit WHERE scan_id=?').get(scanId)?.count, 1)
+  assert.deepEqual(runtime.store.decisionAudit(scanId), audit)
+  const evidence = [first.primaryStrategy, ...(first.supportingStrategies ?? [])]
+  assert.deepEqual(evidence.filter(strategy => strategy?.strategy_id === 'S01').map(strategy => strategy?.strategy_version), ['alpha-trend-v2'])
+  assert.deepEqual(evidence.filter(strategy => strategy?.strategy_id === 'S02').map(strategy => strategy?.strategy_version), ['ema-trend-breakout-v2'])
+  assert.equal(runtime.setStrategyVersion('S01', 'V1'), 'V1')
+  assert.equal(runtime.strategyVersion('S02'), 'V2')
+
+  assert.equal(runtime.setStrategyVersion('S02', 'V1'), 'V1')
+  assert.equal(runtime.view().strategyVersions?.S02, 'V1')
+  assert.deepEqual(runtime.view().candidates[0]?.decision?.selectedVersions, { S01: 'V2', S02: 'V2' })
+  assert.equal(runs, 1)
+  const baseline = technicalBaseline(longHistory, prev, candidate, iso(now))!
+  assert.ok(baseline.decisions?.some(decision => decision.strategy_id === 'S02'))
+  const missingV2 = applyStrategyV2(baseline, 'S02', undefined, sessionFor(prev)!.closeAt, 900)
+  assert.ok(!missingV2.decisions?.some(decision => decision.strategy_id === 'S02'))
+})
+
+test('refreshes BIST Tüm fundamentals each quarter hour and reports candidates outside BIST 100', async t => {
   let now = local('2026-11-29', '10:00')
   let quoteMode = 'normal'
   let dailyCalls = 0
@@ -76,7 +205,10 @@ test('refreshes fundamental evidence each quarter hour and keeps daily reports',
   let candidateSnapshot = { ...goodFundamentals, periodEnd: '2026-06-30' }
   const sent: string[] = []
   const stages: string[] = []
-  const symbols: ScanSymbol[] = Array.from({ length: 100 }, (_, i) => ({ ...instrument, symbol: 'A' + String(i).padStart(3, '0') }))
+  const symbols: ScanSymbol[] = Array.from({ length: 105 }, (_, i) => ({
+    ...instrument, symbol: 'A' + String(i).padStart(3, '0'), sector: 'Sanayi',
+    indexes: i > 0 && i <= 100 ? ['XUTUM', 'XU100', 'XUSIN'] : ['XUTUM', 'XUSIN'],
+  }))
   const feed: MonitorFeed = {
     delayMinutes: 15,
     async symbols() { return symbols },
@@ -126,7 +258,7 @@ test('refreshes fundamental evidence each quarter hour and keeps daily reports',
   assert.equal(runtime.view().status, 'CLOSED')
   assert.equal(runtime.view().preparedThrough, prev)
   assert.deepEqual(stages, ['fundamental', 'technical'])
-  assert.deepEqual(runtime.view().preparedCoverage, { total: 100, technical: 1, fundamentals: 100, fundamentalPassed: 1, evaluated: 100 })
+  assert.deepEqual(runtime.view().preparedCoverage, { total: symbols.length, technical: 1, fundamentals: symbols.length, fundamentalPassed: 1, evaluated: symbols.length })
   assert.equal(runtime.view().reports.length, 0)
   assert.equal(runtime.view().nextScanAt, iso(local(day, '09:40')))
 
@@ -134,11 +266,15 @@ test('refreshes fundamental evidence each quarter hour and keeps daily reports',
   await Promise.all([runtime.tick(), runtime.tick()])
   assert.equal(dailyCalls, 1)
   let state = runtime.view()
-  assert.equal(state.coverage?.evaluated, 100)
+  assert.equal(state.coverage?.evaluated, symbols.length)
+  assert.equal(state.universe?.length, symbols.length)
+  assert.equal(state.evaluations[0].sector, 'Sanayi')
   assert.equal(state.evaluations.find(row => row.symbol === 'A001')?.technicalScore, null)
   assert.deepEqual(state.candidates.map(row => row.symbol), [candidate])
   assert.equal(state.reports[0].kind, 'PREOPEN')
   assert.equal(state.reports[0].entries[0].symbol, candidate)
+  assert.equal(state.reports[0].entries[0].sector, 'Sanayi')
+  assert.match(telegramReportText(state.reports[0]), /A000 · Sanayi · Yeni aday/)
   assert.equal(state.reports[0].dataAt, sessionFor(prev)?.closeAt)
   assert.equal(state.candidates[0].publishedAt, iso(now))
 
@@ -162,7 +298,7 @@ test('refreshes fundamental evidence each quarter hour and keeps daily reports',
   await runtime.tick()
   state = runtime.view()
   assert.equal(state.reports[0].kind, 'SCAN')
-  assert.equal(state.coverage?.evaluated, 99)
+  assert.equal(state.coverage?.evaluated, symbols.length - 1)
   assert.deepEqual(state.coverage?.missing, [candidate])
   assert.deepEqual(state.candidates.map(row => row.symbol), [candidate])
   assert.equal(state.reports[0].exits.length, 0)
@@ -185,10 +321,10 @@ test('refreshes fundamental evidence each quarter hour and keeps daily reports',
   const [update] = state.reports[0].financialUpdates ?? []
   assert.equal(update.periodEnd, '2026-09-30')
   assert.equal(update.previousPeriodEnd, '2026-06-30')
-  assert.equal(update.score, 90)
+  assert.equal(update.score, 93.5)
   assert.equal(update.previousScore, 100)
   assert.match(update.reason, /Aktif kârlılığı/)
-  assert.deepEqual(sent, ['PREOPEN', 'OPEN_SESSION', 'OPPORTUNITY'])
+  assert.deepEqual(sent, ['PREOPEN', 'OPEN_SESSION', 'SCAN', 'OPPORTUNITY'])
 
   now = local(day, '18:25')
   await runtime.tick()
@@ -205,9 +341,17 @@ test('refreshes fundamental evidence each quarter hour and keeps daily reports',
   assert.equal(outcome.close, latest)
   assert.equal(outcome.returnPercent, (latest / (bar.close + 0.7) - 1) * 100)
   assert.equal(outcome.status, 'STOP_SEEN')
+  const performance = runtime.view().performance!
+  assert.equal(performance.recent.length, 1)
+  assert.equal(performance.recent[0].status, 'STOP')
+  assert.equal(performance.recent[0].rMultiple, -1)
+  assert.equal(performance.overall.trades, 1)
+  assert.equal(performance.overall.winRate, 0)
+  assert.ok(performance.recent[0].context, 'the 52-week context travels with the trade')
+  assert.match(telegramReportText(state.reports[0]), /Performans \(kapanan 1 öneri\)/)
   await runtime.tick()
   assert.equal(runtime.view().reports.filter(item => item.kind === 'CLOSE').length, 1)
-  assert.deepEqual(sent, ['PREOPEN', 'OPEN_SESSION', 'OPPORTUNITY', 'CLOSE'])
+  assert.deepEqual(sent, ['PREOPEN', 'OPEN_SESSION', 'SCAN', 'OPPORTUNITY', 'CLOSE'])
 })
 
 test('shows a missing runtime and waits for a rate-limited source without publishing a report', async t => {
@@ -273,7 +417,7 @@ test('caps the bulletin contribution and preserves fundamental and technical eli
   const cutoff = iso(local(day, '09:40'))
   const base = technicalBaseline(longHistory, prev, candidate, cutoff)!
   const fundamentals = fundamentalScore(instrument, goodFundamentals, cutoff)!
-  const technical = { value: 65, trigger: true, price: base.bar.close, priceAt: cutoff, reasons: [] }
+  const technical = { value: 65, trigger: true, price: base.bar.close, priceAt: cutoff, reasons: [], legacy: 65, signals: ['S01'] }
   assert.equal(opportunity(instrument, base, { ...fundamentals, value: 65 }, technical), null)
   assert.equal(opportunity(instrument, base, { ...fundamentals, value: 65 }, technical, 'GÜÇLÜ AL')?.combinedScore, 70)
   assert.equal(opportunity(instrument, base, { ...fundamentals, value: 64 }, technical, 'GÜÇLÜ AL'), null)

@@ -1,12 +1,15 @@
 <!doctype html>
-<html lang="tr">
+<html lang="tr" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0c111b" />
-    <meta name="description" content="MemoBot Hisse v1 BIST analiz ve izleme terminali." />
+    <meta name="theme-color" content="#07090d" />
+    <meta name="description" content="MemoBot Hisse BIST analiz ve izleme terminali." />
     <link rel="icon" type="image/svg+xml" href="./mark.svg" />
-    <title>MemoBot Hisse v1</title>
+    <title>MemoBot Hisse</title>
+    <script>
+      try { if (localStorage.getItem('memobot-theme') === 'light') document.documentElement.dataset.theme = 'light' } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

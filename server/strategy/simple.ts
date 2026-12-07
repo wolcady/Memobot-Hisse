@@ -3,8 +3,11 @@ import type { Pivot } from './indicators.ts'
 import { check, directional, evaluate, selectSide, stopBeyond, unavailable } from './rules.ts'
 import type { Rule, Side } from './rules.ts'
 import { legacyRuleSettings } from './settings.ts'
+import type { Bar } from './data.ts'
 
-export const alphaTrend: Rule = ({ bars, settings = legacyRuleSettings }) => {
+type AlphaBar = Pick<Bar, 'high' | 'low' | 'close' | 'volume'>
+
+export function alphaTrendSeries(bars: AlphaBar[], settings = legacyRuleSettings) {
   const { alphaPeriod, alphaMultiplier } = settings
   const ranges = atr(bars, alphaPeriod, true)
   const money = mfi(bars, alphaPeriod)
@@ -21,11 +24,24 @@ export const alphaTrend: Rule = ({ bars, settings = legacyRuleSettings }) => {
     previous = flow >= 50 ? Math.max(previous ?? up, up) : Math.min(previous ?? down, down)
     return previous
   })
+  return { ranges, money, line }
+}
+
+export function alphaTrendCross(bars: AlphaBar[], line: (number | null)[], i: number, period: number) {
+  if (i < 3 || line.slice(i - 3, i + 1).some(value => value === null)) return null
+  if (bars.slice(Math.max(0, i - period), i + 1).every(bar => bar.volume === 0)) return null
+  return { up: crossedUp(line[i - 1]!, line[i]!, line[i - 3]!, line[i - 2]!),
+    down: crossedDown(line[i - 1]!, line[i]!, line[i - 3]!, line[i - 2]!) }
+}
+
+export const alphaTrend: Rule = ({ bars, settings = legacyRuleSettings }) => {
+  const { alphaPeriod, alphaMultiplier } = settings
+  const { ranges, money, line } = alphaTrendSeries(bars, settings)
   const i = bars.length - 1
   if (line.slice(-4).some(value => value === null)) return unavailable('AlphaTrend için son MFI penceresinde lot hacmi eksik.')
-  if (bars.slice(-alphaPeriod - 1).every((bar) => bar.volume === 0)) return unavailable('MFI için işlem hacmi oluşmadı.')
-  const up = crossedUp(line[i - 1]!, line[i]!, line[i - 3]!, line[i - 2]!)
-  const down = crossedDown(line[i - 1]!, line[i]!, line[i - 3]!, line[i - 2]!)
+  const cross = alphaTrendCross(bars, line, i, alphaPeriod)
+  if (!cross) return unavailable('MFI için işlem hacmi oluşmadı.')
+  const { up, down } = cross
   const side = selectSide(up, down)
   return evaluate(
     { Kapanış: bars[i].close, AlphaTrend: line[i], 'AlphaTrend −2': line[i - 2], 'Önceki AlphaTrend': line[i - 1],

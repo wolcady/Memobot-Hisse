@@ -1,6 +1,17 @@
 import type { BistAgentStatus, BistInstrument, BistMarketSnapshot, BistUniverse, DecisionFrame, QualityStatus } from './bist.ts'
 
 export const strategyPath = '/api/bist/strategies'
+export const supertrendId = 'S17_SUPERTREND'
+export const supertrendPath = `${strategyPath}/supertrend`
+export const strategyVersionPath = `${strategyPath}/version`
+export const versionedStrategies = { S01: ['V1', 'V2'], S02: ['V1', 'V2'] } as const
+export type VersionedStrategyId = keyof typeof versionedStrategies
+export type StrategyVersion = typeof versionedStrategies[VersionedStrategyId][number]
+export type StrategyVersions = Partial<Record<VersionedStrategyId, StrategyVersion>>
+
+export function isVersionedStrategy(id: unknown): id is VersionedStrategyId {
+  return typeof id === 'string' && Object.hasOwn(versionedStrategies, id)
+}
 export type AnalysisFrame = '15m' | '30m' | '1h' | '4h' | '1d' | '1w'
 
 export const frameLabels: Record<AnalysisFrame | '1m', string> = {
@@ -24,6 +35,7 @@ export const strategies = [
   { id: 'S14', name: 'Supply & Demand Retest', frame: '15m', higher: '4h', structure: true, detail: 'Dört saatlik base ve displacement, 15 dakikalık ilk retest.' },
   { id: 'S15', name: 'Pivot Destek/Direnç Kırılımı ve Retest', frame: '15m', higher: '4h', structure: true, disabled: true, detail: 'Onaylı pivot kümeleri, gövdeli kırılım, ilk retest ve yapısal mesafe.' },
   { id: 'S16_SMART_MONEY_STRUCTURE_LIQUIDITY', name: 'Smart Money Structure & Liquidity', frame: '15m', higher: '1h', structure: true, detail: 'Üst yapı yönü, likidite süpürmesi, MSS ve FVG/OB ilk retesti.' },
+  { id: supertrendId, name: 'SuperTrend', frame: '15m', higher: '1h', disabled: true, detail: 'ATR bant dönüşü, beş bileşenli sinyal puanı ve risk vetoları.' },
 ] as const satisfies readonly StrategyDefinition[]
 
 export interface StrategyDefinition {
@@ -44,6 +56,7 @@ export type StrategyId = typeof strategies[number]['id']
 export const bistSwingProfile = 'BIST_SWING' as const
 
 const swingDefaults: Partial<Record<StrategyId, Partial<Pick<StrategyDefinition, 'frame' | 'higher' | 'detail' | 'auxiliary'>>>> = {
+  [supertrendId]: { frame: '1d', higher: '1w', detail: 'Günlük SuperTrend dönüşü ve haftalık yön uyumu. Açıldığında BIST Tüm otomatik taramasına katılır.' },
   S01: { frame: '1d', detail: 'Günlük ATR21 ve MFI21 ile AlphaTrend kesişimi. Haftalık seçim 10 mum kullanır.' },
   S02: { frame: '1d', detail: 'Günlük EMA20 geri kazanımı ve EMA50/200 trendi. Haftalık seçim EMA4/10/40 kullanır.' },
   S03: { frame: '1d', detail: 'Günlük üç mumluk FVG, EMA200 yönü ve 30 seans içinde ilk retest.' },
@@ -143,6 +156,8 @@ export interface EvaluationInput {
 }
 
 export interface StrategyDecision {
+  version?: StrategyVersion
+  observations?: import('./models.ts').ModelObservation[]
   id: StrategyId
   name: string
   symbol: string

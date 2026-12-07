@@ -1,0 +1,240 @@
+import { randomUUID } from 'node:crypto'
+import { usTechnicalStrategies } from '../../shared/us-market.ts'
+import type { UsAsset, UsScanReport, UsScanSettings, UsTechnicalSignal, UsTechnicalStrategy } from '../../shared/us-market.ts'
+import type { BorsapyWorker } from '../bist/borsapy.ts'
+import { alphaV2EvidenceVersion, evaluateAlphaV2Batch } from '../strategy/alpha-trend-v2.ts'
+import { emaV2EvidenceVersion, evaluateEmaV2Batch } from '../strategy/ema-v2.ts'
+import type { Bar, Frames } from '../strategy/data.ts'
+import { atr, ema } from '../strategy/indicators.ts'
+import type { RuleEvaluation } from '../strategy/rules.ts'
+import { evaluateSupertrendBatch, supertrendEvidenceVersion } from '../strategy/supertrend.ts'
+import type { alpacaPaperClient, AlpacaBar, UsSession } from './alpaca.ts'
+import { validStockBar } from './alpaca.ts'
+import { decideUsScan, usDecisionVersion } from './decision-v2.ts'
+import { pulseSymbols, sessionPulse, usMarketPulse, usSectorProxy } from './market-pulse.ts'
+
+const dayMs = 86_400_000
+const slotMs = 15 * 60_000
+const marketDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/New_York', dateStyle: 'short' })
+const versions: Record<UsTechnicalStrategy, string> = {
+  ALPHA_V2: alphaV2EvidenceVersion, EMA_V2: emaV2EvidenceVersion, SUPERTREND: supertrendEvidenceVersion,
+}
+
+export const initialUsScanSettings: UsScanSettings = { feed: 'iex', maxSymbols: 12, strategies: ['ALPHA_V2', 'EMA_V2'], automatic: false }
+export class UsScanInputError extends Error {}
+
+export function parseUsScanSettings(value: unknown): UsScanSettings {
+  const data = value as Partial<UsScanSettings> | null | undefined
+  if (!data || (data.feed !== 'iex' && data.feed !== 'sip') ||
+    typeof data.maxSymbols !== 'number' || !Number.isInteger(data.maxSymbols) || data.maxSymbols < 1 || data.maxSymbols > 24 ||
+    !Array.isArray(data.strategies) || !data.strategies.length || new Set(data.strategies).size !== data.strategies.length ||
+    data.strategies.some(rule => !usTechnicalStrategies.includes(rule)) || typeof data.automatic !== 'boolean') {
+    throw new UsScanInputError('Bir veri akışı, 1–24 aday ve en az bir geçerli strateji seç.')
+  }
+  return { feed: data.feed, maxSymbols: data.maxSymbols, strategies: [...data.strategies], automatic: data.automatic }
+}
+
+interface Slot {
+  at: number
+  date: string
+  index: number
+  size: number
+}
+
+function slots(sessions: readonly UsSession[], cutoff: number): Slot[] {
+  const result: Slot[] = []
+  for (const session of [...sessions].sort((left, right) => left.core_start.localeCompare(right.core_start))) {
+    const start = Date.parse(session.core_start)
+    const close = Date.parse(session.core_end)
+    const size = Math.floor((close - start) / slotMs)
+    if (!Number.isFinite(start) || start % slotMs !== 0 || !(size > 0 && size <= 26)) continue
+    for (let index = 0; index < size; index++) {
+      const at = start + index * slotMs
+      if (at + slotMs <= cutoff) result.push({ at, date: session.date, index, size })
+    }
+  }
+  return result
+}
+
+function toBar(row: AlpacaBar, slot: Slot, observedAt: string): Bar {
+  const start = new Date(slot.at).toISOString()
+  const end = new Date(slot.at + slotMs).toISOString()
+  return {
+    start, end, sourceAt: end, receivedAt: observedAt, delaySeconds: 0,
+    open: row.o, high: row.h, low: row.l, close: row.c, volume: row.v,
+    session: slot.date, sessionSize: slot.size, sessionIndex: slot.index,
+  }
+}
+
+function hourly(bars: readonly Bar[]) {
+  const result: Bar[] = []
+  for (let index = 0; index + 3 < bars.length; index++) {
+    const first = bars[index]
+    if (first.sessionIndex % 4 !== 0) continue
+    const group = bars.slice(index, index + 4)
+    const last = group[3]
+    if (first.session !== last.session || last.sessionIndex !== first.sessionIndex + 3) continue
+    result.push({
+      ...first, end: last.end, sourceAt: last.end, close: last.close,
+      high: Math.max(...group.map(bar => bar.high)), low: Math.min(...group.map(bar => bar.low)),
+      volume: group.reduce((sum, bar) => sum + (bar.volume ?? 0), 0),
+      sessionIndex: Math.floor(first.sessionIndex / 4), sessionSize: Math.floor(first.sessionSize / 4),
+    })
+  }
+  return result
+}
+
+export function regularUsFrames(rows: readonly AlpacaBar[], sessions: readonly UsSession[], cutoff: number, observedAt: string): Frames {
+  const expected = slots(sessions, cutoff)
+  const byStart = new Map<number, AlpacaBar>()
+  const unavailable = new Set<number>()
+  const expectedTimes = new Set(expected.map(slot => slot.at))
+  for (const row of rows) {
+    const at = row ? Date.parse(row.t) : NaN
+    if (!expectedTimes.has(at) || unavailable.has(at)) continue
+    if (byStart.has(at) || !validStockBar(row)) {
+      unavailable.add(at)
+      byStart.delete(at)
+    } else byStart.set(at, row)
+  }
+  const tail: Bar[] = []
+  for (let index = expected.length - 1; index >= 0 && tail.length < 320; index--) {
+    const slot = expected[index]
+    const row = byStart.get(slot.at)
+    if (!row) break
+    tail.push(toBar(row, slot, observedAt))
+  }
+  tail.reverse()
+  const empty = { bars: [], failure: 'Bu zaman dilimi ABD pilotunda kullanılmıyor.' }
+  const reason = !tail.length ? 'Son tamamlanmış normal seans mumu eksik ya da yineleniyor.' : undefined
+  return { '15m': { bars: tail, failure: reason }, '1h': { bars: hourly(tail), failure: reason }, '30m': empty, '4h': empty, '1d': empty, '1w': empty }
+}
+
+type Regime = UsScanReport['results'][number]['regime']
+function marketRegime(benchmarks: NonNullable<UsScanReport['benchmarks']>): Regime {
+  const trends = benchmarks.map(({ fast, slow, slope }) => {
+    if (fast === null || slow === null || slope === null) return null
+    return fast > slow && slope > 0 ? 1 : fast < slow && slope < 0 ? -1 : 0
+  })
+  if (trends.some(item => item === null)) return 'VERİ_EKSİK'
+  if (trends.every(item => item === 1)) return 'ALIM_LEHİNE'
+  if (trends.every(item => item === -1)) return 'RİSKLİ'
+  return 'NÖTR'
+}
+
+function benchmarkEvidence(symbol: string, frames: Frames) {
+  const bars = frames['15m'].bars
+  const last = bars.at(-1)
+  const average = ema(bars, 50)
+  const fast = average.at(-1) ?? null
+  const earlier = average.at(-5) ?? null
+  const range = atr(bars, 14).at(-1) ?? null
+  const recent = bars.slice(-20)
+  return {
+    symbol, fast, slow: ema(bars, 200).at(-1) ?? null,
+    slope: fast !== null && earlier !== null ? fast - earlier : null,
+    volatilityPercent: range !== null && last && last.close > 0 ? range * 100 / last.close : null,
+    averageDollarVolume: recent.length === 20 ? recent.reduce((sum, bar) => sum + (bar.volume ?? 0) * bar.close, 0) / 20 : null,
+  }
+}
+
+function technicalSignal(strategy: UsTechnicalStrategy, report: RuleEvaluation | undefined, resistance: number | null): UsTechnicalSignal {
+  const entry = report?.side === 'up' ? report.levels?.entry ?? null : null
+  const stop = report?.side ? report.levels?.stop ?? null : null
+  const score = report?.indicators['Nihai puan']
+  const indicatorLevel = report?.indicators[strategy === 'ALPHA_V2' ? 'AlphaTrend' : strategy === 'EMA_V2' ? 'Yavaş EMA' : 'SuperTrend çizgisi']
+  const target = report?.levels?.target ?? (entry !== null && resistance !== null && resistance > entry ? resistance : null)
+  return {
+    strategy, version: versions[strategy], direction: report?.side === 'up' ? 'AL' : report?.side === 'down' ? 'SAT' : 'BEKLE',
+    score: typeof score === 'number' && Number.isFinite(score) ? score : null,
+    reason: report?.failure ?? report?.explanation ?? 'Strateji motorundan kullanılabilir çıktı alınamadı.',
+    available: Boolean(report && !report.failure),
+    entry, stop, target, indicatorLevel: typeof indicatorLevel === 'number' && Number.isFinite(indicatorLevel) ? indicatorLevel : undefined,
+  }
+}
+
+export async function runUsTechnicalScan(input: {
+  client: ReturnType<typeof alpacaPaperClient>
+  worker: BorsapyWorker
+  settings: UsScanSettings
+  candidates: UsAsset[]
+  policyVersion: string
+  fundamentalScores?: ReadonlyMap<string, number | null>
+  fundamentalsSic?: ReadonlyMap<string, string | undefined>
+  eligible: number
+  now: number
+  signal: AbortSignal
+}) {
+  const { candidates, client, worker, settings, policyVersion, fundamentalScores, fundamentalsSic, eligible, now, signal } = input
+  const at = new Date(now).toISOString()
+  const cutoff = now - (settings.feed === 'sip' ? slotMs + 30_000 : 30_000)
+  const start = marketDate.format(now - 25 * dayMs)
+  const end = marketDate.format(now)
+  const exchanges = [...new Set(candidates.map(asset => asset.exchange))]
+  const schedules = new Map(await Promise.all(exchanges.map(async exchange => [exchange, await client.calendar(exchange, start, end)] as const)))
+  const symbols = [...new Set([...candidates.map(asset => asset.symbol), 'SPY', 'QQQ'])]
+  const bars = await client.intraday(symbols, settings.feed, start, new Date(cutoff).toISOString())
+  signal.throwIfAborted()
+  const frames = new Map<string, Frames>()
+  for (const asset of candidates) frames.set(asset.symbol, regularUsFrames(bars.get(asset.symbol) ?? [], schedules.get(asset.exchange)!, cutoff, at))
+  const benchmarkSchedule = schedules.get('NASDAQ') ?? schedules.get('NYSE') ?? []
+  const marketBar = slots(benchmarkSchedule, cutoff).at(-1)?.at
+  const marketBarEnd = marketBar === undefined ? null : new Date(marketBar + slotMs).toISOString()
+  const todaySchedule = benchmarkSchedule.filter(session => session.date === end)
+  const pulseTask = todaySchedule.length && marketBarEnd && marketBar !== undefined &&
+    todaySchedule.some(session => marketBar >= Date.parse(session.core_start))
+    ? client.intraday(pulseSymbols, settings.feed, end, new Date(cutoff).toISOString()).then(rows =>
+      new Map(pulseSymbols.map(symbol => [symbol, regularUsFrames(rows.get(symbol) ?? [], todaySchedule, cutoff, at)['15m'].bars] as const))
+    ).catch(() => new Map<string, Bar[]>()) : Promise.resolve(new Map<string, Bar[]>())
+  const benchmarks = ['SPY', 'QQQ'].map(symbol => regularUsFrames(bars.get(symbol) ?? [], benchmarkSchedule, cutoff, at))
+  const benchmarkData = benchmarks.map((frames, index) => benchmarkEvidence(index === 0 ? 'SPY' : 'QQQ', frames))
+  const regime = marketRegime(benchmarkData)
+  const evaluated = new Map<UsTechnicalStrategy, Map<string, RuleEvaluation>>()
+  for (const strategy of settings.strategies) {
+    signal.throwIfAborted()
+    const results = strategy === 'ALPHA_V2' ? await evaluateAlphaV2Batch(worker, frames, at, '15m', signal) :
+      strategy === 'EMA_V2' ? await evaluateEmaV2Batch(worker, frames, at, '15m', false, signal) :
+        await evaluateSupertrendBatch(worker, frames, at, '15m', '1h', signal)
+    evaluated.set(strategy, results)
+  }
+  const marketPulse = usMarketPulse(await pulseTask, marketBarEnd)
+  signal.throwIfAborted()
+  const publishedAt = new Date(Math.max(now, Date.now())).toISOString()
+  const report: UsScanReport = {
+    id: randomUUID(), at, publishedAt, policyVersion, decisionVersion: usDecisionVersion, settings, eligible, marketBarEnd,
+    benchmarks: benchmarkData, marketPulse,
+    results: candidates.map(asset => {
+      const series = frames.get(asset.symbol)!['15m']
+      const prior = series.bars.slice(-21, -1)
+      const support = prior.length === 20 ? Math.min(...prior.map(bar => bar.low)) : null
+      const resistance = prior.length === 20 ? Math.max(...prior.map(bar => bar.high)) : null
+      const averageDollarVolume = prior.length === 20 ? prior.reduce((sum, bar) => sum + (bar.volume ?? 0) * bar.close, 0) / 20 : null
+      const signals = settings.strategies.map(strategy => technicalSignal(strategy, evaluated.get(strategy)?.get(asset.symbol), resistance))
+      const last = series.bars.at(-1)
+      const sector = usSectorProxy(fundamentalsSic?.get(asset.symbol))
+      const sectorChange = marketPulse.sectors.find(item => item.symbol === sector)?.changePercent ?? null
+      const stockChange = sessionPulse(series.bars, marketBarEnd).changePercent
+      const sectorContext = sector ? {
+        proxy: sector, changePercent: sectorChange, stockChangePercent: stockChange,
+        relativePoints: stockChange !== null && sectorChange !== null ? stockChange - sectorChange : null,
+      } : undefined
+      const decision = decideUsScan({ bar: last, signals, prior, support, resistance, regime, marketBarEnd, decisionAt: publishedAt,
+        fundamentalScore: fundamentalScores?.get(asset.symbol) ?? null })
+      const chart = signals.some(item => item.direction !== 'BEKLE') ? series.bars.slice(-60).map(bar => ({
+        at: bar.start, end: bar.end, open: bar.open, high: bar.high, low: bar.low, close: bar.close, volume: bar.volume ?? 0,
+      })) : undefined
+      return {
+        symbol: asset.symbol, exchange: asset.exchange, barEnd: series.bars.at(-1)?.end ?? null,
+        support, resistance, averageDollarVolume, regime, signals, decision, sectorContext, chart, reason: series.failure,
+      }
+    }),
+  }
+  return {
+    report,
+    tape: [...frames, ['SPY', benchmarks[0]] as const, ['QQQ', benchmarks[1]] as const]
+      .map(([symbol, series]) => ({ symbol, bars: series['15m'].bars.filter(bar => bar.session === end) })),
+    sessions: [...schedules].flatMap(([exchange, days]) => days.filter(day => day.date === end).map(day => ({
+      exchange, day: end, open: Date.parse(day.core_start), close: Date.parse(day.core_end),
+    }))),
+  }
+}

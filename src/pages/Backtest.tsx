@@ -6,6 +6,7 @@ import { backtestHorizons, backtestLabels, backtestPath, backtestScopes } from '
 import type { BacktestConfig, BacktestPageData, BacktestReadiness } from '../../shared/backtest'
 import { frameLabels, strategyCatalog } from '../../shared/strategy'
 import { BacktestCoverage, BacktestReport, backtestStamp } from '../components/BacktestReport'
+import { IntradayPilot } from '../components/IntradayPilot'
 import { Badge, Field, LoadingState, PageHeader, PanelHeading, Select } from '../components/ui'
 import { dateKey } from '../data/format'
 
@@ -26,8 +27,14 @@ const strategyOptions = strategyCatalog.filter(({ id }) => id !== 'S08' && id !=
 
 async function fetchJson<T>(path: string, init?: RequestInit) {
   const response = await fetch(path, init)
-  const result = await response.json() as T | { error: string }
-  if (!response.ok) throw new Error('error' in (result as { error?: string }) ? (result as { error: string }).error : 'İstek tamamlanamadı.')
+  const result = await response.json().catch(() => null) as T | { error: string } | null
+  if (!response.ok) {
+    if (result && typeof result === 'object' && 'error' in result && typeof result.error === 'string') throw new Error(result.error)
+    throw new Error(response.status === 403
+      ? 'Ajan arşivi isteğini yerel MemoBot adresinden çalıştır. Yerel strateji testine bu ekrandan erişebilirsin.'
+      : 'Tarihsel doğrulama isteği tamamlanamadı (HTTP ' + response.status + ').')
+  }
+  if (result === null) throw new Error('Sunucu geçerli bir çalışma sonucu döndürmedi.')
   return result as T
 }
 
@@ -44,7 +51,9 @@ export function Backtest() {
   const dataPath = id ? `${backtestPath}?${new URLSearchParams({ run: id, offset: String(offset) })}` : backtestPath
   const data = archive?.path === dataPath ? archive.data : undefined
   const technical = form.scope === 'combined' || form.scope === 'technical'
-  const frames: BacktestConfig['frame'][] = form.scope === 'technical' ? ['1d', '1w', '15m', '1h', '4h'] : ['1d', '1w']
+  const localAlpha = !data?.canRecord && technical && form.strategy === 'S01'
+  const frames: BacktestConfig['frame'][] = form.scope === 'technical' || localAlpha ?
+    ['15m', '30m', '1h', '4h', '1d', '1w'] : ['1d', '1w']
 
   useEffect(() => {
     const cancel = new AbortController()
@@ -64,6 +73,27 @@ export function Backtest() {
   async function submit(action: 'prepare' | 'run', event?: FormEvent) {
     event?.preventDefault()
     if (busy || (action === 'run' && (!readiness?.canRun || !data?.canRecord))) return
+    if (localAlpha) {
+      const symbol = form.symbols.trim().toUpperCase()
+      if (!/^[A-Z0-9]{1,16}$/.test(symbol)) {
+        setError('Yerel AlphaTrend testi için THYAO gibi bir hisse kodu gir.')
+        return
+      }
+      if (form.from > form.through) {
+        setError('Başlangıç tarihi bitiş tarihinden sonra olamaz.')
+        return
+      }
+      const next = new URLSearchParams(params)
+      next.set('hisse', symbol)
+      next.set('strateji', 'S01')
+      next.set('periyot', form.frame)
+      next.set('ilk', form.from)
+      next.set('son', form.through)
+      setError('')
+      setParams(next)
+      document.getElementById('yerel-backtest')?.focus()
+      return
+    }
     setBusy(action)
     setError('')
     const { symbols, minScore, maxScore, sector, ...rest } = form
@@ -90,36 +120,41 @@ export function Backtest() {
   }
 
   return <div className="page-stack backtest-page">
-    <PageHeader title="Backtest / Tarihsel Doğrulama" description="Kayıtlı BIST sinyallerini sonraki seansların fiyatlarıyla ölç." />
+    <PageHeader title="Backtest / Tarihsel Doğrulama" description="Kayıtlı BIST sinyallerini sonraki seansların fiyatlarıyla ölç."
+      actions={<Link className="button secondary" to="/strateji-tekrar">BIST ve ABD strateji doğrulama</Link>} />
+    <IntradayPilot />
     <section className="panel fundamental-panel" aria-label="Tarihsel çalışma ayarları">
-      <PanelHeading title="Çalışma ayarları" />
+      <PanelHeading title="Çalışma ayarları" description={localAlpha ? 'AlphaTrend · Yerel mumlar · 4 mumluk ölçüm' :
+        'Kayıtlı ajan kararlarının tarihsel doğrulaması'} />
       <form className="fundamental-body" onSubmit={(event) => void submit('prepare', event)}>
         <fieldset className="backtest-fields fields-grid" disabled={Boolean(busy)}>
           <Field label="Başlangıç tarihi"><input aria-label="Başlangıç tarihi" type="date" required value={form.from}
             onChange={(event) => change({ from: event.target.value })} /></Field>
           <Field label="Bitiş tarihi"><input aria-label="Bitiş tarihi" type="date" required value={form.through}
             onChange={(event) => change({ through: event.target.value })} /></Field>
-          <Field label="Evren"><Select label="Evren" value={form.universe}
+          {!localAlpha && <Field label="Evren"><Select label="Evren" value={form.universe}
             options={[{ value: 'selected', label: 'Seçili hisseler' }, { value: 'historical', label: 'Tarihsel evren' }]}
-            onChange={(universe) => change({ universe })} /></Field>
-          {form.universe === 'selected' && <Field label="Hisse sembolleri"><input aria-label="Hisse sembolleri"
-            placeholder="THYAO, ASELS" value={form.symbols} required onChange={(event) => change({ symbols: event.target.value })} /></Field>}
+            onChange={(universe) => change({ universe })} /></Field>}
+          {(form.universe === 'selected' || localAlpha) && <Field label={localAlpha ? 'AlphaTrend hissesi' : 'Hisse sembolleri'}>
+            <input aria-label={localAlpha ? 'AlphaTrend hissesi' : 'Hisse sembolleri'}
+              placeholder={localAlpha ? 'THYAO' : 'THYAO, ASELS'} value={form.symbols} required
+              onChange={(event) => change({ symbols: event.target.value })} /></Field>}
           <Field label="Analiz kapsamı"><Select label="Analiz kapsamı" value={form.scope} options={scopeOptions} onChange={(scope) =>
             change({ scope, frame: '1d', strategy: null, label: null, minScore: '', maxScore: '' })} /></Field>
           {technical && <Field label="Karar aralığı"><Select label="Karar aralığı" value={form.frame}
             options={frames.map((value) => ({ value, label: frameLabels[value] }))}
             onChange={(frame) => change({ frame })} /></Field>}
-          <Field label="Karşılaştırma endeksi"><Select label="Karşılaştırma endeksi" value={form.benchmark}
+          {!localAlpha && <><Field label="Karşılaştırma endeksi"><Select label="Karşılaştırma endeksi" value={form.benchmark}
             options={[{ value: 'both', label: 'BIST 100 ve sektör' }, { value: 'bist100', label: 'BIST 100' }, { value: 'sector', label: 'Sektör endeksi' }]}
             onChange={(benchmark) => change({ benchmark })} /></Field>
           <Field label="Sektör"><input aria-label="Sektör" list="backtest-sectors" value={form.sector} placeholder="Tüm sektörler"
             onChange={(event) => change({ sector: event.target.value })} /></Field>
-          <datalist id="backtest-sectors">{(readiness?.sectors ?? data?.run?.readiness.sectors ?? []).map((sector) => <option key={sector} value={sector} />)}</datalist>
+          <datalist id="backtest-sectors">{(readiness?.sectors ?? data?.run?.readiness.sectors ?? []).map((sector) => <option key={sector} value={sector} />)}</datalist></>}
           {technical && <Field label="Strateji"><Select label="Strateji" value={form.strategy ?? ''}
             options={[{ value: '', label: 'Tüm stratejiler' }, ...strategyOptions]} onChange={(strategy) =>
               change({ strategy: strategy ? strategy as BacktestConfig['strategy'] : null,
-                ...(strategy === 'S10' && form.scope === 'technical' ? { frame: '15m' } : {}) })} /></Field>}
-          <Field label="Etiket"><Select label="Etiket" value={form.label ?? ''}
+                ...((strategy === 'S10' && form.scope === 'technical') || (strategy === 'S01' && !data?.canRecord) ? { frame: '15m' } : {}) })} /></Field>}
+          {!localAlpha && <><Field label="Etiket"><Select label="Etiket" value={form.label ?? ''}
             options={[{ value: '', label: 'Tüm etiketler' }, ...backtestLabels[form.scope].map((value) => ({ value, label: value }))]}
             onChange={(label) => change({ label: label ? label as BacktestConfig['label'] : null })} /></Field>
           {form.scope !== 'news' && <>
@@ -132,19 +167,21 @@ export function Backtest() {
             value={form.commissionBps} onChange={(event) => change({ commissionBps: event.target.valueAsNumber || 0 })} /></Field>
           <Field label="Kayma (baz puan)"><input aria-label="Kayma (baz puan)" type="number" min="0" max="1000" step="any"
             value={form.slippageBps} onChange={(event) => change({ slippageBps: event.target.valueAsNumber || 0 })} /></Field>
+          </>}
         </fieldset>
-        <fieldset className="backtest-horizons" disabled={Boolean(busy)}>
+        {!localAlpha && <fieldset className="backtest-horizons" disabled={Boolean(busy)}>
           <legend>İleri getiri ufukları</legend>
           {backtestHorizons.map((days) => <label key={days}><input type="checkbox" checked={form.horizons.includes(days)}
             onChange={(event) => change({ horizons: event.target.checked ? [...form.horizons, days] : form.horizons.filter((item) => item !== days) })} />
             {days} işlem günü</label>)}
-        </fieldset>
+        </fieldset>}
         <div className="fundamental-controls">
-          <button type="submit" disabled={Boolean(busy) || !form.horizons.length} className="button secondary">
-            <ClipboardCheck size={16} />{busy === 'prepare' ? 'Kapsam kontrol ediliyor…' : 'Veri hazırlığını kontrol et'}
+          <button type="submit" disabled={Boolean(busy) || (!localAlpha && !form.horizons.length)} className="button secondary">
+            <ClipboardCheck size={16} />{localAlpha ? 'Yerel AlphaTrend’i çalıştır' :
+              busy === 'prepare' ? 'Kapsam kontrol ediliyor…' : 'Veri hazırlığını kontrol et'}
           </button>
-          <button type="button" className="button primary" disabled={Boolean(busy) || !readiness?.canRun || !data?.canRecord}
-            onClick={() => void submit('run')}><Play size={16} />{busy === 'run' ? 'Ölçüm çalışıyor…' : 'Backtest çalıştır ve kaydet'}</button>
+          {!localAlpha && <button type="button" className="button primary" disabled={Boolean(busy) || !readiness?.canRun || !data?.canRecord}
+            onClick={() => void submit('run')}><Play size={16} />{busy === 'run' ? 'Ölçüm çalışıyor…' : 'Backtest çalıştır ve kaydet'}</button>}
         </div>
         {error && <p className="form-error" role="alert">{error}</p>}
       </form>

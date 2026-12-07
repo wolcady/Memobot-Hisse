@@ -9,7 +9,10 @@ export type ConnectionValues = Record<string, string | null>
 export type ConnectionEnvironment = Record<string, string | undefined>
 
 const keys = new Set(Object.values(connectionGroups).flatMap(({ fields }) => fields.map(({ key }) => key)))
-const retiredBulletinFields = new Set(['BIST_BULLETIN_INFO_FROM', 'BIST_BULLETIN_INFO_SUBJECT', 'BIST_BULLETIN_INFO_PDF_HOST'])
+const retiredConnectionFields = new Set([
+  'BIST_BULLETIN_INFO_FROM', 'BIST_BULLETIN_INFO_SUBJECT', 'BIST_BULLETIN_INFO_PDF_HOST',
+  'BIST_DATACEDAR_API_KEY', 'BIST_EODHD_API_KEY', 'MATRIKS_IQ_PORT',
+])
 const appId = Buffer.from('Memobot Hisse connections v1')
 const maxStored = 256_000
 
@@ -105,7 +108,7 @@ export function connectionStore(env: ConnectionEnvironment) {
       }
       const values: ConnectionValues = {}
       for (const [key, item] of Object.entries(value.values)) {
-        if (retiredBulletinFields.has(key)) continue
+        if (retiredConnectionFields.has(key)) continue
         if ((!keys.has(key) && !newsTokenName.test(key)) || (item !== null && typeof item !== 'string')) {
           throw new Error('Invalid storage')
         }

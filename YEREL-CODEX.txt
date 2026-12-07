@@ -1,0 +1,28 @@
+D:\MemoBot Hisse klasöründeki Memobot Hisse'nin günlük bülten kaynağını
+yalnızca Osmanlı Yatırım yap. Ekli Osmanli-Tek-Bulten.patch dosyası
+referans yama. Önce yerel kaynakta git apply --check ile uyumu denetle.
+Uyum varsa yamayı uygula. Yerel V1'in kaynakları farklıysa aşağıdaki
+değişiklikleri mevcut dosyalar ve başlatma düzenine uyarla.
+
+- Gmail bülten alıcısı ve varsa Windows kurulum ekranı yalnızca Osmanlı
+  göndericisini, konu filtresini ve isteğe bağlı PDF alan adını kullansın.
+  Eski İnfo ayar alanlarını okuyabiliyorsan bunları yok sayarak Gmail'in
+  diğer kayıtlı alanlarının açılmasını sağla.
+- Ana ekrandaki bülten kartlarında ve Ayarlar > Bağlantılar > Gmail
+  bölümünde yalnızca Osmanlı Yatırım görünsün.
+- Yeni kararlar için yalnızca karar anında alınmış, aynı günün Osmanlı
+  bülteninde seçili hisseyle ilişkili alıntıyı gerekçeye ekle. İnfo
+  girdilerini yok say ve iki bültenle alımı erteleyen eski kuralı kaldır.
+  Osmanlı görüşünü gerekçe olarak göster. Etiket teknik, temel ve
+  Haber/KAP kurallarına dayansın.
+- Arşivlenmiş kararın tarih, puan ve etiketi okunabilsin. Eski karar
+  ekranında İnfo alıntısını gösterme ve eski iki kurumlu gerekçeyi
+  kaynak adı geçmeden önceki model kuralı olarak göster.
+- Kapsam Memobot Hisse'nin Gmail bültenleriyle sınırlı. Yayınlanan
+  kaynak verileri, diğer bağlantılar ve portföy botu kendi mevcut
+  akışlarını kullanmaya devam etsin.
+
+Yerel Hisse botunu mevcut başlatma yöntemiyle yeniden derle ve başlat.
+Genel Bakış, Gmail alanları ve yeni karar gerekçesini test et. Karışık
+bir test girdisinde İnfo bülteninin karara ve arayüze girmediğini
+doğrula. Gmail uygulama parolasını kullanıcı arayüzden girecek.

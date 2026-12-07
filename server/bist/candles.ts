@@ -8,7 +8,7 @@ interface InputSeries {
   slots: Map<string, Slot>
 }
 
-const price = (value: unknown): value is number =>
+export const validCandlePrice = (value: unknown): value is number =>
   typeof value === 'number' && Number.isFinite(value) && value > 0 && value <= 1e9
 
 export function combineOhlcv(series: Pick<BistCandle, 'open' | 'high' | 'low' | 'close' | 'volume'>[]) {
@@ -44,11 +44,11 @@ export function validateStoredCandle(row: BistCandle, provider: string, symbol: 
       start < end && end <= sourceAt && sourceAt <= receivedAt && receivedAt <= asOf &&
       (!publishedAt || (sourceAt <= publishedAt && publishedAt <= receivedAt)) &&
       Number.isSafeInteger(row.delaySeconds) && row.delaySeconds === Math.floor((Date.parse(receivedAt) - Date.parse(sourceAt)) / 1000) &&
-      [row.open, row.high, row.low, row.close].every(price) && row.low <= Math.min(row.open, row.close) &&
+      [row.open, row.high, row.low, row.close].every(validCandlePrice) && row.low <= Math.min(row.open, row.close) &&
       row.high >= Math.max(row.open, row.close) && Number.isSafeInteger(row.volume) && row.volume >= 0 &&
       storedCandleQualities.has(row.quality) && !row.reasons.some((reason) =>
         malformedCandleReasons.includes(reason) || reason === 'CORPORATE_ACTION_UNADJUSTED') &&
-      (row.tickSize === undefined || price(row.tickSize)) &&
+      (row.tickSize === undefined || validCandlePrice(row.tickSize)) &&
       (row.aggressor === undefined || isTradeSide(row.aggressor, row.volume))
   } catch {
     return false
@@ -68,10 +68,10 @@ function fromPayload(
     throw new DataFailure('FUTURE_TIMESTAMP')
   }
   if (end !== slot.end || typeof closed !== 'boolean' ||
-    (publishedAt && publishedAt < sourceAt) || !price(open) || !price(high) || !price(low) || !price(close) ||
+    (publishedAt && publishedAt < sourceAt) || !validCandlePrice(open) || !validCandlePrice(high) || !validCandlePrice(low) || !validCandlePrice(close) ||
     high < Math.max(open, close) || low > Math.min(open, close) ||
     typeof volume !== 'number' || !Number.isSafeInteger(volume) || volume < 0 ||
-    (tickSize !== undefined && !price(tickSize)) ||
+    (tickSize !== undefined && !validCandlePrice(tickSize)) ||
     (aggressor !== undefined && !isTradeSide(aggressor, volume)) ||
     (adjustment !== 'RAW' && adjustment !== 'ADJUSTED' && adjustment !== 'UNKNOWN') ||
     typeof corporateActionsVerified !== 'boolean' ||

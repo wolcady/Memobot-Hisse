@@ -1,104 +1,365 @@
-import { CalendarClock, ListChecks } from 'lucide-react'
+import {
+  ArrowDownRight, ArrowRight, ArrowUpRight, CalendarClock, Clock3, Gauge, Layers, ListChecks, ShieldCheck, Target, TrendingDown, TrendingUp, Minus,
+} from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { bulletinMarketLabels } from '../../shared/bulletins'
 import { monitorRules } from '../../shared/monitor'
-import { BulletinMarketView, BulletinPanel } from '../components/BulletinPanel'
-import { EvaluationTable, ReportList, WatchCandidateTable } from '../components/MonitorReports'
-import { Badge, EmptyState, LoadingState, PageHeader, PanelHeading } from '../components/ui'
-import { dateText, decimal, shortTime, timeText } from '../data/format'
+import type { MonitorCandidate, MonitorEvaluation, MonitorView } from '../../shared/monitor'
+import { BulletinPanel } from '../components/BulletinPanel'
+import { EvaluationTable, ReportList } from '../components/MonitorReports'
+import { Badge, EmptyState, LoadingState, PanelHeading } from '../components/ui'
+import { change, dateText, decimal, number, shortTime, timeText } from '../data/format'
 import { monitorStatus } from '../data/monitor'
+import type { Tone } from '../data/types'
 import { useWorkspace } from '../workspace'
+
+const quoteValue = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 4 })
+
+function useNow(intervalMs: number) {
+  const [now, setNow] = useState(() => Date.now())
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), intervalMs)
+    return () => clearInterval(timer)
+  }, [intervalMs])
+  return now
+}
+
+function relative(at: string | null | undefined, now: number) {
+  if (!at) return '—'
+  const minutes = Math.round((Date.parse(at) - now) / 60_000)
+  const abs = Math.abs(minutes)
+  const text = abs < 1 ? 'şimdi' : abs < 60 ? abs + ' dk' : Math.floor(abs / 60) + ' sa ' + (abs % 60) + ' dk'
+  if (abs < 1) return text
+  return minutes > 0 ? text + ' sonra' : text + ' önce'
+}
+
+function Kpi({ icon: Icon, label, value, hint, tone = 'muted', meter }: {
+  icon: LucideIcon; label: string; value: string; hint?: string; tone?: Tone; meter?: number
+}) {
+  return (
+    <div className={`kpi tone-${tone}`}>
+      <div className="kpi-top"><span className="kpi-icon"><Icon size={15} strokeWidth={1.9} aria-hidden="true" /></span><span>{label}</span></div>
+      <strong className="kpi-value">{value}</strong>
+      {meter !== undefined && <span className="kpi-meter" aria-hidden="true"><span style={{ width: Math.max(0, Math.min(100, meter)) + '%' }} /></span>}
+      {hint && <small>{hint}</small>}
+    </div>
+  )
+}
+
+function ScoreRing({ value, label }: { value: number; label: string }) {
+  const radius = 26
+  const length = 2 * Math.PI * radius
+  const ratio = Math.max(0, Math.min(1, value / 100))
+  const tone = value >= monitorRules.combinedMin ? 'var(--green)' : value >= 50 ? 'var(--orange)' : 'var(--red)'
+  return (
+    <div className="score-ring" role="img" aria-label={label + ' ' + decimal(value) + ' / 100'}>
+      <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+        <circle cx="32" cy="32" r={radius} className="ring-track" />
+        <circle cx="32" cy="32" r={radius} className="ring-value" style={{ stroke: tone }}
+          strokeDasharray={`${length * ratio} ${length}`} transform="rotate(-90 32 32)" />
+      </svg>
+      <span><strong className="mono">{Math.round(value)}</strong><small>{label}</small></span>
+    </div>
+  )
+}
+
+function ScoreBar({ label, value, min }: { label: string; value: number | null; min: number }) {
+  const v = value ?? 0
+  return (
+    <div className={`score-bar ${value !== null && v >= min ? 'is-pass' : ''}`}>
+      <div><span>{label}</span><strong className="mono">{value === null ? '—' : decimal(Math.round(v * 10) / 10)}</strong></div>
+      <span className="score-track" aria-hidden="true">
+        <span className="score-fill" style={{ width: Math.max(0, Math.min(100, v)) + '%' }} />
+        <span className="score-threshold" style={{ left: min + '%' }} />
+      </span>
+    </div>
+  )
+}
+
+function LevelBar({ candidate }: { candidate: MonitorCandidate }) {
+  const low = Math.min(candidate.stop, candidate.price)
+  const high = Math.max(candidate.target, candidate.price)
+  const span = high - low || 1
+  const pos = (value: number) => ((value - low) / span) * 100
+  const risk = candidate.entry - candidate.stop
+  const reward = candidate.target - candidate.entry
+  const fromEntry = ((candidate.price - candidate.entry) / candidate.entry) * 100
+  return (
+    <div className="level-bar">
+      <div className="level-track" aria-hidden="true">
+        <span className="level-risk" style={{ left: pos(candidate.stop) + '%', width: pos(candidate.entry) - pos(candidate.stop) + '%' }} />
+        <span className="level-reward" style={{ left: pos(candidate.entry) + '%', width: pos(candidate.target) - pos(candidate.entry) + '%' }} />
+        <span className="level-tick entry" style={{ left: pos(candidate.entry) + '%' }} />
+        <span className="level-price" style={{ left: pos(candidate.price) + '%' }} title={'Kaynak fiyatı ' + number(candidate.price) + ' ₺'} />
+      </div>
+      <dl className="level-legend">
+        <div className="is-stop"><dt>Zarar kes</dt><dd className="mono">{number(candidate.stop)}</dd></div>
+        <div className="is-entry"><dt>Alım tetiği</dt><dd className="mono">{number(candidate.entry)}</dd></div>
+        <div className="is-target"><dt>Hedef</dt><dd className="mono">{number(candidate.target)}</dd></div>
+      </dl>
+      <p className="level-meta">
+        <span>Risk/Getiri <strong className="mono">1 : {risk > 0 ? decimal(Math.round((reward / risk) * 10) / 10) : '—'}</strong></span>
+        <span>Tetiğe göre <strong className={'mono ' + (fromEntry >= 0 ? 'positive' : 'negative')}>{change(fromEntry)}</strong></span>
+      </p>
+    </div>
+  )
+}
+
+import { ResearchStock } from './Research'
+import { ComparisonV2 } from '../components/ComparisonV2'
+function CandidateCard({ candidate }: { candidate: MonitorCandidate }) {
+  const [showAll, setShowAll] = useState(false)
+  const reasons = showAll ? candidate.reasons : candidate.reasons.slice(0, 4)
+  return (
+    <article className="candidate-card">
+      <header>
+        <div className="candidate-id">
+          <Link to={'/hisse/' + candidate.symbol} className="candidate-symbol">{candidate.symbol}<ArrowUpRight size={14} aria-hidden="true" /></Link>
+          <span>{candidate.name}</span>
+        </div>
+        <ScoreRing value={candidate.combinedScore} label="Birleşik" />
+      </header>
+      <div className="candidate-price">
+        <strong className="mono">{number(candidate.price)} <small>₺</small></strong>
+        <span>{shortTime(candidate.priceAt)} · kaynak fiyatı</span>
+      </div>
+      <div className="candidate-scores">
+        <ScoreBar label="Temel" value={candidate.fundamentalScore} min={monitorRules.fundamentalMin} />
+        <ScoreBar label="Teknik" value={candidate.technicalScore} min={monitorRules.technicalMin} />
+      </div>
+      {candidate.comparisonV2 && <ComparisonV2 comparison={candidate.comparisonV2} />}
+      <LevelBar candidate={candidate} />
+      <ResearchStock compact symbol={candidate.symbol} candidate={candidate} />
+      <div className="candidate-tags">
+        {candidate.sector && <Badge tone="muted">{candidate.sector}</Badge>}
+        {candidate.bulletin && <Badge tone={candidate.bulletin.points > 0 ? 'green' : candidate.bulletin.points < 0 ? 'red' : 'muted'}>
+          Osmanlı {candidate.bulletin.opinion} · {candidate.bulletin.points > 0 ? '+' : ''}{decimal(candidate.bulletin.points)}</Badge>}
+        <Badge tone="blue">Mali dönem {candidate.fundamentalQuarter}</Badge>
+      </div>
+      {candidate.reasons.length > 0 && (
+        <ul className="reason-chips" aria-label="Gerekçeler">
+          {reasons.map((reason, index) => <li key={index}>{reason}</li>)}
+          {candidate.reasons.length > 4 && <li><button type="button" className="chip-more" onClick={() => setShowAll(!showAll)}>
+            {showAll ? 'Daha az' : '+' + (candidate.reasons.length - 4) + ' gerekçe'}</button></li>}
+        </ul>
+      )}
+      <footer>
+        <span title={candidate.decision_id}>Yayın {shortTime(candidate.publishedAt)}</span>
+        <Link to={'/hisse/' + candidate.symbol} className="text-link">Hisse detayı <ArrowRight size={13} /></Link>
+      </footer>
+    </article>
+  )
+}
+
+function MarketMood({ view }: { view?: MonitorView }) {
+  const context = view?.marketContext
+  const market = context?.market
+  const tone: Tone = market?.direction === 'BUY' ? 'green' : market?.direction === 'SELL' ? 'red' : 'muted'
+  const Icon = market?.direction === 'BUY' ? TrendingUp : market?.direction === 'SELL' ? TrendingDown : Minus
+  return (
+    <section className="panel mood-panel">
+      <PanelHeading title="Piyasa görünümü" description="Osmanlı Yatırım günlük bülteni" />
+      <div className="mood-body">
+        {market ? <>
+          <div className={`mood-verdict tone-${tone}`}>
+            <span className="mood-icon"><Icon size={20} /></span>
+            <div><small>BIST 100 teknik yorum</small><strong>{bulletinMarketLabels[market.direction]}</strong></div>
+          </div>
+          <ul className="mood-reasons">{market.reasons.map((reason) => <li key={reason}>{reason}</li>)}</ul>
+        </> : <p className="muted-text">Bugünün doğrulanmış teknik yorumu bekleniyor.</p>}
+        {Boolean(context?.quotes.length) && (
+          <dl className="quote-grid">
+            {context?.quotes.map((quote) => (
+              <div key={quote.label}>
+                <dt>{quote.label}</dt>
+                <dd className="mono">{quoteValue.format(quote.value)}</dd>
+                <dd className={'mono quote-change ' + (quote.change > 0 ? 'positive' : quote.change < 0 ? 'negative' : '')}>
+                  {quote.change > 0 ? <ArrowUpRight size={12} /> : quote.change < 0 ? <ArrowDownRight size={12} /> : null}{change(quote.change)}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </div>
+    </section>
+  )
+}
+
+function SessionTimeline({ view, now }: { view?: MonitorView; now: number }) {
+  const session = view?.session
+  if (!session) return null
+  const steps = [
+    { at: session.preOpenAt, label: 'Açılış öncesi' },
+    { at: session.openAt, label: 'Sürekli işlem' },
+    { at: session.continuousEndAt, label: 'Kapanış seansı' },
+    { at: session.closeAt, label: 'Seans sonu' },
+  ]
+  const start = Date.parse(session.preOpenAt)
+  const end = Date.parse(session.closeAt)
+  const progress = Math.max(0, Math.min(100, ((now - start) / (end - start)) * 100))
+  return (
+    <section className="panel session-panel">
+      <PanelHeading title="Seans akışı" description={dateText(session.date) + (session.halfDay ? ' · Yarım seans' : '')}
+        actions={<CalendarClock size={16} className="muted-icon" aria-hidden="true" />} />
+      <div className="session-body">
+        <div className="session-track" aria-hidden="true"><span style={{ width: progress + '%' }} /></div>
+        <ol className="session-steps">
+          {steps.map((step) => (
+            <li key={step.label} className={Date.parse(step.at) <= now ? 'is-done' : ''}>
+              <strong className="mono">{timeText(step.at)}</strong><span>{step.label}</span>
+            </li>
+          ))}
+        </ol>
+        <p className="session-note">Tarama seans içinde {monitorRules.scanMinutes} dakikada bir çalışır. Fiyatlar
+          {view?.delayMinutes !== null && view?.delayMinutes !== undefined ? ' yaklaşık ' + view.delayMinutes + ' dk' : ''} gecikmelidir.</p>
+      </div>
+    </section>
+  )
+}
+
+function NearMisses({ evaluations }: { evaluations: MonitorEvaluation[] }) {
+  const rows = evaluations
+    .filter((row) => row.result !== 'MATCH' && row.combinedScore !== null)
+    .sort((a, b) => (b.combinedScore ?? 0) - (a.combinedScore ?? 0))
+    .slice(0, 8)
+  if (!rows.length) return null
+  return (
+    <section className="panel">
+      <PanelHeading title="Eşiğe en yakın hisseler" description={'Birleşik puan eşiği ' + monitorRules.combinedMin + '. Aday olmayan en yüksek puanlılar.'} />
+      <ol className="leaderboard">
+        {rows.map((row, index) => {
+          const fundamental = (row.fundamentalScore ?? 0) * monitorRules.fundamentalWeight
+          const technical = (row.technicalScore ?? 0) * monitorRules.technicalWeight
+          return (
+            <li key={row.symbol}>
+              <span className="rank mono">{index + 1}</span>
+              <Link to={'/hisse/' + row.symbol} className="leader-id"><strong>{row.symbol}</strong><span>{row.name}</span></Link>
+              <span className="stack-bar" aria-hidden="true">
+                <span className="stack-fundamental" style={{ width: fundamental + '%' }} />
+                <span className="stack-technical" style={{ width: technical + '%' }} />
+                <span className="stack-threshold" style={{ left: monitorRules.combinedMin + '%' }} />
+              </span>
+              <strong className="mono leader-score">{decimal(Math.round((row.combinedScore ?? 0) * 10) / 10)}</strong>
+            </li>
+          )
+        })}
+      </ol>
+      <p className="leader-legend"><span className="dot-fundamental" /> Temel katkı (%{monitorRules.fundamentalWeight * 100})
+        <span className="dot-technical" /> Teknik katkı (%{monitorRules.technicalWeight * 100})</p>
+    </section>
+  )
+}
 
 export function Overview() {
   const { monitor } = useWorkspace()
   const { view, unavailable } = monitor
+  const now = useNow(30_000)
   const status = view && monitorStatus[view.status]
   const coverage = view?.coverage
   const prepared = view?.preparedCoverage
-  const session = view?.session
   const changes = view?.reports.find((report) => report.entries.length > 0 || report.exits.length > 0)
+  const total = prepared?.total || view?.universe?.length || coverage?.total || 0
+  const currentCoverage = coverage?.total === total ? coverage : null
+  const passed = currentCoverage?.fundamentalPassed ?? prepared?.fundamentalPassed
 
   return (
-    <div className="page-stack monitor-page">
-      <PageHeader title="Otomatik BIST 100 Taraması" description={'Seans içinde ' + monitorRules.scanMinutes + ' dakikada bir teknik ve temel tarama.'}
-        actions={unavailable ? <Badge tone="red" dot>Yerel bağlantı kesildi</Badge> :
-          status ? <Badge tone={status.tone} dot>{status.label}</Badge> : undefined} />
-      <section className="panel fundamental-panel">
-        <PanelHeading title="BIST 100 Teknik Analiz Yorumu" description="Osmanlı Yatırım günlük bülteni" />
-        <div className="fundamental-body">
-          {view?.marketContext?.market ? <BulletinMarketView context={view.marketContext} /> :
-            <p>Bugünün doğrulanmış teknik yorumu bekleniyor.</p>}
+    <div className="page-stack monitor-page overview">
+      <header className="overview-hero">
+        <div>
+          <p className="eyebrow">BIST Tüm · Otomatik tarama</p>
+          <h1>Bugünün alım adayları</h1>
+          <p className="hero-sub">{status?.detail ?? 'Seans içinde ' + monitorRules.scanMinutes + ' dakikada bir teknik ve temel tarama.'}</p>
         </div>
-      </section>
-      <section className="panel fundamental-panel">
-        <PanelHeading title="Tarama durumu" description={session ? dateText(session.date) + (session.halfDay ? ' · Yarım seans' : ' · BIST seansı') : 'İstanbul saati'} />
-        <div className="fundamental-body">
-          {!view && !unavailable && <LoadingState text="Tarama durumu yükleniyor…" />}
-          {unavailable && <p className="notice tone-orange" role="status">Tarama durumuna ulaşılamadı.{view && ' Son alınan kayıtlar gösteriliyor.'}</p>}
-          {view && <>
-            <p>{status?.detail}</p>
-            <dl className="fundamental-scores">
-              <div><dt>Son tarama</dt><dd>{shortTime(view.lastScanAt ?? undefined)}</dd></div>
-              <div><dt>Sonraki tarama</dt><dd>{shortTime(view.nextScanAt ?? view.retryAt ?? undefined)}</dd></div>
-              <div><dt>Hisse kapsamı</dt><dd>{coverage ? coverage.evaluated + '/' + coverage.total : '—'}</dd></div>
-              <div><dt>Fiyat kaynağı</dt><dd>{view.source}{view.delayMinutes !== null && ' · ≈' + view.delayMinutes + ' dk gecikmeli'}</dd></div>
-              <div><dt>Mali tablolar</dt><dd>{view.fundamentalSource}</dd></div>
-            </dl>
-            {prepared && view.preparedThrough && <p>
-              {dateText(view.preparedThrough)} kapanışıyla hazırlık · {prepared.evaluated}/{prepared.total} hisse hazır ·
-              {' '}Temel puan {prepared.fundamentals}/{prepared.total} · Temeli geçenlerde teknik hazırlık {prepared.technical}/{prepared.fundamentalPassed}
-            </p>}
-            {coverage && <p>Temel puan {coverage.fundamentals}/{coverage.total} ·
-              {' '}Teknik değerlendirme {coverage.technical}/{coverage.fundamentalPassed ?? coverage.total}</p>}
-            {coverage && coverage.missing.length > 0 && <details className="fundamental-details">
-              <summary>Değerlendirme verisi eksik hisseler</summary><p>{coverage.missing.join(', ')}</p>
-            </details>}
-          </>}
+        <div className="hero-status">
+          {unavailable ? <Badge tone="red" dot>Yerel bağlantı kesildi</Badge> : status ? <Badge tone={status.tone} dot>{status.label}</Badge> : null}
+          {view && <span className="hero-next"><Clock3 size={14} aria-hidden="true" /> Sonraki tarama <strong>{relative(view.nextScanAt ?? view.retryAt, now)}</strong></span>}
         </div>
-      </section>
+      </header>
 
-      <section className="panel fundamental-panel">
-        <PanelHeading title={view?.status === 'CLOSED' ? 'Son seansın alım adayları' : 'Alım adayları'}
-          actions={view?.coverage ? <Badge tone="teal">{view.candidates.length} aday</Badge> : undefined} />
-        <div className="fundamental-body">
-          {changes && (
-            <div className="monitor-changes">
-              <div><strong>Son liste değişikliği</strong><time dateTime={changes.publishedAt}>{shortTime(changes.publishedAt)}</time></div>
-              {changes.entries.length > 0 && <div><strong>Girenler</strong><span>{changes.entries.map(({ symbol }) => symbol).join(', ')}</span></div>}
-              {changes.exits.length > 0 && <div><strong>Çıkanlar</strong><span>{changes.exits.map(({ symbol }) => symbol).join(', ')}</span></div>}
+      {unavailable && <p className="notice tone-orange" role="status">Tarama durumuna ulaşılamadı.{view && ' Son alınan kayıtlar gösteriliyor.'}</p>}
+      {!view && !unavailable && <section className="panel"><LoadingState text="Tarama durumu yükleniyor…" /></section>}
+
+      {view && <>
+        <div className="kpi-grid">
+          <Kpi icon={Target} label="Alım adayı" value={String(view.candidates.length)} tone="green"
+            hint={changes ? 'Son değişiklik ' + shortTime(changes.publishedAt) : 'Liste değişikliği yok'} />
+          <Kpi icon={Layers} label="Değerlendirilen" value={currentCoverage && total ? currentCoverage.evaluated + '/' + total : '—'} tone="blue"
+            meter={currentCoverage && total ? (currentCoverage.evaluated / total) * 100 : undefined} hint={view.source + ' fiyatları'} />
+          <Kpi icon={ShieldCheck} label="Temeli geçen" value={passed !== undefined && total ? passed + '/' + total : '—'} tone="purple"
+            meter={passed !== undefined && total ? (passed / total) * 100 : undefined} hint={'Mali tablolar: ' + view.fundamentalSource} />
+          <Kpi icon={Gauge} label="Teknik aşama" value={currentCoverage ? currentCoverage.technical + '/' + (currentCoverage.fundamentalPassed ?? total) : '—'} tone="teal"
+            meter={currentCoverage && (currentCoverage.fundamentalPassed ?? total) > 0 ?
+              (currentCoverage.technical / (currentCoverage.fundamentalPassed ?? total)) * 100 : undefined} hint="Temeli geçenler içinde" />
+          <Kpi icon={Clock3} label="Son tarama" value={view.lastScanAt ? timeText(view.lastScanAt) : '—'} tone="orange"
+            hint={view.lastScanAt ? relative(view.lastScanAt, now) : undefined} />
+        </div>
+
+        <div className="overview-grid">
+          <section className="panel candidates-panel">
+            <PanelHeading title={view.status === 'CLOSED' ? 'Son seansın alım adayları' : 'Alım adayları'}
+              description="Alım tetiği, zarar kes ve satım hedefi izleme seviyeleridir."
+              actions={<Badge tone="green">{view.candidates.length} aday</Badge>} />
+            {changes && (
+              <div className="change-strip">
+                <span className="change-time"><Clock3 size={13} aria-hidden="true" /> {shortTime(changes.publishedAt)}</span>
+                {changes.entries.length > 0 && <span className="change-in"><ArrowUpRight size={13} aria-hidden="true" /> Girenler
+                  {changes.entries.map(({ symbol }) => <Link key={symbol} to={'/hisse/' + symbol}>{symbol}</Link>)}</span>}
+                {changes.exits.length > 0 && <span className="change-out"><ArrowDownRight size={13} aria-hidden="true" /> Çıkanlar
+                  {changes.exits.map(({ symbol }) => <Link key={symbol} to={'/hisse/' + symbol}>{symbol}</Link>)}</span>}
+              </div>
+            )}
+            {view.candidates.length ? (
+              <div className="candidate-grid">{view.candidates.map((candidate) => <CandidateCard key={candidate.symbol} candidate={candidate} />)}</div>
+            ) : <EmptyState compact icon={ListChecks}
+              title={coverage?.evaluated ? 'Filtreleri geçen aday yok' : 'İlk değerlendirme bekleniyor'}
+              description={coverage?.evaluated ? 'Liste sonraki taramada yeniden değerlendirilecek.' : 'Değerlendirilebilen ilk hisseler tarama başlayınca görünür.'} />}
+          </section>
+          <div className="side-stack">
+            <MarketMood view={view} />
+            <SessionTimeline view={view} now={now} />
+          </div>
+        </div>
+
+        <div className="overview-grid">
+          <NearMisses evaluations={view.evaluations} />
+          <section className="panel fundamental-panel">
+            <PanelHeading title="Seans raporları" actions={<Link to="/bildirimler" className="text-link">Tüm raporlar <ArrowRight size={13} /></Link>} />
+            <div className="fundamental-body">
+              <ReportList reports={view.reports.slice(0, 4)} preview />
             </div>
-          )}
-          {view?.candidates.length ? <>
-            <p>Alım tetiği, zarar kes ve satım hedefi izleme seviyeleridir.</p>
-            <WatchCandidateTable candidates={view.candidates} />
-          </> : <EmptyState compact icon={ListChecks}
-            title={view?.coverage?.evaluated ? 'Filtreleri geçen aday yok' : 'İlk değerlendirme bekleniyor'}
-            description={view?.coverage?.evaluated ? 'Liste sonraki taramada yeniden değerlendirilecek.' : 'Değerlendirilebilen ilk hisseler tarama başlayınca görünür.'} />}
-          <details className="fundamental-details">
-            <summary>Puan ve liste ölçütleri</summary>
-            <p>Temel puan en az {monitorRules.fundamentalMin}, teknik puan en az {monitorRules.technicalMin} ve birleşik puan en az {monitorRules.combinedMin} olmalı.</p>
-            <p>Birleşik puanın %{monitorRules.fundamentalWeight * 100}’ı temel, %{monitorRules.technicalWeight * 100}’ı teknik puandan gelir. Aynı günün doğrulanmış Osmanlı bülteni görüşü birleşik puana en fazla 5 puan ekler veya çıkarır.</p>
-            <p>Tarama, pozitif kâr ve öz kaynak ile <Link to="/temel-stratejiler" className="text-link">Temel Stratejiler</Link> puanını değerlendirir. Temel filtreyi geçen hisseler teknik aşamaya girer.</p>
-            <p>Teknik puan EMA ve RSI koşullarını değerlendirir. Kapanmış günlük veya haftalık mumda en az bir <Link to="/teknik-stratejiler" className="text-link">Teknik Strateji</Link> alım koşulu 40 puan getirir ve adaylık için gereklidir.</p>
-            <p>Alım tetiği taramadaki fiyattır. Zarar kes bu seviyenin {decimal(monitorRules.atrStop)} ATR14 altında, satım hedefi ilk risk mesafesinin {monitorRules.targetR} katı yukarıdadır.</p>
-          </details>
-          {view && view.evaluations.length > 0 && <details className="fundamental-details">
-            <summary>Tüm hisse değerlendirmeleri ({view.evaluations.length})</summary>
-            <EvaluationTable evaluations={view.evaluations} />
-          </details>}
+          </section>
         </div>
-      </section>
 
-      <section className="panel fundamental-panel">
-        <PanelHeading title="Seans raporları" actions={<Link to="/bildirimler" className="text-link">Tüm raporlar</Link>} />
-        <div className="fundamental-body">
-          <p className="monitor-schedule">
-            <CalendarClock size={15} aria-hidden="true" />
-            {session ? <>Açılış öncesi {timeText(session.preOpenAt)} · Sürekli işlemler {timeText(session.openAt)}–{timeText(session.continuousEndAt)} · Seans sonu {timeText(session.closeAt)}</> :
-              <>Sürekli işlemlerden 20 dakika önce açılış öncesi raporu hazırlanır.</>}
-          </p>
-          <ReportList reports={view?.reports.slice(0, 4) ?? []} preview />
-        </div>
-      </section>
+        <section className="panel fundamental-panel">
+          <PanelHeading title="Puanlama ve tüm değerlendirmeler"
+            description={prepared && view.preparedThrough ? dateText(view.preparedThrough) + ' kapanışıyla hazırlık · ' + prepared.evaluated + '/' + prepared.total + ' hisse hazır' : undefined} />
+          <div className="fundamental-body">
+            <div className="rule-grid">
+              <div><small>Temel puan</small><strong className="mono">≥ {monitorRules.fundamentalMin}</strong><span>%{monitorRules.fundamentalWeight * 100} ağırlık</span></div>
+              <div><small>Teknik puan</small><strong className="mono">≥ {monitorRules.technicalMin}</strong><span>%{monitorRules.technicalWeight * 100} ağırlık</span></div>
+              <div><small>Birleşik puan</small><strong className="mono">≥ {monitorRules.combinedMin}</strong><span>Bülten ±5 puan</span></div>
+              <div><small>Zarar kes</small><strong className="mono">{decimal(monitorRules.atrStop)} ATR</strong><span>Tetiğin altında</span></div>
+              <div><small>Hedef</small><strong className="mono">{monitorRules.targetR}R</strong><span>Risk mesafesinin katı</span></div>
+            </div>
+            <details className="fundamental-details">
+              <summary>Ölçütlerin ayrıntısı</summary>
+              <p>Tarama, pozitif kâr ve öz kaynak ile <Link to="/temel-stratejiler" className="text-link">Temel Stratejiler</Link> puanını değerlendirir. Temel filtreyi geçen hisseler teknik aşamaya girer.</p>
+              <p>Teknik puan EMA ve RSI koşullarını değerlendirir. Kapanmış günlük veya haftalık mumda en az bir <Link to="/teknik-stratejiler" className="text-link">Teknik Strateji</Link> alım koşulu 40 puan getirir ve adaylık için gereklidir.</p>
+              <p>Alım tetiği taramadaki fiyattır. Zarar kes bu seviyenin {decimal(monitorRules.atrStop)} ATR14 altında, satım hedefi ilk risk mesafesinin {monitorRules.targetR} katı yukarıdadır. Puan ve güven, sistemin kayıtlı ölçütlere uyumunu gösterir; kâr etme olasılığı değildir.</p>
+            </details>
+            {coverage && coverage.missing.length > 0 && <details className="fundamental-details">
+              <summary>Değerlendirme verisi eksik hisseler ({coverage.missing.length})</summary><p>{coverage.missing.join(', ')}</p>
+            </details>}
+            {(view.universe?.length || view.evaluations.length) > 0 && <details className="fundamental-details">
+              <summary>Tüm hisse değerlendirmeleri ({view.universe?.length ?? view.evaluations.length})</summary>
+              <EvaluationTable universe={view.universe} evaluations={view.evaluations} />
+            </details>}
+          </div>
+        </section>
+      </>}
+
       <BulletinPanel />
     </div>
   )

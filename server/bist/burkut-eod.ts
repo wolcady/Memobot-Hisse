@@ -4,7 +4,7 @@ import type { EodMarket, EodMarketRow, EodPricesStatus } from '../../shared/eod-
 import { uiRequest } from '../ui-request.ts'
 import { bist100PilotDate, bist100PilotSymbols } from '../../shared/bist100.ts'
 import { localDay, shiftDay } from './calendar.ts'
-import { validEodPrice } from './eod-prices.ts'
+import { validCandlePrice } from './candles.ts'
 import { object, readProviderJson, retryAfter, validSymbol } from './provider.ts'
 
 const snapshotUrl = 'https://api.burkutportfoy.com/api/public/v1/stocks/eod?assetClass=STOCK'
@@ -40,7 +40,7 @@ function readSnapshot(payload: unknown, today: string): EodMarket {
     seen.add(symbol)
     if (raw.finalized === false || (raw.date !== undefined && raw.date !== date) ||
       (raw.tradeDate !== undefined && raw.tradeDate !== date) ||
-      !validEodPrice(open) || !validEodPrice(high) || !validEodPrice(low) || !validEodPrice(close) ||
+      !validCandlePrice(open) || !validCandlePrice(high) || !validCandlePrice(low) || !validCandlePrice(close) ||
       high < Math.max(open, close) || low > Math.min(open, close)) continue
     prices.set(symbol, {
       symbol, open, high, low, close,

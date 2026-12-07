@@ -11,6 +11,7 @@ import { dateText, decimal, integer, shortTime } from '../data/format'
 import type { Tone } from '../data/types'
 
 const ruleStatus: Record<FundamentalRuleStatus, { label: string; tone: Tone }> = {
+  INVALID: { label: 'Geçersiz', tone: 'orange' },
   PASS: { label: 'Geçti', tone: 'teal' },
   FAIL: { label: 'Geçemedi', tone: 'muted' },
   MISSING: { label: 'Veri eksik', tone: 'orange' },
@@ -19,7 +20,7 @@ const ruleStatus: Record<FundamentalRuleStatus, { label: string; tone: Tone }> =
 
 const statusText: Partial<Record<FundamentalStrategiesView['status'], string>> = {
   NO_DATA: 'Bu hisse için dönem mali tablosu alınamadı.',
-  INVALID_SYMBOL: 'Hisse güncel BIST 100 listesinde bulunamadı.',
+  INVALID_SYMBOL: 'Hisse güncel BIST Tüm listesinde bulunamadı.',
   SOURCE_UNAVAILABLE: 'Mali veri kaynağına ulaşılamadı.',
   SOURCE_REQUIRED: 'Borsapy ortamı kurulunca mali tablolar yüklenebilir.',
   RATE_LIMITED: 'Kaynağın sorgu sınırına ulaşıldı. Birkaç dakika sonra yeniden deneyebilirsin.',
@@ -98,14 +99,14 @@ export function FundamentalStrategies() {
 
   return (
     <div className="page-stack">
-      <PageHeader title="Temel Stratejiler" description="BIST 100 hisselerinin mali filtreleri ve teknik aşamaya geçiş koşulları."
+      <PageHeader title="Temel Stratejiler" description="BIST Tüm hisselerinin mali filtreleri ve teknik aşamaya geçiş koşulları."
         actions={<Link className="button secondary" to="/">Otomatik tarama</Link>} />
       <section className="panel fundamental-panel">
         <PanelHeading title="Temel değerlendirme" actions={<Badge tone="teal">İş Yatırım · Mali tablolar</Badge>} />
         <div className="fundamental-body">
           <Field label="Hisse">
             <Select value={selected} options={[
-              { value: '', label: symbols.length ? 'Hisse seç' : 'BIST 100 listesi yükleniyor' },
+              { value: '', label: symbols.length ? 'Hisse seç' : 'BIST Tüm listesi yükleniyor' },
               ...symbols.map(({ symbol, name }) => ({ value: symbol, label: symbol + ' · ' + name })),
             ]} onChange={symbol => setParams(symbol ? { symbol } : {})} disabled={!symbols.length} />
           </Field>

@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import type { Bar } from '../strategy/data.ts'
+import { sessionPulse, usMarketPulse, usSectorProxy } from './market-pulse.ts'
+
+const first = '2026-12-04T14:45:00.000Z'
+const second = '2026-12-04T15:00:00.000Z'
+const bar: Bar = { start: '2026-12-04T14:30:00.000Z', end: first, sourceAt: first, receivedAt: first,
+  delaySeconds: 0, open: 100, close: 101, low: 99, high: 102, volume: 200, session: '2026-12-04', sessionSize: 26, sessionIndex: 0 }
+const following = { ...bar, start: first, end: second, sourceAt: second, receivedAt: second, open: 101, close: 102, sessionIndex: 1 }
+
+test('sector breadth excludes partial or stale sessions', () => {
+  const market = usMarketPulse(new Map([['XLK', [bar, following]], ['XLB', [following]], ['IWM', [bar]]]), second)
+  assert.equal(market.rising, 1)
+  assert.equal(market.missing, 10)
+  assert.equal(market.smallCapsPercent, null)
+  assert.equal(market.sectors.find(row => row.symbol === 'XLB')?.changePercent, null)
+  assert.equal(sessionPulse([bar, following], second).dollarVolume, 40_600)
+  assert.equal(usSectorProxy('3674'), 'XLK')
+  assert.equal(usSectorProxy('9999'), undefined)
+})

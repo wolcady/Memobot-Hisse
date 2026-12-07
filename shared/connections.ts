@@ -1,5 +1,4 @@
 export const connectionsPath = '/api/settings/connections'
-export const defaultMatriksPort = 18890
 export interface ConnectionField {
   key: string
   label: string
@@ -18,10 +17,6 @@ export const connectionGroups = {
     title: 'Bürküt · Günlük ve haftalık', description: 'Günlük BIST kapanışları ve BIST 100 haftalık mumları.',
     fields: [{ key: 'BIST_BURKUT_API_KEY', label: 'Bürküt API anahtarı', kind: 'secret' }],
   },
-  datacedar: {
-    title: 'DataCedar · BIST 100 gün içi', description: 'BIST 100 için 15 dakika, 30 dakika, 1 saat ve 4 saatlik mumlar.',
-    fields: [{ key: 'BIST_DATACEDAR_API_KEY', label: 'DataCedar API anahtarı', kind: 'secret' }],
-  },
   telegram: {
     title: 'Telegram', description: 'BotFather anahtarını ve bildirimin hedef sohbetini tanımla.',
     fields: [
@@ -29,8 +24,29 @@ export const connectionGroups = {
       { key: 'TELEGRAM_CHAT_ID', label: 'Sohbet kimliği', placeholder: '123456789 veya @kanaladi' },
     ],
   },
+  alpacaPaper: {
+    title: 'Alpaca PAPER',
+    description: 'ABD varlık listesi ve PAPER hesabı için deneme hesabının anahtarlarını gir.',
+    fields: [
+      { key: 'ALPACA_PAPER_KEY_ID', label: 'PAPER API anahtarı', kind: 'secret' },
+      { key: 'ALPACA_PAPER_SECRET_KEY', label: 'PAPER gizli anahtarı', kind: 'secret' },
+    ],
+  },
+  secEdgar: {
+    title: 'SEC EDGAR',
+    description: 'Ücretsiz ABD finansallarına erişimde kullanılacak istek iletişim adresi.',
+    fields: [{ key: 'US_SEC_CONTACT_EMAIL', label: 'SEC iletişim e-postası', placeholder: 'ornek@firma.com' }],
+  },
+  tradingAgents: {
+    title: 'TradingAgents · ABD araştırması',
+    description: 'İsteğe bağlı temel analiz için OpenAI API anahtarı ve model kimliği. Araştırma isteği API ücreti doğurabilir.',
+    fields: [
+      { key: 'US_RESEARCH_OPENAI_API_KEY', label: 'OpenAI API anahtarı', kind: 'secret' },
+      { key: 'US_RESEARCH_OPENAI_MODEL', label: 'OpenAI model kimliği' },
+    ],
+  },
   gmail: {
-    title: 'Gmail bültenleri', description: 'Osmanlı Yatırım bültenlerinin geldiği posta kutusunu bağla.',
+    title: 'Gmail · Osmanlı, KAP ve kapanış raporu', description: 'Osmanlı bülteni ve BorsaDirekt KAP değerlendirmesi bu posta kutusundan gelir. Kapanış raporu aynı Gmail adresine iki ekle gönderilir.',
     fields: [
       { key: 'BIST_BULLETIN_IMAP_USER', label: 'Gmail adresi', placeholder: 'ornek@gmail.com' },
       { key: 'BIST_BULLETIN_IMAP_PASSWORD', label: 'Gmail uygulama parolası', kind: 'secret' },
@@ -41,10 +57,6 @@ export const connectionGroups = {
       { key: 'BIST_BULLETIN_OSMANLI_SUBJECT', label: 'Osmanlı konu filtresi', placeholder: 'İsteğe bağlı' },
       { key: 'BIST_BULLETIN_OSMANLI_PDF_HOST', label: 'Osmanlı PDF alan adı', placeholder: 'Bağlantılı PDF için isteğe bağlı' },
     ],
-  },
-  eodhd: {
-    title: 'Günlük fiyatlar', description: 'Piyasa Fiyatları ekranındaki EODHD günlük veri erişimini ayarla.',
-    fields: [{ key: 'BIST_EODHD_API_KEY', label: 'EODHD API anahtarı', kind: 'secret' }],
   },
   postgres: {
     title: 'PostgreSQL', description: 'Ajan kayıtlarını ve karar arşivini saklayacak veritabanını bağla.',
@@ -81,10 +93,6 @@ export const connectionGroups = {
       { key: 'BIST_BACKTEST_ADJUSTMENT_METHOD', label: 'Düzeltme yöntemi' },
     ],
   },
-  matriks: {
-    title: 'Matriks IQ', description: 'Aynı bilgisayarda Matriks IQ ve Dışarıdan Emir Kabulü API erişimi açık olmalı. Test, terminaldeki hesap listesinden deneme oturumunu doğrular.',
-    fields: [{ key: 'MATRIKS_IQ_PORT', label: 'Yerel API bağlantı noktası', kind: 'number', placeholder: String(defaultMatriksPort) }],
-  },
 } satisfies Record<string, ConnectionGroup>
 
 export type ConnectionId = keyof typeof connectionGroups
@@ -105,18 +113,10 @@ export function validConnectionId(id: unknown): id is ConnectionId {
   return typeof id === 'string' && Object.hasOwn(connectionGroups, id)
 }
 
-export interface ConnectionTest {
-  ok: boolean
-  message: string
-  checkedAt: string
-  retryAt?: string
-}
-
 export interface ConnectionSummary {
   values: Record<string, string>
   secrets: string[]
   configured: boolean
-  test?: ConnectionTest
 }
 
 export interface ConnectionSettingsView {

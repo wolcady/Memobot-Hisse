@@ -1,7 +1,101 @@
+# ==========================================
+# MEMOBOT HISSE - GITIGNORE
+# ==========================================
+
+# API anahtarlari ve hassas bilgiler
 .env
 .env.*
+!.env.example
+!.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+secrets/
+credentials/
+.netrc
+
+# Node.js bagimliliklari
 node_modules/
-dist/
-runtime/
-*.sqlite*
+.npm/
+.pnpm-store/
+.yarn/cache/
+
+# Derleme ve gecici ciktilar
+/dist/
+/build/
+/coverage/
+.vite/
+.cache/
+*.tsbuildinfo
+
+# Bot calisma zamani verileri
+/runtime/
+logs/
 *.log
+*.pid
+*.lock.tmp
+
+# Yerel veritabanlari
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.duckdb
+*.duckdb.wal
+
+# Python bagimliliklari ve sanal ortamlar
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.python-version.local
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.ipynb_checkpoints/
+
+# Yedekler
+/arayuz-yedek/
+/guncelleme-oncesi-yedek-*/
+backup/
+backups/
+*.bak
+*.backup
+*.old
+
+# Eski yama dosyalari
+/Osmanli-Tek-Bulten.patch
+
+# Gecici dosyalar
+tmp/
+temp/
+*.tmp
+*.temp
+*.swp
+*.swo
+
+# IDE ve yerel gelistirme ayarlari
+.vscode/
+.idea/
+.history/
+.claude/settings.local.json
+
+# Isletim sistemi dosyalari
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Paket yoneticisi hata kayitlari
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*

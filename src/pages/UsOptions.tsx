@@ -1,0 +1,254 @@
+import { useEffect, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
+import type { UsOptionChain, UsOptionDecision, UsOptionFeed, UsOptionRecommendation, UsOptionSettings, UsOptionView } from '../../shared/us-market'
+import { CandleChart } from '../components/Charts'
+import { Badge, Field, PageHeader, PanelHeading } from '../components/ui'
+import { usMarketRequest } from '../data/us-market'
+
+const time = new Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul', dateStyle: 'short', timeStyle: 'medium' })
+const currency = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'USD' })
+const decimal = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 3 })
+const money = (value: number | null) => value === null ? '—' : currency.format(value)
+const short = new Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
+const optionsLabels: Record<UsOptionRecommendation['status'], string> = {
+  OPEN: 'Sanal açık', TARGET: 'Kâr al', STOP: 'Zarar kes', INVALIDATED: 'Dayanak bozuldu', EXPIRED_UNMEASURED: 'Vade doldu · ölçüm yok',
+}
+const numericSettings = [
+  ['minDays', 'Asgari vade (gün)', 3, 60], ['maxDays', 'Azami vade (gün)', 3, 90],
+  ['maxSpreadPercent', 'Azami spread (%)', 1, 30], ['stopPercent', 'Prim zarar kes (%)', 5, 80], ['targetPercent', 'Prim kâr al (%)', 10, 200],
+] as const
+const pageSize = 40
+
+export function UsOptions() {
+  const [params] = useSearchParams()
+  const [symbol, setSymbol] = useState(params.get('sembol') ?? '')
+  const [expiration, setExpiration] = useState('')
+  const [feed, setFeed] = useState<UsOptionFeed>('indicative')
+  const [side, setSide] = useState<'ALL' | 'CALL' | 'PUT'>('ALL')
+  const [page, setPage] = useState(0)
+  const [chain, setChain] = useState<UsOptionChain>()
+  const [view, setView] = useState<UsOptionView>()
+  const [settings, setSettings] = useState<UsOptionSettings>()
+  const [decision, setDecision] = useState<UsOptionDecision>()
+  const [selected, setSelected] = useState<string>()
+  const [busy, setBusy] = useState(false)
+  const [message, setMessage] = useState('')
+  const rows = chain?.contracts.filter(contract => side === 'ALL' || contract.side === side) ?? []
+  const tracking = Boolean(view?.records.some(item => item.status === 'OPEN'))
+  const selectedRecord = view?.records.find(item => item.id === selected)
+  const archivedDecision = decision?.recommendation?.id ? view?.records.find(item => item.id === decision.recommendation?.id) : undefined
+  const recommendation = selectedRecord ?? archivedDecision ?? decision?.recommendation
+  const directional = view?.records.filter(item => item.directionCorrect !== null) ?? []
+
+  useEffect(() => {
+    let active = true
+    void usMarketRequest<UsOptionView>(undefined, undefined, 'options').then(item => {
+      if (active) { setView(item); setSettings(item.settings); setFeed(item.settings.feed) }
+    }).catch((error: Error) => { if (active) setMessage(error.message) })
+    return () => { active = false }
+  }, [])
+
+  useEffect(() => {
+    if (!tracking && !view?.settings.automatic) return
+    let active = true
+    let timer: ReturnType<typeof setTimeout>
+    async function poll() {
+      try {
+        const result = await usMarketRequest<UsOptionView>(undefined, undefined, 'options')
+        if (active) setView(result)
+      } catch { /* Keep the most recent archived view. */ }
+      if (active) timer = setTimeout(() => void poll(), 30_000)
+    }
+    timer = setTimeout(() => void poll(), 30_000)
+    return () => { active = false; clearTimeout(timer) }
+  }, [tracking, view?.settings.automatic])
+
+  async function load() {
+    setBusy(true)
+    setChain(undefined)
+    setMessage('')
+    setPage(0)
+    try {
+      setChain(await usMarketRequest<UsOptionChain>('optionChain', { symbol: symbol.trim().toUpperCase(), expiration, feed }))
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : 'Opsiyon zinciri alınamadı.')
+    } finally { setBusy(false) }
+  }
+  async function suggest() {
+    setBusy(true)
+    setMessage('')
+    setSelected(undefined)
+    setDecision(undefined)
+    try {
+      setDecision(await usMarketRequest<UsOptionDecision>('optionRecommend', { symbol: symbol.trim().toUpperCase(), expiration: expiration || undefined, feed }))
+      setView(await usMarketRequest<UsOptionView>(undefined, undefined, 'options'))
+    } catch (error) { setMessage(error instanceof Error ? error.message : 'Opsiyon önerisi hazırlanamadı.') }
+    finally { setBusy(false) }
+  }
+  async function update(action: 'optionSettings' | 'optionFollow') {
+    setBusy(true)
+    setMessage('')
+    try {
+      const result = await usMarketRequest<UsOptionView>(action, action === 'optionSettings' ? { settings } : undefined, 'options')
+      setView(result)
+      if (action === 'optionSettings') {
+        setSettings(result.settings)
+        setMessage('Opsiyon tercihleri kaydedildi.')
+      }
+    } catch (error) { setMessage(error instanceof Error ? error.message : 'Opsiyon ayarları güncellenemedi.') }
+    finally { setBusy(false) }
+  }
+
+  return <div className="page-stack">
+    <PageHeader title="ABD Opsiyonları" actions={<>
+      <Link className="button secondary" to="/abd-piyasasi">ABD Piyasası</Link>
+      <Link className="button secondary" to="/abd-bildirimler">Telegram</Link>
+    </>} />
+    <section className="panel">
+      <PanelHeading title="Opsiyon zinciri" />
+      <div className="settings-body">
+        <form onSubmit={event => { event.preventDefault(); if (!busy) void load() }}>
+          <div className="settings-fields">
+            <Field label="Dayanak sembol"><input required value={symbol} maxLength={20} disabled={busy} onChange={event => setSymbol(event.target.value.toUpperCase())} /></Field>
+            <Field label="Vade" hint="Boş bırakırsan öneri profildeki vade aralığını kullanır.">
+              <input type="date" value={expiration} disabled={busy} onChange={event => setExpiration(event.target.value)} />
+            </Field>
+            <Field label="Fiyat akışı"><select value={feed} disabled={busy} onChange={event => setFeed(event.target.value === 'opra' ? 'opra' : 'indicative')}>
+              <option value="indicative">Gösterge verisi</option>
+              <option value="opra">OPRA</option>
+            </select></Field>
+          </div>
+          <div className="settings-connection-actions">
+            <button className="button secondary small" type="submit" disabled={busy || !symbol.trim() || !expiration}>Zinciri getir</button>
+            <button className="button primary small" type="button" disabled={busy || !symbol.trim()} onClick={() => void suggest()}>Öneri oluştur</button>
+          </div>
+        </form>
+        <p role="status">{busy ? 'Zincir yükleniyor…' : message}</p>
+      </div>
+    </section>
+    {decision && !recommendation && <section className="panel">
+      <PanelHeading title="BEKLE" description={decision.reason} />
+    </section>}
+    {recommendation && <OptionCard record={recommendation} />}
+    <section className="panel">
+      <PanelHeading title="Öneri ve sanal takip ayarları" />
+      <form className="settings-body" onSubmit={event => { event.preventDefault(); void update('optionSettings') }}>
+        {settings && <>
+          <div className="settings-fields">
+            <Field label="Otomatik öneri fiyat akışı"><select value={settings.feed} disabled={busy}
+              onChange={event => setSettings({ ...settings, feed: event.target.value === 'opra' ? 'opra' : 'indicative' })}>
+              <option value="indicative">Gösterge</option><option value="opra">OPRA</option>
+            </select></Field>
+            {numericSettings.map(([key, label, min, max]) => <Field key={key} label={label}>
+              <input type="number" min={min} max={max} required value={settings[key] || ''} disabled={busy}
+                onChange={event => setSettings({ ...settings, [key]: Number(event.target.value) })} />
+            </Field>)}
+          </div>
+          <p><label><input type="checkbox" checked={settings.automatic} disabled={busy}
+            onChange={event => setSettings({ ...settings, automatic: event.target.checked })} /> Otomatik teknik taramada opsiyon önerisi oluştur</label></p>
+          <button className="button secondary small" type="submit" disabled={busy}>Ayarları kaydet</button>
+        </>}
+      </form>
+    </section>
+    <section className="panel">
+      <PanelHeading title="Sanal takip arşivi" actions={<button type="button" className="button secondary small" disabled={busy || !tracking}
+        onClick={() => void update('optionFollow')}>Kotasyonları yenile</button>} />
+      <div className="settings-body">
+        {view && <p>Model {view.model.version} · {view.model.completed} ölçülmüş sözleşme · {view.model.holdout} ileri değerlendirme ·
+          {' '}{view.model.active ? 'Öğrenilmiş katkı etkin' : 'Başlangıç kuralları'}</p>}
+        {view && view.model.baselineBrier !== null && view.model.modelBrier !== null &&
+          <p>Olasılık hatası (Brier) · Temel {decimal.format(view.model.baselineBrier)} · Öğrenilmiş {decimal.format(view.model.modelBrier)}</p>}
+        <p>Son 60 kayıtta dayanak yönü ölçülebilen {directional.length} örnek · Doğru yön {directional.filter(item => item.directionCorrect).length}</p>
+        {view?.error && <p role="status">{view.error}</p>}
+        {view?.records.length ? <div className="fundamental-table-wrap"><table className="fundamental-table">
+          <thead><tr><th scope="col">Dayanak ve sözleşme</th><th scope="col">Vade</th><th scope="col">Sanal sonuç</th>
+            <th scope="col">Dayanak yönü</th><th scope="col">Detay</th></tr></thead>
+          <tbody>{view.records.map(record => <tr key={record.id}>
+            <td>{record.symbol} · {record.contract.side}<span>{record.contract.symbol}</span></td><td>{record.contract.expiration}</td>
+            <td>{optionsLabels[record.status]}{record.returnPercent !== null && <span>{decimal.format(record.returnPercent)}%</span>}</td>
+            <td>{record.directionCorrect === null ? '—' : record.directionCorrect ? 'Doğru' : 'Yanlış'}</td>
+            <td><button className="button secondary small" type="button" onClick={() => setSelected(record.id)}>Kartı aç</button></td>
+          </tr>)}</tbody>
+        </table></div> : <p>Sanal takip kaydı bekleniyor.</p>}
+      </div>
+    </section>
+    {chain && <section className="panel">
+      <PanelHeading title={chain.underlying + ' · ' + chain.expiration}
+        description={(chain.feed === 'opra' ? 'OPRA' : 'Gösterge kotasyonu') + ' · ' + time.format(new Date(chain.observedAt))} />
+      <div className="settings-body">
+        <label>Sözleşme yönü <select value={side} onChange={event => {
+          const value = event.target.value
+          setSide(value === 'CALL' || value === 'PUT' ? value : 'ALL')
+          setPage(0)
+        }}><option value="ALL">Tümü</option><option>CALL</option><option>PUT</option></select></label>
+        {chain.truncated && <p>Bu vadenin zinciri sorgu sınırına ulaştı.</p>}
+        {rows.length ? <>
+          <div className="fundamental-table-wrap"><table className="fundamental-table">
+            <thead><tr><th scope="col">Sözleşme</th><th scope="col">Yön</th><th scope="col">Kullanım fiyatı</th>
+              <th scope="col">Alış</th><th scope="col">Satış</th><th scope="col">Delta</th><th scope="col">Kotasyon zamanı</th></tr></thead>
+            <tbody>{rows.slice(page * pageSize, (page + 1) * pageSize).map(row => <tr key={row.symbol}>
+              <td>{row.symbol}</td><td>{row.side}</td><td>{money(row.strike)}</td><td>{money(row.bid)}</td><td>{money(row.ask)}</td>
+              <td>{row.delta === null ? '—' : decimal.format(row.delta)}</td><td>{row.quoteAt ? time.format(new Date(row.quoteAt)) : '—'}</td>
+            </tr>)}</tbody>
+          </table></div>
+          <div className="settings-connection-actions">
+            <button type="button" className="button secondary small" disabled={page === 0} onClick={() => setPage(page - 1)}>Önceki</button>
+            <span>{page * pageSize + 1}–{Math.min(rows.length, (page + 1) * pageSize)} / {rows.length}</span>
+            <button type="button" className="button secondary small" disabled={(page + 1) * pageSize >= rows.length}
+              onClick={() => setPage(page + 1)}>Sonraki</button>
+          </div>
+        </> : <p>Bu vade ve filtre için sözleşme bulunamadı.</p>}
+      </div>
+    </section>}
+  </div>
+}
+
+function OptionCard({ record }: { record: UsOptionRecommendation }) {
+  const labels = [
+    { label: '52H Tepe', value: record.high52 }, { label: '52H Dip', value: record.low52 },
+    { label: 'Destek', value: record.support }, { label: 'Direnç', value: record.resistance },
+    { label: 'Bozulma', value: record.invalidation },
+  ].flatMap(item => item.value === null ? [] : [{ label: item.label, value: item.value }])
+  return <section className="panel">
+    <PanelHeading title={record.symbol + ' · ' + record.contract.side + ' · ' + record.contract.expiration}
+      description={record.contract.symbol + ' · ' + (record.optionFeed === 'opra' ? 'OPRA' : 'Gösterge') + ' · ' + time.format(new Date(record.at))}
+      actions={<Badge tone="teal">{optionsLabels[record.status]}</Badge>} />
+    <div className="settings-body">
+      <p>{record.strategy} · {record.strategyVersion} · {record.reason}</p>
+      <dl>
+        <dt>Kullanım fiyatı ve delta</dt><dd>{money(record.contract.strike)} / {record.contract.delta === null ? '—' : decimal.format(record.contract.delta)}</dd>
+        <dt>Alış / satış ve spread</dt><dd>{money(record.contract.bid)} / {money(record.contract.ask)} · {decimal.format(record.spreadPercent)}%</dd>
+        <dt>Prim giriş / zarar kes / kâr al</dt><dd>{money(record.entry)} / {money(record.stop)} / {money(record.target)}</dd>
+        <dt>Dayanak tepe / dip · 52 hafta</dt><dd>{money(record.high52)} / {money(record.low52)}</dd>
+        <dt>Dayanak destek / direnç / bozulma</dt><dd>{money(record.support)} / {money(record.resistance)} / {money(record.invalidation)}</dd>
+        <dt>Sözleşme istatistiği</dt><dd>{record.cohortSample < 8 || record.observedWinPercent === null || record.observedMeanReturn === null
+          ? 'Örnek yetersiz · n=' + record.cohortSample : 'n=' + record.cohortSample + ' · başarı ' +
+          decimal.format(record.observedWinPercent) + '% · ort. ' + decimal.format(record.observedMeanReturn) + '%'}</dd>
+      </dl>
+      {!!record.chart.length && <CandleChart candles={record.chart} indicators={[]} price={record.underlyingPrice} levels={labels}
+        label={record.symbol + ' · dayanak hisse'} formatTime={at => short.format(new Date(at))} />}
+      {record.history.length >= 4 && <PremiumChart history={record.history} />}
+    </div>
+  </section>
+}
+
+function PremiumChart({ history }: { history: UsOptionRecommendation['history'] }) {
+  const times = history.map(row => Date.parse(row.at))
+  const low = Math.min(...history.map(row => row.bid))
+  const high = Math.max(...history.map(row => row.ask))
+  const y = (value: number) => 160 - (value - low) / Math.max(high - low, 0.01) * 135
+  const x = (index: number) => 40 + (times[index] - times[0]) / Math.max(times.at(-1)! - times[0], 1) * 735
+  return <figure>
+    <figcaption>Opsiyon primi · Alış ve satış kotasyonları (USD)</figcaption>
+    <svg width="100%" viewBox="0 0 840 190" role="img" aria-label="Opsiyon primi alış ve satış grafiği">
+      {[low, (high + low) / 2, high].map((value, index) => <g key={index}>
+        <line className="chart-grid" x1="35" x2="780" y1={y(value)} y2={y(value)} />
+        <text className="axis-label" x="790" y={y(value)}>{decimal.format(value)}</text>
+      </g>)}
+      <polyline fill="none" stroke="#43dbb2" strokeWidth="2" points={history.map((row, index) => x(index) + ',' + y(row.bid)).join(' ')} />
+      <polyline fill="none" stroke="#71baff" strokeWidth="2" points={history.map((row, index) => x(index) + ',' + y(row.ask)).join(' ')} />
+      <text className="axis-label" x="40" y="182">{short.format(new Date(times[0]))}</text>
+      <text className="axis-label" x="775" y="182" textAnchor="end">{short.format(new Date(times.at(-1)!))}</text>
+    </svg>
+  </figure>
+}

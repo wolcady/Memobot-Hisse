@@ -12,6 +12,7 @@ import type { FundamentalSnapshot, MonitorSource, ScanSymbol } from './source.ts
 export type FundamentalScore = FundamentalStrategyReport & { value: number; periodEnd: string }
 
 const minCoverage = 0.8
+const optional = new Set<string>(fundamentalStrategyRules.filter(rule => 'optional' in rule).map(rule => rule.id))
 const maxAge = 190 * 86_400_000
 const finite = (value: number | null | undefined): value is number => typeof value === 'number' && Number.isFinite(value)
 const periodDate = (value: string) => {
@@ -47,13 +48,16 @@ export function fundamentalReport(
     if ((id === 'roe' || id === 'netDebtToEquity') && nonpositiveEquity) {
       return { ...common, value: null, status: 'FAIL', note: 'Oranın puanlanması için öz kaynak pozitif olmalı.' }
     }
-    if (value === null) return { ...common, status: 'MISSING' }
+    if (value === null) return { ...common, status: data != null || snapshot.invalidMetrics?.includes(id) ? 'INVALID' : 'MISSING' }
     const pass = comparison === 'GT' ? value > threshold : comparison === 'LTE' ? value <= threshold : value >= threshold
-    return { ...common, status: pass ? 'PASS' : 'FAIL' }
+    return { ...common, status: pass ? 'PASS' : 'FAIL', credit: ruleCredit(rule, finance, value, pass) }
   })
-  const applicableWeight = rules.reduce((sum, rule) => sum + (rule.status === 'NOT_APPLICABLE' ? 0 : rule.weight), 0)
+  // Büyüme ve istikrar ölçütleri isteğe bağlıdır: verisi yoksa puanı düşürmez, paydadan çıkarılır.
+  const applicableWeight = rules.reduce((sum, rule) => sum + (rule.status === 'NOT_APPLICABLE' ||
+    ((rule.status === 'MISSING' || rule.status === 'INVALID') && optional.has(rule.id)) ? 0 : rule.weight), 0)
   const availableWeight = rules.reduce((sum, rule) => sum + (rule.status === 'PASS' || rule.status === 'FAIL' ? rule.weight : 0), 0)
   const passed = rules.filter(rule => rule.status === 'PASS')
+  const earned = rules.reduce((sum, rule) => sum + (rule.status === 'PASS' || rule.status === 'FAIL' ? rule.weight * (rule.credit ?? 0) : 0), 0)
   let issue: string | null = null
   if (!Number.isFinite(observedAt) || observedAt > cutoffAt || !Number.isFinite(age) || age < 0 || age > maxAge) {
     issue = 'Puanlama için güncel ve kapanmış bir mali dönem gerekli.'
@@ -62,13 +66,32 @@ export function fundamentalReport(
   } else if (!finite(profit) || !finite(equity) || availableWeight < applicableWeight * minCoverage) {
     issue = 'Puanlama için dönem kârı, öz kaynak ve uygulanabilir puan ağırlığının en az %80’i gerekli.'
   }
-  const value = issue ? null : 100 * passed.reduce((sum, rule) => sum + rule.weight, 0) / applicableWeight
+  // Eksik ölçütler puan almaz; puan uygulanabilir ağırlığa bölünür (eski davranışla aynı).
+  const value = issue ? null : Math.round(10_000 * earned / applicableWeight) / 100
   return {
     periodEnd: Number.isFinite(periodEnd) ? snapshot.periodEnd : null,
     observedAt: Number.isFinite(observedAt) ? snapshot.observedAt : null,
+    publishedAt: snapshot.publishedAt && Number.isFinite(Date.parse(snapshot.publishedAt)) && Date.parse(snapshot.publishedAt) <= Math.min(cutoffAt, observedAt)
+      ? iso(Date.parse(snapshot.publishedAt)) : null,
     finance, value, eligible: eligible && !issue, availableWeight, applicableWeight, issue, rules,
     reasons: passed.map(rule => rule.strategy),
   }
+}
+
+type RuleDefinition = typeof fundamentalStrategyRules[number]
+
+/** Kademeli pay: floor → 0, eşik → 0,7, full → 1. Tanımsızsa ikili. */
+export function ruleCredit(rule: RuleDefinition, finance: boolean, value: number, pass: boolean) {
+  if (!('floor' in rule) || !('full' in rule)) return pass ? 1 : 0
+  const threshold = finance && 'financeThreshold' in rule ? rule.financeThreshold : rule.threshold
+  const floor = finance && 'financeFloor' in rule ? rule.financeFloor : rule.floor
+  const full = finance && 'financeFull' in rule ? rule.financeFull : rule.full
+  const lower = rule.comparison === 'LTE'
+  const along = (from: number, to: number) => to === from ? 1 : (value - from) / (to - from)
+  const credit = (lower ? value <= threshold : value >= threshold)
+    ? 0.7 + 0.3 * along(threshold, full)
+    : 0.7 * along(floor, threshold)
+  return Math.round(Math.max(0, Math.min(1, credit)) * 1000) / 1000
 }
 
 export function fundamentalScore(instrument: ScanSymbol, snapshot: FundamentalSnapshot | null, cutoff: string): FundamentalScore | null {
@@ -81,9 +104,9 @@ export function fundamentalScore(instrument: ScanSymbol, snapshot: FundamentalSn
 export function financialReason(score: FundamentalScore) {
   const format = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 })
   const counts = score.rules.filter(rule => rule.status === 'PASS').length
-  const details = score.rules.filter(rule => rule.status === 'FAIL' || rule.status === 'MISSING')
+  const details = score.rules.filter(rule => rule.status === 'FAIL' || rule.status === 'INVALID' || (rule.status === 'MISSING' && !optional.has(rule.id)))
     .map(rule => {
-      if (rule.value === null) return rule.note ?? rule.indicator + ' verisi eksik'
+      if (rule.value === null) return rule.note ?? rule.indicator + (rule.status === 'INVALID' ? ' verisi geçersiz' : ' verisi eksik')
       const threshold = rule.comparison === 'GT' ? '>' : rule.comparison === 'LTE' ? '≤' : '≥'
       const unit = rule.unit === 'PERCENT' ? ' %' : rule.unit === 'TRY' ? ' TL' : '×'
       return rule.indicator + ' ' + format.format(rule.value) + unit + ' (eşik ' + threshold + ' ' + format.format(rule.threshold) + unit + ')'

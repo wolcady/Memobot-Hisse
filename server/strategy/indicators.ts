@@ -59,7 +59,7 @@ export function adx(bars: Bar[], period: number): Series {
   return smooth(dx, period, 1 / period)
 }
 
-export function mfi(bars: Bar[], period: number): Series {
+export function mfi(bars: Pick<Bar, 'high' | 'low' | 'close' | 'volume'>[], period: number): Series {
   const typical = bars.map(({ high, low, close }) => (high + low + close) / 3)
   return bars.map((_, i) => {
     if (i < period) return null

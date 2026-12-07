@@ -1,5 +1,6 @@
 import type { BistAgentStatus } from '../../shared/bist.ts'
-import { bistSwingProfile, bistSwingStrategies, strategyCatalog } from '../../shared/strategy.ts'
+import { modelObservations } from '../statistics/observations.ts'
+import { bistSwingProfile, bistSwingStrategies, isVersionedStrategy, strategyCatalog, supertrendId } from '../../shared/strategy.ts'
 import type {
   AnalysisFrame, DecisionStatus, EvaluationInput, StrategyDecision, StrategyDefinition, StrategyId, StrategySelection,
 } from '../../shared/strategy.ts'
@@ -8,6 +9,9 @@ import { closedIndex } from './indicators.ts'
 import { alphaTrend, cvdDivergence, donchian, emaBreakout, meanReversion, priorSessionSweep, volatilitySqueeze, vwapReclaim } from './simple.ts'
 import { fibonacci, fvgRetest, orderBlock, supplyDemand } from './structure.ts'
 import { pivotBreakRetest, smartMoney } from './market-structure.ts'
+import { alphaV2Higher, alphaV2Minimum, alphaV2Parameters, alphaV2Unavailable } from './alpha-trend-v2.ts'
+import { emaV2Higher, emaV2Minimum, emaV2Parameters, emaV2Unavailable } from './ema-v2.ts'
+import { supertrendRule } from './supertrend.ts'
 import type { Rule, RuleEvaluation } from './rules.ts'
 import { ruleSettings } from './settings.ts'
 import type { RuleSettings } from './settings.ts'
@@ -19,6 +23,7 @@ interface RuleSpec {
 }
 
 const rules: Partial<Record<StrategyId, RuleSpec>> = {
+  [supertrendId]: { apply: ({ supertrend }) => supertrend ?? supertrendRule(), bars: 29, upperBars: 11 },
   S01: { apply: alphaTrend, bars: ({ alphaPeriod }) => alphaPeriod + 4 },
   S02: { apply: emaBreakout, bars: ({ trend }) => trend.slow + 1 },
   S03: { apply: fvgRetest, bars: ({ trend }) => trend.slow + 5 },
@@ -71,6 +76,7 @@ function parametersFor(id: StrategyId, selection: StrategySelection, settings: R
     case 'S16_SMART_MONEY_STRUCTURE_LIQUIDITY':
       return { pivotSolSağ: 3, ATR: atr, MSSmumu: settings.smartMss, MSSgövdeATR: 1,
         retestMumu: settings.smartRetest, stopATR: settings.structureStop }
+    case supertrendId: return { ATR: 10, katsayı: 3, ADX: 14, RSI: 14, RVOL: 20, EMA: 200, minimumPuan: 60, stopATR: 2.5 }
     case 'S08': return { piyasa: 'Binance perpetual', girdi: 'Funding ve açık pozisyon' }
     case 'S11': return { piyasa: 'Binance USDT perpetual', evren: 100, hacimGünü: 30, eğitimSaati: 12,
       tahminDakikası: 10, model: 'Adaptive LASSO', yüzdelik: 0.20, özellikDakikaları: '1, 2, 5, 10' }
@@ -89,6 +95,11 @@ function inputSummary(frame: AnalysisFrame, bars: Bar[]): EvaluationInput {
   }
 }
 
+const versionRules = {
+  S01: { higher: alphaV2Higher, minimum: () => alphaV2Minimum, parameters: alphaV2Parameters, unavailable: alphaV2Unavailable },
+  S02: { higher: emaV2Higher, minimum: emaV2Minimum, parameters: emaV2Parameters, unavailable: emaV2Unavailable },
+}
+
 export function evaluateStrategies(args: {
   symbol: string
   decisionAt: string
@@ -96,27 +107,36 @@ export function evaluateStrategies(args: {
   frames: Frames
   selection: StrategySelection
   profile?: typeof bistSwingProfile
+  supertrend?: RuleEvaluation
+  versionsV2?: Partial<Record<keyof typeof versionRules, { report?: RuleEvaluation; frames: Frames }>>
 }) {
   const used: Partial<Record<AnalysisFrame, Bar[]>> = {}
   const catalog = args.profile === bistSwingProfile ? bistSwingStrategies : strategyCatalog
   const decisions = catalog.map((item): StrategyDecision => {
     const id = item.id as StrategyId
     const frame = effectiveFrame(item, args.selection)
-    const settings = ruleSettings(frame, item.higher, args.profile)
+    const versioned = isVersionedStrategy(id)
+    const selected = versioned ? args.versionsV2?.[id] : undefined
+    const v2 = versioned && selected ? versionRules[id] : undefined
+    const frames = selected?.frames ?? args.frames
+    const upper = v2 && frame !== '1m' ? v2.higher(frames, frame) : undefined
+    const higher = upper?.frame ?? item.higher
+    const settings = ruleSettings(frame, higher, args.profile)
     const base = {
       id, name: item.name, symbol: args.symbol, frame, decisionAt: args.decisionAt,
       provider: args.source.provider, sourceQuality: args.source.quality, sourceReasons: args.source.reasons,
-      parameters: parametersFor(id, args.selection, settings),
+      parameters: v2 && frame !== '1m' ? v2.parameters(frame) : parametersFor(id, args.selection, settings),
+      ...(versioned ? { version: v2 ? 'V2' as const : 'V1' as const } : {}),
       ...(item.structure ? { evidenceGroup: 'PRICE_STRUCTURE' as const } : {}),
     }
     const rule = rules[id]
     const enabled = args.selection.enabled.includes(id)
-    const main = !enabled || frame === '1m' ? undefined : args.frames[frame]
+    const main = !enabled || frame === '1m' ? undefined : frames[frame]
     const end = main?.bars.at(-1)?.end
-    const aligned = main && item.higher ? args.frames[item.higher].bars.slice(0,
-      end ? closedIndex(args.frames[item.higher].bars, end) + 1 : 0) : []
+    const aligned = main && higher ? (upper?.bars ?? frames[higher].bars.slice(0,
+      end ? closedIndex(frames[higher].bars, end) + 1 : 0)) : []
     const inputs = main && frame !== '1m' ? [
-      inputSummary(frame, main.bars), ...(item.higher ? [inputSummary(item.higher, aligned)] : []),
+      inputSummary(frame, main.bars), ...(higher ? [inputSummary(higher, aligned)] : []),
     ] : []
     const latest = inputs.reduce<EvaluationInput | undefined>((previous, value) =>
       value.asOf && (!previous?.asOf || value.asOf > previous.asOf) ? value : previous, undefined)
@@ -126,8 +146,8 @@ export function evaluateStrategies(args: {
     }
 
     if (main && frame !== '1m') {
-      used[frame] = main.bars
-      if (item.higher && aligned.length > (used[item.higher]?.length ?? 0)) used[item.higher] = aligned
+      if (main.bars.length >= (used[frame]?.length ?? 0)) used[frame] = main.bars
+      if (higher && aligned.length > (used[higher]?.length ?? 0)) used[higher] = aligned
     }
     function reject(status: DecisionStatus, message: string, report?: RuleEvaluation): StrategyDecision {
       return {
@@ -145,16 +165,18 @@ export function evaluateStrategies(args: {
     if (item.higher && (args.frames[item.higher].failure || !aligned.length)) {
       return reject('DATA_UNAVAILABLE', args.frames[item.higher].failure ?? 'Karar kapanışına kadar doğrulanmış üst mum yok.')
     }
-    const minimum = typeof rule.bars === 'number' ? rule.bars : rule.bars(settings, args.selection)
+    const minimum = v2 && frame !== '1m' ? v2.minimum(frame) : typeof rule.bars === 'number' ? rule.bars : rule.bars(settings, args.selection)
     if (main.bars.length < minimum) return reject('INSUFFICIENT_HISTORY', `Karar aralığında ${minimum} kapanmış mum gerekiyor. Hazır ${main.bars.length}.`)
     const upperMinimum = typeof rule.upperBars === 'function' ? rule.upperBars(settings) : rule.upperBars
     if (upperMinimum && aligned.length < upperMinimum) {
       return reject('INSUFFICIENT_HISTORY', `Karar anındaki üst aralıkta ${upperMinimum} kapanmış mum gerekiyor. Hazır ${aligned.length}.`)
     }
-    const result = rule.apply({ bars: main.bars, higher: aligned, selection: args.selection, settings })
+    const result = v2 ? selected?.report ?? v2.unavailable() :
+      rule.apply({ bars: main.bars, higher: aligned, selection: args.selection, settings, supertrend: args.supertrend })
     if (result.failure) return reject('DATA_UNAVAILABLE', result.failure, result)
     return {
       ...details, status: 'READY', recommendation: result.side === 'up' ? 'AL' : result.side === 'down' ? 'SAT/ÇIKIŞ' : 'BEKLE',
+      ...(v2 ? {} : { observations: modelObservations(main.bars, id) }),
       indicators: result.indicators, conditions: result.conditions, levels: result.levels ?? {}, explanation: result.explanation,
       refusal: result.side ? null : result.explanation,
     }

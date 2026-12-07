@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { borsapyPath } from '../../shared/borsapy'
 import { marketCandleFrames, marketCandlesPath } from '../../shared/market-candles'
 import type {
-  MarketCandleFrame, MarketCandleReport, MarketCandleScope, MarketCandleStatus,
+  MarketCandleFrame, MarketCandleReport, MarketCandleStatus,
 } from '../../shared/market-candles'
 import { dateText, shortTime } from '../data/format'
 import { Badge, PanelHeading } from './ui'
@@ -22,15 +22,13 @@ type Scan = { status: 'loading' | 'failed' } | { status: 'loaded'; report: Marke
 
 export function BistMarketCandles({ frame }: { frame: MarketCandleFrame }) {
   const [scans, setScans] = useState<Record<string, Scan>>({})
-  const [provider, setProvider] = useState<'borsapy' | 'api'>('borsapy')
-  const scope: MarketCandleScope = frame === '1w' ? 'weekly' : 'intraday'
-  const isBorsapy = provider === 'borsapy' || frame === '1d'
-  const lookup = isBorsapy ? 'borsapy/' + frame : scope
+  const [provider, setProvider] = useState<'borsapy' | 'burkut'>('borsapy')
+  const isBorsapy = frame !== '1w' || provider === 'borsapy'
+  const lookup = isBorsapy ? 'borsapy/' + frame : 'burkut/1w'
   const current = scans[lookup]
   const report = current?.status === 'loaded' ? current.report : undefined
   const result = report?.frames[frame]
-  const apiSource = scope === 'weekly' ? 'Bürküt' : 'DataCedar'
-  const source = isBorsapy ? 'borsapy' : apiSource
+  const source = isBorsapy ? 'borsapy' : 'Bürküt'
   const isLoading = current?.status === 'loading'
   const scanningBorsapy = isBorsapy && Object.keys(scans).some(k => k.startsWith('borsapy/') && scans[k].status === 'loading')
   const statusMessage = report && (isBorsapy ? borsapyMessages : messages)[report.status]
@@ -38,9 +36,9 @@ export function BistMarketCandles({ frame }: { frame: MarketCandleFrame }) {
   async function scan() {
     setScans(current => ({ ...current, [lookup]: { status: 'loading' } }))
     try {
-      const url = isBorsapy ? borsapyPath + '?view=scan&frame=' + frame : marketCandlesPath + '?scope=' + scope
+      const url = isBorsapy ? borsapyPath + '?view=scan&frame=' + frame : marketCandlesPath + '?scope=weekly'
       const response = await fetch(url, {
-        signal: AbortSignal.timeout(isBorsapy ? 280_000 : scope === 'weekly' ? 185_000 : 130_000),
+        signal: AbortSignal.timeout(isBorsapy ? 280_000 : 185_000),
         cache: 'no-store', headers: { Accept: 'application/json' },
       })
       if (!response.ok) throw new Error()
@@ -58,12 +56,12 @@ export function BistMarketCandles({ frame }: { frame: MarketCandleFrame }) {
       </button>
     } />
     <div className="fundamental-body" aria-busy={isLoading}>
-      <div className="fundamental-controls" role="group" aria-label="Mum veri kaynağı">
+      {frame === '1w' && <div className="fundamental-controls" role="group" aria-label="Mum veri kaynağı">
         <button type="button" className={'button small ' + (isBorsapy ? 'primary' : 'secondary')} aria-pressed={isBorsapy} onClick={() => setProvider('borsapy')}>borsapy</button>
-        {frame !== '1d' && <button type="button" className={'button small ' + (!isBorsapy ? 'primary' : 'secondary')} aria-pressed={!isBorsapy} onClick={() => setProvider('api')}>{apiSource}</button>}
-      </div>
+        <button type="button" className={'button small ' + (!isBorsapy ? 'primary' : 'secondary')} aria-pressed={!isBorsapy} onClick={() => setProvider('burkut')}>Bürküt</button>
+      </div>}
       {!current && <p>{isBorsapy ? 'Seçili periyottaki kapanmış mumları yaklaşık 15 dakika gecikmeli alır.' : '100 hissenin son ortak kapanmış mumunu getir.'}</p>}
-      {isLoading && <p role="status">{isBorsapy ? 'BIST 100 hisseleri seçili periyotta sorgulanıyor…' : scope === 'weekly' ? 'Haftalık mumlar 5 hisselik gruplarla alınıyor.' : '15 dakikalık mumlar 3 hisselik gruplarla alınıyor.'}</p>}
+      {isLoading && <p role="status">{isBorsapy ? 'BIST 100 hisseleri seçili periyotta sorgulanıyor…' : 'Haftalık mumlar 5 hisselik gruplarla alınıyor.'}</p>}
       {scanningBorsapy && !isLoading && <p role="status">Önceki periyodun taraması sürüyor.</p>}
       {current?.status === 'failed' && <p role="alert">Yerel veri bağlantısı yanıt vermedi. Uygulama açıkken tekrar dene.</p>}
       {report?.status === 'SOURCE_NOT_CONFIGURED' && <p role="status">
@@ -81,9 +79,7 @@ export function BistMarketCandles({ frame }: { frame: MarketCandleFrame }) {
           <div><dt>Kaynak alımı</dt><dd>{shortTime(report.fetchedAt ?? undefined)}</dd></div>
         </dl>
         <p>{report.listSource === 'borsapy' ? 'Endeks üyeleri borsapy ile ' + dateText(report.referenceDate) + ' tarihinde sorgulandı.' :
-          'Kayıtlı bileşen listesi ' + dateText(report.referenceDate) + ' tarihli.'} {isBorsapy ? 'Mumlar seçili periyotta kaynaktan alınır.' : scope === 'weekly'
-          ? 'Lot adedi geldiğinde gösterilir.'
-          : 'Üst periyotlar aynı seanstaki eksiksiz 15 dakikalık mumlardan hesaplanır.'}</p>
+          'Kayıtlı bileşen listesi ' + dateText(report.referenceDate) + ' tarihli.'} {isBorsapy ? 'Mumlar seçili periyotta kaynaktan alınır.' : 'Lot adedi geldiğinde gösterilir.'}</p>
         {result.missing.length > 0 && <details className="strategy-details">
           <summary>Son mumda eksik hisse ({result.missing.length})</summary>
           <p>{result.missing.join(', ')}</p>

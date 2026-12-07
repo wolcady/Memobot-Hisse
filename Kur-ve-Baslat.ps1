@@ -1,4 +1,4 @@
-﻿param([switch]$TarayiciyiAcma, [switch]$FiyatAnahtari, [switch]$BultenPostasi)
+﻿param([switch]$TarayiciyiAcma, [switch]$BultenPostasi)
 
 $ErrorActionPreference = 'Stop'
 $node = Join-Path $PSScriptRoot 'runtime\node.exe'
@@ -47,9 +47,7 @@ function Set-BultenOrtam($ayar) {
 }
 
 $ayarKlasoru = if ($env:LOCALAPPDATA) { Join-Path $env:LOCALAPPDATA 'Memobot-Hisse' }
-$anahtarDosyasi = if ($ayarKlasoru) { Join-Path $ayarKlasoru 'eodhd.dpapi' }
 $postaDosyasi = if ($ayarKlasoru) { Join-Path $ayarKlasoru 'bulten-postasi.json' }
-$oncekiAnahtar = $env:BIST_EODHD_API_KEY
 $postaOrtamAdi = @('BIST_BULLETIN_IMAP_HOST', 'BIST_BULLETIN_IMAP_USER', 'BIST_BULLETIN_IMAP_PASSWORD',
     'BIST_BULLETIN_IMAP_FOLDER', 'BIST_BULLETIN_OSMANLI_FROM', 'BIST_BULLETIN_OSMANLI_PDF_HOST')
 $oncekiPosta = @{}
@@ -76,26 +74,6 @@ try {
         exit 0
     }
 
-    if ($FiyatAnahtari) {
-        if (!$anahtarDosyasi) { throw 'Windows kullanıcı profilinin yerel veri dizini bulunamadı.' }
-        $anahtar = Read-Host 'EODHD API anahtarını gir' -AsSecureString
-        $env:BIST_EODHD_API_KEY = Get-GizliMetin $anahtar
-        & $node $baslat '--verify-eod-key'
-        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-
-        Save-YerelAyar $anahtarDosyasi (ConvertFrom-SecureString -SecureString $anahtar)
-        Write-Host 'Anahtar bu Windows kullanıcısı için kaydedildi. Baslat.cmd ile uygulamayı yeniden aç.'
-        exit 0
-    }
-
-    if (!$oncekiAnahtar -and $anahtarDosyasi -and [IO.File]::Exists($anahtarDosyasi)) {
-        try {
-            $anahtar = ConvertTo-SecureString -String ([IO.File]::ReadAllText($anahtarDosyasi))
-            $env:BIST_EODHD_API_KEY = Get-GizliMetin $anahtar
-        } catch {
-            Write-Warning 'Kayıtlı fiyat anahtarı okunamadı. Baslat.cmd -FiyatAnahtari ile bağlantıyı yeniden kur.'
-        }
-    }
     if (!$env:BIST_BULLETIN_IMAP_HOST -and $postaDosyasi -and [IO.File]::Exists($postaDosyasi)) {
         try {
             Set-BultenOrtam (ConvertFrom-Json -InputObject ([IO.File]::ReadAllText($postaDosyasi)))
@@ -110,7 +88,6 @@ try {
     }
     exit $LASTEXITCODE
 } finally {
-    $env:BIST_EODHD_API_KEY = $oncekiAnahtar
     foreach ($ad in $postaOrtamAdi) { [Environment]::SetEnvironmentVariable($ad, $oncekiPosta[$ad], 'Process') }
     if ($anahtar) { $anahtar.Dispose() }
 }

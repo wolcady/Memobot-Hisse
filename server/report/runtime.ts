@@ -1,0 +1,133 @@
+import { mkdirSync } from 'node:fs'
+import type { IncomingMessage, ServerResponse } from 'node:http'
+import { dirname, resolve } from 'node:path'
+import { DatabaseSync } from 'node:sqlite'
+import type { DailyAnalysisView } from '../../shared/daily-analysis.ts'
+import type { MonitorEvaluation, TradeRecord } from '../../shared/monitor.ts'
+import type { SignalJournalRow } from '../../shared/signal-journal.ts'
+import type { CandleSource, SnapshotSource } from './evidence.ts'
+import type { PortfolioTrade } from '../../shared/portfolio.ts'
+import { closingReportPath } from '../../shared/closing-report.ts'
+import type { ClosingReportStatus, ReportDeliveryState } from '../../shared/closing-report.ts'
+import { iso, localDay, shiftDay } from '../bist/calendar.ts'
+import type { BulletinMailbox } from '../bulletins/config.ts'
+import { uiRequest } from '../ui-request.ts'
+import { buildReport, markdownReport } from './content.ts'
+import { reportNames, sendClosingReport } from './smtp.ts'
+import type { ReportFiles } from './smtp.ts'
+
+interface Options {
+  research?: (day:string)=>ReturnType<ReturnType<typeof import('../research/runtime.ts').startResearch>['report']>
+  view(day: string): DailyAnalysisView
+  evaluations(day: string): MonitorEvaluation[]
+  trades(): TradeRecord[]
+  manual(day: string): PortfolioTrade[]
+  portfolio(day: string): Promise<unknown>
+  signals?: (day: string) => SignalJournalRow[]
+  snapshot?: SnapshotSource
+  candles?: CandleSource
+  mail: () => BulletinMailbox | string
+  refreshNews?: () => Promise<void>
+  file?: string
+  clock?: () => number
+  auto?: boolean
+  send?: typeof sendClosingReport
+}
+
+export function startClosingReports({ view, evaluations, trades, manual, portfolio, mail, research, refreshNews, signals, snapshot, candles,
+  file = resolve('runtime', 'bist-closing-reports.sqlite'), clock = Date.now, auto = true, send = sendClosingReport }: Options) {
+  let db: DatabaseSync | undefined
+  let timer: ReturnType<typeof setTimeout> | undefined
+  let running: Promise<void> | undefined
+  let stopped = false
+  function database() {
+    if (db) return db
+    if (file !== ':memory:') mkdirSync(dirname(file), { recursive: true })
+    const next = new DatabaseSync(file)
+    next.exec("PRAGMA busy_timeout=3000; CREATE TABLE IF NOT EXISTS reports (day TEXT PRIMARY KEY, created TEXT NOT NULL," +
+      "json TEXT NOT NULL, markdown TEXT NOT NULL, state TEXT NOT NULL, delivered TEXT, next INTEGER NOT NULL DEFAULT 0);")
+    if (auto) next.exec("UPDATE reports SET state='UNCERTAIN' WHERE state='SENDING'")
+    return db = next
+  }
+  function status(day: string): ClosingReportStatus {
+    const row = database().prepare('SELECT created,state,delivered FROM reports WHERE day=?').get(day)
+    return { day, createdAt: row ? String(row.created) : null, state: (row?.state as ReportDeliveryState | undefined) ?? 'WAITING',
+      deliveredAt: row?.delivered ? String(row.delivered) : null }
+  }
+  function get(day: string): ReportFiles | null {
+    const row = database().prepare('SELECT json,markdown FROM reports WHERE day=?').get(day)
+    return row ? { day, json: String(row.json), markdown: String(row.markdown) } : null
+  }
+  async function step() {
+    const now = clock(), day = localDay(now)
+    const sql = database()
+    let files = get(day)
+    if (!files) {
+      let analysis = view(day)
+      const close = analysis.reports.find(row => row.kind === 'CLOSE')
+      if (!close || close.sessionDate !== day) return
+      const ready = analysis.market && analysis.market.checked >= analysis.market.total
+      if (!ready && now < Date.parse(close.publishedAt) + 40 * 60_000) return
+      await refreshNews?.().catch(() => {})
+      if (stopped) return
+      analysis = view(day)
+      const positions = await portfolio(day).catch(() => null)
+      if (stopped) return
+      const document = buildReport({ day, research:research?.(day), generatedAt: iso(clock()), view: analysis, evaluations: evaluations(day),
+        trades: trades(), manual: manual(day), portfolio: positions, signals: signals?.(day), snapshot, candles, historyView: view })
+      sql.prepare("INSERT OR IGNORE INTO reports(day,created,json,markdown,state) VALUES (?,?,?,?,'PENDING')")
+        .run(day, document.generated_at, JSON.stringify(document, null, 2), markdownReport(document))
+      files = get(day)
+    }
+    const config = mail()
+    if (!files || typeof config === 'string' || config.host.toLowerCase() !== 'imap.gmail.com' ||
+      !/^[A-Z0-9.!#$%&'*+/=?^_{}|~-]+@gmail\.com$/i.test(config.user) || stopped) return
+    const claim = sql.prepare("UPDATE reports SET state='SENDING' WHERE day=? AND state IN ('PENDING','RETRY') AND next<=?").run(day, now)
+    if (!claim.changes) return
+    try {
+      await send(config, files)
+      sql.prepare("UPDATE reports SET state='SENT', delivered=? WHERE day=?").run(iso(clock()), day)
+    } catch (error) {
+      const e = error as { command?: string; code?: string; responseCode?: number }
+      const definitelyFailed = e.command === 'CONN' || e.command === 'EHLO' || e.command?.startsWith('AUTH') ||
+        e.command === 'MAIL FROM' || e.command === 'RCPT TO' ||
+        (e.code === 'EENVELOPE' && e.responseCode !== undefined)
+      sql.prepare('UPDATE reports SET state=?, next=? WHERE day=?').run(definitelyFailed ? 'RETRY' : 'UNCERTAIN',
+        clock() + 15 * 60_000, day)
+    }
+  }
+  function tick() {
+    if (stopped) return Promise.resolve()
+    return running ??= step().catch(() => {}).finally(() => { running = undefined })
+  }
+  function run() {
+    void tick().finally(() => {
+      if (!stopped) { timer = setTimeout(run, 25_000); timer.unref() }
+    })
+  }
+  if (auto) run()
+  return { tick, status, get, async stop() { stopped = true; clearTimeout(timer); await running; db?.close() } }
+}
+
+export function serveClosingReports(request: IncomingMessage, response: ServerResponse, runtime: ReturnType<typeof startClosingReports>) {
+  const url = new URL(request.url ?? '/', 'http://localhost')
+  if (url.pathname !== closingReportPath) return false
+  response.setHeader('Cache-Control', 'no-store')
+  if (!uiRequest(request)) { response.writeHead(403).end(); return true }
+  if (request.method !== 'GET' && request.method !== 'HEAD') { response.writeHead(405, { Allow: 'GET, HEAD' }).end(); return true }
+  const day = url.searchParams.get('date') ?? localDay(Date.now())
+  const format = url.searchParams.get('format')
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !Number.isFinite(Date.parse(day)) || shiftDay(day, 0) !== day ||
+    (format !== null && format !== 'json' && format !== 'md')) { response.writeHead(400).end(); return true }
+  try {
+    if (format) {
+      const report = runtime.get(day), names = reportNames(day)
+      if (!report) response.writeHead(404).end()
+      else response.writeHead(200, { 'Content-Type': format === 'json' ? 'application/json; charset=utf-8' : 'text/markdown; charset=utf-8',
+        'Content-Disposition': 'attachment; filename="' + (format === 'json' ? names.json : names.markdown) + '"',
+        'X-Content-Type-Options': 'nosniff' }).end(request.method === 'HEAD' ? undefined : format === 'json' ? report.json : report.markdown)
+    } else response.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' })
+      .end(request.method === 'HEAD' ? undefined : JSON.stringify(runtime.status(day)))
+  } catch { response.writeHead(503).end() }
+  return true
+}

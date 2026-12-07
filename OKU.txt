@@ -1,0 +1,27 @@
+MEMOBOT HİSSE · OSMANLI BÜLTENİ YAMASI
+
+ZIP dosyasını ayrı bir klasöre ayıkla. Yama, kaynak sürümüyle uyumluluğu
+önce kontrol eder. Uygulama için Windows'ta Git gerekir.
+
+1. Yama.cmd dosyasını aç. Varsayılan kaynak klasörü D:\MemoBot Hisse.
+   Farklı bir kaynak klasörü seçmek için -Proje kullan. Örneğin
+
+     .\Yama.cmd -Proje "D:\Memobot Hisse kaynak"
+
+2. Kontrol başarılıysa mevcut Memobot Hisse sürecini durdur. Ardından
+   yamayı şu komutla uygula.
+
+     .\Yama.cmd -Uygula
+
+   Kaynak klasörün farklıysa aynı komuta -Proje "kaynak klasörü" ekle.
+
+3. Kaynak klasöründe Node.js ile npm run build çalıştır. Gerekirse önce
+   npm ci ile proje bağımlılıklarını kur. Ardından botu her zamanki
+   komutla aç. Hazır Windows paketi için güncel kaynaklardan yeniden
+   paketle veya YEREL-CODEX.txt dosyasını yerel Codex'e ver.
+
+Kurulu V1'in dosyaları farklıysa veya klasörde yalnızca hazır paket varsa,
+yerel Codex'e YEREL-CODEX.txt ile Osmanli-Tek-Bulten.patch dosyalarını ver.
+Yama, erişilebilen Memobot Hisse kaynak sürümü üzerinde doğrulandı.
+
+Geri almak için .\Yama.cmd -GeriAl komutunu çalıştır ve yeniden derle.

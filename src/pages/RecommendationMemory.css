@@ -1,0 +1,86 @@
+.recommendation-summary,
+.recommendation-controls,
+.recommendation-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.recommendation-summary {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 0 1.25rem;
+}
+
+.recommendation-summary dt {
+  font-size: .85rem;
+}
+
+.recommendation-summary dd {
+  margin: .35rem 0 0;
+  font-size: 1.35rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.recommendation-controls {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 36rem;
+}
+
+.recommendation-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.recommendation-card {
+  min-width: 0;
+  padding: 1rem;
+}
+
+.recommendation-card-header,
+.recommendation-badges,
+.recommendation-pages {
+  display: flex;
+  gap: .5rem;
+  flex-wrap: wrap;
+}
+
+.recommendation-card-header {
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.recommendation-card h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.recommendation-card-header p,
+.recommendation-prior p {
+  margin: .35rem 0;
+}
+
+.recommendation-levels {
+  margin: .85rem 0;
+}
+
+.recommendation-badges {
+  align-items: center;
+}
+
+.recommendation-prior {
+  margin: .75rem 0;
+}
+
+.recommendation-pages {
+  justify-content: center;
+  align-items: center;
+}
+
+@media (max-width: 850px) {
+  .recommendation-grid { grid-template-columns: minmax(0, 1fr); }
+  .recommendation-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 490px) {
+  .recommendation-controls { grid-template-columns: minmax(0, 1fr); }
+}
+

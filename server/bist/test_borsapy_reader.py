@@ -8,6 +8,25 @@ import borsapy_reader as reader
 
 
 class BorsapyReaderTest(unittest.TestCase):
+    def test_monitor_catalog_uses_all_shares_and_prefers_specific_sectors(self):
+        bist100 = [{"symbol": f"PAY{i}", "name": f"Pay {i}"} for i in range(100)]
+        all_shares = bist100 + [{"symbol": "BANKA", "name": " Banka örneği "}]
+
+        def index(code):
+            from types import SimpleNamespace
+            components = {"XU100": bist100, "XUTUM": all_shares}.get(code, [])
+            symbols = {"XBANK": ["BANKA"], "XUMAL": ["BANKA"], "XUSIN": ["PAY0"]}.get(code, [])
+            return SimpleNamespace(components=components, component_symbols=symbols)
+
+        with patch.object(reader.bp, "Index", side_effect=index):
+            result = reader.catalog(monitor=True)
+
+        self.assertEqual(len(result["members"]), 101)
+        self.assertEqual(len(result["bist100"]), 100)
+        self.assertEqual(result["names"]["BANKA"], "Banka örneği")
+        self.assertEqual(result["sectors"], {"BANKA": "Banka", "PAY0": "Sanayi"})
+        self.assertEqual(result["sectorIndexes"]["BANKA"], ["XBANK", "XUMAL"])
+
     def test_closing_auction_and_incomplete_week(self):
         def stamp(day, hour, minute=0):
             return datetime(2026, 11, day, hour, minute, tzinfo=reader.IST)
@@ -94,6 +113,30 @@ class BorsapyReaderTest(unittest.TestCase):
         rows[5]["value1"] = None
         self.assertIsNone(reader.fundamental_summary(rows, periods, "XI_29", cutoff)["netDebtToEquity"])
 
+    def test_monitor_periods_compare_cumulative_quarters_year_on_year(self):
+        self.assertEqual(reader.monitor_periods(date(2026, 11, 29)), [(2026, 9), (2026, 6), (2025, 9), (2025, 6)])
+        periods = reader.monitor_periods(date(2026, 11, 29))
+        rows = [{"itemCode": code, "itemDescTr": label, "value1": a, "value2": b, "value3": c, "value4": d}
+                for code, label, a, b, c, d in [
+                    ("1BL", "Toplam Varlıklar", 500, 450, 400, 380),
+                    ("2N", "Özkaynaklar", 100, 95, 80, 78),
+                    ("3L", "Dönem Kârı (Zararı)", 15, 9, 10, 7),
+                    ("3C", "Satış Gelirleri", 120, 80, 100, 60),
+                    ("3CAC", "Faiz, Ücret, Prim, Komisyon ve Diğer Gelirler", 0, 0, 0, 0),
+                ]]
+        snapshot = reader.fundamental_summary(rows, periods, "XI_29", "2026-11-29T08:01:03.000Z", 1,
+                                              reader.MONITOR_COMPARISONS)
+        self.assertEqual(snapshot["periodEnd"], "2026-09-30")
+        self.assertEqual(snapshot["priorProfit"], 10)
+        self.assertEqual(snapshot["profitGrowth"], 50)
+        self.assertAlmostEqual(snapshot["revenueGrowth"], 20)
+        for row in rows:
+            row["value1"] = None
+        snapshot = reader.fundamental_summary(rows, periods, "XI_29", "2026-11-29T08:01:03.000Z", 1,
+                                              reader.MONITOR_COMPARISONS)
+        self.assertEqual(snapshot["periodEnd"], "2026-06-30")
+        self.assertAlmostEqual(snapshot["profitGrowth"], 9 / 7 * 100 - 100)
+
     def test_fiscal_quarter_uses_the_issuers_calendar(self):
         self.assertEqual(reader.completed_quarters(date(2026, 11, 29), 6),
                          [(2026, 3), (2025, 12), (2025, 9), (2025, 6)])
@@ -111,6 +154,17 @@ class BorsapyReaderTest(unittest.TestCase):
         self.assertEqual(status, "READY")
         self.assertEqual(bars[0]["start"], "2026-11-27")
         self.assertEqual(bars[0]["close"], 20)
+
+    def test_intraday_batch_passes_individual_dates_and_fetches_index_as_index(self):
+        cutoff = datetime(2026, 11, 27, 18, 30, tzinfo=reader.IST)
+        since = {"THYAO": "2026-11-26", "XU100": None}
+        with patch.object(reader, "history") as history:
+            history.side_effect = lambda symbol, *_args, **_options: ("READY", [{"symbol": symbol}])
+            status, checked, series = reader.scan_histories(list(since), "15m", cutoff, 1100, since_by_symbol=since)
+        self.assertEqual((status, checked), ("READY", 2))
+        self.assertEqual(set(series), set(since))
+        history.assert_any_call("THYAO", "15m", cutoff, 1100, index=False, since="2026-11-26")
+        history.assert_any_call("XU100", "15m", cutoff, 1100, index=True, since=None)
 
     @staticmethod
     def daily_frame():
@@ -134,7 +188,7 @@ class BorsapyReaderTest(unittest.TestCase):
             ticker.return_value.history.return_value = data
             report = reader.opportunities(["ARCLK"], cutoff)
             index.assert_called_once_with("XU100")
-            ticker.return_value.history.assert_called_once_with(period="1y", interval="1d")
+            ticker.return_value.history.assert_called_once_with(period="2y", interval="1d")
         self.assertEqual((report["status"], report["checked"]), ("READY", 1))
         daily, weekly = (report["periods"][key] for key in ("daily", "weekly"))
         self.assertEqual(daily["date"], "2026-11-27")

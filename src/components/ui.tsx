@@ -75,8 +75,8 @@ export function Field({ label, children, hint }: { label: string; children: Reac
   return <label className="field"><span>{label}</span>{children}{hint && <small>{hint}</small>}</label>
 }
 
-export function Switch({ checked, onToggle, label, description }: {
-  checked: boolean; onToggle: () => void; label: string; description?: string
+export function Switch({ checked, onToggle, label, description, disabled }: {
+  checked: boolean; onToggle: () => void; label: string; description?: string; disabled?: boolean
 }) {
   const id = useId()
   return (
@@ -86,7 +86,7 @@ export function Switch({ checked, onToggle, label, description }: {
         {description && <p id={`${id}-description`}>{description}</p>}
       </div>
       <button id={id} type="button" role="switch" aria-checked={checked} aria-label={label}
-        aria-describedby={description ? `${id}-description` : undefined} className="switch" onClick={onToggle}>
+        aria-describedby={description ? `${id}-description` : undefined} className="switch" onClick={onToggle} disabled={disabled}>
         <span />
       </button>
     </div>

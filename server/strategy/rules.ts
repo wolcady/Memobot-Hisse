@@ -27,6 +27,7 @@ export interface RuleInput {
   higher: Bar[]
   selection: StrategySelection
   settings?: RuleSettings
+  supertrend?: RuleEvaluation
 }
 
 export type Rule = (context: RuleInput) => RuleEvaluation

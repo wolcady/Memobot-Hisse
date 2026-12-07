@@ -127,8 +127,12 @@ export function IndexChart({ index, period, asOf }: { index: IndexSnapshot; peri
 
 const emaColors: Record<Indicator, string> = { 20: '#46d5c1', 50: '#a997f6', 200: '#f6b56b' }
 
-export function CandleChart({ candles, tech, indicators, price }: {
-  candles: Candle[]; tech: TechnicalData; indicators: Indicator[]; price: number
+type ChartCandle = Omit<Candle, 'ema'> & { ema?: Candle['ema'] }
+export function CandleChart({ candles, tech, indicators, price, label, levels = [], formatTime = dayText }: {
+  candles: ChartCandle[]; tech?: TechnicalData; indicators: Indicator[]; price: number
+  label?: string
+  levels?: { label: string; value: number }[]
+  formatTime?: (at: string) => string
 }) {
   const { ref, width, height } = useChartSize()
   const left = 4
@@ -138,13 +142,14 @@ export function CandleChart({ candles, tech, indicators, price }: {
   const bottom = height - 83
   const volumeTop = height - 63
   const volumeBottom = height - 25
-  const visibleEma = candles.flatMap((candle) => indicators.map((indicator) => candle.ema[indicator]))
-  const max = Math.max(tech.resistance.high, ...candles.map((candle) => candle.high), ...visibleEma)
-  const min = Math.min(tech.support.low, ...candles.map((candle) => candle.low), ...visibleEma)
-  const pad = (max - min) * 0.08
+  const plottedIndicators = indicators.filter(indicator => candles.every(candle => Number.isFinite(candle.ema?.[indicator])))
+  const visibleEma = candles.flatMap(candle => plottedIndicators.map(indicator => candle.ema![indicator]))
+  const max = Math.max(tech?.resistance.high ?? price, ...candles.map(candle => candle.high), ...visibleEma)
+  const min = Math.min(tech?.support.low ?? price, ...candles.map(candle => candle.low), ...visibleEma)
+  const pad = Math.max((max - min) * 0.08, 0.01)
   const high = max + pad
   const low = min - pad
-  const maxVolume = Math.max(...candles.map((candle) => candle.volume))
+  const maxVolume = Math.max(1, ...candles.map(candle => candle.volume))
   const spacing = plot / candles.length
   const barWidth = Math.max(2, Math.min(12, spacing * 0.57))
   const x = (index: number) => left + spacing * (index + 0.5)
@@ -157,14 +162,14 @@ export function CandleChart({ candles, tech, indicators, price }: {
   return (
     <>
       <div className="candle-readings mono" aria-live="polite">
-        <time dateTime={current.at}>{dayText(current.at)}</time>
+        <time dateTime={current.at}>{formatTime(current.at)}</time>
         <span><abbr title="Açılış">A</abbr> {number(current.open)}</span>
         <span><abbr title="Yüksek">Y</abbr> {number(current.high)}</span>
         <span><abbr title="Düşük">D</abbr> {number(current.low)}</span>
         <span><abbr title="Kapanış">K</abbr> {number(current.close)}</span>
         <span>Hacim {integer(current.volume)}</span>
       </div>
-      <div className="candle-chart" ref={ref} tabIndex={0} role="group" aria-label="Demo mum ve hacim grafiği. Tarihler arasında ok tuşlarıyla gezin."
+      <div className="candle-chart" ref={ref} tabIndex={0} role="group" aria-label={(label ?? 'Mum ve hacim grafiği') + '. Tarihler arasında ok tuşlarıyla gezin.'}
         onKeyDown={cursor.onKeyDown} onBlur={cursor.clear}>
         <svg width={width} height={height} role="img" aria-label="Mum grafiği, hacim ve fiyat bölgeleri"
           onPointerMove={cursor.onPointerMove} onPointerLeave={cursor.clear}>
@@ -177,10 +182,16 @@ export function CandleChart({ candles, tech, indicators, price }: {
           {times.map((fraction) => {
             const index = Math.round(fraction * (candles.length - 1))
             return <text className="axis-label" key={fraction} x={x(index)} y={height - 5}
-              textAnchor={fraction === 0 ? 'start' : fraction === 1 ? 'end' : 'middle'}>{dayText(candles[index].at)}</text>
+              textAnchor={fraction === 0 ? 'start' : fraction === 1 ? 'end' : 'middle'}>{formatTime(candles[index].at)}</text>
           })}
-          <rect className="support-band" x={left} y={y(tech.support.high)} width={plot} height={y(tech.support.low) - y(tech.support.high)} />
-          <rect className="resistance-band" x={left} y={y(tech.resistance.high)} width={plot} height={y(tech.resistance.low) - y(tech.resistance.high)} />
+          {tech && <>
+            <rect className="support-band" x={left} y={y(tech.support.high)} width={plot} height={y(tech.support.low) - y(tech.support.high)} />
+            <rect className="resistance-band" x={left} y={y(tech.resistance.high)} width={plot} height={y(tech.resistance.low) - y(tech.resistance.high)} />
+          </>}
+          {levels.filter(level => level.value >= min && level.value <= max).map(level => <g key={level.label}>
+            <line className="chart-grid" x1={left} x2={right} y1={y(level.value)} y2={y(level.value)} />
+            <text className="axis-label" x={left + 6} y={y(level.value) - 4}>{level.label}</text>
+          </g>)}
           <line className="chart-grid" x1={left} x2={right} y1={volumeTop - 4} y2={volumeTop - 4} />
           <text className="axis-label volume-label" x={width - 1} y={volumeTop + 11} textAnchor="end">Hacim</text>
           {candles.map((candle, index) => {
@@ -195,8 +206,8 @@ export function CandleChart({ candles, tech, indicators, price }: {
               </g>
             )
           })}
-          {indicators.map((indicator) => (
-            <path key={indicator} d={linePath(candles.map((candle, index) => [x(index), y(candle.ema[indicator])]))}
+          {plottedIndicators.map((indicator) => (
+            <path key={indicator} d={linePath(candles.map((candle, index) => [x(index), y(candle.ema![indicator])]))}
               fill="none" stroke={emaColors[indicator]} strokeWidth="1.55" opacity=".85" strokeLinejoin="round" />
           ))}
           <line className="price-line" x1={left} x2={right} y1={y(price)} y2={y(price)} />

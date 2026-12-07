@@ -39,44 +39,24 @@ nakit akışının son dört dönemi İş Yatırım’dan gelir.
 Paket başka bir bilgisayara taşınırsa Python 3.10 veya üzerini kur ve
 Borsapy-Kur.cmd dosyasını çalıştır. Ardından Baslat.cmd ile uygulamayı aç.
 
-DataCedar seçeneği Explorer anahtarını kullanır. Tek taramada 100 hisse
-34 grupta sorgulanır. 30 dakika, 1 saat ve 4 saat aynı seanstaki kapanmış
-15 dakikalık mumlardan hesaplanır. Bürküt ile haftalık tarama hesap anahtarını kullanır
-ve yaklaşık iki dakika sürer. Anahtarlar Ayarlar > API, Gmail ve Telegram
-bağlantıları ekranına kaydedilir.
+Bürküt ile haftalık tarama hesap anahtarını kullanır ve yaklaşık iki dakika sürer.
+Anahtarı Ayarlar > Bağlantılar ekranına kaydedebilirsin.
 
 Bürküt gün sonu
 
-Ücretsiz hesaptan aldığın anahtarı Ayarlar > API, Gmail ve Telegram
-bağlantıları > Bürküt · Günlük ve haftalık bölümünden kaydet. Piyasa Fiyatları
+Ücretsiz hesaptan aldığın anahtarı Ayarlar > Bağlantılar > Bürküt · Günlük ve haftalık bölümünden kaydet. Piyasa Fiyatları
 ekranında Gün Sonu Verisini Getir düğmesine bas. Tablo, son kesinleşmiş
 seansı ve BIST 100 için fiyat ile lot kapsamını gösterir.
-
-DataCedar BIST 100 kapsam testi
-
-https://datacedar.com/signup üzerinden ücretsiz Explorer hesabı ve API
-anahtarı oluştur. Memobot’ta Ayarlar > API, Gmail ve Telegram bağlantıları >
-DataCedar · BIST 100 gün içi bölümünden anahtarı kaydet. BIST 100 Kapsamını Test Et
-düğmesi 27 Kasım 2026 bileşen listesindeki 100 hisseyi sorgular. Yaklaşık
-bir dakika sonra geçerli 15 dakikalık mum bulunan hisse sayısını gösterir.
-
-Matriks IQ deneme hesabı
-
-Aynı bilgisayarda Matriks IQ’yu aç ve Portföy İşlemleri’nde Matriks Deneme
-hesabına giriş yap. Dışarıdan Emir Kabulü API erişimi etkin olmalı.
-Memobot’ta Ayarlar > API, Gmail ve Telegram bağlantıları > Matriks IQ
-bölümünde 18890 portuyla Bağlantıyı Test Et’e bas. Terminal başka bir port
-kullanıyorsa o portu kaydet ve testi tekrarla. Test yalnızca hesap listesini okur.
 
 Günlük e-posta bültenleri
 
 Gmail hesabında 2 Adımlı Doğrulama açıkken bir uygulama parolası oluştur.
-Gmail'de Osmanlı ve İnfo bültenlerinin tam gönderen adreslerini kontrol et.
+Gmail'de Osmanlı bülteninin tam gönderen adresini kontrol et.
 Uygulama klasöründe şu komutu çalıştır:
 
   .\Baslat.cmd -BultenPostasi
 
-Gmail adresi, gönderenler ve uygulama parolası yerel pencerede girilir.
+Gmail adresi, gönderen adresi ve uygulama parolası yerel pencerede girilir.
 Gelen Kutusu için klasör alanını boş bırak. PDF e-postaya ekliyse alan adı
 alanlarını da boş bırak. E-posta bir PDF bağlantısı içeriyorsa yalnızca
 yayıncının tanıdığın alan adını gir.
@@ -89,16 +69,6 @@ parolası ve ek ayarlar docs\bist-bulletins.md kılavuzunda açıklanır.
 Piyasa Fiyatları
 
 TradingView’de grafiği aç bağlantısı internet bağlantısı kullanır.
-
-Günlük fiyat tablosu EODHD'nin belgeli API'sini kullanır. Ücretsiz hesabın BIST
-günlük verisine erişimi ve kişisel API kullanım izni varsa şu komutu çalıştır:
-
-  .\Baslat.cmd -FiyatAnahtari
-
-Komut girilen anahtarla THYAO'nun günlük kayıtlarını ister. Yakın tarihli kayıt
-alınırsa anahtar Windows kullanıcı profiline şifreli olarak kaydedilir.
-Bağlantı başarılı olunca uygulamayı yeniden başlat. Ücretsiz planın BIST
-kapsamı doğrulanamadı. Bağlantı sonucunu ekranda görebilirsin.
 
 Otomatik taramanın ölçütleri ve rapor saatleri docs\bist-monitor.md kılavuzunda
 açıklanır. Analiz ajanları için PostgreSQL ayarları docs klasöründedir.
