@@ -7,6 +7,7 @@ import { Link } from 'react-router-dom'
 import { bulletinMarketLabels } from '../../shared/bulletins'
 import { monitorRules } from '../../shared/monitor'
 import type { MonitorCandidate, MonitorEvaluation, MonitorView } from '../../shared/monitor'
+import { WatchdogPanel } from '../components/WatchdogPanel'
 import { BulletinPanel } from '../components/BulletinPanel'
 import { EvaluationTable, ReportList } from '../components/MonitorReports'
 import { Badge, EmptyState, LoadingState, PanelHeading } from '../components/ui'
@@ -345,6 +346,7 @@ export function Overview() {
         </div>
       </header>
 
+      <WatchdogPanel />
       {unavailable && <p className="notice tone-orange" role="status">Tarama durumuna ulaşılamadı.{view && ' Son alınan kayıtlar gösteriliyor.'}</p>}
       {!view && !unavailable && <section className="panel"><LoadingState text="Tarama durumu yükleniyor…" /></section>}
 
