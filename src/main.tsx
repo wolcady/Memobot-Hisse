@@ -13,6 +13,7 @@ import { Backtest } from './pages/Backtest'
 import { ModelLibrary } from './pages/ModelLibrary'
 import { Portfolio } from './pages/Portfolio'
 import { ModelPortfolio } from './pages/ModelPortfolio'
+import { UsModelPortfolio } from './pages/UsModelPortfolio'
 import { DailyAnalysis } from './pages/DailyAnalysis'
 import { FundamentalStrategies } from './pages/FundamentalStrategies'
 import { MarketPrices } from './pages/MarketPrices'
@@ -48,6 +49,7 @@ createRoot(document.getElementById('root')!).render(
             <Route path="istatistiksel-modeller" element={<ModelLibrary />} />
             <Route path="portfoy" element={<Portfolio />} />
             <Route path="model-portfoy" element={<ModelPortfolio />} />
+            <Route path="abd-model-portfoy" element={<UsModelPortfolio />} />
             <Route path="fiyatlar" element={<MarketPrices />} />
             <Route path="abd-piyasasi" element={<UsMarket />} />
             <Route path="abd-opsiyon" element={<UsOptions />} />
