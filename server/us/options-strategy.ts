@@ -56,9 +56,11 @@ export function optionDirection(row: ScanRow | undefined, scan: UsScanReport | u
   const signal = [...active].sort((a, b) => (b.score ?? -1) - (a.score ?? -1))[0]
   const side = signal.direction === 'AL' ? 'CALL' : 'PUT'
   if (side === 'CALL' && row.regime === 'RİSKLİ') return { reason: 'Piyasa rejimi yeni CALL önerisini veto ediyor.' }
-  const price = chart.at(-1)?.close ?? NaN
+  const latest = chart.at(-1)
+  if (!latest || Date.parse(latest.end) !== stamp) return { reason: 'Dayanak grafiği son doğrulanmış kapanışla eşleşmiyor.' }
+  const price = latest.close
   const invalidation = signal.stop ?? (side === 'CALL' ? row.support : row.resistance)
-  if (!(price > 0) || invalidation === null || !Number.isFinite(invalidation) ||
+  if (!Number.isFinite(price) || !(price > 0) || invalidation === null || !Number.isFinite(invalidation) ||
     !(side === 'CALL' ? invalidation > 0 && invalidation < price : invalidation > price)) {
     return { reason: 'Dayanakta geçerli bir bozulma seviyesi bulunamadı.' }
   }
@@ -86,13 +88,16 @@ function rate(rows: readonly Record[], features: Cohort) {
 }
 
 export function optionModel(records: readonly Record[], cutoff: string) {
-  const completed = records.filter(row => (row.status === 'TARGET' || row.status === 'STOP' || row.status === 'INVALIDATED') && row.closedAt &&
-    row.at < row.closedAt && row.closedAt < cutoff).sort((a, b) => a.closedAt!.localeCompare(b.closedAt!))
+  const counts = new Map<string, number>()
+  for (const row of records) counts.set(row.id, (counts.get(row.id) ?? 0) + 1)
+  const completed = records.filter(row => counts.get(row.id) === 1 && Number.isFinite(Date.parse(row.at)) &&
+    Number.isFinite(Date.parse(row.closedAt ?? '')) && Number.isFinite(Date.parse(cutoff)) && (row.status === 'TARGET' || row.status === 'STOP' || row.status === 'INVALIDATED') && row.closedAt &&
+    Date.parse(row.at) < Date.parse(row.closedAt) && Date.parse(row.closedAt) < Date.parse(cutoff)).sort((a, b) => a.closedAt!.localeCompare(b.closedAt!))
   let evaluated = 0
   let baseline = 0
   let score = 0
   for (const example of completed.slice(-Math.max(12, Math.floor(completed.length / 4)))) {
-    const train = completed.filter(row => row.closedAt! < example.at)
+    const train = completed.filter(row => Date.parse(row.closedAt!) < Date.parse(example.at))
     const prediction = rate(train, cohort(example))
     if (train.length < 25 || prediction.sample < 8) continue
     const hit = Number(example.status === 'TARGET')
@@ -125,8 +130,9 @@ export function selectOption(contracts: readonly UsOptionContract[], row: ScanRo
     const time = Date.parse(quoteAt ?? '')
     const days = (Date.parse(contract.expiration) - Date.parse(today)) / dayMs
     if (contract.side !== direction.side || !Number.isFinite(days) || days < settings.minDays || days > settings.maxDays ||
-      bid === null || ask === null || !(bid > 0 && ask >= bid) || !Number.isFinite(time) || time > now || time < Date.parse(row.barEnd ?? '') ||
-      now - time > optionQuoteAge(settings.feed) || optionDay(time) !== today || delta === null ||
+      bid === null || ask === null || !Number.isFinite(bid) || !Number.isFinite(ask) || !(bid > 0 && ask >= bid) || !Number.isFinite(time) || time > now || time < Date.parse(row.barEnd ?? '') ||
+      now - time > optionQuoteAge(settings.feed) || optionDay(time) !== today || delta === null || !Number.isFinite(delta) ||
+      !Number.isFinite(contract.strike) || contract.strike <= 0 ||
       (contract.side === 'CALL' ? delta <= 0 : delta >= 0) || Math.abs(delta) < 0.25 || Math.abs(delta) > 0.75) return []
     const spread = (ask - bid) / ((ask + bid) / 2) * 100
     const stop = Number((ask * (1 - settings.stopPercent / 100)).toFixed(4))
@@ -164,7 +170,8 @@ export function observeOption(record: Record, quote: Quote | undefined, now: num
     !Number.isFinite(quote.bid) || !Number.isFinite(quote.ask) || quote.bid < 0 || quote.ask <= 0 || quote.ask < quote.bid) return record
   const history = [...record.history.slice(-149), quote]
   const stockAt = Date.parse(underlying?.at ?? '')
-  const aligned = underlying && Number.isFinite(stockAt) && stockAt > Date.parse(record.at) && stockAt <= now &&
+  const aligned = underlying && Number.isFinite(underlying.bid) && Number.isFinite(underlying.ask) &&
+    underlying.bid > 0 && underlying.ask >= underlying.bid && Number.isFinite(stockAt) && stockAt > Date.parse(record.at) && stockAt <= now &&
     Math.abs(stockAt - time) <= 120_000
   const stock = aligned ? (underlying.ask + underlying.bid) / 2 : null
   const invalidated = stock !== null && (record.contract.side === 'CALL' ? stock <= record.invalidation : stock >= record.invalidation)

@@ -67,3 +67,19 @@ test('Opsiyon modeli yalnızca öneriden önce kapanmış eğitim kayıtlarıyla
   assert.equal(mature.active, true)
   assert.ok(mature.holdout >= 12)
 })
+
+test('Opsiyon motoru bozuk kotasyonları ve uyumsuz dayanak mumunu reddeder', () => {
+  const { item, choice } = example()
+  for (const invalid of [{ ...contract, ask: Infinity }, { ...contract, delta: NaN }, { ...contract, strike: 0 }]) {
+    assert.equal(selectOption([invalid], scan.results[0], choice, scan, settings, [], now), null)
+  }
+  const row = scan.results[0]
+  assert.equal(optionDirection({ ...row, chart: row.chart!.map(bar => ({ ...bar, end: '2025-11-24T15:15:00Z' })) }, scan, now).choice, undefined)
+  const future = '2025-11-24T15:33:00Z'
+  const closed = observeOption(item, { at: future, bid: 3.6, ask: 3.8 }, now + 60000,
+    { at: future, bid: 92, ask: 90 })
+  assert.equal(closed.status, 'TARGET')
+  assert.equal(closed.directionCorrect, null)
+  const exampleRecord = { ...item, status: 'TARGET' as const, closedAt: future }
+  assert.equal(optionModel([exampleRecord, exampleRecord], '2025-11-25T00:00:00Z').model.completed, 0)
+})
