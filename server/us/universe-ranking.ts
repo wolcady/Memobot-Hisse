@@ -1,7 +1,7 @@
 import type { UsAsset, UsDailyBar, UsStockFeed } from '../../shared/us-market.ts'
 import { closedDailyBars, type alpacaPaperClient } from './alpaca.ts'
 
-export const usUniverseRankVersion = 'us-universe-daily-pilot-1'
+export const usUniverseRankVersion = 'us-universe-daily-pilot-2'
 const dayMs = 86_400_000
 const marketDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/New_York', dateStyle: 'short' })
 const average = (values: readonly number[]) => values.reduce((sum, value) => sum + value, 0) / values.length
@@ -17,7 +17,13 @@ export interface UsUniverseRank {
   dollarVolume: number
   return20: number
   volatility20: number
-  drawdown52: number
+  drawdown52: number | null
+  high52: number | null
+  low52: number | null
+  distanceFromHigh52: number | null
+  distanceFromLow52: number | null
+  range52Score: number
+  range52State: 'BREAKOUT' | 'NEAR_HIGH' | 'RECOVERY' | 'NEAR_LOW' | 'MID_RANGE' | 'EXTENDED' | 'INSUFFICIENT'
 }
 
 /** Daily ranking only; a high rank is not an entry signal. No imputation of missing evidence. */
@@ -39,22 +45,48 @@ export function rankUsDaily(symbol: string, bars: readonly UsDailyBar[], expecte
   const changes = closes.slice(-21).slice(1).map((price, index) => price / closes[closes.length - 21 + index] - 1)
   const center = average(changes)
   const volatility20 = Math.sqrt(average(changes.map(change => (change - center) ** 2)))
-  const peak = Math.max(...values.map(row => row.high))
-  const drawdown52 = 1 - last.close / peak
   const low = Math.min(...recent.map(row => row.low))
   const high = Math.max(...recent.map(row => row.high))
   const location = high > low ? (last.close - low) / (high - low) : 0.5
   const above50 = last.close > ma50
   const above200 = last.close > ma200
+  const yearStart = Date.parse(last.at) - 364 * dayMs
+  const annual = bars.filter(row => Date.parse(row.at) >= yearStart)
+  const complete = Date.parse(bars[0].at) <= yearStart && annual.length >= 240
+  const high52 = complete ? Math.max(...annual.map(row => row.high)) : null
+  const low52 = complete ? Math.min(...annual.map(row => row.low)) : null
+  const distanceFromHigh52 = high52 === null ? null : 1 - last.close / high52
+  const distanceFromLow52 = low52 === null ? null : last.close / low52 - 1
+  const volumeRatio = last.volume / average(recent.slice(0, -1).map(row => row.volume))
+  const previousHigh = Math.max(...annual.slice(0, -1).map(row => row.high))
+  let range52Score = 0
+  let range52State: UsUniverseRank['range52State'] = 'INSUFFICIENT'
+  if (distanceFromHigh52 !== null && distanceFromLow52 !== null) {
+    if (last.close > ma50 * 1.20) {
+      range52State = 'EXTENDED'; range52Score = 3
+    } else if (last.close > previousHigh && above50 && above200 && volumeRatio >= 1.5) {
+      range52State = 'BREAKOUT'; range52Score = 15
+    } else if (distanceFromHigh52 <= 0.05 && above50 && above200 && return20 > 0) {
+      range52State = 'NEAR_HIGH'; range52Score = 12
+    } else if (distanceFromLow52 <= 0.15 && above50 && return20 > 0 && last.close > recent[0].close && volumeRatio >= 1.2) {
+      range52State = 'RECOVERY'; range52Score = 10
+    } else if (distanceFromLow52 <= 0.15) {
+      range52State = 'NEAR_LOW'; range52Score = 0
+    } else {
+      range52State = 'MID_RANGE'
+      range52Score = above50 && return20 > 0 ? 8 : 3
+    }
+  }
+  const drawdown52 = distanceFromHigh52
   const score = Math.round(
     25 * ((Number(above50) + Number(above200) + Number(ma50 > ma200)) / 3) +
-    20 * clamp(0.5 + return20 / 0.2) +
-    20 * clamp((Math.log10(dollarVolume) - 5) / 3) +
-    15 * clamp(location) +
+    15 * clamp(0.5 + return20 / 0.2) +
+    15 * clamp((Math.log10(dollarVolume) - 5) / 3) +
+    10 * clamp(location) + range52Score +
     10 * clamp(0.5 + (return20 - benchmarkReturn20) / 0.2) +
     10 * clamp(1 - volatility20 / 0.06)
   )
-  return { symbol, score, close: last.close, asOf: last.at, above50, above200, dollarVolume, return20, volatility20, drawdown52 }
+  return { symbol, score, close: last.close, asOf: last.at, above50, above200, dollarVolume, return20, volatility20, drawdown52, high52, low52, distanceFromHigh52, distanceFromLow52, range52Score, range52State }
 }
 
 export async function buildUsUniverseRanking(input: {
@@ -92,9 +124,10 @@ export async function buildUsUniverseRanking(input: {
       const expected = sessions.filter(session => Date.parse(session.core_end) <= cutoff).at(-1)?.date
       const daily = closedDailyBars(rows.get(asset.symbol) ?? [], sessions, cutoff)
       // Require contiguous evidence in the latest 200 sessions, not before listing.
-      const tail = sessions.filter(session => Date.parse(session.core_end) <= cutoff).slice(-200)
+      const closed = sessions.filter(session => Date.parse(session.core_end) <= cutoff)
+      const tail = closed.filter(session => Date.parse(session.core_end) >= Date.parse(closed.at(-1)?.core_end ?? '') - 364 * dayMs)
       const known = new Set(daily.bars.map(bar => marketDate.format(Date.parse(bar.at))))
-      const result = expected === benchmarkDay && tail.length === 200 && tail.every(session => known.has(session.date))
+      const result = expected === benchmarkDay && tail.length >= 240 && tail.every(session => known.has(session.date))
         ? rankUsDaily(asset.symbol, daily.bars, expected, reference.return20) : null
       if (result) ranked.push(result)
       else unavailable.push(asset.symbol)
