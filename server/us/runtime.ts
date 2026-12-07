@@ -1018,6 +1018,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     const recent = database().prepare('SELECT value FROM us_scan_reports ORDER BY at DESC,id DESC LIMIT 4').all()
       .map(row => JSON.parse(String(row.value)) as UsScanReport).map(item => ({
         id: item.id, at: item.publishedAt ?? item.at, barEnd: item.marketBarEnd,
+        benchmarks: item.benchmarks, pulse: item.marketPulse,
         evaluated: item.results.filter(row => !row.reason && row.barEnd && row.barEnd === item.marketBarEnd).length,
         buys: item.results.filter(row => row.decision?.direction === 'AL' && row.decision.plan).length,
         sells: item.results.filter(row => row.decision?.direction === 'SAT').length,
@@ -1026,7 +1027,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     const closing = database().prepare("SELECT value FROM market_state WHERE key LIKE 'closing-report/%' ORDER BY key DESC LIMIT 3").all()
       .map(row => JSON.parse(String(row.value)) as UsClosingReport).map(item => ({
         day: item.day, generatedAt: item.generatedAt, scans: item.summary.scans, buys: item.summary.buys,
-        sells: item.summary.sells, missingRows: item.summary.missingRows, rankingCoverage: item.quality.rankingCoverage, market: item.market.pulse,
+        sells: item.summary.sells, missingRows: item.summary.missingRows, rankingCoverage: item.quality.rankingCoverage, market: item.market.pulse, benchmarks: item.market.benchmarks,
       }))
     const previousRanking = ranking ? database().prepare("SELECT value FROM market_state WHERE key LIKE 'universe-ranking/%' AND key NOT LIKE 'universe-ranking/latest/%' ORDER BY key DESC LIMIT 12").all()
       .map(row => JSON.parse(String(row.value)) as UniverseSnapshot)
