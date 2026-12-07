@@ -17,7 +17,7 @@ import { uiRequest } from '../ui-request.ts'
 import { alpacaPaperClient, alpacaPaperCredentials, AlpacaRequestError } from './alpaca.ts'
 import { trackUsDecision, type UsDecisionMemory } from './decision-v2.ts'
 import { startUsDisclosures, usDisclosureSchema } from './disclosures.ts'
-import { evaluateUsFundamental, parseUsFundamentalPolicy, UsPolicyError } from './fundamental-filter.ts'
+import { defaultUsFundamentalPolicy, evaluateUsFundamental, parseUsFundamentalPolicy, UsPolicyError } from './fundamental-filter.ts'
 import { startUsForward, usForwardSchema } from './forward.ts'
 import { startUsForwardModels, UsForwardModelError, usForwardModelSchema } from './forward-models.ts'
 import { researchAvailable, runFundamentalResearch, UsResearchError } from './fundamental-research.ts'
@@ -111,6 +111,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
   let nextReconciliation = 0
   let attemptedSlot = ''
   let attemptedFilingsDay = ''
+  let nextInitialFundamentals = 0
   let closing = false
   const hoursByDay = new Map<string, Awaited<ReturnType<ReturnType<typeof alpacaPaperClient>['calendar']>>>()
 
@@ -172,8 +173,14 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     return new Map(database().prepare("SELECT substr(key, 5) AS symbol, value FROM market_state WHERE key LIKE 'sec/%'").all()
       .map(row => [String(row.symbol), JSON.parse(String(row.value)) as UsFundamental]))
   }
+  function activePolicy() {
+    const existing = read<UsFundamentalPolicy | null>('fundamental-policy')
+    if (existing !== undefined) return existing
+    savePolicy(defaultUsFundamentalPolicy())
+    return read<UsFundamentalPolicy>('fundamental-policy') ?? null
+  }
   function screen(now = Date.now()): UsFundamentalScreen {
-    const policy = read<UsFundamentalPolicy>('fundamental-policy') ?? null
+    const policy = activePolicy()
     const saved = fundamentalRows()
     const decisions = catalog().assets.map(asset => evaluateUsFundamental(asset.symbol, saved.get(asset.symbol), policy, now))
     const counts: UsFundamentalScreen['counts'] = { PASS: 0, FAIL: 0, REVIEW: 0 }
@@ -205,7 +212,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
   function researchView(symbol: string) {
     const report = scanView().report
     const saved = read<UsFundamental>('sec/' + symbol)
-    const policy = read<UsFundamentalPolicy>('fundamental-policy') ?? null
+    const policy = activePolicy()
     const day = marketDate.format(Date.now())
     const quotaKey = 'agents-attempts/' + day
     const eligible = Boolean(report && policy && report.policyVersion === policy.version &&
@@ -284,14 +291,14 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     if (!report || !row || reportId !== report.id) throw new MarketInputError('Önce son taramadaki bir hisseyi seç.')
     const limits = read<UsPaperLimits>('paper-risk-limits')
     if (!limits) throw new MarketInputError('Önce PAPER risk limitlerini kaydet.')
-    const policy = read<UsFundamentalPolicy>('fundamental-policy') ?? null
+    const policy = activePolicy()
     const saved = fundamentalRows()
     const at = Date.now()
     const fundamental = evaluateUsFundamental(asset.symbol, saved.get(asset.symbol), policy, at)
     if (fundamental.state !== 'PASS' || !policy) throw new MarketInputError('Hisse artık etkin temel filtreyi geçmiyor.')
     const provider = broker()
     const [portfolio, quote] = await Promise.all([provider.portfolio(), provider.quote(asset.symbol, report.settings.feed)])
-    const currentPolicyVersion = read<UsFundamentalPolicy>('fundamental-policy')?.version ?? ''
+    const currentPolicyVersion = activePolicy()?.version ?? ''
     const check = usPaperPreflight({
       asset, scan: report, row, currentPolicyVersion, portfolio, quote, limits,
       now: Date.now(), sectorOf: key => saved.get(key)?.sic?.slice(0, 2),
@@ -305,7 +312,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
   function setPaperMode(enabled: unknown) {
     if (typeof enabled !== 'boolean') throw new MarketInputError('Geçerli bir PAPER çalışma modu seç.')
     if (enabled) {
-      if (!automate || !credentials() || !scanSettings().automatic || !read<UsFundamentalPolicy>('fundamental-policy')) {
+      if (!automate || !credentials() || !scanSettings().automatic || !activePolicy()) {
         throw new MarketInputError('PAPER otomasyonu için yerel hizmet, PAPER bağlantısı, temel filtre ve otomatik teknik tarama gerekli.')
       }
       parseUsPaperLimits(read('paper-risk-limits'))
@@ -335,7 +342,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
       if (active) await paper.reconcile(provider, portfolio, paperEnabled())
       if (!report?.marketBarEnd || paper.active() || !paperEnabled() || !portfolio.account.accountRef || closing) return
       const limits = read<UsPaperLimits>('paper-risk-limits')
-      const policy = read<UsFundamentalPolicy>('fundamental-policy')
+      const policy = activePolicy()
       if (!limits || !policy || policy.version !== report.policyVersion) return
       const stored = fundamentalRows()
       const assets = new Map(catalog().assets.map(asset => [asset.symbol, asset]))
@@ -351,7 +358,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
         const currentAccess = credentials()
         if (closing || !paperEnabled() || !scanSettings().automatic || currentAccess?.key !== access.key || currentAccess?.secret !== access.secret ||
           JSON.stringify(read('paper-risk-limits')) !== JSON.stringify(limits) || !catalog().assets.some(value => value.symbol === asset.symbol)) return
-        const currentVersion = read<UsFundamentalPolicy>('fundamental-policy')?.version ?? ''
+        const currentVersion = activePolicy()?.version ?? ''
         const current = fundamentalRows()
         if (evaluateUsFundamental(row.symbol, current.get(row.symbol), policy, Date.now()).state !== 'PASS') continue
         const check = usPaperPreflight({
@@ -404,7 +411,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
         for (const row of candidates) {
           const asset = assets.get(row.symbol)
           if (closing || !options.settings().automatic) break
-          const policy = read<UsFundamentalPolicy>('fundamental-policy') ?? null
+          const policy = activePolicy()
           if (!asset || !policy || policy.version !== report.policyVersion ||
             evaluateUsFundamental(asset.symbol, read<UsFundamental>('sec/' + asset.symbol), policy, Date.now()).state !== 'PASS') continue
           try {
@@ -507,7 +514,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     const time = marketTime.format(now)
     if (time < '09:45' || time > '16:17' || !credentials()) return
     const settings = scanSettings()
-    if (!settings.automatic || !read<UsFundamentalPolicy>('fundamental-policy')) return
+    if (!settings.automatic || !activePolicy()) return
     const day = marketDate.format(now)
     const weekday = new Date(day + 'T12:00:00Z').getUTCDay()
     if (weekday === 0 || weekday === 6) return
@@ -533,12 +540,22 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
   function scheduledFundamentals() {
     if (closing || batchTask || !secContact() || (file !== ':memory:' && !existsSync(file))) return
     const now = Date.now()
+    if (!activePolicy() || read<boolean>('sec-auto-updates') === false || !catalog().assets.length) return
+    if (now >= nextInitialFundamentals) {
+      nextInitialFundamentals = now + 60 * 60_000
+      const stored = fundamentalRows()
+      if (catalog().assets.some(asset => stored.get(asset.symbol)?.sic === undefined &&
+        (read<number>('sec-unavailable/' + asset.symbol) ?? 0) < now - 86_400_000)) {
+        startFundamentalBatch()
+        return
+      }
+    }
     const time = marketTime.format(now)
     if (time < '08:00' || time >= '09:25') return
     const date = marketDate.format(now)
     const weekday = new Date(date + 'T12:00:00Z').getUTCDay()
     if (weekday === 0 || weekday === 6 || attemptedFilingsDay === date || read<string>('sec-auto-day') === date ||
-      read<boolean>('sec-auto-updates') !== true || !catalog().assets.length) return
+      read<boolean>('sec-auto-updates') === false || !catalog().assets.length) return
     attemptedFilingsDay = date
     startFundamentalBatch(true, date)
   }
@@ -583,7 +600,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
       assets,
       fundamentals: {
         stored: assets.filter(asset => saved.has(asset.symbol)).length,
-        autoUpdates: read<boolean>('sec-auto-updates') === true,
+        autoUpdates: read<boolean>('sec-auto-updates') !== false,
         batch: batch ?? (previous && (previous.state === 'running' || previous.state === 'stopping') ? {
           ...previous, state: 'stopped', message: 'Uygulama kapatıldı. Kayıtlı sonuçlardan devam edebilirsin.',
         } : previous ?? null),
@@ -789,6 +806,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
             return true
           } else if (action === 'disableFundamentalPolicy') {
             save('fundamental-policy', null)
+            save('sec-auto-updates', false)
             reply(200, screen())
             return true
           } else if (action === 'scanSettings') {
@@ -833,7 +851,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
             const asset = selectedAsset(symbol)
             const report = scanView().report ?? undefined
             const row = report?.results.find(item => item.symbol === asset.symbol)
-            const policy = read<UsFundamentalPolicy>('fundamental-policy') ?? null
+            const policy = activePolicy()
             const allowed = policy && policy.version === report?.policyVersion &&
               evaluateUsFundamental(asset.symbol, read<UsFundamental>('sec/' + asset.symbol), policy, Date.now()).state === 'PASS'
             const result = await options.recommend(broker(), asset, allowed ? row : undefined, report, feed, expiration)
