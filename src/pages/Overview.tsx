@@ -14,6 +14,9 @@ import { change, dateText, decimal, number, shortTime, timeText } from '../data/
 import { monitorStatus } from '../data/monitor'
 import type { Tone } from '../data/types'
 import { useWorkspace } from '../workspace'
+import type { UsScanView, UsScanReport } from '../../shared/us-market'
+import { usMarketRequest } from '../data/us-market'
+import { CandleChart } from '../components/Charts'
 
 const quoteValue = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 4 })
 
@@ -252,6 +255,70 @@ function NearMisses({ evaluations }: { evaluations: MonitorEvaluation[] }) {
   )
 }
 
+const usUsd = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'USD' })
+const usMoney = (n: number | null | undefined) => n == null ? '—' : usUsd.format(n)
+const usStrategyLabels = { ALPHA_V2: 'AlphaTrend V2', EMA_V2: 'EMA V2', SUPERTREND: 'SuperTrend' } as const
+
+function UsCandidateCard({ row, report }: { row: UsScanReport['results'][number]; report: UsScanReport }) {
+  const decision = row.decision!
+  const plan = decision.plan!
+  const price = row.chart?.at(-1)?.close
+  const range = row.range52 ?? row.rangeArchive
+  const [expanded, setExpanded] = useState(false)
+  const levels = [{ label: 'Giriş', value: plan.entry }, { label: 'Zarar kes', value: plan.stop },
+    { label: 'Hedef', value: plan.target }, { label: 'Destek', value: row.support }, { label: 'Direnç', value: row.resistance },
+    { label: '52 hafta zirve', value: range?.high }, { label: '52 hafta dip', value: range?.low }]
+    .filter((item): item is { label: string; value: number } => typeof item.value === 'number')
+  return <article className="candidate-card">
+    <header><div className="candidate-id"><Link to={'/abd-teknik-tarama?symbol=' + encodeURIComponent(row.symbol)} className="candidate-symbol">{row.symbol}<ArrowUpRight size={14} /></Link>
+      <span>{row.exchange} · USD · {row.sectorContext?.proxy ?? 'Sektör verisi yok'}</span></div>
+      {decision.combinedPreview ? <ScoreRing value={decision.combinedPreview.score} label="Gölge" /> : <Badge tone="muted">Birleşik yok</Badge>}</header>
+    <div className="candidate-price"><strong className="mono">{usMoney(price)}</strong><span>{row.barEnd ? shortTime(row.barEnd) : '—'} · kaynak kapanışı</span></div>
+    <div className="candidate-scores"><ScoreBar label="Temel /100" value={decision.fundamentalScore} min={50} />
+      <ScoreBar label="Teknik (normalize)" value={decision.score === null ? null : decision.score / 85 * 100} min={(decision.threshold ?? 85) / 85 * 100} /></div>
+    <dl className="level-legend"><div className="is-stop"><dt>Zarar kes</dt><dd>{usMoney(plan.stop)}</dd></div>
+      <div className="is-entry"><dt>Alım tetiği</dt><dd>{usMoney(plan.entry)}</dd></div><div className="is-target"><dt>Hedef</dt><dd>{usMoney(plan.target)}</dd></div></dl>
+    <p className="level-meta">Risk/Getiri 1 : {decimal(plan.rewardRisk)} · {plan.entry && plan.target ? 'Hedef %' + decimal((plan.target / plan.entry - 1) * 100) : '—'}</p>
+    <p>52 hafta zirve / dip: {usMoney(range?.high)} / {usMoney(range?.low)}</p>
+    <p>Destek / direnç: {usMoney(row.support)} / {usMoney(row.resistance)}</p>
+    <div className="candidate-tags"><Badge tone="green">AL</Badge><Badge tone="blue">{usStrategyLabels[plan.strategy]}</Badge><Badge tone="muted">{row.regime}</Badge>
+      {decision.fundamentals?.fiscalEnd && <Badge tone="blue">Mali dönem {decision.fundamentals.fiscalEnd}</Badge>}</div>
+    <ul className="reason-chips"><li>{decision.reason}</li><li>{plan.reason}</li><li>Teknik {decision.score ?? '—'}/85 · hedef süresi doğrulanmadı</li>
+      {decision.disclosures && <li>SEC: {decision.disclosures.filings.filter(item => item.important).length} önemli bildirim</li>}</ul>
+    {!!row.chart?.length && <button type="button" className="button secondary small" onClick={() => setExpanded(!expanded)}>{expanded ? 'Grafiği gizle' : 'İşlem grafiği'}</button>}
+    {expanded && row.chart?.length && <CandleChart candles={row.chart} indicators={[]} price={row.chart.at(-1)!.close} label={row.symbol + ' · USD'} levels={levels} />}
+    <footer><span>Yayın {shortTime(report.publishedAt ?? report.at)} · {report.settings.feed.toUpperCase()} · PAPER</span><Link to={'/abd-teknik-tarama?symbol=' + encodeURIComponent(row.symbol)} className="text-link">Tarama detayı <ArrowRight size={13} /></Link></footer>
+  </article>
+}
+function UsCandidatePanel() {
+  const [view, setView] = useState<UsScanView>()
+  const [failed, setFailed] = useState(false)
+  useEffect(() => {
+    let active = true
+    let timer: ReturnType<typeof setTimeout>
+    async function refresh() {
+      try { const result = await usMarketRequest<UsScanView>(undefined, undefined, 'scan'); if (active) { setView(result); setFailed(false) } }
+      catch { if (active) setFailed(true) }
+      finally { if (active) timer = setTimeout(refresh, 30_000) }
+    }
+    void refresh()
+    return () => { active = false; clearTimeout(timer) }
+  }, [])
+  const report = view?.report
+  const latest = view?.ranking?.latest
+  const top = new Set(latest?.top.map(row => row.symbol) ?? [])
+  const candidates = report && latest && report.policyVersion === latest.policyVersion && report.settings.feed === latest.feed ?
+    report.results.filter(row => top.has(row.symbol) && !row.reason && row.barEnd === report.marketBarEnd && row.decision?.direction === 'AL' && row.decision.plan && row.decision.episode) : []
+  return <section className="panel candidates-panel">
+    <PanelHeading title="ABD alım adayları" description="Son kayıtlı otomatik tarama · USD · Gölge birleşik puan emir ölçütü değildir."
+      actions={<Link to="/abd-teknik-tarama" className="text-link">Top 100 ve tarama <ArrowRight size={13} /></Link>} />
+    {failed && <p role="status">ABD bağlantısı okunamadı; son kayıt gösteriliyor.</p>}
+    {report && <p className="muted-text">Son tarama {dateText(report.at.slice(0,10))} · {shortTime(report.publishedAt ?? report.at)} · {candidates.length} aday · Canlı fiyat değildir.</p>}
+    {report && candidates.length ? <div className="candidate-grid">{candidates.map(row => <UsCandidateCard key={row.symbol} row={row} report={report} />)}</div> :
+      <EmptyState compact title="ABD alım adayı yok veya veri bekleniyor" description="Otomatik Top 100 strateji taraması sonucunda seçilen hisseler burada görünür." />}
+  </section>
+}
+
 export function Overview() {
   const { monitor } = useWorkspace()
   const { view, unavailable } = monitor
@@ -360,6 +427,7 @@ export function Overview() {
         </section>
       </>}
 
+      <UsCandidatePanel />
       <BulletinPanel />
     </div>
   )
