@@ -564,6 +564,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
       }
       save('sec-initial-complete', true)
     }
+    if (read<boolean>('sec-initial-complete') !== true) return
     if (time < '09:30' || attemptedFilingsDay === date || read<string>('sec-auto-day') === date || !credentials()) return
     const weekday = new Date(date + 'T12:00:00Z').getUTCDay()
     if (weekday === 0 || weekday === 6) return
@@ -687,6 +688,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     batch = job
     save('sec-batch', job)
     let errors = 0
+    let transientFailures = 0
     batchTask = (async () => {
       if (incremental) {
         job.message = 'SEC bildirim dizini okunuyor.'
@@ -700,7 +702,8 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
           const row = stored.get(asset.symbol)
           const filed = row && changed.get(row.cik)
           if (excludedUsFundamentalAsset(asset)) continue
-          if (!row && !read<number>('sec-unavailable/' + asset.symbol)) symbols.push(asset.symbol)
+          const unavailableAt = read<number>('sec-unavailable/' + asset.symbol) ?? 0
+          if ((!row || needsExpandedUsFundamental(row)) && unavailableAt < now - 30 * 86_400_000) symbols.push(asset.symbol)
           else if (row && filed && filed >= marketDate.format(Date.parse(row.observedAt))) symbols.push(asset.symbol)
         }
         job.total = symbols.length
@@ -719,6 +722,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
             save('sec-unavailable/' + symbol, Date.now())
             errors = 0
           } else {
+            transientFailures++
             const detail = error instanceof SecRequestError || error instanceof MarketInputError ? error.message :
               'Finansal işleme veya yerel kayıt hatası (' + (error instanceof Error && error.name === 'TypeError' ? 'TypeError' : 'yerel işlem') + ').'
             job.message = symbol + ' · ' + detail
@@ -732,7 +736,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
         save('sec-batch', job)
       }
       job.state = job.state === 'running' ? 'completed' : 'stopped'
-      if (job.state === 'completed' && errors === 0) {
+      if (job.state === 'completed' && transientFailures === 0) {
         if (!incremental) save('sec-initial-complete', true)
         if (autoDay) save('sec-auto-day', autoDay)
       }
