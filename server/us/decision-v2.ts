@@ -110,7 +110,15 @@ export function decideUsScan({ bar, prior, support, resistance, signals, regime,
     points('market', 'US_BENCHMARKS', aligned ? 20 : regime === 'NÖTR' ? 10 : 0),
     points('liquidity', 'VOLUME_CONFIRMATION', volumeRatio >= 1.5 ? 15 : volumeRatio >= 1 ? 10 : volumeRatio >= 0.8 ? 5 : 0),
   ], decisionAt)
-  const scored = { ...empty, score: result.total, threshold, breakdown: result.breakdown }
+  // The active technical pilot has a maximum of 85 until statistics are approved.
+  // Keep experimental ranking separate from directional decisions and execution.
+  const combinedPreview = result.total !== null && Number.isFinite(result.total) &&
+    fundamentalScore !== null && Number.isFinite(fundamentalScore) && fundamentalScore >= 0 && fundamentalScore <= 100
+    ? { version: 'us-combined-shadow-1', score: Math.round(0.7 * Math.min(100, Math.max(0, result.total / 85 * 100)) + 0.3 * fundamentalScore),
+      normalizedTechnical: Math.round(Math.min(100, Math.max(0, result.total / 85 * 100))),
+      fundamentalWeight: 0.3, status: 'SHADOW' as const }
+    : undefined
+  const scored = { ...empty, score: result.total, threshold, breakdown: result.breakdown, combinedPreview }
   if (up && regime === 'RİSKLİ') return { ...scored, reason: 'Riskli piyasa rejimi yeni alımı durdurdu.' }
   if (!plan) return { ...scored, reason: 'Geçerli giriş, zarar kes ve en az 1,5 kâr/risk oranı birlikte oluşmadı.' }
   if (!priceConfirmed) return { ...scored, reason: 'Son mum tetik yönünde kapanmadı.' }
