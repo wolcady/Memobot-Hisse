@@ -18,8 +18,8 @@ export function parseUsFundamentalPolicy(value: unknown): UsFundamentalPolicyInp
   if (typeof maxReportDays !== 'number' || !Number.isInteger(maxReportDays) || maxReportDays < 90 || maxReportDays > 730) {
     throw new UsPolicyError('Finansal dönem yaşı 90 ile 730 gün arasında olmalı.')
   }
-  if (!Array.isArray(profiles) || !profiles.length || profiles.length > 30) {
-    throw new UsPolicyError('Bir ila otuz sektör profili tanımla.')
+  if (!Array.isArray(profiles) || !profiles.length || profiles.length > 100) {
+    throw new UsPolicyError('Bir ila yüz sektör profili tanımla.')
   }
   const parsed = profiles.map((value: unknown) => {
     const { sicPrefix, rules } = fields(value)
@@ -60,6 +60,7 @@ export function evaluateUsFundamental(symbol: string, row: UsFundamental | undef
     return review('Finansal verinin karar anında erişilebilirliği doğrulanamadı.')
   }
   if (age > policy.maxReportDays) return review('Finansal dönem, profildeki yaş sınırını aştı.')
+  if (!sic || !/^\\d{4}$/.test(sic) || /^(?:672|673|677|6799)/.test(sic)) return review('Faaliyet şirketi SIC kapsamı doğrulanamadı.')
   const profile = policy.profiles.find(item => sic?.startsWith(item.sicPrefix))
   if (!profile) return review(sic ? 'Bu SIC grubu için filtre profili yok.' : 'SIC grubu doğrulanamadı.')
   const annual = row.annual
@@ -93,4 +94,27 @@ export function evaluateUsFundamental(symbol: string, row: UsFundamental | undef
     score: scoreRules.length ? Math.round(points / scoreRules.length * 100) : null,
     reasons: reasons.length ? reasons : ['Sektör profili koşulları karşılandı.'],
   }
+}
+
+/** Conservative pilot defaults, not calibrated sector investment recommendations. */
+export function defaultUsFundamentalPolicy(): UsFundamentalPolicyInput {
+  const profiles: UsFundamentalPolicyInput['profiles'] = []
+  for (let code = 1; code <= 89; code++) {
+    // Exclude public administration, non-operating/unknown groups and investment funds.
+    if (code >= 67 && code <= 69 && code !== 67) continue
+    const financial = code >= 60 && code <= 64
+    const realEstate = code === 65 || code === 67
+    const rules: UsFundamentalRule[] = financial || realEstate ? [
+      { metric: 'netMargin', role: 'gate', threshold: 0 },
+      { metric: 'revenueGrowth', role: 'score', threshold: 0 },
+      { metric: 'cashFlowMargin', role: 'score', threshold: 0 },
+    ] : [
+      { metric: 'netMargin', role: 'gate', threshold: 0 },
+      { metric: 'liabilitiesRatio', role: 'gate', threshold: 1 },
+      { metric: 'revenueGrowth', role: 'score', threshold: 0 },
+      { metric: 'cashFlowMargin', role: 'score', threshold: 0 },
+    ]
+    profiles.push({ sicPrefix: String(code).padStart(2, '0'), rules })
+  }
+  return parseUsFundamentalPolicy({ maxReportDays: 550, profiles })
 }
