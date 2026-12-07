@@ -9,8 +9,13 @@ interface Fact {
   form: string
 }
 
-type SecFacts = { cik: number; facts?: Record<string, Record<string, { units?: Record<string, Fact[]> }>> }
-type Tickers = Record<string, { cik_str: number; ticker: string }>
+type SecFacts = { cik: number | string; facts?: Record<string, Record<string, { units?: Record<string, Fact[]> }>> }
+type Tickers = Record<string, { cik_str: number | string; ticker: string }>
+
+function normalizedCik(value: unknown): number | null {
+  const number = typeof value === 'number' ? value : typeof value === 'string' && /^\d{1,10}$/.test(value) ? Number(value) : NaN
+  return Number.isSafeInteger(number) && number > 0 && number <= 9_999_999_999 ? number : null
+}
 type Company = {
   cik?: string | number; sic?: string; sicDescription?: string
   filings?: { recent?: { accessionNumber?: unknown[]; form?: unknown[]; filingDate?: unknown[]; acceptanceDateTime?: unknown[]; items?: unknown[] } }
@@ -34,9 +39,9 @@ export function secRecentDisclosures(document: Company, observedAt: string): UsS
   const recent = document.filings?.recent
   if (!recent || !Array.isArray(recent.accessionNumber) || !Array.isArray(recent.form) || !Array.isArray(recent.filingDate) ||
     recent.form.length !== recent.accessionNumber.length || recent.filingDate.length !== recent.accessionNumber.length) return undefined
-  const cik = Number(document.cik)
+  const cik = normalizedCik(document.cik)
   const observed = Date.parse(observedAt)
-  if (!Number.isSafeInteger(cik) || cik <= 0 || !Number.isFinite(observed)) return undefined
+  if (cik === null || !Number.isFinite(observed)) return undefined
   const since = marketDate.format(observed - 30 * dayMs)
   const cutoff = marketDate.format(observed)
   const rows = new Map<string, UsSecDisclosure>()
@@ -139,7 +144,7 @@ export function annualFundamental(symbol: string, document: SecFacts, cutoffDay:
     if (!fact) continue
     sources.set(fact.accn, {
       filed: fact.filed, accession: fact.accn,
-      url: 'https://www.sec.gov/Archives/edgar/data/' + document.cik + '/' + fact.accn.replaceAll('-', '') + '/' + fact.accn + '-index.html',
+      url: 'https://www.sec.gov/Archives/edgar/data/' + normalizedCik(document.cik) + '/' + fact.accn.replaceAll('-', '') + '/' + fact.accn + '-index.html',
     })
   }
   return {
@@ -198,7 +203,7 @@ export function startSec(contact: () => string | undefined, request: typeof fetc
     const existing = profileRequests.get(cik)
     if (existing) return existing
     const pendingProfile = get<Company>('https://data.sec.gov/submissions/CIK' + code + '.json').then(value => {
-      if (!value || Number(value.cik) !== cik) throw new SecRequestError('SEC şirket bildirimlerinin kimliği doğrulanamadı.')
+      if (!value || normalizedCik(value.cik) !== cik) throw new SecRequestError('SEC şirket bildirimlerinin kimliği doğrulanamadı.')
       const observedAt = new Date().toISOString()
       const snapshot = {
         sic: value.sic, sicDescription: value.sicDescription, observedAt,
@@ -227,10 +232,11 @@ export function startSec(contact: () => string | undefined, request: typeof fetc
         const input = await get<Tickers>('https://www.sec.gov/files/company_tickers.json')
         const lookup = new Map<string, number | null>()
         for (const row of Object.values(input ?? {})) {
-          if (typeof row?.ticker !== 'string' || !Number.isSafeInteger(row.cik_str) || row.cik_str <= 0) continue
+          const issuerCik = normalizedCik(row?.cik_str)
+          if (typeof row?.ticker !== 'string' || issuerCik === null) continue
           const key = secTicker(row.ticker)
           const previous = lookup.get(key)
-          lookup.set(key, previous === undefined || previous === row.cik_str ? row.cik_str : null)
+          lookup.set(key, previous === undefined || previous === issuerCik ? issuerCik : null)
         }
         if (!lookup.size) throw new SecRequestError('SEC şirket kimlikleri doğrulanamadı.')
         tickers = { validUntil: Date.now() + dayMs, lookup }
@@ -239,7 +245,11 @@ export function startSec(contact: () => string | undefined, request: typeof fetc
       if (!cik) throw new SecRequestError('Sembol için tekil bir SEC şirket kimliği bulunamadı.', true)
       const code = String(cik).padStart(10, '0')
       const document = await get<SecFacts>('https://data.sec.gov/api/xbrl/companyfacts/CIK' + code + '.json')
-      if (document?.cik !== cik) throw new SecRequestError('SEC şirket kimliği doğrulanamadı.')
+      const returnedCik = normalizedCik(document?.cik)
+      if (returnedCik !== cik) {
+        throw new SecRequestError('SEC şirket kimliği doğrulanamadı · beklenen CIK ' + code +
+          ' · gelen CIK ' + (returnedCik === null ? 'yok/geçersiz' : String(returnedCik).padStart(10, '0')), true)
+      }
       const issuer = await profile(cik, code)
       const now = new Date()
       const row = annualFundamental(symbol, document, marketDate.format(now), now.toISOString())
