@@ -29,7 +29,7 @@ import { parseUsPaperLimits, usPaperPreflight, UsPaperRiskInputError } from './p
 import { startUsRangeArchive, usRangeArchiveSchema } from './range-archive.ts'
 import { SecRequestError, startSec } from './sec.ts'
 import { startUsNotices, usNoticeSchema } from './telegram.ts'
-import { createUsTechnicalHistoryCache, initialUsScanSettings, parseUsScanSettings, runUsTechnicalScan, UsScanInputError } from './technical.ts'
+import { createUsTechnicalHistoryCache, initialUsScanSettings, parseUsScanSettings, prioritizeUsCandidates, runUsTechnicalScan, UsScanInputError } from './technical.ts'
 
 interface AssetSnapshot {
   at: string
@@ -450,7 +450,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     const candidates = catalog().assets.filter(asset => eligible.has(asset.symbol)).sort((left, right) =>
       (timestamps.get(left.symbol) ?? '').localeCompare(timestamps.get(right.symbol) ?? '') ||
       (eligible.get(right.symbol) ?? 0) - (eligible.get(left.symbol) ?? 0) || left.symbol.localeCompare(right.symbol))
-      .slice(0, settings.maxSymbols)
+      .slice(0, Math.min(96, settings.maxSymbols * 4))
     const knownDisclosures = new Map(candidates.flatMap(asset => {
       const cik = fundamentals.get(asset.symbol)?.cik
       return cik ? [[asset.symbol, disclosures.view(cik, now)] as const] : []
@@ -458,11 +458,13 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     const abort = new AbortController()
     scanController = abort
     scanError = null
-    scanTask = runUsTechnicalScan({
-      client: provider, worker, settings, candidates, policyVersion: policy.version, fundamentalScores: eligible,
+    scanTask = prioritizeUsCandidates({ client: provider, candidates, feed: settings.feed, now, limit: settings.maxSymbols, signal: abort.signal })
+      .catch(error => { if (abort.signal.aborted) throw error; return candidates.slice(0, settings.maxSymbols) })
+      .then(selected => runUsTechnicalScan({
+      client: provider, worker, settings, candidates: selected, policyVersion: policy.version, fundamentalScores: eligible,
       fundamentalsSic: new Map(candidates.map(asset => [asset.symbol, fundamentals.get(asset.symbol)?.sic])),
       eligible: eligible.size, now, signal: abort.signal, historyCache: technicalHistoryCache,
-    }).then(({ report, tape, sessions }) => {
+    })).then(({ report, tape, sessions }) => {
       abort.signal.throwIfAborted()
       const sql = database()
       sql.exec('BEGIN IMMEDIATE')
