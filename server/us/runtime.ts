@@ -182,14 +182,19 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
   function screen(now = Date.now()): UsFundamentalScreen {
     const policy = activePolicy()
     const saved = fundamentalRows()
-    const decisions = catalog().assets.map(asset => {
+    const assets = catalog().assets
+    const eligible = assets.filter(asset => !excludedUsFundamentalAsset(asset))
+    const decisions = assets.map(asset => {
       const excluded = excludedUsFundamentalAsset(asset)
       return excluded ? { symbol: asset.symbol, state: 'FAIL' as const, sic: null, score: null, reasons: [excluded] } :
         evaluateUsFundamental(asset.symbol, saved.get(asset.symbol), policy, now)
     })
     const counts: UsFundamentalScreen['counts'] = { PASS: 0, FAIL: 0, REVIEW: 0 }
     for (const decision of decisions) counts[decision.state]++
-    return { policy, counts, decisions }
+    const progress = view().fundamentals
+    return { policy, counts, decisions, progress: { eligible: eligible.length, excluded: assets.length - eligible.length,
+      stored: eligible.filter(asset => !needsExpandedUsFundamental(saved.get(asset.symbol))).length,
+      secConfigured: Boolean(secContact()), autoUpdates: progress.autoUpdates, batch: progress.batch } }
   }
   function savePolicy(value: unknown) {
     const input = parseUsFundamentalPolicy(value)
@@ -806,6 +811,12 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
             return true
           } else if (action === 'fundamentalPolicy') {
             savePolicy(policy)
+            reply(200, screen())
+            return true
+          } else if (action === 'resetFundamentalPolicy') {
+            savePolicy(defaultUsFundamentalPolicy())
+            save('sec-auto-updates', true)
+            nextInitialFundamentals = 0
             reply(200, screen())
             return true
           } else if (action === 'disableFundamentalPolicy') {
