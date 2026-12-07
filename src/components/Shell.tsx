@@ -11,6 +11,8 @@ import { monitorStatus } from '../data/monitor'
 import type { Tone } from '../data/types'
 import { useWorkspace } from '../workspace'
 import { ToneIcon } from './ui'
+import { usMarketRequest } from '../data/us-market'
+import type { UsOverviewSearchRow } from '../../shared/us-market'
 
 type NavItem = { to: string; label: string; icon: LucideIcon }
 const navGroups: { label: string; items: NavItem[] }[] = [
@@ -115,16 +117,23 @@ function SymbolSearch({ view }: { view?: MonitorView }) {
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(0)
+  const [usSymbols, setUsSymbols] = useState<UsOverviewSearchRow[]>([])
+  useEffect(() => {
+    if (!open) return
+    let alive = true
+    void usMarketRequest<UsOverviewSearchRow[]>(undefined,undefined,'search').then(rows=>{if(alive)setUsSymbols(rows)}).catch(()=>{})
+    return ()=>{alive=false}
+  },[open])
 
   const symbols = useMemo(() => {
     const seen = new Map<string, string>()
     for (const row of [...(view?.universe ?? []), ...(view?.candidates ?? []), ...(view?.evaluations ?? [])]) if (!seen.has(row.symbol)) seen.set(row.symbol, row.name)
-    return [...seen].map(([symbol, name]) => ({ symbol, name }))
-  }, [view])
+    return [...seen].map(([symbol, name]) => ({ symbol, name, market: 'BIST' })).concat(usSymbols.map(row=>({symbol:row.symbol,name:row.name,market:row.exchange})))
+  }, [view, usSymbols])
 
   const term = query.trim().toLocaleUpperCase('tr-TR')
   const code = query.trim().toUpperCase()
-  const matches = term ? symbols.filter(({ symbol, name }) => symbol.startsWith(code) || name.toLocaleUpperCase('tr-TR').includes(term)).slice(0, 8) : []
+  const matches = term ? symbols.filter(({ symbol, name }) => symbol.startsWith(code) || name.toLocaleUpperCase('tr-TR').includes(term) || name.toUpperCase().includes(code)).sort((a,b)=>Number(b.symbol===code)-Number(a.symbol===code)||Number(b.symbol.startsWith(code))-Number(a.symbol.startsWith(code))).slice(0, 8) : []
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -137,10 +146,11 @@ function SymbolSearch({ view }: { view?: MonitorView }) {
     return () => document.removeEventListener('keydown', onKey)
   }, [])
 
-  function go(symbol: string) {
+  function go(symbol: string, market = 'BIST') {
     const clean = symbol.trim().toUpperCase()
-    if (!/^[A-Z0-9]{1,16}$/.test(clean)) return
-    navigate('/hisse/' + clean)
+    if (market === 'BIST' && !/^[A-Z0-9]{1,16}$/.test(clean)) return
+    if (market !== 'BIST' && !usSymbols.some(row=>row.symbol===clean && row.exchange===market)) return
+    navigate(market==='BIST'?'/hisse/'+clean:'/abd-piyasasi?symbol='+encodeURIComponent(clean))
     setQuery('')
     setOpen(false)
     input.current?.blur()
@@ -149,24 +159,24 @@ function SymbolSearch({ view }: { view?: MonitorView }) {
   return (
     <div className="symbol-search" role="search">
       <Search size={15} aria-hidden="true" onClick={() => input.current?.focus()} />
-      <input ref={input} value={query} placeholder="Hisse ara… (THYAO)" aria-label="Hisse ara"
+      <input ref={input} value={query} placeholder="Hisse ara… (THYAO, AAPL)" aria-label="Hisse ara"
         role="combobox" aria-expanded={open && matches.length > 0} aria-controls="symbol-search-results" aria-autocomplete="list"
         onChange={(event) => { setQuery(event.target.value); setOpen(true); setActive(0) }}
         onFocus={() => setOpen(true)} onBlur={() => setTimeout(() => setOpen(false), 120)}
         onKeyDown={(event) => {
           if (event.key === 'ArrowDown') { event.preventDefault(); setActive((active + 1) % Math.max(matches.length, 1)) }
           else if (event.key === 'ArrowUp') { event.preventDefault(); setActive((active - 1 + matches.length) % Math.max(matches.length, 1)) }
-          else if (event.key === 'Enter') go(matches[active]?.symbol ?? query)
+          else if (event.key === 'Enter') go(matches[active]?.symbol ?? query, matches[active]?.market)
           else if (event.key === 'Escape') { setQuery(''); input.current?.blur() }
         }} />
       <kbd aria-hidden="true">Ctrl K</kbd>
       {open && matches.length > 0 && (
         <ul className="search-results" id="symbol-search-results" role="listbox">
           {matches.map((row, index) => (
-            <li key={row.symbol}>
+            <li key={row.market+'/'+row.symbol}>
               <button type="button" role="option" aria-selected={index === active} onMouseDown={(event) => event.preventDefault()}
-                onClick={() => go(row.symbol)}>
-                <strong>{row.symbol}</strong><span>{row.name}</span>
+                onClick={() => go(row.symbol,row.market)}>
+                <strong>{row.symbol} · {row.market}</strong><span>{row.name}</span>
               </button>
             </li>
           ))}
@@ -225,7 +235,7 @@ export function Shell() {
       <aside className={`sidebar ${menuOpen ? 'is-open' : ''}`} id="app-sidebar">
         <Link className="brand" to="/" onClick={() => setMenuOpen(false)} title="MemoBot Hisse">
           <span className="brand-mark" aria-hidden="true"><ChartCandlestick size={18} strokeWidth={2.1} /></span>
-          <span><strong>MemoBot <span>Hisse</span></strong><small>BIST analiz terminali</small></span>
+          <span><strong>MemoBot <span>Hisse</span></strong><small>BIST ve ABD analiz terminali</small></span>
         </Link>
         <nav className="side-nav" aria-label="Ana menü">
           {navGroups.map((group) => (
