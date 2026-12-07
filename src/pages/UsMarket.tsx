@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { usExchanges } from '../../shared/us-market'
 import type { UsExchange, UsFundamental, UsMarketView, UsPaperPortfolio, UsPriceHistory, UsStockFeed } from '../../shared/us-market'
 import { CandleChart } from '../components/Charts'
@@ -22,8 +22,11 @@ export function UsMarket() {
   const [history, setHistory] = useState<UsPriceHistory>()
   const [feed, setFeed] = useState<UsStockFeed>('iex')
   const [selection, setSelection] = useState<UsExchange[]>([])
-  const [query, setQuery] = useState('')
+  const [params] = useSearchParams()
+  const selectedSymbol = params.get('symbol') ?? ''
+  const [query, setQuery] = useState(selectedSymbol)
   const [page, setPage] = useState(0)
+  useEffect(()=>{setQuery(selectedSymbol);setPage(0)},[selectedSymbol])
   const [busy, setBusy] = useState(true)
   const [message, setMessage] = useState('')
   const batch = state?.fundamentals.batch
