@@ -5,7 +5,7 @@ import { dirname, resolve } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { usDecisionSignals, usExchanges, usMarketPath, usResearchMetrics } from '../../shared/us-market.ts'
 import type {
-  UsAsset, UsExchange, UsFundamental, UsFundamentalBatch, UsFundamentalPolicy, UsFundamentalResearch, UsFundamentalScreen, UsMarketView, UsPriceHistory,
+  UsAsset, UsDailyBar, UsExchange, UsFundamental, UsFundamentalBatch, UsFundamentalPolicy, UsFundamentalResearch, UsFundamentalScreen, UsMarketView, UsPriceHistory,
   UsScanReport, UsScanSettings, UsScanView, UsScanPerformance,
   UsPaperLimits, UsPaperPreflight, UsPaperSettingsView,
 } from '../../shared/us-market.ts'
@@ -14,7 +14,7 @@ import type { ReplayBar } from '../backtest/strategy-replay.ts'
 import { localBulletinRequest } from '../bulletins/runtime.ts'
 import type { MonitorTelegram } from '../monitor/telegram.ts'
 import { uiRequest } from '../ui-request.ts'
-import { alpacaPaperClient, alpacaPaperCredentials, AlpacaRequestError } from './alpaca.ts'
+import { alpacaPaperClient, alpacaPaperCredentials, AlpacaRequestError, closedDailyBars } from './alpaca.ts'
 import { trackUsDecision, type UsDecisionMemory } from './decision-v2.ts'
 import { startUsDisclosures, usDisclosureSchema } from './disclosures.ts'
 import { defaultUsFundamentalPolicy, excludedUsFundamentalAsset, needsExpandedUsFundamental, evaluateUsFundamental, parseUsFundamentalPolicy, UsPolicyError } from './fundamental-filter.ts'
@@ -31,6 +31,7 @@ import { SecRequestError, startSec } from './sec.ts'
 import { startUsNotices, usNoticeSchema } from './telegram.ts'
 import { createUsTechnicalHistoryCache, initialUsScanSettings, parseUsScanSettings, runUsTechnicalScan, UsScanInputError } from './technical.ts'
 
+import { initialUsModel, markUsModel, planUsModel, settleUsModel, type UsModelState } from './model-portfolio.ts'
 import { buildUsClosingReport, type UsClosingReport } from './closing-report.ts'
 import { buildUsUniverseRanking, usUniverseRankVersion } from './universe-ranking.ts'
 
@@ -685,6 +686,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     finally { checkingFundamentalSession = false }
   }
   const timer = automate ? setInterval(() => {
+    scheduledModelPortfolio()
     void scheduledRanking().catch(() => { rankingError = 'Geniş evren zamanlaması başarısız.' })
     void scheduledScan().catch(() => { scanError = 'Otomatik tarama ayarları okunamadı.' })
     void scheduledFundamentals().catch(() => { /* A later UI request can report the local storage error. */ })
@@ -873,6 +875,73 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     historyRequests.set(key, pending)
     return pending
   }
+  let modelTask: Promise<void> | undefined
+  let modelError: string | null = null
+  let nextModelAttempt = 0
+  function modelView() {
+    return { ...read<UsModelState>('model-portfolio') ?? initialUsModel(), running: Boolean(modelTask), error: modelError }
+  }
+  async function updateModelPortfolio(day: string, ranking: UniverseSnapshot) {
+    const state = read<UsModelState>('model-portfolio') ?? initialUsModel()
+    if (state.marks.some(row => row.day === day && row.complete)) return
+    const provider = broker()
+    const nextDay = new Date(Date.parse(day + 'T12:00:00Z') + 8 * 86_400_000).toISOString().slice(0, 10)
+    const sessions = await provider.calendar('NYSE', day, nextDay)
+    const current = sessions.find(row => row.date === day)
+    const next = sessions.find(row => row.date > day)
+    const now = Date.now()
+    if (!current || !next || now < Date.parse(current.core_end) + 15 * 60_000) return
+    const pending = state.revisions.find(row => !row.settledAt)
+    const symbols = new Set(['SPY', ...state.account.positions.map(row => row.symbol),
+      ...(pending?.executeDay === day ? pending.decisions.map(row => row.symbol) : [])])
+    const bars = new Map<string, UsDailyBar>()
+    for (let offset = 0; offset < symbols.size; offset += 32) {
+      const group = [...symbols].slice(offset, offset + 32)
+      const rows = await provider.dailyBatch(group, ranking.feed, day, new Date(now).toISOString())
+      for (const symbol of group) {
+        const bar = closedDailyBars(rows.get(symbol) ?? [], [current], now - 15 * 60_000).bars[0]
+        if (bar) bars.set(symbol, bar)
+      }
+    }
+    if (closing) return
+    if (pending && pending.executeDay < day) {
+      pending.settledAt = new Date(now).toISOString()
+      pending.fills = pending.decisions.filter(row => row.action !== 'TUT').map(row => ({
+        symbol: row.symbol, action: row.action === 'AL' ? 'AL' : 'ÇIKAR', state: 'SKIPPED', units: 0, price: null, fee: 0,
+        reason: 'Planlanan seans kaçırıldı; geriye dönük sanal emir oluşturulmadı.' }))
+    }
+    if (pending?.executeDay === day) {
+      const needed = [...state.account.positions.map(row => row.symbol), ...pending.decisions.filter(row => row.action !== 'TUT').map(row => row.symbol)]
+      if (needed.some(symbol => !bars.has(symbol))) throw new Error('Model portföy açılış fiyatları eksik.')
+      settleUsModel(state, pending, bars, new Date(now).toISOString())
+    }
+    const spy = bars.get('SPY')
+    if (!spy) throw new Error('Model portföy SPY kapanışı eksik.')
+    markUsModel(state, day, bars, spy.close)
+    const monday = (value: string) => {
+      const date = new Date(value + 'T12:00:00Z')
+      date.setUTCDate(date.getUTCDate() - (date.getUTCDay() + 6) % 7)
+      return date.toISOString().slice(0, 10)
+    }
+    if (monday(next.date) !== monday(day) && !state.revisions.some(row => row.day === day || !row.settledAt) &&
+      now < Date.parse(next.core_start) && state.marks.at(-1)?.complete) {
+      const facts = new Map(screen(now).decisions.filter(row => row.state === 'PASS' && row.sic && row.score !== null)
+        .map(row => [row.symbol, { score: row.score, sector: row.sic!.slice(0, 2) }]))
+      state.revisions.push(planUsModel(state, ranking.ranked, facts, day, next.date, new Date(now).toISOString()))
+    }
+    save('model-portfolio', state)
+  }
+  function scheduledModelPortfolio() {
+    if (closing || modelTask || !credentials() || Date.now() < nextModelAttempt || (file !== ':memory:' && !existsSync(file))) return
+    nextModelAttempt = Date.now() + 60_000
+    const day = marketDate.format(Date.now())
+    const ranking = read<UniverseSnapshot>('universe-ranking/latest/' + scanSettings().feed)
+    if (!ranking || ranking.phase !== 'close' || ranking.tradingDay !== day || ranking.session !== day) return
+    modelTask = updateModelPortfolio(day, ranking).then(() => { modelError = null }).catch(error => {
+      modelError = error instanceof Error ? error.message : 'Model portföy güncellenemedi.'
+    }).finally(() => { modelTask = undefined })
+  }
+
   async function closingReport(day: string): Promise<{ state: 'WAITING' | 'CLOSED' | 'HOLIDAY' | 'UNAVAILABLE'; report?: UsClosingReport }> {
     const existing = read<UsClosingReport>('closing-report/' + day)
     if (existing) return { state: 'CLOSED', report: existing }
@@ -900,6 +969,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
 
   return {
     closingReport,
+    modelView,
     replay: {
       reports(from: string, through: string) {
         return database().prepare('SELECT value FROM us_scan_reports WHERE at BETWEEN ? AND ? ORDER BY at, id')
@@ -926,6 +996,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
       }
       try {
         if (request.method === 'GET') {
+          if (request.url === usMarketPath + '?modelPortfolio=1') { reply(200, modelView()); return true }
           if (request.url === usMarketPath + '?screen=1') { reply(200, screen()); return true }
           if (request.url === usMarketPath + '?scan=1') { reply(200, scanView()); return true }
           if (request.url === usMarketPath + '?paper=1') { reply(200, paperSettings()); return true }
@@ -1081,7 +1152,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
       rankingController?.abort()
       noticeController.abort()
       if (batch?.state === 'running') batch.state = 'stopping'
-      await Promise.all([rankingTask, batchTask, scanTask, paperTask, noticeTask, optionsTask, forwardTask, rangeTask, disclosureTask,
+      await Promise.all([modelTask, rankingTask, batchTask, scanTask, paperTask, noticeTask, optionsTask, forwardTask, rangeTask, disclosureTask,
         disclosures.close(), researchTask?.catch(() => {})])
       db?.close()
       db = undefined
