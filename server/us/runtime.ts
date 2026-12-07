@@ -111,7 +111,6 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
   let nextReconciliation = 0
   let attemptedSlot = ''
   let attemptedFilingsDay = ''
-  let nextInitialFundamentals = 0
   let closing = false
   const hoursByDay = new Map<string, Awaited<ReturnType<ReturnType<typeof alpacaPaperClient>['calendar']>>>()
 
@@ -546,31 +545,40 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
       scanError = error instanceof AlpacaRequestError || error instanceof MarketInputError ? error.message : 'Otomatik ABD taraması başlatılamadı.'
     }
   }
-  function scheduledFundamentals() {
-    if (closing || batchTask || !secContact() || (file !== ':memory:' && !existsSync(file))) return
+  let checkingFundamentalSession = false
+  async function scheduledFundamentals() {
+    if (closing || batchTask || checkingFundamentalSession || !secContact() || (file !== ':memory:' && !existsSync(file))) return
     const now = Date.now()
     if (!activePolicy() || read<boolean>('sec-auto-updates') === false || !catalog().assets.length) return
-    if (now >= nextInitialFundamentals) {
-      nextInitialFundamentals = now + 60 * 60_000
+    const date = marketDate.format(now)
+    const time = marketTime.format(now)
+    const initial = read<boolean>('sec-initial-complete') !== true
+    if (initial && read<string>('sec-initial-attempt-day') !== date) {
       const stored = fundamentalRows()
-      if (catalog().assets.some(asset => !excludedUsFundamentalAsset(asset) && needsExpandedUsFundamental(stored.get(asset.symbol)) &&
-        (read<number>('sec-unavailable/' + asset.symbol) ?? 0) < now - 86_400_000)) {
+      const missing = catalog().assets.some(asset => !excludedUsFundamentalAsset(asset) && needsExpandedUsFundamental(stored.get(asset.symbol)) &&
+        !read<number>('sec-unavailable/' + asset.symbol))
+      if (missing) {
+        save('sec-initial-attempt-day', date)
         startFundamentalBatch()
         return
       }
+      save('sec-initial-complete', true)
     }
-    const time = marketTime.format(now)
-    if (time < '08:00' || time >= '09:25') return
-    const date = marketDate.format(now)
+    if (time < '09:30' || attemptedFilingsDay === date || read<string>('sec-auto-day') === date || !credentials()) return
     const weekday = new Date(date + 'T12:00:00Z').getUTCDay()
-    if (weekday === 0 || weekday === 6 || attemptedFilingsDay === date || read<string>('sec-auto-day') === date ||
-      read<boolean>('sec-auto-updates') === false || !catalog().assets.length) return
+    if (weekday === 0 || weekday === 6) return
+    checkingFundamentalSession = true
     attemptedFilingsDay = date
-    startFundamentalBatch(true, date)
+    try {
+      const sessions = hoursByDay.get(date) ?? await broker().calendar('NYSE', date, date)
+      if (!closing && !batchTask && read<boolean>('sec-auto-updates') !== false &&
+        sessions.some(session => now >= Date.parse(session.core_start))) startFundamentalBatch(true, date)
+    } catch { /* Avoid repeated provider requests; a manual refresh remains available. */ }
+    finally { checkingFundamentalSession = false }
   }
   const timer = automate ? setInterval(() => {
     void scheduledScan().catch(() => { scanError = 'Otomatik tarama ayarları okunamadı.' })
-    try { scheduledFundamentals() } catch { /* A later UI request can report the local storage error. */ }
+    void scheduledFundamentals().catch(() => { /* A later UI request can report the local storage error. */ })
     try { startPaperWork() } catch { paperError = 'PAPER arşivinin durumu okunamadı.' }
     startNoticeWork()
     try { startOptionWork() } catch { optionError = 'Opsiyon arşivi okunamadı.' }
@@ -669,10 +677,9 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     if (!secContact()) throw new MarketInputError('Ayarlar → Bağlantılar bölümünden SEC iletişim adresini kaydet.')
     const assets = catalog().assets
     if (!assets.length) throw new MarketInputError('Önce seçili borsaların varlık listesini güncelle.')
-    const retryAfter = Date.now() - 86_400_000
     const stored = fundamentalRows()
     const symbols = incremental ? [] : assets.filter(asset => !excludedUsFundamentalAsset(asset)).map(asset => asset.symbol).filter(symbol =>
-      needsExpandedUsFundamental(stored.get(symbol)) && (read<number>('sec-unavailable/' + symbol) ?? 0) < retryAfter)
+      needsExpandedUsFundamental(stored.get(symbol)) && !read<number>('sec-unavailable/' + symbol))
     const job: UsFundamentalBatch = {
       startedAt: new Date().toISOString(), finishedAt: null, total: symbols.length, processed: 0, stored: 0,
       unavailable: 0, state: 'running', message: null,
@@ -684,15 +691,20 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
       if (incremental) {
         job.message = 'SEC bildirim dizini okunuyor.'
         const now = Date.now()
-        const from = new Date(Date.parse(marketDate.format(now)) - 14 * 86_400_000).toISOString().slice(0, 10)
+        const previousDay = read<string>('sec-auto-day')
+        const previous = previousDay ? Date.parse(previousDay) : NaN
+        const today = Date.parse(marketDate.format(now))
+        const from = new Date(Math.max(today - 31 * 86_400_000, Number.isFinite(previous) ? Math.min(previous, today - 86_400_000) : today - 14 * 86_400_000)).toISOString().slice(0, 10)
         const changed = await sec.changedIssuers(from, now)
         for (const asset of assets) {
           const row = stored.get(asset.symbol)
           const filed = row && changed.get(row.cik)
-          if (!excludedUsFundamentalAsset(asset) && row && filed && filed >= marketDate.format(Date.parse(row.observedAt))) symbols.push(asset.symbol)
+          if (excludedUsFundamentalAsset(asset)) continue
+          if (!row && !read<number>('sec-unavailable/' + asset.symbol)) symbols.push(asset.symbol)
+          else if (row && filed && filed >= marketDate.format(Date.parse(row.observedAt))) symbols.push(asset.symbol)
         }
         job.total = symbols.length
-        if (job.state === 'running') job.message = symbols.length ? null : 'Son 14 günde kayıtlı şirketler için işlenecek yeni bildirim bulunamadı.'
+        if (job.state === 'running') job.message = symbols.length ? null : 'Yeni finansal bildirim veya eksik şirket bulunamadı.'
       }
       for (const symbol of symbols) {
         if (job.state !== 'running') break
@@ -720,7 +732,10 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
         save('sec-batch', job)
       }
       job.state = job.state === 'running' ? 'completed' : 'stopped'
-      if (autoDay && job.state === 'completed') save('sec-auto-day', autoDay)
+      if (job.state === 'completed' && errors === 0) {
+        if (!incremental) save('sec-initial-complete', true)
+        if (autoDay) save('sec-auto-day', autoDay)
+      }
     })().catch(error => {
       job.state = 'stopped'
       job.message = error instanceof SecRequestError ? error.message : 'Yükleme durdu. Yerel kayıt erişimini kontrol et.'
@@ -822,7 +837,6 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
           } else if (action === 'resetFundamentalPolicy') {
             savePolicy(defaultUsFundamentalPolicy())
             save('sec-auto-updates', true)
-            nextInitialFundamentals = 0
             reply(200, screen())
             return true
           } else if (action === 'disableFundamentalPolicy') {
