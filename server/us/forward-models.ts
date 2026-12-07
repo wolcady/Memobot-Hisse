@@ -42,8 +42,21 @@ export function forwardModelExamples(records: readonly UsForwardRecord[], asOf: 
 }
 type Example = ReturnType<typeof forwardModelExamples>[number]
 
+function matchingCohort(row: UsForwardRecord, cohort: UsForwardCohort) {
+  return row.strategy === cohort.strategy && row.strategyVersion === cohort.strategyVersion &&
+    row.decisionVersion === cohort.decisionVersion && row.policyVersion === cohort.policyVersion &&
+    row.rule.version === cohort.ruleVersion && row.feed === cohort.feed
+}
+
+function uniqueRecords(records: readonly UsForwardRecord[]) {
+  const counts = new Map<string, number>()
+  for (const row of records) counts.set(row.id, (counts.get(row.id) ?? 0) + 1)
+  return records.filter(row => counts.get(row.id) === 1)
+}
+
 export function fitUsForwardModel(cohort: UsForwardCohort, records: readonly UsForwardRecord[], now: number): UsFrozenForwardModel {
-  const examples = forwardModelExamples(records, now)
+  const examples = forwardModelExamples(uniqueRecords(records.filter(row =>
+    matchingCohort(row, cohort) && Date.parse(row.publishedAt) >= now - 90 * day)), now)
   const trainingSessions = new Set(examples.map(row => row.session)).size
   if (examples.length < minimumSamples || trainingSessions < minimumSessions) {
     throw new UsForwardModelError('Modeli sabitlemek için en az 30 uygun kapanış ve 10 farklı seans gerekli.')
@@ -74,9 +87,9 @@ export function fitUsForwardModel(cohort: UsForwardCohort, records: readonly UsF
 export function assessUsForwardModel(model: UsFrozenForwardModel, records: readonly UsForwardRecord[], now: number) {
   const frozen = Date.parse(model.frozenAt)
   const cutoffDay = plusDays(model.evaluateThrough, 1)
-  const examples: Example[] = forwardModelExamples(records.filter(row =>
-    row.session >= model.evaluateFrom && row.session <= model.evaluateThrough && Date.parse(row.publishedAt) > frozen &&
-    row.resolvedAt !== null && Number.isFinite(Date.parse(row.resolvedAt)) && marketDay.format(Date.parse(row.resolvedAt)) <= cutoffDay), now)
+  const examples: Example[] = forwardModelExamples(uniqueRecords(records.filter(row =>
+    matchingCohort(row, model.cohort) && row.session >= model.evaluateFrom && row.session <= model.evaluateThrough && Date.parse(row.publishedAt) > frozen &&
+    row.resolvedAt !== null && Number.isFinite(Date.parse(row.resolvedAt)) && marketDay.format(Date.parse(row.resolvedAt)) <= cutoffDay)), now)
   const bySession = new Map<string, number[]>()
   const baselineLoss: number[] = []
   const modelLoss: number[] = []
