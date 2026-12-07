@@ -363,28 +363,30 @@ function UsMarketSummary({data}:{data?:UsOverviewView}) {
       <div className="overview-market-grid">
         {(report?.benchmarks??[]).map(row=><div key={row.symbol}><small>{row.symbol==='SPY'?'S&P 500 · SPY':row.symbol==='QQQ'?'Nasdaq 100 · QQQ':row.symbol}</small><strong>{usMoney(row.price)}</strong><span>{row.sessionChangePercent==null?'—':change(row.sessionChangePercent)} · Açılışa göre</span><span>Hacim {row.sessionVolume==null?'—':number(row.sessionVolume)}</span><span>ATR %{row.volatilityPercent==null?'—':decimal(row.volatilityPercent)}</span><span>EMA50/200 {row.fast==null||row.slow==null?'—':row.fast>row.slow?'Yukarı':'Aşağı'}</span></div>)}
         <div><small>Russell 2000 · IWM</small><strong>{pulse?.smallCapsPercent==null?'—':change(pulse.smallCapsPercent)}</strong><span>Açılışa göre</span></div>
+        <VixIndicator vix={data?.vix}/>
         <div><small>Sektör ETF katılımı</small><strong>{pulse?pulse.rising+'↑ / '+pulse.falling+'↓':'—'}</strong><span>{pulse?pulse.missing+' eksik':'Veri bekleniyor'}</span></div>
       </div>
       {!!pulse?.sectors.length&&<details><summary>Sektörler</summary><div className="overview-market-grid">{pulse.sectors.map(row=><div key={row.symbol}><small>{row.symbol}</small><strong>{row.changePercent==null?'—':change(row.changePercent)}</strong><span>Hacim {row.volume==null?'—':number(row.volume)}</span></div>)}</div></details>}
-      <p className="muted-text">ETF göstergeleri endeksin kendisi değildir. VIX doğrulanmış kaynak bekliyor.</p>
+      <p className="muted-text">ETF göstergeleri endeksin kendisi değildir. VIX Cboe günlük kapanışıdır, canlı veri değildir.</p>
     </div>
   </section>
 }
-function ArchivedUsIndicators({benchmarks,pulse}:{benchmarks?:UsScanReport['benchmarks'];pulse?:UsScanReport['marketPulse']|null}) {
+function VixIndicator({vix}:{vix?:UsOverviewView['vix']}) { return <div><small>VIX · Cboe kapanış</small><strong>{vix?decimal(vix.close):'—'}</strong><span>{vix?dateText(vix.day)+' · '+(vix.changePercent==null?'—':change(vix.changePercent)):'Kayıt bekleniyor'}</span></div> }
+function ArchivedUsIndicators({benchmarks,pulse,vix}:{benchmarks?:UsScanReport['benchmarks'];pulse?:UsScanReport['marketPulse']|null;vix?:UsOverviewView['vix']}) {
   return <div className="overview-market-grid">
     {['SPY','QQQ'].map(symbol=>{
       const row=benchmarks?.find(item=>item.symbol===symbol)
       return <div key={symbol}><small>{symbol==='SPY'?'S&P 500 · SPY':'Nasdaq 100 · QQQ'}</small><strong>{usMoney(row?.price)}</strong><span>{row?.sessionChangePercent==null?'—':change(row.sessionChangePercent)} · Açılışa göre</span>{row?.observedAt&&<span>{shortTime(row.observedAt)}</span>}</div>
     })}
     <div><small>Russell 2000 · IWM</small><strong>{pulse?.smallCapsPercent==null?'—':change(pulse.smallCapsPercent)}</strong><span>Açılışa göre</span></div>
-    <div><small>VIX</small><strong>—</strong><span>Doğrulanmış kaynak bekleniyor</span></div>
+    <VixIndicator vix={vix}/>
   </div>
 }
 function UsSessionReports({data}:{data?:UsOverviewView}) {
   if(!data||(!data.closing.length&&!data.recent.length))return <EmptyState compact title="ABD seans raporu bekleniyor"/>
   return <div className="monitor-feed">
-    {data.closing.map((row,i)=><details className="monitor-report" key={row.day} open={i===0?true:undefined}><summary className="monitor-report-summary"><Badge tone="green">ABD kapanış</Badge><span>{row.buys} AL · {row.sells} SAT · {row.scans} tarama</span><time>{dateText(row.day)}</time></summary><div className="monitor-report-body"><p>Yayın {shortTime(row.generatedAt)} · Sıralama kapsamı %{decimal(row.rankingCoverage*100)} · {row.missingRows} eksik satır</p><ArchivedUsIndicators benchmarks={row.benchmarks} pulse={row.market}/>{row.market&&<p>Sektör ETF: {row.market.rising} yükselen, {row.market.falling} düşen, {row.market.missing} eksik.</p>}</div></details>)}
-    {data.recent.map(row=><details key={row.id} className="monitor-report"><summary className="monitor-report-summary"><Badge tone="teal">ABD 15 dk</Badge><span>{row.evaluated} değerlendirildi · {row.buys} AL · {row.sells} SAT</span><time>{shortTime(row.at)}</time></summary><div className="monitor-report-body"><p>Mum kapanışı {row.barEnd?shortTime(row.barEnd):'—'} · {row.missing} eksik kayıt.</p><ArchivedUsIndicators benchmarks={row.benchmarks} pulse={row.pulse}/><Link to="/abd-teknik-tarama" className="text-link">ABD tarama arşivi</Link></div></details>)}
+    {data.closing.map((row,i)=><details className="monitor-report" key={row.day} open={i===0?true:undefined}><summary className="monitor-report-summary"><Badge tone="green">ABD kapanış</Badge><span>{row.buys} AL · {row.sells} SAT · {row.scans} tarama</span><time>{dateText(row.day)}</time></summary><div className="monitor-report-body"><p>Yayın {shortTime(row.generatedAt)} · Sıralama kapsamı %{decimal(row.rankingCoverage*100)} · {row.missingRows} eksik satır</p><ArchivedUsIndicators benchmarks={row.benchmarks} pulse={row.market} vix={row.vix}/>{row.market&&<p>Sektör ETF: {row.market.rising} yükselen, {row.market.falling} düşen, {row.market.missing} eksik.</p>}</div></details>)}
+    {data.recent.map(row=><details key={row.id} className="monitor-report"><summary className="monitor-report-summary"><Badge tone="teal">ABD 15 dk</Badge><span>{row.evaluated} değerlendirildi · {row.buys} AL · {row.sells} SAT</span><time>{shortTime(row.at)}</time></summary><div className="monitor-report-body"><p>Mum kapanışı {row.barEnd?shortTime(row.barEnd):'—'} · {row.missing} eksik kayıt.</p><ArchivedUsIndicators benchmarks={row.benchmarks} pulse={row.pulse} vix={row.vix}/><Link to="/abd-teknik-tarama" className="text-link">ABD tarama arşivi</Link></div></details>)}
   </div>
 }
 function UsRules({data}:{data?:UsOverviewView}) {
