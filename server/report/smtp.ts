@@ -20,7 +20,7 @@ export function reportMessage(user: string, files: ReportFiles) {
     from: { name: 'MemoBot Hisse', address: user }, to: [{ address: user }],
     subject: 'MemoBot Hisse Günlük Strateji Raporu | ' + files.day,
     messageId: '<memobot-hisse-' + files.day + '@memobot.local>',
-    text: files.day + ' BIST seansının kapanış raporu iki ekte yer alıyor.',
+    text: files.day + ' günlük piyasa kapanış raporu iki ekte yer alıyor.',
     attachments: [
       { filename: names.json, content: files.json, contentType: 'application/json' },
       { filename: names.markdown, content: files.markdown, contentType: 'text/markdown; charset=utf-8' },
