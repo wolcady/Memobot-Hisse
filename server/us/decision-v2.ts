@@ -2,7 +2,7 @@ import type { UsScanDecision, UsScanReport, UsTechnicalSignal } from '../../shar
 import { technicalV2, type TechnicalV2Evidence } from '../monitor/technical-v2.ts'
 import type { Bar } from '../strategy/data.ts'
 
-export const usDecisionVersion = 'us-decision-v2-pilot-1'
+export const usDecisionVersion = 'us-decision-v2-full-catalog-2'
 type Trend = UsScanReport['results'][number]['regime']
 type Row = UsScanReport['results'][number]
 
@@ -24,7 +24,7 @@ export function trackUsDecision(row: Row, report: UsScanReport, previous: UsDeci
   if (prior && barEnd < prior.barEnd) return undefined
   const active = new Set(row.signals.filter(signal => signal.direction !== 'BEKLE').map(signal => signal.direction))
   if (decision.direction === 'BEKLE') {
-    if (!active.size && row.signals.every(signal => signal.available === true) && (!prior || barEnd > prior.barEnd)) {
+    if (!active.size && row.signals.filter(signal => !signal.applicability || signal.applicability === 'APPLICABLE').every(signal => signal.available === true) && (!prior || barEnd > prior.barEnd)) {
       return { key, barEnd, since: null, direction: null, seenSetup: prior?.seenSetup ?? false } satisfies UsDecisionMemory
     }
     return undefined
@@ -91,8 +91,9 @@ export function decideUsScan({ bar, prior, support, resistance, signals, regime,
     !Number.isFinite(support) || !Number.isFinite(resistance) || support <= 0 || resistance < support) {
     return wait('Karar anı, fiyat veya gözlem zamanları doğrulanamadı.')
   }
-  if (signals.some(signal => signal.available === false)) return wait('Seçili stratejilerin tümünden doğrulanabilir çıktı alınamadı.')
-  const active = signals.filter(signal => signal.direction !== 'BEKLE')
+  const applicable = signals.filter(signal => !signal.applicability || signal.applicability === 'APPLICABLE')
+  if (!applicable.some(signal => signal.available === true)) return wait('Uygulanabilir stratejilerden doğrulanmış çıktı alınamadı.')
+  const active = applicable.filter(signal => signal.available !== false && signal.direction !== 'BEKLE')
   if (!active.length) return wait('Teyitli teknik tetik oluşmadı.')
   if (active.some(signal => signal.direction !== active[0].direction)) return wait('AL ve SAT tetikleri çelişiyor.')
   const up = active[0].direction === 'AL'
