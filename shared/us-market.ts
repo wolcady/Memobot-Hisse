@@ -564,7 +564,35 @@ export function usDecisionSignals(row: UsScanReport['results'][number]) {
   return row.decision ? row.decision.plan ? [row.decision.plan] : [] : row.signals
 }
 
+export interface UsUniverseRankingView {
+  version: string
+  tradingDay: string
+  session: string
+  phase: 'open' | 'close'
+  observedAt: string
+  feed: UsStockFeed
+  policyVersion: string
+  eligible: number
+  rankedCount: number
+  unavailableCount: number
+  top: {
+    symbol: string
+    score: number
+    dailyScore?: number
+    openingReturn?: number
+    high52: number | null
+    low52: number | null
+    distanceFromHigh52: number | null
+    distanceFromLow52: number | null
+    range52Score: number
+    range52State: string
+    above50: boolean
+    above200: boolean
+  }[]
+}
+
 export interface UsScanView {
+  ranking?: { latest: UsUniverseRankingView | null; running: boolean; progress: { processed: number; total: number } | null; error: string | null }
   settings: UsScanSettings
   report: UsScanReport | null
   running: boolean
