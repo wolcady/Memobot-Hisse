@@ -12,11 +12,14 @@ import type { ClosingReportStatus, ReportDeliveryState } from '../../shared/clos
 import { iso, localDay, shiftDay } from '../bist/calendar.ts'
 import type { BulletinMailbox } from '../bulletins/config.ts'
 import { uiRequest } from '../ui-request.ts'
+import type { UsClosingReport } from '../us/closing-report.ts'
 import { buildReport, markdownReport } from './content.ts'
 import { reportNames, sendClosingReport } from './smtp.ts'
 import type { ReportFiles } from './smtp.ts'
 
 interface Options {
+  usClosing?: (day: string) => Promise<{ state: 'WAITING' | 'CLOSED' | 'HOLIDAY' | 'UNAVAILABLE'; report?: UsClosingReport }>
+  bistModel?: () => unknown
   research?: (day:string)=>ReturnType<ReturnType<typeof import('../research/runtime.ts').startResearch>['report']>
   view(day: string): DailyAnalysisView
   evaluations(day: string): MonitorEvaluation[]
@@ -34,7 +37,7 @@ interface Options {
   send?: typeof sendClosingReport
 }
 
-export function startClosingReports({ view, evaluations, trades, manual, portfolio, mail, research, refreshNews, signals, snapshot, candles,
+export function startClosingReports({ view, evaluations, trades, manual, portfolio, mail, research, refreshNews, signals, snapshot, candles, usClosing, bistModel,
   file = resolve('runtime', 'bist-closing-reports.sqlite'), clock = Date.now, auto = true, send = sendClosingReport }: Options) {
   let db: DatabaseSync | undefined
   let timer: ReturnType<typeof setTimeout> | undefined
@@ -58,8 +61,10 @@ export function startClosingReports({ view, evaluations, trades, manual, portfol
     const row = database().prepare('SELECT json,markdown FROM reports WHERE day=?').get(day)
     return row ? { day, json: String(row.json), markdown: String(row.markdown) } : null
   }
+  const nyDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/New_York', dateStyle: 'short' })
   async function step() {
-    const now = clock(), day = localDay(now)
+    const now = clock()
+    const day = usClosing ? nyDate.format(now) : localDay(now)
     const sql = database()
     let files = get(day)
     if (!files) {
@@ -75,8 +80,32 @@ export function startClosingReports({ view, evaluations, trades, manual, portfol
       if (stopped) return
       const document = buildReport({ day, research:research?.(day), generatedAt: iso(clock()), view: analysis, evaluations: evaluations(day),
         trades: trades(), manual: manual(day), portfolio: positions, signals: signals?.(day), snapshot, candles, historyView: view })
-      sql.prepare("INSERT OR IGNORE INTO reports(day,created,json,markdown,state) VALUES (?,?,?,?,'PENDING')")
-        .run(day, document.generated_at, JSON.stringify(document, null, 2), markdownReport(document))
+      const frozen = { ...document, model_portfolio: bistModel?.() ?? null }
+      sql.prepare("INSERT OR IGNORE INTO reports(day,created,json,markdown,state) VALUES (?,?,?, ?,?)")
+        .run(day, document.generated_at, JSON.stringify(frozen, null, 2), markdownReport(document), usClosing ? 'WAITING' : 'PENDING')
+      files = get(day)
+    }
+    if (usClosing && files && status(day).state === 'WAITING') {
+      const us = await usClosing(day).catch(() => ({ state: 'UNAVAILABLE' as const, report: undefined }))
+      if (us.state === 'WAITING' || us.state === 'UNAVAILABLE' || stopped) return
+      const bist = JSON.parse(files.json)
+      const combined = { ...bist, report_type: 'memobot_bist_us_daily_v1', schema_version: 3,
+        BIST: bist, US: us.report ?? { day, state: us.state }, SYSTEM: { generatedAt: iso(clock()), usState: us.state } }
+      const report = us.report
+      const extra = report ? [
+        '', '## ABD · ' + day + ' (USD)', '',
+        'Tarama: ' + report.summary.scans + ' · Benzersiz sinyal: ' + report.summary.uniqueSignals,
+        'AL: ' + report.summary.buys + ' · SAT: ' + report.summary.sells + ' · Veri eksik satır: ' + report.summary.missingRows,
+        'Geniş evren: ' + report.ranking.rankedCount + '/' + report.ranking.eligible,
+        '', '### Top 100 kapanış listesi', '',
+        '| Hisse | Puan | 52 hafta zirve | 52 hafta dip |', '| --- | --- | --- | --- |',
+        ...report.ranking.top.map(row => '| ' + row.symbol + ' | ' + row.score + ' | ' + (row.high52 ?? '—') + ' | ' + (row.low52 ?? '—') + ' |'),
+        '', '### PAPER emirleri (gerçekleşen brüt USD, net PnL değil)',
+        ...report.orders.map(row => '- ' + row.symbol + ' · ' + row.state + ' · ' + (row.realizedGrossUsd ?? '—')),
+        '', 'Ayrıntılı taramalar, ileri izleme ve piyasa verileri JSON ekinde.'
+      ].join('\n') : '\n## ABD\nResmî seans yok (tatil).\n'
+      sql.prepare("UPDATE reports SET json=?,markdown=?,state='PENDING' WHERE day=? AND state='WAITING'")
+        .run(JSON.stringify(combined, null, 2), files.markdown + extra + '\n', day)
       files = get(day)
     }
     const config = mail()
