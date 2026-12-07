@@ -29,11 +29,12 @@ import { parseUsPaperLimits, usPaperPreflight, UsPaperRiskInputError } from './p
 import { startUsRangeArchive, usRangeArchiveSchema } from './range-archive.ts'
 import { SecRequestError, startSec } from './sec.ts'
 import { startUsNotices, usNoticeSchema } from './telegram.ts'
-import { createUsTechnicalHistoryCache, initialUsScanSettings, parseUsScanSettings, prioritizeUsCandidates, runUsTechnicalScan, UsScanInputError } from './technical.ts'
+import { createUsTechnicalHistoryCache, initialUsScanSettings, parseUsScanSettings, runUsTechnicalScan, UsScanInputError } from './technical.ts'
 
 import { buildUsUniverseRanking, usUniverseRankVersion } from './universe-ranking.ts'
 
 type UniverseRanking = Awaited<ReturnType<typeof buildUsUniverseRanking>>
+type UniverseSnapshot = UniverseRanking & { phase: 'open' | 'close'; tradingDay: string; policyVersion: string; scope: string; top: string[] }
 
 interface AssetSnapshot {
   at: string
@@ -454,30 +455,27 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     const settings = scanSettings()
     const provider = broker()
     const fundamentals = fundamentalRows()
-    const timestamps = new Map(database().prepare('SELECT symbol, scanned_at FROM us_scan_cursor').all()
-      .map(row => [String(row.symbol), String(row.scanned_at)]))
     const eligible = new Map(decisions.filter(row => row.state === 'PASS').map(row => [row.symbol, row.score]))
+    const ranking = read<UniverseSnapshot>('universe-ranking/latest/' + settings.feed)
+    const rankedAt = Date.parse(ranking?.observedAt ?? '')
+    const validRanking = ranking?.version === usUniverseRankVersion && ranking.policyVersion === policy.version &&
+      ranking.feed === settings.feed && Number.isFinite(rankedAt) && rankedAt <= now && now - rankedAt <= 7 * 86_400_000
+    if (!validRanking || !ranking) throw new MarketInputError('Otomatik Top 100 listesi henüz hazır veya güncel değil.')
+    const assets = catalog().assets
+    const bySymbol = new Map(assets.map(asset => [asset.symbol, asset]))
+    const top = ranking.top.filter(symbol => eligible.has(symbol))
+    const protectedSymbols = new Set<string>()
     const activeSymbol = paper.active()?.symbol
-    const priority = new Set<string>()
-    if (activeSymbol && eligible.has(activeSymbol)) priority.add(activeSymbol)
-    const recentReports = database().prepare('SELECT value FROM us_scan_reports ORDER BY at DESC LIMIT 4').all()
-    const seenRecent = new Set<string>()
-    for (const entry of recentReports) {
-      const report = JSON.parse(String(entry.value)) as UsScanReport
-      if (report.policyVersion !== policy.version || report.settings.feed !== settings.feed || now - Date.parse(report.at) > 60 * 60_000) continue
-      for (const row of report.results) {
-        if (seenRecent.has(row.symbol)) continue
-        seenRecent.add(row.symbol)
-        if (eligible.has(row.symbol) && !row.reason && row.decision?.episode && row.decision.plan && row.decision.direction !== 'BEKLE') priority.add(row.symbol)
-      }
+    if (activeSymbol) protectedSymbols.add(activeSymbol)
+    // Existing active episodes remain observable even after leaving the ranked list.
+    for (const row of database().prepare("SELECT substr(key, 17) AS symbol, value FROM market_state WHERE key LIKE 'decision-memory/%'").all()) {
+      const memory = JSON.parse(String(row.value)) as UsDecisionMemory
+      if (memory.direction && memory.since && now - Date.parse(memory.barEnd) <= 24 * 60 * 60_000) protectedSymbols.add(String(row.symbol))
     }
-    const ordered = catalog().assets.filter(asset => eligible.has(asset.symbol)).sort((left, right) =>
-      (timestamps.get(left.symbol) ?? '').localeCompare(timestamps.get(right.symbol) ?? '') ||
-      (eligible.get(right.symbol) ?? 0) - (eligible.get(left.symbol) ?? 0) || left.symbol.localeCompare(right.symbol))
-    const cap = Math.min(96, settings.maxSymbols * 4)
-    const prioritized = [...priority].flatMap(symbol => ordered.find(asset => asset.symbol === symbol) ?? []).slice(0, Math.max(1, Math.floor(settings.maxSymbols / 4)))
-    const selectedKeys = new Set(prioritized.map(asset => asset.symbol))
-    const candidates = [...prioritized, ...ordered.filter(asset => !selectedKeys.has(asset.symbol))].slice(0, cap)
+    const candidates = [...new Set([...protectedSymbols, ...top])].flatMap(symbol => bySymbol.get(symbol) ?? [])
+    if (!candidates.length) throw new MarketInputError('Güncel Top 100 aday havuzu boş.')
+    const entrySymbols = new Set(top)
+    const rankedBySymbol = new Map(ranking.ranked.map(row => [row.symbol, row]))
     const knownDisclosures = new Map(candidates.flatMap(asset => {
       const cik = fundamentals.get(asset.symbol)?.cik
       return cik ? [[asset.symbol, disclosures.view(cik, now)] as const] : []
@@ -488,17 +486,11 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     const started = performance.now()
     let deepStarted = started
     const metrics: UsScanPerformance = { previewCandidates: candidates.length, deepCandidates: 0, previewMs: 0, deepMs: 0, totalMs: 0, previewFallback: false, intradayBatches: 0, calendarCalls: 0, cacheHits: 0, cacheMisses: 0, returnedBars: 0 }
-    scanTask = prioritizeUsCandidates({ client: provider, candidates, feed: settings.feed, now, limit: settings.maxSymbols, signal: abort.signal, priority: selectedKeys, metrics })
-      .catch(error => { if (abort.signal.aborted) throw error; metrics.previewFallback = true; return candidates.slice(0, settings.maxSymbols) })
-      .then(selected => {
-      deepStarted = performance.now()
-      metrics.previewMs = Math.round(deepStarted - started)
-      metrics.deepCandidates = selected.length
-      return runUsTechnicalScan({
-      client: provider, worker, settings, candidates: selected, policyVersion: policy.version, fundamentalScores: eligible,
+    metrics.deepCandidates = candidates.length
+    scanTask = runUsTechnicalScan({
+      client: provider, worker, settings, candidates, policyVersion: policy.version, fundamentalScores: eligible,
       fundamentalsSic: new Map(candidates.map(asset => [asset.symbol, fundamentals.get(asset.symbol)?.sic])),
       eligible: eligible.size, now, signal: abort.signal, historyCache: technicalHistoryCache, metrics,
-      })
     }).then(({ report, tape, sessions }) => {
       metrics.deepMs = Math.round(performance.now() - deepStarted)
       metrics.totalMs = Math.round(performance.now() - started)
@@ -515,6 +507,8 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
           }
           if (row.decision) row.decision.disclosures = knownDisclosures.get(row.symbol)
           if (row.decision?.plan && facts?.cik) disclosures.enroll(facts.cik, Date.parse(report.publishedAt ?? report.at))
+          const ranked = rankedBySymbol.get(row.symbol)
+          if (ranked?.high52 != null && ranked.low52 != null) row.range52 = { high: ranked.high52, low: ranked.low52, observedAt: ranking.observedAt }
           const prices = read<UsPriceHistory>(['history', row.exchange, row.symbol, settings.feed].join('/'))
           if (prices?.high52 != null && prices.low52 != null && prices.observedAt <= report.at &&
             marketDate.format(Date.parse(prices.observedAt)) === marketDate.format(now)) {
@@ -547,11 +541,11 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
         try { notices.signals(report, paper.list()) } catch { /* Tarama arşivi Telegram kaydından bağımsız ilerler. */ }
       }
       if (automatic && options.settings().automatic) {
-        queuedOptionsScan = report
+        queuedOptionsScan = { ...report, results: report.results.filter(row => entrySymbols.has(row.symbol)) }
         startOptionWork()
       }
       if (automatic && paperEnabled()) {
-        queuedPaperReport = report
+        queuedPaperReport = { ...report, results: report.results.filter(row => entrySymbols.has(row.symbol)) }
         startPaperWork()
       }
     }).catch(error => {
