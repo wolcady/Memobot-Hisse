@@ -17,7 +17,7 @@ import { uiRequest } from '../ui-request.ts'
 import { alpacaPaperClient, alpacaPaperCredentials, AlpacaRequestError } from './alpaca.ts'
 import { trackUsDecision, type UsDecisionMemory } from './decision-v2.ts'
 import { startUsDisclosures, usDisclosureSchema } from './disclosures.ts'
-import { defaultUsFundamentalPolicy, evaluateUsFundamental, parseUsFundamentalPolicy, UsPolicyError } from './fundamental-filter.ts'
+import { defaultUsFundamentalPolicy, excludedUsFundamentalAsset, needsExpandedUsFundamental, evaluateUsFundamental, parseUsFundamentalPolicy, UsPolicyError } from './fundamental-filter.ts'
 import { startUsForward, usForwardSchema } from './forward.ts'
 import { startUsForwardModels, UsForwardModelError, usForwardModelSchema } from './forward-models.ts'
 import { researchAvailable, runFundamentalResearch, UsResearchError } from './fundamental-research.ts'
@@ -182,7 +182,11 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
   function screen(now = Date.now()): UsFundamentalScreen {
     const policy = activePolicy()
     const saved = fundamentalRows()
-    const decisions = catalog().assets.map(asset => evaluateUsFundamental(asset.symbol, saved.get(asset.symbol), policy, now))
+    const decisions = catalog().assets.map(asset => {
+      const excluded = excludedUsFundamentalAsset(asset)
+      return excluded ? { symbol: asset.symbol, state: 'FAIL' as const, sic: null, score: null, reasons: [excluded] } :
+        evaluateUsFundamental(asset.symbol, saved.get(asset.symbol), policy, now)
+    })
     const counts: UsFundamentalScreen['counts'] = { PASS: 0, FAIL: 0, REVIEW: 0 }
     for (const decision of decisions) counts[decision.state]++
     return { policy, counts, decisions }
@@ -544,7 +548,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     if (now >= nextInitialFundamentals) {
       nextInitialFundamentals = now + 60 * 60_000
       const stored = fundamentalRows()
-      if (catalog().assets.some(asset => stored.get(asset.symbol)?.sic === undefined &&
+      if (catalog().assets.some(asset => !excludedUsFundamentalAsset(asset) && needsExpandedUsFundamental(stored.get(asset.symbol)) &&
         (read<number>('sec-unavailable/' + asset.symbol) ?? 0) < now - 86_400_000)) {
         startFundamentalBatch()
         return
@@ -628,7 +632,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
   async function loadFundamental(symbol: string, mode: 'missing' | 'recent' | 'refresh') {
     const key = 'sec/' + symbol
     const cached = read<UsFundamental>(key)
-    if (cached?.sic !== undefined && (mode === 'missing' ||
+    if (cached && !needsExpandedUsFundamental(cached) && (mode === 'missing' ||
       (mode === 'recent' && Date.now() - Date.parse(cached.observedAt) < 60 * 60_000))) return cached
     const existing = fundamentalRequests.get(symbol)
     if (existing) return existing
@@ -662,8 +666,8 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     if (!assets.length) throw new MarketInputError('Önce seçili borsaların varlık listesini güncelle.')
     const retryAfter = Date.now() - 86_400_000
     const stored = fundamentalRows()
-    const symbols = incremental ? [] : assets.map(asset => asset.symbol).filter(symbol =>
-      stored.get(symbol)?.sic === undefined && (read<number>('sec-unavailable/' + symbol) ?? 0) < retryAfter)
+    const symbols = incremental ? [] : assets.filter(asset => !excludedUsFundamentalAsset(asset)).map(asset => asset.symbol).filter(symbol =>
+      needsExpandedUsFundamental(stored.get(symbol)) && (read<number>('sec-unavailable/' + symbol) ?? 0) < retryAfter)
     const job: UsFundamentalBatch = {
       startedAt: new Date().toISOString(), finishedAt: null, total: symbols.length, processed: 0, stored: 0,
       unavailable: 0, state: 'running', message: null,
@@ -680,7 +684,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
         for (const asset of assets) {
           const row = stored.get(asset.symbol)
           const filed = row && changed.get(row.cik)
-          if (row && filed && filed >= marketDate.format(Date.parse(row.observedAt))) symbols.push(asset.symbol)
+          if (!excludedUsFundamentalAsset(asset) && row && filed && filed >= marketDate.format(Date.parse(row.observedAt))) symbols.push(asset.symbol)
         }
         job.total = symbols.length
         if (job.state === 'running') job.message = symbols.length ? null : 'Son 14 günde kayıtlı şirketler için işlenecek yeni bildirim bulunamadı.'
