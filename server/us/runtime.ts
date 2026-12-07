@@ -699,15 +699,21 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
         try {
           await loadFundamental(symbol, incremental ? 'refresh' : 'missing')
           job.stored++
+          job.message = null
           errors = 0
         } catch (error) {
           job.unavailable++
           if (error instanceof SecRequestError && error.unavailable) {
             save('sec-unavailable/' + symbol, Date.now())
             errors = 0
-          } else if (++errors >= 3) {
-            job.state = 'stopping'
-            job.message = 'Arka arkaya üç sorgu sonuçlanmadı. SEC bağlantısını kontrol edip devam et.'
+          } else {
+            const detail = error instanceof SecRequestError || error instanceof MarketInputError ? error.message :
+              'Finansal işleme veya yerel kayıt hatası (' + (error instanceof Error && error.name === 'TypeError' ? 'TypeError' : 'yerel işlem') + ').'
+            job.message = symbol + ' · ' + detail
+            if (++errors >= 3) {
+              job.state = 'stopping'
+              job.message = 'Arka arkaya üç sorgu sonuçlanmadı. Son hata: ' + job.message
+            }
           }
         }
         job.processed++
