@@ -106,3 +106,14 @@ test('PAPER ön kontrolü nakit ve risk sınırına göre tam pay boyutlandırı
   assert.equal(result.plan?.qty, 3)
   assert.equal(usPaperPreflight({ ...args, quote: { ...args.quote, at: end } }).status, 'BLOCKED')
 })
+
+
+test('ABD takvimi tarih aralığını ve seans tekilliğini doğrular', async () => {
+  const winter = { date: '2025-11-28', core_start: '2025-11-28T14:30:00Z', core_end: '2025-11-28T18:00:00Z' }
+  const summer = { date: '2025-07-03', core_start: '2025-07-03T13:30:00Z', core_end: '2025-07-03T17:00:00Z' }
+  const client = (calendar: unknown[]) => alpacaPaperClient({ key: 'test', secret: 'test' }, async () => Response.json({ calendar }))
+  assert.deepEqual(await client([winter, summer]).calendar('NYSE', '2025-07-01', '2025-11-30'), [summer, winter])
+  await assert.rejects(client([winter, winter]).calendar('NYSE', '2025-11-28', '2025-11-28'), AlpacaRequestError)
+  await assert.rejects(client([summer]).calendar('NYSE', '2025-11-28', '2025-11-28'), AlpacaRequestError)
+  await assert.rejects(client([{ ...winter, core_end: '2025-11-29T18:00:00Z' }]).calendar('NYSE', '2025-11-28', '2025-11-28'), AlpacaRequestError)
+})
