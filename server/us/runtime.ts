@@ -973,6 +973,12 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
   return {
     closingReport,
     modelView,
+    async updateSafe() {
+      if (paperEnabled() || paperTask || paper.active()) return false
+      if (!credentials()) return true
+      const account = await broker().portfolio()
+      return !account.positions.length && !account.orders.length && !account.orderLimitReached && !paperEnabled() && !paperTask && !paper.active()
+    },
     replay: {
       reports(from: string, through: string) {
         return database().prepare('SELECT value FROM us_scan_reports WHERE at BETWEEN ? AND ? ORDER BY at, id')
