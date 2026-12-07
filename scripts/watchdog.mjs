@@ -78,7 +78,7 @@ async function preparePython(source, initial = false) {
     const folder = join(dir, 'python-' + item.key.toLowerCase() + '-' + hash)
     const path = pythonExecutable(folder)
     const marker = join(folder, '.memobot-ready')
-    if (previous[item.key]?.hash === hash && existsSync(previous[item.key].path)) {
+    if (previous[item.key]?.hash === hash && typeof previous[item.key].path === 'string' && existsSync(previous[item.key].path)) {
       await run(previous[item.key].path, ['-I', '-c', item.imports], source, 60000)
       next[item.key] = previous[item.key]
       continue
@@ -89,12 +89,16 @@ async function preparePython(source, initial = false) {
     if (!previous[item.key] && initial && existsSync(legacy)) {
       try {
         await run(legacy, ['-I', '-c', item.imports], source, 60000)
-        await run(legacy, ['-m', 'pip', 'check'], source, 60000)
+        // Legacy adoption: unrelated metadata conflicts must not prevent a working bot from starting.
+        // New environments still require a clean pip check.
+        try { await run(legacy, ['-m', 'pip', 'check'], source, 60000) } catch { console.warn('Mevcut ortamda paket uyari veya cakismalari var; ana paketler ve import testi kontrol ediliyor.') }
         await run(legacy, ['-c', 'import sys; from pathlib import Path; from importlib.metadata import version; from pip._vendor.packaging.requirements import Requirement; reqs=[Requirement(line.strip()) for line in Path(sys.argv[1]).read_text(encoding="utf-8").splitlines() if line.strip() and not line.lstrip().startswith("#")]; assert all(r.specifier.contains(version(r.name), prereleases=True) for r in reqs if r.marker is None or r.marker.evaluate())', manifest], source, 60000)
-        next[item.key] = { path: resolve(legacy), hash }
+        next[item.key] = { path: resolve(legacy), hash, adopted: true }
+        console.log('Mevcut Python ortami kullaniliyor: ' + item.key)
         continue
       } catch { console.warn('Mevcut Python ortami gereksinimleri karsilamiyor: ' + item.key) }
     }
+    try {
     if (!existsSync(marker) || !existsSync(path)) {
       // Virtual environments stay at their original absolute paths; never relocate them.
       rmSync(folder, { recursive: true, force: true })
@@ -110,6 +114,11 @@ async function preparePython(source, initial = false) {
       await run(path, ['-I', '-c', item.imports], source, 60000)
     }
     next[item.key] = { path, hash }
+    } catch (error) {
+      if (item.key !== 'MEMOBOT_US_RESEARCH_PYTHON' || !initial) throw error
+      console.warn('Opsiyonel ABD arastirma ortami kurulamadi; ana bot baslatilacak: ' + error.message)
+      next[item.key] = { hash, unavailable: true }
+    }
   }
   if (initial) write(pythonConfigPath, next)
   return next
