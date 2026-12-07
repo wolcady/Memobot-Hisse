@@ -16,9 +16,10 @@ import { monitorStatus } from '../data/monitor'
 import type { Tone } from '../data/types'
 import { useWorkspace } from '../workspace'
 import { usTechnicalStrategyLabels } from '../../shared/us-market'
-import type { UsScanView, UsScanReport } from '../../shared/us-market'
+import type { UsOverviewView, UsScanReport } from '../../shared/us-market'
 import { usMarketRequest } from '../data/us-market'
 import { CandleChart } from '../components/Charts'
+import './OverviewMarkets.css'
 
 const quoteValue = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 4 })
 
@@ -40,15 +41,14 @@ function relative(at: string | null | undefined, now: number) {
   return minutes > 0 ? text + ' sonra' : text + ' önce'
 }
 
-function Kpi({ icon: Icon, label, value, hint, tone = 'muted', meter }: {
-  icon: LucideIcon; label: string; value: string; hint?: string; tone?: Tone; meter?: number
+function Kpi({ icon: Icon, label, value, hint, tone = 'muted', meter, usValue, usHint }: {
+  icon: LucideIcon; label: string; value: string; hint?: string; tone?: Tone; meter?: number; usValue?: string; usHint?: string
 }) {
   return (
     <div className={`kpi tone-${tone}`}>
       <div className="kpi-top"><span className="kpi-icon"><Icon size={15} strokeWidth={1.9} aria-hidden="true" /></span><span>{label}</span></div>
-      <strong className="kpi-value">{value}</strong>
+      <div className="overview-kpi-markets"><div><small>Türkiye</small><strong className="kpi-value">{value}</strong>{hint && <small>{hint}</small>}</div><div><small>ABD</small><strong className="kpi-value">{usValue ?? "—"}</strong>{usHint && <small>{usHint}</small>}</div></div>
       {meter !== undefined && <span className="kpi-meter" aria-hidden="true"><span style={{ width: Math.max(0, Math.min(100, meter)) + '%' }} /></span>}
-      {hint && <small>{hint}</small>}
     </div>
   )
 }
@@ -229,10 +229,10 @@ function NearMisses({ evaluations }: { evaluations: MonitorEvaluation[] }) {
     .filter((row) => row.result !== 'MATCH' && row.combinedScore !== null)
     .sort((a, b) => (b.combinedScore ?? 0) - (a.combinedScore ?? 0))
     .slice(0, 8)
-  if (!rows.length) return null
+  if (!rows.length) return <EmptyState compact title="Eşiğe yakın BIST hissesi yok veya veri bekleniyor"/>
   return (
-    <section className="panel">
-      <PanelHeading title="Eşiğe en yakın hisseler" description={'Birleşik puan eşiği ' + monitorRules.combinedMin + '. Aday olmayan en yüksek puanlılar.'} />
+    <>
+      <p className="overview-market-note muted-text">Birleşik puan eşiği {monitorRules.combinedMin}. Aday olmayan en yüksek puanlılar.</p>
       <ol className="leaderboard">
         {rows.map((row, index) => {
           const fundamental = (row.fundamentalScore ?? 0) * monitorRules.fundamentalWeight
@@ -253,7 +253,7 @@ function NearMisses({ evaluations }: { evaluations: MonitorEvaluation[] }) {
       </ol>
       <p className="leader-legend"><span className="dot-fundamental" /> Temel katkı (%{monitorRules.fundamentalWeight * 100})
         <span className="dot-technical" /> Teknik katkı (%{monitorRules.technicalWeight * 100})</p>
-    </section>
+    </>
   )
 }
 
@@ -292,38 +292,73 @@ function UsCandidateCard({ row, report }: { row: UsScanReport['results'][number]
     <footer><span>Yayın {shortTime(report.publishedAt ?? report.at)} · {report.settings.feed.toUpperCase()} · PAPER</span><Link to={'/abd-teknik-tarama?symbol=' + encodeURIComponent(row.symbol)} className="text-link">Tarama detayı <ArrowRight size={13} /></Link></footer>
   </article>
 }
-function UsCandidatePanel() {
-  const [view, setView] = useState<UsScanView>()
+function useUsOverview() {
+  const [data, setData] = useState<UsOverviewView>()
   const [failed, setFailed] = useState(false)
   useEffect(() => {
     let active = true
     let timer: ReturnType<typeof setTimeout>
     async function refresh() {
-      try { const result = await usMarketRequest<UsScanView>(undefined, undefined, 'scan'); if (active) { setView(result); setFailed(false) } }
+      try { const result = await usMarketRequest<UsOverviewView>(undefined, undefined, 'overview'); if (active) { setData(result); setFailed(false) } }
       catch { if (active) setFailed(true) }
       finally { if (active) timer = setTimeout(refresh, 30_000) }
     }
     void refresh()
     return () => { active = false; clearTimeout(timer) }
   }, [])
-  const report = view?.report
-  const latest = view?.ranking?.latest
-  const top = new Set(latest?.top.map(row => row.symbol) ?? [])
-  const candidates = report && latest && report.policyVersion === latest.policyVersion && report.settings.feed === latest.feed ?
-    report.results.filter(row => top.has(row.symbol) && !row.reason && row.barEnd === report.marketBarEnd && row.decision?.direction === 'AL' && row.decision.plan && row.decision.episode) : []
-  return <section className="panel candidates-panel">
-    <PanelHeading title="ABD alım adayları" description="Son kayıtlı otomatik tarama · USD · Gölge birleşik puan emir ölçütü değildir."
-      actions={<Link to="/abd-teknik-tarama" className="text-link">Top 100 ve tarama <ArrowRight size={13} /></Link>} />
-    {failed && <p role="status">ABD bağlantısı okunamadı; son kayıt gösteriliyor.</p>}
-    {report && <p className="muted-text">Son tarama {dateText(report.at.slice(0,10))} · {shortTime(report.publishedAt ?? report.at)} · {candidates.length} aday · Canlı fiyat değildir.</p>}
+  return { data, failed }
+}
+function MarketTabs({ market, onChange }: { market: 'TR' | 'US'; onChange: (value: 'TR' | 'US') => void }) {
+  return <div className="overview-market-tabs" role="group" aria-label="Piyasa seçimi">
+    <button type="button" aria-pressed={market === 'TR'} onClick={() => onChange('TR')}>Türkiye</button>
+    <button type="button" aria-pressed={market === 'US'} onClick={() => onChange('US')}>ABD</button>
+  </div>
+}
+function UsCandidates({ data }: { data?: UsOverviewView }) {
+  const report = data?.scan.report
+  const candidates = data?.candidates ?? []
+  return <>
+    {report && <p className="overview-market-note muted-text">Son tarama {shortTime(report.publishedAt ?? report.at)} · {report.settings.feed.toUpperCase()} · USD · Gölge puan emir ölçütü değildir.</p>}
     {report && candidates.length ? <div className="candidate-grid">{candidates.map(row => <UsCandidateCard key={row.symbol} row={row} report={report} />)}</div> :
-      <EmptyState compact title="ABD alım adayı yok veya veri bekleniyor" description="Otomatik Top 100 strateji taraması sonucunda seçilen hisseler burada görünür." />}
+      <EmptyState compact title={data?.technical ? 'ABD alım adayı yok' : 'ABD tarama verisi bekleniyor'} description="Otomatik Top 100 strateji taraması sonucunda seçilen hisseler burada görünür." />}
+  </>
+}
+function UsSessionTimeline({ data, now }: { data?: UsOverviewView; now: number }) {
+  const session = data?.session
+  const start = session ? Date.parse(session.open) : 0
+  const end = session ? Date.parse(session.close) : 0
+  const progress = session ? Math.max(0, Math.min(100, (now-start)/(end-start)*100)) : 0
+  const phase = !session ? data?.sessionState === 'HOLIDAY' ? 'Tatil' : 'Takvim bekleniyor' : now < start ? 'Açılış bekleniyor' : now < end ? 'Açık' : 'Kapalı'
+  const delay = data?.scan.settings.feed === 'sip' ? 15 : 0
+  const steps = session ? [{ at:session.open,label:'Normal seans açılışı' },
+    { at:new Date(start+900000).toISOString(),label:'İlk 15 dk mum kapanışı' },
+    { at:session.close,label:'Normal seans kapanışı' },
+    { at:new Date(end+17*60000).toISOString(),label:'Kapanış raporu en erken' }] : []
+  return <section className="panel session-panel">
+    <PanelHeading title="ABD seans akışı" description={session ? dateText(session.day) + ' · TSİ' + (session.halfDay ? ' · Erken kapanış' : '') : 'NYSE / Nasdaq'} actions={<Badge tone={phase==='Açık'?'green':'muted'}>{phase}</Badge>}/>
+    <div className="session-body">
+      {session ? <><div className="session-track" aria-hidden="true"><span style={{width:progress+'%'}}/></div><ol className="session-steps">{steps.map(step=><li key={step.label} className={Date.parse(step.at)<=now?'is-done':''}><strong className="mono">{timeText(step.at)}</strong><span>{step.label}</span></li>)}</ol>
+        <p className="session-note">15 dk kapanmış mum · {data?.scan.settings.feed.toUpperCase()} · {delay ? 'SIP erişiminde gecikme tamponu 15 dk' : 'IEX sınırlı piyasa kapsamı'} · {now<start?'Açılış '+relative(session.open,now):now<end?'Kapanış '+relative(session.close,now):'Seans tamamlandı'}</p></> : <p className="muted-text">{phase}</p>}
+    </div>
   </section>
+}
+function UsNearMisses({data}:{data?:UsOverviewView}) {
+  const report = data?.scan.report
+  const top = new Set(data?.scan.ranking?.latest?.top.map(row=>row.symbol)??[])
+  const rows = (report?.results??[]).filter(row=>top.has(row.symbol)&&!row.reason&&row.barEnd===report?.marketBarEnd&&row.decision?.direction==='BEKLE'&&row.decision.score!=null&&row.decision.threshold!=null)
+    .sort((a,b)=>Math.abs(a.decision!.threshold!-a.decision!.score!)-Math.abs(b.decision!.threshold!-b.decision!.score!)).slice(0,8)
+  return <><p className="overview-market-note muted-text">ABD Karar V2 · Karar eşiğine uzaklık · Gölge birleşik puan kullanılmaz.</p>
+    {rows.length?<ol className="leaderboard">{rows.map((row,i)=><li key={row.symbol}><span className="rank mono">{i+1}</span><Link className="leader-id" to={'/abd-teknik-tarama?symbol='+encodeURIComponent(row.symbol)}><strong>{row.symbol}</strong><span>{row.decision!.reason}</span></Link><strong className="mono leader-score">{decimal(row.decision!.score!)} / {row.decision!.threshold}</strong></li>)}</ol>:<EmptyState compact title="Eşiğe yakın ABD hissesi yok veya veri bekleniyor"/>}</>
 }
 
 export function Overview() {
   const { monitor } = useWorkspace()
   const { view, unavailable } = monitor
+  const { data: us, failed: usFailed } = useUsOverview()
+  const [candidateMarket, setCandidateMarket] = useState<'TR' | 'US'>('TR')
+  const [nearMarket, setNearMarket] = useState<'TR' | 'US'>('TR')
+  const [reportMarket, setReportMarket] = useState<'TR' | 'US'>('TR')
+  const [rulesMarket, setRulesMarket] = useState<'TR' | 'US'>('TR')
   const now = useNow(30_000)
   const status = view && monitorStatus[view.status]
   const coverage = view?.coverage
@@ -337,7 +372,7 @@ export function Overview() {
     <div className="page-stack monitor-page overview">
       <header className="overview-hero">
         <div>
-          <p className="eyebrow">BIST Tüm · Otomatik tarama</p>
+          <p className="eyebrow">BIST Tüm · NYSE · Nasdaq · Otomatik tarama</p>
           <h1>Bugünün alım adayları</h1>
           <p className="hero-sub">{status?.detail ?? 'Seans içinde ' + monitorRules.scanMinutes + ' dakikada bir teknik ve temel tarama.'}</p>
         </div>
@@ -348,21 +383,22 @@ export function Overview() {
       </header>
 
       <WatchdogPanel />
+      {usFailed && <p className="notice tone-orange" role="status">ABD pano verisi okunamadı; varsa son kayıt gösteriliyor.</p>}
       {unavailable && <p className="notice tone-orange" role="status">Tarama durumuna ulaşılamadı.{view && ' Son alınan kayıtlar gösteriliyor.'}</p>}
       {!view && !unavailable && <section className="panel"><LoadingState text="Tarama durumu yükleniyor…" /></section>}
 
       {view && <>
         <div className="kpi-grid">
-          <Kpi icon={Target} label="Alım adayı" value={String(view.candidates.length)} tone="green"
+          <Kpi icon={Target} label="Alım adayı" value={String(view.candidates.length)} tone="green" usValue={us?.technical ? String(us.candidates.length) : "—"} usHint="Onaylı AL planları"
             hint={changes ? 'Son değişiklik ' + shortTime(changes.publishedAt) : 'Liste değişikliği yok'} />
-          <Kpi icon={Layers} label="Değerlendirilen" value={currentCoverage && total ? currentCoverage.evaluated + '/' + total : '—'} tone="blue"
+          <Kpi icon={Layers} label="Değerlendirilen" value={currentCoverage && total ? currentCoverage.evaluated + '/' + total : '—'} tone="blue" usValue={us?.fundamental ? us.fundamental.stored+"/"+us.fundamental.eligible : "—"} usHint={us?.scan.ranking?.latest ? "Geniş sıralama "+us.scan.ranking.latest.rankedCount+"/"+us.scan.ranking.latest.eligible : "SEC finansal kapsamı"}
             meter={currentCoverage && total ? (currentCoverage.evaluated / total) * 100 : undefined} hint={view.source + ' fiyatları'} />
-          <Kpi icon={ShieldCheck} label="Temeli geçen" value={passed !== undefined && total ? passed + '/' + total : '—'} tone="purple"
+          <Kpi icon={ShieldCheck} label="Temeli geçen" value={passed !== undefined && total ? passed + '/' + total : '—'} tone="purple" usValue={us?.fundamental?.policyVersion ? us.fundamental.passed+"/"+us.fundamental.eligible : "—"} usHint="SEC sektör filtresi"
             meter={passed !== undefined && total ? (passed / total) * 100 : undefined} hint={'Mali tablolar: ' + view.fundamentalSource} />
-          <Kpi icon={Gauge} label="Teknik aşama" value={currentCoverage ? currentCoverage.technical + '/' + (currentCoverage.fundamentalPassed ?? total) : '—'} tone="teal"
+          <Kpi icon={Gauge} label="Teknik aşama" value={currentCoverage ? currentCoverage.technical + '/' + (currentCoverage.fundamentalPassed ?? total) : '—'} tone="teal" usValue={us?.technical ? us.technical.evaluated+"/"+us.technical.total : "—"} usHint={us?.technical ? us.technical.passed+" teknik AL tetiği" : "Top 100 veri bekliyor"}
             meter={currentCoverage && (currentCoverage.fundamentalPassed ?? total) > 0 ?
               (currentCoverage.technical / (currentCoverage.fundamentalPassed ?? total)) * 100 : undefined} hint="Temeli geçenler içinde" />
-          <Kpi icon={Clock3} label="Son tarama" value={view.lastScanAt ? timeText(view.lastScanAt) : '—'} tone="orange"
+          <Kpi icon={Clock3} label="Son tarama" value={view.lastScanAt ? timeText(view.lastScanAt) : '—'} tone="orange" usValue={us?.scan.report ? timeText(us.scan.report.publishedAt??us.scan.report.at) : "—"} usHint={us?.scan.running?"Tarama sürüyor":us?.scan.report?relative(us.scan.report.publishedAt??us.scan.report.at,now):undefined}
             hint={view.lastScanAt ? relative(view.lastScanAt, now) : undefined} />
         </div>
 
@@ -370,7 +406,9 @@ export function Overview() {
           <section className="panel candidates-panel">
             <PanelHeading title={view.status === 'CLOSED' ? 'Son seansın alım adayları' : 'Alım adayları'}
               description="Alım tetiği, zarar kes ve satım hedefi izleme seviyeleridir."
-              actions={<Badge tone="green">{view.candidates.length} aday</Badge>} />
+              actions={<Badge tone="green">{candidateMarket==="TR"?view.candidates.length:us?.technical?us.candidates.length:"—"} aday</Badge>} />
+            <MarketTabs market={candidateMarket} onChange={setCandidateMarket}/>
+            {candidateMarket === "TR" ? <>
             {changes && (
               <div className="change-strip">
                 <span className="change-time"><Clock3 size={13} aria-hidden="true" /> {shortTime(changes.publishedAt)}</span>
@@ -385,15 +423,17 @@ export function Overview() {
             ) : <EmptyState compact icon={ListChecks}
               title={coverage?.evaluated ? 'Filtreleri geçen aday yok' : 'İlk değerlendirme bekleniyor'}
               description={coverage?.evaluated ? 'Liste sonraki taramada yeniden değerlendirilecek.' : 'Değerlendirilebilen ilk hisseler tarama başlayınca görünür.'} />}
+            </> : <UsCandidates data={us}/>}
           </section>
           <div className="side-stack">
             <MarketMood view={view} />
             <SessionTimeline view={view} now={now} />
+            <UsSessionTimeline data={us} now={now}/>
           </div>
         </div>
 
         <div className="overview-grid">
-          <NearMisses evaluations={view.evaluations} />
+          <section className="panel"><PanelHeading title="Eşiğe en yakın hisseler"/><MarketTabs market={nearMarket} onChange={setNearMarket}/>{nearMarket==="TR"?<NearMisses evaluations={view.evaluations}/>:<UsNearMisses data={us}/>}</section>
           <section className="panel fundamental-panel">
             <PanelHeading title="Seans raporları" actions={<Link to="/bildirimler" className="text-link">Tüm raporlar <ArrowRight size={13} /></Link>} />
             <div className="fundamental-body">
@@ -430,7 +470,6 @@ export function Overview() {
         </section>
       </>}
 
-      <UsCandidatePanel />
       <BulletinPanel />
     </div>
   )
