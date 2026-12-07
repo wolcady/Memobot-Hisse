@@ -48,7 +48,7 @@ interface ClusterEvaluation {
 
 export const pivotBreakRetest: Rule = ({ bars, higher, settings = legacyRuleSettings }) => {
   const { atr: atrPeriod, upperAtr, pivotWindow, pivotRetest, structureStop, swing } = settings
-  if (!swing && (bars.some((bar) => !bar.tickSize) || higher.some((bar) => !bar.tickSize))) {
+  if (!swing && settings.requireHistoricalTick && (bars.some((bar) => !bar.tickSize) || higher.some((bar) => !bar.tickSize))) {
     return unavailable('Pivot bölgesi ve kırılım tamponları için doğrulanmış fiyat adımı geçmişi gerekli.')
   }
   const i = bars.length - 1
@@ -56,7 +56,7 @@ export const pivotBreakRetest: Rule = ({ bars, higher, settings = legacyRuleSett
   const hi = closedIndex(higher, now.end)
   const ranges = atr(bars, atrPeriod)
   const pivots = confirmedPivots(higher)
-  const clusters = clustersAt(pivots, higher, atr(higher, upperAtr), !swing)
+  const clusters = clustersAt(pivots, higher, atr(higher, upperAtr), !swing && settings.requireHistoricalTick)
   const candidates: ClusterEvaluation[] = []
   for (const zone of clusters) {
     const formedAt = higher[zone.formed].end
