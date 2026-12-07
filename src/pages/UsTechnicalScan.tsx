@@ -124,6 +124,10 @@ export function UsTechnicalScan() {
             <summary>Sektör ETF katılımı · {report.marketPulse.total - report.marketPulse.missing}/{report.marketPulse.total} gözlem</summary>
             <p>{report.marketPulse.rising} yükselen · {report.marketPulse.falling} düşen · {report.marketPulse.flat} yatay
               {' · '}IWM açılıştan {percent(report.marketPulse.smallCapsPercent)}</p>
+            {report.sectorParticipation && <p>ETF katılım göstergesi (gölge mod) · Kapsam %{ratio.format(report.sectorParticipation.coverage * 100)}
+              {' · Net katılım ' + percent(report.sectorParticipation.netBreadthPercent)}
+              {' · ' + ({ INSUFFICIENT: 'Yetersiz veri', POSITIVE: 'Pozitif', NEGATIVE: 'Negatif', MIXED: 'Karışık' }[report.sectorParticipation.state])}
+              {' · Karar puanına dahil değil'}</p>}
             <div className="fundamental-table-wrap"><table className="fundamental-table">
               <thead><tr><th scope="col">ETF</th><th scope="col">Açılıştan değişim</th>
                 <th scope="col">Hacim</th><th scope="col">Yaklaşık işlem tutarı</th></tr></thead>
