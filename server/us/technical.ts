@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
-import { usTechnicalStrategies } from '../../shared/us-market.ts'
+import { evaluateSharedUsRule, sharedUsSpec, usSharedRuleVersion } from './strategy-adapter.ts'
+import { usTechnicalStrategies, usDefaultStrategies } from '../../shared/us-market.ts'
 import type { UsAsset, UsScanReport, UsScanSettings, UsTechnicalSignal, UsTechnicalStrategy, UsScanPerformance } from '../../shared/us-market.ts'
 import type { BorsapyWorker } from '../bist/borsapy.ts'
 import { alphaV2EvidenceVersion, evaluateAlphaV2Batch } from '../strategy/alpha-trend-v2.ts'
@@ -16,11 +17,11 @@ import { pulseSymbols, sessionPulse, usMarketPulse, usSectorProxy, sectorPartici
 const dayMs = 86_400_000
 const slotMs = 15 * 60_000
 const marketDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/New_York', dateStyle: 'short' })
-const versions: Record<UsTechnicalStrategy, string> = {
+const versions: Partial<Record<UsTechnicalStrategy, string>> = {
   ALPHA_V2: alphaV2EvidenceVersion, EMA_V2: emaV2EvidenceVersion, SUPERTREND: supertrendEvidenceVersion,
 }
 
-export const initialUsScanSettings: UsScanSettings = { feed: 'iex', maxSymbols: 12, strategies: ['ALPHA_V2', 'EMA_V2'], automatic: false }
+export const initialUsScanSettings: UsScanSettings = { feed: 'iex', maxSymbols: 12, strategies: [...usDefaultStrategies], automatic: false }
 export class UsScanInputError extends Error {}
 
 export function parseUsScanSettings(value: unknown): UsScanSettings {
@@ -66,21 +67,19 @@ function toBar(row: AlpacaBar, slot: Slot, observedAt: string): Bar {
   }
 }
 
-function hourly(bars: readonly Bar[]) {
+function aggregate(bars: readonly Bar[], size: number) {
   const result: Bar[] = []
-  for (let index = 0; index + 3 < bars.length; index++) {
+  for (let index = 0; index < bars.length; index++) {
     const first = bars[index]
-    if (first.sessionIndex % 4 !== 0) continue
-    const group = bars.slice(index, index + 4)
-    const last = group[3]
-    if (first.session !== last.session || last.sessionIndex !== first.sessionIndex + 3) continue
-    result.push({
-      ...first, end: last.end, sourceAt: last.end, receivedAt: last.receivedAt,
-      delaySeconds: last.delaySeconds, close: last.close,
-      high: Math.max(...group.map(bar => bar.high)), low: Math.min(...group.map(bar => bar.low)),
-      volume: group.reduce((sum, bar) => sum + (bar.volume ?? 0), 0),
-      sessionIndex: Math.floor(first.sessionIndex / 4), sessionSize: Math.floor(first.sessionSize / 4),
-    })
+    if (first.sessionIndex % size !== 0) continue
+    const count = Math.min(size, first.sessionSize - first.sessionIndex)
+    const group = bars.slice(index, index + count)
+    if (group.length !== count || group.some((bar, i) => bar.session !== first.session || bar.sessionIndex !== first.sessionIndex + i)) continue
+    const last = group.at(-1)!
+    result.push({ ...first, end: last.end, sourceAt: last.end, receivedAt: last.receivedAt,
+      delaySeconds: last.delaySeconds, close: last.close, high: Math.max(...group.map(bar => bar.high)),
+      low: Math.min(...group.map(bar => bar.low)), volume: group.reduce((sum, bar) => sum + (bar.volume ?? 0), 0),
+      sessionIndex: Math.floor(first.sessionIndex / size), sessionSize: Math.ceil(first.sessionSize / size) })
   }
   return result
 }
@@ -100,7 +99,7 @@ export function regularUsFrames(rows: readonly AlpacaBar[], sessions: readonly U
     } else byStart.set(at, row)
   }
   const tail: Bar[] = []
-  for (let index = expected.length - 1; index >= 0 && tail.length < 320; index--) {
+  for (let index = expected.length - 1; index >= 0 && tail.length < 3200; index--) {
     const slot = expected[index]
     const row = byStart.get(slot.at)
     if (!row) break
@@ -109,7 +108,7 @@ export function regularUsFrames(rows: readonly AlpacaBar[], sessions: readonly U
   tail.reverse()
   const empty = { bars: [], failure: 'Bu zaman dilimi ABD pilotunda kullanılmıyor.' }
   const reason = !tail.length ? 'Son tamamlanmış normal seans mumu eksik ya da yineleniyor.' : undefined
-  return { '15m': { bars: tail, failure: reason }, '1h': { bars: hourly(tail), failure: reason }, '30m': empty, '4h': empty, '1d': empty, '1w': empty }
+  return { '15m': { bars: tail, failure: reason }, '1h': { bars: aggregate(tail, 4), failure: reason }, '30m': { bars: aggregate(tail, 2), failure: reason }, '4h': { bars: aggregate(tail, 16), failure: reason }, '1d': empty, '1w': empty }
 }
 
 type Regime = UsScanReport['results'][number]['regime']
@@ -147,7 +146,7 @@ function technicalSignal(strategy: UsTechnicalStrategy, report: RuleEvaluation |
   const indicatorLevel = report?.indicators[strategy === 'ALPHA_V2' ? 'AlphaTrend' : strategy === 'EMA_V2' ? 'Yavaş EMA' : 'SuperTrend çizgisi']
   const target = report?.levels?.target ?? (entry !== null && resistance !== null && resistance > entry ? resistance : null)
   return {
-    strategy, version: versions[strategy], direction: report?.side === 'up' ? 'AL' : report?.side === 'down' ? 'SAT' : 'BEKLE',
+    strategy, version: versions[strategy] ?? usSharedRuleVersion, applicability: strategy === 'S08' || strategy === 'S11' ? 'NOT_APPLICABLE' : strategy === 'S10' ? 'SOURCE_UNAVAILABLE' : 'APPLICABLE', frame: sharedUsSpec(strategy)?.frame ?? '15m', direction: report?.side === 'up' ? 'AL' : report?.side === 'down' ? 'SAT' : 'BEKLE',
     score: typeof score === 'number' && Number.isFinite(score) ? score : null,
     reason: report?.failure ?? report?.explanation ?? 'Strateji motorundan kullanılabilir çıktı alınamadı.',
     available: Boolean(report && !report.failure),
@@ -268,7 +267,7 @@ export async function runUsTechnicalScan(input: {
   const { candidates, client, worker, settings, policyVersion, fundamentalScores, fundamentalsSic, eligible, now, signal } = input
   const at = new Date(now).toISOString()
   const cutoff = now - (settings.feed === 'sip' ? slotMs + 30_000 : 30_000)
-  const start = marketDate.format(now - 25 * dayMs)
+  const start = marketDate.format(now - (settings.strategies.some(strategy => sharedUsSpec(strategy)?.frame === '4h' || sharedUsSpec(strategy)?.higher === '4h') ? 180 : 25) * dayMs)
   const end = marketDate.format(now)
   const exchanges = [...new Set(candidates.map(asset => asset.exchange))]
   if (input.metrics) input.metrics.calendarCalls += exchanges.length
@@ -306,7 +305,8 @@ export async function runUsTechnicalScan(input: {
       const group = new Map(entries.slice(offset, offset + settings.maxSymbols))
       const batch = strategy === 'ALPHA_V2' ? await evaluateAlphaV2Batch(worker, group, receivedAt, '15m', signal) :
         strategy === 'EMA_V2' ? await evaluateEmaV2Batch(worker, group, receivedAt, '15m', false, signal) :
-          await evaluateSupertrendBatch(worker, group, receivedAt, '15m', '1h', signal)
+          strategy === 'SUPERTREND' ? await evaluateSupertrendBatch(worker, group, receivedAt, '15m', '1h', signal) :
+          new Map([...group].map(([symbol, frame]) => [symbol, evaluateSharedUsRule(strategy, frame)]))
       for (const [symbol, result] of batch) results.set(symbol, result)
     }
     evaluated.set(strategy, results)
@@ -323,7 +323,7 @@ export async function runUsTechnicalScan(input: {
       const support = prior.length === 20 ? Math.min(...prior.map(bar => bar.low)) : null
       const resistance = prior.length === 20 ? Math.max(...prior.map(bar => bar.high)) : null
       const averageDollarVolume = prior.length === 20 ? prior.reduce((sum, bar) => sum + (bar.volume ?? 0) * bar.close, 0) / 20 : null
-      const signals = settings.strategies.map(strategy => technicalSignal(strategy, evaluated.get(strategy)?.get(asset.symbol), resistance))
+      const signals = settings.strategies.map(strategy => ({ ...technicalSignal(strategy, evaluated.get(strategy)?.get(asset.symbol), resistance), candleClosedAt: frames.get(asset.symbol)![sharedUsSpec(strategy)?.frame ?? '15m'].bars.at(-1)?.end ?? null }))
       const last = series.bars.at(-1)
       const sector = usSectorProxy(fundamentalsSic?.get(asset.symbol))
       const sectorChange = marketPulse.sectors.find(item => item.symbol === sector)?.changePercent ?? null
