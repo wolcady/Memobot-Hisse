@@ -9,6 +9,7 @@ import { startBrokerMail } from './mail/runtime.ts'
 import { serveDailyAnalysis, startDailyAnalysis } from './analysis/runtime.ts'
 import { startConnections } from './connections/runtime.ts'
 import { startUsMarket } from './us/runtime.ts'
+import { sharedStrategyWorkers } from './us/resource-scheduler.ts'
 import { createReadStream } from 'node:fs'
 import { stat } from 'node:fs/promises'
 import { createServer } from 'node:http'
@@ -49,9 +50,10 @@ if (!Number.isSafeInteger(port) || port < 1 || port > 65535) throw new Error('PO
 const connections = await startConnections(process.env)
 const env = connections.env
 const monitorSource = borsapyMonitorSource(env)
-const technicalWorker = pythonWorker(env)
+const sharedWorkers = sharedStrategyWorkers(pythonWorker(env))
+const technicalWorker = sharedWorkers.bist
 const telegram = startMonitorTelegram(connections.telegramSettings)
-const usMarket = startUsMarket(connections.paperCredentials, connections.secContact, technicalWorker,
+const usMarket = startUsMarket(connections.paperCredentials, connections.secContact, sharedWorkers.us,
   { telegram, researchCredentials: connections.researchCredentials })
 const bulletins = startBulletins(env, host)
 const brokerMail = startBrokerMail(connections.gmailSettings)
