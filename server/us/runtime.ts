@@ -6,7 +6,7 @@ import { DatabaseSync } from 'node:sqlite'
 import { usDecisionSignals, usExchanges, usMarketPath, usResearchMetrics } from '../../shared/us-market.ts'
 import type {
   UsAsset, UsDailyBar, UsExchange, UsFundamental, UsFundamentalBatch, UsFundamentalPolicy, UsFundamentalResearch, UsFundamentalScreen, UsMarketView, UsPriceHistory,
-  UsScanReport, UsScanSettings, UsScanView, UsScanPerformance,
+  UsScanReport, UsScanSettings, UsScanView, UsScanPerformance, UsOverviewView,
   UsPaperLimits, UsPaperPreflight, UsPaperSettingsView,
 } from '../../shared/us-market.ts'
 import type { BorsapyWorker } from '../bist/borsapy.ts'
@@ -591,6 +591,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
         sessions = await broker().calendar('NYSE', day, day)
         hoursByDay.clear()
         hoursByDay.set(day, sessions)
+        save('overview-calendar/' + day, sessions)
       }
       if (!closing && sessions.some(session => slot >= Date.parse(session.core_start) + slotMs && slot <= Date.parse(session.core_end))) {
         startScan(now, true)
@@ -978,6 +979,78 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     return { state: 'CLOSED', report }
   }
 
+  let overviewCache: { at: number; value: UsOverviewView } | undefined
+  function overview(): UsOverviewView {
+    const now = Date.now()
+    if (overviewCache && now - overviewCache.at < 15_000) return overviewCache.value
+    const scan = scanView()
+    const fundamentals = screen(now)
+    const catalogReady = Boolean(catalog().snapshot)
+    const ranking = scan.ranking?.latest
+    const report = scan.report
+    const top = new Set(ranking?.top.map(row => row.symbol) ?? [])
+    const passed = new Set(fundamentals.decisions.filter(row => row.state === 'PASS').map(row => row.symbol))
+    const aligned = Boolean(report && ranking && report.policyVersion === ranking.policyVersion &&
+      report.policyVersion === fundamentals.policy?.version && report.settings.feed === ranking.feed)
+    const rows = aligned && report ? report.results.filter(row => top.has(row.symbol) && passed.has(row.symbol)) : []
+    const evaluated = rows.filter(row => !row.reason && row.barEnd && row.barEnd === report?.marketBarEnd &&
+      row.signals.some(signal => signal.available !== false && signal.applicability !== 'NOT_APPLICABLE' && signal.applicability !== 'SOURCE_UNAVAILABLE'))
+    const candidates = evaluated.filter(row => row.decision?.direction === 'AL' && row.decision.plan && row.decision.episode)
+    const day = marketDate.format(now)
+    const hours = hoursByDay.get(day) ?? read<Awaited<ReturnType<ReturnType<typeof alpacaPaperClient>['calendar']>>>('overview-calendar/' + day)
+    const session = hours?.find(row => row.date === day)
+    const recent = database().prepare('SELECT value FROM us_scan_reports ORDER BY at DESC,id DESC LIMIT 4').all()
+      .map(row => JSON.parse(String(row.value)) as UsScanReport).map(item => ({
+        id: item.id, at: item.publishedAt ?? item.at, barEnd: item.marketBarEnd,
+        evaluated: item.results.filter(row => !row.reason && row.barEnd && row.barEnd === item.marketBarEnd).length,
+        buys: item.results.filter(row => row.decision?.direction === 'AL' && row.decision.plan).length,
+        sells: item.results.filter(row => row.decision?.direction === 'SAT').length,
+        missing: item.results.filter(row => row.reason || !row.barEnd || row.barEnd !== item.marketBarEnd).length,
+      }))
+    const closing = database().prepare("SELECT value FROM market_state WHERE key LIKE 'closing-report/%' ORDER BY key DESC LIMIT 3").all()
+      .map(row => JSON.parse(String(row.value)) as UsClosingReport).map(item => ({
+        day: item.day, generatedAt: item.generatedAt, scans: item.summary.scans, buys: item.summary.buys,
+        sells: item.summary.sells, missingRows: item.summary.missingRows, rankingCoverage: item.quality.rankingCoverage, market: item.market.pulse,
+      }))
+    const previousRanking = ranking ? database().prepare("SELECT value FROM market_state WHERE key LIKE 'universe-ranking/%' AND key NOT LIKE 'universe-ranking/latest/%' ORDER BY key DESC LIMIT 12").all()
+      .map(row => JSON.parse(String(row.value)) as UniverseSnapshot)
+      .filter(row => row.feed === ranking.feed && row.policyVersion === ranking.policyVersion && row.observedAt < ranking.observedAt)
+      .sort((a,b) => b.observedAt.localeCompare(a.observedAt))[0] : undefined
+    const prior = new Map(previousRanking?.top.map((symbol,i) => [symbol,i+1]) ?? [])
+    const current = new Map(ranking?.top.map((row,i) => [row.symbol,i+1]) ?? [])
+    const orders = paper.list()
+    const optionRecords = options.view(optionError).records
+    const model = modelView()
+    const marks = model.marks.filter(row => row.complete).sort((a,b) => a.day.localeCompare(b.day))
+    const disclosureRows = new Map<string, UsOverviewView['disclosures'][number]>()
+    for (const row of report?.results ?? []) for (const filing of row.decision?.disclosures?.filings ?? []) {
+      disclosureRows.set(row.symbol + '/' + filing.accession, { symbol: row.symbol, headline: filing.headline, filed: filing.filed, seenAt: filing.seenAt, url: filing.url, important: filing.important })
+    }
+    const value: UsOverviewView = {
+      observedAt: new Date(now).toISOString(), configured: Boolean(credentials()), scan,
+      fundamental: catalogReady && fundamentals.progress ? { eligible: fundamentals.progress.eligible, stored: fundamentals.progress.stored,
+        excluded: fundamentals.progress.excluded, passed: fundamentals.counts.PASS,
+        failed: Math.max(0, fundamentals.counts.FAIL - fundamentals.progress.excluded), review: fundamentals.counts.REVIEW,
+        policyVersion: fundamentals.policy?.version ?? null, batch: fundamentals.progress.batch } : null,
+      session: session ? { day, open: session.core_start, close: session.core_end, halfDay: Date.parse(session.core_end) - Date.parse(session.core_start) < 6.5 * 3600000 } : null,
+      sessionState: session ? 'KNOWN' : hours ? 'HOLIDAY' : 'UNKNOWN',
+      candidates, technical: aligned ? { evaluated: evaluated.length, passed: evaluated.filter(row => row.signals.some(signal => signal.available !== false && signal.direction === 'AL')).length, total: top.size } : null,
+      recent, closing, rankingChanges: previousRanking ? { added: [...current.keys()].filter(symbol => !prior.has(symbol)),
+        removed: [...prior.keys()].filter(symbol => !current.has(symbol)),
+        moved: [...current].flatMap(([symbol,position]) => prior.has(symbol) && prior.get(symbol) !== position ? [{ symbol, previous: prior.get(symbol)!, current: position }] : []) } : null,
+      paper: { automatic: paperEnabled(), active: orders.filter(row => !['CLOSED','VOID'].includes(row.state)).length,
+        attention: orders.filter(row => ['UNKNOWN','ATTENTION'].includes(row.state)).length,
+        realizedGrossUsd: orders.filter(row => row.state === 'CLOSED').reduce((sum,row) => sum + (row.realizedGrossUsd ?? 0),0),
+        closed: orders.filter(row => row.state === 'CLOSED').length },
+      options: { open: optionRecords.filter(row => row.status === 'OPEN').length, closed: optionRecords.filter(row => row.status !== 'OPEN').length },
+      model: { value: model.account.value, cash: model.account.cash, holdings: model.account.positions.length, startingCash: model.account.startingCash,
+        mark: marks.at(-1) ?? null, previousMark: marks.at(-2) ?? null },
+      disclosures: [...disclosureRows.values()].sort((a,b) => b.seenAt.localeCompare(a.seenAt)).slice(0,8),
+    }
+    overviewCache = { at: now, value }
+    return value
+  }
+
   return {
     closingReport,
     modelView,
@@ -1007,12 +1080,14 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
       response.setHeader('Cache-Control', 'no-store')
       const reply = (status: number, body: unknown) =>
         response.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' }).end(JSON.stringify(body))
-      if (!localBulletinRequest(request) || !uiRequest(request)) {
+      const overviewRead = request.method === 'GET' && request.url === usMarketPath + '?overview=1' && uiRequest(request)
+      if ((!localBulletinRequest(request) && !overviewRead) || !uiRequest(request)) {
         reply(403, { error: 'ABD piyasasına yerel uygulamadan erişilebilir.' })
         return true
       }
       try {
         if (request.method === 'GET') {
+          if (request.url === usMarketPath + '?overview=1') { reply(200, overview()); return true }
           if (request.url === usMarketPath + '?modelPortfolio=1') { reply(200, modelView()); return true }
           if (request.url === usMarketPath + '?screen=1') { reply(200, screen()); return true }
           if (request.url === usMarketPath + '?scan=1') { reply(200, scanView()); return true }
