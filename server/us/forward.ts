@@ -2,7 +2,7 @@ import type { DatabaseSync } from 'node:sqlite'
 import type { UsForwardRecord, UsForwardView, UsScanReport, UsStockFeed } from '../../shared/us-market.ts'
 import { replayPlan, replayStep, validReplayLevels, type ReplayBar } from '../backtest/strategy-replay.ts'
 import { validStockBar, type AlpacaBar, type alpacaPaperClient } from './alpaca.ts'
-import { usForwardCohortId } from './forward-models.ts'
+import { forwardModelExamples, usForwardCohortId } from './forward-models.ts'
 
 export const usForwardSchema = `
   CREATE TABLE IF NOT EXISTS us_forward_records (
@@ -66,6 +66,43 @@ export function assessUsForward(record: UsForwardRecord, bars: readonly ReplayBa
     resolvedAt: iso(now) } satisfies UsForwardRecord }
 }
 
+export function compareUsShadowScores(records: readonly UsForwardRecord[], now: number): NonNullable<UsForwardView['shadowComparison']> {
+  const counts = new Map<string, number>()
+  for (const row of records) counts.set(row.id, (counts.get(row.id) ?? 0) + 1)
+  const groups = new Map<string, UsForwardRecord[]>()
+  for (const row of records) {
+    const preview = row.combinedPreview
+    if (counts.get(row.id) !== 1 || preview?.version !== 'us-combined-shadow-1' || preview.status !== 'SHADOW' ||
+      !Number.isFinite(preview.score) || preview.score < 0 || preview.score > 100 ||
+      !forwardModelExamples([row], now).length) continue
+    const key = JSON.stringify([row.strategy, row.strategyVersion, row.decisionVersion, row.policyVersion, row.rule.version, row.feed, preview.version])
+    const group = groups.get(key) ?? []
+    group.push(row)
+    groups.set(key, group)
+  }
+  const summarize = (rows: UsForwardRecord[]) => ({
+    sample: rows.length,
+    winPercent: rows.length ? 100 * rows.filter(row => row.outcome!.netR! > 0).length / rows.length : null,
+    meanNetR: rows.length ? rows.reduce((sum, row) => sum + row.outcome!.netR!, 0) / rows.length : null,
+  })
+  return [...groups.values()].map(rows => {
+    const first = rows[0]
+    const market = (state: string) => rows.filter(row => row.marketContextPreview?.version === 'us-market-context-shadow-1' &&
+      row.marketContextPreview.state === state)
+    return {
+      cohort: { strategy: first.strategy, strategyVersion: first.strategyVersion, decisionVersion: first.decisionVersion,
+        policyVersion: first.policyVersion, ruleVersion: first.rule.version, feed: first.feed },
+      combinedVersion: first.combinedPreview!.version,
+      sample: rows.length, sessions: new Set(rows.map(row => row.session)).size,
+      technicalHigh: summarize(rows.filter(row => row.score / 85 * 100 >= 80)),
+      technicalLow: summarize(rows.filter(row => row.score / 85 * 100 < 80)),
+      combinedHigh: summarize(rows.filter(row => row.combinedPreview!.score >= 80)),
+      combinedLow: summarize(rows.filter(row => row.combinedPreview!.score < 80)),
+      marketOn: summarize(market('RISK_ON')), marketOff: summarize(market('RISK_OFF')), marketMixed: summarize(market('MIXED')),
+    }
+  }).sort((a, b) => b.sample - a.sample)
+}
+
 export function startUsForward(database: () => DatabaseSync) {
   function enroll(report: UsScanReport, sessions: readonly ({ exchange: UsForwardRecord['exchange']; day: string } & UsForwardRecord['regular'])[]) {
     const publishedAt = report.publishedAt
@@ -86,7 +123,8 @@ export function startUsForward(database: () => DatabaseSync) {
       const record: UsForwardRecord = {
         id, scanId: report.id, symbol: row.symbol, exchange: row.exchange, feed: report.settings.feed, session: bounds.day,
         publishedAt, decisionVersion: decision.version, policyVersion: report.policyVersion, strategy: plan.strategy,
-        strategyVersion: plan.version, score: decision.score, entry: plan.entry, stop: plan.stop, target: plan.target, rule,
+        strategyVersion: plan.version, score: decision.score, combinedPreview: decision.combinedPreview,
+        marketContextPreview: decision.marketContextPreview, entry: plan.entry, stop: plan.stop, target: plan.target, rule,
         firstBar, regular: { open: bounds.open, close: bounds.close }, status: 'OPEN', coverage: 'PENDING', outcome: null, resolvedAt: null,
       }
       sql.run(id, record.session, record.feed, publishedAt, firstBar + replayStep + feedWait(record.feed), JSON.stringify(record))
@@ -155,7 +193,9 @@ export function startUsForward(database: () => DatabaseSync) {
       if (row.coverage === 'INSUFFICIENT') totals.insufficient += count
       if (row.status === 'NO_TRIGGER') totals.noTrigger += count
     }
-    return { rule, error, totals, cohorts: cohorts(now), records }
+    const comparisonRecords = sql.prepare("SELECT value FROM us_forward_records WHERE published_at >= ? AND json_extract(value, '$.coverage') = 'TIMELY' AND json_type(value, '$.combinedPreview.score') IN ('integer','real')").all(since)
+      .map(row => JSON.parse(String(row.value)) as UsForwardRecord)
+    return { rule, error, totals, cohorts: cohorts(now), records, shadowComparison: compareUsShadowScores(comparisonRecords, now) }
   }
 
   function cohorts(now: number) {
