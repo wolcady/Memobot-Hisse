@@ -225,12 +225,17 @@ export interface UsFundamentalDecision {
   sic: string | null
   score: number | null
   reasons: string[]
+  metrics?: Record<UsFundamentalMetric, number | null>
+  coverage?: number
+  fiscalEnd?: string | null
+  observedAt?: string
 }
 
 export interface UsFundamentalScreen {
   policy: UsFundamentalPolicy | null
   counts: Record<UsFundamentalDecision['state'], number>
   decisions: UsFundamentalDecision[]
+  progress?: { eligible: number; excluded: number; stored: number; secConfigured: boolean; autoUpdates: boolean; batch: UsFundamentalBatch | null }
 }
 
 export interface UsFundamentalBatch {
