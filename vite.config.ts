@@ -9,6 +9,7 @@ import { startBrokerMail } from './server/mail/runtime.ts'
 import { serveDailyAnalysis, startDailyAnalysis } from './server/analysis/runtime.ts'
 import { startConnections } from './server/connections/runtime.ts'
 import { startUsMarket } from './server/us/runtime.ts'
+import { sharedStrategyWorkers } from './server/us/resource-scheduler.ts'
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv } from 'vite'
 import type { Plugin, PreviewServer, ViteDevServer } from 'vite'
@@ -34,8 +35,9 @@ function dataAgent(mode: string): Plugin {
     const connections = await startConnections({ ...loadEnv(mode, process.cwd(), ''), ...process.env })
     const env = connections.env
     const monitorSource = borsapyMonitorSource(env)
-    const technicalWorker = pythonWorker(env)
-    const usMarket = startUsMarket(connections.paperCredentials, connections.secContact, technicalWorker, { automate: false })
+    const sharedWorkers = sharedStrategyWorkers(pythonWorker(env))
+    const technicalWorker = sharedWorkers.bist
+    const usMarket = startUsMarket(connections.paperCredentials, connections.secContact, sharedWorkers.us, { automate: false })
     const bulletins = startBulletins(env, host)
     const brokerMail = startBrokerMail(connections.gmailSettings)
     const monitor = startMonitor(monitorSource, { supertrendWorker: technicalWorker, emaWorker: technicalWorker, alphaWorker: technicalWorker, bulletinSnapshot: bulletins.decisionSnapshot, bulletinAnalysis: bulletins.analysisSnapshot, disclosures: brokerMail.events })
