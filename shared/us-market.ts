@@ -451,7 +451,18 @@ export interface UsNoticeView {
   records: { id: string; label: string; state: string; at: string; detail: string }[]
 }
 
-export const usTechnicalStrategies = ['ALPHA_V2', 'EMA_V2', 'SUPERTREND'] as const
+export const usTechnicalStrategies = ['ALPHA_V2', 'EMA_V2', 'SUPERTREND', 'S03', 'S04', 'S05', 'S06', 'S07', 'S08', 'S09', 'S10', 'S11', 'S12', 'S13', 'S14', 'S15', 'S16_SMART_MONEY_STRUCTURE_LIQUIDITY'] as const
+export const usTechnicalStrategyLabels: Record<typeof usTechnicalStrategies[number], string> = {
+  ALPHA_V2: 'AlphaTrend V2', EMA_V2: 'EMA V2', SUPERTREND: 'SuperTrend',
+  S03: 'Swing Imbalance / FVG', S04: 'Donchian Kanal Kırılımı', S05: 'Yatay Piyasa Ortalamaya Dönüş',
+  S06: 'Günlük VWAP Geri Kazanımı', S07: 'Volatilite Sıkışması ve Açılımı',
+  S08: 'Funding ve Açık Pozisyon (kriptoya özgü)', S09: 'Önceki Gün Seviyesi Kırılım Başarısızlığı',
+  S10: 'CVD Uyumsuzluğu', S11: 'Cross-Crypto Lead-Lag (kriptoya özgü)', S12: 'Fibonacci Trend Geri Çekilmesi',
+  S13: 'Order Block BOS Retest', S14: 'Supply & Demand Retest', S15: 'Pivot Destek/Direnç Retest',
+  S16_SMART_MONEY_STRUCTURE_LIQUIDITY: 'Smart Money Structure & Liquidity',
+}
+export const usUnsupportedStrategies = ['S08', 'S10', 'S11'] as const
+export const usDefaultStrategies = usTechnicalStrategies.filter(id => !usUnsupportedStrategies.some(unsupported => unsupported === id))
 export type UsTechnicalStrategy = typeof usTechnicalStrategies[number]
 
 export interface UsScanSettings {
@@ -472,6 +483,9 @@ export interface UsTechnicalSignal {
   target: number | null
   indicatorLevel?: number
   available?: boolean
+  applicability?: 'APPLICABLE' | 'NOT_APPLICABLE' | 'SOURCE_UNAVAILABLE'
+  frame?: import('./strategy.ts').AnalysisFrame
+  candleClosedAt?: string | null
 }
 
 export interface UsScanDecision {
