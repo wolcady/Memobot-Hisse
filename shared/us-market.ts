@@ -183,6 +183,22 @@ export const usFundamentalMetrics = {
   netMargin: 'Net kâr marjı',
   cashFlowMargin: 'Faaliyet nakit akışı marjı',
   liabilitiesRatio: 'Yükümlülük / varlık',
+  grossMargin: 'Brüt kâr marjı',
+  operatingMargin: 'Faaliyet kâr marjı',
+  returnOnAssets: 'Ortalama varlık kârlılığı',
+  returnOnEquity: 'Ortalama özkaynak kârlılığı',
+  equityRatio: 'Özkaynak / varlık',
+  currentRatio: 'Cari oran',
+  cashRatio: 'Nakit / kısa vadeli yükümlülük',
+  freeCashFlowMargin: 'Serbest nakit akışı marjı',
+  cashToAssets: 'Nakit / varlık',
+  assetTurnover: 'Varlık devir hızı',
+  netIncomeGrowth: 'Net kâr büyümesi',
+  operatingIncomeGrowth: 'Faaliyet kârı büyümesi',
+  cashFlowGrowth: 'Faaliyet nakit akışı büyümesi',
+  equityGrowth: 'Özkaynak büyümesi',
+  cashConversion: 'Faaliyet nakit akışı / net kâr',
+  interestCoverage: 'Faaliyet kârı / faiz gideri',
 } as const
 
 export type UsFundamentalMetric = keyof typeof usFundamentalMetrics
@@ -243,6 +259,18 @@ export interface UsFundamental {
     cashAndEquivalents: number | null
     assets: number | null
     liabilities: number | null
+    grossProfit?: number | null
+    operatingIncome?: number | null
+    equity?: number | null
+    currentAssets?: number | null
+    currentLiabilities?: number | null
+    capitalExpenditure?: number | null
+    interestExpense?: number | null
+    priorAssets?: number | null
+    priorEquity?: number | null
+    priorNetIncome?: number | null
+    priorOperatingIncome?: number | null
+    priorOperatingCashFlow?: number | null
   }
   sources: { filed: string; accession: string; url: string }[]
 }
