@@ -168,6 +168,6 @@ export async function buildUsUniverseRanking(input: {
     input.onProgress?.(Math.min(offset + batch.length, candidates.length), candidates.length)
   }
   return { version: usUniverseRankVersion, session: benchmarkDay, feed, observedAt: new Date(Math.max(now, Date.now())).toISOString(),
-    eligible: candidates.length, ranked: ranked.sort((a, b) => b.score - a.score || b.dollarVolume - a.dollarVolume || a.symbol.localeCompare(b.symbol)),
+    benchmarkClose: reference.close, eligible: candidates.length, ranked: ranked.sort((a, b) => b.score - a.score || b.dollarVolume - a.dollarVolume || a.symbol.localeCompare(b.symbol)),
     unavailable }
 }
