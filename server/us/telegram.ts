@@ -98,21 +98,38 @@ export function startUsNotices(database: () => DatabaseSync, telegram?: MonitorT
       for (const row of report.results) {
         if (!row.barEnd || row.barEnd !== report.marketBarEnd || row.reason) continue
         const prefix = 'signal/' + row.symbol + '/' + row.exchange + '/' + report.settings.feed + '/' + report.policyVersion + '/'
-        if (row.decision?.direction === 'BEKLE') setting(prefix + 'decision', { plan: 'BEKLE' })
         const recent = row.decision?.disclosures?.filings.find(filing => filing.important &&
           Date.parse(filing.filed) >= Date.parse(row.barEnd!) - 7 * 86_400_000)
         for (const signal of usDecisionSignals(row)) {
-          const key = prefix + (row.decision ? 'decision' : signal.strategy)
-          const plan = row.decision?.episode?.id ?? [signal.direction, signal.strategy, signal.version, signal.entry, signal.stop, signal.target].join('/')
-          const previous = db.prepare('SELECT value FROM us_notice_settings WHERE key = ?').get(key)
-          if (previous && JSON.parse(String(previous.value)).plan === plan) continue
-          setting(key, { plan })
           if (signal.direction === 'BEKLE') continue
-          const label = row.symbol + (row.decision ? ' · Karar V2 ' : ' · Teknik ') + signal.direction
+          if (row.decision && !row.decision.episode) continue
+          if (![signal.entry, signal.stop, signal.target].every(value => typeof value === 'number' && Number.isFinite(value) && value > 0)) continue
+          const key = prefix + (row.decision ? 'decision' : signal.strategy)
+          const episode = row.decision?.episode?.id ?? [signal.direction, signal.strategy, signal.version].join('/')
+          const level = (value: number | null) => value === null ? '' : value.toFixed(value >= 1 ? 2 : 4)
+          const plan = [episode, signal.strategy, signal.version, level(signal.entry), level(signal.stop), level(signal.target)].join('/')
+          const previous = db.prepare('SELECT value FROM us_notice_settings WHERE key = ?').get(key)
+          const prior = previous ? JSON.parse(String(previous.value)) as { plan: string; episode?: string; barEnd?: string } : undefined
+          if (prior?.barEnd && prior.barEnd >= row.barEnd) continue
+          if (prior?.plan === plan) {
+            setting(key, { ...prior, barEnd: row.barEnd })
+            continue
+          }
+          // Existing episode-only records are migrated without replaying an old notification.
+          if (prior?.plan === episode && !prior.episode) {
+            setting(key, { plan, episode, barEnd: row.barEnd })
+            continue
+          }
+          const changed = prior?.episode === episode
+          setting(key, { plan, episode, barEnd: row.barEnd })
+          const label = row.symbol + (row.decision ? ' · Karar V2 ' : ' · Teknik ') + signal.direction +
+            (changed ? ' · İşlem planı güncellendi' : '')
           enqueue(key + '/' + row.barEnd + '/' + plan, 'signals', label, {
             ...details(row, report), entry: signal.entry, stop: signal.stop, target: signal.target, indicator: signal.indicatorLevel,
             lines: [label, signal.strategy + ' · ' + signal.version + ' · puan ' + price(signal.score),
-              '15 dk · ' + row.regime.replaceAll('_', ' '), statistics(orders, signal),
+              '15 dk mum · ' + row.regime.replaceAll('_', ' '), statistics(orders, signal),
+              'Veri zamanı: ' + time.format(new Date(row.barEnd)),
+              'Yayım gecikmesi: ' + (Number.isFinite(Date.parse(report.publishedAt ?? report.at) - Date.parse(row.barEnd)) ? Math.max(0, Math.round((Date.parse(report.publishedAt ?? report.at) - Date.parse(row.barEnd)) / 1000)) + ' sn' : '—'),
               ...(row.sectorContext?.changePercent != null ? [
                 'Sektör göstergesi ' + row.sectorContext.proxy + ' · %' + price(row.sectorContext.changePercent),
               ] : []), ...(recent ? ['SEC ' + recent.form + ' · ' + recent.headline + ' · ' + recent.filed] : []),
