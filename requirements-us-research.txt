@@ -1,0 +1,2 @@
+openbb-sec==2.0.0
+tradingagents==0.7.1
