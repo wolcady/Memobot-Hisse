@@ -80,12 +80,6 @@ const portfolio = startPortfolio({ history: symbol => borsapy.history(symbol, '1
 const models = startModelLibrary({ history: symbol => borsapy.history(symbol, '1d'), market: dailyAnalysis.view,
   snapshot: monitor.journal.snapshot, trades: monitor.journal.trades, signals: monitor.journal.signals, closingRegime: monitor.closingRegime,
 })
-const closingReports = startClosingReports({ research: day => research.report(day), view: dailyAnalysis.view, evaluations: monitor.journal.evaluations,
-  trades: monitor.journal.trades, manual: portfolio.records, portfolio: portfolio.view, signals: monitor.journal.signals,
-  snapshot: monitor.journal.snapshot, candles: (symbols, day) => intradayPilot.reportCandles(symbols, day), mail: connections.gmailSettings,
-  refreshNews: brokerMail.tick,
-  usClosing: usMarket.closingReport,
-})
 const strategy = startStrategyRuntime(env, runtime, borsapy, monitor.strategyVersion)
 const fundamental = startFundamentalRuntime(env)
 const decisions = startDecisionRuntime(env, { data: runtime, strategy, fundamental, news, bulletins })
@@ -105,6 +99,13 @@ const modelPortfolio = startModelPortfolio({
     return close === undefined ? archivedModelPrice(monitor.store.open(), symbol, day, cutoff) :
       { open: close, close, high: close, low: close, volume: null }
   },
+})
+const closingReports = startClosingReports({ research: day => research.report(day), view: dailyAnalysis.view, evaluations: monitor.journal.evaluations,
+  trades: monitor.journal.trades, manual: portfolio.records, portfolio: portfolio.view, signals: monitor.journal.signals,
+  snapshot: monitor.journal.snapshot, candles: (symbols, day) => intradayPilot.reportCandles(symbols, day), mail: connections.gmailSettings,
+  refreshNews: brokerMail.tick,
+  usClosing: usMarket.closingReport,
+  bistModel: day => ({ view: modelPortfolio.view(), mark: modelPortfolio.dailyMark(day) }),
 })
 const server = createServer(async (request, response) => {
   if (await serveResearch(request,response,research) || await connections.serve(request, response) ||
