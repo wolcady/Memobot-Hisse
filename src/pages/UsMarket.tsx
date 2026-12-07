@@ -157,7 +157,7 @@ export function UsMarket() {
             batch.state === 'completed' ? ' · Tamamlandı' : ' · Çalışıyor'}{batch.message ? ' · ' + batch.message : ''}</p>}
         <p><label><input type="checkbox" checked={state?.fundamentals.autoUpdates ?? false}
           disabled={busy || !state?.secConfigured} onChange={() => void run('fundamentalAutoUpdates')} />
-          {' '}Seans öncesi yeni SEC bildirimlerini otomatik kontrol et</label></p>
+          {' '}Her işlem günü seans açılışında yeni SEC bildirimlerini otomatik kontrol et</label></p>
       </div>
     </section>
     <section className="panel">
