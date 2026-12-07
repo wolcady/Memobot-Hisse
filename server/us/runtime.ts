@@ -302,6 +302,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     const policy = activePolicy()
     const saved = fundamentalRows()
     const at = Date.now()
+    if (excludedUsFundamentalAsset(asset)) throw new MarketInputError('Bu araç şirket hissesi kapsamı dışında.')
     const fundamental = evaluateUsFundamental(asset.symbol, saved.get(asset.symbol), policy, at)
     if (fundamental.state !== 'PASS' || !policy) throw new MarketInputError('Hisse artık etkin temel filtreyi geçmiyor.')
     const provider = broker()
@@ -354,10 +355,10 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
       if (!limits || !policy || policy.version !== report.policyVersion) return
       const stored = fundamentalRows()
       const assets = new Map(catalog().assets.map(asset => [asset.symbol, asset]))
-      const candidates = report.results.filter(row => usDecisionSignals(row).some(signal => signal.direction === 'AL')).slice(0, 4)
+      const candidates = report.results.filter(row => row.decision?.direction === 'AL' && row.decision.episode && row.decision.plan).slice(0, 4)
       for (const row of candidates) {
         const asset = assets.get(row.symbol)
-        if (!asset || evaluateUsFundamental(row.symbol, stored.get(row.symbol), policy, Date.now()).state !== 'PASS') continue
+        if (!asset || excludedUsFundamentalAsset(asset) || evaluateUsFundamental(row.symbol, stored.get(row.symbol), policy, Date.now()).state !== 'PASS') continue
         let quote
         try { quote = await provider.quote(asset.symbol, report.settings.feed) } catch (error) {
           paperError = error instanceof AlpacaRequestError ? error.message : 'PAPER kotasyon isteği tamamlanamadı.'
