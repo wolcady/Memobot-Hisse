@@ -956,13 +956,16 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
       .filter(row => row.tradingDay === day && row.session === day && row.phase === 'close')
       .sort((a, b) => b.observedAt.localeCompare(a.observedAt))[0]
     if (!ranking) return { state: 'WAITING' }
+    if (modelTask || !modelView().marks.some(row => row.day === day)) {
+      if (now < Date.parse(session.core_end) + 90 * 60_000) return { state: 'WAITING' }
+    }
     const scans = database().prepare('SELECT value FROM us_scan_reports WHERE at BETWEEN ? AND ? ORDER BY at,id')
       .all(new Date(Date.parse(session.core_start)).toISOString(), new Date(Date.parse(session.core_end) + 17 * 60_000).toISOString())
       .map(row => JSON.parse(String(row.value)) as UsScanReport)
       .filter(row => row.marketBarEnd && marketDate.format(Date.parse(row.marketBarEnd)) === day && Date.parse(row.marketBarEnd) <= Date.parse(session.core_end))
     const top = new Set(ranking.top)
     const report = buildUsClosingReport(day, { ...ranking, rankedCount: ranking.ranked.length, unavailableCount: ranking.unavailable.length,
-      top: ranking.ranked.filter(row => top.has(row.symbol)) }, scans, forward.view(now, forwardError), paper.list(), null, new Date(now).toISOString())
+      top: ranking.ranked.filter(row => top.has(row.symbol)) }, scans, forward.view(now, forwardError), paper.list(), modelView(), new Date(now).toISOString())
     save('closing-report/' + day, report)
     return { state: 'CLOSED', report }
   }
