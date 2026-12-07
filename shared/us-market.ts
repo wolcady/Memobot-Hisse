@@ -549,6 +549,7 @@ export interface UsScanReport {
   benchmarks?: {
     symbol: string; fast: number | null; slow: number | null; slope: number | null
     volatilityPercent: number | null; averageDollarVolume: number | null
+    price?: number | null; sessionChangePercent?: number | null; sessionVolume?: number | null; observedAt?: string | null
   }[]
   policyVersion: string
   decisionVersion?: string
@@ -623,6 +624,7 @@ export interface UsOverviewView {
   session: { day: string; open: string; close: string; halfDay: boolean } | null
   sessionState: 'KNOWN' | 'HOLIDAY' | 'UNKNOWN'
   candidates: UsScanReport['results']
+  evaluatedRows: UsScanReport['results']
   technical: { evaluated: number; passed: number; total: number } | null
   recent: { id: string; at: string; barEnd: string | null; evaluated: number; buys: number; sells: number; missing: number }[]
   closing: { day: string; generatedAt: string; scans: number; buys: number; sells: number; missingRows: number; rankingCoverage: number; market: UsMarketPulse | null }[]
@@ -632,3 +634,5 @@ export interface UsOverviewView {
   model: { value: number; cash: number; holdings: number; startingCash: number; mark: { day: string; value: number; benchmark: number; complete: boolean } | null; previousMark: { day: string; value: number; benchmark: number; complete: boolean } | null } | null
   disclosures: { symbol: string; headline: string; filed: string; seenAt: string; url: string; important: boolean }[]
 }
+
+export interface UsOverviewSearchRow { symbol: string; name: string; exchange: UsExchange }
