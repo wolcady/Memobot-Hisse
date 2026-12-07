@@ -46,6 +46,37 @@ export function parseUsFundamentalPolicy(value: unknown): UsFundamentalPolicyInp
   return { maxReportDays, profiles: parsed.sort((left, right) => left.sicPrefix.localeCompare(right.sicPrefix)) }
 }
 
+export function usAnnualMetrics(annual: UsFundamental['annual']): Record<UsFundamentalMetric, number | null> {
+  const valid = (v: number | null | undefined): v is number => typeof v === 'number' && Number.isFinite(v)
+  const ratio = (a: number | null | undefined, b: number | null | undefined) => valid(a) && valid(b) && b > 0 && Number.isFinite(a / b) ? a / b : null
+  const average = (a: number | null | undefined, b: number | null | undefined) => valid(a) && valid(b) && a > 0 && b > 0 ? a / 2 + b / 2 : null
+  const growth = (a: number | null | undefined, b: number | null | undefined) => { const r = ratio(a,b); return r === null ? null : r - 1 }
+  const fcf = valid(annual.operatingCashFlow) && valid(annual.capitalExpenditure) && annual.capitalExpenditure >= 0 ? annual.operatingCashFlow - annual.capitalExpenditure : null
+  const avgAssets = average(annual.assets, annual.priorAssets)
+  return {
+    revenueGrowth: valid(annual.revenueGrowth) ? annual.revenueGrowth : null,
+    netMargin: ratio(annual.netIncome, annual.revenue),
+    cashFlowMargin: ratio(annual.operatingCashFlow, annual.revenue),
+    liabilitiesRatio: ratio(annual.liabilities, annual.assets),
+    grossMargin: ratio(annual.grossProfit, annual.revenue),
+    operatingMargin: ratio(annual.operatingIncome, annual.revenue),
+    returnOnAssets: ratio(annual.netIncome, avgAssets),
+    returnOnEquity: ratio(annual.netIncome, average(annual.equity, annual.priorEquity)),
+    equityRatio: ratio(annual.equity, annual.assets),
+    currentRatio: ratio(annual.currentAssets, annual.currentLiabilities),
+    cashRatio: ratio(annual.cashAndEquivalents, annual.currentLiabilities),
+    freeCashFlowMargin: ratio(fcf, annual.revenue),
+    cashToAssets: ratio(annual.cashAndEquivalents, annual.assets),
+    assetTurnover: ratio(annual.revenue, avgAssets),
+    netIncomeGrowth: growth(annual.netIncome, annual.priorNetIncome),
+    operatingIncomeGrowth: growth(annual.operatingIncome, annual.priorOperatingIncome),
+    cashFlowGrowth: growth(annual.operatingCashFlow, annual.priorOperatingCashFlow),
+    equityGrowth: growth(annual.equity, annual.priorEquity),
+    cashConversion: ratio(annual.operatingCashFlow, annual.netIncome),
+    interestCoverage: ratio(annual.operatingIncome, annual.interestExpense),
+  }
+}
+
 export function evaluateUsFundamental(symbol: string, row: UsFundamental | undefined, policy: UsFundamentalPolicy | null,
   now: number): UsFundamentalDecision {
   const sic = row?.sic ?? null
@@ -60,19 +91,13 @@ export function evaluateUsFundamental(symbol: string, row: UsFundamental | undef
     return review('Finansal verinin karar anında erişilebilirliği doğrulanamadı.')
   }
   if (age > policy.maxReportDays) return review('Finansal dönem, profildeki yaş sınırını aştı.')
-  if (!sic || !/^\\d{4}$/.test(sic) || /^(?:672|673|677|6799)/.test(sic)) return review('Faaliyet şirketi SIC kapsamı doğrulanamadı.')
+  if (!sic || !/^\d{4}$/.test(sic) || /^(?:672|673|677|6799)/.test(sic)) return review('Faaliyet şirketi SIC kapsamı doğrulanamadı.')
   const profile = policy.profiles.find(item => sic?.startsWith(item.sicPrefix))
   if (!profile) return review(sic ? 'Bu SIC grubu için filtre profili yok.' : 'SIC grubu doğrulanamadı.')
-  const annual = row.annual
-  const ratio = (part: number | null, total: number | null) => part !== null && total !== null && total > 0 ? part / total : null
-  const metrics: Record<UsFundamentalMetric, number | null> = {
-    revenueGrowth: annual.revenueGrowth,
-    netMargin: ratio(annual.netIncome, annual.revenue),
-    cashFlowMargin: ratio(annual.operatingCashFlow, annual.revenue),
-    liabilitiesRatio: ratio(annual.liabilities, annual.assets),
-  }
+  const metrics = usAnnualMetrics(row.annual)
   const scoreRules = profile.rules.filter(rule => rule.role === 'score')
   let points = 0
+  let observedScores = 0
   let missing = false
   let failed = false
   const reasons: string[] = []
@@ -86,12 +111,16 @@ export function evaluateUsFundamental(symbol: string, row: UsFundamental | undef
     }
     const pass = metric === 'liabilitiesRatio' ? value <= threshold : value >= threshold
     if (role === 'gate' && !pass) failed = true
-    if (role === 'score' && pass) points++
+    if (role === 'score') { observedScores++; if (pass) points++ }
     if (!pass) reasons.push(label + (role === 'gate' ? ' eleme eşiğini karşılamadı.' : ' puan eşiğini karşılamadı.'))
+  }
+  if (scoreRules.length && observedScores / scoreRules.length < 0.6) {
+    missing = true
+    reasons.push('Puanlama veri kapsamı %60 altında.')
   }
   return {
     symbol, sic, state: failed ? 'FAIL' : missing ? 'REVIEW' : 'PASS',
-    score: scoreRules.length ? Math.round(points / scoreRules.length * 100) : null,
+    score: scoreRules.length && observedScores / scoreRules.length >= 0.6 ? Math.round(points / scoreRules.length * 100) : null,
     reasons: reasons.length ? reasons : ['Sektör profili koşulları karşılandı.'],
   }
 }
@@ -104,15 +133,21 @@ export function defaultUsFundamentalPolicy(): UsFundamentalPolicyInput {
     if (code >= 67 && code <= 69 && code !== 67) continue
     const financial = code >= 60 && code <= 64
     const realEstate = code === 65 || code === 67
-    const rules: UsFundamentalRule[] = financial || realEstate ? [
-      { metric: 'netMargin', role: 'gate', threshold: 0 },
-      { metric: 'revenueGrowth', role: 'score', threshold: 0 },
-      { metric: 'cashFlowMargin', role: 'score', threshold: 0 },
+    const score = (metric: UsFundamentalMetric, threshold: number): UsFundamentalRule => ({ metric, threshold, role: 'score' })
+    const gate = (metric: UsFundamentalMetric, threshold: number): UsFundamentalRule => ({ metric, threshold, role: 'gate' })
+    const common = [score('revenueGrowth', 0), score('netIncomeGrowth', 0), score('returnOnAssets', 0.01),
+      score('returnOnEquity', 0.05), score('equityGrowth', 0)]
+    const rules: UsFundamentalRule[] = financial ? [
+      gate('netMargin', 0), gate('equityRatio', 0.02), ...common,
+    ] : realEstate ? [
+      gate('equityRatio', 0.05), gate('cashFlowMargin', 0), ...common, score('cashFlowGrowth', 0),
+      score('cashToAssets', 0.01),
     ] : [
-      { metric: 'netMargin', role: 'gate', threshold: 0 },
-      { metric: 'liabilitiesRatio', role: 'gate', threshold: 1 },
-      { metric: 'revenueGrowth', role: 'score', threshold: 0 },
-      { metric: 'cashFlowMargin', role: 'score', threshold: 0 },
+      gate('netMargin', 0), gate('liabilitiesRatio', 1), ...common,
+      score('cashFlowMargin', 0.03), score('grossMargin', code === 73 || code === 35 ? 0.25 : 0.15),
+      score('operatingMargin', 0.05), score('currentRatio', 1), score('cashRatio', 0.2),
+      score('freeCashFlowMargin', 0), score('cashToAssets', 0.03), score('assetTurnover', 0.3),
+      score('operatingIncomeGrowth', 0), score('cashFlowGrowth', 0), score('cashConversion', 0.8), score('interestCoverage', 2),
     ]
     profiles.push({ sicPrefix: String(code).padStart(2, '0'), rules })
   }
