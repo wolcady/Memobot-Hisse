@@ -32,6 +32,7 @@ import { startUsNotices, usNoticeSchema } from './telegram.ts'
 import { createUsTechnicalHistoryCache, initialUsScanSettings, parseUsScanSettings, runUsTechnicalScan, UsScanInputError } from './technical.ts'
 
 import { initialUsModel, markUsModel, planUsModel, settleUsModel, type UsModelState } from './model-portfolio.ts'
+import { fetchVixClose, type VixClose } from './vix.ts'
 import { overviewScanMetrics } from './overview-metrics.ts'
 import { buildUsClosingReport, type UsClosingReport } from './closing-report.ts'
 import { buildUsUniverseRanking, usUniverseRankVersion } from './universe-ranking.ts'
@@ -695,6 +696,26 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     } catch { /* Avoid repeated provider requests; a manual refresh remains available. */ }
     finally { checkingFundamentalSession = false }
   }
+  let vixRefresh: Promise<void> | undefined
+  let nextVixRefresh = 0
+  function refreshVix() {
+    const now = Date.now()
+    if (closing || vixRefresh || now < nextVixRefresh) return
+    nextVixRefresh = now + 60 * 60_000
+    // Cboe daily close, never claim today's close before the regular session ends.
+    const day = marketDate.format(now)
+    const through = marketTime.format(now) >= '16:30' ? day : new Date(Date.parse(day+'T12:00:00Z')-86400000).toISOString().slice(0,10)
+    vixRefresh = fetchVixClose(through).then(value => {
+      if (closing || !value) return
+      if (!read<VixClose>('vix/close/'+value.day)) save('vix/close/'+value.day,value)
+      save('vix/latest',value)
+      overviewCache = undefined
+    }).catch(()=>{}).finally(()=>{vixRefresh=undefined})
+  }
+  function archivedVix(at: string): VixClose | null {
+    const row = database().prepare("SELECT value FROM market_state WHERE key LIKE 'vix/close/%' AND json_extract(value,'$.observedAt') <= ? ORDER BY key DESC LIMIT 1").get(at)
+    return row ? JSON.parse(String(row.value)) as VixClose : null
+  }
   let calendarRefresh: Promise<void> | undefined
   let nextCalendarRefresh = 0
   function refreshOverviewCalendar() {
@@ -712,6 +733,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
   }
   const timer = automate ? setInterval(() => {
     refreshOverviewCalendar()
+    refreshVix()
     scheduledModelPortfolio()
     void scheduledRanking().catch(() => { rankingError = 'Geniş evren zamanlaması başarısız.' })
     void scheduledScan().catch(() => { scanError = 'Otomatik tarama ayarları okunamadı.' })
@@ -1013,7 +1035,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     const recent = database().prepare('SELECT value FROM us_scan_reports ORDER BY at DESC,id DESC LIMIT 4').all()
       .map(row => JSON.parse(String(row.value)) as UsScanReport).map(item => ({
         id: item.id, at: item.publishedAt ?? item.at, barEnd: item.marketBarEnd,
-        benchmarks: item.benchmarks, pulse: item.marketPulse,
+        benchmarks: item.benchmarks, pulse: item.marketPulse, vix: archivedVix(item.publishedAt ?? item.at),
         evaluated: item.results.filter(row => !row.reason && row.barEnd && row.barEnd === item.marketBarEnd).length,
         buys: item.results.filter(row => row.decision?.direction === 'AL' && row.decision.plan).length,
         sells: item.results.filter(row => row.decision?.direction === 'SAT').length,
@@ -1022,7 +1044,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     const closing = database().prepare("SELECT value FROM market_state WHERE key LIKE 'closing-report/%' ORDER BY key DESC LIMIT 3").all()
       .map(row => JSON.parse(String(row.value)) as UsClosingReport).map(item => ({
         day: item.day, generatedAt: item.generatedAt, scans: item.summary.scans, buys: item.summary.buys,
-        sells: item.summary.sells, missingRows: item.summary.missingRows, rankingCoverage: item.quality.rankingCoverage, market: item.market.pulse, benchmarks: item.market.benchmarks,
+        sells: item.summary.sells, missingRows: item.summary.missingRows, rankingCoverage: item.quality.rankingCoverage, market: item.market.pulse, benchmarks: item.market.benchmarks, vix: archivedVix(item.generatedAt),
       }))
     const previousRanking = ranking ? database().prepare("SELECT value FROM market_state WHERE key LIKE 'universe-ranking/%' AND key NOT LIKE 'universe-ranking/latest/%' ORDER BY key DESC LIMIT 12").all()
       .map(row => JSON.parse(String(row.value)) as UniverseSnapshot)
@@ -1039,7 +1061,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
       disclosureRows.set(row.symbol + '/' + filing.accession, { symbol: row.symbol, headline: filing.headline, filed: filing.filed, seenAt: filing.seenAt, url: filing.url, important: filing.important })
     }
     const value: UsOverviewView = {
-      observedAt: new Date(now).toISOString(), configured: Boolean(credentials()), scan,
+      observedAt: new Date(now).toISOString(), configured: Boolean(credentials()), scan, vix: read<VixClose>('vix/latest') ?? null,
       fundamental: catalogReady && fundamentals.progress ? { eligible: fundamentals.progress.eligible, stored: fundamentals.progress.stored,
         excluded: fundamentals.progress.excluded, passed: fundamentals.counts.PASS,
         failed: Math.max(0, fundamentals.counts.FAIL - fundamentals.progress.excluded), review: fundamentals.counts.REVIEW,
