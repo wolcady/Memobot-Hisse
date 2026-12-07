@@ -184,12 +184,24 @@ export function startModelPortfolio({ dates, reports, price, liquidity, clock = 
       sql.exec('COMMIT')
     } catch (error) { sql.exec('ROLLBACK'); throw error }
   }
+  function dailyMark(day: string) {
+    const balance = account()
+    const cutoff = iso(clock())
+    const session = sessionFor(day)
+    if (!session || session.closeAt > cutoff || balance.positions.some(row => row.entryDay > day)) return null
+    const bars = balance.positions.map(row => price(row.symbol, day, cutoff))
+    const benchmark = price('XU100', day, cutoff)?.close ?? null
+    const complete = bars.every(bar => bar && Number.isFinite(bar.close) && bar.close > 0)
+    const value = balance.cash + balance.positions.reduce((sum, row, index) => sum + row.units * (bars[index]?.close ?? row.mark), 0)
+    return { day, value, benchmark, complete }
+  }
   const timer = auto ? setInterval(() => {
     try { tick() } catch (error) { console.error('Model portföy haftalık görevi başarısız:', error) }
   }, 60_000) : undefined
   timer?.unref()
   return {
     tick,
+    dailyMark,
     view(): ModelPortfolioView {
       const now = clock()
       const today = localDay(now)
