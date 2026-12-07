@@ -604,7 +604,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
       const open = Date.parse(session.core_start)
       // Opening daily baseline uses the preceding completed session; closing uses today's completed daily bar.
       const phase = now >= close + slotMs + 30_000 ? 'close' :
-        now >= open + slotMs + 30_000 && now < close ? 'open' : null
+        now >= open + slotMs + (settings.feed === 'sip' ? slotMs : 0) + 30_000 && now < close ? 'open' : null
       if (!phase) return
       const { policy, decisions } = screen(now)
       if (!policy) return
@@ -618,7 +618,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
       rankingController = abort
       rankingProgress = { processed: 0, total: candidates.length }
       rankingError = null
-      rankingTask = buildUsUniverseRanking({ client: broker(), candidates, feed: settings.feed, now, signal: abort.signal,
+      rankingTask = buildUsUniverseRanking({ client: broker(), candidates, feed: settings.feed, now, phase, signal: abort.signal,
         onProgress: (processed, total) => { rankingProgress = { processed, total } },
       }).then(result => {
         abort.signal.throwIfAborted()
