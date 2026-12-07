@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { usTechnicalStrategies } from '../../shared/us-market'
+import { usTechnicalStrategies, usTechnicalStrategyLabels, usUnsupportedStrategies } from '../../shared/us-market'
 import type { UsScanReport, UsScanSettings, UsScanView, UsTechnicalStrategy } from '../../shared/us-market'
 import { CandleChart } from '../components/Charts'
 import { UsDisclosureList } from '../components/UsDisclosures'
 import { Badge, Field, PageHeader, PanelHeading } from '../components/ui'
 import { usMarketRequest } from '../data/us-market'
 
-const labels: Record<UsTechnicalStrategy, string> = { ALPHA_V2: 'AlphaTrend V2', EMA_V2: 'EMA V2', SUPERTREND: 'SuperTrend' }
+const labels: Record<UsTechnicalStrategy, string> = usTechnicalStrategyLabels
 const time = new Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul', dateStyle: 'short', timeStyle: 'short' })
 const chartTime = new Intl.DateTimeFormat('tr-TR', { timeZone: 'America/New_York', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
 const usd = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'USD' })
@@ -91,7 +91,7 @@ export function UsTechnicalScan() {
           </div>
           <fieldset disabled={busy || running}><legend>Stratejiler</legend>
             {usTechnicalStrategies.map(strategy => <p key={strategy}><label>
-              <input type="checkbox" checked={settings.strategies.includes(strategy)} onChange={event => setSettings({
+              <input type="checkbox" checked={settings.strategies.includes(strategy)} disabled={usUnsupportedStrategies.some(id => id === strategy)} onChange={event => setSettings({
                 ...settings, strategies: event.target.checked ? [...settings.strategies, strategy] : settings.strategies.filter(item => item !== strategy),
               })} /> {labels[strategy]}
             </label></p>)}
