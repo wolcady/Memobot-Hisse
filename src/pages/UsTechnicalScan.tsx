@@ -152,7 +152,8 @@ export function UsTechnicalScan() {
                 return <tr key={row.symbol}>
                   <th scope="row">{row.symbol}<span>{row.exchange}</span></th>
                   <td><Badge tone={decision.direction === 'AL' ? 'teal' : 'muted'}>{decision.direction}</Badge>
-                    <span>{decision.score ?? '—'}{decision.threshold !== null ? ' · eşik ' + decision.threshold : ''}</span>
+                    <span>Teknik {decision.score ?? '—'}/85{decision.threshold !== null ? ' · eşik ' + decision.threshold : ''}</span>
+                    {decision.combinedPreview && <span>Birleşik {decision.combinedPreview.score}/100 · Gölge mod (emir kararına dahil değil)</span>}
                     {episode && <span>{episodes[episode.state]} · {time.format(new Date(episode.since))}</span>}</td>
                   <td>Kurulum {breakdown.setup} · Seviyeler {breakdown.levels} · Piyasa {breakdown.market} · Hacim {breakdown.liquidity}
                     <span>İstatistik 0 · Onay bekliyor</span><span>Temel filtre geçti · Temel puan {decision.fundamentalScore ?? '—'}</span>
