@@ -82,6 +82,7 @@ export function UsOptions() {
     let active = true
     let timer: ReturnType<typeof setTimeout>
     async function poll() {
+      if(document.hidden){if(active)timer=setTimeout(()=>void poll(),30_000);return}
       try {
         const result = await usMarketRequest<UsOptionView>(undefined, undefined, 'options')
         if (active) {setView(result);setConnected(true);setSettings(old=>old??result.settings)}

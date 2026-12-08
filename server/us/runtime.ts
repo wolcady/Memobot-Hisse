@@ -444,7 +444,17 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     noticeTask = notices.send(payload => broker().history(payload.symbol, payload.exchange, payload.feed, Date.parse(payload.at)),
       noticeController.signal).catch(() => {}).finally(() => { noticeTask = undefined })
   }
-  function optionUniverse() { return read<OptionUniverseSnapshot>('option-universe/v1') }
+  // Reuse parsed catalog only when the persisted payload is byte-for-byte identical.
+  let optionUniverseParsed:{raw:string;value:OptionUniverseSnapshot}|undefined
+  function optionUniverse(){
+    const row=database().prepare('SELECT value FROM market_state WHERE key=?').get('option-universe/v1')
+    if(!row){optionUniverseParsed=undefined;return undefined}
+    const raw=String(row.value)
+    if(optionUniverseParsed?.raw===raw)return optionUniverseParsed.value
+    const value=JSON.parse(raw) as OptionUniverseSnapshot
+    optionUniverseParsed={raw,value}
+    return value
+  }
   function refreshOptionUniverse() {
     const now=Date.now()
     if (closing || optionUniverseTask || now<nextOptionUniverseAttempt || !credentials() || (file!==':memory:'&&!existsSync(file))) return

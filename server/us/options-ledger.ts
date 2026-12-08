@@ -5,6 +5,7 @@ import type {
 } from '../../shared/us-market.ts'
 import type { alpacaPaperClient } from './alpaca.ts'
 import { auditOptionChain } from './option-chain.ts'
+import { optionReferenceCache } from './option-reference-cache.ts'
 import { evaluateOptionLiquidity,liquidityShortlist } from './option-liquidity.ts'
 import { evaluateOptionScore,summarizeOptionScores } from './option-score.ts'
 import { parseOptionExit } from './option-exit.ts'
@@ -29,6 +30,8 @@ export const usOptionSchema = [
   'CREATE TABLE IF NOT EXISTS us_option_records (id TEXT PRIMARY KEY, watch_key TEXT NOT NULL, at TEXT NOT NULL, status TEXT NOT NULL, value TEXT NOT NULL)',
   "CREATE UNIQUE INDEX IF NOT EXISTS us_option_open_symbol ON us_option_records(watch_key) WHERE status = 'OPEN'",
   'CREATE INDEX IF NOT EXISTS us_option_records_status ON us_option_records(status, at)',
+  "CREATE INDEX IF NOT EXISTS us_option_records_closed_at ON us_option_records(json_extract(value,'$.closedAt')) WHERE status!='OPEN'",
+  "CREATE INDEX IF NOT EXISTS us_option_records_recent_closed ON us_option_records(at DESC,id DESC) WHERE status!='OPEN'",
 ].join('; ')
 
 type Provider = ReturnType<typeof alpacaPaperClient>
@@ -38,18 +41,9 @@ const maxOpen = 24
 type Quote = { at: string; bid: number; ask: number }
 
 export function startUsOptions(database: () => DatabaseSync) {
-  let scheduleDay = ''
-  const schedule = new Map<UsExchange, Awaited<ReturnType<Provider['calendar']>>>()
-  async function sessions(provider: Provider, exchange: UsExchange, day: string) {
-    if (scheduleDay !== day) {
-      schedule.clear()
-      scheduleDay = day
-    }
-    const existing = schedule.get(exchange)
-    if (existing) return existing
-    const current = await provider.calendar(exchange, day, day)
-    if (scheduleDay === day) schedule.set(exchange, current)
-    return current
+  const calendarCache=optionReferenceCache<Awaited<ReturnType<Provider['calendar']>>>()
+  function sessions(provider:Provider,exchange:UsExchange,day:string,from=day){
+    return calendarCache(exchange+'/'+from+'/'+day,()=>provider.calendar(exchange,from,day))
   }
   function settings() {
     const row = database().prepare('SELECT value FROM us_option_settings WHERE id = 1').get()
@@ -139,7 +133,7 @@ export function startUsOptions(database: () => DatabaseSync) {
     if(!initial.contracts.length)return {...optionWait('Vade, yön, kullanım fiyatı, Greeks, kotasyon ve spread kapılarından geçen sözleşme yok.'),chainAudit:initial.audit}
     const shortlist=liquidityShortlist(initial.contracts,choice.price,Date.now())
     const liquidity={shortlisted:shortlist.length,passed:0,rejected:{} as Record<string,number>,volumeDay:null as string|null,sourceError:null as string|null}
-    const previousDay=await provider.calendar(asset.exchange,optionDay(now,-10),day).then(rows=>rows.filter(s=>s.date<day&&Date.parse(s.core_end)<now).sort((a,b)=>b.date.localeCompare(a.date))[0]?.date).catch(()=>undefined)
+    const previousDay=await sessions(provider,asset.exchange,day,optionDay(now,-10)).then(rows=>rows.filter(s=>s.date<day&&Date.parse(s.core_end)<now).sort((a,b)=>b.date.localeCompare(a.date))[0]?.date).catch(()=>undefined)
     if(!previousDay){liquidity.sourceError='Önceki tamamlanmış seans doğrulanamadı.';initial.audit.liquidity=liquidity;return {...optionWait(liquidity.sourceError),chainAudit:initial.audit}}
     liquidity.volumeDay=previousDay
     const [annual,metadata,volumes]=await Promise.all([
