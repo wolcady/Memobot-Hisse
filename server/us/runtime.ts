@@ -40,6 +40,7 @@ import { initialUsModel, markUsModel, planUsModel, settleUsModel, type UsModelSt
 import { fetchVixClose, type VixClose } from './vix.ts'
 import { overviewScanMetrics } from './overview-metrics.ts'
 import { buildUsClosingReport, type UsClosingReport } from './closing-report.ts'
+import { buildOptionClosingReport,type OptionClosingReport } from './option-closing-report.ts'
 import { buildUsUniverseRanking, usUniverseRankVersion } from './universe-ranking.ts'
 
 type UniverseRanking = Awaited<ReturnType<typeof buildUsUniverseRanking>>
@@ -1153,8 +1154,16 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
       .map(row => JSON.parse(String(row.value)) as UsScanReport)
       .filter(row => row.marketBarEnd && marketDate.format(Date.parse(row.marketBarEnd)) === day && Date.parse(row.marketBarEnd) <= Date.parse(session.core_end))
     const top = new Set(ranking.top)
+    let optionReport:OptionClosingReport|undefined
+    try{
+      const optionScans=database().prepare("SELECT value FROM market_state WHERE (key='option-scan/latest' OR key LIKE 'option-scan/archive/%') AND substr(json_extract(value,'$.barEnd'),1,10) BETWEEN ? AND ?")
+        .all(new Date(Date.parse(day)-86400000).toISOString().slice(0,10),new Date(Date.parse(day)+86400000).toISOString().slice(0,10))
+        .map(row=>JSON.parse(String(row.value)) as UsOptionScanProgress)
+      const reportNow=Date.now()
+      optionReport=buildOptionClosingReport(database(),day,reportNow,optionScans,optionDay(reportNow)===day?options.view(optionError):undefined)
+    }catch{/* Missing option section must not block the existing combined report. */}
     const report = buildUsClosingReport(day, { ...ranking, rankedCount: ranking.ranked.length, unavailableCount: ranking.unavailable.length,
-      top: ranking.ranked.filter(row => top.has(row.symbol)) }, scans, forward.view(now, forwardError), paper.list(), modelView(), new Date(now).toISOString())
+      top: ranking.ranked.filter(row => top.has(row.symbol)) }, scans, forward.view(now, forwardError), paper.list(), modelView(), new Date(now).toISOString(),optionReport)
     save('closing-report/' + day, report)
     return { state: 'CLOSED', report }
   }

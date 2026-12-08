@@ -16,6 +16,7 @@ import type { ModelPortfolioView } from '../../shared/model-portfolio.ts'
 import { modelSummary, modelMarkdown, type ModelMark } from './model-summary.ts'
 import { usModelSummary } from './model-summary.ts'
 import type { UsClosingReport } from '../us/closing-report.ts'
+import { optionClosingMarkdown } from '../us/option-closing-report.ts'
 import { buildReport, markdownReport } from './content.ts'
 import { reportNames, sendClosingReport } from './smtp.ts'
 import type { ReportFiles } from './smtp.ts'
@@ -104,7 +105,7 @@ export function startClosingReports({ view, evaluations, trades, manual, portfol
       }
       const bist = JSON.parse(files.json)
       const combined = { ...bist, report_type: 'memobot_bist_us_daily_v1', schema_version: 3,
-        BIST: bist, US: us.report ? { ...us.report, modelPortfolioSummary: us.report.modelPortfolio ? usModelSummary(day, us.report.modelPortfolio) : null } : { day, state: us.state }, SYSTEM: { generatedAt: iso(clock()), usState: us.state } }
+        BIST: bist, US: us.report ? { ...us.report, modelPortfolioSummary: us.report.modelPortfolio ? usModelSummary(day, us.report.modelPortfolio) : null } : { day, state: us.state }, OPTIONS: us.report?.options??{day,state:us.state==='HOLIDAY'?'HOLIDAY':'UNAVAILABLE',currency:'USD'}, SYSTEM: { generatedAt: iso(clock()), usState: us.state, optionsState:us.report?.options?.state??(us.state==='HOLIDAY'?'HOLIDAY':'UNAVAILABLE') } }
       const report = us.report
       const modelReport = report?.modelPortfolio ? usModelSummary(day, report.modelPortfolio) : null
       const extra = report ? [
@@ -120,7 +121,7 @@ export function startClosingReports({ view, evaluations, trades, manual, portfol
         '', 'Ayrıntılı taramalar, ileri izleme ve piyasa verileri JSON ekinde.'
       ].join('\n') : '\n## ABD\nResmî seans yok (tatil).\n'
       sql.prepare("UPDATE reports SET json=?,markdown=?,state='PENDING' WHERE day=? AND state='WAITING'")
-        .run(JSON.stringify(combined, null, 2), files.markdown + extra + '\n' + (modelReport ? modelMarkdown('ABD Model Portföy', modelReport) : ''), day)
+        .run(JSON.stringify(combined, null, 2), files.markdown + extra + '\n' + (modelReport ? modelMarkdown('ABD Model Portföy', modelReport) : '') + optionClosingMarkdown(report?.options,us.state), day)
       files = get(day)
     }
     const config = mail()

@@ -1,9 +1,10 @@
 import type { UsScanReport, UsForwardView, UsPaperOrder, UsUniverseRankingView } from '../../shared/us-market.ts'
 
+import type { OptionClosingReport } from './option-closing-report.ts'
 import type { UsModelState } from './model-portfolio.ts'
 
 export function buildUsClosingReport(day: string, ranking: UsUniverseRankingView, scans: UsScanReport[],
-  forward: UsForwardView, orders: UsPaperOrder[], modelPortfolio: UsModelState | null, generatedAt: string) {
+  forward: UsForwardView, orders: UsPaperOrder[], modelPortfolio: UsModelState | null, generatedAt: string, options?:OptionClosingReport) {
   const signals = scans.flatMap(scan => scan.results.flatMap(row => row.decision?.episode && row.decision.plan ?
     [{ symbol: row.symbol, episode: row.decision.episode.id, at: scan.publishedAt ?? scan.at,
       direction: row.decision.direction, strategy: row.decision.plan.strategy, plan: row.decision.plan,
@@ -18,7 +19,7 @@ export function buildUsClosingReport(day: string, ranking: UsUniverseRankingView
     summary: { scans: scans.length, uniqueSignals: unique.length, buys: unique.filter(row => row.direction === 'AL').length,
       sells: unique.filter(row => row.direction === 'SAT').length,
       missingRows: scans.reduce((sum, scan) => sum + scan.results.filter(row => row.reason).length, 0) },
-    forward, orders, modelPortfolio,
+    forward, orders, modelPortfolio, options,
     quality: { rankingCoverage: ranking.rankedCount / Math.max(1, ranking.eligible),
       scanStatus: scans.length ? 'OBSERVED' : 'MISSING',
       paperScope: 'latest 50 local orders; gross USD, not net account PnL',

@@ -166,7 +166,7 @@ export function UsOptions() {
       {optionDashboardTabs.map(key=><button type="button" key={key} className={'button '+(tab===key?'primary':'secondary')} aria-current={tab===key?'page':undefined} onClick={()=>setTab(key)}>{{overview:'Genel bakış',positions:'Pozisyonlar',decisions:'Karar ve veri',research:'Backtest / öğrenme',settings:'Ayarlar ve zincir'}[key]}</button>)}
     </nav>
     {tab==='overview'&&<><section className="panel">
-      <PanelHeading title="Otonom opsiyon taraması" description="V5-019 · ABD Top 100 + ETF havuzu · Her tamamlanmış 15 dakikalık otomatik tarama" />
+      <PanelHeading title="Otonom opsiyon taraması" description="V5-020 · ABD Top 100 + ETF havuzu · Her tamamlanmış 15 dakikalık otomatik tarama" />
       <div className="settings-body">
         <p><strong>V5 ilk sürüm: yalnızca CALL ve PUT satın alma (sanal takip).</strong></p>
         <p>Açık opsiyon satışı: Kapalı · Çok bacaklı stratejiler: Kapalı · Gerçek emir: Kapalı.</p>
