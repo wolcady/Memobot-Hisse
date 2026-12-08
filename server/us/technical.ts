@@ -266,6 +266,7 @@ export async function runUsTechnicalScan(input: {
   signal: AbortSignal
   historyCache?: ReturnType<typeof createUsTechnicalHistoryCache>
   metrics?: UsScanPerformance
+  optionSymbols?: ReadonlySet<string>
 }) {
   const { candidates, client, worker, settings, policyVersion, fundamentalScores, fundamentalsSic, eligible, now, signal } = input
   const at = new Date(now).toISOString()
@@ -339,7 +340,7 @@ export async function runUsTechnicalScan(input: {
         fundamentalScore: fundamentalScores?.get(asset.symbol) ?? null })
       decision.marketContextPreview = usMarketContextPreview({ regime, pulse: marketPulse, marketBarEnd,
         sectorChange, relativePoints: sectorContext?.relativePoints ?? null })
-      const chart = signals.some(item => item.direction !== 'BEKLE') ? series.bars.slice(-60).map(bar => ({
+      const chart = (input.optionSymbols?.has(asset.symbol) || signals.some(item => item.direction !== 'BEKLE')) ? series.bars.slice(-60).map(bar => ({
         at: bar.start, end: bar.end, open: bar.open, high: bar.high, low: bar.low, close: bar.close, volume: bar.volume ?? 0,
       })) : undefined
       return {
