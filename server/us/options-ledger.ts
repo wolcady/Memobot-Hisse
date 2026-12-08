@@ -64,7 +64,8 @@ export function startUsOptions(database: () => DatabaseSync) {
   }
 
   async function recommend(provider: Provider, asset: UsAsset, row: Row | undefined, scan: UsScanReport | undefined,
-    feed: unknown, expiration: unknown): Promise<UsOptionDecision> {
+    feed: unknown, expiration: unknown, stillAllowed: () => boolean = () => true): Promise<UsOptionDecision> {
+    if (!stillAllowed()) return optionWait('Otomatik tarama artık geçerli değil.')
     const currentSettings = settings()
     if (feed !== undefined && feed !== 'indicative' && feed !== 'opra') throw new UsOptionInputError('Geçerli opsiyon fiyat akışı seç.')
     const config = { ...currentSettings, feed: feed ?? currentSettings.feed }
@@ -88,6 +89,7 @@ export function startUsOptions(database: () => DatabaseSync) {
     const chain = expiration
       ? await provider.options(asset.symbol, String(expiration), config.feed)
       : await provider.optionWindow(asset.symbol, choice.side, config.feed, choice.price * 0.83, choice.price * 1.17, from, through)
+    if (!stillAllowed()) return optionWait('Otomatik tarama artık geçerli değil.')
     if (chain.truncated) return optionWait('Zincir tam indirilemedi. Daha dar bir vade seç.')
     let recommendation = selectOption(chain.contracts, row, choice, scan, config, training(), Date.now())
     if (!recommendation) return optionWait('Vade, delta, kotasyon tazeliği ve alış-satış farkına uyan sözleşme bulunamadı.')
@@ -97,6 +99,7 @@ export function startUsOptions(database: () => DatabaseSync) {
       return optionWait('Öneri hazırlanırken seans veya dayanak tazeliği değişti.')
     }
     recommendation = { ...recommendation, high52: annual?.high52 ?? null, low52: annual?.low52 ?? null }
+    if (!stillAllowed()) return optionWait('Otomatik tarama artık geçerli değil.')
     const inserted = database().prepare(
       "INSERT OR IGNORE INTO us_option_records(id, watch_key, at, status, value) SELECT ?, ?, ?, 'OPEN', ? " +
       "WHERE (SELECT count(*) FROM us_option_records WHERE status = 'OPEN') < ?",
