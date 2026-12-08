@@ -5,7 +5,7 @@ import type {
 
 const dayMs = 86_400_000
 const marketDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/New_York', dateStyle: 'short' })
-const strategyVersion = 'option-cohort-v1'
+const strategyVersion = 'option-cohort-v2'
 type Side = UsOptionContract['side']
 type Record = UsOptionRecommendation
 type Quote = { at: string; bid: number; ask: number }
@@ -120,7 +120,7 @@ function cohort(record: Record): Cohort {
   return { feed: record.optionFeed, side: record.contract.side, version: (record.directionEvidence?.version ?? 'legacy') + '/' + record.strategyVersion,
     days: record.days, delta: Math.abs(record.contract.delta ?? 0), stop: record.settings.stopPercent, target: record.settings.targetPercent }
 }
-const sameBase = (left: Cohort, right: Cohort) => left.feed === right.feed && left.side === right.side && left.stop === right.stop && left.target === right.target
+const sameBase = (left: Cohort, right: Cohort) => left.feed === right.feed && left.side === right.side && left.stop === right.stop && left.target === right.target && left.version.split('/')[0] === right.version.split('/')[0]
 const sameCohort = (left: Cohort, right: Cohort) => sameBase(left, right) && left.version === right.version &&
   (left.days <= 28) === (right.days <= 28) && (left.delta < 0.5) === (right.delta < 0.5)
 
