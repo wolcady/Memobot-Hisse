@@ -46,3 +46,15 @@ test('Karardan sonraki eksik veya değerlendirme anından sonra edinilen mum öl
   assert.equal(delayed.status, 'DATA_MISSING')
   assert.equal(replaySummary([result, delayed]).meanNetR, null)
 })
+
+test('Replay rejects invalid costs and holding periods and excludes nonfinite summaries', () => {
+  const example = plan([bar(1, 10.2, 12.2, 9.5, 12)])
+  for (const config of [{ ...settings, commissionBps: -1 }, { ...settings, slippageBps: Infinity },
+    { ...settings, maxHoldBars: 0 }, { ...settings, maxHoldBars: 1.5 }]) {
+    assert.equal(replayPlan(example, config, clock).status, 'DATA_MISSING')
+  }
+  const result = replayPlan(example, settings, clock)
+  assert.equal(result.status, 'TARGET')
+  assert.equal(replaySummary([{ ...result, netR: NaN }, result]).resolved, 1)
+  assert.equal(replaySummary([{ ...result, benchmarkPercent: Infinity }]).benchmarkPairs, 0)
+})

@@ -63,6 +63,11 @@ export function replayPlan(plan: ReplayPlan, config: Pick<StrategyReplayConfig, 
   const decided = Date.parse(at)
   const stop = plan.entry - (plan.entry - plan.stop) * factors.stop
   const target = plan.entry + (plan.target - plan.entry) * factors.target
+  if (!Number.isFinite(assessed) || !Number.isFinite(config.commissionBps) || config.commissionBps < 0 || config.commissionBps >= 10000 ||
+    !Number.isFinite(config.slippageBps) || config.slippageBps < 0 || config.slippageBps >= 10000 ||
+    !Number.isSafeInteger(config.maxHoldBars) || config.maxHoldBars < 1) {
+    return skipped('DATA_MISSING', 'Simülasyon maliyetleri, süre veya değerlendirme zamanı geçersiz.')
+  }
   if (!regular || !Number.isFinite(regular.open) || !Number.isFinite(regular.close) ||
     regular.close <= regular.open || regular.close - regular.open > 48 * replayStep ||
     !Number.isFinite(decided) || decided > assessed || !validReplayLevels(plan.entry, stop, target)) {
@@ -119,7 +124,7 @@ export function replayPlan(plan: ReplayPlan, config: Pick<StrategyReplayConfig, 
 const mean = (values: number[]) => values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null
 
 export function replaySummary(rows: readonly ReplayObservedTrade[]): ReplaySummary {
-  const completed = rows.filter(row => row.netR !== null && row.netPercent !== null)
+  const completed = rows.filter(row => row.netR !== null && Number.isFinite(row.netR) && row.netPercent !== null && Number.isFinite(row.netPercent))
     .sort((a, b) => (a.exitAt ?? '').localeCompare(b.exitAt ?? '') || a.id.localeCompare(b.id))
   let peak = 0
   let balance = 0
@@ -129,7 +134,7 @@ export function replaySummary(rows: readonly ReplayObservedTrade[]): ReplaySumma
     peak = Math.max(peak, balance)
     drawdown = Math.max(drawdown, peak - balance)
   }
-  const excess = completed.flatMap(row => row.benchmarkPercent === null ? [] : [row.netPercent! - row.benchmarkPercent])
+  const excess = completed.flatMap(row => row.benchmarkPercent === null || !Number.isFinite(row.benchmarkPercent) ? [] : [row.netPercent! - row.benchmarkPercent])
   return {
     signals: rows.length, resolved: completed.length, noTrigger: rows.filter(row => row.status === 'NO_TRIGGER').length,
     dataMissing: rows.filter(row => row.status === 'DATA_MISSING').length, conservativeStops: rows.filter(row => row.ambiguous).length,
