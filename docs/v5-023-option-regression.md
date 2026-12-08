@@ -1,0 +1,5 @@
+# V5-023 regression, security and Watchdog
+- Existing authenticated Watchdog health now includes local option schema readiness; migration is idempotent and runtime data is not deleted. Readiness is not trading readiness or proof of provider availability.
+- Update guard blocks running option work, unresolved local PAPER option intents/positions (full ledger, not the 50-row UI view), incomplete broker order lists, all non-equity assets, credential changes and unavailable safety evidence. Existing equity guard remains. Virtual options themselves are not broker exposure.
+- Five targeted regression tests plus existing npm test/build in Windows CI. No live broker calls in tests, no option PAPER activation or deployment. The existing approval, staged tests, graceful stop, rollback and main-only Watchdog process remain.
+- Before first V5 deployment, manually verify account has no open orders/positions including options: the previous installed Watchdog lacks this new check. Safety check is point-in-time, not a cross-process broker lock. Real host resource, startup/restart, rollback, email and connected PAPER verification remain untested.

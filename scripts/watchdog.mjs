@@ -219,7 +219,7 @@ async function apply(target) {
     await run('npm.cmd', ['run', 'build'], stage, 900000, testEnv)
     if (!clean() || current() !== tx.base) throw Error('Yerel kod hazırlık sırasında değişti.')
     const safe = await health(true)
-    if (!safe?.ready || !safe?.updateSafe) throw Error('PAPER otomasyonunu kapat ve açık emir/pozisyonları kontrol et; güncelleme ertelendi.')
+    if (!safe?.ready || !safe?.updateSafe) throw Error('PAPER otomasyonunu, açık hisse/opsiyon emirlerini ve opsiyon kayıt durumunu kontrol et; güncelleme ertelendi.')
     status('INSTALLING', 'Bot güvenli kapatılıyor.')
     await stopChild()
     write(journalPath, tx)

@@ -25,6 +25,7 @@ import { researchAvailable, runFundamentalResearch, UsResearchError } from './fu
 import type { ResearchCredentials } from './fundamental-research.ts'
 import { startUsOptions, usOptionSchema } from './options-ledger.ts'
 import { startOptionPaperOrders,optionPaperSchema } from './option-paper.ts'
+import { brokerFlatForUpdate,optionPaperFlatForUpdate,optionStorageReady } from './option-update-safety.ts'
 import { UsOptionInputError, optionDay } from './options-strategy.ts'
 import { buildOptionMarket } from './option-market.ts'
 import { fetchOptionCalendar, optionCalendarView, parseOptionNews, evaluateOptionEvents, eventGateFresh, calendarCurrent, type OptionEventCalendar, type OptionNews } from './option-events.ts'
@@ -1251,11 +1252,19 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
   return {
     closingReport,
     modelView,
+    optionsReady() {
+      try{return !closing&&optionStorageReady(database())}catch{return false}
+    },
     async updateSafe() {
-      if (paperEnabled() || paperTask || paper.active()) return false
-      if (!credentials()) return true
-      const account = await broker().portfolio()
-      return !account.positions.length && !account.orders.length && !account.orderLimitReached && !paperEnabled() && !paperTask && !paper.active()
+      const localSafe=()=>!closing&&!paperEnabled()&&!paperTask&&!paper.active()&&!optionsTask&&optionPaperFlatForUpdate(database())
+      try{
+        if(!localSafe())return false
+        const access=credentials()
+        if(!access)return true
+        const account=await client(access).portfolio()
+        const current=credentials()
+        return current?.key===access.key&&current?.secret===access.secret&&brokerFlatForUpdate(account)&&localSafe()
+      }catch{return false}
     },
     replay: {
       reports(from: string, through: string) {

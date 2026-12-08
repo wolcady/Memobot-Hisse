@@ -109,7 +109,7 @@ const closingReports = startClosingReports({ research: day => research.report(da
   bistModel: day => ({ view: modelPortfolio.view(), mark: modelPortfolio.dailyMark(day) }),
 })
 const server = createServer(async (request, response) => {
-  if (await serveWatchdog(request, response, usMarket.updateSafe)) return
+  if (await serveWatchdog(request, response, usMarket.updateSafe, usMarket.optionsReady)) return
   if (await serveResearch(request,response,research) || await connections.serve(request, response) ||
     await usMarket.serve(request, response) || await strategyReplay.serve(request, response) ||
     await servePortfolio(request, response, portfolio)) return

@@ -16,13 +16,15 @@ export function watchdogEvent(): { id: string; message: string } | null {
   const event = read('event.json')
   return typeof event?.id === 'string' && typeof event?.message === 'string' ? event : null
 }
-export async function serveWatchdog(request: IncomingMessage, response: ServerResponse, safe: () => Promise<boolean>) {
+export async function serveWatchdog(request: IncomingMessage, response: ServerResponse, safe: () => Promise<boolean>, readiness:()=>boolean=()=>true) {
   const path = request.url?.split('?')[0]
   if (!path?.startsWith('/api/watchdog/')) return false
   const reply = (status: number, body: unknown) => response.writeHead(status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }).end(JSON.stringify(body))
   if (path === '/api/watchdog/health' && request.method === 'GET') {
     if (!supervisorSecret(request.headers['x-memobot-supervisor'])) { reply(403, {}); return true }
-    reply(200, { ready: true, updateSafe: request.headers['x-memobot-check-update'] === '1' ? await safe().catch(() => false) : false })
+    let ready=false
+    try{ready=readiness()}catch{/* Invalid local storage is not ready. */}
+    reply(200, { ready, updateSafe: ready&&request.headers['x-memobot-check-update'] === '1' ? await safe().catch(() => false) : false })
     return true
   }
   if (path === '/api/watchdog/status' && request.method === 'GET' && uiRequest(request)) {
