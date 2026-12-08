@@ -7,6 +7,7 @@ import type { alpacaPaperClient } from './alpaca.ts'
 import { auditOptionChain } from './option-chain.ts'
 import { evaluateOptionLiquidity,liquidityShortlist } from './option-liquidity.ts'
 import { evaluateOptionScore,summarizeOptionScores } from './option-score.ts'
+import { parseOptionExit } from './option-exit.ts'
 import { optionRiskSchema,parseOptionRisk,riskDay,riskReturns,optionRiskSnapshot,evaluateOptionRisk } from './option-risk.ts'
 import type { UsOptionRiskEvidence } from '../../shared/us-market.ts'
 import { fetchMonitorSource,monitorOption,sessionQuote,snapshotQuote,type MonitorSource } from './option-monitor.ts'
@@ -49,7 +50,7 @@ export function startUsOptions(database: () => DatabaseSync) {
   function settings() {
     const row = database().prepare('SELECT value FROM us_option_settings WHERE id = 1').get()
     const saved=row?JSON.parse(String(row.value)) as UsOptionSettings:{...defaultUsOptionSettings}
-    return {...saved,risk:parseOptionRisk(saved.risk)}
+    return {...saved,risk:parseOptionRisk(saved.risk),exit:parseOptionExit(saved.exit)}
   }
   function saveSettings(value: unknown) {
     const config = parseUsOptionSettings(value)
@@ -61,7 +62,7 @@ export function startUsOptions(database: () => DatabaseSync) {
       .map(row => JSON.parse(String(row.value)) as Recommendation)
   }
   function training() {
-    return database().prepare("SELECT value FROM us_option_records WHERE status IN ('TARGET', 'STOP', 'INVALIDATED') ORDER BY at DESC LIMIT 300").all()
+    return database().prepare("SELECT value FROM us_option_records WHERE status IN ('TARGET', 'STOP', 'INVALIDATED', 'TIME_EXIT', 'EXPIRY_EXIT') ORDER BY at DESC LIMIT 300").all()
       .map(row => JSON.parse(String(row.value)) as Recommendation)
   }
   function riskRecords(now:number){
@@ -107,6 +108,7 @@ export function startUsOptions(database: () => DatabaseSync) {
     const { choice, reason } = optionDirection(row, scan, now)
     if (!choice || !row || !scan) return optionWait(reason ?? 'Uygun teknik sinyal bulunamadı.')
     const day = optionDay(now)
+    if(config.minDays<=parseOptionExit(config.exit).exitBeforeExpiryDays)return optionWait('Giriş vadesi, vade öncesi çıkış sınırından büyük olmalı.')
     const from = optionDay(now, config.minDays)
     const through = optionDay(now, config.maxDays)
     if (expiration !== undefined && (typeof expiration !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(expiration) ||
@@ -252,7 +254,7 @@ export function startUsOptions(database: () => DatabaseSync) {
       const stock= sessionQuote(stocks.get(previous.stockFeed)?.get(previous.symbol),session,checkedAt,120000,false)
       const observed=observeOption(previous,quote,checkedAt,stock)
       if(observed===previous&&!session&&previous.monitoring?.state==='SESSION_CLOSED')continue
-      const monitoring=monitorOption(previous,{session,snapshot,fallback,stock,now:checkedAt,closed:observed.status!=='OPEN'})
+      const monitoring=monitorOption(observed,{session,snapshot,fallback,stock,now:checkedAt,closed:observed.status!=='OPEN'})
       const latest={...observed,monitoring}
       const db=database()
       db.exec('BEGIN IMMEDIATE')

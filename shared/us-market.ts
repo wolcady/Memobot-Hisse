@@ -543,7 +543,35 @@ export interface UsOptionRiskView {
   legacyUnknownCount:number
   reasons:string[]
 }
+export interface UsOptionExitSettings {
+  breakEvenEnabled:boolean
+  breakEvenTriggerPercent:number
+  trailingEnabled:boolean
+  trailingTriggerPercent:number
+  trailingDistancePercent:number
+  maxHoldDays:number
+  exitBeforeExpiryDays:number
+}
+export const defaultUsOptionExitSettings:UsOptionExitSettings={
+  breakEvenEnabled:true,breakEvenTriggerPercent:20,trailingEnabled:true,trailingTriggerPercent:35,
+  trailingDistancePercent:15,maxHoldDays:7,exitBeforeExpiryDays:2,
+}
+export type UsOptionExitReason='FIXED_STOP'|'BREAK_EVEN'|'TRAILING_STOP'|'TARGET'|'UNDERLYING_INVALIDATED'|'TIME_EXIT'|'EXPIRY_EXIT'|'EXPIRY_UNMEASURED'
+export interface UsOptionExitPlan {
+  version:string
+  policy:UsOptionExitSettings
+  initialStop:number
+  activeStop:number
+  peakBid:number|null
+  timeDeadline:string
+  mode:'FIXED'|'BREAK_EVEN'|'TRAILING'
+  updatedAt:string
+  lastQuoteAt:string|null
+  changes:{at:string;quoteAt:string;from:number;to:number;mode:'BREAK_EVEN'|'TRAILING'}[]
+  reason:UsOptionExitReason|null
+}
 export interface UsOptionSettings {
+  exit?:UsOptionExitSettings
   risk?: UsOptionRiskSettings
   automatic: boolean
   feed: UsOptionFeed
@@ -555,7 +583,7 @@ export interface UsOptionSettings {
 }
 
 export const defaultUsOptionSettings: UsOptionSettings = {
-  automatic: false, risk: {...defaultUsOptionRiskSettings}, feed: 'indicative', minDays: 14, maxDays: 45, maxSpreadPercent: 15, stopPercent: 30, targetPercent: 60,
+  automatic: false, risk: {...defaultUsOptionRiskSettings}, exit:{...defaultUsOptionExitSettings}, feed: 'indicative', minDays: 14, maxDays: 45, maxSpreadPercent: 15, stopPercent: 30, targetPercent: 60,
 }
 
 export interface UsOptionModel {
@@ -718,6 +746,7 @@ export interface UsOptionMonitoring {
   points:UsOptionMonitorPoint[]
 }
 export interface UsOptionRecommendation {
+  exitPlan?:UsOptionExitPlan
   monitoring?:UsOptionMonitoring
   portfolioEntry?: UsOptionPortfolioEntry
   riskEvidence?: UsOptionRiskEvidence
@@ -756,7 +785,7 @@ export interface UsOptionRecommendation {
   observedWinPercent: number | null
   observedMeanReturn: number | null
   settings: UsOptionSettings
-  status: 'OPEN' | 'TARGET' | 'STOP' | 'INVALIDATED' | 'EXPIRED_UNMEASURED'
+  status: 'OPEN' | 'TARGET' | 'STOP' | 'INVALIDATED' | 'TIME_EXIT' | 'EXPIRY_EXIT' | 'EXPIRED_UNMEASURED'
   closedAt: string | null
   exitBid: number | null
   returnPercent: number | null

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { usOptionStrategyIds, usOptionStrategyLabels, defaultUsOptionRiskSettings } from '../../shared/us-market'
+import { usOptionStrategyIds, usOptionStrategyLabels, defaultUsOptionRiskSettings, defaultUsOptionExitSettings } from '../../shared/us-market'
 import type { UsOptionChain, UsOptionDecision, UsOptionFeed, UsOptionRecommendation, UsOptionSettings, UsOptionView } from '../../shared/us-market'
 import { CandleChart } from '../components/Charts'
 import { Badge, Field, PageHeader, PanelHeading } from '../components/ui'
@@ -13,7 +13,7 @@ const greekDecimal=new Intl.NumberFormat('tr-TR',{maximumFractionDigits:6})
 const money = (value: number | null) => value === null ? '—' : currency.format(value)
 const short = new Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
 const optionsLabels: Record<UsOptionRecommendation['status'], string> = {
-  OPEN: 'Sanal açık', TARGET: 'Kâr al', STOP: 'Zarar kes', INVALIDATED: 'Dayanak bozuldu', EXPIRED_UNMEASURED: 'Vade doldu · ölçüm yok',
+  OPEN: 'Sanal açık', TARGET: 'Kâr al', STOP: 'Zarar kes', INVALIDATED: 'Dayanak bozuldu', TIME_EXIT:'Süre çıkışı', EXPIRY_EXIT:'Vade öncesi çıkış', EXPIRED_UNMEASURED: 'Vade doldu · ölçüm yok',
 }
 const numericSettings = [
   ['minDays', 'Asgari vade (gün)', 3, 60], ['maxDays', 'Azami vade (gün)', 3, 90],
@@ -28,6 +28,13 @@ const riskFields=[
  ['maxDirectionalPremiumPercent','Tek yön prim sınırı (%)',1,30],
  ['maxPositions','Azami açık pozisyon',1,24],
  ['maxContracts','Pozisyon başına azami sözleşme',1,100],
+] as const
+const exitFields=[
+ ['breakEvenTriggerPercent','Break-even tetik (%)',5,150],
+ ['trailingTriggerPercent','Trailing tetik (%)',5,200],
+ ['trailingDistancePercent','Zirveden takip mesafesi (%)',5,50],
+ ['maxHoldDays','Azami tutma süresi (takvim günü)',1,60],
+ ['exitBeforeExpiryDays','Vade öncesi çıkış (takvim günü)',1,14],
 ] as const
 const pageSize = 40
 
@@ -116,7 +123,7 @@ export function UsOptions() {
       <Link className="button secondary" to="/abd-bildirimler">Telegram</Link>
     </>} />
     <section className="panel">
-      <PanelHeading title="Otonom opsiyon taraması" description="V5-014 · ABD Top 100 + ETF havuzu · Her tamamlanmış 15 dakikalık otomatik tarama" />
+      <PanelHeading title="Otonom opsiyon taraması" description="V5-015 · ABD Top 100 + ETF havuzu · Her tamamlanmış 15 dakikalık otomatik tarama" />
       <div className="settings-body">
         <p><strong>V5 ilk sürüm: yalnızca CALL ve PUT satın alma (sanal takip).</strong></p>
         <p>Açık opsiyon satışı: Kapalı · Çok bacaklı stratejiler: Kapalı · Gerçek emir: Kapalı.</p>
@@ -181,12 +188,22 @@ export function UsOptions() {
       </div>
     </section>
     <section className="panel">
+      <PanelHeading title="Dinamik çıkış ve vade yönetimi" description="Break-even · Trailing Stop · Süre sınırı · Vade öncesi çıkış" />
+      <div className="settings-body">
+        <p>Plan her yeni pozisyon için sabitlenir. Açık pozisyonlarda ayar değişikliği geriye dönük uygulanmaz. Aktif stop yalnızca yükselir; çıkış gözlenen yeni bid fiyatıyla ölçülür, stop fiyatı garanti değildir.</p>
+        <div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Dayanak</th><th>Mod</th><th>İlk / aktif stop</th><th>Gözlenen zirve bid</th><th>Süre sonu</th><th>Vade öncesi gün</th></tr></thead><tbody>
+          {(view?.records??[]).filter(r=>r.status==='OPEN').map(r=><tr key={r.id}><td>{r.symbol}</td><td>{r.exitPlan?.mode??'Eski sabit stop'}</td><td>{money(r.stop)} / {money(r.exitPlan?.activeStop??r.stop)}</td><td>{money(r.exitPlan?.peakBid??null)}</td><td>{r.exitPlan?time.format(new Date(r.exitPlan.timeDeadline)):'—'}</td><td>{r.exitPlan?.policy.exitBeforeExpiryDays??'—'}</td></tr>)}
+        </tbody></table></div>
+        <p>Vade veya süre sınırına ulaşıldığında yeni ve geçerli normal seans kotasyonu beklenir. Vade sonrasında ölçülemeyen kapanışlar PnL üretmez; otomatik egzersiz veya gerçek emir yok.</p>
+      </div>
+    </section>
+    <section className="panel">
       <PanelHeading title="Açık pozisyonların otonom takibi" description="Yaklaşık 60 saniyelik yenileme hedefi · normal seans · aynı fiyat akışı" />
       <div className="settings-body">
         <div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Sözleşme</th><th>Son gözlem / durum</th><th>Prim (bid)</th><th>Dayanak</th><th>IV / değişim</th><th>Delta</th><th>Brüt PnL</th><th>Risk uyarıları</th></tr></thead><tbody>
         {(view?.records??[]).filter(r=>r.status==='OPEN').map(r=>{const m=r.monitoring;return <tr key={r.id}><td><button type="button" className="button secondary small" onClick={()=>setSelected(r.id)}>{r.contract.symbol}</button></td><td>{m?time.format(new Date(m.observedAt))+' · '+m.state:'İlk takip bekleniyor'}</td><td>{money(m?.bid??null)}</td><td>{money(m?.underlying??null)}</td><td>{m?.iv==null?'—':decimal.format(m.iv*100)+'%'} / {m?.ivChangePoints==null?'—':decimal.format(m.ivChangePoints)+' puan'}</td><td>{m?.greeks?.delta==null?'—':greekDecimal.format(m.greeks.delta)}</td><td>{money(m?.unrealizedPnlUsd??null)}</td><td>{m?.alerts.join(' · ')||'—'}</td></tr>})}
         </tbody></table></div>
-        <p>Son gözlemdeki değerler anlık gerçekleşme garantisi değildir; model hesaplanma zamanı bilinmiyor. Veri eksikliğinde güncel değer boş bırakılır. Uyarılar çıkış kuralını değiştirmez.</p>
+        <p>Son gözlemdeki değerler anlık gerçekleşme garantisi değildir; model hesaplanma zamanı bilinmiyor. Veri eksikliğinde güncel değer boş bırakılır. Risk uyarıları bilgi amaçlı; ayrı dinamik çıkış motoru aktif stopu ve süre/vade kurallarını uygular.</p>
       </div>
     </section>
     <section className="panel">
@@ -306,6 +323,11 @@ export function UsOptions() {
                 onChange={event => setSettings({ ...settings, [key]: Number(event.target.value) })} />
             </Field>)}
           </div>
+          <h4>Dinamik çıkış ayarları (yeni pozisyonlar)</h4>
+          {(['breakEvenEnabled','trailingEnabled'] as const).map(key=><p key={key}><label><input type="checkbox" checked={(settings.exit??defaultUsOptionExitSettings)[key]} disabled={busy}
+            onChange={event=>setSettings({...settings,exit:{...(settings.exit??defaultUsOptionExitSettings),[key]:event.target.checked}})}/> {key==='breakEvenEnabled'?'Break-even aktif':'Trailing stop aktif'}</label></p>)}
+          <div className="settings-fields">{exitFields.map(([key,label,min,max])=><Field key={key} label={label}><input type="number" min={min} max={max} step={1} required value={(settings.exit??defaultUsOptionExitSettings)[key]||''} disabled={busy}
+            onChange={event=>setSettings({...settings,exit:{...(settings.exit??defaultUsOptionExitSettings),[key]:Number(event.target.value)}})}/></Field>)}</div>
           <h4>Opsiyon risk limitleri</h4>
           <div className="settings-fields">{riskFields.map(([key,label,min,max])=><Field key={key} label={label}>
             <input type="number" min={min} max={max} step={1} required value={(settings.risk??defaultUsOptionRiskSettings)[key]||''} disabled={busy}
@@ -383,6 +405,13 @@ function OptionCard({ record }: { record: UsOptionRecommendation }) {
       actions={<Badge tone="teal">{optionsLabels[record.status]}</Badge>} />
     <div className="settings-body">
       <p>{record.strategy} · {record.strategyVersion} · {record.reason}</p>
+      {record.exitPlan&&<div className="fundamental-table-wrap">
+        <h4>Dinamik çıkış planı · {record.exitPlan.mode}</h4>
+        <p>İlk stop: {money(record.exitPlan.initialStop)} · Aktif stop: {money(record.exitPlan.activeStop)} · Zirve bid: {money(record.exitPlan.peakBid)} · Kapanış gerekçesi: {record.exitPlan.reason??'—'}</p>
+        <p>Break-even {record.exitPlan.policy.breakEvenEnabled?'%'+record.exitPlan.policy.breakEvenTriggerPercent:'Kapalı'} · Trailing {record.exitPlan.policy.trailingEnabled?'%'+record.exitPlan.policy.trailingTriggerPercent+' / mesafe %'+record.exitPlan.policy.trailingDistancePercent:'Kapalı'} · Süre sonu: {time.format(new Date(record.exitPlan.timeDeadline))} · Vade öncesi {record.exitPlan.policy.exitBeforeExpiryDays} gün</p>
+        <details><summary>Stop değişiklikleri ({record.exitPlan.changes.length})</summary><table className="fundamental-table"><thead><tr><th>Zaman</th><th>Önceki stop</th><th>Yeni stop</th><th>Mod</th></tr></thead><tbody>{record.exitPlan.changes.slice().reverse().map(change=><tr key={change.quoteAt}><td>{time.format(new Date(change.at))}</td><td>{money(change.from)}</td><td>{money(change.to)}</td><td>{change.mode}</td></tr>)}</tbody></table></details>
+        <p>Brüt başa baş, komisyon dahil değildir. Gap ve kayma nedeniyle aktif stopun altında çıkış olabilir.</p>
+      </div>}
       {record.monitoring&&<div className="fundamental-table-wrap">
         <h4>Son pozisyon gözlemi: {record.monitoring.state} · {time.format(new Date(record.monitoring.observedAt))}</h4>
         <p>Kaynak: {record.monitoring.source} · Kotasyon: {record.monitoring.quoteAt?time.format(new Date(record.monitoring.quoteAt)):'—'} · Bid/ask: {money(record.monitoring.bid)} / {money(record.monitoring.ask)} · Dayanak: {money(record.monitoring.underlying)}</p>
@@ -418,7 +447,7 @@ function OptionCard({ record }: { record: UsOptionRecommendation }) {
       <dl>
         <dt>Kullanım fiyatı ve delta</dt><dd>{money(record.contract.strike)} / {record.contract.delta === null ? '—' : decimal.format(record.contract.delta)}</dd>
         <dt>Alış / satış ve spread</dt><dd>{money(record.contract.bid)} / {money(record.contract.ask)} · {decimal.format(record.spreadPercent)}%</dd>
-        <dt>Prim giriş / zarar kes / kâr al</dt><dd>{money(record.entry)} / {money(record.stop)} / {money(record.target)}</dd>
+        <dt>Prim giriş / zarar kes / kâr al</dt><dd>{money(record.entry)} / {money(record.exitPlan?.activeStop??record.stop)} / {money(record.target)}</dd>
         <dt>Dayanak tepe / dip · 52 hafta</dt><dd>{money(record.high52)} / {money(record.low52)}</dd>
         <dt>Dayanak destek / direnç / bozulma</dt><dd>{money(record.support)} / {money(record.resistance)} / {money(record.invalidation)}</dd>
         <dt>Sözleşme istatistiği</dt><dd>{record.cohortSample < 8 || record.observedWinPercent === null || record.observedMeanReturn === null

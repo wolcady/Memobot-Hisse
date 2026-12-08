@@ -170,7 +170,8 @@ export function startUsNotices(database: () => DatabaseSync, telegram?: MonitorT
     if (!config().options || (record.status === 'EXPIRED_UNMEASURED') ||
       Date.now() - Date.parse(record.closedAt ?? record.at) > 30 * 60_000) return
     const phase = record.status === 'OPEN' ? 'Sanal öneri' : record.status === 'TARGET' ? 'Sanal kâr al' :
-      record.status === 'STOP' ? 'Sanal zarar kes' : 'Dayanak geçersizleşti'
+      record.status === 'STOP' ? (record.exitPlan?.reason==='TRAILING_STOP'?'Sanal trailing stop':record.exitPlan?.reason==='BREAK_EVEN'?'Sanal break-even':'Sanal zarar kes') :
+      record.status==='TIME_EXIT'?'Sanal süre çıkışı':record.status==='EXPIRY_EXIT'?'Sanal vade öncesi çıkış':'Dayanak geçersizleşti'
     const label = record.symbol + ' · ' + record.contract.side + ' · ' + phase
     enqueue(record.id + '/' + record.status, 'options', label, {
       symbol: record.symbol, exchange: record.exchange, feed: record.stockFeed, at: record.closedAt ?? record.at,
@@ -179,7 +180,7 @@ export function startUsNotices(database: () => DatabaseSync, telegram?: MonitorT
       range52: { high: record.high52, low: record.low52 },
       lines: [
         label, record.contract.expiration + ' · Kullanım ' + price(record.contract.strike) + ' USD · ' + record.strategy + ' ' + record.strategyVersion,
-        'Prim giriş / stop / hedef ' + [record.entry, record.stop, record.target].map(price).join(' / ') + ' USD',
+        'Prim giriş / stop / hedef ' + [record.entry, record.exitPlan?.activeStop??record.stop, record.target].map(price).join(' / ') + ' USD',
         'Opsiyon akışı ' + (record.optionFeed === 'opra' ? 'OPRA' : 'Gösterge') + ' · Spread ' + price(record.spreadPercent) + '%',
         record.observedWinPercent === null ? 'Sanal ölçüm · n=' + record.cohortSample + ' · örnek yetersiz' :
           'Sanal ölçüm · n=' + record.cohortSample + ' · başarı ' + price(record.observedWinPercent) + '% · ort. ' + price(record.observedMeanReturn) + '%',

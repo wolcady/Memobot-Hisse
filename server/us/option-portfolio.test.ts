@@ -90,3 +90,14 @@ test('failed settlement rolls back position state and cash atomically',()=>{
  assert.equal(p.openCount,1);assert.equal(p.cashUsd,9800);assert.equal(p.movements.length,1)
  }finally{d.close()}
 })
+
+test('measured time and expiry exits reconcile the existing cash journal',()=>{
+ for(const status of ['TIME_EXIT','EXPIRY_EXIT'] as const){
+  const d=db()
+  try{const r=record();buy(d,r)
+   const latest={...r,status,closedAt:new Date(now+60000).toISOString(),exitBid:0.8}
+   d.exec('BEGIN IMMEDIATE');d.prepare('UPDATE us_option_records SET status=?,value=? WHERE id=?').run(status,JSON.stringify(latest),r.id);settlePortfolioExit(d,latest);d.exec('COMMIT')
+   const p=optionPortfolioView(d,capital,now+60000);assert.equal(p.cashUsd,9960);assert.equal(p.realizedPnlUsd,-40);assert.equal(p.state,'READY')
+  }finally{d.close()}
+ }
+})

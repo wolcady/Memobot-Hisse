@@ -6,10 +6,11 @@ import type {
 import { optionSetupDirection } from './option-setups.ts'
 import { gateOptionMarket } from './option-market.ts'
 import { parseOptionRisk } from './option-risk.ts'
+import { parseOptionExit,exitPolicyKey,newOptionExitPlan,decideOptionExit } from './option-exit.ts'
 
 const dayMs = 86_400_000
 const marketDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/New_York', dateStyle: 'short' })
-const strategyVersion = 'option-cohort-v7'
+const strategyVersion = 'option-cohort-v8'
 type Side = UsOptionContract['side']
 type Record = UsOptionRecommendation
 type Quote = { at: string; bid: number; ask: number }
@@ -40,7 +41,10 @@ export function parseUsOptionSettings(input: unknown): UsOptionSettings {
   }
   let risk:UsOptionSettings['risk']
   try { risk=parseOptionRisk(value.risk) } catch(error){throw new UsOptionInputError(error instanceof Error?error.message:'Risk ayarları geçersiz.')}
-  return { minDays, maxDays, maxSpreadPercent, stopPercent, targetPercent, automatic: value.automatic, feed: value.feed, risk }
+  let exit:NonNullable<UsOptionSettings['exit']>
+  try{exit=parseOptionExit(value.exit)}catch(error){throw new UsOptionInputError(error instanceof Error?error.message:'Çıkış ayarları geçersiz.')}
+  if(minDays<=exit.exitBeforeExpiryDays)throw new UsOptionInputError('Asgari giriş vadesi, vade öncesi çıkış gününden büyük olmalı.')
+  return { minDays, maxDays, maxSpreadPercent, stopPercent, targetPercent, automatic: value.automatic, feed: value.feed, risk,exit }
 }
 
 export const optionWait = (reason: string): UsOptionDecision => ({ action: 'BEKLE', reason, recommendation: null })
@@ -133,7 +137,7 @@ export function optionDirection(row: ScanRow | undefined, scan: UsScanReport | u
 
 type Cohort = { feed: UsOptionFeed; side: Side; version: string; days: number; delta: number; stop: number; target: number }
 function cohort(record: Record): Cohort {
-  return { feed: record.optionFeed, side: record.contract.side, version: (record.directionEvidence?.version ?? 'legacy') + '+' + (record.directionEvidence?.marketGate?.contextVersion ?? 'no-market') + '+' + (record.greeksEvidence?.version??'no-greeks') + '+' + (record.volatilityEvidence?.version??'no-iv') + '+' + (record.liquidityEvidence?.version??'no-liquidity') + '+' + (record.scoreEvidence?.version??'no-score') + '/' + record.strategyVersion,
+  return { feed: record.optionFeed, side: record.contract.side, version: (record.directionEvidence?.version ?? 'legacy') + '+' + (record.directionEvidence?.marketGate?.contextVersion ?? 'no-market') + '+' + (record.greeksEvidence?.version??'no-greeks') + '+' + (record.volatilityEvidence?.version??'no-iv') + '+' + (record.liquidityEvidence?.version??'no-liquidity') + '+' + (record.scoreEvidence?.version??'no-score') + '+' + exitPolicyKey(record.exitPlan?.policy) + '/' + record.strategyVersion,
     days: record.days, delta: Math.abs(record.contract.delta ?? 0), stop: record.settings.stopPercent, target: record.settings.targetPercent }
 }
 const sameBase = (left: Cohort, right: Cohort) => left.feed === right.feed && left.side === right.side && left.stop === right.stop && left.target === right.target && left.version.split('/')[0] === right.version.split('/')[0]
@@ -155,7 +159,7 @@ export function optionModel(records: readonly Record[], cutoff: string) {
   const counts = new Map<string, number>()
   for (const row of records) counts.set(row.id, (counts.get(row.id) ?? 0) + 1)
   const completed = records.filter(row => counts.get(row.id) === 1 && Number.isFinite(Date.parse(row.at)) &&
-    Number.isFinite(Date.parse(row.closedAt ?? '')) && Number.isFinite(Date.parse(cutoff)) && (row.status === 'TARGET' || row.status === 'STOP' || row.status === 'INVALIDATED') && row.closedAt &&
+    Number.isFinite(Date.parse(row.closedAt ?? '')) && Number.isFinite(Date.parse(cutoff)) && (row.status === 'TARGET' || row.status === 'STOP' || row.status === 'INVALIDATED' || row.status === 'TIME_EXIT' || row.status === 'EXPIRY_EXIT') && row.closedAt &&
     Date.parse(row.at) < Date.parse(row.closedAt) && Date.parse(row.closedAt) < Date.parse(cutoff)).sort((a, b) => a.closedAt!.localeCompare(b.closedAt!))
   let evaluated = 0
   let baseline = 0
@@ -210,7 +214,7 @@ export function selectOption(contracts: readonly UsOptionContract[], row: ScanRo
     const stop = Number((ask * (1 - settings.stopPercent / 100)).toFixed(4))
     const target = Number((ask * (1 + settings.targetPercent / 100)).toFixed(4))
     if (spread > settings.maxSpreadPercent || !(stop > 0 && stop < bid && target > ask)) return []
-    const statistics = fitted.predict({ feed: settings.feed, side: contract.side, days, version: direction.evidence.version + '+' + (direction.evidence.marketGate?.contextVersion ?? 'no-market') + '+' + (greek?.version??'no-greeks') + '+' + (volatility?.version??'no-iv') + '+' + (liquidity?.version??'no-liquidity') + '+' + (score?.version??'no-score') + '/' + direction.signal.version,
+    const statistics = fitted.predict({ feed: settings.feed, side: contract.side, days, version: direction.evidence.version + '+' + (direction.evidence.marketGate?.contextVersion ?? 'no-market') + '+' + (greek?.version??'no-greeks') + '+' + (volatility?.version??'no-iv') + '+' + (liquidity?.version??'no-liquidity') + '+' + (score?.version??'no-score') + '+' + exitPolicyKey(settings.exit) + '/' + direction.signal.version,
       delta: Math.abs(delta), stop: settings.stopPercent, target: settings.targetPercent })
     const adjustment = fitted.model.active && statistics.sample >= 8 ? (statistics.model - statistics.baseline) * 0.4 : 0
     const quality = -(spread / 100) - Math.abs(Math.abs(delta) - 0.5) * 0.7 - (greek?.selectionPenalty??0) - (volatility?.selectionPenalty??0) - (liquidity?.selectionPenalty??0) + adjustment
@@ -224,6 +228,7 @@ export function selectOption(contracts: readonly UsOptionContract[], row: ScanRo
     strategyVersion: direction.signal.version, directionEvidence:direction.evidence, greeksEvidence:top.greek, volatilityEvidence:top.volatility, liquidityEvidence:top.liquidity, scoreEvidence:top.score, at: pickedAt, signalAt: row.barEnd, stockFeed: scan.settings.feed,
     optionFeed: settings.feed, contract: top.contract, days: top.days, underlyingPrice: direction.price, invalidation: direction.invalidation,
     support: row.support, resistance: row.resistance, high52: null, low52: null, entry: top.entry, stop: top.stop, target: top.target,
+    exitPlan:settings.exit?newOptionExitPlan({at:pickedAt,stop:top.stop},settings.exit):undefined,
     spreadPercent: top.spread, reason: direction.signal.reason, model: fitted.model, cohortSample: top.statistics.sample,
     targetFrequency: top.statistics.sample >= 8 ? top.statistics.model : null, settings, status: 'OPEN', closedAt: null,
     observedWinPercent: top.statistics.sample >= 8 ? top.statistics.win : null,
@@ -235,10 +240,11 @@ export function selectOption(contracts: readonly UsOptionContract[], row: ScanRo
 export function observeOption(record: Record, quote: Quote | undefined, now: number, underlying?: Quote): Record {
   if (record.status !== 'OPEN') return record
   const seenAt = new Date(now).toISOString()
-  if (optionDay(now) > record.contract.expiration) return { ...record, status: 'EXPIRED_UNMEASURED', closedAt: seenAt }
+  if (optionDay(now) > record.contract.expiration) return { ...record, status: 'EXPIRED_UNMEASURED', closedAt: seenAt,
+    ...(record.exitPlan?{exitPlan:{...record.exitPlan,updatedAt:seenAt,reason:'EXPIRY_UNMEASURED' as const}}:{}) }
   const time = Date.parse(quote?.at ?? '')
   const last = Date.parse(record.history.at(-1)?.at ?? record.at)
-  if (!quote || !Number.isFinite(time) || time <= last || time > now || now - time > optionQuoteAge(record.optionFeed) ||
+  if (!quote || !Number.isFinite(time) || time <= last || time > now || now - time > optionQuoteAge(record.optionFeed) || optionDay(time)!==optionDay(now) ||
     !Number.isFinite(quote.bid) || !Number.isFinite(quote.ask) || quote.bid < 0 || quote.ask <= 0 || quote.ask < quote.bid) return record
   const history = [...record.history.slice(-149), quote]
   const stockAt = Date.parse(underlying?.at ?? '')
@@ -247,9 +253,10 @@ export function observeOption(record: Record, quote: Quote | undefined, now: num
     Math.abs(stockAt - time) <= 120_000
   const stock = aligned ? (underlying.ask + underlying.bid) / 2 : null
   const invalidated = stock !== null && (record.contract.side === 'CALL' ? stock <= record.invalidation : stock >= record.invalidation)
-  const outcome = quote.bid <= record.stop ? 'STOP' : invalidated ? 'INVALIDATED' : quote.bid >= record.target ? 'TARGET' : 'OPEN'
-  return outcome === 'OPEN' ? { ...record, history } : {
-    ...record, history, status: outcome, closedAt: seenAt, exitBid: quote.bid, returnPercent: (quote.bid / record.entry - 1) * 100,
+  const decision=decideOptionExit(record,quote,now,invalidated)
+  const exitPatch=decision.plan?{exitPlan:decision.plan}:{}
+  return decision.status === 'OPEN' ? { ...record, ...exitPatch, history } : {
+    ...record, ...exitPatch, history, status: decision.status, closedAt: seenAt, exitBid: quote.bid, returnPercent: (quote.bid / record.entry - 1) * 100,
     underlyingExit: stock, directionCorrect: stock === null ? null : record.contract.side === 'CALL'
       ? stock > record.underlyingPrice : stock < record.underlyingPrice,
   }

@@ -60,7 +60,7 @@ export function monitorOption(record:UsOptionRecommendation,input:{session?:Sess
  const positionValueUsd=quote&&funded?round(quote.bid*quantity!*multiplier!):null
  const daysToExpiry=Math.max(0,(Date.parse(record.contract.expiration)-Date.parse(optionDay(now)))/86400000)
  const spreadPercent=quote?round(100*(quote.ask-quote.bid)/((quote.ask+quote.bid)/2)):null
- const stopDistancePercent=quote&&quote.bid>0?round(100*(quote.bid-record.stop)/quote.bid):null
+ const stopDistancePercent=quote&&quote.bid>0?round(100*(quote.bid-(record.exitPlan?.activeStop??record.stop))/quote.bid):null
  const targetDistancePercent=quote&&quote.bid>0?round(100*(record.target-quote.bid)/quote.bid):null
  if(session&&!quote)alerts.push('QUOTE_UNAVAILABLE')
  if(session&&!aligned)alerts.push('UNDERLYING_UNALIGNED')
