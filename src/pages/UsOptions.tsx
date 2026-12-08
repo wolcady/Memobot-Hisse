@@ -49,7 +49,6 @@ export function UsOptions() {
   }, [])
 
   useEffect(() => {
-    if (!tracking && !view?.settings.automatic) return
     let active = true
     let timer: ReturnType<typeof setTimeout>
     async function poll() {
@@ -61,7 +60,7 @@ export function UsOptions() {
     }
     timer = setTimeout(() => void poll(), 30_000)
     return () => { active = false; clearTimeout(timer) }
-  }, [tracking, view?.settings.automatic])
+  }, [])
 
   async function load() {
     setBusy(true)
@@ -110,6 +109,7 @@ export function UsOptions() {
         <p><strong>V5 ilk sürüm: yalnızca CALL ve PUT satın alma (sanal takip).</strong></p>
         <p>Açık opsiyon satışı: Kapalı · Çok bacaklı stratejiler: Kapalı · Gerçek emir: Kapalı.</p>
         <p>Otomatik öneri: {view ? view.settings.automatic ? 'Açık' : 'Kapalı' : '—'}. Açık kayıtların takibi tarama listesinden bağımsızdır.</p>
+        <p>Uzaktan erişimde otomatik tarama ve sanal takip okunabilir; ayarlar ve manuel sorgular yerel uygulamadan yönetilir.</p>
         {view?.scan ? <>
           <p>Son dayanak kapanışı: {view.scan.barEnd ? time.format(new Date(view.scan.barEnd)) : '—'}</p>
           <p>Durum: {{RUNNING:'İşleniyor',COMPLETE:'Tamamlandı',EXPIRED:'Süresi doldu',SUPERSEDED:'Yeni tarama geldi',CANCELLED:'Durduruldu'}[view.scan.state]}</p>
