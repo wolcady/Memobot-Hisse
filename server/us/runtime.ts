@@ -1360,6 +1360,9 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
             if (pending?.state === 'RUNNING' && !options.settings().automatic) saveOptionScan(endOptionScan(pending,'CANCELLED',Date.now()))
             reply(200, optionsView())
             return true
+          } else if (action === 'optionBacktest') {
+            reply(200,options.backtest(settings))
+            return true
           } else if (action === 'optionRecommend') {
             const asset = selectedOptionAsset(symbol)
             const underlying=optionUnderlying(optionUniverse(),asset.symbol,Date.now())

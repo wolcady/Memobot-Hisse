@@ -11,6 +11,7 @@ import { parseOptionExit } from './option-exit.ts'
 import { optionRiskSchema,parseOptionRisk,riskDay,riskReturns,optionRiskSnapshot,evaluateOptionRisk } from './option-risk.ts'
 import type { UsOptionRiskEvidence } from '../../shared/us-market.ts'
 import { fetchMonitorSource,monitorOption,sessionQuote,snapshotQuote,type MonitorSource } from './option-monitor.ts'
+import { optionBacktestSchema,archiveOptionEntry,archiveOptionObservation,runOptionBacktest,parseOptionBacktest } from './option-backtest.ts'
 import { optionPortfolioSchema,optionPortfolioView,makePortfolioEntry,reservePortfolioEntry,settlePortfolioExit } from './option-portfolio.ts'
 import { atm30Sample, optionIvSchema, storeOptionIv, optionIvHistory, volatilityContext, evaluateOptionVolatility } from './option-volatility.ts'
 import {
@@ -21,6 +22,7 @@ export const usOptionSchema = [
   optionIvSchema,
   optionRiskSchema,
   optionPortfolioSchema,
+  optionBacktestSchema,
   'CREATE TABLE IF NOT EXISTS us_option_settings (id INTEGER PRIMARY KEY CHECK (id = 1), value TEXT NOT NULL)',
   'CREATE TABLE IF NOT EXISTS us_option_records (id TEXT PRIMARY KEY, watch_key TEXT NOT NULL, at TEXT NOT NULL, status TEXT NOT NULL, value TEXT NOT NULL)',
   "CREATE UNIQUE INDEX IF NOT EXISTS us_option_open_symbol ON us_option_records(watch_key) WHERE status = 'OPEN'",
@@ -211,6 +213,7 @@ export function startUsOptions(database: () => DatabaseSync) {
         return finish(found?{action:found.contract.side,reason:'Aynı dayanak sinyali daha önce kaydedildi.',recommendation:found}:optionWait('Sanal takip kapasitesi dolu.'))
       }
       reservePortfolioEntry(db,recommendation,account.initialCapitalUsd,admittedAt,account.cashUsd)
+      archiveOptionEntry(db,recommendation)
       return finish({action:recommendation.contract.side,reason:recommendation.reason,recommendation,chainAudit:final.audit})
     }catch(error){db.exec('ROLLBACK');throw error}
   }
@@ -261,7 +264,10 @@ export function startUsOptions(database: () => DatabaseSync) {
       let changed=false
       try{
         changed=!!update.run(JSON.stringify(latest),latest.status,previous.id,JSON.stringify(previous)).changes
-        if(changed&&latest.status!=='OPEN')settlePortfolioExit(db,latest)
+        if(changed){
+          archiveOptionObservation(db,previous.id,{now:checkedAt,quote:quote??null,stock:stock??null})
+          if(latest.status!=='OPEN')settlePortfolioExit(db,latest)
+        }
         db.exec('COMMIT')
       }catch(error){db.exec('ROLLBACK');throw error}
       if(changed&&latest.status!=='OPEN')notify(latest)
@@ -271,5 +277,10 @@ export function startUsOptions(database: () => DatabaseSync) {
     if (failure?.status === 'rejected') throw failure.reason
     if([...monitored.values()].some(source=>source.degraded))throw Error('Opsiyon snapshot kapsamı eksik; mümkün olan fiyat takibi yedek akışla sürdürüldü.')
   }
-  return { settings, saveSettings, view, recommend, follow, hasOpen }
+  function backtest(input:unknown){
+    let config:ReturnType<typeof parseOptionBacktest>
+    try{config=parseOptionBacktest(input)}catch(error){throw new UsOptionInputError(error instanceof Error?error.message:'Backtest ayarı geçersiz.')}
+    return runOptionBacktest(database(),config,Date.now())
+  }
+  return { settings, saveSettings, view, recommend, follow, hasOpen, backtest }
 }

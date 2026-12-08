@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { usOptionStrategyIds, usOptionStrategyLabels, defaultUsOptionRiskSettings, defaultUsOptionExitSettings } from '../../shared/us-market'
-import type { UsOptionChain, UsOptionDecision, UsOptionFeed, UsOptionRecommendation, UsOptionSettings, UsOptionView } from '../../shared/us-market'
+import type { UsOptionBacktestReport, UsOptionBacktestSettings, UsOptionChain, UsOptionDecision, UsOptionFeed, UsOptionRecommendation, UsOptionSettings, UsOptionView } from '../../shared/us-market'
 import { CandleChart } from '../components/Charts'
 import { Badge, Field, PageHeader, PanelHeading } from '../components/ui'
 import { usMarketRequest } from '../data/us-market'
@@ -50,6 +50,8 @@ export function UsOptions() {
   const [settings, setSettings] = useState<UsOptionSettings>()
   const [decision, setDecision] = useState<UsOptionDecision>()
   const [selected, setSelected] = useState<string>()
+  const [backtest,setBacktest]=useState<UsOptionBacktestReport>()
+  const [backtestSettings,setBacktestSettings]=useState<UsOptionBacktestSettings>({lookbackDays:90,feed:'opra',feePerContractUsd:0.65,slippageBps:10})
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
   const rows = chain?.contracts.filter(contract => side === 'ALL' || contract.side === side) ?? []
@@ -81,6 +83,12 @@ export function UsOptions() {
     return () => { active = false; clearTimeout(timer) }
   }, [])
 
+  async function replay(){
+    setBusy(true);setMessage('');setBacktest(undefined)
+    try{setBacktest(await usMarketRequest<UsOptionBacktestReport>('optionBacktest',{settings:backtestSettings}))}
+    catch(error){setMessage(error instanceof Error?error.message:'Backtest tamamlanamadı.')}
+    finally{setBusy(false)}
+  }
   async function load() {
     setBusy(true)
     setChain(undefined)
@@ -123,7 +131,7 @@ export function UsOptions() {
       <Link className="button secondary" to="/abd-bildirimler">Telegram</Link>
     </>} />
     <section className="panel">
-      <PanelHeading title="Otonom opsiyon taraması" description="V5-015 · ABD Top 100 + ETF havuzu · Her tamamlanmış 15 dakikalık otomatik tarama" />
+      <PanelHeading title="Otonom opsiyon taraması" description="V5-016 · ABD Top 100 + ETF havuzu · Her tamamlanmış 15 dakikalık otomatik tarama" />
       <div className="settings-body">
         <p><strong>V5 ilk sürüm: yalnızca CALL ve PUT satın alma (sanal takip).</strong></p>
         <p>Açık opsiyon satışı: Kapalı · Çok bacaklı stratejiler: Kapalı · Gerçek emir: Kapalı.</p>
@@ -185,6 +193,28 @@ export function UsOptions() {
       <div className="settings-body">
         <p>Geçmiş yalnızca tamamlanmış zincirlerden oluşur; 52 haftalık Rank/Percentile için en az 200 geçmiş gün ve 330 takvim günü kapsamı gerekir. Yeni veri yoksa eski değer kullanılmaz.</p>
         {view?.scan?.chainAudits&&<div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Dayanak / yön</th><th>ATM 30G</th><th>Örnek</th><th>IV Rank</th><th>IV Percentile</th><th>HV20 / HV60</th></tr></thead><tbody>{Object.values(view.scan.chainAudits).map(a=>{const v=a.volatilityContext;const f=(n:number|null|undefined)=>n==null?'—':decimal.format(n*100)+'%';return <tr key={a.underlying}><td>{a.underlying} / {a.side}</td><td>{f(v?.atm30)}</td><td>{v?.historyDays??'—'}</td><td>{v?.ivRank==null?'—':decimal.format(v.ivRank)}</td><td>{v?.ivPercentile==null?'—':decimal.format(v.ivPercentile)+'%'}</td><td>{f(v?.hv20)} / {f(v?.hv60)}</td></tr>})}</tbody></table></div>}
+      </div>
+    </section>
+    <section className="panel">
+      <PanelHeading title="Opsiyon backtest · gözlem yeniden oynatımı" description="Arşivlenen kabul edilmiş işlemler · gerçek gözlem yolu · maliyet stresi" />
+      <div className="settings-body">
+        <p>V5-016 öncesi kayıtlar tam iz kaydı içermez. Giriş stratejileri ve tüm geçmiş evren yeniden taranmaz. Bu panel gerçek gözlem arşivini mevcut çıkış motoruyla yeniden oynatır; OPRA ve gösterge sonuçları ayrıdır.</p>
+        <div className="settings-fields">
+          <Field label="Geçmiş gün"><input type="number" min={1} max={180} value={backtestSettings.lookbackDays} onChange={e=>setBacktestSettings({...backtestSettings,lookbackDays:Number(e.target.value)})} disabled={busy}/></Field>
+          <Field label="Akış"><select value={backtestSettings.feed} disabled={busy} onChange={e=>setBacktestSettings({...backtestSettings,feed:e.target.value as UsOptionFeed})}><option value="opra">OPRA</option><option value="indicative">Gösterge</option></select></Field>
+          <Field label="Sözleşme/tek yön komisyon USD"><input type="number" min={0} max={10} step={0.01} value={backtestSettings.feePerContractUsd} onChange={e=>setBacktestSettings({...backtestSettings,feePerContractUsd:Number(e.target.value)})} disabled={busy}/></Field>
+          <Field label="Tek yön kayma (bps)"><input type="number" min={0} max={500} step={1} value={backtestSettings.slippageBps} onChange={e=>setBacktestSettings({...backtestSettings,slippageBps:Number(e.target.value)})} disabled={busy}/></Field>
+        </div>
+        <button type="button" className="button secondary" onClick={()=>void replay()} disabled={busy}>Arşiv backtestini çalıştır</button>
+        {backtest&&<>
+          <p>Durum: {backtest.state} · {backtest.settings.feed} · {backtest.from.slice(0,10)} – {backtest.through.slice(0,10)} · {backtest.settings.feePerContractUsd} USD / sözleşme / yön · {backtest.settings.slippageBps} bps / yön</p>
+          <p>Toplam kabul: {backtest.coverage.admissions} · Yeniden oynatılan: {backtest.coverage.replayed} · Eski: {backtest.coverage.legacy} · Açık: {backtest.coverage.open} · Ölçülemeyen: {backtest.coverage.unmeasured} · İz sınırı: {backtest.coverage.overflow} · Uyuşmazlık: {backtest.coverage.mismatch} · Hesap sınırı: {backtest.coverage.budgetExcluded}</p>
+          <div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Strateji</th><th>İşlem</th><th>Başarı</th><th>Brüt PnL</th><th>Maliyet</th><th>Net PnL</th><th>Ort. getiri</th><th>Profit factor</th><th>Kapanış bazlı düşüş</th></tr></thead><tbody>
+          {[{strategy:'TOPLAM',metrics:backtest.metrics},...backtest.strategies].map(({strategy,metrics:m})=><tr key={strategy}><td>{strategy}</td><td>{m.trades}</td><td>{m.winRate===null?'—':decimal.format(m.winRate)+'%'}</td><td>{m.trades?money(m.grossPnlUsd):'—'}</td><td>{m.trades?money(m.costsUsd):'—'}</td><td>{m.trades?money(m.netPnlUsd):'—'}</td><td>{m.averageReturnPercent===null?'—':decimal.format(m.averageReturnPercent)+'%'}</td><td>{m.profitFactor===null?'—':decimal.format(m.profitFactor)}</td><td>{money(m.realizedDrawdownUsd)}</td></tr>)}
+          </tbody></table></div>
+          <details><summary>Ölçülen işlemler ({backtest.trades.length})</summary><div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Dayanak / yön</th><th>Strateji</th><th>Kapanış</th><th>Adet</th><th>Giriş / çıkış</th><th>Net PnL</th><th>Gözlem</th></tr></thead><tbody>{backtest.trades.map(t=><tr key={t.id}><td>{t.symbol} / {t.side}</td><td>{t.strategy}</td><td>{t.exitReason} · {time.format(new Date(t.closedAt))}</td><td>{t.quantity}</td><td>{money(t.entry)} / {money(t.exit)}</td><td>{money(t.netPnlUsd)}</td><td>{t.observations}</td></tr>)}</tbody></table></div></details>
+          {backtest.warnings.map(w=><p key={w}>{w}</p>)}
+        </>}
       </div>
     </section>
     <section className="panel">

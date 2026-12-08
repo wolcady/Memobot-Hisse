@@ -835,6 +835,57 @@ export interface UsOptionUniverseView {
   stocks: UsOptionUnderlying[]
   etfs: { symbol: string; asset: UsOptionUnderlying | null }[]
 }
+export interface UsOptionBacktestSettings {
+  lookbackDays:number
+  feed:UsOptionFeed
+  feePerContractUsd:number
+  slippageBps:number
+}
+export interface UsOptionBacktestTrade {
+  id:string
+  symbol:string
+  strategy:UsOptionRecommendation['strategy']
+  side:'CALL'|'PUT'
+  entryAt:string
+  closedAt:string
+  exitReason:string
+  quantity:number
+  entry:number
+  exit:number
+  grossPnlUsd:number
+  costUsd:number
+  netPnlUsd:number
+  netReturnPercent:number
+  observations:number
+}
+export interface UsOptionBacktestMetrics {
+  trades:number
+  wins:number
+  losses:number
+  breakEven:number
+  winRate:number|null
+  grossPnlUsd:number
+  costsUsd:number
+  netPnlUsd:number
+  averageReturnPercent:number|null
+  profitFactor:number|null
+  realizedDrawdownUsd:number|null
+}
+export interface UsOptionBacktestReport {
+  version:string
+  mode:'OBSERVED_ADMISSION_REPLAY'
+  generatedAt:string
+  from:string
+  through:string
+  settings:UsOptionBacktestSettings
+  state:'READY'|'NO_DATA'|'PARTIAL'
+  coverage:{ admissions:number; legacy:number; open:number; unmeasured:number; overflow:number; mismatch:number; budgetExcluded:number; replayed:number; observations:number }
+  metrics:UsOptionBacktestMetrics
+  strategies:{strategy:UsOptionRecommendation['strategy'];metrics:UsOptionBacktestMetrics}[]
+  trades:UsOptionBacktestTrade[]
+  realizedCurve:{at:string;netPnlUsd:number}[]
+  warnings:string[]
+}
 export interface UsOptionView {
   portfolio?: UsOptionPortfolioView
   risk?: UsOptionRiskView
