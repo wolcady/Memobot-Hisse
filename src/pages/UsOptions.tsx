@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import { usOptionStrategyIds, usOptionStrategyLabels } from '../../shared/us-market'
 import type { UsOptionChain, UsOptionDecision, UsOptionFeed, UsOptionRecommendation, UsOptionSettings, UsOptionView } from '../../shared/us-market'
 import { CandleChart } from '../components/Charts'
 import { Badge, Field, PageHeader, PanelHeading } from '../components/ui'
@@ -104,7 +105,7 @@ export function UsOptions() {
       <Link className="button secondary" to="/abd-bildirimler">Telegram</Link>
     </>} />
     <section className="panel">
-      <PanelHeading title="Otonom opsiyon taraması" description="V5-003 · ABD Top 100 + ETF havuzu · Her tamamlanmış 15 dakikalık otomatik tarama" />
+      <PanelHeading title="Otonom opsiyon taraması" description="V5-004 · ABD Top 100 + ETF havuzu · Her tamamlanmış 15 dakikalık otomatik tarama" />
       <div className="settings-body">
         <p><strong>V5 ilk sürüm: yalnızca CALL ve PUT satın alma (sanal takip).</strong></p>
         <p>Açık opsiyon satışı: Kapalı · Çok bacaklı stratejiler: Kapalı · Gerçek emir: Kapalı.</p>
@@ -117,11 +118,25 @@ export function UsOptions() {
           <p>{view.scan.outcomes.length}/{view.scan.total} sonuçlandı · {view.scan.pending.length} bekliyor · {view.scan.outcomes.filter(row=>row.status==='TRACKING').length} takipte · {view.scan.outcomes.filter(row=>row.status==='WAIT').length} bekle · {view.scan.outcomes.filter(row=>row.status==='SKIPPED').length} atlandı · {view.scan.outcomes.filter(row=>row.status==='ERROR').length} hata</p>
           <details><summary>Tarama sonuçları ve gerekçeler</summary>
             <div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th scope="col">Dayanak</th><th scope="col">Sonuç</th><th scope="col">Gerekçe</th></tr></thead><tbody>
-              {view.scan.outcomes.map(row=><tr key={row.symbol}><td>{row.symbol}</td><td>{{WAIT:'BEKLE',TRACKING:'Takipte',SKIPPED:'Atlandı',ERROR:'Hata'}[row.status]}</td><td>{row.reason}</td></tr>)}
-              {view.scan.pending.map(symbol=><tr key={symbol}><td>{symbol}</td><td>Kuyrukta</td><td>Değerlendirme bekleniyor</td></tr>)}
+              {view.scan.outcomes.map(row=><tr key={row.symbol}><td>{row.symbol}{view.scan?.directions?.[row.symbol]?.primaryStrategy&&<span> · {usOptionStrategyLabels[view.scan.directions[row.symbol].primaryStrategy!]}</span>}</td><td>{{WAIT:'BEKLE',TRACKING:'Takipte',SKIPPED:'Atlandı',ERROR:'Hata'}[row.status]}</td><td>{row.reason}</td></tr>)}
+              {view.scan.pending.map(symbol=><tr key={symbol}><td>{symbol}{view.scan?.directions?.[symbol]?.primaryStrategy&&<span> · {usOptionStrategyLabels[view.scan.directions[symbol].primaryStrategy!]}</span>}</td><td>Kuyrukta</td><td>Değerlendirme bekleniyor</td></tr>)}
             </tbody></table></div>
           </details>
         </> : <p>İlk otomatik opsiyon taraması bekleniyor.</p>}
+      </div>
+    </section>
+    <section className="panel">
+      <PanelHeading title="Bağımsız opsiyon stratejileri" description="15 dakikalık kapanmış dayanak mumları · CALL ve PUT · İlk kural sürümü" />
+      <div className="settings-body">
+        <div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Strateji</th><th>CALL tetikleri</th><th>PUT tetikleri</th><th>Birincil seçim</th></tr></thead><tbody>
+          {usOptionStrategyIds.map(id=>{
+            const evidence=Object.values(view?.scan?.directions??{}).filter(item=>item.version==='option-setups-v1')
+            const ready=!!view?.scan&&evidence.length>0
+            return <tr key={id}><td>{usOptionStrategyLabels[id]}</td><td>{ready?evidence.filter(item=>item.side==='CALL'&&item.strategies.includes(id)).length:'—'}</td><td>{ready?evidence.filter(item=>item.side==='PUT'&&item.strategies.includes(id)).length:'—'}</td><td>{ready?evidence.filter(item=>item.primaryStrategy===id).length:'—'}</td></tr>
+          })}
+        </tbody></table></div>
+        <p>Son taramadaki doğrulanmış dayanak tetikleri; gerçekleşmiş opsiyon getirisi veya başarı oranı değildir. Aynı dayanak birden fazla stratejiyle eşleşebilir.</p>
+        <p>Öncelik: volatilite sıkışması → kanal kırılımı → momentum → trend → ortalamaya dönüş. Eşikler ilk kural sürümüdür; tarihsel performans doğrulaması bekleniyor.</p>
       </div>
     </section>
     <section className="panel">
@@ -252,7 +267,7 @@ function OptionCard({ record }: { record: UsOptionRecommendation }) {
       actions={<Badge tone="teal">{optionsLabels[record.status]}</Badge>} />
     <div className="settings-body">
       <p>{record.strategy} · {record.strategyVersion} · {record.reason}</p>
-      {record.directionEvidence && <p>Bağımsız yön: {record.directionEvidence.side} · {record.directionEvidence.confirmation === 'TREND' ? 'Trend' : 'Kırılım'} · Hacim {decimal.format(record.directionEvidence.volumeRatio)}x · Momentum {decimal.format(record.directionEvidence.momentum3Percent)}% · Dayanak hedef {money(record.directionEvidence.underlyingTarget)} · Kâr/risk {decimal.format(record.directionEvidence.underlyingRewardRisk)} · {record.directionEvidence.version}</p>}
+      {record.directionEvidence && <p>Bağımsız yön: {record.directionEvidence.side} · {record.directionEvidence.primaryStrategy ? usOptionStrategyLabels[record.directionEvidence.primaryStrategy] : record.directionEvidence.confirmation === 'TREND' ? 'Trend' : 'Kırılım'} · Hacim {decimal.format(record.directionEvidence.volumeRatio)}x · Momentum {decimal.format(record.directionEvidence.momentum3Percent)}% · Dayanak hedef {money(record.directionEvidence.underlyingTarget)} {record.directionEvidence.targetSource==='RISK_PROJECTION'?'(2R projeksiyon)':record.directionEvidence.targetSource==='MEAN'?'(ortalama)':record.directionEvidence.targetSource==='OBSERVED_LEVEL'?'(gözlenen seviye)':''} · Kâr/risk {decimal.format(record.directionEvidence.underlyingRewardRisk)} · {record.directionEvidence.version}</p>}
       <dl>
         <dt>Kullanım fiyatı ve delta</dt><dd>{money(record.contract.strike)} / {record.contract.delta === null ? '—' : decimal.format(record.contract.delta)}</dd>
         <dt>Alış / satış ve spread</dt><dd>{money(record.contract.bid)} / {money(record.contract.ask)} · {decimal.format(record.spreadPercent)}%</dd>
