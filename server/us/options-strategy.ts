@@ -4,10 +4,11 @@ import type {
 } from '../../shared/us-market.ts'
 
 import { optionSetupDirection } from './option-setups.ts'
+import { gateOptionMarket } from './option-market.ts'
 
 const dayMs = 86_400_000
 const marketDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/New_York', dateStyle: 'short' })
-const strategyVersion = 'option-cohort-v2'
+const strategyVersion = 'option-cohort-v3'
 type Side = UsOptionContract['side']
 type Record = UsOptionRecommendation
 type Quote = { at: string; bid: number; ask: number }
@@ -120,12 +121,16 @@ export function optionDirectionV1(row: ScanRow | undefined, scan: UsScanReport |
 /** Production direction uses the independent option strategy catalogue. */
 export function optionDirection(row: ScanRow | undefined, scan: UsScanReport | undefined, now: number):
   { choice: Direction; reason?: never } | { choice?: never; reason: string } {
-  return optionSetupDirection(row,scan,now)
+  const result=optionSetupDirection(row,scan,now)
+  if (!result.choice || !row || !scan) return {reason:result.reason ?? 'Opsiyon yönü bulunamadı.'}
+  const gate=gateOptionMarket(scan,row,result.choice.side,now,result.choice.evidence.primaryStrategy==='OPT_MEAN_REVERSION')
+  if(gate.status==='BLOCKED')return {reason:gate.reasons.join(' ')}
+  return {choice:{...result.choice,evidence:{...result.choice.evidence,marketGate:gate}}}
 }
 
 type Cohort = { feed: UsOptionFeed; side: Side; version: string; days: number; delta: number; stop: number; target: number }
 function cohort(record: Record): Cohort {
-  return { feed: record.optionFeed, side: record.contract.side, version: (record.directionEvidence?.version ?? 'legacy') + '/' + record.strategyVersion,
+  return { feed: record.optionFeed, side: record.contract.side, version: (record.directionEvidence?.version ?? 'legacy') + '+' + (record.directionEvidence?.marketGate?.contextVersion ?? 'no-market') + '/' + record.strategyVersion,
     days: record.days, delta: Math.abs(record.contract.delta ?? 0), stop: record.settings.stopPercent, target: record.settings.targetPercent }
 }
 const sameBase = (left: Cohort, right: Cohort) => left.feed === right.feed && left.side === right.side && left.stop === right.stop && left.target === right.target && left.version.split('/')[0] === right.version.split('/')[0]
@@ -194,7 +199,7 @@ export function selectOption(contracts: readonly UsOptionContract[], row: ScanRo
     const stop = Number((ask * (1 - settings.stopPercent / 100)).toFixed(4))
     const target = Number((ask * (1 + settings.targetPercent / 100)).toFixed(4))
     if (spread > settings.maxSpreadPercent || !(stop > 0 && stop < bid && target > ask)) return []
-    const statistics = fitted.predict({ feed: settings.feed, side: contract.side, days, version: direction.evidence.version + '/' + direction.signal.version,
+    const statistics = fitted.predict({ feed: settings.feed, side: contract.side, days, version: direction.evidence.version + '+' + (direction.evidence.marketGate?.contextVersion ?? 'no-market') + '/' + direction.signal.version,
       delta: Math.abs(delta), stop: settings.stopPercent, target: settings.targetPercent })
     const adjustment = fitted.model.active && statistics.sample >= 8 ? (statistics.model - statistics.baseline) * 0.4 : 0
     const quality = -(spread / 100) - Math.abs(Math.abs(delta) - 0.5) * 0.7 + adjustment
