@@ -221,7 +221,7 @@ export function startUsOptions(database: () => DatabaseSync) {
     }catch(error){db.exec('ROLLBACK');throw error}
   }
 
-  async function follow(provider: Provider | undefined, notify: (record: Recommendation) => void, now = Date.now()) {
+  async function follow(provider: Provider | undefined, notify: (record: Recommendation, previous?:Recommendation) => void, now = Date.now()) {
     const open = database().prepare("SELECT value FROM us_option_records WHERE status = 'OPEN' ORDER BY at LIMIT ?").all(maxOpen)
       .map(row => JSON.parse(String(row.value)) as Recommendation)
     const day = optionDay(now)
@@ -276,7 +276,7 @@ export function startUsOptions(database: () => DatabaseSync) {
         }
         db.exec('COMMIT')
       }catch(error){db.exec('ROLLBACK');throw error}
-      if(changed&&latest.status!=='OPEN')notify(latest)
+      if(changed)notify(latest,previous)
     }
     riskBook(Date.now(),undefined,true)
     const failure = [...days, ...sources, ...stockSources].find(result => result.status === 'rejected')

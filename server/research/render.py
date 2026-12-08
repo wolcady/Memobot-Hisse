@@ -22,7 +22,9 @@ def font(size):
     return ImageFont.truetype("C:/Windows/Fonts/arial.ttf", size)
 
 premium = data.get("premium", [])
-image = Image.new("RGB", (1200, 1510 if len(premium) >= 4 else 1260), "#111c2b")
+premium_plan = data.get("premiumPlan")
+show_premium = bool(premium_plan) or len(premium) >= 4
+image = Image.new("RGB", (1200, 1680 if premium_plan else 1510 if show_premium else 1260), "#111c2b")
 draw = ImageDraw.Draw(image)
 green, red, blue, muted = "#43dbb2", "#ff7584", "#71baff", "#adc2db"
 
@@ -93,23 +95,44 @@ for i, value in enumerate(data.get("gauges", [])):
     if value is not None:
         for j in range(12):
             draw.rectangle((845+j*24, 874+i*37, 864+j*24, 890+i*37), fill=(green if i==0 else blue) if j<round(value*4) else "#304256")
-if len(premium) >= 4:
-    floor = min(quote["bid"] for quote in premium)
-    ceiling = max(quote["ask"] for quote in premium)
-    width = max(ceiling - floor, 0.01)
-    label(42, 1260, "Opsiyon primi · Alış / satış kotasyonu (USD)", 25)
-    label(50, 1300, "Alış", 17, green)
-    label(118, 1300, "Satış", 17, blue)
-    for step in range(4):
-        value = floor + width * step / 3
-        height = 1470 - (value - floor) * 140 / width
-        draw.line((45, height, 1045, height), fill="#253449")
-        label(1050, height - 10, f"{value:.2f}", 18, muted)
-    for key, color in [("bid", green), ("ask", blue)]:
-        points = [(46 + 995 * i / (len(premium) - 1), 1470 - (quote[key] - floor) * 140 / width)
-                  for i, quote in enumerate(premium)]
-        draw.line(points, fill=color, width=2)
-    label(45, 1478, data.get("premiumStart", ""), 16, muted)
-    label(900, 1478, data.get("premiumEnd", ""), 16, muted)
+if show_premium:
+    import math
+    plan_marks = [(name, premium_plan.get(key), color) for key, name, color in [
+        ("entry", "Giriş", blue), ("initialStop", "İlk stop", red), ("activeStop", "Aktif stop", "#f0c166"),
+        ("target", "Hedef", green), ("exit", "Çıkış", "#c899ff")
+    ]] if premium_plan else []
+    plan_marks = [(name, v, color) for name, v, color in plan_marks if isinstance(v, (int, float)) and math.isfinite(v) and v >= 0]
+    prices = [q[k] for q in premium for k in ("bid", "ask")] + [v for _, v, _ in plan_marks]
+    if prices:
+        floor, ceiling = min(prices), max(prices)
+        width = max(ceiling - floor, 0.01)
+        bottom, top = (1610, 1365) if premium_plan else (1470, 1330)
+        def py(value):
+            return bottom - (value - floor) * (bottom-top) / width
+        label(42, 1260, "Opsiyon primi · Alış / satış kotasyonu (USD)", 25)
+        label(50, 1300, "Alış (bid)", 17, green)
+        label(175, 1300, "Satış (ask)", 17, blue)
+        if premium_plan:
+            label(42, 1327, "Seviyeler güncel planı gösterir; gerçekleşme garantisi değildir.", 17, muted)
+        for step in range(4):
+            value = floor + width * step / 3
+            height = py(value)
+            draw.line((45, height, 1045, height), fill="#253449")
+            label(1050, height - 10, f"{value:.2f}", 18, muted)
+        for idx, (name, v, color) in enumerate(plan_marks):
+            yv = py(v)
+            for x0 in range(45, 1045, 20):
+                draw.line((x0, yv, min(x0+11,1045), yv), fill=color, width=2)
+            label(45 + idx*220, 1640, name + f" {v:.4g}", 17, color)
+        for key, color in [("bid", green), ("ask", blue)]:
+            points = [(46 + 995 * i / max(1,len(premium)-1), py(quote[key])) for i, quote in enumerate(premium)]
+            if len(points) >= 2:
+                draw.line(points, fill=color, width=3)
+            for x0, y0 in points:
+                draw.ellipse((x0-2,y0-2,x0+2,y0+2),fill=color)
+        label(45, bottom+8, data.get("premiumStart", ""), 16, muted)
+        label(875, bottom+8, data.get("premiumEnd", ""), 16, muted)
+    else:
+        label(42, 1260, "Güncel prim gözlemi yok", 25, muted)
 image.save(out, format="PNG")
 sys.stdout.buffer.write(out.getvalue())

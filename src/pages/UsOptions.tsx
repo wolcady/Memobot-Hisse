@@ -131,7 +131,7 @@ export function UsOptions() {
       <Link className="button secondary" to="/abd-bildirimler">Telegram</Link>
     </>} />
     <section className="panel">
-      <PanelHeading title="Otonom opsiyon taraması" description="V5-017 · ABD Top 100 + ETF havuzu · Her tamamlanmış 15 dakikalık otomatik tarama" />
+      <PanelHeading title="Otonom opsiyon taraması" description="V5-018 · ABD Top 100 + ETF havuzu · Her tamamlanmış 15 dakikalık otomatik tarama" />
       <div className="settings-body">
         <p><strong>V5 ilk sürüm: yalnızca CALL ve PUT satın alma (sanal takip).</strong></p>
         <p>Açık opsiyon satışı: Kapalı · Çok bacaklı stratejiler: Kapalı · Gerçek emir: Kapalı.</p>
@@ -193,6 +193,13 @@ export function UsOptions() {
       <div className="settings-body">
         <p>Geçmiş yalnızca tamamlanmış zincirlerden oluşur; 52 haftalık Rank/Percentile için en az 200 geçmiş gün ve 330 takvim günü kapsamı gerekir. Yeni veri yoksa eski değer kullanılmaz.</p>
         {view?.scan?.chainAudits&&<div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Dayanak / yön</th><th>ATM 30G</th><th>Örnek</th><th>IV Rank</th><th>IV Percentile</th><th>HV20 / HV60</th></tr></thead><tbody>{Object.values(view.scan.chainAudits).map(a=>{const v=a.volatilityContext;const f=(n:number|null|undefined)=>n==null?'—':decimal.format(n*100)+'%';return <tr key={a.underlying}><td>{a.underlying} / {a.side}</td><td>{f(v?.atm30)}</td><td>{v?.historyDays??'—'}</td><td>{v?.ivRank==null?'—':decimal.format(v.ivRank)}</td><td>{v?.ivPercentile==null?'—':decimal.format(v.ivPercentile)+'%'}</td><td>{f(v?.hv20)} / {f(v?.hv60)}</td></tr>})}</tbody></table></div>}
+      </div>
+    </section>
+    <section className="panel">
+      <PanelHeading title="Opsiyon Telegram bildirimleri" description="Sanal giriş · stop yükseltme · risk · kapanış" actions={<Link className="button secondary" to="/abd-bildirimler">Bildirim ayarları ve teslim kayıtları</Link>} />
+      <div className="settings-body">
+        <p>ABD Bildirimleri ekranındaki mevcut opsiyon tercihi etkinse bildirimler kalıcı kuyruğa alınır. Her yeni stop yükseltmesi ayrı, aynı risk türü pozisyon başına bir kez bildirilir. Teslimi belirsiz mesaj otomatik tekrarlanmaz.</p>
+        <p>Dayanak ve opsiyon primi ayrı grafik ölçeklerindedir. Giriş, ilk/aktif stop, hedef ve ölçülen çıkış prim seviyeleri gösterilir. Vade sonucu bilinmiyorsa kâr veya zarar uydurulmaz. Grafik üretilemezse metin gönderilir.</p>
       </div>
     </section>
     <section className="panel">

@@ -5,6 +5,7 @@ import type {
 } from '../../shared/us-market.ts'
 import type { MonitorTelegram } from '../monitor/telegram.ts'
 import { renderPicture } from '../research/picture.ts'
+import { optionNoticeEvents,optionNoticeLines,optionPremiumChart } from './option-notices.ts'
 
 export const usNoticeSchema = [
   'CREATE TABLE IF NOT EXISTS us_notice_settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)',
@@ -27,6 +28,8 @@ type Payload = {
   indicator?: number
   indicatorLabel?: string
   premium?: UsOptionRecommendation['history']
+  premiumPlan?:ReturnType<typeof optionPremiumChart>['premiumPlan']
+  optionEvent?:'ENTRY'|'CLOSE'|'STOP_UPDATE'|'RISK'
   range52?: { high: number | null; low: number | null }
   lines: string[]
 }
@@ -166,28 +169,16 @@ export function startUsNotices(database: () => DatabaseSync, telegram?: MonitorT
       })
     }
   }
-  function option(record: UsOptionRecommendation) {
-    if (!config().options || (record.status === 'EXPIRED_UNMEASURED') ||
-      Date.now() - Date.parse(record.closedAt ?? record.at) > 30 * 60_000) return
-    const phase = record.status === 'OPEN' ? 'Sanal öneri' : record.status === 'TARGET' ? 'Sanal kâr al' :
-      record.status === 'STOP' ? (record.exitPlan?.reason==='TRAILING_STOP'?'Sanal trailing stop':record.exitPlan?.reason==='BREAK_EVEN'?'Sanal break-even':'Sanal zarar kes') :
-      record.status==='TIME_EXIT'?'Sanal süre çıkışı':record.status==='EXPIRY_EXIT'?'Sanal vade öncesi çıkış':'Dayanak geçersizleşti'
-    const label = record.symbol + ' · ' + record.contract.side + ' · ' + phase
-    enqueue(record.id + '/' + record.status, 'options', label, {
-      symbol: record.symbol, exchange: record.exchange, feed: record.stockFeed, at: record.closedAt ?? record.at,
-      chart: record.chart, entry: null, stop: null, target: null, support: record.support, resistance: record.resistance,
-      indicator: record.invalidation, indicatorLabel: 'Dayanak bozulma', premium: record.history,
-      range52: { high: record.high52, low: record.low52 },
-      lines: [
-        label, record.contract.expiration + ' · Kullanım ' + price(record.contract.strike) + ' USD · ' + record.strategy + ' ' + record.strategyVersion,
-        'Prim giriş / stop / hedef ' + [record.entry, record.exitPlan?.activeStop??record.stop, record.target].map(price).join(' / ') + ' USD',
-        'Opsiyon akışı ' + (record.optionFeed === 'opra' ? 'OPRA' : 'Gösterge') + ' · Spread ' + price(record.spreadPercent) + '%',
-        record.observedWinPercent === null ? 'Sanal ölçüm · n=' + record.cohortSample + ' · örnek yetersiz' :
-          'Sanal ölçüm · n=' + record.cohortSample + ' · başarı ' + price(record.observedWinPercent) + '% · ort. ' + price(record.observedMeanReturn) + '%',
-        ...(record.returnPercent === null ? [] : ['Sanal gerçekleşen sonuç ' + price(record.returnPercent) + '%']),
-        record.reason.slice(0, 140),
-      ],
-    })
+  function option(record: UsOptionRecommendation,previous?:UsOptionRecommendation) {
+    if(!config().options||!telegram?.target())return
+    for(const event of optionNoticeEvents(record,previous,Date.now())){
+      enqueue(event.id,'options',event.label,{
+        symbol:record.symbol,exchange:record.exchange,feed:record.stockFeed,at:event.at,
+        chart:record.chart,entry:null,stop:null,target:null,support:record.support,resistance:record.resistance,
+        indicator:record.invalidation,indicatorLabel:'Dayanak bozulma',range52:{high:record.high52,low:record.low52},
+        ...optionPremiumChart(record),optionEvent:event.kind,lines:optionNoticeLines(record,event),
+      })
+    }
   }
 
   async function send(history: (payload: Payload) => Promise<UsPriceHistory>, signal: AbortSignal) {
@@ -219,7 +210,7 @@ export function startUsNotices(database: () => DatabaseSync, telegram?: MonitorT
     ]
     const bars = payload.chart ?? annual?.bars.slice(-60) ?? []
     let picture: Buffer | undefined
-    if (bars.length) {
+    if (bars.length || payload.premiumPlan) {
       const marks = [
         { label: '52H tepe', value: high, color: '#71baff' }, { label: '52H dip', value: low, color: '#71baff' },
         { label: 'Destek', value: payload.support, color: '#43dbb2' }, { label: 'Direnç', value: payload.resistance, color: '#ff7584' },
@@ -229,7 +220,7 @@ export function startUsNotices(database: () => DatabaseSync, telegram?: MonitorT
         symbol: payload.symbol, subtitle: payload.lines[0] + ' · USD',
         bars: bars.map(bar => ({ ...bar, date: chartTime.format(new Date(bar.at)) })),
         entry: payload.entry, stop: payload.stop, target: payload.target,
-        marks, notes: [...payload.lines.slice(1), ...levels], premium: payload.premium?.slice(-60),
+        marks, notes: [...payload.lines.slice(1), ...levels], premium: payload.premium?.slice(-60), premiumPlan:payload.premiumPlan,
         premiumStart: payload.premium?.length ? chartTime.format(new Date(payload.premium.slice(-60)[0].at)) : '',
         premiumEnd: payload.premium?.length ? chartTime.format(new Date(payload.premium.at(-1)!.at)) : '',
       })).catch(() => undefined)
@@ -240,7 +231,10 @@ export function startUsNotices(database: () => DatabaseSync, telegram?: MonitorT
     }
     let result: Awaited<ReturnType<NonNullable<MonitorTelegram['notify']>>>
     try {
-      result = await telegram.notify([...payload.lines, ...levels, picture ? '' : 'Grafik verisi kullanılamadı.'].filter(Boolean).join('\n'), signal, picture)
+      const body=[...payload.lines,...levels,picture?'':'Grafik verisi kullanılamadı.'].filter(Boolean).join('\n')
+      // Avoid silent caption truncation; send complete text if the image caption cannot fit.
+      if(row.kind==='options'&&picture&&body.length>1000){picture=undefined}
+      result = await telegram.notify(picture?body:body.slice(0,4000),signal,picture)
     } catch {
       mark('uncertain', 'Telegram teslimi doğrulanamadı; tekrar gönderilmeyecek.')
       return
