@@ -104,7 +104,7 @@ export function UsOptions() {
       <Link className="button secondary" to="/abd-bildirimler">Telegram</Link>
     </>} />
     <section className="panel">
-      <PanelHeading title="Otonom opsiyon taraması" description="V5-001 · ABD Top 100 · Her tamamlanmış 15 dakikalık otomatik tarama" />
+      <PanelHeading title="Otonom opsiyon taraması" description="V5-002 · ABD Top 100 + ETF havuzu · Her tamamlanmış 15 dakikalık otomatik tarama" />
       <div className="settings-body">
         <p><strong>V5 ilk sürüm: yalnızca CALL ve PUT satın alma (sanal takip).</strong></p>
         <p>Açık opsiyon satışı: Kapalı · Çok bacaklı stratejiler: Kapalı · Gerçek emir: Kapalı.</p>
@@ -122,6 +122,23 @@ export function UsOptions() {
             </tbody></table></div>
           </details>
         </> : <p>İlk otomatik opsiyon taraması bekleniyor.</p>}
+      </div>
+    </section>
+    <section className="panel">
+      <PanelHeading title="Opsiyon dayanak evreni" description="Top 100 hisseleri + bağımsız SPY, QQQ ve IWM ETF havuzu" />
+      <div className="settings-body">
+        {view?.universe ? <>
+          <p>Katalog: {({READY:'Güncel',STALE:'Eski · yeni öneri engelli',UNAVAILABLE:'Veri bekleniyor'})[view.universe.state]} · {view.universe.observedAt?time.format(new Date(view.universe.observedAt)):'—'}</p>
+          <p>Opsiyona uygunluğu doğrulanan Top 100 hisseleri: {view.universe.state==='READY'?view.universe.stocks.filter(row=>row.eligibility==='OPTIONABLE').length:'—'} · Katalogda eşleşen: {view.universe.stocks.length}</p>
+          {view.universe.error&&<p role="status">{view.universe.error}</p>}
+          <div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>ETF</th><th>Kotasyon borsası</th><th>Opsiyon uygunluğu</th></tr></thead><tbody>
+            {view.universe.etfs.map(row=><tr key={row.symbol}><td>{row.symbol}</td><td>{row.asset?.listingExchange??'—'}</td><td>{view.universe?.state!=='READY'?'Doğrulanmadı':row.asset?.eligibility==='OPTIONABLE'?'Uygun':row.asset?.eligibility==='NOT_OPTIONABLE'?'Uygun değil':'Bilinmiyor'}</td></tr>)}
+          </tbody></table></div>
+          <details><summary>Top 100 hisse uygunluğu</summary><div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Hisse</th><th>Borsa</th><th>Durum</th></tr></thead><tbody>
+            {view.universe.stocks.map(row=><tr key={row.symbol}><td>{row.symbol}</td><td>{row.listingExchange}</td><td>{view.universe?.state!=='READY'?'Doğrulanmadı':row.eligibility==='OPTIONABLE'?'Uygun':row.eligibility==='NOT_OPTIONABLE'?'Uygun değil':'Bilinmiyor'}</td></tr>)}
+          </tbody></table></div></details>
+        </>:<p>Opsiyon varlık kataloğu bekleniyor.</p>}
+        <p>ETF'ler hisse portföyüne veya hisse emirlerine dahil edilmez. Normal ABD seansı kullanılır; uygunluk, güncel sözleşme ve likidite garantisi değildir.</p>
       </div>
     </section>
     <section className="panel">
