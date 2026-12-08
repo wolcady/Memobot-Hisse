@@ -104,7 +104,7 @@ export function UsOptions() {
       <Link className="button secondary" to="/abd-bildirimler">Telegram</Link>
     </>} />
     <section className="panel">
-      <PanelHeading title="Otonom opsiyon taraması" description="V5-002 · ABD Top 100 + ETF havuzu · Her tamamlanmış 15 dakikalık otomatik tarama" />
+      <PanelHeading title="Otonom opsiyon taraması" description="V5-003 · ABD Top 100 + ETF havuzu · Her tamamlanmış 15 dakikalık otomatik tarama" />
       <div className="settings-body">
         <p><strong>V5 ilk sürüm: yalnızca CALL ve PUT satın alma (sanal takip).</strong></p>
         <p>Açık opsiyon satışı: Kapalı · Çok bacaklı stratejiler: Kapalı · Gerçek emir: Kapalı.</p>
@@ -252,6 +252,7 @@ function OptionCard({ record }: { record: UsOptionRecommendation }) {
       actions={<Badge tone="teal">{optionsLabels[record.status]}</Badge>} />
     <div className="settings-body">
       <p>{record.strategy} · {record.strategyVersion} · {record.reason}</p>
+      {record.directionEvidence && <p>Bağımsız yön: {record.directionEvidence.side} · {record.directionEvidence.confirmation === 'TREND' ? 'Trend' : 'Kırılım'} · Hacim {decimal.format(record.directionEvidence.volumeRatio)}x · Momentum {decimal.format(record.directionEvidence.momentum3Percent)}% · Dayanak hedef {money(record.directionEvidence.underlyingTarget)} · Kâr/risk {decimal.format(record.directionEvidence.underlyingRewardRisk)} · {record.directionEvidence.version}</p>}
       <dl>
         <dt>Kullanım fiyatı ve delta</dt><dd>{money(record.contract.strike)} / {record.contract.delta === null ? '—' : decimal.format(record.contract.delta)}</dd>
         <dt>Alış / satış ve spread</dt><dd>{money(record.contract.bid)} / {money(record.contract.ask)} · {decimal.format(record.spreadPercent)}%</dd>
