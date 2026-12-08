@@ -1,7 +1,9 @@
 import { createHash } from 'node:crypto'
 import type {
-  UsOptionContract, UsOptionDecision, UsOptionDirectionEvidence, UsOptionFeed, UsOptionModel, UsOptionRecommendation, UsOptionSettings, UsScanReport, UsTechnicalSignal,
+  UsOptionContract, UsOptionDecision, UsOptionDirectionEvidence, UsOptionFeed, UsOptionModel, UsOptionRecommendation, UsOptionSettings, UsScanReport, UsTechnicalSignal, UsOptionStrategyId,
 } from '../../shared/us-market.ts'
+
+import { optionSetupDirection } from './option-setups.ts'
 
 const dayMs = 86_400_000
 const marketDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/New_York', dateStyle: 'short' })
@@ -10,7 +12,7 @@ type Side = UsOptionContract['side']
 type Record = UsOptionRecommendation
 type Quote = { at: string; bid: number; ask: number }
 type ScanRow = UsScanReport['results'][number]
-type Direction = { side: Side; signal: UsTechnicalSignal; price: number; invalidation: number; evidence: UsOptionDirectionEvidence }
+type Direction = { side: Side; signal: Pick<UsTechnicalSignal,'version'|'reason'> & { strategy: UsTechnicalSignal['strategy'] | UsOptionStrategyId }; price: number; invalidation: number; evidence: UsOptionDirectionEvidence }
 export const optionDirectionVersion = 'option-direction-v1'
 
 export class UsOptionInputError extends Error {}
@@ -40,7 +42,7 @@ export function parseUsOptionSettings(input: unknown): UsOptionSettings {
 export const optionWait = (reason: string): UsOptionDecision => ({ action: 'BEKLE', reason, recommendation: null })
 
 /** Independent directional gate. A stock exit alone is never a bearish setup. */
-export function optionDirection(row: ScanRow | undefined, scan: UsScanReport | undefined, now: number):
+export function optionDirectionV1(row: ScanRow | undefined, scan: UsScanReport | undefined, now: number):
   { choice: Direction; reason?: never } | { choice?: never; reason: string } {
   const stamp = Date.parse(row?.barEnd ?? '')
   const published = Date.parse(scan?.publishedAt ?? scan?.at ?? '')
@@ -113,6 +115,12 @@ export function optionDirection(row: ScanRow | undefined, scan: UsScanReport | u
     underlyingTarget:selected.target,underlyingRewardRisk:selected.rewardRisk}
   return {choice:{side,signal:{...selected.signal,reason:'Bağımsız '+side+' yönü: '+(trend?'trend':'kırılım')+', kapanış, momentum ve hacim teyidi.'},
     price,invalidation:selected.stop,evidence}}
+}
+
+/** Production direction uses the independent option strategy catalogue. */
+export function optionDirection(row: ScanRow | undefined, scan: UsScanReport | undefined, now: number):
+  { choice: Direction; reason?: never } | { choice?: never; reason: string } {
+  return optionSetupDirection(row,scan,now)
 }
 
 type Cohort = { feed: UsOptionFeed; side: Side; version: string; days: number; delta: number; stop: number; target: number }
