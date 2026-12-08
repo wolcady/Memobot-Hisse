@@ -24,7 +24,7 @@ import { startUsForwardModels, UsForwardModelError, usForwardModelSchema } from 
 import { researchAvailable, runFundamentalResearch, UsResearchError } from './fundamental-research.ts'
 import type { ResearchCredentials } from './fundamental-research.ts'
 import { startUsOptions, usOptionSchema } from './options-ledger.ts'
-import { UsOptionInputError } from './options-strategy.ts'
+import { UsOptionInputError, optionDay } from './options-strategy.ts'
 import { buildOptionMarket } from './option-market.ts'
 import { fetchOptionCalendar, optionCalendarView, parseOptionNews, evaluateOptionEvents, eventGateFresh, calendarCurrent, type OptionEventCalendar, type OptionNews } from './option-events.ts'
 import { parseOptionUniverse, freshOptionUniverse, optionUniverseView, optionUnderlying, optionScanAsset, optionEtfs, type OptionUniverseSnapshot } from './option-universe.ts'
