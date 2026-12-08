@@ -386,7 +386,16 @@ export interface UsOptionModel {
   active: boolean
 }
 
+export const usOptionStrategyIds = ['OPT_TREND','OPT_MOMENTUM','OPT_BREAKOUT','OPT_VOLATILITY','OPT_MEAN_REVERSION'] as const
+export type UsOptionStrategyId = typeof usOptionStrategyIds[number]
+export const usOptionStrategyLabels: Record<UsOptionStrategyId,string> = {
+  OPT_TREND:'Trend devamı',OPT_MOMENTUM:'Momentum',OPT_BREAKOUT:'Kanal kırılımı',
+  OPT_VOLATILITY:'Volatilite sıkışması',OPT_MEAN_REVERSION:'Ortalamaya dönüş',
+}
 export interface UsOptionDirectionEvidence {
+  primaryStrategy?: UsOptionStrategyId
+  targetSource?: 'OBSERVED_LEVEL' | 'RISK_PROJECTION' | 'MEAN'
+
   version: string
   side: 'CALL' | 'PUT'
   candleEnd: string
@@ -395,8 +404,8 @@ export interface UsOptionDirectionEvidence {
   ema8: number
   ema21: number
   momentum3Percent: number
-  confirmation: 'TREND' | 'BREAKOUT'
-  strategies: UsTechnicalStrategy[]
+  confirmation: 'TREND' | 'BREAKOUT' | 'MOMENTUM' | 'VOLATILITY' | 'MEAN_REVERSION'
+  strategies: (UsTechnicalStrategy | UsOptionStrategyId)[]
   invalidation: number
   underlyingTarget: number
   underlyingRewardRisk: number
@@ -408,7 +417,7 @@ export interface UsOptionRecommendation {
   symbol: string
   exchange: UsExchange
   scanId: string
-  strategy: UsTechnicalStrategy
+  strategy: UsTechnicalStrategy | UsOptionStrategyId
   strategyVersion: string
   at: string
   signalAt: string
