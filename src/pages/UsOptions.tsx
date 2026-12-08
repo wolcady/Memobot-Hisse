@@ -5,6 +5,8 @@ import type { UsOptionBacktestReport, UsOptionBacktestSettings, UsOptionChain, U
 import { CandleChart } from '../components/Charts'
 import { Badge, Field, PageHeader, PanelHeading } from '../components/ui'
 import { usMarketRequest } from '../data/us-market'
+import { optionDashboardTabs,emptyOptionFilter,filterOptionRecords,optionDashboardControl,optionDashboardSummary,type OptionDashboardTab,type OptionRecordFilter } from '../../shared/option-dashboard'
+import './UsOptions.css'
 
 const time = new Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul', dateStyle: 'short', timeStyle: 'medium' })
 const currency = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'USD' })
@@ -52,6 +54,9 @@ export function UsOptions() {
   const [selected, setSelected] = useState<string>()
   const [backtest,setBacktest]=useState<UsOptionBacktestReport>()
   const [backtestSettings,setBacktestSettings]=useState<UsOptionBacktestSettings>({lookbackDays:90,feed:'opra',feePerContractUsd:0.65,slippageBps:10})
+  const [tab,setTab]=useState<OptionDashboardTab>('overview')
+  const [filters,setFilters]=useState<OptionRecordFilter>(emptyOptionFilter)
+  const [connected,setConnected]=useState(false)
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
   const rows = chain?.contracts.filter(contract => side === 'ALL' || contract.side === side) ?? []
@@ -60,11 +65,15 @@ export function UsOptions() {
   const archivedDecision = decision?.recommendation?.id ? view?.records.find(item => item.id === decision.recommendation?.id) : undefined
   const recommendation = selectedRecord ?? archivedDecision ?? decision?.recommendation
   const directional = view?.records.filter(item => item.directionCorrect !== null) ?? []
+  const canControl=optionDashboardControl(view,connected)
+  const summary=optionDashboardSummary(view)
+  const archive=filterOptionRecords(view?.records??[],filters)
+  const openCard=(id:string)=>{setSelected(id);setTab('positions')}
 
   useEffect(() => {
     let active = true
     void usMarketRequest<UsOptionView>(undefined, undefined, 'options').then(item => {
-      if (active) { setView(item); setSettings(item.settings); setFeed(item.settings.feed) }
+      if (active) { setView(item); setSettings(item.settings); setFeed(item.settings.feed);setConnected(true) }
     }).catch((error: Error) => { if (active) setMessage(error.message) })
     return () => { active = false }
   }, [])
@@ -75,8 +84,8 @@ export function UsOptions() {
     async function poll() {
       try {
         const result = await usMarketRequest<UsOptionView>(undefined, undefined, 'options')
-        if (active) setView(result)
-      } catch { /* Keep the most recent archived view. */ }
+        if (active) {setView(result);setConnected(true);setSettings(old=>old??result.settings)}
+      } catch { if(active)setConnected(false) }
       if (active) timer = setTimeout(() => void poll(), 30_000)
     }
     timer = setTimeout(() => void poll(), 30_000)
@@ -84,12 +93,14 @@ export function UsOptions() {
   }, [])
 
   async function replay(){
+    if(!canControl)return
     setBusy(true);setMessage('');setBacktest(undefined)
     try{setBacktest(await usMarketRequest<UsOptionBacktestReport>('optionBacktest',{settings:backtestSettings}))}
     catch(error){setMessage(error instanceof Error?error.message:'Backtest tamamlanamadı.')}
     finally{setBusy(false)}
   }
   async function load() {
+    if(!canControl)return
     setBusy(true)
     setChain(undefined)
     setMessage('')
@@ -101,17 +112,20 @@ export function UsOptions() {
     } finally { setBusy(false) }
   }
   async function suggest() {
+    if(!canControl)return
     setBusy(true)
     setMessage('')
     setSelected(undefined)
     setDecision(undefined)
     try {
-      setDecision(await usMarketRequest<UsOptionDecision>('optionRecommend', { symbol: symbol.trim().toUpperCase(), expiration: expiration || undefined, feed }))
+      const result=await usMarketRequest<UsOptionDecision>('optionRecommend', { symbol: symbol.trim().toUpperCase(), expiration: expiration || undefined, feed })
+      setDecision(result);if(result.recommendation)setTab('positions')
       setView(await usMarketRequest<UsOptionView>(undefined, undefined, 'options'))
     } catch (error) { setMessage(error instanceof Error ? error.message : 'Opsiyon önerisi hazırlanamadı.') }
     finally { setBusy(false) }
   }
   async function update(action: 'optionSettings' | 'optionFollow') {
+    if(!canControl)return
     setBusy(true)
     setMessage('')
     try {
@@ -130,8 +144,29 @@ export function UsOptions() {
       <Link className="button secondary" to="/abd-piyasasi">ABD Piyasası</Link>
       <Link className="button secondary" to="/abd-bildirimler">Telegram</Link>
     </>} />
-    <section className="panel">
-      <PanelHeading title="Otonom opsiyon taraması" description="V5-018 · ABD Top 100 + ETF havuzu · Her tamamlanmış 15 dakikalık otomatik tarama" />
+    <section className="panel option-dashboard-top">
+      <PanelHeading title="Opsiyon kontrol merkezi" description="Sanal CALL / PUT · Gerçek emir, açık satış ve çok bacaklı stratejiler kapalı" />
+      <div className="settings-body">
+        <p role="status">{!connected?'Bağlantı bekleniyor / kesildi · son arşiv görünümü':canControl?'Yerel kontrol etkin':'Uzaktan salt okunur'} · Sunucu görünümü: {view?.generatedAt?time.format(new Date(view.generatedAt)):'—'}</p>
+        <div className="option-kpis">
+          {[
+            ['Portföy değeri',money(view?.portfolio?.equityUsd??null)],['Kullanılabilir nakit',money(view?.portfolio?.cashUsd??null)],
+            ['Toplam PnL',money(view?.portfolio?.totalPnlUsd??null)],['Açık CALL / PUT',summary?summary.calls+' / '+summary.puts:'—'],
+            ['Riskli kayıt',summary?String(summary.alerts):'—'],['Tarama',summary?.total!=null?summary.completed+' / '+summary.total:'—'],
+            ['Günlük risk',view?.risk?money(view.risk.dailyLossUsd)+' / '+money(view.risk.dailyLossLimitUsd):'—'],
+            ['Otonom öneri',view?(view.settings.automatic?'Açık':'Kapalı'):'—'],
+          ].map(([label,value])=><div key={label}><span>{label}</span><strong>{value}</strong></div>)}
+        </div>
+        {view?.error&&<p role="status">{view.error}</p>}
+        {!canControl&&<p>Ayarlar, manuel zincir, öneri, yenileme ve backtest çalıştırma yalnızca yerel kontrol ile kullanılabilir. Mevcut veriler okunabilir.</p>}
+        <p role="status">{message}</p>
+      </div>
+    </section>
+    <nav className="option-dashboard-nav" aria-label="Opsiyon kontrol merkezi bölümleri">
+      {optionDashboardTabs.map(key=><button type="button" key={key} className={'button '+(tab===key?'primary':'secondary')} aria-current={tab===key?'page':undefined} onClick={()=>setTab(key)}>{{overview:'Genel bakış',positions:'Pozisyonlar',decisions:'Karar ve veri',research:'Backtest / öğrenme',settings:'Ayarlar ve zincir'}[key]}</button>)}
+    </nav>
+    {tab==='overview'&&<><section className="panel">
+      <PanelHeading title="Otonom opsiyon taraması" description="V5-019 · ABD Top 100 + ETF havuzu · Her tamamlanmış 15 dakikalık otomatik tarama" />
       <div className="settings-body">
         <p><strong>V5 ilk sürüm: yalnızca CALL ve PUT satın alma (sanal takip).</strong></p>
         <p>Açık opsiyon satışı: Kapalı · Çok bacaklı stratejiler: Kapalı · Gerçek emir: Kapalı.</p>
@@ -150,8 +185,8 @@ export function UsOptions() {
           </details>
         </> : <p>İlk otomatik opsiyon taraması bekleniyor.</p>}
       </div>
-    </section>
-    <section className="panel">
+    </section></>}
+    {tab==='decisions'&&<><section className="panel">
       <PanelHeading title="Opsiyon piyasa ve volatilite bağlamı" description="Son taramaya sabitlenmiş piyasa verisi · VIX günlük kapanışı" />
       <div className="settings-body">
         {view?.scan?.marketContext ? (() => {
@@ -166,8 +201,8 @@ export function UsOptions() {
         })():<p>İlk piyasa bağlamı bekleniyor. Yeni opsiyon önerileri doğrulanmış bağlam gerektirir.</p>}
         <p>VIX 30 ve üzeri: yalnızca güçlü yön uyumlu devam stratejileri. 40 ve üzeri: yeni CALL/PUT önerileri kapalı. Sektör ETF katılımı tüm hisse piyasasının genişliği değildir.</p>
       </div>
-    </section>
-    <section className="panel">
+    </section></>}
+    {tab==='decisions'&&<><section className="panel">
       <PanelHeading title="Haber ve olay riski" description="SEC · Alpaca haberleri · Bilanço ve ABD ekonomik takvimi" />
       <div className="settings-body">
         <p>Takvim: {view?.eventCalendar?.status==='CURRENT'?'Güncel':view?.eventCalendar?.configured?'Doğrulanamadı':'Kaynak yapılandırılmadı'} · {view?.eventCalendar?.observedAt?time.format(new Date(view.eventCalendar.observedAt)):'—'}</p>
@@ -177,8 +212,8 @@ export function UsOptions() {
           {Object.values(view.scan.eventGates).map(gate=><tr key={gate.symbol}><td>{gate.symbol}</td><td>{gate.sec}</td><td>{gate.news}</td><td>{gate.calendar}</td><td>{gate.status==='PASS'?'Geçti':gate.reasons.join(' ')}{gate.events.map((event,i)=><span key={i}> · {event.source}: {event.title} ({event.at})</span>)}</td></tr>)}
         </tbody></table></div>}
       </div>
-    </section>
-    <section className="panel">
+    </section></>}
+    {tab==='decisions'&&<><section className="panel">
       <PanelHeading title="Opsiyon zinciri kalite kontrolü" description="Vade, kullanım fiyatı, yön, kimlik, kotasyon ve spread denetimi" />
       <div className="settings-body">
         {view?.scan?.chainAudits&&Object.keys(view.scan.chainAudits).length>0?
@@ -187,22 +222,22 @@ export function UsOptions() {
           </tbody></table></div>:<p>İlk zincir kontrolü bekleniyor.</p>}
         <p>Eksik veya çelişkili zincirlerden yeni öneri üretilmez. Dayanak kökü eşleşmeyen seriler dışarıda bırakılır. Sözleşme büyüklüğü ve teslimat türü ayrıca doğrulanmalıdır.</p>
       </div>
-    </section>
-    <section className="panel">
+    </section></>}
+    {tab==='decisions'&&<><section className="panel">
       <PanelHeading title="IV geçmişi ve volatilite kontrolü" description="30 günlük ATM IV · gözlemlenen günlük örnekler" />
       <div className="settings-body">
         <p>Geçmiş yalnızca tamamlanmış zincirlerden oluşur; 52 haftalık Rank/Percentile için en az 200 geçmiş gün ve 330 takvim günü kapsamı gerekir. Yeni veri yoksa eski değer kullanılmaz.</p>
         {view?.scan?.chainAudits&&<div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Dayanak / yön</th><th>ATM 30G</th><th>Örnek</th><th>IV Rank</th><th>IV Percentile</th><th>HV20 / HV60</th></tr></thead><tbody>{Object.values(view.scan.chainAudits).map(a=>{const v=a.volatilityContext;const f=(n:number|null|undefined)=>n==null?'—':decimal.format(n*100)+'%';return <tr key={a.underlying}><td>{a.underlying} / {a.side}</td><td>{f(v?.atm30)}</td><td>{v?.historyDays??'—'}</td><td>{v?.ivRank==null?'—':decimal.format(v.ivRank)}</td><td>{v?.ivPercentile==null?'—':decimal.format(v.ivPercentile)+'%'}</td><td>{f(v?.hv20)} / {f(v?.hv60)}</td></tr>})}</tbody></table></div>}
       </div>
-    </section>
-    <section className="panel">
+    </section></>}
+    {tab==='settings'&&<><section className="panel">
       <PanelHeading title="Opsiyon Telegram bildirimleri" description="Sanal giriş · stop yükseltme · risk · kapanış" actions={<Link className="button secondary" to="/abd-bildirimler">Bildirim ayarları ve teslim kayıtları</Link>} />
       <div className="settings-body">
         <p>ABD Bildirimleri ekranındaki mevcut opsiyon tercihi etkinse bildirimler kalıcı kuyruğa alınır. Her yeni stop yükseltmesi ayrı, aynı risk türü pozisyon başına bir kez bildirilir. Teslimi belirsiz mesaj otomatik tekrarlanmaz.</p>
         <p>Dayanak ve opsiyon primi ayrı grafik ölçeklerindedir. Giriş, ilk/aktif stop, hedef ve ölçülen çıkış prim seviyeleri gösterilir. Vade sonucu bilinmiyorsa kâr veya zarar uydurulmaz. Grafik üretilemezse metin gönderilir.</p>
       </div>
-    </section>
-    <section className="panel">
+    </section></>}
+    {tab==='research'&&<><section className="panel">
       <PanelHeading title="Opsiyon öğrenme ve optimizasyon" description="Gölge mod · Maliyet sonrası sonuç · Zaman sıralı doğrulama" />
       <div className="settings-body">
         <p>Yalnızca eksiksiz iz kaydıyla doğrulanan kapanışlar öğrenme örneğidir. Model önerileri puanları, risk limitlerini veya emir kararını değiştirmez. V5-016 tam tarihsel giriş backtesti henüz yok.</p>
@@ -215,18 +250,18 @@ export function UsOptions() {
         </>}
         <p>En az 35 grup örneği, 15 zaman sıralı test, olumlu ortalama net getiri, %50 üzerinde Wilson alt sınırı ve Brier iyileşmesi gerekir. Bunlar bağımsız gelecekteki başarı garantisi değildir; otomatik optimizasyon kapalıdır.</p>
       </div>
-    </section>
-    <section className="panel">
+    </section></>}
+    {tab==='research'&&<><section className="panel">
       <PanelHeading title="Opsiyon backtest · gözlem yeniden oynatımı" description="Arşivlenen kabul edilmiş işlemler · gerçek gözlem yolu · maliyet stresi" />
       <div className="settings-body">
         <p>V5-016 öncesi kayıtlar tam iz kaydı içermez. Giriş stratejileri ve tüm geçmiş evren yeniden taranmaz. Bu panel gerçek gözlem arşivini mevcut çıkış motoruyla yeniden oynatır; OPRA ve gösterge sonuçları ayrıdır.</p>
         <div className="settings-fields">
-          <Field label="Geçmiş gün"><input type="number" min={1} max={180} value={backtestSettings.lookbackDays} onChange={e=>setBacktestSettings({...backtestSettings,lookbackDays:Number(e.target.value)})} disabled={busy}/></Field>
-          <Field label="Akış"><select value={backtestSettings.feed} disabled={busy} onChange={e=>setBacktestSettings({...backtestSettings,feed:e.target.value as UsOptionFeed})}><option value="opra">OPRA</option><option value="indicative">Gösterge</option></select></Field>
-          <Field label="Sözleşme/tek yön komisyon USD"><input type="number" min={0} max={10} step={0.01} value={backtestSettings.feePerContractUsd} onChange={e=>setBacktestSettings({...backtestSettings,feePerContractUsd:Number(e.target.value)})} disabled={busy}/></Field>
-          <Field label="Tek yön kayma (bps)"><input type="number" min={0} max={500} step={1} value={backtestSettings.slippageBps} onChange={e=>setBacktestSettings({...backtestSettings,slippageBps:Number(e.target.value)})} disabled={busy}/></Field>
+          <Field label="Geçmiş gün"><input type="number" min={1} max={180} value={backtestSettings.lookbackDays} onChange={e=>setBacktestSettings({...backtestSettings,lookbackDays:Number(e.target.value)})} disabled={busy||!canControl}/></Field>
+          <Field label="Akış"><select value={backtestSettings.feed} disabled={busy||!canControl} onChange={e=>setBacktestSettings({...backtestSettings,feed:e.target.value as UsOptionFeed})}><option value="opra">OPRA</option><option value="indicative">Gösterge</option></select></Field>
+          <Field label="Sözleşme/tek yön komisyon USD"><input type="number" min={0} max={10} step={0.01} value={backtestSettings.feePerContractUsd} onChange={e=>setBacktestSettings({...backtestSettings,feePerContractUsd:Number(e.target.value)})} disabled={busy||!canControl}/></Field>
+          <Field label="Tek yön kayma (bps)"><input type="number" min={0} max={500} step={1} value={backtestSettings.slippageBps} onChange={e=>setBacktestSettings({...backtestSettings,slippageBps:Number(e.target.value)})} disabled={busy||!canControl}/></Field>
         </div>
-        <button type="button" className="button secondary" onClick={()=>void replay()} disabled={busy}>Arşiv backtestini çalıştır</button>
+        <button type="button" className="button secondary" onClick={()=>void replay()} disabled={busy||!canControl}>Arşiv backtestini çalıştır</button>
         {backtest&&<>
           <p>Durum: {backtest.state} · {backtest.settings.feed} · {backtest.from.slice(0,10)} – {backtest.through.slice(0,10)} · {backtest.settings.feePerContractUsd} USD / sözleşme / yön · {backtest.settings.slippageBps} bps / yön</p>
           <p>Toplam kabul: {backtest.coverage.admissions} · Yeniden oynatılan: {backtest.coverage.replayed} · Eski: {backtest.coverage.legacy} · Açık: {backtest.coverage.open} · Ölçülemeyen: {backtest.coverage.unmeasured} · İz sınırı: {backtest.coverage.overflow} · Uyuşmazlık: {backtest.coverage.mismatch} · Hesap sınırı: {backtest.coverage.budgetExcluded}</p>
@@ -237,8 +272,8 @@ export function UsOptions() {
           {backtest.warnings.map(w=><p key={w}>{w}</p>)}
         </>}
       </div>
-    </section>
-    <section className="panel">
+    </section></>}
+    {tab==='positions'&&<><section className="panel">
       <PanelHeading title="Dinamik çıkış ve vade yönetimi" description="Break-even · Trailing Stop · Süre sınırı · Vade öncesi çıkış" />
       <div className="settings-body">
         <p>Plan her yeni pozisyon için sabitlenir. Açık pozisyonlarda ayar değişikliği geriye dönük uygulanmaz. Aktif stop yalnızca yükselir; çıkış gözlenen yeni bid fiyatıyla ölçülür, stop fiyatı garanti değildir.</p>
@@ -247,17 +282,17 @@ export function UsOptions() {
         </tbody></table></div>
         <p>Vade veya süre sınırına ulaşıldığında yeni ve geçerli normal seans kotasyonu beklenir. Vade sonrasında ölçülemeyen kapanışlar PnL üretmez; otomatik egzersiz veya gerçek emir yok.</p>
       </div>
-    </section>
-    <section className="panel">
+    </section></>}
+    {tab==='positions'&&<><section className="panel">
       <PanelHeading title="Açık pozisyonların otonom takibi" description="Yaklaşık 60 saniyelik yenileme hedefi · normal seans · aynı fiyat akışı" />
       <div className="settings-body">
         <div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Sözleşme</th><th>Son gözlem / durum</th><th>Prim (bid)</th><th>Dayanak</th><th>IV / değişim</th><th>Delta</th><th>Brüt PnL</th><th>Risk uyarıları</th></tr></thead><tbody>
-        {(view?.records??[]).filter(r=>r.status==='OPEN').map(r=>{const m=r.monitoring;return <tr key={r.id}><td><button type="button" className="button secondary small" onClick={()=>setSelected(r.id)}>{r.contract.symbol}</button></td><td>{m?time.format(new Date(m.observedAt))+' · '+m.state:'İlk takip bekleniyor'}</td><td>{money(m?.bid??null)}</td><td>{money(m?.underlying??null)}</td><td>{m?.iv==null?'—':decimal.format(m.iv*100)+'%'} / {m?.ivChangePoints==null?'—':decimal.format(m.ivChangePoints)+' puan'}</td><td>{m?.greeks?.delta==null?'—':greekDecimal.format(m.greeks.delta)}</td><td>{money(m?.unrealizedPnlUsd??null)}</td><td>{m?.alerts.join(' · ')||'—'}</td></tr>})}
+        {(view?.records??[]).filter(r=>r.status==='OPEN').map(r=>{const m=r.monitoring;return <tr key={r.id}><td><button type="button" className="button secondary small" onClick={()=>openCard(r.id)}>{r.contract.symbol}</button></td><td>{m?time.format(new Date(m.observedAt))+' · '+m.state:'İlk takip bekleniyor'}</td><td>{money(m?.bid??null)}</td><td>{money(m?.underlying??null)}</td><td>{m?.iv==null?'—':decimal.format(m.iv*100)+'%'} / {m?.ivChangePoints==null?'—':decimal.format(m.ivChangePoints)+' puan'}</td><td>{m?.greeks?.delta==null?'—':greekDecimal.format(m.greeks.delta)}</td><td>{money(m?.unrealizedPnlUsd??null)}</td><td>{m?.alerts.join(' · ')||'—'}</td></tr>})}
         </tbody></table></div>
         <p>Son gözlemdeki değerler anlık gerçekleşme garantisi değildir; model hesaplanma zamanı bilinmiyor. Veri eksikliğinde güncel değer boş bırakılır. Risk uyarıları bilgi amaçlı; ayrı dinamik çıkış motoru aktif stopu ve süre/vade kurallarını uygular.</p>
       </div>
-    </section>
-    <section className="panel">
+    </section></>}
+    {tab==='overview'&&<><section className="panel">
       <PanelHeading title="Bağımsız USD sanal opsiyon portföyü" description="Hisse portföyü ve Alpaca hesabından ayrı · yalnızca sanal prim muhasebesi" />
       <div className="settings-body">
         {view?.portfolio?(()=>{
@@ -273,8 +308,8 @@ export function UsOptions() {
         })():<p>Portföy verisi bekleniyor.</p>}
         <p>İlk işlemde sermaye sabitlenir. Sonraki risk ayarı değişiklikleri nakit eklemez. Eski öneriler geriye dönük fonlanmaz.</p>
       </div>
-    </section>
-    <section className="panel">
+    </section></>}
+    {tab==='overview'&&<><section className="panel">
       <PanelHeading title="Opsiyon Risk Yöneticisi" description="Referans sermaye · tam prim kaybı · ortak CALL/PUT limitleri" />
       <div className="settings-body">
         {view?.risk&&<>
@@ -286,24 +321,24 @@ export function UsOptions() {
         <p>Bu günlük net PnL değildir. Risk referansı başlangıç portföy sermayesini aşamaz; yeni pozisyon ayrıca kullanılabilir nakitle sınırlıdır. Eski miktarsız kayıtlar ve eksik korelasyon ihtiyatlı ele alınır.</p>
         {view?.scan?.chainAudits&&<div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Dayanak</th><th>Risk incelenen</th><th>Geçen</th><th>Seçilen adet</th><th>Engeller</th></tr></thead><tbody>{Object.values(view.scan.chainAudits).filter(a=>a.riskSummary).map(a=><tr key={a.underlying}><td>{a.underlying}</td><td>{a.riskSummary!.evaluated}</td><td>{a.riskSummary!.passed}</td><td>{a.riskSummary!.bestQuantity??'—'}</td><td>{Object.entries(a.riskSummary!.rejected).map(([k,v])=>k+': '+v).join(' · ')||'—'}</td></tr>)}</tbody></table></div>}
       </div>
-    </section>
-    <section className="panel">
+    </section></>}
+    {tab==='decisions'&&<><section className="panel">
       <PanelHeading title="Nihai opsiyon karar motoru" description="100 puan · 70 puan öneri eşiği · Bağımsız veto kapıları" />
       <div className="settings-body">
         <p>Teknik 25 · Greeks 20 · Volatilite 20 · Likidite 15 · Piyasa 10 · Kâr/risk 10. Puan, kazanma olasılığı değildir. Eksik IV geçmişi ek puan almaz. Veto puandan önce gelir.</p>
         {view?.scan?.chainAudits&&<div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Dayanak</th><th>Puanlanan</th><th>Eşiği geçen</th><th>Veto</th><th>En iyi adaylar</th></tr></thead><tbody>{Object.values(view.scan.chainAudits).filter(a=>a.scoreSummary).map(a=><tr key={a.underlying}><td>{a.underlying}</td><td>{a.scoreSummary!.evaluated}</td><td>{a.scoreSummary!.qualified}</td><td>{a.scoreSummary!.vetoed}</td><td>{a.scoreSummary!.best.map(item=>item.symbol+' '+(item.score.total===null?'VETO':decimal.format(item.score.total))+' · '+item.score.status).join(' / ')}</td></tr>)}</tbody></table></div>}
         <p>İlk kural sürümü; eşik ve ağırlıkların tarihsel performans doğrulaması bekleniyor.</p>
       </div>
-    </section>
-    <section className="panel">
+    </section></>}
+    {tab==='decisions'&&<><section className="panel">
       <PanelHeading title="Sözleşme seçimi ve likidite" description="Standart teslimat · Open Interest · Önceki seans hacmi · Kotasyon miktarı" />
       <div className="settings-body">
         <p>Başlangıç kapıları: OI ≥100, önceki seans hacmi ≥20, iki taraflı miktar ≥1, makas en çok %15 veya daha sıkı profil sınırı. Standart 100 hisse teslimatı ve 100 çarpan doğrulanır.</p>
         {view?.scan?.chainAudits&&<div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Dayanak</th><th>Ön eleme</th><th>Likidite geçen</th><th>Hacim tarihi</th><th>Engel</th></tr></thead><tbody>{Object.values(view.scan.chainAudits).filter(a=>a.liquidity).map(a=><tr key={a.underlying}><td>{a.underlying}</td><td>{a.liquidity!.shortlisted}</td><td>{a.liquidity!.passed}</td><td>{a.liquidity!.volumeDay??'—'}</td><td>{a.liquidity!.sourceError??(Object.entries(a.liquidity!.rejected).map(([key,n])=>key+': '+n).join(' · ')||'—')}</td></tr>)}</tbody></table></div>}
         <p>En fazla 100 ön adayın geçmiş hacmi toplu sorgulanır. Eksik veriler sıfır kabul edilmez. İlk kural eşikleri backtest bekliyor.</p>
       </div>
-    </section>
-    <section className="panel">
+    </section></>}
+    {tab==='decisions'&&<><section className="panel">
       <PanelHeading title="Bağımsız opsiyon stratejileri" description="15 dakikalık kapanmış dayanak mumları · CALL ve PUT · İlk kural sürümü" />
       <div className="settings-body">
         <div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Strateji</th><th>CALL tetikleri</th><th>PUT tetikleri</th><th>Birincil seçim</th></tr></thead><tbody>
@@ -316,8 +351,8 @@ export function UsOptions() {
         <p>Son taramadaki doğrulanmış dayanak tetikleri; gerçekleşmiş opsiyon getirisi veya başarı oranı değildir. Aynı dayanak birden fazla stratejiyle eşleşebilir.</p>
         <p>Öncelik: volatilite sıkışması → kanal kırılımı → momentum → trend → ortalamaya dönüş. Eşikler ilk kural sürümüdür; tarihsel performans doğrulaması bekleniyor.</p>
       </div>
-    </section>
-    <section className="panel">
+    </section></>}
+    {tab==='decisions'&&<><section className="panel">
       <PanelHeading title="Opsiyon dayanak evreni" description="Top 100 hisseleri + bağımsız SPY, QQQ ve IWM ETF havuzu" />
       <div className="settings-body">
         {view?.universe ? <>
@@ -333,86 +368,95 @@ export function UsOptions() {
         </>:<p>Opsiyon varlık kataloğu bekleniyor.</p>}
         <p>ETF'ler hisse portföyüne veya hisse emirlerine dahil edilmez. Normal ABD seansı kullanılır; uygunluk, güncel sözleşme ve likidite garantisi değildir.</p>
       </div>
-    </section>
-    <section className="panel">
+    </section></>}
+    {tab==='settings'&&<><section className="panel">
       <PanelHeading title="Manuel opsiyon zinciri" />
       <div className="settings-body">
-        <form onSubmit={event => { event.preventDefault(); if (!busy) void load() }}>
+        <form onSubmit={event => { event.preventDefault(); if (!busy&&canControl) void load() }}>
           <div className="settings-fields">
-            <Field label="Dayanak sembol"><input required value={symbol} maxLength={20} disabled={busy} onChange={event => setSymbol(event.target.value.toUpperCase())} /></Field>
+            <Field label="Dayanak sembol"><input required value={symbol} maxLength={20} disabled={busy||!canControl} onChange={event => setSymbol(event.target.value.toUpperCase())} /></Field>
             <Field label="Vade" hint="Boş bırakırsan öneri profildeki vade aralığını kullanır.">
-              <input type="date" value={expiration} disabled={busy} onChange={event => setExpiration(event.target.value)} />
+              <input type="date" value={expiration} disabled={busy||!canControl} onChange={event => setExpiration(event.target.value)} />
             </Field>
-            <Field label="Fiyat akışı"><select value={feed} disabled={busy} onChange={event => setFeed(event.target.value === 'opra' ? 'opra' : 'indicative')}>
+            <Field label="Fiyat akışı"><select value={feed} disabled={busy||!canControl} onChange={event => setFeed(event.target.value === 'opra' ? 'opra' : 'indicative')}>
               <option value="indicative">Gösterge verisi</option>
               <option value="opra">OPRA</option>
             </select></Field>
           </div>
           <div className="settings-connection-actions">
-            <button className="button secondary small" type="submit" disabled={busy || !symbol.trim() || !expiration}>Zinciri getir</button>
-            <button className="button primary small" type="button" disabled={busy || !symbol.trim()} onClick={() => void suggest()}>Öneri oluştur</button>
+            <button className="button secondary small" type="submit" disabled={!canControl || busy || !symbol.trim() || !expiration}>Zinciri getir</button>
+            <button className="button primary small" type="button" disabled={!canControl || busy || !symbol.trim()} onClick={() => void suggest()}>Öneri oluştur</button>
           </div>
         </form>
         <p role="status">{busy ? 'Zincir yükleniyor…' : message}</p>
       </div>
-    </section>
-    {decision && !recommendation && <section className="panel">
+    </section></>}
+    {tab==='settings' && decision && !recommendation && <section className="panel">
       <PanelHeading title="BEKLE" description={decision.reason} />
     </section>}
-    {recommendation && <OptionCard record={recommendation} />}
-    <section className="panel">
+    {tab==='positions'&&recommendation&&<><button type="button" className="button secondary small" onClick={()=>{setSelected(undefined);setDecision(undefined)}}>Detayı kapat</button><OptionCard record={recommendation}/></>}
+    {tab==='settings'&&<><section className="panel">
       <PanelHeading title="Öneri ve sanal takip ayarları" />
       <form className="settings-body" onSubmit={event => { event.preventDefault(); void update('optionSettings') }}>
         {settings && <>
           <div className="settings-fields">
-            <Field label="Otomatik öneri fiyat akışı"><select value={settings.feed} disabled={busy}
+            <Field label="Otomatik öneri fiyat akışı"><select value={settings.feed} disabled={busy||!canControl}
               onChange={event => setSettings({ ...settings, feed: event.target.value === 'opra' ? 'opra' : 'indicative' })}>
               <option value="indicative">Gösterge</option><option value="opra">OPRA</option>
             </select></Field>
             {numericSettings.map(([key, label, min, max]) => <Field key={key} label={label}>
-              <input type="number" min={min} max={max} required value={settings[key] || ''} disabled={busy}
+              <input type="number" min={min} max={max} required value={settings[key] || ''} disabled={busy||!canControl}
                 onChange={event => setSettings({ ...settings, [key]: Number(event.target.value) })} />
             </Field>)}
           </div>
           <h4>Dinamik çıkış ayarları (yeni pozisyonlar)</h4>
-          {(['breakEvenEnabled','trailingEnabled'] as const).map(key=><p key={key}><label><input type="checkbox" checked={(settings.exit??defaultUsOptionExitSettings)[key]} disabled={busy}
+          {(['breakEvenEnabled','trailingEnabled'] as const).map(key=><p key={key}><label><input type="checkbox" checked={(settings.exit??defaultUsOptionExitSettings)[key]} disabled={busy||!canControl}
             onChange={event=>setSettings({...settings,exit:{...(settings.exit??defaultUsOptionExitSettings),[key]:event.target.checked}})}/> {key==='breakEvenEnabled'?'Break-even aktif':'Trailing stop aktif'}</label></p>)}
-          <div className="settings-fields">{exitFields.map(([key,label,min,max])=><Field key={key} label={label}><input type="number" min={min} max={max} step={1} required value={(settings.exit??defaultUsOptionExitSettings)[key]||''} disabled={busy}
+          <div className="settings-fields">{exitFields.map(([key,label,min,max])=><Field key={key} label={label}><input type="number" min={min} max={max} step={1} required value={(settings.exit??defaultUsOptionExitSettings)[key]||''} disabled={busy||!canControl}
             onChange={event=>setSettings({...settings,exit:{...(settings.exit??defaultUsOptionExitSettings),[key]:Number(event.target.value)}})}/></Field>)}</div>
           <h4>Opsiyon risk limitleri</h4>
           <div className="settings-fields">{riskFields.map(([key,label,min,max])=><Field key={key} label={label}>
-            <input type="number" min={min} max={max} step={1} required value={(settings.risk??defaultUsOptionRiskSettings)[key]||''} disabled={busy}
+            <input type="number" min={min} max={max} step={1} required value={(settings.risk??defaultUsOptionRiskSettings)[key]||''} disabled={busy||!canControl}
               onChange={event=>setSettings({...settings,risk:{...(settings.risk??defaultUsOptionRiskSettings),[key]:Number(event.target.value)}})} />
           </Field>)}</div>
-          <p><label><input type="checkbox" checked={settings.automatic} disabled={busy}
+          <p><label><input type="checkbox" checked={settings.automatic} disabled={busy||!canControl}
             onChange={event => setSettings({ ...settings, automatic: event.target.checked })} /> Otomatik Top 100 taramasında sanal opsiyon önerisi oluştur</label></p>
-          <button className="button secondary small" type="submit" disabled={busy}>Ayarları kaydet</button>
+          <button className="button secondary small" type="submit" disabled={busy||!canControl}>Ayarları kaydet</button>
         </>}
       </form>
-    </section>
-    <section className="panel">
-      <PanelHeading title="Sanal takip arşivi" actions={<button type="button" className="button secondary small" disabled={busy || !tracking}
+    </section></>}
+    {tab==='positions'&&<><section className="panel">
+      <PanelHeading title="Sanal takip arşivi" actions={<button type="button" className="button secondary small" disabled={!canControl || busy || !tracking}
         onClick={() => void update('optionFollow')}>Kotasyonları yenile</button>} />
       <div className="settings-body">
         {view && <p>Model {view.model.version} · {view.model.completed} ölçülmüş sözleşme · {view.model.holdout} ileri değerlendirme ·
           {' '}{view.model.active ? 'Öğrenilmiş katkı etkin' : 'Başlangıç kuralları'}</p>}
         {view && view.model.baselineBrier !== null && view.model.modelBrier !== null &&
           <p>Olasılık hatası (Brier) · Temel {decimal.format(view.model.baselineBrier)} · Öğrenilmiş {decimal.format(view.model.modelBrier)}</p>}
-        <p>Son 60 kayıtta dayanak yönü ölçülebilen {directional.length} örnek · Doğru yön {directional.filter(item => item.directionCorrect).length}</p>
+        <p>Açık kayıtlar ve son 60 kapanışta dayanak yönü ölçülebilen {directional.length} örnek · Doğru yön {directional.filter(item => item.directionCorrect).length}</p>
         {view?.error && <p role="status">{view.error}</p>}
-        {view?.records.length ? <div className="fundamental-table-wrap"><table className="fundamental-table">
+        <div className="settings-fields">
+          <Field label="Sembol / sözleşme"><input value={filters.query} onChange={e=>setFilters({...filters,query:e.target.value})}/></Field>
+          <Field label="Yön"><select value={filters.side} onChange={e=>setFilters({...filters,side:e.target.value as OptionRecordFilter['side']})}><option value="ALL">Tümü</option><option>CALL</option><option>PUT</option></select></Field>
+          <Field label="Durum"><select value={filters.status} onChange={e=>setFilters({...filters,status:e.target.value as OptionRecordFilter['status']})}><option value="ALL">Tümü</option><option value="OPEN">Açık</option><option value="CLOSED">Kapalı</option></select></Field>
+          <Field label="Akış"><select value={filters.feed} onChange={e=>setFilters({...filters,feed:e.target.value as OptionRecordFilter['feed']})}><option value="ALL">Tümü</option><option value="opra">OPRA</option><option value="indicative">Gösterge</option></select></Field>
+          <Field label="Strateji"><select value={filters.strategy} onChange={e=>setFilters({...filters,strategy:e.target.value})}><option value="ALL">Tümü</option>{[...new Set((view?.records??[]).map(r=>r.strategy))].map(v=><option key={v}>{v}</option>)}</select></Field>
+        </div>
+        <button type="button" className="button secondary small" onClick={()=>setFilters(emptyOptionFilter)}>Filtreleri temizle</button>
+        <p>{archive.length} / {view?.records.length??0} kayıt · tüm açık ve son 60 kapalı</p>
+        {archive.length ? <div className="fundamental-table-wrap"><table className="fundamental-table">
           <thead><tr><th scope="col">Dayanak ve sözleşme</th><th scope="col">Vade</th><th scope="col">Sanal sonuç</th>
             <th scope="col">Dayanak yönü</th><th scope="col">Detay</th></tr></thead>
-          <tbody>{view.records.map(record => <tr key={record.id}>
+          <tbody>{archive.map(record => <tr key={record.id}>
             <td>{record.symbol} · {record.contract.side}<span>{record.contract.symbol}</span></td><td>{record.contract.expiration}</td>
             <td>{optionsLabels[record.status]}{record.returnPercent !== null && <span>{decimal.format(record.returnPercent)}%</span>}</td>
             <td>{record.directionCorrect === null ? '—' : record.directionCorrect ? 'Doğru' : 'Yanlış'}</td>
-            <td><button className="button secondary small" type="button" onClick={() => setSelected(record.id)}>Kartı aç</button></td>
+            <td><button className="button secondary small" type="button" onClick={() => openCard(record.id)}>Kartı aç</button></td>
           </tr>)}</tbody>
-        </table></div> : <p>Sanal takip kaydı bekleniyor.</p>}
+        </table></div> : <p>Bu filtrelerde sanal takip kaydı yok.</p>}
       </div>
-    </section>
-    {chain && <section className="panel">
+    </section></>}
+    {tab==='settings' && chain && <section className="panel">
       <PanelHeading title={chain.underlying + ' · ' + chain.expiration}
         description={(chain.feed === 'opra' ? 'OPRA' : 'Gösterge kotasyonu') + ' · ' + time.format(new Date(chain.observedAt))} />
       <div className="settings-body">
@@ -508,7 +552,7 @@ function OptionCard({ record }: { record: UsOptionRecommendation }) {
       </dl>
       {!!record.chart.length && <CandleChart candles={record.chart} indicators={[]} price={record.underlyingPrice} levels={labels}
         label={record.symbol + ' · dayanak hisse'} formatTime={at => short.format(new Date(at))} />}
-      {record.history.length >= 4 && <PremiumChart history={record.history} />}
+      <PremiumChart record={record}/>
     </div>
   </section>
 }
@@ -534,23 +578,24 @@ function GreeksPanel({evidence:g}:{evidence:NonNullable<UsOptionRecommendation['
   </div>
 }
 
-function PremiumChart({ history }: { history: UsOptionRecommendation['history'] }) {
-  const times = history.map(row => Date.parse(row.at))
-  const low = Math.min(...history.map(row => row.bid))
-  const high = Math.max(...history.map(row => row.ask))
-  const y = (value: number) => 160 - (value - low) / Math.max(high - low, 0.01) * 135
-  const x = (index: number) => 40 + (times[index] - times[0]) / Math.max(times.at(-1)! - times[0], 1) * 735
-  return <figure>
-    <figcaption>Opsiyon primi · Alış ve satış kotasyonları (USD)</figcaption>
-    <svg width="100%" viewBox="0 0 840 190" role="img" aria-label="Opsiyon primi alış ve satış grafiği">
-      {[low, (high + low) / 2, high].map((value, index) => <g key={index}>
-        <line className="chart-grid" x1="35" x2="780" y1={y(value)} y2={y(value)} />
-        <text className="axis-label" x="790" y={y(value)}>{decimal.format(value)}</text>
-      </g>)}
-      <polyline fill="none" stroke="#43dbb2" strokeWidth="2" points={history.map((row, index) => x(index) + ',' + y(row.bid)).join(' ')} />
-      <polyline fill="none" stroke="#71baff" strokeWidth="2" points={history.map((row, index) => x(index) + ',' + y(row.ask)).join(' ')} />
-      <text className="axis-label" x="40" y="182">{short.format(new Date(times[0]))}</text>
-      <text className="axis-label" x="775" y="182" textAnchor="end">{short.format(new Date(times.at(-1)!))}</text>
-    </svg>
-  </figure>
+function PremiumChart({record}:{record:UsOptionRecommendation}){
+ const c=record.contract,byTime=new Map(record.history.map(q=>[q.at,q]))
+ if(c.quoteAt&&c.bid!==null&&c.ask!==null&&!byTime.has(c.quoteAt))byTime.set(c.quoteAt,{at:c.quoteAt,bid:c.bid,ask:c.ask})
+ const history=[...byTime.values()].filter(q=>Number.isFinite(Date.parse(q.at))&&Number.isFinite(q.bid)&&Number.isFinite(q.ask)&&q.bid>=0&&q.ask>=q.bid).sort((a,b)=>a.at.localeCompare(b.at))
+ if(!history.length)return <p>Prim grafiği için ölçülmüş kotasyon yok.</p>
+ const levels=[{name:'Giriş',value:record.entry,color:'#71baff'},{name:'İlk stop',value:record.stop,color:'#ff7584'},{name:'Aktif stop',value:record.exitPlan?.activeStop??record.stop,color:'#f0c166'},{name:'Hedef',value:record.target,color:'#43dbb2'},{name:'Çıkış',value:record.exitBid,color:'#c899ff'}].filter(l=>l.value!==null&&Number.isFinite(l.value))
+ const low=Math.min(...history.map(q=>q.bid),...levels.map(l=>l.value!)),high=Math.max(...history.map(q=>q.ask),...levels.map(l=>l.value!))
+ const y=(v:number)=>172-(v-low)/Math.max(high-low,.01)*140
+ const first=Date.parse(history[0].at),last=Date.parse(history.at(-1)!.at)
+ const x=(i:number)=>45+(Date.parse(history[i].at)-first)/Math.max(last-first,1)*725
+ return <figure className="option-premium-chart">
+  <figcaption>Opsiyon primi (USD) · Ölçülen bid/ask · Güncel plan seviyeleri, tarihsel stop yolu değildir.</figcaption>
+  <svg width="100%" viewBox="0 0 840 205" role="img" aria-label="Opsiyon primi ve işlem planı">
+   {[low,(low+high)/2,high].map((v,i)=><g key={i}><line className="chart-grid" x1="40" x2="775" y1={y(v)} y2={y(v)}/><text className="axis-label" x="782" y={y(v)}>{decimal.format(v)}</text></g>)}
+   {levels.map(l=><line key={l.name} x1="40" x2="775" y1={y(l.value!)} y2={y(l.value!)} stroke={l.color} strokeDasharray="5 4"/>)}
+   {(['bid','ask'] as const).map((key,i)=><g key={key}><polyline fill="none" stroke={i?'#71baff':'#43dbb2'} strokeWidth="2" points={history.map((q,j)=>x(j)+','+y(q[key])).join(' ')}/>{history.length===1&&<circle cx={x(0)} cy={y(history[0][key])} r="4" fill={i?'#71baff':'#43dbb2'}/>}</g>)}
+   <text className="axis-label" x="40" y="194">{short.format(new Date(first))}</text><text className="axis-label" x="775" y="194" textAnchor="end">{short.format(new Date(last))}</text>
+  </svg>
+  <div className="option-chart-legend">{levels.map(l=><span key={l.name}><i style={{background:l.color}}/>{l.name} {money(l.value)}</span>)}<span>Bid / Ask: yeşil / mavi</span></div>
+ </figure>
 }

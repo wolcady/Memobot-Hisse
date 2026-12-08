@@ -934,6 +934,8 @@ export interface UsOptionBacktestReport {
   warnings:string[]
 }
 export interface UsOptionView {
+  access?: {mode:'LOCAL'|'REMOTE_READ_ONLY'; canControl:boolean}
+  generatedAt?:string
   learning?:UsOptionLearningView
   portfolio?: UsOptionPortfolioView
   risk?: UsOptionRiskView

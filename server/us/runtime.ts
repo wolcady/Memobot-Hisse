@@ -14,6 +14,7 @@ import type { ReplayBar } from '../backtest/strategy-replay.ts'
 import { localBulletinRequest } from '../bulletins/runtime.ts'
 import type { MonitorTelegram } from '../monitor/telegram.ts'
 import { uiRequest } from '../ui-request.ts'
+import { optionAccess } from './option-access.ts'
 import { alpacaPaperClient, alpacaPaperCredentials, AlpacaRequestError, closedDailyBars } from './alpaca.ts'
 import { trackUsDecision, type UsDecisionMemory } from './decision-v2.ts'
 import { startUsDisclosures, usDisclosureSchema } from './disclosures.ts'
@@ -1268,7 +1269,11 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
           if (request.url === usMarketPath + '?scan=1') { reply(200, scanView()); return true }
           if (request.url === usMarketPath + '?paper=1') { reply(200, paperSettings()); return true }
           if (request.url === usMarketPath + '?notices=1') { reply(200, notices.view()); return true }
-          if (request.url === usMarketPath + '?options=1') { reply(200, optionsView()); return true }
+          if (request.url === usMarketPath + '?options=1') {
+            const access=optionAccess(request)
+            if(!access){reply(403,{error:'Opsiyon erişimi doğrulanamadı.'});return true}
+            reply(200,{...optionsView(),access,generatedAt:new Date().toISOString()});return true
+          }
           if (request.url === usMarketPath + '?forward=1') { reply(200, forward.view(Date.now(), forwardError)); return true }
           if (request.url === usMarketPath + '?forwardModels=1') { reply(200, forwardModels.view(Date.now())); return true }
           const market = view()
@@ -1358,7 +1363,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
             options.saveSettings(settings)
             const pending = optionScan()
             if (pending?.state === 'RUNNING' && !options.settings().automatic) saveOptionScan(endOptionScan(pending,'CANCELLED',Date.now()))
-            reply(200, optionsView())
+            reply(200,{...optionsView(),access:optionAccess(request),generatedAt:new Date().toISOString()})
             return true
           } else if (action === 'optionBacktest') {
             reply(200,options.backtest(settings))
@@ -1384,7 +1389,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
           } else if (action === 'optionFollow') {
             startOptionWork(true)
             await optionsTask
-            reply(200, optionsView())
+            reply(200,{...optionsView(),access:optionAccess(request),generatedAt:new Date().toISOString()})
             return true
           } else if (action === 'history') {
             reply(200, await history(symbol, feed))

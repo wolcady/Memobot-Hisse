@@ -62,7 +62,7 @@ export function startUsOptions(database: () => DatabaseSync) {
       .run(JSON.stringify(config))
   }
   function records() {
-    return database().prepare('SELECT value FROM us_option_records ORDER BY at DESC, id DESC LIMIT 60').all()
+    return database().prepare('SELECT value FROM us_option_records WHERE status='OPEN' UNION ALL SELECT value FROM (SELECT value FROM us_option_records WHERE status!='OPEN' ORDER BY at DESC,id DESC LIMIT 60)').all()
       .map(row => JSON.parse(String(row.value)) as Recommendation)
   }
   function training() {
