@@ -5,6 +5,7 @@ import type {
 
 import { optionSetupDirection } from './option-setups.ts'
 import { gateOptionMarket } from './option-market.ts'
+import { parseOptionRisk } from './option-risk.ts'
 
 const dayMs = 86_400_000
 const marketDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/New_York', dateStyle: 'short' })
@@ -37,7 +38,9 @@ export function parseUsOptionSettings(input: unknown): UsOptionSettings {
   if (minDays > maxDays || targetPercent < stopPercent || stopPercent <= maxSpreadPercent) {
     throw new UsOptionInputError('Vade aralığını ve prim planını kontrol et. Stop yüzdesi spread sınırını aşmalı ve hedef stop kadar büyük olmalı.')
   }
-  return { minDays, maxDays, maxSpreadPercent, stopPercent, targetPercent, automatic: value.automatic, feed: value.feed }
+  let risk:UsOptionSettings['risk']
+  try { risk=parseOptionRisk(value.risk) } catch(error){throw new UsOptionInputError(error instanceof Error?error.message:'Risk ayarları geçersiz.')}
+  return { minDays, maxDays, maxSpreadPercent, stopPercent, targetPercent, automatic: value.automatic, feed: value.feed, risk }
 }
 
 export const optionWait = (reason: string): UsOptionDecision => ({ action: 'BEKLE', reason, recommendation: null })

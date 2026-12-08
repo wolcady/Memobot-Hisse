@@ -399,6 +399,7 @@ export interface UsOptionScoreEvidence {
   underlyingRewardRisk: number | null
 }
 export interface UsOptionChainAudit {
+  riskSummary?: { evaluated:number; passed:number; rejected:Record<string,number>; bestQuantity:number|null }
   scoreSummary?: { version:string; threshold:number; evaluated:number; qualified:number; vetoed:number; belowThreshold:number; best: {symbol:string; score:UsOptionScoreEvidence}[] }
 
   liquidity?: { shortlisted:number; passed:number; rejected:Record<string,number>; volumeDay:string|null; sourceError:string|null }
@@ -494,7 +495,56 @@ export interface UsOptionContract {
   delta: number | null
 }
 
+export interface UsOptionRiskSettings {
+  referenceCapitalUsd: number
+  maxPositionPremiumPercent: number
+  maxTotalPremiumPercent: number
+  maxDailyLossPercent: number
+  maxCorrelatedPremiumPercent: number
+  maxDirectionalPremiumPercent: number
+  maxPositions: number
+  maxContracts: number
+}
+export const defaultUsOptionRiskSettings: UsOptionRiskSettings = {
+  referenceCapitalUsd:10000,maxPositionPremiumPercent:2,maxTotalPremiumPercent:10,maxDailyLossPercent:3,
+  maxCorrelatedPremiumPercent:4,maxDirectionalPremiumPercent:6,maxPositions:8,maxContracts:10,
+}
+export interface UsOptionRiskReturn { day:string; previousDay:string; value:number }
+export interface UsOptionRiskEvidence {
+  version:string
+  evaluatedAt:string
+  quantity:number
+  multiplier:number
+  premiumUsd:number
+  maximumLossUsd:number
+  plannedStopLossUsd:number
+  referenceCapitalUsd:number
+  availableBudgetUsd:number
+  correlatedPremiumUsd:number
+  unknownCorrelationCount:number
+  maxSignedCorrelation:number|null
+  returns:UsOptionRiskReturn[]
+  limits:UsOptionRiskSettings
+}
+export interface UsOptionRiskView {
+  version:string
+  day:string
+  limits:UsOptionRiskSettings
+  openCount:number
+  openPremiumUsd:number
+  callPremiumUsd:number
+  putPremiumUsd:number
+  realizedGrossLossUsd:number
+  openEntryLossUsd:number
+  unknownMarkPremiumUsd:number
+  dailyLossUsd:number
+  dailyLossLimitUsd:number
+  dailyLocked:boolean
+  legacyUnknownCount:number
+  reasons:string[]
+}
 export interface UsOptionSettings {
+  risk?: UsOptionRiskSettings
   automatic: boolean
   feed: UsOptionFeed
   minDays: number
@@ -505,7 +555,7 @@ export interface UsOptionSettings {
 }
 
 export const defaultUsOptionSettings: UsOptionSettings = {
-  automatic: false, feed: 'indicative', minDays: 14, maxDays: 45, maxSpreadPercent: 15, stopPercent: 30, targetPercent: 60,
+  automatic: false, risk: {...defaultUsOptionRiskSettings}, feed: 'indicative', minDays: 14, maxDays: 45, maxSpreadPercent: 15, stopPercent: 30, targetPercent: 60,
 }
 
 export interface UsOptionModel {
@@ -588,6 +638,7 @@ export interface UsOptionDirectionEvidence {
 }
 
 export interface UsOptionRecommendation {
+  riskEvidence?: UsOptionRiskEvidence
   scoreEvidence?: UsOptionScoreEvidence
   liquidityEvidence?: UsOptionLiquidityEvidence
   volatilityEvidence?: UsOptionVolatilityEvidence
@@ -674,6 +725,7 @@ export interface UsOptionUniverseView {
   etfs: { symbol: string; asset: UsOptionUnderlying | null }[]
 }
 export interface UsOptionView {
+  risk?: UsOptionRiskView
   eventCalendar?: UsOptionCalendarView
   universe?: UsOptionUniverseView
   scan?: UsOptionScanProgress | null

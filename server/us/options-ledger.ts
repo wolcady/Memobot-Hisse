@@ -7,6 +7,8 @@ import type { alpacaPaperClient } from './alpaca.ts'
 import { auditOptionChain } from './option-chain.ts'
 import { evaluateOptionLiquidity,liquidityShortlist } from './option-liquidity.ts'
 import { evaluateOptionScore,summarizeOptionScores } from './option-score.ts'
+import { optionRiskSchema,parseOptionRisk,riskDay,riskReturns,optionRiskSnapshot,evaluateOptionRisk } from './option-risk.ts'
+import type { UsOptionRiskEvidence } from '../../shared/us-market.ts'
 import { atm30Sample, optionIvSchema, storeOptionIv, optionIvHistory, volatilityContext, evaluateOptionVolatility } from './option-volatility.ts'
 import {
   observeOption, optionDay, optionDirection, optionModel, optionWait, parseUsOptionSettings, selectOption, UsOptionInputError,
@@ -14,6 +16,7 @@ import {
 
 export const usOptionSchema = [
   optionIvSchema,
+  optionRiskSchema,
   'CREATE TABLE IF NOT EXISTS us_option_settings (id INTEGER PRIMARY KEY CHECK (id = 1), value TEXT NOT NULL)',
   'CREATE TABLE IF NOT EXISTS us_option_records (id TEXT PRIMARY KEY, watch_key TEXT NOT NULL, at TEXT NOT NULL, status TEXT NOT NULL, value TEXT NOT NULL)',
   "CREATE UNIQUE INDEX IF NOT EXISTS us_option_open_symbol ON us_option_records(watch_key) WHERE status = 'OPEN'",
@@ -42,7 +45,8 @@ export function startUsOptions(database: () => DatabaseSync) {
   }
   function settings() {
     const row = database().prepare('SELECT value FROM us_option_settings WHERE id = 1').get()
-    return row ? JSON.parse(String(row.value)) as UsOptionSettings : { ...defaultUsOptionSettings }
+    const saved=row?JSON.parse(String(row.value)) as UsOptionSettings:{...defaultUsOptionSettings}
+    return {...saved,risk:parseOptionRisk(saved.risk)}
   }
   function saveSettings(value: unknown) {
     const config = parseUsOptionSettings(value)
@@ -57,8 +61,19 @@ export function startUsOptions(database: () => DatabaseSync) {
     return database().prepare("SELECT value FROM us_option_records WHERE status IN ('TARGET', 'STOP', 'INVALIDATED') ORDER BY at DESC LIMIT 300").all()
       .map(row => JSON.parse(String(row.value)) as Recommendation)
   }
+  function riskRecords(now:number){
+    const cutoff=new Date(now-2*86400000).toISOString()
+    return database().prepare("SELECT value FROM us_option_records WHERE status='OPEN' OR (status!='OPEN' AND json_extract(value,'$.closedAt')>=?)").all(cutoff)
+      .map(row=>JSON.parse(String(row.value)) as Recommendation)
+  }
+  function riskBook(now:number,rows=riskRecords(now),latch=false){
+    const db=database(),day=riskDay(now),locked=!!db.prepare('SELECT 1 FROM us_option_risk_locks WHERE day=?').get(day)
+    const book=optionRiskSnapshot(rows,parseOptionRisk(settings().risk),now,locked)
+    if(latch&&book.dailyLocked&&!locked)db.prepare('INSERT OR IGNORE INTO us_option_risk_locks(day,at) VALUES (?,?)').run(day,new Date(now).toISOString())
+    return book
+  }
   function view(error: string | null): UsOptionView {
-    return { settings: settings(), records: records(), model: optionModel(training(), new Date().toISOString()).model, error }
+    return { settings: settings(), risk:riskBook(Date.now()), records: records(), model: optionModel(training(), new Date().toISOString()).model, error }
   }
   const decode = (row: { value?: unknown } | undefined) => row ? JSON.parse(String(row.value)) as Recommendation : undefined
   function current(key: string) {
@@ -78,6 +93,8 @@ export function startUsOptions(database: () => DatabaseSync) {
     const existing = current(key)
     if (existing) return { action: existing.contract.side, reason: 'Mevcut sanal takip sürüyor.', recommendation: existing }
     const now = Date.now()
+    const early=riskBook(now,undefined,true)
+    if(early.reasons.length)return optionWait('Opsiyon risk kapısı: '+early.reasons.join(', '))
     const { choice, reason } = optionDirection(row, scan, now)
     if (!choice || !row || !scan) return optionWait(reason ?? 'Uygun teknik sinyal bulunamadı.')
     const day = optionDay(now)
@@ -139,21 +156,48 @@ export function startUsOptions(database: () => DatabaseSync) {
     })] as const))
     final.audit.scoreSummary=summarizeOptionScores(scoreProfiles)
     if(!final.audit.scoreSummary.qualified)return {...optionWait('Nihai 70/100 karar eşiğini ve güvenlik kapılarını geçen sözleşme yok.'),chainAudit:final.audit}
-    let recommendation=selectOption(final.contracts,row,choice,scan,config,training(),created,final.greekProfiles,volatilityProfiles,liquidityProfiles,scoreProfiles)
-    if(!recommendation)return {...optionWait('Sözleşme son tazelik kontrolünden geçemedi.'),chainAudit:final.audit}
-    recommendation={...recommendation,chainAudit:final.audit,high52:annual?.high52??null,low52:annual?.low52??null,
-      directionEvidence:recommendation.directionEvidence&&eventGate?{...recommendation.directionEvidence,eventGate}:recommendation.directionEvidence}
-    if (!stillAllowed()) return {...optionWait('Otomatik tarama artık geçerli değil.'),chainAudit:final.audit}
-    const inserted = database().prepare(
-      "INSERT OR IGNORE INTO us_option_records(id, watch_key, at, status, value) SELECT ?, ?, ?, 'OPEN', ? " +
-      "WHERE (SELECT count(*) FROM us_option_records WHERE status = 'OPEN') < ?",
-    ).run(recommendation.id, key, recommendation.at, JSON.stringify(recommendation), maxOpen)
-    if (!inserted.changes) {
-      const found = current(key) ?? decode(database().prepare('SELECT value FROM us_option_records WHERE id = ?').get(recommendation.id))
-      return found ? { action: found.contract.side, reason: 'Aynı dayanak sinyali daha önce kaydedildi.', recommendation: found }
-        : optionWait('Sanal takip kapasitesi dolu.')
-    }
-    return { action: recommendation.contract.side, reason: recommendation.reason, recommendation, chainAudit:final.audit }
+    // Admission and reservation are synchronous in one write transaction. Concurrent
+    // manual/automatic requests cannot size against the same unreserved exposure.
+    const db=database()
+    db.exec('BEGIN IMMEDIATE')
+    try {
+      const admittedAt=Date.now()
+      const finish=(decision:UsOptionDecision)=>{db.exec('COMMIT');return decision}
+      if(!stillAllowed()||admittedAt>=Date.parse(session.core_end)||!optionDirection(row,scan,admittedAt).choice||
+        JSON.stringify(settings())!==JSON.stringify(currentSettings))return finish({...optionWait('Risk kabulü sırasında ayar, seans veya tarama değişti.'),chainAudit:final.audit})
+      const rows=riskRecords(admittedAt),book=riskBook(admittedAt,rows,true)
+      const returns=riskReturns(annual?.symbol===asset.symbol&&annual.feed===scan.settings.feed?annual:null,admittedAt)
+      const riskProfiles=new Map<string,UsOptionRiskEvidence>()
+      const riskSummary={evaluated:0,passed:0,rejected:{} as Record<string,number>,bestQuantity:null as number|null}
+      for(const contract of final.contracts){
+        if(scoreProfiles.get(contract.symbol)?.status!=='QUALIFIED')continue
+        const l=liquidityProfiles.get(contract.symbol)
+        if(!l||contract.ask===null)continue
+        riskSummary.evaluated++
+        const stop=Number((contract.ask*(1-config.stopPercent/100)).toFixed(4))
+        const result=evaluateOptionRisk({symbol:asset.symbol,contract,liquidity:l,stop,stockFeed:scan.settings.feed,returns,records:rows,book,now:admittedAt})
+        if(result.evidence)riskProfiles.set(contract.symbol,result.evidence)
+        else riskSummary.rejected[result.reason]=(riskSummary.rejected[result.reason]??0)+1
+      }
+      riskSummary.passed=riskProfiles.size
+      final.audit.riskSummary=riskSummary
+      let recommendation=selectOption(final.contracts.filter(c=>riskProfiles.has(c.symbol)),row,choice,scan,config,training(),admittedAt,final.greekProfiles,volatilityProfiles,liquidityProfiles,scoreProfiles)
+      if(!recommendation)return finish({...optionWait('Risk bütçesinden geçen sözleşme yok: '+Object.keys(riskSummary.rejected).join(', ')),chainAudit:final.audit})
+      const riskEvidence=riskProfiles.get(recommendation.contract.symbol)!
+      riskSummary.bestQuantity=riskEvidence.quantity
+      recommendation={...recommendation,riskEvidence,chainAudit:final.audit,high52:annual?.high52??null,low52:annual?.low52??null,
+        directionEvidence:recommendation.directionEvidence&&eventGate?{...recommendation.directionEvidence,eventGate}:recommendation.directionEvidence}
+      if(!stillAllowed())return finish({...optionWait('Otomatik tarama artık geçerli değil.'),chainAudit:final.audit})
+      const inserted=db.prepare(
+        "INSERT OR IGNORE INTO us_option_records(id, watch_key, at, status, value) SELECT ?, ?, ?, 'OPEN', ? "+
+        "WHERE (SELECT count(*) FROM us_option_records WHERE status = 'OPEN') < ?",
+      ).run(recommendation.id,key,recommendation.at,JSON.stringify(recommendation),Math.min(maxOpen,book.limits.maxPositions))
+      if(!inserted.changes){
+        const found=current(key)??decode(db.prepare('SELECT value FROM us_option_records WHERE id = ?').get(recommendation.id))
+        return finish(found?{action:found.contract.side,reason:'Aynı dayanak sinyali daha önce kaydedildi.',recommendation:found}:optionWait('Sanal takip kapasitesi dolu.'))
+      }
+      return finish({action:recommendation.contract.side,reason:recommendation.reason,recommendation,chainAudit:final.audit})
+    }catch(error){db.exec('ROLLBACK');throw error}
   }
 
   async function follow(provider: Provider | undefined, notify: (record: Recommendation) => void, now = Date.now()) {
@@ -196,6 +240,7 @@ export function startUsOptions(database: () => DatabaseSync) {
       if (latest === previous) continue
       if (update.run(JSON.stringify(latest), latest.status, previous.id, JSON.stringify(previous)).changes && latest.status !== 'OPEN') notify(latest)
     }
+    riskBook(Date.now(),undefined,true)
     const failure = [...days, ...sources, ...stockSources].find(result => result.status === 'rejected')
     if (failure?.status === 'rejected') throw failure.reason
   }

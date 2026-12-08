@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { usOptionStrategyIds, usOptionStrategyLabels } from '../../shared/us-market'
+import { usOptionStrategyIds, usOptionStrategyLabels, defaultUsOptionRiskSettings } from '../../shared/us-market'
 import type { UsOptionChain, UsOptionDecision, UsOptionFeed, UsOptionRecommendation, UsOptionSettings, UsOptionView } from '../../shared/us-market'
 import { CandleChart } from '../components/Charts'
 import { Badge, Field, PageHeader, PanelHeading } from '../components/ui'
@@ -18,6 +18,16 @@ const optionsLabels: Record<UsOptionRecommendation['status'], string> = {
 const numericSettings = [
   ['minDays', 'Asgari vade (gün)', 3, 60], ['maxDays', 'Azami vade (gün)', 3, 90],
   ['maxSpreadPercent', 'Azami spread (%)', 1, 30], ['stopPercent', 'Prim zarar kes (%)', 5, 80], ['targetPercent', 'Prim kâr al (%)', 10, 200],
+] as const
+const riskFields=[
+ ['referenceCapitalUsd','Referans sermaye (USD)',1000,10000000],
+ ['maxPositionPremiumPercent','Tek pozisyon azami prim (%)',1,10],
+ ['maxTotalPremiumPercent','Toplam azami prim (%)',1,50],
+ ['maxDailyLossPercent','Günlük risk kaybı sınırı (%)',1,20],
+ ['maxCorrelatedPremiumPercent','Korelasyonlu prim sınırı (%)',1,25],
+ ['maxDirectionalPremiumPercent','Tek yön prim sınırı (%)',1,30],
+ ['maxPositions','Azami açık pozisyon',1,24],
+ ['maxContracts','Pozisyon başına azami sözleşme',1,100],
 ] as const
 const pageSize = 40
 
@@ -106,7 +116,7 @@ export function UsOptions() {
       <Link className="button secondary" to="/abd-bildirimler">Telegram</Link>
     </>} />
     <section className="panel">
-      <PanelHeading title="Otonom opsiyon taraması" description="V5-011 · ABD Top 100 + ETF havuzu · Her tamamlanmış 15 dakikalık otomatik tarama" />
+      <PanelHeading title="Otonom opsiyon taraması" description="V5-012 · ABD Top 100 + ETF havuzu · Her tamamlanmış 15 dakikalık otomatik tarama" />
       <div className="settings-body">
         <p><strong>V5 ilk sürüm: yalnızca CALL ve PUT satın alma (sanal takip).</strong></p>
         <p>Açık opsiyon satışı: Kapalı · Çok bacaklı stratejiler: Kapalı · Gerçek emir: Kapalı.</p>
@@ -168,6 +178,19 @@ export function UsOptions() {
       <div className="settings-body">
         <p>Geçmiş yalnızca tamamlanmış zincirlerden oluşur; 52 haftalık Rank/Percentile için en az 200 geçmiş gün ve 330 takvim günü kapsamı gerekir. Yeni veri yoksa eski değer kullanılmaz.</p>
         {view?.scan?.chainAudits&&<div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Dayanak / yön</th><th>ATM 30G</th><th>Örnek</th><th>IV Rank</th><th>IV Percentile</th><th>HV20 / HV60</th></tr></thead><tbody>{Object.values(view.scan.chainAudits).map(a=>{const v=a.volatilityContext;const f=(n:number|null|undefined)=>n==null?'—':decimal.format(n*100)+'%';return <tr key={a.underlying}><td>{a.underlying} / {a.side}</td><td>{f(v?.atm30)}</td><td>{v?.historyDays??'—'}</td><td>{v?.ivRank==null?'—':decimal.format(v.ivRank)}</td><td>{v?.ivPercentile==null?'—':decimal.format(v.ivPercentile)+'%'}</td><td>{f(v?.hv20)} / {f(v?.hv60)}</td></tr>})}</tbody></table></div>}
+      </div>
+    </section>
+    <section className="panel">
+      <PanelHeading title="Opsiyon Risk Yöneticisi" description="Referans sermaye · tam prim kaybı · ortak CALL/PUT limitleri" />
+      <div className="settings-body">
+        {view?.risk&&<>
+          <p>Referans sermaye: {money(view.risk.limits.referenceCapitalUsd)} · Açık pozisyon: {view.risk.openCount}/{view.risk.limits.maxPositions} · Açık prim riski: {money(view.risk.openPremiumUsd)} / {money(view.risk.limits.referenceCapitalUsd*view.risk.limits.maxTotalPremiumPercent/100)}</p>
+          <p>CALL: {money(view.risk.callPremiumUsd)} · PUT: {money(view.risk.putPremiumUsd)} · Günlük risk kaybı: {money(view.risk.dailyLossUsd)} / {money(view.risk.dailyLossLimitUsd)} · Gün: {view.risk.day} (New York)</p>
+          <p>Kapanan brüt zarar / ölçülemeyen vade rezervi: {money(view.risk.realizedGrossLossUsd)} · Açık pozisyon giriş bazlı zarar: {money(view.risk.openEntryLossUsd)} · Güncel olmayan kotasyon rezervi: {money(view.risk.unknownMarkPremiumUsd)}</p>
+          <p>{view.risk.dailyLocked?'Günlük zarar kilidi aktif.':view.risk.reasons.length?'Yeni öneri engelli.':'Genel risk kapısı açık.'} {view.risk.reasons.join(' · ')}</p>
+        </>}
+        <p>Bu bir bakiye veya günlük net PnL değildir. V5-013 sanal nakit muhasebesinden önce sabit referans sermaye kullanılır; eski miktarsız kayıtlar ve eksik korelasyon ihtiyatlı ele alınır.</p>
+        {view?.scan?.chainAudits&&<div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Dayanak</th><th>Risk incelenen</th><th>Geçen</th><th>Seçilen adet</th><th>Engeller</th></tr></thead><tbody>{Object.values(view.scan.chainAudits).filter(a=>a.riskSummary).map(a=><tr key={a.underlying}><td>{a.underlying}</td><td>{a.riskSummary!.evaluated}</td><td>{a.riskSummary!.passed}</td><td>{a.riskSummary!.bestQuantity??'—'}</td><td>{Object.entries(a.riskSummary!.rejected).map(([k,v])=>k+': '+v).join(' · ')||'—'}</td></tr>)}</tbody></table></div>}
       </div>
     </section>
     <section className="panel">
@@ -257,6 +280,11 @@ export function UsOptions() {
                 onChange={event => setSettings({ ...settings, [key]: Number(event.target.value) })} />
             </Field>)}
           </div>
+          <h4>Opsiyon risk limitleri</h4>
+          <div className="settings-fields">{riskFields.map(([key,label,min,max])=><Field key={key} label={label}>
+            <input type="number" min={min} max={max} step={1} required value={(settings.risk??defaultUsOptionRiskSettings)[key]||''} disabled={busy}
+              onChange={event=>setSettings({...settings,risk:{...(settings.risk??defaultUsOptionRiskSettings),[key]:Number(event.target.value)}})} />
+          </Field>)}</div>
           <p><label><input type="checkbox" checked={settings.automatic} disabled={busy}
             onChange={event => setSettings({ ...settings, automatic: event.target.checked })} /> Otomatik Top 100 taramasında sanal opsiyon önerisi oluştur</label></p>
           <button className="button secondary small" type="submit" disabled={busy}>Ayarları kaydet</button>
@@ -329,6 +357,10 @@ function OptionCard({ record }: { record: UsOptionRecommendation }) {
       actions={<Badge tone="teal">{optionsLabels[record.status]}</Badge>} />
     <div className="settings-body">
       <p>{record.strategy} · {record.strategyVersion} · {record.reason}</p>
+      {record.riskEvidence&&<div className="fundamental-table-wrap">
+        <h4>Risk ve pozisyon büyüklüğü</h4><p>Sözleşme adedi: {record.riskEvidence.quantity} · Toplam prim: {money(record.riskEvidence.premiumUsd)} · Azami prim kaybı: {money(record.riskEvidence.maximumLossUsd)} · Planlanan stop kaybı: {money(record.riskEvidence.plannedStopLossUsd)}</p>
+        <p>Korelasyonlu mevcut prim: {money(record.riskEvidence.correlatedPremiumUsd)} · Bilinmeyen korelasyon: {record.riskEvidence.unknownCorrelationCount} · En yüksek yönlü korelasyon: {record.riskEvidence.maxSignedCorrelation===null?'—':decimal.format(record.riskEvidence.maxSignedCorrelation)}. Komisyon hariç; stop garanti değildir.</p>
+      </div>}
       {record.scoreEvidence&&<div className="fundamental-table-wrap">
         <h4>Nihai karar: {record.scoreEvidence.total===null?'VETO':decimal.format(record.scoreEvidence.total)+'/100'}</h4>
         {record.scoreEvidence.components&&<table className="fundamental-table"><thead><tr><th>Teknik /25</th><th>Greeks /20</th><th>IV /20</th><th>Likidite /15</th><th>Piyasa /10</th><th>Kâr/risk /10</th></tr></thead><tbody><tr>{Object.values(record.scoreEvidence.components).map((value,i)=><td key={i}>{decimal.format(value)}</td>)}</tr></tbody></table>}
