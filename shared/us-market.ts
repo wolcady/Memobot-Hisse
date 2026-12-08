@@ -386,7 +386,24 @@ export interface UsOptionModel {
   active: boolean
 }
 
+export interface UsOptionDirectionEvidence {
+  version: string
+  side: 'CALL' | 'PUT'
+  candleEnd: string
+  regime: UsScanReport['results'][number]['regime']
+  volumeRatio: number
+  ema8: number
+  ema21: number
+  momentum3Percent: number
+  confirmation: 'TREND' | 'BREAKOUT'
+  strategies: UsTechnicalStrategy[]
+  invalidation: number
+  underlyingTarget: number
+  underlyingRewardRisk: number
+}
+
 export interface UsOptionRecommendation {
+  directionEvidence?: UsOptionDirectionEvidence
   id: string
   symbol: string
   exchange: UsExchange
@@ -443,6 +460,7 @@ export interface UsOptionScanProgress {
   state: 'RUNNING' | 'COMPLETE' | 'EXPIRED' | 'SUPERSEDED' | 'CANCELLED'
   total: number
   pending: string[]
+  directions?: Record<string, UsOptionDirectionEvidence>
   outcomes: { symbol: string; status: UsOptionScanOutcome; reason: string }[]
 }
 
