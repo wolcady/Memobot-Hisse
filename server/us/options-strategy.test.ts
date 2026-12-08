@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import type { UsOptionContract, UsOptionRecommendation, UsScanReport } from '../../shared/us-market.ts'
 import { directionFixture } from './option-test-fixtures.ts'
-import { observeOption, optionDirection, optionModel, selectOption } from './options-strategy.ts'
+import { observeOption, optionDirectionV1 as optionDirection, optionModel, selectOption } from './options-strategy.ts'
 
 const now = Date.parse('2025-11-24T15:32:00Z')
 const at = new Date(now).toISOString()
