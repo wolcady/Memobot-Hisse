@@ -1,15 +1,15 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import type { UsOptionContract, UsScanReport } from '../../shared/us-market.ts'
-import { directionFixture,fixtureNow,fixtureEnd } from './option-test-fixtures.ts'
+import { marketFixture,directionFixture,fixtureNow,fixtureEnd } from './option-test-fixtures.ts'
 import { optionDirection,selectOption } from './options-strategy.ts'
 import { evaluateOptionSetups } from './option-setups.ts'
 import { newOptionScan } from './option-scan.ts'
 
 const now=fixtureNow
 const at=new Date(now).toISOString()
-const report:UsScanReport={id:'options',at,publishedAt:at,marketBarEnd:fixtureEnd,policyVersion:'p1',eligible:1,
- settings:{automatic:true,feed:'iex',strategies:[],maxSymbols:24},results:[]}
+const report:UsScanReport=marketFixture({id:'options',at,publishedAt:at,marketBarEnd:fixtureEnd,policyVersion:'p1',eligible:1,
+ settings:{automatic:true,feed:'iex',strategies:[],maxSymbols:24},results:[]})
 const row=(side:'CALL'|'PUT')=>({...directionFixture('ACME',side),signals:[]})
 test('trend, momentum and breakout families produce symmetrical independent signals without stock strategies',()=>{
  for(const side of ['CALL','PUT'] as const){
