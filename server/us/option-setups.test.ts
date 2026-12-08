@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import type { UsDailyBar, UsOptionContract, UsScanReport } from '../../shared/us-market.ts'
+import type { UsOptionContract, UsScanReport } from '../../shared/us-market.ts'
 import { directionFixture,fixtureNow,fixtureEnd } from './option-test-fixtures.ts'
 import { optionDirection,selectOption } from './options-strategy.ts'
 import { evaluateOptionSetups } from './option-setups.ts'
@@ -31,7 +31,7 @@ test('trend, momentum and breakout families produce symmetrical independent sign
 
 function custom(side:'CALL'|'PUT',values:(i:number)=>{open:number;close:number;range:number;volume:number}){
  const base=row(side),sign=side==='CALL'?1:-1
- const chart:UsDailyBar[]=base.chart!.map((bar,i)=>{
+ const chart:NonNullable<UsScanReport['results'][number]['chart']>=base.chart!.map((bar,i)=>{
   const v=values(i),open=100+sign*(v.open-100),close=100+sign*(v.close-100)
   return {...bar,open,close,high:Math.max(open,close)+v.range,low:Math.min(open,close)-v.range,volume:v.volume}
  })
