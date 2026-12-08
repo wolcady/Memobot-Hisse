@@ -9,7 +9,7 @@ export function optionScanFresh(job: UsOptionScanProgress, now: number) {
     published <= now && now - end <= 18 * 60_000
 }
 
-export function newOptionScan(report: UsScanReport, top: readonly string[], now: number): UsOptionScanProgress {
+export function newOptionScan(report: UsScanReport, top: readonly string[], now: number, excluded: ReadonlyMap<string,string> = new Map()): UsOptionScanProgress {
   const symbols = [...new Set(top)]
   const at = new Date(now).toISOString()
   const job: UsOptionScanProgress = { scanId: report.id, feed:report.settings.feed, policyVersion:report.policyVersion, barEnd: report.marketBarEnd,
@@ -17,6 +17,8 @@ export function newOptionScan(report: UsScanReport, top: readonly string[], now:
     total: symbols.length, pending: [], outcomes: [] }
   const rows = new Map(report.results.map(row => [row.symbol,row]))
   for (const symbol of symbols) {
+    const reason=excluded.get(symbol)
+    if(reason){job.outcomes.push({symbol,status:'SKIPPED',reason});continue}
     const row = rows.get(symbol)
     if (!row) { job.outcomes.push({symbol,status:'SKIPPED',reason:'Tarama satırı yok.'}); continue }
     const direction = optionDirection(row,report,now)
