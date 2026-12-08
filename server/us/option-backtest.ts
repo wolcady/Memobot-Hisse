@@ -67,6 +67,20 @@ function tradeFromReplay(entry:Record,actual:Record,observations:readonly Observ
   exitReason:record.exitPlan?.reason??record.status,quantity:qty,entry:entry.entry,exit:record.exitBid,grossPnlUsd:gross/100,costUsd:(gross-net)/100,
   netPnlUsd:net/100,netReturnPercent:100*net/(executionBuy+cents(settings.feePerContractUsd*qty)),observations:observations.length}
 }
+/** Reconstruct exactly one completed admission from immutable trace. */
+export function verifiedOptionReplay(db:DatabaseSync,actual:Record,settings:UsOptionBacktestSettings,now:number){
+ const row=db.prepare('SELECT version,value,points,overflow FROM us_option_replay_entries WHERE record_id=?').get(actual.id)
+ if(!row||row.version!==traceVersion||Number(row.overflow))return null
+ const n=Number(row.points)
+ if(!Number.isSafeInteger(n)||n<1||n>maxPoints)return null
+ const rows=db.prepare('SELECT seq,value FROM us_option_replay_points WHERE record_id=? ORDER BY seq').all(actual.id)
+ if(rows.length!==n||rows.some((p,i)=>Number(p.seq)!==i+1))return null
+ try{
+  const entry=JSON.parse(String(row.value)) as Record
+  const trade=tradeFromReplay(entry,actual,rows.map(p=>JSON.parse(String(p.value))),settings,now)
+  return trade?{entry,trade}:null
+ }catch{return null}
+}
 export function optionReplayMetrics(trades:readonly UsOptionBacktestTrade[]):UsOptionBacktestMetrics{
  let gross=0,costs=0,net=0,positive=0,negative=0,wins=0,losses=0,peak=0,drawdown=0,returns=0
  for(const trade of [...trades].sort((a,b)=>a.closedAt.localeCompare(b.closedAt)||a.id.localeCompare(b.id))){

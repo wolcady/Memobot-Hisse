@@ -11,6 +11,7 @@ import { parseOptionExit } from './option-exit.ts'
 import { optionRiskSchema,parseOptionRisk,riskDay,riskReturns,optionRiskSnapshot,evaluateOptionRisk } from './option-risk.ts'
 import type { UsOptionRiskEvidence } from '../../shared/us-market.ts'
 import { fetchMonitorSource,monitorOption,sessionQuote,snapshotQuote,type MonitorSource } from './option-monitor.ts'
+import { optionLearningSchema,optionLearningView,optionLearningEvidence,recordLearningOutcome } from './option-learning.ts'
 import { optionBacktestSchema,archiveOptionEntry,archiveOptionObservation,runOptionBacktest,parseOptionBacktest } from './option-backtest.ts'
 import { optionPortfolioSchema,optionPortfolioView,makePortfolioEntry,reservePortfolioEntry,settlePortfolioExit } from './option-portfolio.ts'
 import { atm30Sample, optionIvSchema, storeOptionIv, optionIvHistory, volatilityContext, evaluateOptionVolatility } from './option-volatility.ts'
@@ -23,6 +24,7 @@ export const usOptionSchema = [
   optionRiskSchema,
   optionPortfolioSchema,
   optionBacktestSchema,
+  optionLearningSchema,
   'CREATE TABLE IF NOT EXISTS us_option_settings (id INTEGER PRIMARY KEY CHECK (id = 1), value TEXT NOT NULL)',
   'CREATE TABLE IF NOT EXISTS us_option_records (id TEXT PRIMARY KEY, watch_key TEXT NOT NULL, at TEXT NOT NULL, status TEXT NOT NULL, value TEXT NOT NULL)',
   "CREATE UNIQUE INDEX IF NOT EXISTS us_option_open_symbol ON us_option_records(watch_key) WHERE status = 'OPEN'",
@@ -83,7 +85,7 @@ export function startUsOptions(database: () => DatabaseSync) {
     return book
   }
   function view(error: string | null): UsOptionView {
-    return { settings: settings(), risk:riskBook(Date.now()), portfolio:portfolio(Date.now()), records: records(), model: optionModel(training(), new Date().toISOString()).model, error }
+    return { settings: settings(), risk:riskBook(Date.now()), portfolio:portfolio(Date.now()), learning:optionLearningView(database(),Date.now()), records: records(), model: optionModel(training(), new Date().toISOString()).model, error }
   }
   const decode = (row: { value?: unknown } | undefined) => row ? JSON.parse(String(row.value)) as Recommendation : undefined
   function current(key: string) {
@@ -204,6 +206,7 @@ export function startUsOptions(database: () => DatabaseSync) {
         directionEvidence:recommendation.directionEvidence&&eventGate?{...recommendation.directionEvidence,eventGate}:recommendation.directionEvidence}
       if(!stillAllowed())return finish({...optionWait('Otomatik tarama artık geçerli değil.'),chainAudit:final.audit})
       recommendation={...recommendation,portfolioEntry:makePortfolioEntry(recommendation)}
+      recommendation={...recommendation,learningEvidence:optionLearningEvidence(db,recommendation,admittedAt)}
       const inserted=db.prepare(
         "INSERT OR IGNORE INTO us_option_records(id, watch_key, at, status, value) SELECT ?, ?, ?, 'OPEN', ? "+
         "WHERE (SELECT count(*) FROM us_option_records WHERE status = 'OPEN') < ?",
@@ -266,7 +269,10 @@ export function startUsOptions(database: () => DatabaseSync) {
         changed=!!update.run(JSON.stringify(latest),latest.status,previous.id,JSON.stringify(previous)).changes
         if(changed){
           archiveOptionObservation(db,previous.id,{now:checkedAt,quote:quote??null,stock:stock??null})
-          if(latest.status!=='OPEN')settlePortfolioExit(db,latest)
+          if(latest.status!=='OPEN'){
+            settlePortfolioExit(db,latest)
+            recordLearningOutcome(db,latest,checkedAt)
+          }
         }
         db.exec('COMMIT')
       }catch(error){db.exec('ROLLBACK');throw error}

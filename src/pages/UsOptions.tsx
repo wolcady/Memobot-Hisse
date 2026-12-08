@@ -131,7 +131,7 @@ export function UsOptions() {
       <Link className="button secondary" to="/abd-bildirimler">Telegram</Link>
     </>} />
     <section className="panel">
-      <PanelHeading title="Otonom opsiyon taraması" description="V5-016 · ABD Top 100 + ETF havuzu · Her tamamlanmış 15 dakikalık otomatik tarama" />
+      <PanelHeading title="Otonom opsiyon taraması" description="V5-017 · ABD Top 100 + ETF havuzu · Her tamamlanmış 15 dakikalık otomatik tarama" />
       <div className="settings-body">
         <p><strong>V5 ilk sürüm: yalnızca CALL ve PUT satın alma (sanal takip).</strong></p>
         <p>Açık opsiyon satışı: Kapalı · Çok bacaklı stratejiler: Kapalı · Gerçek emir: Kapalı.</p>
@@ -193,6 +193,20 @@ export function UsOptions() {
       <div className="settings-body">
         <p>Geçmiş yalnızca tamamlanmış zincirlerden oluşur; 52 haftalık Rank/Percentile için en az 200 geçmiş gün ve 330 takvim günü kapsamı gerekir. Yeni veri yoksa eski değer kullanılmaz.</p>
         {view?.scan?.chainAudits&&<div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Dayanak / yön</th><th>ATM 30G</th><th>Örnek</th><th>IV Rank</th><th>IV Percentile</th><th>HV20 / HV60</th></tr></thead><tbody>{Object.values(view.scan.chainAudits).map(a=>{const v=a.volatilityContext;const f=(n:number|null|undefined)=>n==null?'—':decimal.format(n*100)+'%';return <tr key={a.underlying}><td>{a.underlying} / {a.side}</td><td>{f(v?.atm30)}</td><td>{v?.historyDays??'—'}</td><td>{v?.ivRank==null?'—':decimal.format(v.ivRank)}</td><td>{v?.ivPercentile==null?'—':decimal.format(v.ivPercentile)+'%'}</td><td>{f(v?.hv20)} / {f(v?.hv60)}</td></tr>})}</tbody></table></div>}
+      </div>
+    </section>
+    <section className="panel">
+      <PanelHeading title="Opsiyon öğrenme ve optimizasyon" description="Gölge mod · Maliyet sonrası sonuç · Zaman sıralı doğrulama" />
+      <div className="settings-body">
+        <p>Yalnızca eksiksiz iz kaydıyla doğrulanan kapanışlar öğrenme örneğidir. Model önerileri puanları, risk limitlerini veya emir kararını değiştirmez. V5-016 tam tarihsel giriş backtesti henüz yok.</p>
+        {view?.learning&&<>
+          <p>Doğrulanmış örnek: {view.learning.verified} · Reddedilen: {view.learning.rejected} · Eski / etiketsiz: {view.learning.legacyUnverified} · Akış başına son {view.learning.sampleLimit} örnek, 365 gün · Maliyet: {view.learning.feePerContractUsd} USD + {view.learning.slippageBps} bps / yön</p>
+          <div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Strateji / yön / akış</th><th>Grup</th><th>Örnek</th><th>Net başarı</th><th>Ort. net getiri</th><th>Wilson alt sınır</th><th>Test örneği</th><th>Brier temel / model</th><th>Durum</th></tr></thead><tbody>
+          {view.learning.cohorts.map(c=><tr key={c.features.cohortKey}><td>{c.features.strategy} / {c.features.side} / {c.features.feed} / {c.features.stockFeed}</td><td>{c.features.dteBand} · {c.features.deltaBand} · {c.features.volatility} · {c.features.regime}</td><td>{c.samples}</td><td>{decimal.format(c.netWinRate)}%</td><td>{decimal.format(c.meanNetReturnPercent)}%</td><td>{decimal.format(c.wilsonLowerPercent)}%</td><td>{c.holdout}</td><td>{c.baselineBrier===null?'—':greekDecimal.format(c.baselineBrier)} / {c.modelBrier===null?'—':greekDecimal.format(c.modelBrier)}</td><td>{{COLLECTING:'Veri birikiyor',NO_ADVANTAGE:'Üstünlük yok',REVIEW_POSITIVE:'Olumlu inceleme',REVIEW_NEGATIVE:'Olumsuz inceleme'}[c.status]}</td></tr>)}
+          </tbody></table></div>
+          {!view.learning.cohorts.length&&<p>Henüz doğrulanmış öğrenme grubu yok.</p>}
+        </>}
+        <p>En az 35 grup örneği, 15 zaman sıralı test, olumlu ortalama net getiri, %50 üzerinde Wilson alt sınırı ve Brier iyileşmesi gerekir. Bunlar bağımsız gelecekteki başarı garantisi değildir; otomatik optimizasyon kapalıdır.</p>
       </div>
     </section>
     <section className="panel">
@@ -435,6 +449,7 @@ function OptionCard({ record }: { record: UsOptionRecommendation }) {
       actions={<Badge tone="teal">{optionsLabels[record.status]}</Badge>} />
     <div className="settings-body">
       <p>{record.strategy} · {record.strategyVersion} · {record.reason}</p>
+      {record.learningEvidence&&<p>Giriş anındaki gölge model: {record.learningEvidence.cohort?record.learningEvidence.cohort.status+' · n='+record.learningEvidence.cohort.samples+' · düzeltilmiş net başarı tahmini %'+decimal.format(record.learningEvidence.cohort.estimatedWinPercent):'Karşılaştırılabilir doğrulanmış veri yok'} · Karara etkisi yok.</p>}
       {record.exitPlan&&<div className="fundamental-table-wrap">
         <h4>Dinamik çıkış planı · {record.exitPlan.mode}</h4>
         <p>İlk stop: {money(record.exitPlan.initialStop)} · Aktif stop: {money(record.exitPlan.activeStop)} · Zirve bid: {money(record.exitPlan.peakBid)} · Kapanış gerekçesi: {record.exitPlan.reason??'—'}</p>

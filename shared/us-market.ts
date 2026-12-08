@@ -745,7 +745,54 @@ export interface UsOptionMonitoring {
   alerts:string[]
   points:UsOptionMonitorPoint[]
 }
+export interface UsOptionLearningFeatures {
+  baseKey:string
+  cohortKey:string
+  strategy:UsOptionRecommendation['strategy']
+  feed:UsOptionFeed
+  stockFeed:UsStockFeed
+  side:'CALL'|'PUT'
+  dteBand:'SHORT'|'LONG'
+  deltaBand:'LOW'|'HIGH'
+  volatility:'ELEVATED'|'NOT_ELEVATED'|'UNKNOWN'
+  regime:string
+}
+export interface UsOptionLearningCohort {
+  features:UsOptionLearningFeatures
+  samples:number
+  wins:number
+  netWinRate:number
+  meanNetReturnPercent:number
+  netPnlUsd:number
+  wilsonLowerPercent:number
+  estimatedWinPercent:number
+  baselineWinPercent:number
+  holdout:number
+  baselineBrier:number|null
+  modelBrier:number|null
+  status:'COLLECTING'|'NO_ADVANTAGE'|'REVIEW_POSITIVE'|'REVIEW_NEGATIVE'
+}
+export interface UsOptionLearningEvidence {
+  version:string
+  evaluatedAt:string
+  features:UsOptionLearningFeatures
+  cohort:UsOptionLearningCohort|null
+  mode:'SHADOW'
+}
+export interface UsOptionLearningView {
+  version:string
+  mode:'SHADOW'
+  observedAt:string
+  verified:number
+  rejected:number
+  legacyUnverified:number
+  sampleLimit:number
+  feePerContractUsd:number
+  slippageBps:number
+  cohorts:UsOptionLearningCohort[]
+}
 export interface UsOptionRecommendation {
+  learningEvidence?:UsOptionLearningEvidence
   exitPlan?:UsOptionExitPlan
   monitoring?:UsOptionMonitoring
   portfolioEntry?: UsOptionPortfolioEntry
@@ -887,6 +934,7 @@ export interface UsOptionBacktestReport {
   warnings:string[]
 }
 export interface UsOptionView {
+  learning?:UsOptionLearningView
   portfolio?: UsOptionPortfolioView
   risk?: UsOptionRiskView
   eventCalendar?: UsOptionCalendarView
