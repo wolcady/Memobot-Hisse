@@ -1,6 +1,6 @@
 # MemoBot Hisse — çalışma kuralları
 
-Her görev başlamadan önce kökteki [DONANIM.md](DONANIM.md) ve [kaynak ölçüm kaydı](docs/v6/RESOURCE_BASELINE.md) okunur. V6 master planı/sicilleri eklendiğinde bunlar da okunur; bu donanım sözleşmesi eski bulut-only varsayımının yerine geçer.
+Her görev başlamadan önce kökteki [DONANIM.md](DONANIM.md) ve [kaynak ölçüm kaydı](docs/v6/RESOURCE_BASELINE.md) okunur. V6 master planı ve sicilleri zorunludur; bu donanım sözleşmesi eski bulut-only varsayımının yerine geçer.
 
 - V5 main ve çalışan laptop dokunulmaz. V6 ayrı dallarda birikir; main/üretim ancak taşıma ve açık onayla.
 - Eski laptop ölçümü ve özel eş zamanlı iki bot yük testi kullanıcı kararıyla kapsam dışıdır; V6 geliştirmesini bloke etmez. Hedef PC'de yeni yerel bileşenlerin aktivasyon öncesi kaynak ölçümü ve normal çalışma sırasında pasif izleme korunur.
@@ -8,3 +8,6 @@ Her görev başlamadan önce kökteki [DONANIM.md](DONANIM.md) ve [kaynak ölç�
 - 09.12.2026 nihai hedef: i7-14700F, 32 GB DDR5, RTX 3060 Ti, 223 GB sistem SSD + 464 GB aktif SATA SSD + 1,8 TB arşiv HDD + 931 GB harici soğuk yedek. Önceki i5 hedefi geçersiz; yeni kullanıcı onayı olmadan mevcut 4 işçi ve diğer kaynak bütçeleri artırılmaz. RAM/CPU/GPU/SSD bütçeleri, Python 3.12, sıfır ücret, canlı öncelik, ayrı süreçler/portlar ve güvenlik sözleşmesi bağlayıcıdır.
 - Ham runtime verileri, anahtarlar, özel hesap veya işlem bilgileri repo/CI loglarına yazılmaz. Public görünürlük ve canlı emir izni ayrı onay ister.
 - Faz sonu devir paketine DONANIM.md referansı ve açık kaynak ölçüm/performans blokları eklenir.
+
+## V6 merkezi proje hafızası
+Her görevden önce docs/v6/MASTER_PLAN.md, PLAN_SCOPE.json, PHASE_REGISTER.json, TASK_REGISTER.json, CROSS_PHASE_REGISTER.json, RISK_REGISTER.json, DECISION_LOG.json, CHECKPOINT.json, önceki CLOSE/HANDOFF ve ilgili siciller okunur. Gerçek SHA/main/CI yeniden doğrulanır. Issue #10 takip aynası; sicil otoritedir. Kapsam değişikliği kaydedilir. CI fail ise ilerleme yok. Faz kapanışı ve devir kanıtı repoya kaydedilir.

@@ -7,25 +7,28 @@
       "id": "V6-GOV-001",
       "phase_id": "V6-GOV",
       "title": "Kalıcı ID ve JSON şemaları",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 19,
-      "evidence": [],
+      "evidence": [
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48180302462",
+        "CI log: V6 register validation PASS, example and checkpoint dry-run, four negative checks; npm test and build passed."
+      ],
       "acceptance": "Kalıcı ID, şema ve sicil doğrulaması; çapraz faz örnek kayıt ve devir dry-run; CI kanıtı.",
-      "commit_sha": null,
-      "ci_run_id": null,
-      "resource_status": "UNKNOWN"
+      "commit_sha": "a3f199c0bc1a5a27ca9dd23f360b60f834b9a460",
+      "ci_run_id": 48180302462,
+      "resource_status": "NOT_APPLICABLE"
     },
     {
       "id": "V6-GOV-002",
       "phase_id": "V6-GOV",
       "title": "Tek doğruluk kaynağı ve issue eşlemesi",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 19,
       "evidence": [],
-      "acceptance": null,
+      "acceptance": "24 faz ve 146 görev ayrıntılı plan kapsamı; faz kabul kapıları ve repo referansları; gerçek GitHub Issue eşlemesi; V1.1 zorunlu okuma sözleşmesi ve referans doğrulama CI.",
       "commit_sha": null,
       "ci_run_id": null,
-      "resource_status": "UNKNOWN"
+      "resource_status": "NOT_APPLICABLE"
     },
     {
       "id": "V6-GOV-003",

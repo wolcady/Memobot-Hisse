@@ -56,7 +56,7 @@ for label, mutate in (
     ("duplicate", lambda r: r["task"]["records"].append(copy.deepcopy(r["task"]["records"][0]))),
     ("dangling", lambda r: r["task"]["records"][0].update(phase_id="V6-AUD", id="V6-GOV-999")),
     ("bad id", lambda r: r["task"]["records"][0].update(id="invalid")),
-    ("unproven DONE", lambda r: r["task"]["records"][0].update(status="DONE")),
+    ("unproven DONE", lambda r: r["task"]["records"][1].update(status="DONE", evidence=[])),
 ):
     bad = copy.deepcopy(registers)
     mutate(bad)
@@ -67,3 +67,40 @@ for label, mutate in (
     else:
         raise AssertionError("negative check accepted: " + label)
 print("V6 register validation PASS: 24 phases, 146 tasks, 56 repo candidates, 100 experiments; example and checkpoint dry-run; four negative checks.")
+
+# GOV-002: immutable plan scope and issue mapping (no GitHub API in CI).
+plan = load(ROOT / "PLAN_SCOPE.json")
+plan_schema = load(ROOT / "schemas/plan-scope.schema.json")
+Draft202012Validator.check_schema(plan_schema)
+def verify_plan(value):
+    Draft202012Validator(plan_schema).validate(value)
+    expected_phases = {p["id"]: p for p in registers["phase"]["records"]}
+    expected_tasks = {t["id"]: t for t in registers["task"]["records"]}
+    require(len({p["id"] for p in value["phases"]}) == 24, "duplicate plan phase")
+    require(len({t["id"] for t in value["tasks"]}) == 146, "duplicate plan task")
+    require({p["id"] for p in value["phases"]} == set(expected_phases), "phase scope coverage")
+    require({t["id"] for t in value["tasks"]} == set(expected_tasks), "task scope coverage")
+    require(value["issue_url"].endswith("/" + str(value["issue_number"])), "issue URL mismatch")
+    for p in value["phases"]:
+        require(p["plan_page"] == expected_phases[p["id"]]["plan_page"], "phase page mismatch")
+        require(all(r in ids for r in p["repo_ids"]), "repo reference")
+    for t in value["tasks"]:
+        original = expected_tasks[t["id"]]
+        require(t["phase_id"] == original["phase_id"] and t["plan_page"] == original["plan_page"], "scope phase/page mismatch")
+        require(t["issue_number"] == value["issue_number"], "task issue mismatch")
+        require(t["id"] in (ROOT / "MASTER_PLAN.md").read_text(encoding="utf-8"), "master plan task missing")
+verify_plan(plan)
+for mutate in (
+    lambda p: p["tasks"][1].update(issue_number=999),
+    lambda p: p["tasks"][1].update(scope=""),
+    lambda p: p["phases"][0]["repo_ids"].append("V6-R99"),
+):
+    bad = copy.deepcopy(plan)
+    mutate(bad)
+    try:
+        verify_plan(bad)
+    except (ValueError, __import__("jsonschema").ValidationError):
+        pass
+    else:
+        raise AssertionError("invalid plan accepted")
+print("V6 GOV-002 PASS: 24 phase gates, 146 detailed task scopes, repo references, issue mapping; three negative checks.")

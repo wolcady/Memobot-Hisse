@@ -2,14 +2,14 @@
   "schema_version": "1.0.0",
   "plan_version": "1.1",
   "phase_id": "V6-GOV",
-  "task_id": "V6-GOV-001",
+  "task_id": "V6-GOV-002",
   "branch": "v6-foundation",
   "base_sha": "9fe31b4af2c9c0c902b7edc035cf1832442ca05b",
   "main_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
-  "head_sha": null,
-  "ci_run_id": null,
+  "head_sha": "a3f199c0bc1a5a27ca9dd23f360b60f834b9a460",
+  "ci_run_id": 48180302462,
   "status": "CI_PENDING",
   "deployed_sha": null,
-  "resource_status": "UNKNOWN",
-  "note": "Head/CI bu commit içinde kendine referans veremez; doğrulama sonrası kaydedilir."
+  "resource_status": "NOT_APPLICABLE",
+  "note": "HEAD/CI son doğrulanmış GOV-001 commit'ine aittir. GOV-002 için bir sonraki görev başlangıcında gerçek yeni HEAD ve CI doğrulanır."
 }
