@@ -1,7 +1,6 @@
 import { createHash } from 'node:crypto'
-import { usDecisionSignals } from '../../shared/us-market.ts'
 import type {
-  UsOptionContract, UsOptionDecision, UsOptionFeed, UsOptionModel, UsOptionRecommendation, UsOptionSettings, UsScanReport, UsTechnicalSignal,
+  UsOptionContract, UsOptionDecision, UsOptionDirectionEvidence, UsOptionFeed, UsOptionModel, UsOptionRecommendation, UsOptionSettings, UsScanReport, UsTechnicalSignal,
 } from '../../shared/us-market.ts'
 
 const dayMs = 86_400_000
@@ -11,7 +10,8 @@ type Side = UsOptionContract['side']
 type Record = UsOptionRecommendation
 type Quote = { at: string; bid: number; ask: number }
 type ScanRow = UsScanReport['results'][number]
-type Direction = { side: Side; signal: UsTechnicalSignal; price: number; invalidation: number }
+type Direction = { side: Side; signal: UsTechnicalSignal; price: number; invalidation: number; evidence: UsOptionDirectionEvidence }
+export const optionDirectionVersion = 'option-direction-v1'
 
 export class UsOptionInputError extends Error {}
 
@@ -39,37 +39,85 @@ export function parseUsOptionSettings(input: unknown): UsOptionSettings {
 
 export const optionWait = (reason: string): UsOptionDecision => ({ action: 'BEKLE', reason, recommendation: null })
 
+/** Independent directional gate. A stock exit alone is never a bearish setup. */
 export function optionDirection(row: ScanRow | undefined, scan: UsScanReport | undefined, now: number):
   { choice: Direction; reason?: never } | { choice?: never; reason: string } {
   const stamp = Date.parse(row?.barEnd ?? '')
+  const published = Date.parse(scan?.publishedAt ?? scan?.at ?? '')
   const chart = row?.chart
-  if (!row || !scan || !chart?.length || row.reason || row.barEnd !== scan.marketBarEnd ||
-    !Number.isFinite(stamp) || now - stamp > 18 * 60_000 || now < stamp || marketDate.format(stamp) !== marketDate.format(now)) {
-    return { reason: 'Güncel ve doğrulanmış dayanak kapanışı yok.' }
+  if (!row || !scan || !chart || chart.length < 22 || row.reason || row.barEnd !== scan.marketBarEnd ||
+    !Number.isFinite(stamp) || !Number.isFinite(published) || published < stamp || published > now ||
+    now - stamp > 18 * 60_000 || now < stamp || marketDate.format(stamp) !== marketDate.format(now)) {
+    return { reason: 'Güncel ve doğrulanmış en az 22 dayanak mumu yok.' }
   }
   if (row.regime === 'VERİ_EKSİK') return { reason: 'Dayanak piyasa rejimi doğrulanamadı.' }
-  if (row.decision?.direction === 'BEKLE') return { reason: row.decision.reason }
-  const active = usDecisionSignals(row).filter(value => value.direction !== 'BEKLE')
-  if (!active.length || new Set(active.map(value => value.direction)).size !== 1) {
-    return { reason: 'Dayanakta yön teyidi eksik veya stratejiler çelişkili.' }
+  const bars = chart.slice(-60)
+  if (bars.some((bar,i) => ![bar.open,bar.high,bar.low,bar.close,bar.volume].every(Number.isFinite) ||
+    bar.low <= 0 || bar.high < Math.max(bar.open,bar.close) || bar.low > Math.min(bar.open,bar.close) ||
+    bar.volume < 0 || !Number.isFinite(Date.parse(bar.at)) || !Number.isFinite(Date.parse(bar.end)) ||
+    Date.parse(bar.end) - Date.parse(bar.at) !== 900_000 || Date.parse(bar.end)>stamp ||
+    (i>0 && Date.parse(bar.at)<Date.parse(bars[i-1].end)))) {
+    return { reason: 'Dayanak OHLCV veya mum sırası geçersiz.' }
   }
-  const signal = [...active].sort((a, b) => (b.score ?? -1) - (a.score ?? -1))[0]
-  const side = signal.direction === 'AL' ? 'CALL' : 'PUT'
-  if (side === 'CALL' && row.regime === 'RİSKLİ') return { reason: 'Piyasa rejimi yeni CALL önerisini veto ediyor.' }
-  const latest = chart.at(-1)
-  if (!latest || Date.parse(latest.end) !== stamp) return { reason: 'Dayanak grafiği son doğrulanmış kapanışla eşleşmiyor.' }
-  const price = latest.close
-  const invalidation = signal.stop ?? (side === 'CALL' ? row.support : row.resistance)
-  if (!Number.isFinite(price) || !(price > 0) || invalidation === null || !Number.isFinite(invalidation) ||
-    !(side === 'CALL' ? invalidation > 0 && invalidation < price : invalidation > price)) {
-    return { reason: 'Dayanakta geçerli bir bozulma seviyesi bulunamadı.' }
+  const latest=bars.at(-1)!
+  if (Date.parse(latest.end)!==stamp) return {reason:'Dayanak grafiği son doğrulanmış kapanışla eşleşmiyor.'}
+  const active=row.signals.filter(signal=>signal.available===true &&
+    (!signal.applicability || signal.applicability==='APPLICABLE') &&
+    signal.direction!=='BEKLE' && signal.candleClosedAt===row.barEnd &&
+    scan.settings.strategies.includes(signal.strategy))
+  if(!active.length)return {reason:'Opsiyona uygun güncel teknik tetik yok.'}
+  if(new Set(active.map(signal=>signal.direction)).size!==1)return {reason:'AL ve SAT tetikleri çelişiyor.'}
+  const side:Side=active[0].direction==='AL'?'CALL':'PUT'
+  const sign=side==='CALL'?1:-1
+  if((side==='CALL'&&row.regime==='RİSKLİ')||(side==='PUT'&&row.regime==='ALIM_LEHİNE')){
+    return {reason:'Piyasa rejimi opsiyon yönüne karşı; yeni öneri veto edildi.'}
   }
-  return { choice: { side, signal, price, invalidation } }
+  const prior=bars.slice(-21,-1)
+  if(prior.some(bar=>bar.volume<=0))return {reason:'Önceki 20 mum hacmi doğrulanamadı.'}
+  const volumeRatio=latest.volume/(prior.reduce((sum,bar)=>sum+bar.volume,0)/20)
+  if(!Number.isFinite(volumeRatio)||volumeRatio<1)return {reason:'Dayanak hacim teyidi yetersiz.'}
+  const price=latest.close
+  const closes=bars.map(bar=>bar.close)
+  const ema=(period:number)=>{
+    let value=closes.slice(0,period).reduce((sum,close)=>sum+close,0)/period
+    for(const close of closes.slice(period))value+=(close-value)*2/(period+1)
+    return value
+  }
+  const ema8=ema(8),ema21=ema(21)
+  const momentum3Percent=(price/closes[closes.length-4]-1)*100
+  const previous5=bars.slice(-6,-1)
+  const breakout=side==='CALL'?price>Math.max(...previous5.map(bar=>bar.high)):price<Math.min(...previous5.map(bar=>bar.low))
+  const trend=sign*(price-ema8)>0&&sign*(ema8-ema21)>0
+  if(sign*(price-latest.open)<=0||sign*momentum3Percent<=0||(!trend&&!breakout)){
+    return {reason:'Bağımsız yön teyidi yok: kapanış, momentum ve trend/kırılım aynı yönde olmalı.'}
+  }
+  // No invented target: use recorded strategy levels or observed 20-bar barriers.
+  // A bearish exit's long stop is ignored if it lies below the underlying.
+  const valid=(value:number|null|undefined,direction:number):value is number=>
+    typeof value==='number'&&Number.isFinite(value)&&value>0&&direction*(value-price)>=0.01-1e-8
+  const structuralStop=side==='CALL'?row.support:row.resistance
+  const structuralTarget=side==='CALL'?row.resistance:row.support
+  const plans=active.flatMap(signal=>{
+    const stop=[signal.stop,structuralStop].find(value=>valid(value,-sign))
+    const targets=[signal.target,structuralTarget].filter(value=>valid(value,sign))
+    if(stop===undefined||!targets.length)return []
+    const target=side==='CALL'?Math.min(...targets):Math.max(...targets)
+    const rewardRisk=Math.abs(target-price)/Math.abs(stop-price)
+    return Number.isFinite(rewardRisk)&&rewardRisk>=1.5?[{signal,stop,target,rewardRisk}]:[]
+  }).sort((a,b)=>b.rewardRisk-a.rewardRisk||(b.signal.score??-1)-(a.signal.score??-1)||a.signal.strategy.localeCompare(b.signal.strategy))
+  const selected=plans[0]
+  if(!selected)return {reason:'Dayanak yönü için geçerli stop, gözlenen hedef ve en az 1,5 kâr/risk oranı yok.'}
+  const evidence:UsOptionDirectionEvidence={version:optionDirectionVersion,side,candleEnd:row.barEnd!,regime:row.regime,
+    volumeRatio,ema8,ema21,momentum3Percent,confirmation:trend?'TREND':'BREAKOUT',
+    strategies:[...new Set(active.map(signal=>signal.strategy))],invalidation:selected.stop,
+    underlyingTarget:selected.target,underlyingRewardRisk:selected.rewardRisk}
+  return {choice:{side,signal:{...selected.signal,reason:'Bağımsız '+side+' yönü: '+(trend?'trend':'kırılım')+', kapanış, momentum ve hacim teyidi.'},
+    price,invalidation:selected.stop,evidence}}
 }
 
 type Cohort = { feed: UsOptionFeed; side: Side; version: string; days: number; delta: number; stop: number; target: number }
 function cohort(record: Record): Cohort {
-  return { feed: record.optionFeed, side: record.contract.side, version: record.strategyVersion,
+  return { feed: record.optionFeed, side: record.contract.side, version: (record.directionEvidence?.version ?? 'legacy') + '/' + record.strategyVersion,
     days: record.days, delta: Math.abs(record.contract.delta ?? 0), stop: record.settings.stopPercent, target: record.settings.targetPercent }
 }
 const sameBase = (left: Cohort, right: Cohort) => left.feed === right.feed && left.side === right.side && left.stop === right.stop && left.target === right.target
@@ -138,7 +186,7 @@ export function selectOption(contracts: readonly UsOptionContract[], row: ScanRo
     const stop = Number((ask * (1 - settings.stopPercent / 100)).toFixed(4))
     const target = Number((ask * (1 + settings.targetPercent / 100)).toFixed(4))
     if (spread > settings.maxSpreadPercent || !(stop > 0 && stop < bid && target > ask)) return []
-    const statistics = fitted.predict({ feed: settings.feed, side: contract.side, days, version: direction.signal.version,
+    const statistics = fitted.predict({ feed: settings.feed, side: contract.side, days, version: direction.evidence.version + '/' + direction.signal.version,
       delta: Math.abs(delta), stop: settings.stopPercent, target: settings.targetPercent })
     const adjustment = fitted.model.active && statistics.sample >= 8 ? (statistics.model - statistics.baseline) * 0.4 : 0
     const quality = -(spread / 100) - Math.abs(Math.abs(delta) - 0.5) * 0.7 + adjustment
@@ -149,7 +197,7 @@ export function selectOption(contracts: readonly UsOptionContract[], row: ScanRo
   return {
     id: 'uso-' + createHash('sha256').update([row.symbol, row.barEnd, direction.side, settings.feed].join('|')).digest('hex').slice(0, 32),
     symbol: row.symbol, exchange: row.exchange, scanId: scan.id, strategy: direction.signal.strategy,
-    strategyVersion: direction.signal.version, at: pickedAt, signalAt: row.barEnd, stockFeed: scan.settings.feed,
+    strategyVersion: direction.signal.version, directionEvidence:direction.evidence, at: pickedAt, signalAt: row.barEnd, stockFeed: scan.settings.feed,
     optionFeed: settings.feed, contract: top.contract, days: top.days, underlyingPrice: direction.price, invalidation: direction.invalidation,
     support: row.support, resistance: row.resistance, high52: null, low52: null, entry: top.entry, stop: top.stop, target: top.target,
     spreadPercent: top.spread, reason: direction.signal.reason, model: fitted.model, cohortSample: top.statistics.sample,
