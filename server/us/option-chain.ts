@@ -1,9 +1,10 @@
 import type { UsOptionChainAudit, UsOptionChainFetchEvidence, UsOptionContract, UsOptionFeed, UsOptionSettings } from '../../shared/us-market.ts'
 
 import { evaluateOptionGreeks } from './option-greeks.ts'
+import { parseOptionIv } from './option-volatility.ts'
 import type { UsOptionGreeksEvidence } from '../../shared/us-market.ts'
 
-export const optionChainVersion='option-chain-v2'
+export const optionChainVersion='option-chain-v3'
 export const maxChainPages=9
 const dayMs=86400000
 const ny=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York',dateStyle:'short'})
@@ -121,6 +122,7 @@ export function auditOptionChain(input:{underlying:string;side:'CALL'|'PUT';feed
    return reject(greeks.reason)
   }
   greekCoverage.passed++
+  if(parseOptionIv(c.impliedVolatility)===null)return reject('IV_MISSING_OR_INVALID')
   greekProfiles.set(c.symbol,greeks.evidence)
   return true
  })

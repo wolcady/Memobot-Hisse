@@ -355,7 +355,39 @@ export interface UsOptionChainFetchEvidence {
   conflicts: number
   complete: boolean
 }
+export interface UsOptionIvSeries {
+  version: string
+  symbol: string
+  side: 'CALL' | 'PUT'
+  feed: UsOptionFeed
+  stockFeed: UsStockFeed
+  day: string
+  observedAt: string
+  iv30: number
+  expirations: string[]
+}
+export interface UsOptionVolatilityContext {
+  version: string
+  atm30: number | null
+  historyDays: number
+  historySpanDays: number
+  historyStatus: 'READY' | 'INSUFFICIENT' | 'FLAT' | 'NO_CURRENT'
+  ivRank: number | null
+  ivPercentile: number | null
+  hv20: number | null
+  hv60: number | null
+}
+export interface UsOptionVolatilityEvidence {
+  version: string
+  contractIv: number
+  context: UsOptionVolatilityContext
+  ivHv20: number | null
+  crushRisk: 'ELEVATED' | 'NOT_ELEVATED' | 'UNKNOWN'
+  stress: { relativeDropPercent:number; shockedIv:number; dropVolPoints:number }[]
+  selectionPenalty: number
+}
 export interface UsOptionChainAudit {
+  volatilityContext?: UsOptionVolatilityContext
   version: string
   observedAt: string
   underlying: string
@@ -412,6 +444,7 @@ export interface UsOptionGreeksEvidence {
   selectionPenalty: number
 }
 export interface UsOptionContract {
+  impliedVolatility?: number | null
   greeks?: UsOptionGreeksSnapshot
   symbol: string
   side: 'CALL' | 'PUT'
@@ -517,6 +550,7 @@ export interface UsOptionDirectionEvidence {
 }
 
 export interface UsOptionRecommendation {
+  volatilityEvidence?: UsOptionVolatilityEvidence
   greeksEvidence?: UsOptionGreeksEvidence
   chainAudit?: UsOptionChainAudit
   directionEvidence?: UsOptionDirectionEvidence

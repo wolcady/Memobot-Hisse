@@ -5,11 +5,13 @@ import type {
 } from '../../shared/us-market.ts'
 import type { alpacaPaperClient } from './alpaca.ts'
 import { auditOptionChain } from './option-chain.ts'
+import { atm30Sample, optionIvSchema, storeOptionIv, optionIvHistory, volatilityContext, evaluateOptionVolatility } from './option-volatility.ts'
 import {
   observeOption, optionDay, optionDirection, optionModel, optionWait, parseUsOptionSettings, selectOption, UsOptionInputError,
 } from './options-strategy.ts'
 
 export const usOptionSchema = [
+  optionIvSchema,
   'CREATE TABLE IF NOT EXISTS us_option_settings (id INTEGER PRIMARY KEY CHECK (id = 1), value TEXT NOT NULL)',
   'CREATE TABLE IF NOT EXISTS us_option_records (id TEXT PRIMARY KEY, watch_key TEXT NOT NULL, at TEXT NOT NULL, status TEXT NOT NULL, value TEXT NOT NULL)',
   "CREATE UNIQUE INDEX IF NOT EXISTS us_option_open_symbol ON us_option_records(watch_key) WHERE status = 'OPEN'",
@@ -96,13 +98,21 @@ export function startUsOptions(database: () => DatabaseSync) {
       contracts:chain.contracts,fetchEvidence:chain.fetchEvidence,truncated:chain.truncated,settings:config,signalAt:row.barEnd!,now,underlyingPrice:choice.price})
     const initial=auditAt(Date.now())
     if(!initial.audit.fetch.complete)return {...optionWait('Opsiyon zinciri eksik veya veri bütünlüğü doğrulanamadı.'),chainAudit:initial.audit}
+    const sample=atm30Sample({symbol:asset.symbol,side:choice.side,feed:config.feed,stockFeed:scan.settings.feed,spot:choice.price,now:Date.now(),signalAt:row.barEnd!,contracts:chain.contracts})
+    if(sample)storeOptionIv(database(),sample)
+    const ivHistory=sample?optionIvHistory(database(),sample):[]
+    initial.audit.volatilityContext=volatilityContext(sample,ivHistory,null,Date.now())
     if(!initial.contracts.length)return {...optionWait('Vade, yön, kullanım fiyatı, Greeks, kotasyon ve spread kapılarından geçen sözleşme yok.'),chainAudit:initial.audit}
     const annual = await provider.history(asset.symbol,asset.exchange,scan.settings.feed,Date.now()).catch(()=>null)
     const created=Date.now()
     const final=auditAt(created)
+    const currentSample=atm30Sample({symbol:asset.symbol,side:choice.side,feed:config.feed,stockFeed:scan.settings.feed,spot:choice.price,now:created,signalAt:row.barEnd!,contracts:chain.contracts})
+    const volatility=volatilityContext(currentSample,ivHistory,annual?.symbol===asset.symbol&&annual.feed===scan.settings.feed?annual:null,created)
+    final.audit.volatilityContext=volatility
+    const volatilityProfiles=new Map(final.contracts.flatMap(contract=>{const profile=evaluateOptionVolatility(contract,volatility);return profile?[[contract.symbol,profile] as const]:[]}))
     if(created>=Date.parse(session.core_end)||!optionDirection(row,scan,created).choice||!stillAllowed())
       return {...optionWait('Öneri hazırlanırken seans, dayanak veya olay riski geçerliliği değişti.'),chainAudit:final.audit}
-    let recommendation=selectOption(final.contracts,row,choice,scan,config,training(),created,final.greekProfiles)
+    let recommendation=selectOption(final.contracts,row,choice,scan,config,training(),created,final.greekProfiles,volatilityProfiles)
     if(!recommendation)return {...optionWait('Sözleşme son tazelik kontrolünden geçemedi.'),chainAudit:final.audit}
     recommendation={...recommendation,chainAudit:final.audit,high52:annual?.high52??null,low52:annual?.low52??null,
       directionEvidence:recommendation.directionEvidence&&eventGate?{...recommendation.directionEvidence,eventGate}:recommendation.directionEvidence}

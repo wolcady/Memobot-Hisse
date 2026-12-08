@@ -6,6 +6,7 @@ import type {
 import type { ConnectionEnvironment } from '../connections/store.ts'
 import { collectOptionChain, optionIdentity } from './option-chain.ts'
 import { parseOptionGreeks } from './option-greeks.ts'
+import { parseOptionIv } from './option-volatility.ts'
 
 const paperOrigin = 'https://paper-api.alpaca.markets'
 const dataOrigin = 'https://data.alpaca.markets'
@@ -17,6 +18,7 @@ const dayMs = 86_400_000
 export interface AlpacaBar { t: string; o: number; h: number; l: number; c: number; v: number }
 export interface UsSession { date: string; core_start: string; core_end: string }
 interface OptionSnapshot {
+  impliedVolatility?: number
   latestQuote?: { bp?: number; ap?: number; t?: string }
   greeks?: { delta?: number; gamma?:number; theta?:number; vega?:number; rho?:number }
 }
@@ -42,7 +44,7 @@ function optionContract(symbol: string, snapshot: OptionSnapshot, now: number): 
   return {
     symbol, side, expiration, strike, bid: quoted ? bid : null,
     ask: quoted ? ask : null, quoteAt: quoted ? new Date(at).toISOString() : null,
-    delta: typeof delta === 'number' && Number.isFinite(delta) && Math.abs(delta) <= 1 ? delta : null, greeks,
+    delta: typeof delta === 'number' && Number.isFinite(delta) && Math.abs(delta) <= 1 ? delta : null, greeks, impliedVolatility:parseOptionIv(snapshot?.impliedVolatility),
   }
 }
 

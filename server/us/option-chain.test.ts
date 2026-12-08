@@ -5,7 +5,7 @@ import { collectOptionChain,optionIdentity,auditOptionChain,maxChainPages } from
 import { parseOptionGreeks } from './option-greeks.ts'
 const now=Date.parse('2025-11-24T15:32:00Z'),signalAt='2025-11-24T15:30:00Z'
 const symbol='ACME251219C00100000'
-const contract:UsOptionContract={symbol,side:'CALL',expiration:'2025-12-19',strike:100,bid:2,ask:2.1,delta:0.48,quoteAt:'2025-11-24T15:31:59Z',greeks:parseOptionGreeks({delta:0.48,gamma:0.04,theta:-0.05,vega:0.1,rho:0.03},now)}
+const contract:UsOptionContract={symbol,side:'CALL',expiration:'2025-12-19',strike:100,bid:2,ask:2.1,delta:0.48,impliedVolatility:0.3,quoteAt:'2025-11-24T15:31:59Z',greeks:parseOptionGreeks({delta:0.48,gamma:0.04,theta:-0.05,vega:0.1,rho:0.03},now)}
 const decode=(symbol:string,value:unknown)=>({...value as UsOptionContract,symbol})
 const scope={from:'2025-12-08',through:'2026-01-08',side:'CALL' as const,low:83,high:117}
 const page=(rows:UsOptionContract[],next_page_token?:string)=>({snapshots:Object.fromEntries(rows.map(row=>[row.symbol,row])),next_page_token})

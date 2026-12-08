@@ -8,7 +8,7 @@ import { directionFixture,marketFixture,fixtureNow,fixtureEnd } from './option-t
 import { optionDirection,selectOption } from './options-strategy.ts'
 const now=fixtureNow,at=new Date(now).toISOString()
 const raw={delta:0.48,gamma:0.04,theta:-0.05,vega:0.1,rho:0.03}
-const call:UsOptionContract={symbol:'ACME251219C00100000',side:'CALL',expiration:'2025-12-19',strike:100,bid:2,ask:2.1,delta:0.48,quoteAt:'2025-11-24T15:31:59Z',greeks:parseOptionGreeks(raw,now)}
+const call:UsOptionContract={symbol:'ACME251219C00100000',side:'CALL',expiration:'2025-12-19',strike:100,bid:2,ask:2.1,delta:0.48,impliedVolatility:0.3,quoteAt:'2025-11-24T15:31:59Z',greeks:parseOptionGreeks(raw,now)}
 const put:UsOptionContract={...call,symbol:'ACME251219P00100000',side:'PUT',delta:-0.48,greeks:parseOptionGreeks({...raw,delta:-0.48,rho:-0.03},now)}
 test('all five provider Greeks are retained, missing is null and calculation time is unknown',()=>{
  const result=parseOptionGreeks(raw,now)
