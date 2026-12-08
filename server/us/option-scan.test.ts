@@ -3,15 +3,15 @@ import test from 'node:test'
 import { DatabaseSync } from 'node:sqlite'
 import type { UsAsset, UsOptionContract, UsScanReport } from '../../shared/us-market.ts'
 import { newOptionScan, recordOptionScan, endOptionScan, optionScanFresh, optionScanBatchSize, shouldEnqueueOptionScan } from './option-scan.ts'
-import { directionFixture } from './option-test-fixtures.ts'
+import { marketFixture,directionFixture } from './option-test-fixtures.ts'
 import { startUsOptions, usOptionSchema } from './options-ledger.ts'
 
 const now=Date.parse('2025-11-24T15:32:00Z')
 const at=new Date(now).toISOString(), barEnd='2025-11-24T15:30:00Z'
 const symbols=Array.from({length:100},(_,i)=>'STOCK'+i)
 const row=(symbol:string)=>directionFixture(symbol)
-const report:UsScanReport={id:'scan',at,publishedAt:at,marketBarEnd:barEnd,policyVersion:'p1',eligible:100,
-  settings:{automatic:true,feed:'iex',strategies:['EMA_V2'],maxSymbols:24},results:symbols.map(row)}
+const report:UsScanReport=marketFixture({id:'scan',at,publishedAt:at,marketBarEnd:barEnd,policyVersion:'p1',eligible:100,
+  settings:{automatic:true,feed:'iex',strategies:['EMA_V2'],maxSymbols:24},results:symbols.map(row)})
 
 test('autonomous options enqueue all 100 eligible directions, not just the first three',()=>{
   const job=newOptionScan(report,symbols,now)
