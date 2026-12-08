@@ -599,12 +599,13 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
       client: provider, worker, settings, candidates:scanCandidates, policyVersion: policy.version, fundamentalScores: eligible,
       fundamentalsSic: new Map(candidates.map(asset => [asset.symbol, fundamentals.get(asset.symbol)?.sic])),
       eligible: eligible.size, now, signal: abort.signal, historyCache: technicalHistoryCache, metrics,
+      optionSymbols: optionEnabled ? optionSymbols : undefined,
     }).then(({ report, tape, sessions }) => {
       metrics.deepMs = Math.round(performance.now() - deepStarted)
       metrics.totalMs = Math.round(performance.now() - started)
       report.performance = metrics
       const optionResults=report.results
-      report.results=report.results.filter(row=>stockSymbols.has(row.symbol))
+      report.results=report.results.filter(row=>stockSymbols.has(row.symbol)).map(row=>row.signals.some(signal=>signal.direction!=='BEKLE')?row:{...row,chart:undefined})
       abort.signal.throwIfAborted()
       const sql = database()
       sql.exec('BEGIN IMMEDIATE')
