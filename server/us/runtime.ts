@@ -24,6 +24,7 @@ import { researchAvailable, runFundamentalResearch, UsResearchError } from './fu
 import type { ResearchCredentials } from './fundamental-research.ts'
 import { startUsOptions, usOptionSchema } from './options-ledger.ts'
 import { UsOptionInputError } from './options-strategy.ts'
+import { parseOptionUniverse, freshOptionUniverse, optionUniverseView, optionUnderlying, optionScanAsset, optionEtfs, type OptionUniverseSnapshot } from './option-universe.ts'
 import { newOptionScan, endOptionScan, recordOptionScan, optionScanFresh, optionScanBatchSize, shouldEnqueueOptionScan } from './option-scan.ts'
 import { paperOrderSchema, startPaperOrders } from './paper-orders.ts'
 import { parseUsPaperLimits, usPaperPreflight, UsPaperRiskInputError } from './paper-risk.ts'
@@ -112,6 +113,9 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
   let optionsTask: Promise<void> | undefined
   let nextOptionCheck = 0
   let optionError: string | null = null
+  let optionUniverseTask: Promise<void> | undefined
+  let optionUniverseError: string | null = null
+  let nextOptionUniverseAttempt = 0
   const noticeController = new AbortController()
   let noticeTask: Promise<void> | undefined
   const paperOwner = randomUUID()
@@ -432,16 +436,43 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     noticeTask = notices.send(payload => broker().history(payload.symbol, payload.exchange, payload.feed, Date.parse(payload.at)),
       noticeController.signal).catch(() => {}).finally(() => { noticeTask = undefined })
   }
+  function optionUniverse() { return read<OptionUniverseSnapshot>('option-universe/v1') }
+  function refreshOptionUniverse() {
+    const now=Date.now()
+    if (closing || optionUniverseTask || now<nextOptionUniverseAttempt || !credentials() || (file!==':memory:'&&!existsSync(file))) return
+    const previous=optionUniverse()
+    if (freshOptionUniverse(previous,now) && previous && marketDate.format(Date.parse(previous.observedAt))===marketDate.format(now)) return
+    nextOptionUniverseAttempt=now+15*60_000
+    optionUniverseTask=broker().optionUniverseAssets().then(input=>{
+      const snapshot=parseOptionUniverse(input,Date.now())
+      if(!closing){save('option-universe/v1',snapshot);optionUniverseError=null}
+    }).catch(error=>{optionUniverseError=error instanceof AlpacaRequestError?error.message:'Opsiyon varlık kataloğu doğrulanamadı.'})
+      .finally(()=>{optionUniverseTask=undefined})
+  }
+  function optionCatalogView() {
+    const ranking=read<UniverseSnapshot>('universe-ranking/latest/'+scanSettings().feed)
+    return optionUniverseView(optionUniverse(),ranking?.top??[],Date.now(),optionUniverseError)
+  }
+  function selectedOptionAsset(value:unknown) {
+    const row=typeof value==='string'?optionUnderlying(optionUniverse(),value,Date.now()):undefined
+    if(!row) throw new MarketInputError('Opsiyona uygunluğu doğrulanmış güncel dayanak seç.')
+    if(row.kind==='ETF')return optionScanAsset(row)
+    return selectedAsset(row.symbol)
+  }
   function optionScan() { return read<UsOptionScanProgress>('option-scan/latest') }
   function saveOptionScan(job: UsOptionScanProgress) {
     save('option-scan/latest',job)
   }
-  function optionsView() { return { ...options.view(optionError), scan: optionScan() ?? null } }
+  function optionsView() { return { ...options.view(optionError), scan: optionScan() ?? null, universe:optionCatalogView() } }
   function enqueueOptionScan(report: UsScanReport, top: ReadonlySet<string>) {
     const prior = optionScan()
     if (!shouldEnqueueOptionScan(prior,report,[...top])) return
     if (prior) save('option-scan/archive/'+prior.scanId,endOptionScan(prior,'SUPERSEDED',Date.now()))
-    saveOptionScan(newOptionScan(report,[...top],Date.now()))
+    const now=Date.now(), snapshot=optionUniverse()
+    const excluded=new Map<string,string>()
+    for(const symbol of top) if(!optionUnderlying(snapshot,symbol,now))excluded.set(symbol,'Opsiyon uygunluğu veya güncel katalog doğrulanamadı.')
+    save('option-scan/source/'+report.id,report)
+    saveOptionScan(newOptionScan(report,[...top],now,excluded))
   }
   function startOptionWork(manual = false) {
     if (closing || optionsTask || (!manual && !automate) || (file !== ':memory:' && !existsSync(file))) return
@@ -464,8 +495,10 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
         !current.pending.includes(symbol) || !optionScanFresh(current,Date.now())) return false
       const policy = activePolicy()
       const ranking = read<UniverseSnapshot>('universe-ranking/latest/' + report.settings.feed)
-      return !!policy && policy.version === report.policyVersion && scanSettings().feed === report.settings.feed &&
-        ranking?.policyVersion === policy.version && ranking.version === usUniverseRankVersion && ranking.top.includes(symbol) &&
+      const underlying=optionUnderlying(optionUniverse(),symbol,Date.now())
+      if(!underlying || !policy || policy.version!==report.policyVersion || scanSettings().feed!==report.settings.feed)return false
+      if(underlying.kind==='ETF')return optionEtfs.some(item=>item===symbol)
+      return ranking?.policyVersion === policy.version && ranking.version === usUniverseRankVersion && ranking.top.includes(symbol) &&
         evaluateUsFundamental(symbol, read<UsFundamental>('sec/' + symbol), policy, Date.now()).state === 'PASS'
     }
     optionError = null
@@ -476,12 +509,17 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
         catch { optionError = 'Açık sanal opsiyon kotasyonları güncellenemedi.' }
       }
       if (!scanId || closing || !options.settings().automatic) return
-      const raw = database().prepare('SELECT value FROM us_scan_reports WHERE id=?').get(scanId)
+      const source=read<UsScanReport>('option-scan/source/'+scanId)
+      const raw = source?undefined:database().prepare('SELECT value FROM us_scan_reports WHERE id=?').get(scanId)
       const current = optionScan()
       if (!current || current.scanId !== scanId || current.state !== 'RUNNING') return
-      if (!raw) { saveOptionScan(endOptionScan(current,'CANCELLED',Date.now())); optionError='Dayanak taraması arşivde yok.'; return }
-      const report = JSON.parse(String(raw.value)) as UsScanReport
+      if (!source&&!raw) { saveOptionScan(endOptionScan(current,'CANCELLED',Date.now())); optionError='Dayanak taraması arşivde yok.'; return }
+      const report = source??JSON.parse(String(raw!.value)) as UsScanReport
       const assets = new Map(catalog().assets.map(asset => [asset.symbol, asset]))
+      for(const symbol of optionEtfs){
+        const row=optionUnderlying(optionUniverse(),symbol,Date.now())
+        if(row?.kind==='ETF')assets.set(symbol,optionScanAsset(row))
+      }
       const rows = new Map(report.results.map(row => [row.symbol,row]))
       for (const symbol of current.pending.slice(0,optionScanBatchSize)) {
         const before = optionScan()
@@ -537,6 +575,14 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     const candidates = [...new Set([...protectedSymbols, ...top])].flatMap(symbol => bySymbol.get(symbol) ?? [])
     if (!candidates.length) throw new MarketInputError('Güncel Top 100 aday havuzu boş.')
     const entrySymbols = new Set(top)
+    const optionEnabled=automatic&&options.settings().automatic
+    const optionSymbols=new Set([...top,...optionEtfs])
+    const stockSymbols=new Set(candidates.map(asset=>asset.symbol))
+    const extraOptionAssets=optionEnabled?optionEtfs.flatMap(symbol=>{
+      const asset=optionUnderlying(optionUniverse(),symbol,now)
+      return asset?.kind==='ETF'&&!stockSymbols.has(symbol)?[optionScanAsset(asset)]:[]
+    }):[]
+    const scanCandidates=[...candidates,...extraOptionAssets]
     const rankedBySymbol = new Map(ranking.ranked.map(row => [row.symbol, row]))
     const knownDisclosures = new Map(candidates.flatMap(asset => {
       const cik = fundamentals.get(asset.symbol)?.cik
@@ -550,13 +596,15 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     const metrics: UsScanPerformance = { previewCandidates: candidates.length, deepCandidates: 0, previewMs: 0, deepMs: 0, totalMs: 0, previewFallback: false, intradayBatches: 0, calendarCalls: 0, cacheHits: 0, cacheMisses: 0, returnedBars: 0 }
     metrics.deepCandidates = candidates.length
     scanTask = runUsTechnicalScan({
-      client: provider, worker, settings, candidates, policyVersion: policy.version, fundamentalScores: eligible,
+      client: provider, worker, settings, candidates:scanCandidates, policyVersion: policy.version, fundamentalScores: eligible,
       fundamentalsSic: new Map(candidates.map(asset => [asset.symbol, fundamentals.get(asset.symbol)?.sic])),
       eligible: eligible.size, now, signal: abort.signal, historyCache: technicalHistoryCache, metrics,
     }).then(({ report, tape, sessions }) => {
       metrics.deepMs = Math.round(performance.now() - deepStarted)
       metrics.totalMs = Math.round(performance.now() - started)
       report.performance = metrics
+      const optionResults=report.results
+      report.results=report.results.filter(row=>stockSymbols.has(row.symbol))
       abort.signal.throwIfAborted()
       const sql = database()
       sql.exec('BEGIN IMMEDIATE')
@@ -586,7 +634,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
         const session = sql.prepare('INSERT OR IGNORE INTO us_replay_sessions(exchange, day, open, close) VALUES (?, ?, ?, ?)')
         for (const day of sessions) session.run(day.exchange, day.day, day.open, day.close)
         const candle = sql.prepare('INSERT OR IGNORE INTO us_replay_bars(symbol, day, feed, start, value) VALUES (?, ?, ?, ?, ?)')
-        for (const item of tape) for (const bar of item.bars) {
+        for (const item of tape.filter(item=>stockSymbols.has(item.symbol)||item.symbol==='SPY'||item.symbol==='QQQ')) for (const bar of item.bars) {
           const { start, end, open, high, low, close, volume, session: day } = bar
           candle.run(item.symbol, day, settings.feed, start, JSON.stringify({
             start, end, observedAt: report.publishedAt ?? report.at, open, high, low, close, volume,
@@ -594,7 +642,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
         }
         forward.enroll(report, sessions)
         ranges.enroll(report)
-        if (automatic && options.settings().automatic) enqueueOptionScan(report,entrySymbols)
+        if (optionEnabled && options.settings().automatic) enqueueOptionScan({...report,results:optionResults.filter(row=>optionSymbols.has(row.symbol))},optionSymbols)
         sql.exec('COMMIT')
       } catch (error) {
         sql.exec('ROLLBACK')
@@ -774,6 +822,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
   const timer = automate ? setInterval(() => {
     refreshOverviewCalendar()
     refreshVix()
+    refreshOptionUniverse()
     scheduledModelPortfolio()
     void scheduledRanking().catch(() => { rankingError = 'Geniş evren zamanlaması başarısız.' })
     void scheduledScan().catch(() => { scanError = 'Otomatik tarama ayarları okunamadı.' })
@@ -1261,12 +1310,14 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
             reply(200, optionsView())
             return true
           } else if (action === 'optionRecommend') {
-            const asset = selectedAsset(symbol)
-            const report = scanView().report ?? undefined
+            const asset = selectedOptionAsset(symbol)
+            const underlying=optionUnderlying(optionUniverse(),asset.symbol,Date.now())
+            const job=optionScan()
+            const report = (job?read<UsScanReport>('option-scan/source/'+job.scanId):undefined)??scanView().report??undefined
             const row = report?.results.find(item => item.symbol === asset.symbol)
             const policy = activePolicy()
             const allowed = policy && policy.version === report?.policyVersion &&
-              evaluateUsFundamental(asset.symbol, read<UsFundamental>('sec/' + asset.symbol), policy, Date.now()).state === 'PASS'
+              (underlying?.kind==='ETF'||evaluateUsFundamental(asset.symbol, read<UsFundamental>('sec/' + asset.symbol), policy, Date.now()).state === 'PASS')
             const result = await options.recommend(broker(), asset, allowed ? row : undefined, report, feed, expiration)
             if (result.recommendation?.status === 'OPEN') notices.option(result.recommendation)
             reply(200, result)
@@ -1280,7 +1331,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
             reply(200, await history(symbol, feed))
             return true
           } else if (action === 'optionChain') {
-            const underlying = selectedAsset(symbol).symbol
+            const underlying = selectedOptionAsset(symbol).symbol
             if (feed !== 'indicative' && feed !== 'opra') throw new MarketInputError('Gösterge veya OPRA opsiyon akışını seç.')
             const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/New_York', dateStyle: 'short' }).format(new Date())
             const at = typeof expiration === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(expiration) ? Date.parse(expiration) : NaN
@@ -1321,7 +1372,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
       rankingController?.abort()
       noticeController.abort()
       if (batch?.state === 'running') batch.state = 'stopping'
-      await Promise.all([modelTask, rankingTask, batchTask, scanTask, paperTask, noticeTask, optionsTask, forwardTask, rangeTask, disclosureTask,
+      await Promise.all([modelTask, rankingTask, batchTask, scanTask, paperTask, noticeTask, optionsTask, optionUniverseTask, forwardTask, rangeTask, disclosureTask,
         disclosures.close(), researchTask?.catch(() => {})])
       db?.close()
       db = undefined
