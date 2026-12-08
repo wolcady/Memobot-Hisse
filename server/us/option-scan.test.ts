@@ -89,3 +89,12 @@ test('restart or duplicate scan of the same candle preserves previous progress',
   assert.equal(shouldEnqueueOptionScan(persisted,{...report,id:'new-scope'},symbols.slice(1)),true)
   assert.equal(shouldEnqueueOptionScan(persisted,{...report,id:'new-policy',policyVersion:'p2'},symbols),true)
 })
+
+test('option eligibility exclusions are counted without scheduling chain requests',()=>{
+ const excluded=new Map([[symbols[0],'not optionable'],[symbols[1],'unknown catalogue']])
+ const job=newOptionScan(report,symbols,now,excluded)
+ assert.equal(job.total,100)
+ assert.equal(job.pending.length,98)
+ assert.deepEqual(job.outcomes.map(item=>item.status),['SKIPPED','SKIPPED'])
+ assert.ok(!job.pending.includes(symbols[0])&&!job.pending.includes(symbols[1]))
+})
