@@ -1,0 +1,69 @@
+"""Validate V6 governance registers; no runtime or network access."""
+import copy
+import json
+from pathlib import Path
+from jsonschema import Draft202012Validator
+ROOT = Path(__file__).resolve().parents[1] / "docs" / "v6"
+NAMES = {"phase":"PHASE_REGISTER","task":"TASK_REGISTER","repo":"REPO_REGISTER","experiment":"EXPERIMENT_REGISTER","model":"MODEL_REGISTRY","dataset":"DATASET_REGISTER","cross_phase":"CROSS_PHASE_REGISTER","risk":"RISK_REGISTER","decision":"DECISION_LOG","bug":"BUG_REGISTER","dependency":"DEPENDENCY_REGISTER","change":"CHANGE_LOG","source":"SOURCE_REGISTER"}
+def load(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+schema = load(ROOT / "schemas/register.schema.json")
+Draft202012Validator.check_schema(schema)
+validator = Draft202012Validator(schema)
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+def verify(registers):
+    all_ids = {}
+    for kind, register in registers.items():
+        validator.validate(register)
+        require(register["kind"] == kind, "wrong register kind")
+        for row in register["records"]:
+            require(row["id"] not in all_ids, "duplicate " + row["id"])
+            all_ids[row["id"]] = row
+    for row in all_ids.values():
+        for key in ("phase_id", "source_task_id", "target_task_id", "task_id", "experiment_id", "model_id", "dataset_id", "source_id"):
+            if row.get(key) is not None:
+                require(row[key] in all_ids, "dangling " + key + ": " + row[key])
+        for key in ("dependencies", "task_ids"):
+            for ref in row.get(key, []):
+                require(ref in all_ids, "dangling " + ref)
+    phases = registers["phase"]["records"]
+    tasks = registers["task"]["records"]
+    require(len(phases) == 24 and len(tasks) == 146, "plan totals")
+    require(len(registers["repo"]["records"]) == 56 and len(registers["experiment"]["records"]) == 100, "candidate totals")
+    require(sorted(p["number"] for p in phases) == list(range(24)), "phase numbers")
+    listed = [t for p in phases for t in p["task_ids"]]
+    require(len(listed) == len(set(listed)) and set(listed) == {t["id"] for t in tasks}, "phase task coverage")
+    for p in phases:
+        require(all(all_ids[t]["phase_id"] == p["id"] and t.startswith(p["id"] + "-") for t in p["task_ids"]), "phase/task mismatch")
+        require(all(all_ids[d]["number"] < p["number"] for d in p["dependencies"]), "dependency order")
+    for t in tasks:
+        if t["status"] == "DONE":
+            require(bool(t["evidence"]) and bool(t["acceptance"]), "DONE without acceptance evidence")
+    return all_ids
+registers = {k: load(ROOT / (name + ".json")) for k, name in NAMES.items()}
+ids = verify(registers)
+example = load(ROOT / "fixtures/cross_phase.example.json")
+validator.validate(example)
+for r in example["records"]:
+    require(r["source_task_id"] in ids and r["target_task_id"] in ids, "example references")
+checkpoint = load(ROOT / "CHECKPOINT.json")
+require(checkpoint["task_id"] in ids and checkpoint["phase_id"] == ids[checkpoint["task_id"]]["phase_id"], "handoff mismatch")
+require(checkpoint["branch"] == "v6-foundation" and checkpoint["plan_version"] == "1.1", "handoff baseline")
+# Negative checks prevent vacuous successful validation.
+for label, mutate in (
+    ("duplicate", lambda r: r["task"]["records"].append(copy.deepcopy(r["task"]["records"][0]))),
+    ("dangling", lambda r: r["task"]["records"][0].update(phase_id="V6-AUD", id="V6-GOV-999")),
+    ("bad id", lambda r: r["task"]["records"][0].update(id="invalid")),
+    ("unproven DONE", lambda r: r["task"]["records"][0].update(status="DONE")),
+):
+    bad = copy.deepcopy(registers)
+    mutate(bad)
+    try:
+        verify(bad)
+    except (ValueError, __import__("jsonschema").ValidationError):
+        pass
+    else:
+        raise AssertionError("negative check accepted: " + label)
+print("V6 register validation PASS: 24 phases, 146 tasks, 56 repo candidates, 100 experiments; example and checkpoint dry-run; four negative checks.")

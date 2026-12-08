@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "plan_version": "1.1",
+  "kind": "cross_phase",
+  "records": [
+    {
+      "id": "V6-XPH-0001",
+      "title": "TEMSİLİ: IEX/SIP köken etiketi",
+      "status": "OPEN",
+      "source_task_id": "V6-AUD-002",
+      "target_task_id": "V6-UDA-003",
+      "relation": "BLOCKS",
+      "severity": "HIGH",
+      "blocking": true,
+      "owner": "UDA",
+      "acceptance": "Feed enum ve eksik feed ret testi; VAL-004 tekrar doğrulaması.",
+      "evidence": [
+        "Master Plan V1.1 s.8; örnek, gerçek bulgu değil"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,511 @@
+{
+  "schema_version": "1.0.0",
+  "plan_version": "1.1",
+  "kind": "repo",
+  "records": [
+    {
+      "id": "V6-R01",
+      "title": "borsapy",
+      "url": "https://github.com/saidsurucu/borsapy",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R02",
+      "title": "alpaca-py",
+      "url": "https://github.com/alpacahq/alpaca-py",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R03",
+      "title": "exchange_calendars",
+      "url": "https://github.com/gerrymanoim/exchange_calendars",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R04",
+      "title": "pandas_market_calendars",
+      "url": "https://github.com/rsheftel/pandas_market_calendars",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R05",
+      "title": "polars",
+      "url": "https://github.com/pola-rs/polars",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R06",
+      "title": "duckdb",
+      "url": "https://github.com/duckdb/duckdb",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R07",
+      "title": "arrow",
+      "url": "https://github.com/apache/arrow",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R08",
+      "title": "qlib",
+      "url": "https://github.com/microsoft/qlib",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R09",
+      "title": "vectorbt",
+      "url": "https://github.com/polakowo/vectorbt",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R10",
+      "title": "Lean",
+      "url": "https://github.com/QuantConnect/Lean",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R11",
+      "title": "optuna",
+      "url": "https://github.com/optuna/optuna",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R12",
+      "title": "mlflow",
+      "url": "https://github.com/mlflow/mlflow",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R13",
+      "title": "arch",
+      "url": "https://github.com/bashtage/arch",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R14",
+      "title": "statsmodels",
+      "url": "https://github.com/statsmodels/statsmodels",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R15",
+      "title": "hmmlearn",
+      "url": "https://github.com/hmmlearn/hmmlearn",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R16",
+      "title": "scikit-learn",
+      "url": "https://github.com/scikit-learn/scikit-learn",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R17",
+      "title": "scipy",
+      "url": "https://github.com/scipy/scipy",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R18",
+      "title": "QuantLib",
+      "url": "https://github.com/lballabio/QuantLib",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R19",
+      "title": "py_vollib",
+      "url": "https://github.com/vollib/py_vollib",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R20",
+      "title": "LightGBM",
+      "url": "https://github.com/microsoft/LightGBM",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R21",
+      "title": "xgboost",
+      "url": "https://github.com/dmlc/xgboost",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R22",
+      "title": "catboost",
+      "url": "https://github.com/catboost/catboost",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R23",
+      "title": "shap",
+      "url": "https://github.com/shap/shap",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R24",
+      "title": "alphalens-reloaded",
+      "url": "https://github.com/stefan-jansen/alphalens-reloaded",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R25",
+      "title": "filterpy",
+      "url": "https://github.com/rlabbe/filterpy",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R26",
+      "title": "skfolio",
+      "url": "https://github.com/skfolio/skfolio",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R27",
+      "title": "Riskfolio-Lib",
+      "url": "https://github.com/dcajasn/Riskfolio-Lib",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R28",
+      "title": "PyPortfolioOpt",
+      "url": "https://github.com/robertmartin8/PyPortfolioOpt",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R29",
+      "title": "cvxpy",
+      "url": "https://github.com/cvxpy/cvxpy",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R30",
+      "title": "river",
+      "url": "https://github.com/online-ml/river",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R31",
+      "title": "ruptures",
+      "url": "https://github.com/deepcharles/ruptures",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R32",
+      "title": "finBERT",
+      "url": "https://github.com/ProsusAI/finBERT",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R33",
+      "title": "transformers",
+      "url": "https://github.com/huggingface/transformers",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R34",
+      "title": "vaderSentiment",
+      "url": "https://github.com/cjhutto/vaderSentiment",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R35",
+      "title": "feedparser",
+      "url": "https://github.com/kurtmckee/feedparser",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R36",
+      "title": "RD-Agent",
+      "url": "https://github.com/microsoft/RD-Agent",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R37",
+      "title": "deap",
+      "url": "https://github.com/DEAP/deap",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R38",
+      "title": "PySR",
+      "url": "https://github.com/MilesCranmer/PySR",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R39",
+      "title": "quantstats",
+      "url": "https://github.com/ranaroussi/quantstats",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R40",
+      "title": "numpy",
+      "url": "https://github.com/numpy/numpy",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R41",
+      "title": "numba",
+      "url": "https://github.com/numba/numba",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R42",
+      "title": "pytest",
+      "url": "https://github.com/pytest-dev/pytest",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R43",
+      "title": "playwright",
+      "url": "https://github.com/microsoft/playwright",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R44",
+      "title": "recharts",
+      "url": "https://github.com/recharts/recharts",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R45",
+      "title": "lightweight-charts",
+      "url": "https://github.com/tradingview/lightweight-charts",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R46",
+      "title": "gitleaks",
+      "url": "https://github.com/gitleaks/gitleaks",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R47",
+      "title": "osv-scanner",
+      "url": "https://github.com/google/osv-scanner",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R48",
+      "title": "cyclonedx-node-npm",
+      "url": "https://github.com/CycloneDX/cyclonedx-node-npm",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R49",
+      "title": "onnxruntime",
+      "url": "https://github.com/microsoft/onnxruntime",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R50",
+      "title": "MAPIE",
+      "url": "https://github.com/scikit-learn-contrib/MAPIE",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R51",
+      "title": "bist-quant",
+      "url": "https://github.com/Safa675/bist-quant",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R52",
+      "title": "OpenBB",
+      "url": "https://github.com/OpenBB-finance/OpenBB",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R53",
+      "title": "purged-cross-validation",
+      "url": "https://github.com/eslazarev/purged-cross-validation",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R54",
+      "title": "psutil",
+      "url": "https://github.com/giampaolo/psutil",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R55",
+      "title": "pandera",
+      "url": "https://github.com/unionai-oss/pandera",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-R56",
+      "title": "jsonschema",
+      "url": "https://github.com/python-jsonschema/jsonschema",
+      "status": "CANDIDATE",
+      "pin": null,
+      "license": null,
+      "evidence": []
+    }
+  ]
+}

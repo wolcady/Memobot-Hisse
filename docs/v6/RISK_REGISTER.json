@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0.0",
+  "plan_version": "1.1",
+  "kind": "risk",
+  "records": [
+    {
+      "id": "V6-RISK-0001",
+      "phase_id": "V6-ODA",
+      "title": "OPRA ücretsiz erişim doğrulanmadı",
+      "mitigation": "Opsiyon PAPER kapalı; indicative ayrı",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "V6-RISK-0002",
+      "phase_id": "V6-ODA",
+      "title": "Tarihsel zincir/PIT evren eksik olabilir",
+      "mitigation": "Kapsama ve ileri arşiv",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "V6-RISK-0003",
+      "phase_id": "V6-SEC",
+      "title": "Public veri veya sır sızıntısı",
+      "mitigation": "Tarama ve ayrı onay",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "V6-RISK-0004",
+      "phase_id": "V6-CLD",
+      "title": "GitHub ücretsiz kota/şartlar",
+      "mitigation": "Ücretli fallback yok",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "V6-RISK-0005",
+      "phase_id": "V6-LRN",
+      "title": "Özel veri cloud eğitimi izni",
+      "mitigation": "İzinli yol veya ölçümlü küçük iş",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "V6-RISK-0006",
+      "phase_id": "V6-AUD",
+      "title": "Gerçek host ve kaynak bilinmiyor",
+      "mitigation": "Hedef PC aktivasyon ölçümü",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "V6-RISK-0007",
+      "phase_id": "V6-AUD",
+      "title": "Altı skipped test nedeni incelenmedi",
+      "mitigation": "CI log ve envanter",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "V6-RISK-0008",
+      "phase_id": "V6-BDA",
+      "title": "BIST PIT ve lisans",
+      "mitigation": "Kaynak şartı ve kapsam",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "V6-RISK-0009",
+      "phase_id": "V6-NWS",
+      "title": "Ücretsiz olay takvimi eksik olabilir",
+      "mitigation": "Entitlement ve veto",
+      "status": "OPEN",
+      "evidence": []
+    },
+    {
+      "id": "V6-RISK-0010",
+      "phase_id": "V6-VAL",
+      "title": "Overfit/leakage/drift",
+      "mitigation": "Locked OOS, WF, shadow, rollback",
+      "status": "OPEN",
+      "evidence": []
+    }
+  ]
+}

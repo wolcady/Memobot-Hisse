@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "plan_version": "1.1",
+  "kind": "decision",
+  "records": [
+    {
+      "id": "V6-ADR-0001",
+      "title": "V1.1 donanım ve dağıtım sözleşmesi",
+      "status": "DONE",
+      "phase_id": "V6-GOV",
+      "rationale": "Kullanıcı kararı: i7 hedef, V5 korunur, laptop ölçümü ve özel çift bot yük testi WAIVED; yeni bileşen ölçümü şart.",
+      "evidence": [
+        "DONANIM.md",
+        "docs/v6/RESOURCE_BASELINE.md"
+      ]
+    }
+  ]
+}

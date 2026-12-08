@@ -1,0 +1,907 @@
+{
+  "schema_version": "1.0.0",
+  "plan_version": "1.1",
+  "kind": "experiment",
+  "records": [
+    {
+      "id": "V6-E-VAL-001",
+      "phase_id": "V6-VAL",
+      "title": "V5 replay baseline",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-VAL-002",
+      "phase_id": "V6-VAL",
+      "title": "VectorBT vector replay",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-VAL-003",
+      "phase_id": "V6-VAL",
+      "title": "LEAN event replay",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-VAL-004",
+      "phase_id": "V6-VAL",
+      "title": "Intrabar ambiguous stop/target",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-VAL-005",
+      "phase_id": "V6-VAL",
+      "title": "Cost and spread stress",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-VAL-006",
+      "phase_id": "V6-VAL",
+      "title": "Purged walk-forward vs naive split",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-FAC-001",
+      "phase_id": "V6-FAC",
+      "title": "ATR / rolling volatility baseline",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-FAC-002",
+      "phase_id": "V6-FAC",
+      "title": "EWMA",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-FAC-003",
+      "phase_id": "V6-FAC",
+      "title": "GARCH(1,1)",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-FAC-004",
+      "phase_id": "V6-FAC",
+      "title": "EGARCH",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-FAC-005",
+      "phase_id": "V6-FAC",
+      "title": "GJR-GARCH",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-FAC-006",
+      "phase_id": "V6-FAC",
+      "title": "HAR-RV",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-FAC-007",
+      "phase_id": "V6-FAC",
+      "title": "ADX + rolling regime",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-FAC-008",
+      "phase_id": "V6-FAC",
+      "title": "HMM",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-FAC-009",
+      "phase_id": "V6-FAC",
+      "title": "GMM",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-FAC-010",
+      "phase_id": "V6-FAC",
+      "title": "Markov switching",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-BQT-001",
+      "phase_id": "V6-BQT",
+      "title": "V5 control",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-BQT-002",
+      "phase_id": "V6-BQT",
+      "title": "Equal-weight factors",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-BQT-003",
+      "phase_id": "V6-BQT",
+      "title": "IC-weighted factors",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-BQT-004",
+      "phase_id": "V6-BQT",
+      "title": "Ridge / ElasticNet",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-BQT-005",
+      "phase_id": "V6-BQT",
+      "title": "LightGBM",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-BQT-006",
+      "phase_id": "V6-BQT",
+      "title": "Cross-sectional momentum",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-BQT-007",
+      "phase_id": "V6-BQT",
+      "title": "Mean reversion",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-BQT-008",
+      "phase_id": "V6-BQT",
+      "title": "Earnings drift with PIT",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-BQT-009",
+      "phase_id": "V6-BQT",
+      "title": "USD/TL market regime",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-UQT-001",
+      "phase_id": "V6-UQT",
+      "title": "V5 control",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-UQT-002",
+      "phase_id": "V6-UQT",
+      "title": "Qlib factor baseline",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-UQT-003",
+      "phase_id": "V6-UQT",
+      "title": "Ridge / ElasticNet",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-UQT-004",
+      "phase_id": "V6-UQT",
+      "title": "LightGBM",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-UQT-005",
+      "phase_id": "V6-UQT",
+      "title": "XGBoost",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-UQT-006",
+      "phase_id": "V6-UQT",
+      "title": "Earnings drift",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-UQT-007",
+      "phase_id": "V6-UQT",
+      "title": "Cross-sectional momentum",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-UQT-008",
+      "phase_id": "V6-UQT",
+      "title": "Rolling cointegration",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-UQT-009",
+      "phase_id": "V6-UQT",
+      "title": "Kalman hedge ratio",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-UQT-010",
+      "phase_id": "V6-UQT",
+      "title": "PCA residual reversion",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-OPR-001",
+      "phase_id": "V6-OPR",
+      "title": "BSM reference",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-OPR-002",
+      "phase_id": "V6-OPR",
+      "title": "American binomial",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-OPR-003",
+      "phase_id": "V6-OPR",
+      "title": "QuantLib finite difference",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-OPR-004",
+      "phase_id": "V6-OPR",
+      "title": "Vollib IV and Greeks",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-OPR-005",
+      "phase_id": "V6-OPR",
+      "title": "SVI surface",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-OPR-006",
+      "phase_id": "V6-OPR",
+      "title": "SABR surface",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-OPR-007",
+      "phase_id": "V6-OPR",
+      "title": "Heston challenger",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-OPR-008",
+      "phase_id": "V6-OPR",
+      "title": "Bootstrap / Monte Carlo",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-OPR-009",
+      "phase_id": "V6-OPR",
+      "title": "IV crush scenarios",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-OQT-001",
+      "phase_id": "V6-OQT",
+      "title": "V5 control",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-OQT-002",
+      "phase_id": "V6-OQT",
+      "title": "DTE buckets",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-OQT-003",
+      "phase_id": "V6-OQT",
+      "title": "Delta / moneyness buckets",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-OQT-004",
+      "phase_id": "V6-OQT",
+      "title": "Net EV ranking",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-OQT-005",
+      "phase_id": "V6-OQT",
+      "title": "IV versus realized volatility",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-OQT-006",
+      "phase_id": "V6-OQT",
+      "title": "Event avoidance",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-OQT-007",
+      "phase_id": "V6-OQT",
+      "title": "Fixed versus time/expiry exit",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-OQT-008",
+      "phase_id": "V6-OQT",
+      "title": "Break-even / trailing",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-OQT-009",
+      "phase_id": "V6-OQT",
+      "title": "Covered historical chain replay",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-OQT-010",
+      "phase_id": "V6-OQT",
+      "title": "Indicative forward shadow",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-OQT-011",
+      "phase_id": "V6-OQT",
+      "title": "Volatility arbitrage research",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-OQT-012",
+      "phase_id": "V6-OQT",
+      "title": "Gamma scalping research",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-OQT-013",
+      "phase_id": "V6-OQT",
+      "title": "Dispersion / skew / term research",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-NWS-001",
+      "phase_id": "V6-NWS",
+      "title": "No-news control",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-NWS-002",
+      "phase_id": "V6-NWS",
+      "title": "Rule-based event veto",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-NWS-003",
+      "phase_id": "V6-NWS",
+      "title": "VADER",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-NWS-004",
+      "phase_id": "V6-NWS",
+      "title": "FinBERT",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-NWS-005",
+      "phase_id": "V6-NWS",
+      "title": "Turkish open-model candidate",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-NWS-006",
+      "phase_id": "V6-NWS",
+      "title": "Event study by horizon",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-PRB-001",
+      "phase_id": "V6-PRB",
+      "title": "Raw score",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-PRB-002",
+      "phase_id": "V6-PRB",
+      "title": "Logistic calibration",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-PRB-003",
+      "phase_id": "V6-PRB",
+      "title": "Isotonic",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-PRB-004",
+      "phase_id": "V6-PRB",
+      "title": "Bayesian calibration",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-PRB-005",
+      "phase_id": "V6-PRB",
+      "title": "Random Forest",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-PRB-006",
+      "phase_id": "V6-PRB",
+      "title": "LightGBM",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-PRB-007",
+      "phase_id": "V6-PRB",
+      "title": "XGBoost",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-PRB-008",
+      "phase_id": "V6-PRB",
+      "title": "CatBoost",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-PRB-009",
+      "phase_id": "V6-PRB",
+      "title": "Meta-label acceptance",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-PRB-010",
+      "phase_id": "V6-PRB",
+      "title": "Triple barrier vs horizon labels",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-RSK-001",
+      "phase_id": "V6-RSK",
+      "title": "V5 risk control",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-RSK-002",
+      "phase_id": "V6-RSK",
+      "title": "Equal weight",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-RSK-003",
+      "phase_id": "V6-RSK",
+      "title": "Inverse volatility",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-RSK-004",
+      "phase_id": "V6-RSK",
+      "title": "Minimum variance",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-RSK-005",
+      "phase_id": "V6-RSK",
+      "title": "HRP",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-RSK-006",
+      "phase_id": "V6-RSK",
+      "title": "CVaR",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-RSK-007",
+      "phase_id": "V6-RSK",
+      "title": "Risk parity",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-RSK-008",
+      "phase_id": "V6-RSK",
+      "title": "Robust / Black-Litterman",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-RSK-009",
+      "phase_id": "V6-RSK",
+      "title": "Fractional Kelly constrained",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-RSK-010",
+      "phase_id": "V6-RSK",
+      "title": "Same-underlying stress",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-EXE-001",
+      "phase_id": "V6-EXE",
+      "title": "V5 execution",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-EXE-002",
+      "phase_id": "V6-EXE",
+      "title": "Limit fill and slippage",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-EXE-003",
+      "phase_id": "V6-EXE",
+      "title": "Partial fill / restart",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-EXE-004",
+      "phase_id": "V6-EXE",
+      "title": "MFE/MAE stop/TP",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-EXE-005",
+      "phase_id": "V6-EXE",
+      "title": "Trailing versus time exit",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-LRN-001",
+      "phase_id": "V6-LRN",
+      "title": "Frozen champion",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-LRN-002",
+      "phase_id": "V6-LRN",
+      "title": "Optuna bounded tuning",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-LRN-003",
+      "phase_id": "V6-LRN",
+      "title": "Rolling challenger",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-LRN-004",
+      "phase_id": "V6-LRN",
+      "title": "Drift-triggered retraining candidate",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-LRN-005",
+      "phase_id": "V6-LRN",
+      "title": "DEAP/PySR hypothesis research",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-ORC-001",
+      "phase_id": "V6-ORC",
+      "title": "V5 rule control",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-ORC-002",
+      "phase_id": "V6-ORC",
+      "title": "Equal ensemble",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-ORC-003",
+      "phase_id": "V6-ORC",
+      "title": "Regime weighting",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-ORC-004",
+      "phase_id": "V6-ORC",
+      "title": "IC/performance weighting",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-ORC-005",
+      "phase_id": "V6-ORC",
+      "title": "Correlation-aware ensemble",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-ORC-006",
+      "phase_id": "V6-ORC",
+      "title": "EV ranking",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    },
+    {
+      "id": "V6-E-ORC-007",
+      "phase_id": "V6-ORC",
+      "title": "Meta-label gate",
+      "status": "PLANNED",
+      "dataset_id": null,
+      "model_id": null,
+      "evidence": []
+    }
+  ]
+}
