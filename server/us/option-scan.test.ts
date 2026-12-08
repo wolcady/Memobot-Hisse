@@ -3,15 +3,13 @@ import test from 'node:test'
 import { DatabaseSync } from 'node:sqlite'
 import type { UsAsset, UsOptionContract, UsScanReport } from '../../shared/us-market.ts'
 import { newOptionScan, recordOptionScan, endOptionScan, optionScanFresh, optionScanBatchSize, shouldEnqueueOptionScan } from './option-scan.ts'
+import { directionFixture } from './option-test-fixtures.ts'
 import { startUsOptions, usOptionSchema } from './options-ledger.ts'
 
 const now=Date.parse('2025-11-24T15:32:00Z')
 const at=new Date(now).toISOString(), barEnd='2025-11-24T15:30:00Z'
 const symbols=Array.from({length:100},(_,i)=>'STOCK'+i)
-type Row=UsScanReport['results'][number]
-const row=(symbol:string):Row=>({symbol,exchange:'NYSE',barEnd,support:95,resistance:110,regime:'NÖTR',
-  chart:[{at:'2025-11-24T15:15:00Z',end:barEnd,open:98,high:102,low:98,close:100,volume:500}],
-  signals:[{strategy:'EMA_V2',version:'v2',direction:'AL',score:80,reason:'Teyit',entry:100,stop:95,target:110}]})
+const row=(symbol:string)=>directionFixture(symbol)
 const report:UsScanReport={id:'scan',at,publishedAt:at,marketBarEnd:barEnd,policyVersion:'p1',eligible:100,
   settings:{automatic:true,feed:'iex',strategies:['EMA_V2'],maxSymbols:24},results:symbols.map(row)}
 
