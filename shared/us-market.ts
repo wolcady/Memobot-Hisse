@@ -386,7 +386,21 @@ export interface UsOptionVolatilityEvidence {
   stress: { relativeDropPercent:number; shockedIv:number; dropVolPoints:number }[]
   selectionPenalty: number
 }
+export interface UsOptionScoreEvidence {
+  version: string
+  evaluatedAt: string
+  total: number | null
+  threshold: number
+  status: 'QUALIFIED' | 'BELOW_THRESHOLD' | 'VETO'
+  components: { technical:number; greeks:number; volatility:number; liquidity:number; market:number; rewardRisk:number } | null
+  missing: string[]
+  reasons: string[]
+  premiumRewardRisk: number | null
+  underlyingRewardRisk: number | null
+}
 export interface UsOptionChainAudit {
+  scoreSummary?: { version:string; threshold:number; evaluated:number; qualified:number; vetoed:number; belowThreshold:number; best: {symbol:string; score:UsOptionScoreEvidence}[] }
+
   liquidity?: { shortlisted:number; passed:number; rejected:Record<string,number>; volumeDay:string|null; sourceError:string|null }
 
   volatilityContext?: UsOptionVolatilityContext
@@ -574,6 +588,7 @@ export interface UsOptionDirectionEvidence {
 }
 
 export interface UsOptionRecommendation {
+  scoreEvidence?: UsOptionScoreEvidence
   liquidityEvidence?: UsOptionLiquidityEvidence
   volatilityEvidence?: UsOptionVolatilityEvidence
   greeksEvidence?: UsOptionGreeksEvidence

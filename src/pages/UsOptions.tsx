@@ -106,7 +106,7 @@ export function UsOptions() {
       <Link className="button secondary" to="/abd-bildirimler">Telegram</Link>
     </>} />
     <section className="panel">
-      <PanelHeading title="Otonom opsiyon taraması" description="V5-010 · ABD Top 100 + ETF havuzu · Her tamamlanmış 15 dakikalık otomatik tarama" />
+      <PanelHeading title="Otonom opsiyon taraması" description="V5-011 · ABD Top 100 + ETF havuzu · Her tamamlanmış 15 dakikalık otomatik tarama" />
       <div className="settings-body">
         <p><strong>V5 ilk sürüm: yalnızca CALL ve PUT satın alma (sanal takip).</strong></p>
         <p>Açık opsiyon satışı: Kapalı · Çok bacaklı stratejiler: Kapalı · Gerçek emir: Kapalı.</p>
@@ -168,6 +168,14 @@ export function UsOptions() {
       <div className="settings-body">
         <p>Geçmiş yalnızca tamamlanmış zincirlerden oluşur; 52 haftalık Rank/Percentile için en az 200 geçmiş gün ve 330 takvim günü kapsamı gerekir. Yeni veri yoksa eski değer kullanılmaz.</p>
         {view?.scan?.chainAudits&&<div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Dayanak / yön</th><th>ATM 30G</th><th>Örnek</th><th>IV Rank</th><th>IV Percentile</th><th>HV20 / HV60</th></tr></thead><tbody>{Object.values(view.scan.chainAudits).map(a=>{const v=a.volatilityContext;const f=(n:number|null|undefined)=>n==null?'—':decimal.format(n*100)+'%';return <tr key={a.underlying}><td>{a.underlying} / {a.side}</td><td>{f(v?.atm30)}</td><td>{v?.historyDays??'—'}</td><td>{v?.ivRank==null?'—':decimal.format(v.ivRank)}</td><td>{v?.ivPercentile==null?'—':decimal.format(v.ivPercentile)+'%'}</td><td>{f(v?.hv20)} / {f(v?.hv60)}</td></tr>})}</tbody></table></div>}
+      </div>
+    </section>
+    <section className="panel">
+      <PanelHeading title="Nihai opsiyon karar motoru" description="100 puan · 70 puan öneri eşiği · Bağımsız veto kapıları" />
+      <div className="settings-body">
+        <p>Teknik 25 · Greeks 20 · Volatilite 20 · Likidite 15 · Piyasa 10 · Kâr/risk 10. Puan, kazanma olasılığı değildir. Eksik IV geçmişi ek puan almaz. Veto puandan önce gelir.</p>
+        {view?.scan?.chainAudits&&<div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Dayanak</th><th>Puanlanan</th><th>Eşiği geçen</th><th>Veto</th><th>En iyi adaylar</th></tr></thead><tbody>{Object.values(view.scan.chainAudits).filter(a=>a.scoreSummary).map(a=><tr key={a.underlying}><td>{a.underlying}</td><td>{a.scoreSummary!.evaluated}</td><td>{a.scoreSummary!.qualified}</td><td>{a.scoreSummary!.vetoed}</td><td>{a.scoreSummary!.best.map(item=>item.symbol+' '+(item.score.total===null?'VETO':decimal.format(item.score.total))+' · '+item.score.status).join(' / ')}</td></tr>)}</tbody></table></div>}
+        <p>İlk kural sürümü; eşik ve ağırlıkların tarihsel performans doğrulaması bekleniyor.</p>
       </div>
     </section>
     <section className="panel">
@@ -321,6 +329,13 @@ function OptionCard({ record }: { record: UsOptionRecommendation }) {
       actions={<Badge tone="teal">{optionsLabels[record.status]}</Badge>} />
     <div className="settings-body">
       <p>{record.strategy} · {record.strategyVersion} · {record.reason}</p>
+      {record.scoreEvidence&&<div className="fundamental-table-wrap">
+        <h4>Nihai karar: {record.scoreEvidence.total===null?'VETO':decimal.format(record.scoreEvidence.total)+'/100'}</h4>
+        {record.scoreEvidence.components&&<table className="fundamental-table"><thead><tr><th>Teknik /25</th><th>Greeks /20</th><th>IV /20</th><th>Likidite /15</th><th>Piyasa /10</th><th>Kâr/risk /10</th></tr></thead><tbody><tr>{Object.values(record.scoreEvidence.components).map((value,i)=><td key={i}>{decimal.format(value)}</td>)}</tr></tbody></table>}
+        <p>Dayanak K/R: {record.scoreEvidence.underlyingRewardRisk===null?'—':decimal.format(record.scoreEvidence.underlyingRewardRisk)} · Makas stresli prim K/R: {record.scoreEvidence.premiumRewardRisk===null?'—':decimal.format(record.scoreEvidence.premiumRewardRisk)} · Eşik {record.scoreEvidence.threshold}</p>
+        {record.scoreEvidence.missing.length>0&&<p>Eksik alt göstergeler: {record.scoreEvidence.missing.join(', ')}</p>}
+        {record.scoreEvidence.reasons.map(reason=><p key={reason}>{reason}</p>)}
+      </div>}
       {record.liquidityEvidence&&<div className="fundamental-table-wrap">
         <h4>Sözleşme likiditesi</h4><p>OI: {record.liquidityEvidence.openInterest} ({record.liquidityEvidence.openInterestDate}) · Önceki seans hacmi: {record.liquidityEvidence.previousSessionVolume} ({record.liquidityEvidence.volumeDay}) · Alış/satış miktarı: {record.liquidityEvidence.bidSize}/{record.liquidityEvidence.askSize} · Likidite puanı: {decimal.format(record.liquidityEvidence.liquidityScore)}/100</p>
         <p>Çarpan: {record.liquidityEvidence.multiplier} · Teslimat: {record.liquidityEvidence.deliverableShares} hisse · Bir sözleşme prim maliyeti: {money(record.liquidityEvidence.premiumCostUsd)} · Makas maliyeti: {money(record.liquidityEvidence.spreadCostUsd)} · Vade: {record.liquidityEvidence.dte} gün</p>

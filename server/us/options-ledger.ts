@@ -6,6 +6,7 @@ import type {
 import type { alpacaPaperClient } from './alpaca.ts'
 import { auditOptionChain } from './option-chain.ts'
 import { evaluateOptionLiquidity,liquidityShortlist } from './option-liquidity.ts'
+import { evaluateOptionScore,summarizeOptionScores } from './option-score.ts'
 import { atm30Sample, optionIvSchema, storeOptionIv, optionIvHistory, volatilityContext, evaluateOptionVolatility } from './option-volatility.ts'
 import {
   observeOption, optionDay, optionDirection, optionModel, optionWait, parseUsOptionSettings, selectOption, UsOptionInputError,
@@ -132,7 +133,13 @@ export function startUsOptions(database: () => DatabaseSync) {
     const volatilityProfiles=new Map(final.contracts.flatMap(contract=>{const profile=evaluateOptionVolatility(contract,volatility);return profile?[[contract.symbol,profile] as const]:[]}))
     if(created>=Date.parse(session.core_end)||!optionDirection(row,scan,created).choice||!stillAllowed())
       return {...optionWait('Öneri hazırlanırken seans, dayanak veya olay riski geçerliliği değişti.'),chainAudit:final.audit}
-    let recommendation=selectOption(final.contracts,row,choice,scan,config,training(),created,final.greekProfiles,volatilityProfiles,liquidityProfiles)
+    const scoreProfiles=new Map(final.contracts.filter(c=>liquidityProfiles.has(c.symbol)).map(contract=>[contract.symbol,evaluateOptionScore({
+      symbol:asset.symbol,contract,direction:choice.evidence,event:eventGate,market:scan.optionMarket,greeks:final.greekProfiles.get(contract.symbol),
+      volatility:volatilityProfiles.get(contract.symbol),liquidity:liquidityProfiles.get(contract.symbol),chainComplete:final.audit.fetch.complete,settings:config,now:created
+    })] as const))
+    final.audit.scoreSummary=summarizeOptionScores(scoreProfiles)
+    if(!final.audit.scoreSummary.qualified)return {...optionWait('Nihai 70/100 karar eşiğini ve güvenlik kapılarını geçen sözleşme yok.'),chainAudit:final.audit}
+    let recommendation=selectOption(final.contracts,row,choice,scan,config,training(),created,final.greekProfiles,volatilityProfiles,liquidityProfiles,scoreProfiles)
     if(!recommendation)return {...optionWait('Sözleşme son tazelik kontrolünden geçemedi.'),chainAudit:final.audit}
     recommendation={...recommendation,chainAudit:final.audit,high52:annual?.high52??null,low52:annual?.low52??null,
       directionEvidence:recommendation.directionEvidence&&eventGate?{...recommendation.directionEvidence,eventGate}:recommendation.directionEvidence}
