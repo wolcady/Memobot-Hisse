@@ -326,6 +326,10 @@ export function alpacaPaperClient(access: Credentials, request: typeof fetch = f
         return quote ? [[symbol, quote] as const] : []
       }))
     },
+    async optionUniverseAssets(): Promise<unknown> {
+      // No exchange filter: the separate ETF allowlist may include ARCA listings.
+      return get<unknown>(paperOrigin, '/v2/assets', new URLSearchParams({status:'active',asset_class:'us_equity'}))
+    },
     async assets(): Promise<UsAsset[]> {
       const query = new URLSearchParams({ status: 'active', asset_class: 'us_equity', exchange: usExchanges.join(',') })
       const rows = await get<unknown>(paperOrigin, '/v2/assets', query)
