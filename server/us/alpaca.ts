@@ -4,6 +4,7 @@ import type {
   UsAsset, UsDailyBar, UsExchange, UsOptionChain, UsOptionFeed, UsPaperOrder, UsPaperPortfolio, UsPaperStatus, UsPriceHistory, UsStockFeed,
 } from '../../shared/us-market.ts'
 import type { ConnectionEnvironment } from '../connections/store.ts'
+import { collectOptionChain, optionIdentity } from './option-chain.ts'
 
 const paperOrigin = 'https://paper-api.alpaca.markets'
 const dataOrigin = 'https://data.alpaca.markets'
@@ -26,13 +27,9 @@ function stockQuote(value?: { bp?: number; ap?: number; t?: string }) {
 }
 
 function optionContract(symbol: string, snapshot: OptionSnapshot, now: number): UsOptionChain['contracts'][number] | null {
-  const encoded = /^[A-Z0-9.]{1,6}(\d{6})([CP])(\d{8})$/.exec(symbol)
-  const strike = encoded ? Number(encoded[3]) / 1000 : NaN
-  if (!encoded || !(strike > 0)) return null
-  const code = encoded[1]
-  const expiration = '20' + code.slice(0, 2) + '-' + code.slice(2, 4) + '-' + code.slice(4)
-  const expirationAt = Date.parse(expiration)
-  if (!Number.isFinite(expirationAt) || new Date(expirationAt).toISOString().slice(0, 10) !== expiration) return null
+  const identity=optionIdentity(symbol)
+  if(!identity)return null
+  const {strike,expiration,side}=identity
   const quote = snapshot?.latestQuote
   const at = typeof quote?.t === 'string' ? Date.parse(quote.t) : NaN
   const bid = quote?.bp
@@ -41,7 +38,7 @@ function optionContract(symbol: string, snapshot: OptionSnapshot, now: number): 
     Number.isFinite(bid) && Number.isFinite(ask) && bid >= 0 && ask > 0 && ask >= bid
   const delta = snapshot?.greeks?.delta
   return {
-    symbol, side: encoded[2] === 'C' ? 'CALL' : 'PUT', expiration, strike, bid: quoted ? bid : null,
+    symbol, side, expiration, strike, bid: quoted ? bid : null,
     ask: quoted ? ask : null, quoteAt: quoted ? new Date(at).toISOString() : null,
     delta: typeof delta === 'number' && Number.isFinite(delta) && Math.abs(delta) <= 1 ? delta : null,
   }
@@ -184,30 +181,10 @@ export function alpacaPaperClient(access: Credentials, request: typeof fetch = f
     return [...response.calendar].sort((left, right) => left.date.localeCompare(right.date))
   }
 
-  async function optionContracts(underlying: string, query: URLSearchParams) {
-    const contracts = new Map<string, UsOptionChain['contracts'][number]>()
-    const tokens = new Set<string>()
-    let truncated = false
-    for (;;) {
-      const page = await get<{ snapshots?: Record<string, OptionSnapshot>; next_page_token?: string }>(
-        dataOrigin, '/v1beta1/options/snapshots/' + encodeURIComponent(underlying), query)
-      if (!page || typeof page !== 'object') throw new AlpacaRequestError('Opsiyon zinciri yanıtı doğrulanamadı.')
-      const observed = Date.now()
-      for (const [symbol, snapshot] of Object.entries(page.snapshots ?? {})) {
-        const contract = optionContract(symbol, snapshot, observed)
-        if (contract) contracts.set(symbol, contract)
-      }
-      const token = page.next_page_token
-      if (!token) break
-      if (tokens.has(token) || tokens.size >= 2) {
-        truncated = true
-        break
-      }
-      tokens.add(token)
-      query.set('page_token', token)
-    }
-    return { truncated, contracts: [...contracts.values()].sort((left, right) => left.expiration.localeCompare(right.expiration) ||
-      left.strike - right.strike || left.side.localeCompare(right.side)) }
+  async function optionContracts(underlying:string,scope:{from:string;through:string;side?:'CALL'|'PUT';low?:number;high?:number},feed:UsOptionFeed) {
+    return collectOptionChain(underlying,scope,feed,
+      query=>get<{snapshots?:unknown;next_page_token?:unknown}>(dataOrigin,'/v1beta1/options/snapshots/'+encodeURIComponent(underlying),query),
+      (symbol,snapshot,now)=>optionContract(symbol,snapshot as OptionSnapshot,now))
   }
 
   async function account(): Promise<UsPaperStatus> {
@@ -430,16 +407,14 @@ export function alpacaPaperClient(access: Credentials, request: typeof fetch = f
       }
     },
     async options(underlying: string, expiration: string, feed: UsOptionFeed): Promise<UsOptionChain> {
-      const query = new URLSearchParams({ feed, expiration_date: expiration, limit: '400' })
-      const result = await optionContracts(underlying, query)
+      const result = await optionContracts(underlying,{from:expiration,through:expiration},feed)
       return {
         underlying, feed, observedAt: new Date().toISOString(), expiration,
-        truncated: result.truncated, contracts: result.contracts.filter(contract => contract.expiration === expiration),
+        truncated: result.truncated, contracts: result.contracts, fetchEvidence:result.fetchEvidence,
       }
     },
     optionWindow(underlying: string, side: 'CALL' | 'PUT', feed: UsOptionFeed, low: number, high: number, from: string, through: string) {
-      return optionContracts(underlying, new URLSearchParams({ feed, type: side.toLowerCase(), limit: '400',
-        expiration_date_gte: from, expiration_date_lte: through, strike_price_gte: String(low), strike_price_lte: String(high) }))
+      return optionContracts(underlying,{from,through,side,low,high},feed)
     },
     async optionQuotes(symbols: readonly string[], feed: UsOptionFeed) {
       if (symbols.length === 0 || symbols.length > 100) throw new AlpacaRequestError('Opsiyon kotasyon paketi geçersiz.')

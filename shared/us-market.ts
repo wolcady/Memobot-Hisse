@@ -343,7 +343,35 @@ export interface UsPriceHistory {
   low52: number | null
 }
 
+export interface UsOptionChainFetchEvidence {
+  pages: number
+  partitions: number
+  rawCount: number
+  uniqueCount: number
+  excludedRoot: number
+  invalidIdentity: number
+  outOfScope: number
+  duplicateCount: number
+  conflicts: number
+  complete: boolean
+}
+export interface UsOptionChainAudit {
+  version: string
+  observedAt: string
+  underlying: string
+  side: 'CALL' | 'PUT'
+  feed: UsOptionFeed
+  from: string
+  through: string
+  strikeLow: number
+  strikeHigh: number
+  received: number
+  eligible: number
+  fetch: UsOptionChainFetchEvidence
+  rejected: Record<string,number>
+}
 export interface UsOptionChain {
+  fetchEvidence?: UsOptionChainFetchEvidence
   underlying: string
   feed: UsOptionFeed
   observedAt: string
@@ -457,6 +485,7 @@ export interface UsOptionDirectionEvidence {
 }
 
 export interface UsOptionRecommendation {
+  chainAudit?: UsOptionChainAudit
   directionEvidence?: UsOptionDirectionEvidence
   id: string
   symbol: string
@@ -498,6 +527,7 @@ export interface UsOptionRecommendation {
 }
 
 export interface UsOptionDecision {
+  chainAudit?: UsOptionChainAudit
   action: 'CALL' | 'PUT' | 'BEKLE'
   reason: string
   recommendation: UsOptionRecommendation | null
@@ -516,6 +546,7 @@ export interface UsOptionScanProgress {
   pending: string[]
   marketContext?: UsOptionMarketContext
   eventGates?: Record<string, UsOptionEventGate>
+  chainAudits?: Record<string, UsOptionChainAudit>
   directions?: Record<string, UsOptionDirectionEvidence>
   outcomes: { symbol: string; status: UsOptionScanOutcome; reason: string }[]
 }

@@ -6,7 +6,7 @@ import { DatabaseSync } from 'node:sqlite'
 import { usDecisionSignals, usExchanges, usMarketPath, usResearchMetrics } from '../../shared/us-market.ts'
 import type {
   UsAsset, UsDailyBar, UsExchange, UsFundamental, UsFundamentalBatch, UsFundamentalPolicy, UsFundamentalResearch, UsFundamentalScreen, UsMarketView, UsPriceHistory,
-  UsScanReport, UsScanSettings, UsScanView, UsScanPerformance, UsOverviewView, UsOptionScanProgress, UsOptionEventGate,
+  UsScanReport, UsScanSettings, UsScanView, UsScanPerformance, UsOverviewView, UsOptionScanProgress, UsOptionEventGate, UsOptionChainAudit,
   UsPaperLimits, UsPaperPreflight, UsPaperSettingsView,
 } from '../../shared/us-market.ts'
 import type { BorsapyWorker } from '../bist/borsapy.ts'
@@ -567,6 +567,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
         const asset = assets.get(symbol), row = rows.get(symbol)
         let outcome: UsOptionScanProgress['outcomes'][number]
         let events:UsOptionEventGate|undefined
+        let chainAudit:UsOptionChainAudit|undefined
         if (!asset || !row || !allowed(symbol,report)) {
           outcome = {symbol,status:'SKIPPED',reason:'Güncel Top 100, temel filtre veya dayanak doğrulanamadı.'}
         } else try {
@@ -576,6 +577,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
           else {
             const result=await options.recommend(provider,asset,row,report,undefined,undefined,
               ()=>allowed(symbol,report)&&eventGateFresh(gate,symbol,Date.now())&&!!calendarKey()&&calendarCurrent(eventCalendar(),Date.now()),gate)
+            chainAudit=result.chainAudit
             if(result.recommendation?.status==='OPEN')notices.option(result.recommendation)
             outcome={symbol,status:result.recommendation?.status==='OPEN'?'TRACKING':'WAIT',reason:result.reason}
           }
@@ -587,7 +589,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
         const after = optionScan()
         if (!after || after.scanId !== scanId || after.state !== 'RUNNING') break
         const recorded=recordOptionScan(after,symbol,outcome.status,outcome.reason,Date.now())
-        saveOptionScan(events?{...recorded,eventGates:{...recorded.eventGates,[symbol]:events}}:recorded)
+        saveOptionScan({...recorded,...(events?{eventGates:{...recorded.eventGates,[symbol]:events}}:{}),...(chainAudit?{chainAudits:{...recorded.chainAudits,[symbol]:chainAudit}}:{})})
         if (outcome.status==='ERROR') break
       }
     })().catch(error => {

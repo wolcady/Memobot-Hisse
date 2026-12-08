@@ -4,6 +4,7 @@ import type {
   UsAsset, UsExchange, UsOptionDecision, UsOptionEventGate, UsOptionFeed, UsOptionRecommendation, UsOptionSettings, UsOptionView, UsScanReport, UsStockFeed,
 } from '../../shared/us-market.ts'
 import type { alpacaPaperClient } from './alpaca.ts'
+import { auditOptionChain } from './option-chain.ts'
 import {
   observeOption, optionDay, optionDirection, optionModel, optionWait, parseUsOptionSettings, selectOption, UsOptionInputError,
 } from './options-strategy.ts'
@@ -86,20 +87,26 @@ export function startUsOptions(database: () => DatabaseSync) {
     if (!session || now < Date.parse(session.core_start) || now >= Date.parse(session.core_end)) {
       return optionWait('Yeni öneri için açık normal seans gerekli.')
     }
-    const chain = expiration
-      ? await provider.options(asset.symbol, String(expiration), config.feed)
-      : await provider.optionWindow(asset.symbol, choice.side, config.feed, choice.price * 0.83, choice.price * 1.17, from, through)
+    // Apply the same direction and strike bounds even to a manually chosen expiry.
+    const low=choice.price*0.83,high=choice.price*1.17
+    const start=typeof expiration==='string'?expiration:from,end=typeof expiration==='string'?expiration:through
+    const chain=await provider.optionWindow(asset.symbol,choice.side,config.feed,low,high,start,end)
     if (!stillAllowed()) return optionWait('Otomatik tarama artık geçerli değil.')
-    if (chain.truncated) return optionWait('Zincir tam indirilemedi. Daha dar bir vade seç.')
-    let recommendation = selectOption(chain.contracts, row, choice, scan, config, training(), Date.now())
-    if (!recommendation) return optionWait('Vade, delta, kotasyon tazeliği ve alış-satış farkına uyan sözleşme bulunamadı.')
-    const annual = await provider.history(asset.symbol, asset.exchange, scan.settings.feed, Date.parse(recommendation.at)).catch(() => null)
-    const created = Date.now()
-    if (created >= Date.parse(session.core_end) || !optionDirection(row, scan, created).choice) {
-      return optionWait('Öneri hazırlanırken seans veya dayanak tazeliği değişti.')
-    }
-    recommendation = { ...recommendation, high52: annual?.high52 ?? null, low52: annual?.low52 ?? null, directionEvidence: recommendation.directionEvidence && eventGate ? {...recommendation.directionEvidence,eventGate} : recommendation.directionEvidence }
-    if (!stillAllowed()) return optionWait('Otomatik tarama artık geçerli değil.')
+    const auditAt=(now:number)=>auditOptionChain({underlying:asset.symbol,side:choice.side,feed:config.feed,from:start,through:end,low,high,
+      contracts:chain.contracts,fetchEvidence:chain.fetchEvidence,truncated:chain.truncated,settings:config,signalAt:row.barEnd!,now})
+    const initial=auditAt(Date.now())
+    if(!initial.audit.fetch.complete)return {...optionWait('Opsiyon zinciri eksik veya veri bütünlüğü doğrulanamadı.'),chainAudit:initial.audit}
+    if(!initial.contracts.length)return {...optionWait('Vade, yön, kullanım fiyatı, delta, kotasyon ve spread kapılarından geçen sözleşme yok.'),chainAudit:initial.audit}
+    const annual = await provider.history(asset.symbol,asset.exchange,scan.settings.feed,Date.now()).catch(()=>null)
+    const created=Date.now()
+    const final=auditAt(created)
+    if(created>=Date.parse(session.core_end)||!optionDirection(row,scan,created).choice||!stillAllowed())
+      return {...optionWait('Öneri hazırlanırken seans, dayanak veya olay riski geçerliliği değişti.'),chainAudit:final.audit}
+    let recommendation=selectOption(final.contracts,row,choice,scan,config,training(),created)
+    if(!recommendation)return {...optionWait('Sözleşme son tazelik kontrolünden geçemedi.'),chainAudit:final.audit}
+    recommendation={...recommendation,chainAudit:final.audit,high52:annual?.high52??null,low52:annual?.low52??null,
+      directionEvidence:recommendation.directionEvidence&&eventGate?{...recommendation.directionEvidence,eventGate}:recommendation.directionEvidence}
+    if (!stillAllowed()) return {...optionWait('Otomatik tarama artık geçerli değil.'),chainAudit:final.audit}
     const inserted = database().prepare(
       "INSERT OR IGNORE INTO us_option_records(id, watch_key, at, status, value) SELECT ?, ?, ?, 'OPEN', ? " +
       "WHERE (SELECT count(*) FROM us_option_records WHERE status = 'OPEN') < ?",
@@ -109,7 +116,7 @@ export function startUsOptions(database: () => DatabaseSync) {
       return found ? { action: found.contract.side, reason: 'Aynı dayanak sinyali daha önce kaydedildi.', recommendation: found }
         : optionWait('Sanal takip kapasitesi dolu.')
     }
-    return { action: recommendation.contract.side, reason: recommendation.reason, recommendation }
+    return { action: recommendation.contract.side, reason: recommendation.reason, recommendation, chainAudit:final.audit }
   }
 
   async function follow(provider: Provider | undefined, notify: (record: Recommendation) => void, now = Date.now()) {
