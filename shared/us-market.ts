@@ -446,7 +446,23 @@ export interface UsOptionScanProgress {
   outcomes: { symbol: string; status: UsOptionScanOutcome; reason: string }[]
 }
 
+export interface UsOptionUnderlying {
+  symbol: string
+  name: string
+  listingExchange: string
+  calendarExchange: UsExchange
+  kind: 'STOCK' | 'ETF'
+  eligibility: 'OPTIONABLE' | 'NOT_OPTIONABLE' | 'UNKNOWN'
+}
+export interface UsOptionUniverseView {
+  observedAt: string | null
+  state: 'READY' | 'STALE' | 'UNAVAILABLE'
+  error: string | null
+  stocks: UsOptionUnderlying[]
+  etfs: { symbol: string; asset: UsOptionUnderlying | null }[]
+}
 export interface UsOptionView {
+  universe?: UsOptionUniverseView
   scan?: UsOptionScanProgress | null
   settings: UsOptionSettings
   records: UsOptionRecommendation[]
