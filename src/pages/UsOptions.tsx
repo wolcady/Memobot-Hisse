@@ -116,7 +116,7 @@ export function UsOptions() {
       <Link className="button secondary" to="/abd-bildirimler">Telegram</Link>
     </>} />
     <section className="panel">
-      <PanelHeading title="Otonom opsiyon taraması" description="V5-012 · ABD Top 100 + ETF havuzu · Her tamamlanmış 15 dakikalık otomatik tarama" />
+      <PanelHeading title="Otonom opsiyon taraması" description="V5-013 · ABD Top 100 + ETF havuzu · Her tamamlanmış 15 dakikalık otomatik tarama" />
       <div className="settings-body">
         <p><strong>V5 ilk sürüm: yalnızca CALL ve PUT satın alma (sanal takip).</strong></p>
         <p>Açık opsiyon satışı: Kapalı · Çok bacaklı stratejiler: Kapalı · Gerçek emir: Kapalı.</p>
@@ -181,6 +181,23 @@ export function UsOptions() {
       </div>
     </section>
     <section className="panel">
+      <PanelHeading title="Bağımsız USD sanal opsiyon portföyü" description="Hisse portföyü ve Alpaca hesabından ayrı · yalnızca sanal prim muhasebesi" />
+      <div className="settings-body">
+        {view?.portfolio?(()=>{
+          const p=view.portfolio
+          return <>
+            <p>Durum: {({NOT_STARTED:'İlk işlem bekleniyor',READY:'Güncel',INCOMPLETE_VALUATION:'Değerleme eksik',INTEGRITY_ERROR:'Muhasebe hatası — yeni işlem kapalı'})[p.state]} · {time.format(new Date(p.observedAt))}</p>
+            <div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Başlangıç sermayesi</th><th>Kullanılabilir nakit</th><th>Açık maliyet</th><th>Açık değer</th><th>Portföy değeri</th></tr></thead><tbody><tr><td>{money(p.initialCapitalUsd)}</td><td>{money(p.cashUsd)}</td><td>{money(p.openCostUsd)}</td><td>{money(p.openValueUsd)}</td><td>{money(p.equityUsd)}</td></tr></tbody></table></div>
+            <div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Gerçekleşmiş PnL</th><th>Gerçekleşmemiş PnL</th><th>Toplam PnL</th><th>Getiri</th><th>İhtiyatlı değer alt sınırı</th></tr></thead><tbody><tr><td>{money(p.realizedPnlUsd)}</td><td>{money(p.unrealizedPnlUsd)}</td><td>{money(p.totalPnlUsd)}</td><td>{p.returnPercent===null?'—':decimal.format(p.returnPercent)+'%'}</td><td>{money(p.conservativeEquityUsd)}</td></tr></tbody></table></div>
+            <p>Açık {p.openCount} · Ölçülen kapanış {p.closedMeasuredCount} · Eski portföy dışı kayıt {p.legacyRecords} · Eski kotasyon {p.staleMarks} · Ölçülemeyen vade {p.unresolvedExpiries} ({money(p.unresolvedCostUsd)} ayrılmış maliyet)</p>
+            <p>Komisyon/slippage modeli henüz yok; ask giriş, bid çıkış ve değerleme. Güncel olmayan değerler toplam PnL olarak gösterilmez. {p.reasons.join(' · ')}</p>
+            <details><summary>Son 60 nakit hareketi</summary><div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Zaman</th><th>Kayıt</th><th>Hareket</th><th>Nakit değişimi</th><th>Gerçekleşen PnL</th></tr></thead><tbody>{p.movements.map(m=><tr key={m.recordId+'/'+m.kind}><td>{time.format(new Date(m.at))}</td><td>{m.recordId}</td><td>{({BUY:'Prim ödemesi',SELL:'Ölçülen çıkış',UNMEASURED:'Vade ölçülemedi'})[m.kind]}</td><td>{money(m.cashChangeUsd)}</td><td>{money(m.realizedPnlUsd)}</td></tr>)}</tbody></table></div></details>
+          </>
+        })():<p>Portföy verisi bekleniyor.</p>}
+        <p>İlk işlemde sermaye sabitlenir. Sonraki risk ayarı değişiklikleri nakit eklemez. Eski öneriler geriye dönük fonlanmaz.</p>
+      </div>
+    </section>
+    <section className="panel">
       <PanelHeading title="Opsiyon Risk Yöneticisi" description="Referans sermaye · tam prim kaybı · ortak CALL/PUT limitleri" />
       <div className="settings-body">
         {view?.risk&&<>
@@ -189,7 +206,7 @@ export function UsOptions() {
           <p>Kapanan brüt zarar / ölçülemeyen vade rezervi: {money(view.risk.realizedGrossLossUsd)} · Açık pozisyon giriş bazlı zarar: {money(view.risk.openEntryLossUsd)} · Güncel olmayan kotasyon rezervi: {money(view.risk.unknownMarkPremiumUsd)}</p>
           <p>{view.risk.dailyLocked?'Günlük zarar kilidi aktif.':view.risk.reasons.length?'Yeni öneri engelli.':'Genel risk kapısı açık.'} {view.risk.reasons.join(' · ')}</p>
         </>}
-        <p>Bu bir bakiye veya günlük net PnL değildir. V5-013 sanal nakit muhasebesinden önce sabit referans sermaye kullanılır; eski miktarsız kayıtlar ve eksik korelasyon ihtiyatlı ele alınır.</p>
+        <p>Bu günlük net PnL değildir. Risk referansı başlangıç portföy sermayesini aşamaz; yeni pozisyon ayrıca kullanılabilir nakitle sınırlıdır. Eski miktarsız kayıtlar ve eksik korelasyon ihtiyatlı ele alınır.</p>
         {view?.scan?.chainAudits&&<div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Dayanak</th><th>Risk incelenen</th><th>Geçen</th><th>Seçilen adet</th><th>Engeller</th></tr></thead><tbody>{Object.values(view.scan.chainAudits).filter(a=>a.riskSummary).map(a=><tr key={a.underlying}><td>{a.underlying}</td><td>{a.riskSummary!.evaluated}</td><td>{a.riskSummary!.passed}</td><td>{a.riskSummary!.bestQuantity??'—'}</td><td>{Object.entries(a.riskSummary!.rejected).map(([k,v])=>k+': '+v).join(' · ')||'—'}</td></tr>)}</tbody></table></div>}
       </div>
     </section>
@@ -357,6 +374,7 @@ function OptionCard({ record }: { record: UsOptionRecommendation }) {
       actions={<Badge tone="teal">{optionsLabels[record.status]}</Badge>} />
     <div className="settings-body">
       <p>{record.strategy} · {record.strategyVersion} · {record.reason}</p>
+      {record.portfolioEntry?<p>Sanal portföy: {record.portfolioEntry.quantity} sözleşme · Giriş maliyeti {money(record.portfolioEntry.costUsd)} · {record.status==='OPEN'?'Açık':record.exitBid===null?'Çıkış ölçülemedi':'Ölçülen brüt PnL '+money(Math.round((record.exitBid*record.portfolioEntry.multiplier*record.portfolioEntry.quantity-record.portfolioEntry.costUsd)*100)/100)}</p>:<p>Eski takip kaydı · Sanal USD portföyüne dahil değil.</p>}
       {record.riskEvidence&&<div className="fundamental-table-wrap">
         <h4>Risk ve pozisyon büyüklüğü</h4><p>Sözleşme adedi: {record.riskEvidence.quantity} · Toplam prim: {money(record.riskEvidence.premiumUsd)} · Azami prim kaybı: {money(record.riskEvidence.maximumLossUsd)} · Planlanan stop kaybı: {money(record.riskEvidence.plannedStopLossUsd)}</p>
         <p>Korelasyonlu mevcut prim: {money(record.riskEvidence.correlatedPremiumUsd)} · Bilinmeyen korelasyon: {record.riskEvidence.unknownCorrelationCount} · En yüksek yönlü korelasyon: {record.riskEvidence.maxSignedCorrelation===null?'—':decimal.format(record.riskEvidence.maxSignedCorrelation)}. Komisyon hariç; stop garanti değildir.</p>

@@ -64,3 +64,9 @@ test('daily lock schema persists by NY date without modifying earlier dates',()=
  assert.equal(db.prepare('SELECT 1 FROM us_option_risk_locks WHERE day=?').get('2025-11-25'),undefined)
  }finally{db.close()}
 })
+
+test('available virtual cash bounds whole-contract sizing in addition to risk budgets',()=>{
+ assert.equal(evaluate([],{availableCashUsd:150}).evidence?.quantity,1)
+ assert.equal(evaluate([],{availableCashUsd:99}).reason,'PORTFOLIO_CASH_LIMIT')
+ assert.equal(evaluate([],{availableCashUsd:NaN}).reason,'PORTFOLIO_CASH_INVALID')
+})

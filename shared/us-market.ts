@@ -637,7 +637,48 @@ export interface UsOptionDirectionEvidence {
   underlyingRewardRisk: number
 }
 
+export interface UsOptionPortfolioEntry {
+  version:string
+  quantity:number
+  multiplier:number
+  costUsd:number
+  openedAt:string
+}
+export interface UsOptionPortfolioMovement {
+  recordId:string
+  at:string
+  kind:'BUY'|'SELL'|'UNMEASURED'
+  cashChangeUsd:number
+  realizedPnlUsd:number|null
+}
+export interface UsOptionPortfolioView {
+  version:string
+  state:'NOT_STARTED'|'READY'|'INCOMPLETE_VALUATION'|'INTEGRITY_ERROR'
+  initializedAt:string|null
+  observedAt:string
+  initialCapitalUsd:number
+  cashUsd:number|null
+  openCostUsd:number|null
+  knownOpenValueUsd:number|null
+  openValueUsd:number|null
+  equityUsd:number|null
+  conservativeEquityUsd:number|null
+  realizedPnlUsd:number|null
+  unrealizedPnlUsd:number|null
+  totalPnlUsd:number|null
+  returnPercent:number|null
+  staleMarks:number
+  unresolvedExpiries:number
+  unresolvedCostUsd:number
+  legacyRecords:number
+  openCount:number
+  closedMeasuredCount:number
+  feesUsd:number
+  movements:UsOptionPortfolioMovement[]
+  reasons:string[]
+}
 export interface UsOptionRecommendation {
+  portfolioEntry?: UsOptionPortfolioEntry
   riskEvidence?: UsOptionRiskEvidence
   scoreEvidence?: UsOptionScoreEvidence
   liquidityEvidence?: UsOptionLiquidityEvidence
@@ -725,6 +766,7 @@ export interface UsOptionUniverseView {
   etfs: { symbol: string; asset: UsOptionUnderlying | null }[]
 }
 export interface UsOptionView {
+  portfolio?: UsOptionPortfolioView
   risk?: UsOptionRiskView
   eventCalendar?: UsOptionCalendarView
   universe?: UsOptionUniverseView

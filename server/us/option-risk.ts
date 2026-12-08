@@ -81,7 +81,7 @@ export function optionRiskSnapshot(records:readonly RiskRecord[],limits:UsOption
  return {version:optionRiskVersion,day,limits,openCount:open.length,openPremiumUsd:money(openPremiumUsd),callPremiumUsd:money(callPremiumUsd),putPremiumUsd:money(putPremiumUsd),
  realizedGrossLossUsd:money(realizedGrossLossUsd),openEntryLossUsd:money(openEntryLossUsd),unknownMarkPremiumUsd:money(unknownMarkPremiumUsd),dailyLossUsd,dailyLossLimitUsd,dailyLocked,legacyUnknownCount,reasons}
 }
-export function evaluateOptionRisk(input:{symbol:string;contract:UsOptionContract;liquidity:UsOptionLiquidityEvidence;stop:number;stockFeed:RiskRecord['stockFeed'];returns:UsOptionRiskReturn[];records:readonly RiskRecord[];book:UsOptionRiskView;now:number}):
+export function evaluateOptionRisk(input:{symbol:string;contract:UsOptionContract;liquidity:UsOptionLiquidityEvidence;stop:number;stockFeed:RiskRecord['stockFeed'];returns:UsOptionRiskReturn[];records:readonly RiskRecord[];book:UsOptionRiskView;now:number;availableCashUsd?:number}):
  {evidence:UsOptionRiskEvidence;reason?:never}|{evidence?:never;reason:string}{
  const {symbol,contract:c,liquidity:l,stop,returns,records,book,now}=input
  const limits=book.limits
@@ -105,6 +105,10 @@ export function evaluateOptionRisk(input:{symbol:string;contract:UsOptionContrac
  ['CORRELATION_LIMIT',pct(limits.maxCorrelatedPremiumPercent)-correlatedPremiumUsd],
  ['DAILY_LOSS_BUDGET',book.dailyLossLimitUsd-book.dailyLossUsd-book.unknownMarkPremiumUsd],
  ]
+ if(input.availableCashUsd!==undefined){
+  if(!finite(input.availableCashUsd)||input.availableCashUsd<0)return {reason:'PORTFOLIO_CASH_INVALID'}
+  budgets.push(['PORTFOLIO_CASH_LIMIT',input.availableCashUsd])
+ }
  budgets.sort((a,b)=>a[1]-b[1])
  const budget=budgets[0][1],unit=c.ask*100
  const qty=Math.min(limits.maxContracts,l.askSize,Math.floor((budget+1e-8)/unit))
