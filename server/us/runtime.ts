@@ -460,7 +460,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     const scanId = job?.state === 'RUNNING' ? job.scanId : undefined
     const allowed = (symbol: string, report: UsScanReport) => {
       const current = optionScan()
-      if (closing || !options.settings().automatic || current?.scanId !== scanId || current.state !== 'RUNNING' ||
+      if (closing || !options.settings().automatic || !current || !scanId || current.scanId !== scanId || current.state !== 'RUNNING' ||
         !current.pending.includes(symbol) || !optionScanFresh(current,Date.now())) return false
       const policy = activePolicy()
       const ranking = read<UniverseSnapshot>('universe-ranking/latest/' + report.settings.feed)
@@ -478,14 +478,14 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
       if (!scanId || closing || !options.settings().automatic) return
       const raw = database().prepare('SELECT value FROM us_scan_reports WHERE id=?').get(scanId)
       const current = optionScan()
-      if (current?.scanId !== scanId || current.state !== 'RUNNING') return
+      if (!current || current.scanId !== scanId || current.state !== 'RUNNING') return
       if (!raw) { saveOptionScan(endOptionScan(current,'CANCELLED',Date.now())); optionError='Dayanak taraması arşivde yok.'; return }
       const report = JSON.parse(String(raw.value)) as UsScanReport
       const assets = new Map(catalog().assets.map(asset => [asset.symbol, asset]))
       const rows = new Map(report.results.map(row => [row.symbol,row]))
       for (const symbol of current.pending.slice(0,optionScanBatchSize)) {
         const before = optionScan()
-        if (closing || !options.settings().automatic || before?.scanId !== scanId || before.state !== 'RUNNING') break
+        if (closing || !options.settings().automatic || !before || before.scanId !== scanId || before.state !== 'RUNNING') break
         if (!optionScanFresh(before,Date.now())) { saveOptionScan(endOptionScan(before,'EXPIRED',Date.now())); break }
         const asset = assets.get(symbol), row = rows.get(symbol)
         let outcome: UsOptionScanProgress['outcomes'][number]
@@ -501,7 +501,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
           outcome = {symbol,status:'ERROR',reason}
         }
         const after = optionScan()
-        if (after?.scanId !== scanId || after.state !== 'RUNNING') break
+        if (!after || after.scanId !== scanId || after.state !== 'RUNNING') break
         saveOptionScan(recordOptionScan(after,symbol,outcome.status,outcome.reason,Date.now()))
         if (outcome.status==='ERROR') break
       }
