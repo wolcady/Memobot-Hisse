@@ -105,7 +105,27 @@ export function UsOptions() {
       <Link className="button secondary" to="/abd-bildirimler">Telegram</Link>
     </>} />
     <section className="panel">
-      <PanelHeading title="Opsiyon zinciri" />
+      <PanelHeading title="Otonom opsiyon taraması" description="V5-001 · ABD Top 100 · Her tamamlanmış 15 dakikalık otomatik tarama" />
+      <div className="settings-body">
+        <p><strong>V5 ilk sürüm: yalnızca CALL ve PUT satın alma (sanal takip).</strong></p>
+        <p>Açık opsiyon satışı: Kapalı · Çok bacaklı stratejiler: Kapalı · Gerçek emir: Kapalı.</p>
+        <p>Otomatik öneri: {view ? view.settings.automatic ? 'Açık' : 'Kapalı' : '—'}. Açık kayıtların takibi tarama listesinden bağımsızdır.</p>
+        {view?.scan ? <>
+          <p>Son dayanak kapanışı: {view.scan.barEnd ? time.format(new Date(view.scan.barEnd)) : '—'}</p>
+          <p>Durum: {{RUNNING:'İşleniyor',COMPLETE:'Tamamlandı',EXPIRED:'Süresi doldu',SUPERSEDED:'Yeni tarama geldi',CANCELLED:'Durduruldu'}[view.scan.state]}</p>
+          <progress max={Math.max(1,view.scan.total)} value={view.scan.outcomes.length} aria-label="Opsiyon tarama ilerlemesi"/>
+          <p>{view.scan.outcomes.length}/{view.scan.total} sonuçlandı · {view.scan.pending.length} bekliyor · {view.scan.outcomes.filter(row=>row.status==='TRACKING').length} takipte · {view.scan.outcomes.filter(row=>row.status==='WAIT').length} bekle · {view.scan.outcomes.filter(row=>row.status==='SKIPPED').length} atlandı · {view.scan.outcomes.filter(row=>row.status==='ERROR').length} hata</p>
+          <details><summary>Tarama sonuçları ve gerekçeler</summary>
+            <div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th scope="col">Dayanak</th><th scope="col">Sonuç</th><th scope="col">Gerekçe</th></tr></thead><tbody>
+              {view.scan.outcomes.map(row=><tr key={row.symbol}><td>{row.symbol}</td><td>{{WAIT:'BEKLE',TRACKING:'Takipte',SKIPPED:'Atlandı',ERROR:'Hata'}[row.status]}</td><td>{row.reason}</td></tr>)}
+              {view.scan.pending.map(symbol=><tr key={symbol}><td>{symbol}</td><td>Kuyrukta</td><td>Değerlendirme bekleniyor</td></tr>)}
+            </tbody></table></div>
+          </details>
+        </> : <p>İlk otomatik opsiyon taraması bekleniyor.</p>}
+      </div>
+    </section>
+    <section className="panel">
+      <PanelHeading title="Manuel opsiyon zinciri" />
       <div className="settings-body">
         <form onSubmit={event => { event.preventDefault(); if (!busy) void load() }}>
           <div className="settings-fields">
@@ -145,7 +165,7 @@ export function UsOptions() {
             </Field>)}
           </div>
           <p><label><input type="checkbox" checked={settings.automatic} disabled={busy}
-            onChange={event => setSettings({ ...settings, automatic: event.target.checked })} /> Otomatik teknik taramada opsiyon önerisi oluştur</label></p>
+            onChange={event => setSettings({ ...settings, automatic: event.target.checked })} /> Otomatik Top 100 taramasında sanal opsiyon önerisi oluştur</label></p>
           <button className="button secondary small" type="submit" disabled={busy}>Ayarları kaydet</button>
         </>}
       </form>
