@@ -24,6 +24,7 @@ import { startUsForwardModels, UsForwardModelError, usForwardModelSchema } from 
 import { researchAvailable, runFundamentalResearch, UsResearchError } from './fundamental-research.ts'
 import type { ResearchCredentials } from './fundamental-research.ts'
 import { startUsOptions, usOptionSchema } from './options-ledger.ts'
+import { startOptionPaperOrders,optionPaperSchema } from './option-paper.ts'
 import { UsOptionInputError, optionDay } from './options-strategy.ts'
 import { buildOptionMarket } from './option-market.ts'
 import { fetchOptionCalendar, optionCalendarView, parseOptionNews, evaluateOptionEvents, eventGateFresh, calendarCurrent, type OptionEventCalendar, type OptionNews } from './option-events.ts'
@@ -114,6 +115,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
   const paper = startPaperOrders(database)
   const notices = startUsNotices(database, telegram)
   const options = startUsOptions(database)
+  const optionPaper=startOptionPaperOrders(database)
   let optionsTask: Promise<void> | undefined
   let nextOptionCheck = 0
   let optionError: string | null = null
@@ -176,6 +178,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     next.exec(paperOrderSchema)
     next.exec(usNoticeSchema)
     next.exec(usOptionSchema)
+    next.exec(optionPaperSchema)
     next.exec(usForwardSchema)
     next.exec(usForwardModelSchema)
     next.exec(usRangeArchiveSchema)
@@ -513,7 +516,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
   function saveOptionScan(job: UsOptionScanProgress) {
     save('option-scan/latest',job)
   }
-  function optionsView() { return { ...options.view(optionError), scan: optionScan() ?? null, universe:optionCatalogView(), eventCalendar:optionCalendarView(eventCalendar(),!!calendarKey(),Date.now(),optionCalendarError) } }
+  function optionsView() { return { ...options.view(optionError), paper:{mode:'DISABLED' as const,orders:optionPaper.list().map(({id,symbol,side,qty,limit,state,filled,average,status,updatedAt})=>({id,symbol,side,qty,limit,state,filled,average,status,updatedAt}))}, scan: optionScan() ?? null, universe:optionCatalogView(), eventCalendar:optionCalendarView(eventCalendar(),!!calendarKey(),Date.now(),optionCalendarError) } }
   function enqueueOptionScan(report: UsScanReport, top: ReadonlySet<string>) {
     const prior = optionScan()
     if (!shouldEnqueueOptionScan(prior,report,[...top])) return

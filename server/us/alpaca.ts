@@ -5,6 +5,7 @@ import type {
 } from '../../shared/us-market.ts'
 import type { ConnectionEnvironment } from '../connections/store.ts'
 import { collectOptionChain, optionIdentity } from './option-chain.ts'
+import { optionPaperPayload,parseOptionPaperFill,type OptionPaperPlan } from './option-paper.ts'
 import { parseOptionGreeks } from './option-greeks.ts'
 import { parseOptionIv } from './option-volatility.ts'
 import { nonnegativeInteger,parseContractMetadata,parsePreviousOptionVolume,type ContractMetadata,type OptionVolume } from './option-liquidity.ts'
@@ -215,6 +216,18 @@ export function alpacaPaperClient(access: Credentials, request: typeof fetch = f
   return {
     account,
     calendar,
+    async submitOptionPaperLimit(plan:OptionPaperPlan){
+      return parseOptionPaperFill(await exchange<unknown>(paperOrigin,'/v2/orders',undefined,'POST',optionPaperPayload(plan)),plan.id)
+    },
+    async optionPaperOrder(id:string){
+      if(!/^mbo-[0-9a-f]{40}$/.test(id))throw new AlpacaRequestError('Opsiyon PAPER emir kimliği geçersiz.')
+      try{return parseOptionPaperFill(await get<unknown>(paperOrigin,'/v2/orders:by_client_order_id',new URLSearchParams({client_order_id:id})),id)}
+      catch(error){if(error instanceof AlpacaRequestError&&error.status===404)return null;throw error}
+    },
+    async cancelOptionPaperOrder(id:string){
+      if(!orderUuid.test(id))throw new AlpacaRequestError('Opsiyon PAPER broker kimliği geçersiz.')
+      await exchange<void>(paperOrigin,'/v2/orders/'+id,undefined,'DELETE')
+    },
     async submitPaperBracket(order: Pick<UsPaperOrder, 'id' | 'symbol' | 'plan'>) {
       const { id, symbol, plan } = order
       if (!/^mbp-[0-9a-f]{40}$/.test(id) || !usSymbol.test(symbol) || !Number.isSafeInteger(plan.qty) || plan.qty <= 0 ||

@@ -934,6 +934,7 @@ export interface UsOptionBacktestReport {
   warnings:string[]
 }
 export interface UsOptionView {
+  paper?: {mode:'DISABLED';orders:{id:string;symbol:string;side:'buy'|'sell';qty:number;limit:number;state:string;filled:number;average:number|null;status:string|null;updatedAt:string}[]}
   access?: {mode:'LOCAL'|'REMOTE_READ_ONLY'; canControl:boolean}
   generatedAt?:string
   learning?:UsOptionLearningView
