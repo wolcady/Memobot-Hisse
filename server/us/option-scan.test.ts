@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { DatabaseSync } from 'node:sqlite'
 import type { UsAsset, UsOptionContract, UsScanReport } from '../../shared/us-market.ts'
-import { newOptionScan, recordOptionScan, endOptionScan, optionScanFresh, optionScanBatchSize } from './option-scan.ts'
+import { newOptionScan, recordOptionScan, endOptionScan, optionScanFresh, optionScanBatchSize, shouldEnqueueOptionScan } from './option-scan.ts'
 import { startUsOptions, usOptionSchema } from './options-ledger.ts'
 
 const now=Date.parse('2025-11-24T15:32:00Z')
@@ -77,4 +77,15 @@ test('superseded in-flight chain cannot create a new virtual position',async t=>
   assert.equal(result.action,'BEKLE')
   assert.equal(ledger.hasOpen(),false)
   assert.equal(ledger.view(null).records.length,0)
+})
+
+test('restart or duplicate scan of the same candle preserves previous progress',()=>{
+  const job=recordOptionScan(newOptionScan(report,symbols,now),symbols[0],'WAIT','no chain',now)
+  const persisted=JSON.parse(JSON.stringify(job))
+  assert.equal(shouldEnqueueOptionScan(persisted,{...report,id:'repeat'},symbols),false)
+  assert.equal(shouldEnqueueOptionScan(persisted,{...report,id:'older',marketBarEnd:'2025-11-24T15:15:00Z'},symbols),false)
+  assert.equal(shouldEnqueueOptionScan(persisted,{...report,id:'missing',marketBarEnd:null},symbols),false)
+  assert.equal(shouldEnqueueOptionScan(persisted,{...report,id:'next',marketBarEnd:'2025-11-24T15:45:00Z'},symbols),true)
+  assert.equal(shouldEnqueueOptionScan(persisted,{...report,id:'new-scope'},symbols.slice(1)),true)
+  assert.equal(shouldEnqueueOptionScan(persisted,{...report,id:'new-policy',policyVersion:'p2'},symbols),true)
 })
