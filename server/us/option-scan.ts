@@ -14,7 +14,7 @@ export function newOptionScan(report: UsScanReport, top: readonly string[], now:
   const at = new Date(now).toISOString()
   const job: UsOptionScanProgress = { scanId: report.id, feed:report.settings.feed, policyVersion:report.policyVersion, barEnd: report.marketBarEnd,
     publishedAt: report.publishedAt ?? report.at, updatedAt: at, state: 'RUNNING',
-    total: symbols.length, pending: [], outcomes: [] }
+    total: symbols.length, pending: [], directions: {}, outcomes: [] }
   const rows = new Map(report.results.map(row => [row.symbol,row]))
   for (const symbol of symbols) {
     const reason=excluded.get(symbol)
@@ -23,6 +23,7 @@ export function newOptionScan(report: UsScanReport, top: readonly string[], now:
     if (!row) { job.outcomes.push({symbol,status:'SKIPPED',reason:'Tarama satırı yok.'}); continue }
     const direction = optionDirection(row,report,now)
     if (!direction.choice) { job.outcomes.push({symbol,status:'WAIT',reason:direction.reason}); continue }
+    job.directions![symbol]=direction.choice.evidence
     job.pending.push(symbol)
   }
   if (!optionScanFresh(job, now)) return endOptionScan(job,'EXPIRED',now)
