@@ -5,6 +5,7 @@ import type {
 } from '../../shared/us-market.ts'
 import type { ConnectionEnvironment } from '../connections/store.ts'
 import { collectOptionChain, optionIdentity } from './option-chain.ts'
+import { parseOptionGreeks } from './option-greeks.ts'
 
 const paperOrigin = 'https://paper-api.alpaca.markets'
 const dataOrigin = 'https://data.alpaca.markets'
@@ -17,7 +18,7 @@ export interface AlpacaBar { t: string; o: number; h: number; l: number; c: numb
 export interface UsSession { date: string; core_start: string; core_end: string }
 interface OptionSnapshot {
   latestQuote?: { bp?: number; ap?: number; t?: string }
-  greeks?: { delta?: number }
+  greeks?: { delta?: number; gamma?:number; theta?:number; vega?:number; rho?:number }
 }
 
 function stockQuote(value?: { bp?: number; ap?: number; t?: string }) {
@@ -36,11 +37,12 @@ function optionContract(symbol: string, snapshot: OptionSnapshot, now: number): 
   const ask = quote?.ap
   const quoted = Number.isFinite(at) && at <= now && typeof bid === 'number' && typeof ask === 'number' &&
     Number.isFinite(bid) && Number.isFinite(ask) && bid >= 0 && ask > 0 && ask >= bid
-  const delta = snapshot?.greeks?.delta
+  const greeks=parseOptionGreeks(snapshot?.greeks,now)
+  const delta = greeks.delta
   return {
     symbol, side, expiration, strike, bid: quoted ? bid : null,
     ask: quoted ? ask : null, quoteAt: quoted ? new Date(at).toISOString() : null,
-    delta: typeof delta === 'number' && Number.isFinite(delta) && Math.abs(delta) <= 1 ? delta : null,
+    delta: typeof delta === 'number' && Number.isFinite(delta) && Math.abs(delta) <= 1 ? delta : null, greeks,
   }
 }
 

@@ -1,6 +1,9 @@
 import type { UsOptionChainAudit, UsOptionChainFetchEvidence, UsOptionContract, UsOptionFeed, UsOptionSettings } from '../../shared/us-market.ts'
 
-export const optionChainVersion='option-chain-v1'
+import { evaluateOptionGreeks } from './option-greeks.ts'
+import type { UsOptionGreeksEvidence } from '../../shared/us-market.ts'
+
+export const optionChainVersion='option-chain-v2'
 export const maxChainPages=9
 const dayMs=86400000
 const ny=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York',dateStyle:'short'})
@@ -18,6 +21,8 @@ type Scope={from:string;through:string;side?:'CALL'|'PUT';low?:number;high?:numb
 export type OptionWindowResult={truncated:boolean;contracts:UsOptionContract[];fetchEvidence:UsOptionChainFetchEvidence}
 const sorted=(rows:UsOptionContract[])=>rows.sort((a,b)=>a.expiration.localeCompare(b.expiration)||a.strike-b.strike||a.side.localeCompare(b.side)||a.symbol.localeCompare(b.symbol))
 function day(n:number){return new Date(n).toISOString().slice(0,10)}
+// Receipt time can differ across pages without changing the vendor values.
+function comparable(c:UsOptionContract){return JSON.stringify({...c,greeks:c.greeks?{...c.greeks,receivedAt:undefined}:undefined})}
 /** Bound total provider requests, never publish incomplete results as complete. */
 export async function collectOptionChain(underlying:string,scope:Scope,feed:UsOptionFeed,
  read:(query:URLSearchParams)=>Promise<Page>,decode:(symbol:string,snapshot:unknown,now:number)=>UsOptionContract|null,clock=Date.now):Promise<OptionWindowResult>{
@@ -53,7 +58,7 @@ export async function collectOptionChain(underlying:string,scope:Scope,feed:UsOp
     const old=local.get(symbol)
     if(old){
      evidence.duplicateCount++
-     if(JSON.stringify(old)!==JSON.stringify(contract)){evidence.conflicts++;localBad.add(symbol);local.delete(symbol)}
+     if(comparable(old)!==comparable(contract)){evidence.conflicts++;localBad.add(symbol);local.delete(symbol)}
     }else local.set(symbol,contract)
    }
    const token=response.next_page_token
@@ -73,7 +78,7 @@ export async function collectOptionChain(underlying:string,scope:Scope,feed:UsOp
   for(const [symbol,contract] of local){
    if(bad.has(symbol))continue
    const old=rows.get(symbol)
-   if(old){evidence.duplicateCount++;if(JSON.stringify(old)!==JSON.stringify(contract)){evidence.conflicts++;bad.add(symbol);rows.delete(symbol)}}
+   if(old){evidence.duplicateCount++;if(comparable(old)!==comparable(contract)){evidence.conflicts++;bad.add(symbol);rows.delete(symbol)}}
    else rows.set(symbol,contract)
   }
   return complete
@@ -84,10 +89,12 @@ export async function collectOptionChain(underlying:string,scope:Scope,feed:UsOp
  return {truncated:!evidence.complete,contracts:sorted([...rows.values()]),fetchEvidence:evidence}
 }
 export function auditOptionChain(input:{underlying:string;side:'CALL'|'PUT';feed:UsOptionFeed;from:string;through:string;low:number;high:number;
- contracts:readonly UsOptionContract[];fetchEvidence?:UsOptionChainFetchEvidence;truncated:boolean;settings:UsOptionSettings;signalAt:string;now:number}){
+ contracts:readonly UsOptionContract[];fetchEvidence?:UsOptionChainFetchEvidence;truncated:boolean;settings:UsOptionSettings;signalAt:string;now:number;underlyingPrice:number}){
  const {underlying,side,feed,from,through,low,high,contracts,settings,signalAt,now}=input
  const fetch:UsOptionChainFetchEvidence=input.fetchEvidence??{pages:0,partitions:0,rawCount:contracts.length,uniqueCount:contracts.length,excludedRoot:0,invalidIdentity:0,outOfScope:0,duplicateCount:0,conflicts:0,complete:false}
  const rejected:Record<string,number>={}
+ const greekProfiles=new Map<string,UsOptionGreeksEvidence>()
+ const greekCoverage={evaluated:0,passed:0,missing:0,invalid:0,stale:0}
  const reject=(reason:string)=>{rejected[reason]=(rejected[reason]??0)+1;return false}
  const counts=new Map<string,number>()
  for(const c of contracts)counts.set(c.symbol,(counts.get(c.symbol)??0)+1)
@@ -105,10 +112,20 @@ export function auditOptionChain(input:{underlying:string;side:'CALL'|'PUT';feed
   if(!finite(spread)||spread>settings.maxSpreadPercent)return reject('SPREAD')
   const stop=Number((c.ask*(1-settings.stopPercent/100)).toFixed(4)),target=Number((c.ask*(1+settings.targetPercent/100)).toFixed(4))
   if(!(stop>0&&stop<c.bid&&target>c.ask))return reject('PREMIUM_PLAN')
+  greekCoverage.evaluated++
+  const greeks=evaluateOptionGreeks(c,input.underlyingPrice,feed,now)
+  if(!greeks.evidence){
+   if(greeks.reason==='GREEKS_MISSING')greekCoverage.missing++
+   else if(greeks.reason==='GREEKS_INVALID')greekCoverage.invalid++
+   else greekCoverage.stale++
+   return reject(greeks.reason)
+  }
+  greekCoverage.passed++
+  greekProfiles.set(c.symbol,greeks.evidence)
   return true
  })
  const complete=!input.truncated&&fetch.complete&&fetch.uniqueCount===contracts.length
  const audit:UsOptionChainAudit={version:optionChainVersion,observedAt:new Date(now).toISOString(),underlying,side,feed,from,through,strikeLow:low,strikeHigh:high,
-  received:contracts.length,eligible:complete?eligible.length:0,fetch:{...fetch,complete},rejected}
- return {audit,contracts:complete?eligible:[]}
+  received:contracts.length,eligible:complete?eligible.length:0,greekCoverage,fetch:{...fetch,complete},rejected}
+ return {audit,contracts:complete?eligible:[],greekProfiles:complete?greekProfiles:new Map<string,UsOptionGreeksEvidence>()}
 }

@@ -9,6 +9,7 @@ import { usMarketRequest } from '../data/us-market'
 const time = new Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul', dateStyle: 'short', timeStyle: 'medium' })
 const currency = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'USD' })
 const decimal = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 3 })
+const greekDecimal=new Intl.NumberFormat('tr-TR',{maximumFractionDigits:6})
 const money = (value: number | null) => value === null ? '—' : currency.format(value)
 const short = new Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
 const optionsLabels: Record<UsOptionRecommendation['status'], string> = {
@@ -105,7 +106,7 @@ export function UsOptions() {
       <Link className="button secondary" to="/abd-bildirimler">Telegram</Link>
     </>} />
     <section className="panel">
-      <PanelHeading title="Otonom opsiyon taraması" description="V5-007 · ABD Top 100 + ETF havuzu · Her tamamlanmış 15 dakikalık otomatik tarama" />
+      <PanelHeading title="Otonom opsiyon taraması" description="V5-008 · ABD Top 100 + ETF havuzu · Her tamamlanmış 15 dakikalık otomatik tarama" />
       <div className="settings-body">
         <p><strong>V5 ilk sürüm: yalnızca CALL ve PUT satın alma (sanal takip).</strong></p>
         <p>Açık opsiyon satışı: Kapalı · Çok bacaklı stratejiler: Kapalı · Gerçek emir: Kapalı.</p>
@@ -156,8 +157,8 @@ export function UsOptions() {
       <PanelHeading title="Opsiyon zinciri kalite kontrolü" description="Vade, kullanım fiyatı, yön, kimlik, kotasyon ve spread denetimi" />
       <div className="settings-body">
         {view?.scan?.chainAudits&&Object.keys(view.scan.chainAudits).length>0?
-          <div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Dayanak</th><th>Yön / akış</th><th>Sayfa</th><th>Zincir</th><th>Uygun / alınan</th><th>Eleme</th></tr></thead><tbody>
-            {Object.values(view.scan.chainAudits).map(a=><tr key={a.underlying}><td>{a.underlying}</td><td>{a.side} / {a.feed}</td><td>{a.fetch.pages}</td><td>{a.fetch.complete?'Tam':'Eksik / engelli'}</td><td>{a.eligible} / {a.received}</td><td>{Object.entries(a.rejected).map(([key,count])=>key+': '+count).join(' · ')||'—'}{a.fetch.conflicts>0?' · Çelişki: '+a.fetch.conflicts:''}</td></tr>)}
+          <div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Dayanak</th><th>Yön / akış</th><th>Sayfa</th><th>Zincir</th><th>Uygun / alınan</th><th>Greeks geçen / incelenen</th><th>Eleme</th></tr></thead><tbody>
+            {Object.values(view.scan.chainAudits).map(a=><tr key={a.underlying}><td>{a.underlying}</td><td>{a.side} / {a.feed}</td><td>{a.fetch.pages}</td><td>{a.fetch.complete?'Tam':'Eksik / engelli'}</td><td>{a.eligible} / {a.received}</td><td>{a.greekCoverage?a.greekCoverage.passed+' / '+a.greekCoverage.evaluated:'—'}</td><td>{Object.entries(a.rejected).map(([key,count])=>key+': '+count).join(' · ')||'—'}{a.fetch.conflicts>0?' · Çelişki: '+a.fetch.conflicts:''}</td></tr>)}
           </tbody></table></div>:<p>İlk zincir kontrolü bekleniyor.</p>}
         <p>Eksik veya çelişkili zincirlerden yeni öneri üretilmez. Dayanak kökü eşleşmeyen seriler dışarıda bırakılır. Sözleşme büyüklüğü ve teslimat türü ayrıca doğrulanmalıdır.</p>
       </div>
@@ -275,10 +276,10 @@ export function UsOptions() {
         {rows.length ? <>
           <div className="fundamental-table-wrap"><table className="fundamental-table">
             <thead><tr><th scope="col">Sözleşme</th><th scope="col">Yön</th><th scope="col">Kullanım fiyatı</th>
-              <th scope="col">Alış</th><th scope="col">Satış</th><th scope="col">Delta</th><th scope="col">Kotasyon zamanı</th></tr></thead>
+              <th scope="col">Alış</th><th scope="col">Satış</th><th scope="col">Delta</th><th scope="col">Gamma</th><th scope="col">Theta</th><th scope="col">Vega</th><th scope="col">Rho</th><th scope="col">Kotasyon zamanı</th></tr></thead>
             <tbody>{rows.slice(page * pageSize, (page + 1) * pageSize).map(row => <tr key={row.symbol}>
               <td>{row.symbol}</td><td>{row.side}</td><td>{money(row.strike)}</td><td>{money(row.bid)}</td><td>{money(row.ask)}</td>
-              <td>{row.delta === null ? '—' : decimal.format(row.delta)}</td><td>{row.quoteAt ? time.format(new Date(row.quoteAt)) : '—'}</td>
+              <td>{row.delta === null ? '—' : decimal.format(row.delta)}</td>{(['gamma','theta','vega','rho'] as const).map(key=><td key={key}>{row.greeks?.[key]==null?'—':greekDecimal.format(row.greeks[key]!)}</td>)}<td>{row.quoteAt ? time.format(new Date(row.quoteAt)) : '—'}</td>
             </tr>)}</tbody>
           </table></div>
           <div className="settings-connection-actions">
@@ -305,6 +306,7 @@ function OptionCard({ record }: { record: UsOptionRecommendation }) {
       actions={<Badge tone="teal">{optionsLabels[record.status]}</Badge>} />
     <div className="settings-body">
       <p>{record.strategy} · {record.strategyVersion} · {record.reason}</p>
+      {record.greeksEvidence&&<GreeksPanel evidence={record.greeksEvidence}/>}
       {record.chainAudit&&<p>Zincir: {record.chainAudit.eligible}/{record.chainAudit.received} uygun · {record.chainAudit.fetch.pages} sayfa · {record.chainAudit.from} – {record.chainAudit.through} · Kullanım {money(record.chainAudit.strikeLow)} – {money(record.chainAudit.strikeHigh)}</p>}
       {record.directionEvidence?.eventGate && <p>Olay riski: {record.directionEvidence.eventGate.status==='PASS'?'Geçti':'Engelli'} · SEC {record.directionEvidence.eventGate.sec} · Haber {record.directionEvidence.eventGate.news} · Takvim {record.directionEvidence.eventGate.calendar}</p>}
       {record.directionEvidence?.marketGate && <p>Piyasa kapısı: {record.directionEvidence.marketGate.status==='PASS'?'Geçti':'Engelli'} · Sektör {record.directionEvidence.marketGate.sectorProxy??'Eşleme yok'} · Göreli hareket {record.directionEvidence.marketGate.relativePoints===null?'—':decimal.format(record.directionEvidence.marketGate.relativePoints)+' puan'}</p>}
@@ -324,6 +326,16 @@ function OptionCard({ record }: { record: UsOptionRecommendation }) {
       {record.history.length >= 4 && <PremiumChart history={record.history} />}
     </div>
   </section>
+}
+
+function GreeksPanel({evidence:g}:{evidence:NonNullable<UsOptionRecommendation['greeksEvidence']>}){
+  return <div className="fundamental-table-wrap">
+    <h4>Greeks duyarlılık analizi</h4>
+    <table className="fundamental-table"><thead><tr><th>Delta</th><th>Gamma</th><th>Theta</th><th>Vega</th><th>Rho</th></tr></thead><tbody><tr>{(['delta','gamma','theta','vega','rho'] as const).map(key=><td key={key}>{greekDecimal.format(g[key])}</td>)}</tr></tbody></table>
+    <p>Dayanak ±%{g.shockPercent} senaryosu · Yön lehine {money(g.favorablePremiumChange)} · Yön aleyhine {money(g.adversePremiumChange)} · Delta değişimi {greekDecimal.format(g.deltaChange)} · Gamma hassasiyeti {g.gammaRisk==='HIGH'?'Yüksek':'Normal'}</p>
+    <p>Delta/Gamma yerel yaklaşık hesap; zaman, volatilite ve faiz sabit varsayılır. Sözleşme başına toplam kâr/zarar değildir. Theta, Vega, Rho sağlayıcı değerleri; ölçek doğrulanana kadar parasal senaryo hesaplanmaz.</p>
+    <p>Alpaca verisi alındı: {time.format(new Date(g.receivedAt))} · Greeks hesaplanma zamanı sağlayıcıdan gelmiyor.</p>
+  </div>
 }
 
 function PremiumChart({ history }: { history: UsOptionRecommendation['history'] }) {

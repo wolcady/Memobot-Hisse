@@ -367,6 +367,7 @@ export interface UsOptionChainAudit {
   strikeHigh: number
   received: number
   eligible: number
+  greekCoverage?: { evaluated:number; passed:number; missing:number; invalid:number; stale:number }
   fetch: UsOptionChainFetchEvidence
   rejected: Record<string,number>
 }
@@ -380,7 +381,38 @@ export interface UsOptionChain {
   contracts: UsOptionContract[]
 }
 
+export interface UsOptionGreeksSnapshot {
+  source: 'ALPACA'
+  receivedAt: string
+  calculatedAt: null
+  delta: number | null
+  gamma: number | null
+  theta: number | null
+  vega: number | null
+  rho: number | null
+}
+export interface UsOptionGreeksEvidence {
+  version: string
+  source: 'ALPACA'
+  receivedAt: string
+  calculatedAt: null
+  quoteAt: string
+  delta: number
+  gamma: number
+  theta: number
+  vega: number
+  rho: number
+  underlyingPrice: number
+  shockPercent: number
+  deltaChange: number
+  favorablePremiumChange: number
+  adversePremiumChange: number
+  gammaRisk: 'NORMAL' | 'HIGH'
+  thetaSign: 'NEGATIVE' | 'ZERO' | 'POSITIVE'
+  selectionPenalty: number
+}
 export interface UsOptionContract {
+  greeks?: UsOptionGreeksSnapshot
   symbol: string
   side: 'CALL' | 'PUT'
   expiration: string
@@ -485,6 +517,7 @@ export interface UsOptionDirectionEvidence {
 }
 
 export interface UsOptionRecommendation {
+  greeksEvidence?: UsOptionGreeksEvidence
   chainAudit?: UsOptionChainAudit
   directionEvidence?: UsOptionDirectionEvidence
   id: string

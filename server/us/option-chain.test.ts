@@ -2,9 +2,10 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import type { UsOptionContract } from '../../shared/us-market.ts'
 import { collectOptionChain,optionIdentity,auditOptionChain,maxChainPages } from './option-chain.ts'
+import { parseOptionGreeks } from './option-greeks.ts'
 const now=Date.parse('2025-11-24T15:32:00Z'),signalAt='2025-11-24T15:30:00Z'
 const symbol='ACME251219C00100000'
-const contract:UsOptionContract={symbol,side:'CALL',expiration:'2025-12-19',strike:100,bid:2,ask:2.1,delta:0.48,quoteAt:'2025-11-24T15:31:59Z'}
+const contract:UsOptionContract={symbol,side:'CALL',expiration:'2025-12-19',strike:100,bid:2,ask:2.1,delta:0.48,quoteAt:'2025-11-24T15:31:59Z',greeks:parseOptionGreeks({delta:0.48,gamma:0.04,theta:-0.05,vega:0.1,rho:0.03},now)}
 const decode=(symbol:string,value:unknown)=>({...value as UsOptionContract,symbol})
 const scope={from:'2025-12-08',through:'2026-01-08',side:'CALL' as const,low:83,high:117}
 const page=(rows:UsOptionContract[],next_page_token?:string)=>({snapshots:Object.fromEntries(rows.map(row=>[row.symbol,row])),next_page_token})
@@ -65,7 +66,7 @@ test('audit excludes stale, crossed, wrong direction, malformed and wide-spread 
   {...contract,symbol:'ACME251219C00104000',strike:104,bid:1},
   {...contract,symbol:'ACME251219P00100000',side:'PUT',delta:-0.48}]
  const result=await collectOptionChain('ACME',{...scope,side:undefined},'opra',async()=>page(variants),decode,()=>now)
- const input={underlying:'ACME',feed:'opra' as const,...scope,settings,signalAt,now,contracts:result.contracts,truncated:result.truncated,fetchEvidence:result.fetchEvidence}
+ const input={underlying:'ACME',feed:'opra' as const,...scope,settings,signalAt,now,underlyingPrice:100,contracts:result.contracts,truncated:result.truncated,fetchEvidence:result.fetchEvidence}
  const audit=auditOptionChain(input)
  assert.deepEqual(audit.contracts,[contract])
  assert.equal(audit.audit.eligible,1)
