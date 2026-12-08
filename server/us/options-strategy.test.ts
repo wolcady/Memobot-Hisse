@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import type { UsOptionContract, UsOptionRecommendation, UsScanReport } from '../../shared/us-market.ts'
+import { directionFixture } from './option-test-fixtures.ts'
 import { observeOption, optionDirection, optionModel, selectOption } from './options-strategy.ts'
 
 const now = Date.parse('2025-11-24T15:32:00Z')
@@ -9,11 +10,7 @@ const end = '2025-11-24T15:30:00Z'
 const scan: UsScanReport = {
   at, id: 'scan', eligible: 1, marketBarEnd: end, policyVersion: 'p1',
   settings: { automatic: false, feed: 'iex', strategies: ['EMA_V2'], maxSymbols: 1 },
-  results: [{
-    symbol: 'ACME', exchange: 'NYSE', barEnd: end, support: 95, resistance: 110, regime: 'NÖTR',
-    chart: [{ at: '2025-11-24T15:15:00Z', end, open: 98, high: 102, low: 98, close: 100, volume: 500 }],
-    signals: [{ strategy: 'EMA_V2', version: 'v2', direction: 'AL', score: 80, reason: 'Teyit', entry: 100, stop: 95, target: 110 }],
-  }],
+  results: [directionFixture('ACME')],
 }
 const settings = { automatic: false, feed: 'opra' as const, minDays: 14, maxDays: 45, maxSpreadPercent: 15, stopPercent: 30, targetPercent: 60 }
 const contract: UsOptionContract = {
