@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import type {
-  UsOptionContract, UsOptionGreeksEvidence, UsOptionVolatilityEvidence, UsOptionDecision, UsOptionDirectionEvidence, UsOptionFeed, UsOptionModel, UsOptionRecommendation, UsOptionSettings, UsScanReport, UsTechnicalSignal, UsOptionStrategyId,
+  UsOptionContract, UsOptionGreeksEvidence, UsOptionVolatilityEvidence, UsOptionLiquidityEvidence, UsOptionDecision, UsOptionDirectionEvidence, UsOptionFeed, UsOptionModel, UsOptionRecommendation, UsOptionSettings, UsScanReport, UsTechnicalSignal, UsOptionStrategyId,
 } from '../../shared/us-market.ts'
 
 import { optionSetupDirection } from './option-setups.ts'
@@ -8,7 +8,7 @@ import { gateOptionMarket } from './option-market.ts'
 
 const dayMs = 86_400_000
 const marketDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/New_York', dateStyle: 'short' })
-const strategyVersion = 'option-cohort-v5'
+const strategyVersion = 'option-cohort-v6'
 type Side = UsOptionContract['side']
 type Record = UsOptionRecommendation
 type Quote = { at: string; bid: number; ask: number }
@@ -130,7 +130,7 @@ export function optionDirection(row: ScanRow | undefined, scan: UsScanReport | u
 
 type Cohort = { feed: UsOptionFeed; side: Side; version: string; days: number; delta: number; stop: number; target: number }
 function cohort(record: Record): Cohort {
-  return { feed: record.optionFeed, side: record.contract.side, version: (record.directionEvidence?.version ?? 'legacy') + '+' + (record.directionEvidence?.marketGate?.contextVersion ?? 'no-market') + '+' + (record.greeksEvidence?.version??'no-greeks') + '+' + (record.volatilityEvidence?.version??'no-iv') + '/' + record.strategyVersion,
+  return { feed: record.optionFeed, side: record.contract.side, version: (record.directionEvidence?.version ?? 'legacy') + '+' + (record.directionEvidence?.marketGate?.contextVersion ?? 'no-market') + '+' + (record.greeksEvidence?.version??'no-greeks') + '+' + (record.volatilityEvidence?.version??'no-iv') + '+' + (record.liquidityEvidence?.version??'no-liquidity') + '/' + record.strategyVersion,
     days: record.days, delta: Math.abs(record.contract.delta ?? 0), stop: record.settings.stopPercent, target: record.settings.targetPercent }
 }
 const sameBase = (left: Cohort, right: Cohort) => left.feed === right.feed && left.side === right.side && left.stop === right.stop && left.target === right.target && left.version.split('/')[0] === right.version.split('/')[0]
@@ -182,7 +182,7 @@ export function optionDay(now: number, offset = 0) {
 }
 
 export function selectOption(contracts: readonly UsOptionContract[], row: ScanRow, direction: Direction, scan: UsScanReport,
-  settings: UsOptionSettings, history: readonly Record[], now: number, greekProfiles?:ReadonlyMap<string,UsOptionGreeksEvidence>, volatilityProfiles?:ReadonlyMap<string,UsOptionVolatilityEvidence>): Record | null {
+  settings: UsOptionSettings, history: readonly Record[], now: number, greekProfiles?:ReadonlyMap<string,UsOptionGreeksEvidence>, volatilityProfiles?:ReadonlyMap<string,UsOptionVolatilityEvidence>,liquidityProfiles?:ReadonlyMap<string,UsOptionLiquidityEvidence>): Record | null {
   const pickedAt = new Date(now).toISOString()
   const today = optionDay(now)
   const fitted = optionModel(history, pickedAt)
@@ -191,6 +191,8 @@ export function selectOption(contracts: readonly UsOptionContract[], row: ScanRo
     if(greekProfiles&&!greek)return []
     const volatility=volatilityProfiles?.get(contract.symbol)
     if(volatilityProfiles&&!volatility)return []
+    const liquidity=liquidityProfiles?.get(contract.symbol)
+    if(liquidityProfiles&&!liquidity)return []
     const { bid, ask, delta, quoteAt } = contract
     const time = Date.parse(quoteAt ?? '')
     const days = (Date.parse(contract.expiration) - Date.parse(today)) / dayMs
@@ -203,18 +205,18 @@ export function selectOption(contracts: readonly UsOptionContract[], row: ScanRo
     const stop = Number((ask * (1 - settings.stopPercent / 100)).toFixed(4))
     const target = Number((ask * (1 + settings.targetPercent / 100)).toFixed(4))
     if (spread > settings.maxSpreadPercent || !(stop > 0 && stop < bid && target > ask)) return []
-    const statistics = fitted.predict({ feed: settings.feed, side: contract.side, days, version: direction.evidence.version + '+' + (direction.evidence.marketGate?.contextVersion ?? 'no-market') + '+' + (greek?.version??'no-greeks') + '+' + (volatility?.version??'no-iv') + '/' + direction.signal.version,
+    const statistics = fitted.predict({ feed: settings.feed, side: contract.side, days, version: direction.evidence.version + '+' + (direction.evidence.marketGate?.contextVersion ?? 'no-market') + '+' + (greek?.version??'no-greeks') + '+' + (volatility?.version??'no-iv') + '+' + (liquidity?.version??'no-liquidity') + '/' + direction.signal.version,
       delta: Math.abs(delta), stop: settings.stopPercent, target: settings.targetPercent })
     const adjustment = fitted.model.active && statistics.sample >= 8 ? (statistics.model - statistics.baseline) * 0.4 : 0
-    const quality = -(spread / 100) - Math.abs(Math.abs(delta) - 0.5) * 0.7 - (greek?.selectionPenalty??0) - (volatility?.selectionPenalty??0) + adjustment
-    return [{ contract, days, spread, stop, target, entry: ask, statistics, quality,greek,volatility }]
+    const quality = -(spread / 100) - Math.abs(Math.abs(delta) - 0.5) * 0.7 - (greek?.selectionPenalty??0) - (volatility?.selectionPenalty??0) - (liquidity?.selectionPenalty??0) + adjustment
+    return [{ contract, days, spread, stop, target, entry: ask, statistics, quality,greek,volatility,liquidity }]
   }).sort((a, b) => b.quality - a.quality || a.days - b.days || a.contract.symbol.localeCompare(b.contract.symbol))
   const top = eligible[0]
   if (!top || !row.barEnd) return null
   return {
     id: 'uso-' + createHash('sha256').update([row.symbol, row.barEnd, direction.side, settings.feed].join('|')).digest('hex').slice(0, 32),
     symbol: row.symbol, exchange: row.exchange, scanId: scan.id, strategy: direction.signal.strategy,
-    strategyVersion: direction.signal.version, directionEvidence:direction.evidence, greeksEvidence:top.greek, volatilityEvidence:top.volatility, at: pickedAt, signalAt: row.barEnd, stockFeed: scan.settings.feed,
+    strategyVersion: direction.signal.version, directionEvidence:direction.evidence, greeksEvidence:top.greek, volatilityEvidence:top.volatility, liquidityEvidence:top.liquidity, at: pickedAt, signalAt: row.barEnd, stockFeed: scan.settings.feed,
     optionFeed: settings.feed, contract: top.contract, days: top.days, underlyingPrice: direction.price, invalidation: direction.invalidation,
     support: row.support, resistance: row.resistance, high52: null, low52: null, entry: top.entry, stop: top.stop, target: top.target,
     spreadPercent: top.spread, reason: direction.signal.reason, model: fitted.model, cohortSample: top.statistics.sample,

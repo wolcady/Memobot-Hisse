@@ -7,6 +7,7 @@ import type { ConnectionEnvironment } from '../connections/store.ts'
 import { collectOptionChain, optionIdentity } from './option-chain.ts'
 import { parseOptionGreeks } from './option-greeks.ts'
 import { parseOptionIv } from './option-volatility.ts'
+import { nonnegativeInteger,parseContractMetadata,parsePreviousOptionVolume,type ContractMetadata,type OptionVolume } from './option-liquidity.ts'
 
 const paperOrigin = 'https://paper-api.alpaca.markets'
 const dataOrigin = 'https://data.alpaca.markets'
@@ -19,7 +20,7 @@ export interface AlpacaBar { t: string; o: number; h: number; l: number; c: numb
 export interface UsSession { date: string; core_start: string; core_end: string }
 interface OptionSnapshot {
   impliedVolatility?: number
-  latestQuote?: { bp?: number; ap?: number; t?: string }
+  latestQuote?: { bp?: number; ap?: number; bs?: number; as?: number; t?: string }
   greeks?: { delta?: number; gamma?:number; theta?:number; vega?:number; rho?:number }
 }
 
@@ -42,7 +43,7 @@ function optionContract(symbol: string, snapshot: OptionSnapshot, now: number): 
   const greeks=parseOptionGreeks(snapshot?.greeks,now)
   const delta = greeks.delta
   return {
-    symbol, side, expiration, strike, bid: quoted ? bid : null,
+    symbol, side, expiration, strike, bidSize:quoted?nonnegativeInteger(quote?.bs):null,askSize:quoted?nonnegativeInteger(quote?.as):null, bid: quoted ? bid : null,
     ask: quoted ? ask : null, quoteAt: quoted ? new Date(at).toISOString() : null,
     delta: typeof delta === 'number' && Number.isFinite(delta) && Math.abs(delta) <= 1 ? delta : null, greeks, impliedVolatility:parseOptionIv(snapshot?.impliedVolatility),
   }
@@ -419,6 +420,42 @@ export function alpacaPaperClient(access: Credentials, request: typeof fetch = f
     },
     optionWindow(underlying: string, side: 'CALL' | 'PUT', feed: UsOptionFeed, low: number, high: number, from: string, through: string) {
       return optionContracts(underlying,{from,through,side,low,high},feed)
+    },
+    async optionMetadata(underlying:string,side:'CALL'|'PUT',from:string,through:string,low:number,high:number){
+      const query=new URLSearchParams({underlying_symbols:underlying,root_symbol:underlying,type:side.toLowerCase(),status:'active',show_deliverables:'true',
+       expiration_date_gte:from,expiration_date_lte:through,strike_price_gte:String(low),strike_price_lte:String(high),limit:'10000'})
+      const rows=new Map<string,ContractMetadata>(),tokens=new Set<string>()
+      for(let i=0;i<3;i++){
+        const page=await get<{option_contracts?:unknown[];next_page_token?:string|null}>(paperOrigin,'/v2/options/contracts',query)
+        if(!Array.isArray(page?.option_contracts))throw new AlpacaRequestError('Sözleşme bilgisi doğrulanamadı.')
+        for(const value of page.option_contracts){
+          const item=parseContractMetadata(value,Date.now())
+          if(!item||rows.has(item.symbol))throw new AlpacaRequestError('Sözleşme katalog kimliği çelişkili.')
+          rows.set(item.symbol,item)
+        }
+        if(!page.next_page_token)return rows
+        if(typeof page.next_page_token!=='string'||tokens.has(page.next_page_token))break
+        tokens.add(page.next_page_token);query.set('page_token',page.next_page_token)
+      }
+      throw new AlpacaRequestError('Sözleşme kataloğu tamamlanamadı.')
+    },
+    async optionPreviousVolume(symbols:readonly string[],day:string){
+      if(!symbols.length||symbols.length>100)throw new AlpacaRequestError('Opsiyon hacim paketi geçersiz.')
+      const query=new URLSearchParams({symbols:symbols.join(','),timeframe:'1Day',start:day,end:new Date(Date.parse(day)+86400000).toISOString().slice(0,10),limit:'1000'})
+      const bars=new Map<string,unknown[]>(),tokens=new Set<string>()
+      for(let i=0;i<3;i++){
+        const page=await get<{bars?:Record<string,unknown[]>;next_page_token?:string|null}>(dataOrigin,'/v1beta1/options/bars',query)
+        if(!page?.bars||typeof page.bars!=='object'||Array.isArray(page.bars))throw new AlpacaRequestError('Opsiyon hacim verisi doğrulanamadı.')
+        for(const symbol of symbols){const items=page.bars[symbol];if(Array.isArray(items))bars.set(symbol,[...(bars.get(symbol)??[]),...items])}
+        if(!page.next_page_token){
+          const result=new Map<string,OptionVolume>()
+          for(const symbol of symbols){const item=parsePreviousOptionVolume(bars.get(symbol),day,Date.now());if(item)result.set(symbol,item)}
+          return result
+        }
+        if(typeof page.next_page_token!=='string'||tokens.has(page.next_page_token))break
+        tokens.add(page.next_page_token);query.set('page_token',page.next_page_token)
+      }
+      throw new AlpacaRequestError('Opsiyon hacim sayfaları tamamlanamadı.')
     },
     async optionQuotes(symbols: readonly string[], feed: UsOptionFeed) {
       if (symbols.length === 0 || symbols.length > 100) throw new AlpacaRequestError('Opsiyon kotasyon paketi geçersiz.')

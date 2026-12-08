@@ -106,7 +106,7 @@ export function UsOptions() {
       <Link className="button secondary" to="/abd-bildirimler">Telegram</Link>
     </>} />
     <section className="panel">
-      <PanelHeading title="Otonom opsiyon taraması" description="V5-009 · ABD Top 100 + ETF havuzu · Her tamamlanmış 15 dakikalık otomatik tarama" />
+      <PanelHeading title="Otonom opsiyon taraması" description="V5-010 · ABD Top 100 + ETF havuzu · Her tamamlanmış 15 dakikalık otomatik tarama" />
       <div className="settings-body">
         <p><strong>V5 ilk sürüm: yalnızca CALL ve PUT satın alma (sanal takip).</strong></p>
         <p>Açık opsiyon satışı: Kapalı · Çok bacaklı stratejiler: Kapalı · Gerçek emir: Kapalı.</p>
@@ -168,6 +168,14 @@ export function UsOptions() {
       <div className="settings-body">
         <p>Geçmiş yalnızca tamamlanmış zincirlerden oluşur; 52 haftalık Rank/Percentile için en az 200 geçmiş gün ve 330 takvim günü kapsamı gerekir. Yeni veri yoksa eski değer kullanılmaz.</p>
         {view?.scan?.chainAudits&&<div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Dayanak / yön</th><th>ATM 30G</th><th>Örnek</th><th>IV Rank</th><th>IV Percentile</th><th>HV20 / HV60</th></tr></thead><tbody>{Object.values(view.scan.chainAudits).map(a=>{const v=a.volatilityContext;const f=(n:number|null|undefined)=>n==null?'—':decimal.format(n*100)+'%';return <tr key={a.underlying}><td>{a.underlying} / {a.side}</td><td>{f(v?.atm30)}</td><td>{v?.historyDays??'—'}</td><td>{v?.ivRank==null?'—':decimal.format(v.ivRank)}</td><td>{v?.ivPercentile==null?'—':decimal.format(v.ivPercentile)+'%'}</td><td>{f(v?.hv20)} / {f(v?.hv60)}</td></tr>})}</tbody></table></div>}
+      </div>
+    </section>
+    <section className="panel">
+      <PanelHeading title="Sözleşme seçimi ve likidite" description="Standart teslimat · Open Interest · Önceki seans hacmi · Kotasyon miktarı" />
+      <div className="settings-body">
+        <p>Başlangıç kapıları: OI ≥100, önceki seans hacmi ≥20, iki taraflı miktar ≥1, makas en çok %15 veya daha sıkı profil sınırı. Standart 100 hisse teslimatı ve 100 çarpan doğrulanır.</p>
+        {view?.scan?.chainAudits&&<div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Dayanak</th><th>Ön eleme</th><th>Likidite geçen</th><th>Hacim tarihi</th><th>Engel</th></tr></thead><tbody>{Object.values(view.scan.chainAudits).filter(a=>a.liquidity).map(a=><tr key={a.underlying}><td>{a.underlying}</td><td>{a.liquidity!.shortlisted}</td><td>{a.liquidity!.passed}</td><td>{a.liquidity!.volumeDay??'—'}</td><td>{a.liquidity!.sourceError??(Object.entries(a.liquidity!.rejected).map(([key,n])=>key+': '+n).join(' · ')||'—')}</td></tr>)}</tbody></table></div>}
+        <p>En fazla 100 ön adayın geçmiş hacmi toplu sorgulanır. Eksik veriler sıfır kabul edilmez. İlk kural eşikleri backtest bekliyor.</p>
       </div>
     </section>
     <section className="panel">
@@ -283,9 +291,9 @@ export function UsOptions() {
         {rows.length ? <>
           <div className="fundamental-table-wrap"><table className="fundamental-table">
             <thead><tr><th scope="col">Sözleşme</th><th scope="col">Yön</th><th scope="col">Kullanım fiyatı</th>
-              <th scope="col">Alış</th><th scope="col">Satış</th><th scope="col">IV</th><th scope="col">Delta</th><th scope="col">Gamma</th><th scope="col">Theta</th><th scope="col">Vega</th><th scope="col">Rho</th><th scope="col">Kotasyon zamanı</th></tr></thead>
+              <th scope="col">Alış / miktar</th><th scope="col">Satış / miktar</th><th scope="col">IV</th><th scope="col">Delta</th><th scope="col">Gamma</th><th scope="col">Theta</th><th scope="col">Vega</th><th scope="col">Rho</th><th scope="col">Kotasyon zamanı</th></tr></thead>
             <tbody>{rows.slice(page * pageSize, (page + 1) * pageSize).map(row => <tr key={row.symbol}>
-              <td>{row.symbol}</td><td>{row.side}</td><td>{money(row.strike)}</td><td>{money(row.bid)}</td><td>{money(row.ask)}</td>
+              <td>{row.symbol}</td><td>{row.side}</td><td>{money(row.strike)}</td><td>{money(row.bid)} / {row.bidSize??'—'}</td><td>{money(row.ask)} / {row.askSize??'—'}</td>
               <td>{row.impliedVolatility==null?'—':decimal.format(row.impliedVolatility*100)+'%'}</td><td>{row.delta === null ? '—' : decimal.format(row.delta)}</td>{(['gamma','theta','vega','rho'] as const).map(key=><td key={key}>{row.greeks?.[key]==null?'—':greekDecimal.format(row.greeks[key]!)}</td>)}<td>{row.quoteAt ? time.format(new Date(row.quoteAt)) : '—'}</td>
             </tr>)}</tbody>
           </table></div>
@@ -313,6 +321,11 @@ function OptionCard({ record }: { record: UsOptionRecommendation }) {
       actions={<Badge tone="teal">{optionsLabels[record.status]}</Badge>} />
     <div className="settings-body">
       <p>{record.strategy} · {record.strategyVersion} · {record.reason}</p>
+      {record.liquidityEvidence&&<div className="fundamental-table-wrap">
+        <h4>Sözleşme likiditesi</h4><p>OI: {record.liquidityEvidence.openInterest} ({record.liquidityEvidence.openInterestDate}) · Önceki seans hacmi: {record.liquidityEvidence.previousSessionVolume} ({record.liquidityEvidence.volumeDay}) · Alış/satış miktarı: {record.liquidityEvidence.bidSize}/{record.liquidityEvidence.askSize} · Likidite puanı: {decimal.format(record.liquidityEvidence.liquidityScore)}/100</p>
+        <p>Çarpan: {record.liquidityEvidence.multiplier} · Teslimat: {record.liquidityEvidence.deliverableShares} hisse · Bir sözleşme prim maliyeti: {money(record.liquidityEvidence.premiumCostUsd)} · Makas maliyeti: {money(record.liquidityEvidence.spreadCostUsd)} · Vade: {record.liquidityEvidence.dte} gün</p>
+        <p>{record.liquidityEvidence.indicative?'Gösterge fiyatı/miktarı; gerçek emir defteri veya gerçekleşme garantisi değildir.':'OPRA kotasyonu; gerçekleşme garantisi değildir.'} Komisyon hariç.</p>
+      </div>}
       {record.volatilityEvidence&&<VolatilityPanel evidence={record.volatilityEvidence}/>}
       {record.greeksEvidence&&<GreeksPanel evidence={record.greeksEvidence}/>}
       {record.chainAudit&&<p>Zincir: {record.chainAudit.eligible}/{record.chainAudit.received} uygun · {record.chainAudit.fetch.pages} sayfa · {record.chainAudit.from} – {record.chainAudit.through} · Kullanım {money(record.chainAudit.strikeLow)} – {money(record.chainAudit.strikeHigh)}</p>}

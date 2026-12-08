@@ -387,6 +387,8 @@ export interface UsOptionVolatilityEvidence {
   selectionPenalty: number
 }
 export interface UsOptionChainAudit {
+  liquidity?: { shortlisted:number; passed:number; rejected:Record<string,number>; volumeDay:string|null; sourceError:string|null }
+
   volatilityContext?: UsOptionVolatilityContext
   version: string
   observedAt: string
@@ -443,7 +445,29 @@ export interface UsOptionGreeksEvidence {
   thetaSign: 'NEGATIVE' | 'ZERO' | 'POSITIVE'
   selectionPenalty: number
 }
+export interface UsOptionLiquidityEvidence {
+  version: string
+  observedAt: string
+  volumeDay: string
+  previousSessionVolume: number
+  openInterest: number
+  openInterestDate: string
+  bidSize: number
+  askSize: number
+  multiplier: number
+  deliverableShares: number
+  premiumCostUsd: number
+  spreadCostUsd: number
+  spreadPercent: number
+  dte: number
+  moneynessPercent: number
+  liquidityScore: number
+  selectionPenalty: number
+  indicative: boolean
+}
 export interface UsOptionContract {
+  bidSize?: number | null
+  askSize?: number | null
   impliedVolatility?: number | null
   greeks?: UsOptionGreeksSnapshot
   symbol: string
@@ -550,6 +574,7 @@ export interface UsOptionDirectionEvidence {
 }
 
 export interface UsOptionRecommendation {
+  liquidityEvidence?: UsOptionLiquidityEvidence
   volatilityEvidence?: UsOptionVolatilityEvidence
   greeksEvidence?: UsOptionGreeksEvidence
   chainAudit?: UsOptionChainAudit

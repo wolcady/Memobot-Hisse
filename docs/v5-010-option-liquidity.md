@@ -1,0 +1,8 @@
+# V5-010 option contract and liquidity gates
+- Metadata via Alpaca /v2/options/contracts with show_deliverables=true; require active tradable American-style standard contract with explicit multiplier 100, size 100, exactly one matching equity deliverable (100 shares, 100% allocation, no delayed settlement). Do not infer multiplier from size alone.
+- Open interest at last completed session date or current trading date >=100; prior completed daily option bar volume >=20, selected via exchange calendar. Missing is not zero. Historical option bars endpoint does not document a feed parameter; volume is separate provider aggregate evidence, not a live OPRA volume claim.
+- Quote sizes >=1 on both sides, ask >=0.10, max spread min(15%,configured limit). Indicative data explicitly not executable. Existing quote/delta/Greeks/IV gates remain.
+- At most 100 shortlisted candidates by spread, delta proximity, DTE and moneyness; bounded batched metadata and volume queries. No recommendation on incomplete metadata/volume responses. Recheck freshness after queries.
+- Initial liquidity score combines spread (40%), log scaled OI (25%), volume (20%), minimum displayed size (15%). Bounded selection penalty plus 30-day preference. Thresholds not optimized; final strategy score in V5-011. No real orders.
+- Live API access, latency, and provider field availability not verified by CI. Standard-only gate may exclude contracts if required metadata is unavailable.
+- Sources: https://docs.alpaca.markets/us/reference/get-options-contracts ; https://docs.alpaca.markets/us/reference/get-option-contract-symbol_or_id ; https://docs.alpaca.markets/us/reference/optionbars ; https://docs.alpaca.markets/us/reference/optionchain

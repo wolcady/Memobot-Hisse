@@ -5,6 +5,7 @@ import type {
 } from '../../shared/us-market.ts'
 import type { alpacaPaperClient } from './alpaca.ts'
 import { auditOptionChain } from './option-chain.ts'
+import { evaluateOptionLiquidity,liquidityShortlist } from './option-liquidity.ts'
 import { atm30Sample, optionIvSchema, storeOptionIv, optionIvHistory, volatilityContext, evaluateOptionVolatility } from './option-volatility.ts'
 import {
   observeOption, optionDay, optionDirection, optionModel, optionWait, parseUsOptionSettings, selectOption, UsOptionInputError,
@@ -103,16 +104,35 @@ export function startUsOptions(database: () => DatabaseSync) {
     const ivHistory=sample?optionIvHistory(database(),sample):[]
     initial.audit.volatilityContext=volatilityContext(sample,ivHistory,null,Date.now())
     if(!initial.contracts.length)return {...optionWait('Vade, yön, kullanım fiyatı, Greeks, kotasyon ve spread kapılarından geçen sözleşme yok.'),chainAudit:initial.audit}
-    const annual = await provider.history(asset.symbol,asset.exchange,scan.settings.feed,Date.now()).catch(()=>null)
+    const shortlist=liquidityShortlist(initial.contracts,choice.price,Date.now())
+    const liquidity={shortlisted:shortlist.length,passed:0,rejected:{} as Record<string,number>,volumeDay:null as string|null,sourceError:null as string|null}
+    const previousDay=await provider.calendar(asset.exchange,optionDay(now,-10),day).then(rows=>rows.filter(s=>s.date<day&&Date.parse(s.core_end)<now).sort((a,b)=>b.date.localeCompare(a.date))[0]?.date).catch(()=>undefined)
+    if(!previousDay){liquidity.sourceError='Önceki tamamlanmış seans doğrulanamadı.';initial.audit.liquidity=liquidity;return {...optionWait(liquidity.sourceError),chainAudit:initial.audit}}
+    liquidity.volumeDay=previousDay
+    const [annual,metadata,volumes]=await Promise.all([
+      provider.history(asset.symbol,asset.exchange,scan.settings.feed,Date.now()).catch(()=>null),
+      provider.optionMetadata(asset.symbol,choice.side,start,end,low,high).catch(()=>null),
+      provider.optionPreviousVolume(shortlist.map(c=>c.symbol),previousDay).catch(()=>null),
+    ])
     const created=Date.now()
     const final=auditAt(created)
     const currentSample=atm30Sample({symbol:asset.symbol,side:choice.side,feed:config.feed,stockFeed:scan.settings.feed,spot:choice.price,now:created,signalAt:row.barEnd!,contracts:chain.contracts})
     const volatility=volatilityContext(currentSample,ivHistory,annual?.symbol===asset.symbol&&annual.feed===scan.settings.feed?annual:null,created)
     final.audit.volatilityContext=volatility
+    final.audit.liquidity=liquidity
+    if(!metadata||!volumes){liquidity.sourceError='Open Interest, teslimat veya geçmiş hacim kaynağı doğrulanamadı.';return {...optionWait(liquidity.sourceError),chainAudit:final.audit}}
+    const shortlisted=new Set(shortlist.map(c=>c.symbol))
+    const liquidityProfiles=new Map(final.contracts.filter(c=>shortlisted.has(c.symbol)).flatMap(contract=>{
+      const result=evaluateOptionLiquidity({contract,metadata:metadata.get(contract.symbol),volume:volumes.get(contract.symbol),previousDay,underlying:asset.symbol,spot:choice.price,feed:config.feed,settings:config,now:created})
+      if(!result.evidence){liquidity.rejected[result.reason]=(liquidity.rejected[result.reason]??0)+1;return []}
+      return [[contract.symbol,result.evidence] as const]
+    }))
+    liquidity.passed=liquidityProfiles.size
+    if(!liquidity.passed)return {...optionWait('Standart sözleşme, Open Interest, hacim ve kotasyon miktarı kapılarından geçen aday yok.'),chainAudit:final.audit}
     const volatilityProfiles=new Map(final.contracts.flatMap(contract=>{const profile=evaluateOptionVolatility(contract,volatility);return profile?[[contract.symbol,profile] as const]:[]}))
     if(created>=Date.parse(session.core_end)||!optionDirection(row,scan,created).choice||!stillAllowed())
       return {...optionWait('Öneri hazırlanırken seans, dayanak veya olay riski geçerliliği değişti.'),chainAudit:final.audit}
-    let recommendation=selectOption(final.contracts,row,choice,scan,config,training(),created,final.greekProfiles,volatilityProfiles)
+    let recommendation=selectOption(final.contracts,row,choice,scan,config,training(),created,final.greekProfiles,volatilityProfiles,liquidityProfiles)
     if(!recommendation)return {...optionWait('Sözleşme son tazelik kontrolünden geçemedi.'),chainAudit:final.audit}
     recommendation={...recommendation,chainAudit:final.audit,high52:annual?.high52??null,low52:annual?.low52??null,
       directionEvidence:recommendation.directionEvidence&&eventGate?{...recommendation.directionEvidence,eventGate}:recommendation.directionEvidence}
