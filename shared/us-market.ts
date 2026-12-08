@@ -417,7 +417,25 @@ export interface UsOptionMarketGate {
   reasons: string[]
 }
 
+export interface UsOptionEventGate {
+  version: string
+  symbol: string
+  evaluatedAt: string
+  status: 'PASS' | 'BLOCKED'
+  sec: 'CURRENT' | 'UNKNOWN' | 'NOT_APPLICABLE'
+  news: 'CURRENT' | 'UNKNOWN'
+  calendar: 'CURRENT' | 'UNKNOWN'
+  reasons: string[]
+  events: { source: 'SEC' | 'ALPACA' | 'FMP'; title: string; at: string; url?: string }[]
+}
+export interface UsOptionCalendarView {
+  configured: boolean
+  observedAt: string | null
+  status: 'CURRENT' | 'UNKNOWN'
+  error: string | null
+}
 export interface UsOptionDirectionEvidence {
+  eventGate?: UsOptionEventGate
   marketGate?: UsOptionMarketGate
 
   primaryStrategy?: UsOptionStrategyId
@@ -497,6 +515,7 @@ export interface UsOptionScanProgress {
   total: number
   pending: string[]
   marketContext?: UsOptionMarketContext
+  eventGates?: Record<string, UsOptionEventGate>
   directions?: Record<string, UsOptionDirectionEvidence>
   outcomes: { symbol: string; status: UsOptionScanOutcome; reason: string }[]
 }
@@ -517,6 +536,7 @@ export interface UsOptionUniverseView {
   etfs: { symbol: string; asset: UsOptionUnderlying | null }[]
 }
 export interface UsOptionView {
+  eventCalendar?: UsOptionCalendarView
   universe?: UsOptionUniverseView
   scan?: UsOptionScanProgress | null
   settings: UsOptionSettings

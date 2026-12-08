@@ -6,7 +6,7 @@ import { DatabaseSync } from 'node:sqlite'
 import { usDecisionSignals, usExchanges, usMarketPath, usResearchMetrics } from '../../shared/us-market.ts'
 import type {
   UsAsset, UsDailyBar, UsExchange, UsFundamental, UsFundamentalBatch, UsFundamentalPolicy, UsFundamentalResearch, UsFundamentalScreen, UsMarketView, UsPriceHistory,
-  UsScanReport, UsScanSettings, UsScanView, UsScanPerformance, UsOverviewView, UsOptionScanProgress,
+  UsScanReport, UsScanSettings, UsScanView, UsScanPerformance, UsOverviewView, UsOptionScanProgress, UsOptionEventGate,
   UsPaperLimits, UsPaperPreflight, UsPaperSettingsView,
 } from '../../shared/us-market.ts'
 import type { BorsapyWorker } from '../bist/borsapy.ts'
@@ -25,6 +25,7 @@ import type { ResearchCredentials } from './fundamental-research.ts'
 import { startUsOptions, usOptionSchema } from './options-ledger.ts'
 import { UsOptionInputError } from './options-strategy.ts'
 import { buildOptionMarket } from './option-market.ts'
+import { fetchOptionCalendar, optionCalendarView, parseOptionNews, evaluateOptionEvents, eventGateFresh, calendarCurrent, type OptionEventCalendar, type OptionNews } from './option-events.ts'
 import { parseOptionUniverse, freshOptionUniverse, optionUniverseView, optionUnderlying, optionScanAsset, optionEtfs, type OptionUniverseSnapshot } from './option-universe.ts'
 import { newOptionScan, endOptionScan, recordOptionScan, optionScanFresh, optionScanBatchSize, shouldEnqueueOptionScan } from './option-scan.ts'
 import { paperOrderSchema, startPaperOrders } from './paper-orders.ts'
@@ -117,6 +118,10 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
   let optionUniverseTask: Promise<void> | undefined
   let optionUniverseError: string | null = null
   let nextOptionUniverseAttempt = 0
+  let optionCalendarTask: Promise<void> | undefined
+  let optionCalendarError: string | null = null
+  let nextOptionCalendarAttempt = 0
+  const optionNewsCache=new Map<string,OptionNews>()
   const noticeController = new AbortController()
   let noticeTask: Promise<void> | undefined
   const paperOwner = randomUUID()
@@ -460,11 +465,43 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     if(row.kind==='ETF')return optionScanAsset(row)
     return selectedAsset(row.symbol)
   }
+  function eventCalendar() { return read<OptionEventCalendar>('option-event-calendar/v1') }
+  function calendarKey(){return process.env.MEMOBOT_FMP_API_KEY?.trim()||process.env.FMP_API_KEY?.trim()}
+  function refreshEventCalendar(){
+    const now=Date.now(),key=calendarKey()
+    if(closing||optionCalendarTask||!key||now<nextOptionCalendarAttempt||(file!==':memory:'&&!existsSync(file)))return
+    if(calendarCurrent(eventCalendar(),now))return
+    nextOptionCalendarAttempt=now+15*60_000
+    optionCalendarTask=fetchOptionCalendar(key,now).then(snapshot=>{
+      if(!closing){save('option-event-calendar/v1',snapshot);optionCalendarError=null}
+    }).catch(()=>{optionCalendarError='Bilanço/makro takvim kaynağı alınamadı; erişim veya aboneliği kontrol et.'})
+      .finally(()=>{optionCalendarTask=undefined})
+  }
+  async function checkOptionEvents(provider:ReturnType<typeof alpacaPaperClient>,symbol:string):Promise<UsOptionEventGate>{
+    const underlying=optionUnderlying(optionUniverse(),symbol,Date.now())
+    const etf=underlying?.kind==='ETF'
+    const cik=read<UsFundamental>('sec/'+symbol)?.cik
+    // Do not spend news/SEC quota if the scheduled-event source is unavailable.
+    if(!calendarKey()||!calendarCurrent(eventCalendar(),Date.now()))
+      return evaluateOptionEvents({symbol,etf,now:Date.now()})
+    const cached=optionNewsCache.get(symbol)
+    const initial=Date.now()
+    const [secView,news]=await Promise.all([
+      !etf&&cik?disclosures.refresh(cik).catch(()=>undefined):Promise.resolve(undefined),
+      cached&&initial-Date.parse(cached.observedAt)<10*60_000?Promise.resolve(cached):
+        provider.optionNews(symbol,initial).then(result=>{
+          const next={observedAt:new Date().toISOString(),complete:result.complete,articles:parseOptionNews(result.articles,symbol,Date.now())}
+          if(optionNewsCache.size>=300)optionNewsCache.delete(optionNewsCache.keys().next().value!)
+          optionNewsCache.set(symbol,next);return next
+        }).catch(()=>undefined),
+    ])
+    return evaluateOptionEvents({symbol,etf,sec:secView,news,calendar:eventCalendar(),now:Date.now()})
+  }
   function optionScan() { return read<UsOptionScanProgress>('option-scan/latest') }
   function saveOptionScan(job: UsOptionScanProgress) {
     save('option-scan/latest',job)
   }
-  function optionsView() { return { ...options.view(optionError), scan: optionScan() ?? null, universe:optionCatalogView() } }
+  function optionsView() { return { ...options.view(optionError), scan: optionScan() ?? null, universe:optionCatalogView(), eventCalendar:optionCalendarView(eventCalendar(),!!calendarKey(),Date.now(),optionCalendarError) } }
   function enqueueOptionScan(report: UsScanReport, top: ReadonlySet<string>) {
     const prior = optionScan()
     if (!shouldEnqueueOptionScan(prior,report,[...top])) return
@@ -529,12 +566,19 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
         if (!optionScanFresh(before,Date.now())) { saveOptionScan(endOptionScan(before,'EXPIRED',Date.now())); break }
         const asset = assets.get(symbol), row = rows.get(symbol)
         let outcome: UsOptionScanProgress['outcomes'][number]
+        let events:UsOptionEventGate|undefined
         if (!asset || !row || !allowed(symbol,report)) {
           outcome = {symbol,status:'SKIPPED',reason:'Güncel Top 100, temel filtre veya dayanak doğrulanamadı.'}
         } else try {
-          const result = await options.recommend(provider,asset,row,report,undefined,undefined,()=>allowed(symbol,report))
-          if (result.recommendation?.status === 'OPEN') notices.option(result.recommendation)
-          outcome = {symbol,status:result.recommendation?.status==='OPEN'?'TRACKING':'WAIT',reason:result.reason}
+          events=await checkOptionEvents(provider,symbol)
+          const gate=events
+          if(gate.status==='BLOCKED')outcome={symbol,status:'WAIT',reason:gate.reasons.join(' ')}
+          else {
+            const result=await options.recommend(provider,asset,row,report,undefined,undefined,
+              ()=>allowed(symbol,report)&&eventGateFresh(gate,symbol,Date.now())&&!!calendarKey()&&calendarCurrent(eventCalendar(),Date.now()),gate)
+            if(result.recommendation?.status==='OPEN')notices.option(result.recommendation)
+            outcome={symbol,status:result.recommendation?.status==='OPEN'?'TRACKING':'WAIT',reason:result.reason}
+          }
         } catch (error) {
           const reason = error instanceof AlpacaRequestError ? error.message : 'Opsiyon zinciri veya kayıt işlemi başarısız.'
           optionError = reason
@@ -542,7 +586,8 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
         }
         const after = optionScan()
         if (!after || after.scanId !== scanId || after.state !== 'RUNNING') break
-        saveOptionScan(recordOptionScan(after,symbol,outcome.status,outcome.reason,Date.now()))
+        const recorded=recordOptionScan(after,symbol,outcome.status,outcome.reason,Date.now())
+        saveOptionScan(events?{...recorded,eventGates:{...recorded.eventGates,[symbol]:events}}:recorded)
         if (outcome.status==='ERROR') break
       }
     })().catch(error => {
@@ -826,6 +871,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     refreshOverviewCalendar()
     refreshVix()
     refreshOptionUniverse()
+    refreshEventCalendar()
     scheduledModelPortfolio()
     void scheduledRanking().catch(() => { rankingError = 'Geniş evren zamanlaması başarısız.' })
     void scheduledScan().catch(() => { scanError = 'Otomatik tarama ayarları okunamadı.' })
@@ -1322,7 +1368,11 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
             const policy = activePolicy()
             const allowed = policy && policy.version === report?.policyVersion &&
               (underlying?.kind==='ETF'||evaluateUsFundamental(asset.symbol, read<UsFundamental>('sec/' + asset.symbol), policy, Date.now()).state === 'PASS')
-            const result = await options.recommend(broker(), asset, allowed ? row : undefined, report, feed, expiration)
+            const provider=broker()
+            const gate=await checkOptionEvents(provider,asset.symbol)
+            const result=gate.status==='BLOCKED'?{action:'BEKLE',reason:gate.reasons.join(' '),recommendation:null}:
+              await options.recommend(provider,asset,allowed?row:undefined,report,feed,expiration,
+                ()=>!closing&&eventGateFresh(gate,asset.symbol,Date.now())&&!!calendarKey()&&calendarCurrent(eventCalendar(),Date.now()),gate)
             if (result.recommendation?.status === 'OPEN') notices.option(result.recommendation)
             reply(200, result)
             return true
@@ -1376,7 +1426,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
       rankingController?.abort()
       noticeController.abort()
       if (batch?.state === 'running') batch.state = 'stopping'
-      await Promise.all([modelTask, rankingTask, batchTask, scanTask, paperTask, noticeTask, optionsTask, optionUniverseTask, forwardTask, rangeTask, disclosureTask,
+      await Promise.all([modelTask, rankingTask, batchTask, scanTask, paperTask, noticeTask, optionsTask, optionUniverseTask, optionCalendarTask, forwardTask, rangeTask, disclosureTask,
         disclosures.close(), researchTask?.catch(() => {})])
       db?.close()
       db = undefined

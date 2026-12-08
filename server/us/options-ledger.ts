@@ -1,7 +1,7 @@
 import type { DatabaseSync } from 'node:sqlite'
 import { defaultUsOptionSettings } from '../../shared/us-market.ts'
 import type {
-  UsAsset, UsExchange, UsOptionDecision, UsOptionFeed, UsOptionRecommendation, UsOptionSettings, UsOptionView, UsScanReport, UsStockFeed,
+  UsAsset, UsExchange, UsOptionDecision, UsOptionEventGate, UsOptionFeed, UsOptionRecommendation, UsOptionSettings, UsOptionView, UsScanReport, UsStockFeed,
 } from '../../shared/us-market.ts'
 import type { alpacaPaperClient } from './alpaca.ts'
 import {
@@ -64,7 +64,7 @@ export function startUsOptions(database: () => DatabaseSync) {
   }
 
   async function recommend(provider: Provider, asset: UsAsset, row: Row | undefined, scan: UsScanReport | undefined,
-    feed: unknown, expiration: unknown, stillAllowed: () => boolean = () => true): Promise<UsOptionDecision> {
+    feed: unknown, expiration: unknown, stillAllowed: () => boolean = () => true, eventGate?: UsOptionEventGate): Promise<UsOptionDecision> {
     if (!stillAllowed()) return optionWait('Otomatik tarama artık geçerli değil.')
     const currentSettings = settings()
     if (feed !== undefined && feed !== 'indicative' && feed !== 'opra') throw new UsOptionInputError('Geçerli opsiyon fiyat akışı seç.')
@@ -98,7 +98,7 @@ export function startUsOptions(database: () => DatabaseSync) {
     if (created >= Date.parse(session.core_end) || !optionDirection(row, scan, created).choice) {
       return optionWait('Öneri hazırlanırken seans veya dayanak tazeliği değişti.')
     }
-    recommendation = { ...recommendation, high52: annual?.high52 ?? null, low52: annual?.low52 ?? null }
+    recommendation = { ...recommendation, high52: annual?.high52 ?? null, low52: annual?.low52 ?? null, directionEvidence: recommendation.directionEvidence && eventGate ? {...recommendation.directionEvidence,eventGate} : recommendation.directionEvidence }
     if (!stillAllowed()) return optionWait('Otomatik tarama artık geçerli değil.')
     const inserted = database().prepare(
       "INSERT OR IGNORE INTO us_option_records(id, watch_key, at, status, value) SELECT ?, ?, ?, 'OPEN', ? " +

@@ -105,7 +105,7 @@ export function UsOptions() {
       <Link className="button secondary" to="/abd-bildirimler">Telegram</Link>
     </>} />
     <section className="panel">
-      <PanelHeading title="Otonom opsiyon taraması" description="V5-005 · ABD Top 100 + ETF havuzu · Her tamamlanmış 15 dakikalık otomatik tarama" />
+      <PanelHeading title="Otonom opsiyon taraması" description="V5-006 · ABD Top 100 + ETF havuzu · Her tamamlanmış 15 dakikalık otomatik tarama" />
       <div className="settings-body">
         <p><strong>V5 ilk sürüm: yalnızca CALL ve PUT satın alma (sanal takip).</strong></p>
         <p>Açık opsiyon satışı: Kapalı · Çok bacaklı stratejiler: Kapalı · Gerçek emir: Kapalı.</p>
@@ -139,6 +139,17 @@ export function UsOptions() {
           </>
         })():<p>İlk piyasa bağlamı bekleniyor. Yeni opsiyon önerileri doğrulanmış bağlam gerektirir.</p>}
         <p>VIX 30 ve üzeri: yalnızca güçlü yön uyumlu devam stratejileri. 40 ve üzeri: yeni CALL/PUT önerileri kapalı. Sektör ETF katılımı tüm hisse piyasasının genişliği değildir.</p>
+      </div>
+    </section>
+    <section className="panel">
+      <PanelHeading title="Haber ve olay riski" description="SEC · Alpaca haberleri · Bilanço ve ABD ekonomik takvimi" />
+      <div className="settings-body">
+        <p>Takvim: {view?.eventCalendar?.status==='CURRENT'?'Güncel':view?.eventCalendar?.configured?'Doğrulanamadı':'Kaynak yapılandırılmadı'} · {view?.eventCalendar?.observedAt?time.format(new Date(view.eventCalendar.observedAt)):'—'}</p>
+        {view?.eventCalendar?.error&&<p role="status">{view.eventCalendar.error}</p>}
+        <p>Eksik kaynaklar yeni önerileri engeller; mevcut sanal pozisyon takibi devam eder. Bilanço: önceki gün ile sonraki iki gün. Makro: 60 dk önce ve 30 dk sonra. Haber yön tahmini değil risk filtresidir.</p>
+        {view?.scan?.eventGates&&<div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Dayanak</th><th>SEC</th><th>Haber</th><th>Takvim</th><th>Sonuç</th></tr></thead><tbody>
+          {Object.values(view.scan.eventGates).map(gate=><tr key={gate.symbol}><td>{gate.symbol}</td><td>{gate.sec}</td><td>{gate.news}</td><td>{gate.calendar}</td><td>{gate.status==='PASS'?'Geçti':gate.reasons.join(' ')}{gate.events.map((event,i)=><span key={i}> · {event.source}: {event.title} ({event.at})</span>)}</td></tr>)}
+        </tbody></table></div>}
       </div>
     </section>
     <section className="panel">
@@ -283,6 +294,7 @@ function OptionCard({ record }: { record: UsOptionRecommendation }) {
       actions={<Badge tone="teal">{optionsLabels[record.status]}</Badge>} />
     <div className="settings-body">
       <p>{record.strategy} · {record.strategyVersion} · {record.reason}</p>
+      {record.directionEvidence?.eventGate && <p>Olay riski: {record.directionEvidence.eventGate.status==='PASS'?'Geçti':'Engelli'} · SEC {record.directionEvidence.eventGate.sec} · Haber {record.directionEvidence.eventGate.news} · Takvim {record.directionEvidence.eventGate.calendar}</p>}
       {record.directionEvidence?.marketGate && <p>Piyasa kapısı: {record.directionEvidence.marketGate.status==='PASS'?'Geçti':'Engelli'} · Sektör {record.directionEvidence.marketGate.sectorProxy??'Eşleme yok'} · Göreli hareket {record.directionEvidence.marketGate.relativePoints===null?'—':decimal.format(record.directionEvidence.marketGate.relativePoints)+' puan'}</p>}
       {record.directionEvidence && <p>Bağımsız yön: {record.directionEvidence.side} · {record.directionEvidence.primaryStrategy ? usOptionStrategyLabels[record.directionEvidence.primaryStrategy] : record.directionEvidence.confirmation === 'TREND' ? 'Trend' : 'Kırılım'} · Hacim {decimal.format(record.directionEvidence.volumeRatio)}x · Momentum {decimal.format(record.directionEvidence.momentum3Percent)}% · Dayanak hedef {money(record.directionEvidence.underlyingTarget)} {record.directionEvidence.targetSource==='RISK_PROJECTION'?'(2R projeksiyon)':record.directionEvidence.targetSource==='MEAN'?'(ortalama)':record.directionEvidence.targetSource==='OBSERVED_LEVEL'?'(gözlenen seviye)':''} · Kâr/risk {decimal.format(record.directionEvidence.underlyingRewardRisk)} · {record.directionEvidence.version}</p>}
       <dl>

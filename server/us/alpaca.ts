@@ -326,6 +326,21 @@ export function alpacaPaperClient(access: Credentials, request: typeof fetch = f
         return quote ? [[symbol, quote] as const] : []
       }))
     },
+    async optionNews(symbol:string,now=Date.now()) {
+      const query=new URLSearchParams({symbols:symbol,start:new Date(now-86400000).toISOString(),end:new Date(now).toISOString(),limit:'50',sort:'DESC',include_content:'false'})
+      const articles:unknown[]=[]
+      const tokens=new Set<string>()
+      for(let page=0;page<3;page++){
+        const data=await get<{news?:unknown[];next_page_token?:string|null}>(dataOrigin,'/v1beta1/news',query)
+        if(!Array.isArray(data?.news))throw new AlpacaRequestError('Alpaca haber yanıtı doğrulanamadı.')
+        articles.push(...data.news)
+        const token=data.next_page_token
+        if(!token)return {articles,complete:true}
+        if(typeof token!=='string'||tokens.has(token))break
+        tokens.add(token);query.set('page_token',token)
+      }
+      return {articles,complete:false}
+    },
     async optionUniverseAssets(): Promise<unknown> {
       // No exchange filter: the separate ETF allowlist may include ARCA listings.
       return get<unknown>(paperOrigin, '/v2/assets', new URLSearchParams({status:'active',asset_class:'us_equity'}))
