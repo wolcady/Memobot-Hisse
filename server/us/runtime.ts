@@ -6,7 +6,7 @@ import { DatabaseSync } from 'node:sqlite'
 import { usDecisionSignals, usExchanges, usMarketPath, usResearchMetrics } from '../../shared/us-market.ts'
 import type {
   UsAsset, UsDailyBar, UsExchange, UsFundamental, UsFundamentalBatch, UsFundamentalPolicy, UsFundamentalResearch, UsFundamentalScreen, UsMarketView, UsPriceHistory,
-  UsScanReport, UsScanSettings, UsScanView, UsScanPerformance, UsOverviewView,
+  UsScanReport, UsScanSettings, UsScanView, UsScanPerformance, UsOverviewView, UsOptionScanProgress,
   UsPaperLimits, UsPaperPreflight, UsPaperSettingsView,
 } from '../../shared/us-market.ts'
 import type { BorsapyWorker } from '../bist/borsapy.ts'
@@ -24,6 +24,7 @@ import { researchAvailable, runFundamentalResearch, UsResearchError } from './fu
 import type { ResearchCredentials } from './fundamental-research.ts'
 import { startUsOptions, usOptionSchema } from './options-ledger.ts'
 import { UsOptionInputError } from './options-strategy.ts'
+import { newOptionScan, endOptionScan, recordOptionScan, optionScanFresh, optionScanBatchSize } from './option-scan.ts'
 import { paperOrderSchema, startPaperOrders } from './paper-orders.ts'
 import { parseUsPaperLimits, usPaperPreflight, UsPaperRiskInputError } from './paper-risk.ts'
 import { startUsRangeArchive, usRangeArchiveSchema } from './range-archive.ts'
@@ -109,7 +110,6 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
   const notices = startUsNotices(database, telegram)
   const options = startUsOptions(database)
   let optionsTask: Promise<void> | undefined
-  let queuedOptionsScan: UsScanReport | undefined
   let nextOptionCheck = 0
   let optionError: string | null = null
   const noticeController = new AbortController()
@@ -432,37 +432,79 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     noticeTask = notices.send(payload => broker().history(payload.symbol, payload.exchange, payload.feed, Date.parse(payload.at)),
       noticeController.signal).catch(() => {}).finally(() => { noticeTask = undefined })
   }
+  function optionScan() { return read<UsOptionScanProgress>('option-scan/latest') }
+  function saveOptionScan(job: UsOptionScanProgress) {
+    save('option-scan/latest',job)
+  }
+  function optionsView() { return { ...options.view(optionError), scan: optionScan() ?? null } }
+  function enqueueOptionScan(report: UsScanReport, top: ReadonlySet<string>) {
+    const prior = optionScan()
+    if (prior?.scanId === report.id) return
+    if (prior) save('option-scan/archive/'+prior.scanId,endOptionScan(prior,'SUPERSEDED',Date.now()))
+    saveOptionScan(newOptionScan(report,[...top],Date.now()))
+  }
   function startOptionWork(manual = false) {
     if (closing || optionsTask || (!manual && !automate) || (file !== ':memory:' && !existsSync(file))) return
     const now = Date.now()
-    const report = queuedOptionsScan
+    let job = optionScan()
+    if (job?.state === 'RUNNING') {
+      if (!options.settings().automatic) { job=endOptionScan(job,'CANCELLED',now); saveOptionScan(job) }
+      else if (!optionScanFresh(job,now)) { job=endOptionScan(job,'EXPIRED',now); saveOptionScan(job) }
+    }
     const open = options.hasOpen()
-    if ((!report && !open) || (!manual && !report && now < nextOptionCheck)) return
-    queuedOptionsScan = undefined
-    nextOptionCheck = now + 60_000
-    optionError = null
+    const followDue = open && (manual || now >= nextOptionCheck)
+    if (!followDue && job?.state !== 'RUNNING') return
     const access = credentials()
-    const provider = access ? client(access) : undefined
+    if (!access) { optionError = 'Opsiyon kotasyonları için Alpaca PAPER veri bağlantısı bekleniyor.'; return }
+    const provider = client(access)
+    const scanId = job?.state === 'RUNNING' ? job.scanId : undefined
+    const allowed = (symbol: string, report: UsScanReport) => {
+      const current = optionScan()
+      if (closing || !options.settings().automatic || current?.scanId !== scanId || current.state !== 'RUNNING' ||
+        !current.pending.includes(symbol) || !optionScanFresh(current,Date.now())) return false
+      const policy = activePolicy()
+      const ranking = read<UniverseSnapshot>('universe-ranking/latest/' + report.settings.feed)
+      return !!policy && policy.version === report.policyVersion && scanSettings().feed === report.settings.feed &&
+        ranking?.policyVersion === policy.version && ranking.version === usUniverseRankVersion && ranking.top.includes(symbol) &&
+        evaluateUsFundamental(symbol, read<UsFundamental>('sec/' + symbol), policy, Date.now()).state === 'PASS'
+    }
+    optionError = null
     optionsTask = (async () => {
-      let failure: unknown
-      if (open) try { await options.follow(provider, notices.option, now) } catch (error) { failure = error }
-      if (provider && report && options.settings().automatic && !closing) {
-        const assets = new Map(catalog().assets.map(asset => [asset.symbol, asset]))
-        const candidates = report.results.filter(row => usDecisionSignals(row).some(signal => signal.direction !== 'BEKLE')).slice(0, 3)
-        for (const row of candidates) {
-          const asset = assets.get(row.symbol)
-          if (closing || !options.settings().automatic) break
-          const policy = activePolicy()
-          if (!asset || !policy || policy.version !== report.policyVersion ||
-            evaluateUsFundamental(asset.symbol, read<UsFundamental>('sec/' + asset.symbol), policy, Date.now()).state !== 'PASS') continue
-          try {
-            const result = await options.recommend(provider, asset, row, report, undefined, undefined)
-            if (result.recommendation?.status === 'OPEN') notices.option(result.recommendation)
-          } catch (error) { failure = error }
-        }
+      if (followDue) {
+        nextOptionCheck = now + 60_000
+        try { await options.follow(provider, notices.option, now) }
+        catch { optionError = 'Açık sanal opsiyon kotasyonları güncellenemedi.' }
       }
-      if (failure) throw failure
-      if (open && !provider) optionError = 'Opsiyon kotasyonları için Alpaca PAPER veri bağlantısı bekleniyor.'
+      if (!scanId || closing || !options.settings().automatic) return
+      const raw = database().prepare('SELECT value FROM us_scan_reports WHERE id=?').get(scanId)
+      const current = optionScan()
+      if (current?.scanId !== scanId || current.state !== 'RUNNING') return
+      if (!raw) { saveOptionScan(endOptionScan(current,'CANCELLED',Date.now())); optionError='Dayanak taraması arşivde yok.'; return }
+      const report = JSON.parse(String(raw.value)) as UsScanReport
+      const assets = new Map(catalog().assets.map(asset => [asset.symbol, asset]))
+      const rows = new Map(report.results.map(row => [row.symbol,row]))
+      for (const symbol of current.pending.slice(0,optionScanBatchSize)) {
+        const before = optionScan()
+        if (closing || !options.settings().automatic || before?.scanId !== scanId || before.state !== 'RUNNING') break
+        if (!optionScanFresh(before,Date.now())) { saveOptionScan(endOptionScan(before,'EXPIRED',Date.now())); break }
+        const asset = assets.get(symbol), row = rows.get(symbol)
+        let outcome: UsOptionScanProgress['outcomes'][number]
+        if (!asset || !row || !allowed(symbol,report)) {
+          outcome = {symbol,status:'SKIPPED',reason:'Güncel Top 100, temel filtre veya dayanak doğrulanamadı.'}
+        } else try {
+          const result = await options.recommend(provider,asset,row,report,undefined,undefined,()=>allowed(symbol,report))
+          if (result.recommendation?.status === 'OPEN') notices.option(result.recommendation)
+          outcome = {symbol,status:result.recommendation?.status==='OPEN'?'TRACKING':'WAIT',reason:result.reason}
+        } catch (error) {
+          const reason = error instanceof AlpacaRequestError ? error.message : 'Opsiyon zinciri veya kayıt işlemi başarısız.'
+          optionError = reason
+          outcome = {symbol,status:'ERROR',reason}
+        }
+        const after = optionScan()
+        if (after?.scanId !== scanId || after.state !== 'RUNNING') break
+        saveOptionScan(recordOptionScan(after,symbol,outcome.status,outcome.reason,Date.now()))
+        if (outcome.status==='ERROR') break
+      }
     })().catch(error => {
       optionError = error instanceof AlpacaRequestError ? error.message : 'Sanal opsiyon takibi güncellenemedi.'
     }).finally(() => { optionsTask = undefined })
@@ -552,6 +594,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
         }
         forward.enroll(report, sessions)
         ranges.enroll(report)
+        if (automatic && options.settings().automatic) enqueueOptionScan(report,entrySymbols)
         sql.exec('COMMIT')
       } catch (error) {
         sql.exec('ROLLBACK')
@@ -560,10 +603,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
       if (telegram?.target()) {
         try { notices.signals(report, paper.list()) } catch { /* Tarama arşivi Telegram kaydından bağımsız ilerler. */ }
       }
-      if (automatic && options.settings().automatic) {
-        queuedOptionsScan = { ...report, results: report.results.filter(row => entrySymbols.has(row.symbol)) }
-        startOptionWork()
-      }
+      if (automatic && options.settings().automatic) startOptionWork()
       if (automatic && paperEnabled()) {
         queuedPaperReport = { ...report, results: report.results.filter(row => entrySymbols.has(row.symbol)) }
         startPaperWork()
@@ -1114,7 +1154,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
       response.setHeader('Cache-Control', 'no-store')
       const reply = (status: number, body: unknown) =>
         response.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' }).end(JSON.stringify(body))
-      const overviewRead = request.method === 'GET' && [usMarketPath + '?overview=1', usMarketPath + '?search=1'].includes(request.url ?? '') && uiRequest(request)
+      const overviewRead = request.method === 'GET' && [usMarketPath + '?overview=1', usMarketPath + '?search=1', usMarketPath + '?options=1'].includes(request.url ?? '') && uiRequest(request)
       if ((!localBulletinRequest(request) && !overviewRead) || !uiRequest(request)) {
         reply(403, { error: 'ABD piyasasına yerel uygulamadan erişilebilir.' })
         return true
@@ -1128,7 +1168,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
           if (request.url === usMarketPath + '?scan=1') { reply(200, scanView()); return true }
           if (request.url === usMarketPath + '?paper=1') { reply(200, paperSettings()); return true }
           if (request.url === usMarketPath + '?notices=1') { reply(200, notices.view()); return true }
-          if (request.url === usMarketPath + '?options=1') { reply(200, options.view(optionError)); return true }
+          if (request.url === usMarketPath + '?options=1') { reply(200, optionsView()); return true }
           if (request.url === usMarketPath + '?forward=1') { reply(200, forward.view(Date.now(), forwardError)); return true }
           if (request.url === usMarketPath + '?forwardModels=1') { reply(200, forwardModels.view(Date.now())); return true }
           const market = view()
@@ -1216,7 +1256,9 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
             return true
           } else if (action === 'optionSettings') {
             options.saveSettings(settings)
-            reply(200, options.view(optionError))
+            const pending = optionScan()
+            if (pending?.state === 'RUNNING' && !options.settings().automatic) saveOptionScan(endOptionScan(pending,'CANCELLED',Date.now()))
+            reply(200, optionsView())
             return true
           } else if (action === 'optionRecommend') {
             const asset = selectedAsset(symbol)
@@ -1232,7 +1274,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
           } else if (action === 'optionFollow') {
             startOptionWork(true)
             await optionsTask
-            reply(200, options.view(optionError))
+            reply(200, optionsView())
             return true
           } else if (action === 'history') {
             reply(200, await history(symbol, feed))
