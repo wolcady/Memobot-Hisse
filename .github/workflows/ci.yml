@@ -1,7 +1,7 @@
 name: MemoBot CI
 on:
   push:
-    branches: [main, ci-validation]
+    branches: [main, ci-validation, 'v5-*']
   pull_request:
     branches: [main]
   workflow_dispatch:
