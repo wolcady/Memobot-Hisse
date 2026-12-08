@@ -435,6 +435,8 @@ export interface UsOptionDecision {
 export type UsOptionScanOutcome = 'WAIT' | 'TRACKING' | 'SKIPPED' | 'ERROR'
 export interface UsOptionScanProgress {
   scanId: string
+  feed: UsStockFeed
+  policyVersion: string
   barEnd: string | null
   publishedAt: string
   updatedAt: string
