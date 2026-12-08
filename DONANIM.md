@@ -1,25 +1,30 @@
 # DONANIM — MemoBot Hisse V6 kaynak ve dağıtım sözleşmesi
 
-Durum: Zorunlu tasarım girdisi (08.12.2026). Ölçüm henüz yapılmadı. Kaynak limitleri hedef masaüstüne aittir; eski laptop için geçerli kapasite varsayılmaz. Önceki V6 planındaki tüm ağır işlerin yalnız bulutta çalışması yaklaşımı, aşağıdaki ölçüm kapılı yerel/bulut ayrımıyla güncellenmiştir.
+Durum: Zorunlu tasarım girdisi (08.12.2026; nihai donanım revizyonu 09.12.2026). Ölçüm henüz yapılmadı. Kaynak limitleri hedef masaüstüne aittir; eski laptop için geçerli kapasite varsayılmaz. Önceki V6 planındaki tüm ağır işlerin yalnız bulutta çalışması yaklaşımı, aşağıdaki ölçüm kapılı yerel/bulut ayrımıyla güncellenmiştir.
 
 ## Hedef makine
-- Intel Core i5-12400F, 6 çekirdek / 12 mantıksal iş parçacığı; 65 W güç sınırı.
-- 32 GB DDR5 (2 × Kingston Fury Beast 16 GB).
-- NVIDIA RTX 3060 Ti, 8 GB VRAM, CUDA; GPU zorunlu değildir.
-- 223 GB NVMe: Windows 11 Pro (temiz kurulum planlanıyor).
-- 464 GB SATA SSD: iki botun kodları, sıcak verileri ve veritabanları.
-- 1,81 TB HDD: ham veri arşivi ve yedek; 931 GB harici disk: yedek.
+- Intel Core i7-14700F, 20 çekirdek / 28 mantıksal iş parçacığı, 5,4 GHz'e kadar, 65 W TDP (kullanıcı tarafından bildirilen temel değer; gerçek turbo güç sınırı değildir). Önceki i5-12400F planı geçersiz.
+- Soğutucu: Thermalright Peerless Assassin 120 Digital White, çift kule, 6 × 6 mm ısı borusu.
+- Anakart: Gigabyte B760 Gaming X AX, LGA 1700, DDR5, ATX, Wi-Fi 6E, 2,5 GbE.
+- 32 GB (2 × 16 GB) Kingston Fury Beast DDR5 6000 MHz CL40 (KF560C40-16); etkin bellek hızı kurulumda doğrulanır.
+- NVIDIA GeForce RTX 3060 Ti, 8 GB GDDR6, CUDA; GPU zorunlu değildir.
+- 223,0 GB SSD: Windows 11 Pro ve sistem (temiz kurulum planlanıyor).
+- 464,0 GB SATA SSD: iki botun aktif çalışma alanları, sıcak veri, ayrı DuckDB ve diğer veritabanları.
+- 1,8 TB HDD: tarihsel veri ve arşiv.
+- 931,0 GB USB 3.0 harici disk: soğuk yedek ve taşınabilirlik.
+- PSU: MSI MAG A750GL PCIE5, 750 W, 80+ Gold, tam modüler, ATX 3.0.
+- Kasa: Antec NX416L White, ATX mid-tower mesh, 2 × 160 mm + 1 × 120 mm ARGB fan.
 - Sessiz ve günlük kullanılan ev PC'si; iki bot aynı anda 7/24; Tailscale ile iPhone ve iş laptopu erişimi. Linux şimdilik yok.
 
 ## Ortak kaynak bütçesi
 | Kaynak | Windows/günlük kullanım | Memobot Kripto | MemoBot Hisse | Rezerv |
 |---|---|---|---|---|
 | RAM | 5 GB | en çok 12 GB | en çok 12 GB; canlı 4 GB, yerel araştırma 8 GB | 3 GB |
-| CPU | 2 mantıksal iş parçacığı | ağır iş en çok 4 işçi | ağır iş en çok 4 işçi | 2 mantıksal iş parçacığı aritmetik olarak ayrılmamış; garanti değil |
+| CPU (28 mantıksal iş parçacığı) | önceki plan 2 | ağır iş en çok 4 işçi | ağır iş en çok 4 işçi | aritmetik olarak 18; canlı botlar, OS ve günlük kullanım da bu kapasiteyi paylaşır; ayrılmış çekirdek garantisi değil |
 | GPU | ekran | en çok 3 GB VRAM | en çok 3 GB VRAM | 2 GB, ekran da bu bütçeyi kullanabilir |
 | SATA SSD | ortak disk | en çok 200 GB | en çok 150 GB sıcak veri ve kod | yaklaşık 114 GB diğer kullanım/rezerv; gerçek boş alan ölçülür |
 
-RAM/VRAM ölçümü GiB (2^30 byte), disk hem GB (10^9) hem GiB; hedef disk kapasitesi işletim sisteminde gösterilen birimlerle karıştırılmaz. 4+8 toplam bütçedir; süreçler ayrı ölçülür, canlı+araştırma toplamı 12 GiB'yi aşamaz. 4 işçi sınırı yalnız süreç adedi değildir: BLAS/OpenMP, Numba, ML ve Python iç iş parçacıkları da bütçeye dahildir. 4 CPU çekirdeği garanti edilmez; CPU kullanımını mantıksal çekirdek eşdeğeri ve toplam makine yüzdesiyle raporla. GPU bütçesi grafik kullanımına göre daha da daraltılabilir.
+RAM/VRAM ölçümü GiB (2^30 byte), disk hem GB (10^9) hem GiB; hedef disk kapasitesi işletim sisteminde gösterilen birimlerle karıştırılmaz. 4+8 toplam bütçedir; süreçler ayrı ölçülür, canlı+araştırma toplamı 12 GiB'yi aşamaz. 4 işçi sınırı yalnız süreç adedi değildir: BLAS/OpenMP, Numba, ML ve Python iç iş parçacıkları da bütçeye dahildir. 4 CPU çekirdeği garanti edilmez; CPU kullanımını mantıksal çekirdek eşdeğeri ve toplam makine yüzdesiyle raporla. GPU bütçesi grafik kullanımına göre daha da daraltılabilir. Yeni işlemci daha fazla paralellik potansiyeli sunar; kullanıcı yeni bir kaynak payı onaylamadığından 4 işçi sınırı ve mevcut RAM/VRAM/disk bütçeleri değişmez. P/E çekirdeği zamanlaması, sıcaklık, gerçek güç ve sessizlik normal kullanımda dikkate alınır; BIOS güç/voltaj değişiklikleri otomatik yapılmaz.
 
 ## Çalıştırma politikası
 1. Canlı veri → karar → risk → izinli emir/izleme zinciri öncelikli; ağır iş canlı süreci, ortak kuyruk ve SQLite yazma kilitleri üzerinden bloke etmez. BIST öneri modu korunur; ABD hisse PAPER ve opsiyon PAPER yetkileri mevcut onay/safety kurallarına tabidir.
@@ -27,7 +32,7 @@ RAM/VRAM ölçümü GiB (2^30 byte), disk hem GB (10^9) hem GiB; hedef disk kapa
 3. Yerel aday: bütçeye sığan ve yaklaşık 30 dakikadan kısa tek backtest, küçük Optuna, GARCH/HMM, LightGBM, küçük GPU modelleri ve FinBERT çıkarımı. Bunlar otomatik olarak etkin değildir. Canlı gecikme/kaynak baskısı varsa küçült, durdur veya buluta yönlendir.
 4. GitHub Actions (ücretsiz standart runner, kullanım şartları ve kota geçerli): saatler süren tarama, uzun walk-forward, büyük Monte Carlo, günlük optimizasyon. Maliyet 0 TL; ücretli runner/veri/LLM yok; kapasite yoksa ertelenir. Bulut CI CPU-only, GPU yok. Public repo güvenlik/lisans denetimi ve açık onay olmadan açılmaz; özel işlemler, hesap bilgisi, .env, ham lisanslı veri ve hassas loglar public edilmez.
 5. CUDA isteğe bağlı, CPU fallback zorunlu; VRAM ölçümü yoksa GPU işini açma. İki botun GPU kullanımına ortak arbitraj; sınır garanti edilemiyorsa CPU/bulut. Python 3.12, her bot ayrı sanal ortam, pinli bağımlılıklar.
-6. Memobot Kripto portu 8787. Hisse mevcut Bekçi varsayılanı 3017, doğrudan server varsayılanı 3000; gerçek port kurulumda doğrulanır. 8787 kullanılmaz. Ayrı repo, runtime/DB, cache, arşiv, yedek ve port; ortak writable DB yok. Tailscale mevcut yetkilendirme korunur.
+6. Memobot Kripto portu 8787. Hisse mevcut Bekçi varsayılanı 3017, doğrudan server varsayılanı 3000; gerçek port kurulumda doğrulanır. 8787 kullanılmaz. Ayrı repo, runtime/DB, cache, arşiv, yedek ve port; ortak writable DB yok. DuckDB dosyaları ve yazma sahipliği bot bazında ayrılır; araştırma ve canlı süreçler arasında açık veritabanını kontrolsüz paylaşmak yerine tek yazıcı/snapshot veya uygun salt okunur veri aktarımı tasarlanır. Mevcut SQLite işlevleri ve kayıtları migration kabulü olmadan kaldırılmaz. Tailscale mevcut yetkilendirme korunur.
 7. Kripto sabit işleri: 01:17 UTC günlük bulut optimizasyonu (04:17 TR), 21:00 TR Telegram (18:00 UTC), 23:58–00:10 TR anlık görüntü (20:58–21:10 UTC). Hisse ağır görevleri bu pencerelere konmaz. UTC kayıt; Türkiye UTC+3; ABD işlem takvimi America/New_York (DST). Süre taşması için iki botun ortak ağır iş kilidi/lease tasarlanacak. Hisse kesin slotu CLD/OPS ölçümleriyle belirlenir; örn. 02:17 UTC yalnız aday, henüz zamanlanmadı.
 8. 7/24: Windows uyku kapalı, BIOS/UEFI AC restore, otomatik başlatma/Bekçi, güvenli stop ve restart, veri bütünlüğü, SQLite uyumlu yedek ve geri yükleme provası; günlük kullanımın sessizlik ve güç gereksinimi göz önünde. BIOS/Windows ayarları kullanıcının onayıyla yapılır.
 9. Sıcak veri 150 GB üst sınır; HDD'ye sadece kapatılmış/snapshot alınmış arşiv aktarılır, checksum ve geri okuma doğrulanır; açık DB taşınmaz. Harici disk ayrı yedek. SSD boş alan eşiği, WAL büyümesi, staging/rollback alanı dahil ölçülür; kapasite darsa ağır iş bloke edilir. Kullanıcı onayı olmadan kayıt silme yok.

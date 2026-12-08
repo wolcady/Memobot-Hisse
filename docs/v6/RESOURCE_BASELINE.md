@@ -1,6 +1,8 @@
-# V6 kaynak başlangıç kaydı — 08.12.2026
+# V6 kaynak başlangıç kaydı — 08.12.2026 (donanım revizyonu: 09.12.2026)
 
 Durum: DEVELOPMENT_READY / RESOURCE_UNKNOWN. Kullanıcı eski laptopta denenen ölçümde null değerler gördüğünü, borsanın kapalı olduğunu bildirdi; ham rapor paylaşılmadı. 08.12.2026 kullanıcı kararıyla eski laptop ölçümü ve özel iki bot eş zamanlı yük testi zorunlu olmaktan çıkarıldı. Hedef donanım tasarım temelidir, performans ölçümü değildir. Eksik ölçümler geliştirmeyi bloke etmez; yeni yerel bileşenler hedef PC'de ölçülmeden etkinleştirilmez. CI runner değerleri gerçek PC ölçümü sayılmaz.
+
+Nihai kullanıcı donanım bildirimi: i7-14700F (20C/28T), 32 GB DDR5, RTX 3060 Ti 8 GB, 223 GB sistem SSD, 464 GB aktif SATA SSD/DuckDB, 1,8 TB HDD arşiv, 931 GB USB 3.0 soğuk yedek. Ayrıntılar DONANIM.md. Önceki i5 planı geçersiz. Kaynak bütçeleri korunuyor; işlemci artışı ölçülmüş hız artışı veya otomatik işçi artırma yetkisi değildir.
 
 | Ölçüt | Hedef | Mevcut ölçüm |
 |---|---|---|
