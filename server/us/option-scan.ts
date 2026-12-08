@@ -12,7 +12,7 @@ export function optionScanFresh(job: UsOptionScanProgress, now: number) {
 export function newOptionScan(report: UsScanReport, top: readonly string[], now: number): UsOptionScanProgress {
   const symbols = [...new Set(top)]
   const at = new Date(now).toISOString()
-  const job: UsOptionScanProgress = { scanId: report.id, barEnd: report.marketBarEnd,
+  const job: UsOptionScanProgress = { scanId: report.id, feed:report.settings.feed, policyVersion:report.policyVersion, barEnd: report.marketBarEnd,
     publishedAt: report.publishedAt ?? report.at, updatedAt: at, state: 'RUNNING',
     total: symbols.length, pending: [], outcomes: [] }
   const rows = new Map(report.results.map(row => [row.symbol,row]))
@@ -26,6 +26,18 @@ export function newOptionScan(report: UsScanReport, top: readonly string[], now:
   if (!optionScanFresh(job, now)) return endOptionScan(job,'EXPIRED',now)
   if (!job.pending.length) job.state = 'COMPLETE'
   return job
+}
+
+/** A restart may re-publish the same closed candle under a new report ID. */
+export function shouldEnqueueOptionScan(prior: UsOptionScanProgress | undefined, report: UsScanReport, top: readonly string[]) {
+  if (!prior) return true
+  if (prior.scanId===report.id) return false
+  const previous=Date.parse(prior.barEnd??''), incoming=Date.parse(report.marketBarEnd??'')
+  if (Number.isFinite(previous) && (!Number.isFinite(incoming) || incoming<previous)) return false
+  if (prior.barEnd!==report.marketBarEnd || prior.feed!==report.settings.feed || prior.policyVersion!==report.policyVersion) return true
+  const existing=new Set([...prior.pending,...prior.outcomes.map(item=>item.symbol)])
+  const next=new Set(top)
+  return existing.size!==next.size || [...next].some(symbol=>!existing.has(symbol))
 }
 
 export function recordOptionScan(job: UsOptionScanProgress, symbol: string, status: UsOptionScanOutcome, reason: string, now: number): UsOptionScanProgress {
