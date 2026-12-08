@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { DatabaseSync } from 'node:sqlite'
 import { defaultUsOptionRiskSettings } from '../../shared/us-market.ts'
-import type { UsOptionContract,UsOptionLiquidityEvidence,UsOptionRiskReturn,UsOptionRiskEvidence } from '../../shared/us-market.ts'
+import type { UsOptionContract,UsOptionLiquidityEvidence,UsOptionRiskReturn } from '../../shared/us-market.ts'
 import { optionRiskSchema,parseOptionRisk,signedCorrelation,optionRiskSnapshot,evaluateOptionRisk,type RiskRecord } from './option-risk.ts'
 const now=Date.parse('2025-11-24T15:32:00Z'),at=new Date(now).toISOString()
 const limits={...defaultUsOptionRiskSettings}
