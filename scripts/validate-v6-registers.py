@@ -104,3 +104,8 @@ for mutate in (
     else:
         raise AssertionError("invalid plan accepted")
 print("V6 GOV-002 PASS: 24 phase gates, 146 detailed task scopes, repo references, issue mapping; three negative checks.")
+
+# GOV-003: cross-phase lifecycle and gates, same CI job.
+import subprocess
+import sys
+subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-cross-phase.py'), 'self-test'], check=True)

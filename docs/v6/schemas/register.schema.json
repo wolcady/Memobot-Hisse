@@ -525,7 +525,15 @@
         "blocking",
         "owner",
         "acceptance",
-        "evidence"
+        "evidence",
+        "finding_type",
+        "target_phase_id",
+        "verification",
+        "temporary_mitigation",
+        "retest_plan",
+        "due_phase_id",
+        "related_id",
+        "history"
       ],
       "properties": {
         "id": {
@@ -538,37 +546,12 @@
         },
         "status": {
           "enum": [
-            "PLANNED",
-            "IN_PROGRESS",
-            "BLOCKED",
-            "IMPLEMENTED",
-            "CI_PENDING",
-            "CI_PASSED",
-            "VALIDATING",
-            "SHADOW",
-            "APPROVAL_PENDING",
-            "DONE",
-            "REJECTED",
-            "DEFERRED",
-            "ROLLED_BACK",
-            "REOPENED",
             "OPEN",
+            "IN_PROGRESS",
+            "VALIDATING",
             "CLOSED",
-            "CANDIDATE",
-            "REGISTERED",
-            "MATH_VALIDATED",
-            "BACKTESTED",
-            "OOS_VALIDATED",
-            "CANARY",
-            "ACTIVE",
-            "BLOCKED_DATA",
-            "SUSPENDED",
-            "DRIFT_DETECTED",
-            "ARCHIVED",
-            "UNKNOWN",
-            "BLOCKED_FREE_DATA",
-            "BLOCKED_LICENSE",
-            "BLOCKED_PRIVATE_DATA"
+            "DEFERRED",
+            "REOPENED"
           ]
         },
         "source_task_id": {
@@ -610,9 +593,139 @@
         },
         "evidence": {
           "type": "array",
+          "minItems": 1,
           "items": {
             "type": "string",
             "minLength": 1
+          }
+        },
+        "finding_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_phase_id": {
+          "type": "string",
+          "pattern": "^V6-(GOV|AUD|SEC|BDA|UDA|ODA|CLD|VAL|UXF|FAC|BQT|UQT|OPR|OQT|NWS|PRB|RSK|EXE|LRN|ORC|UIX|REP|OPS|REL)$"
+        },
+        "verification": {
+          "enum": [
+            "PENDING_VERIFICATION",
+            "VERIFIED"
+          ]
+        },
+        "temporary_mitigation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "retest_plan": {
+          "type": "string",
+          "minLength": 1
+        },
+        "due_phase_id": {
+          "type": "string",
+          "pattern": "^V6-(GOV|AUD|SEC|BDA|UDA|ODA|CLD|VAL|UXF|FAC|BQT|UQT|OPR|OQT|NWS|PRB|RSK|EXE|LRN|ORC|UIX|REP|OPS|REL)$"
+        },
+        "related_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^V6-XPH-[0-9]{4}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "history": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "status",
+              "reason",
+              "evidence",
+              "commit_sha",
+              "ci_run_id",
+              "acceptance_evidence",
+              "retest_evidence",
+              "approval_ref",
+              "deferred_to_task_id"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "OPEN",
+                  "IN_PROGRESS",
+                  "VALIDATING",
+                  "CLOSED",
+                  "DEFERRED",
+                  "REOPENED"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidence": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "commit_sha": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{40}$"
+                  }
+                ]
+              },
+              "ci_run_id": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "acceptance_evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "retest_evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "approval_ref": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "deferred_to_task_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^V6-(GOV|AUD|SEC|BDA|UDA|ODA|CLD|VAL|UXF|FAC|BQT|UQT|OPR|OQT|NWS|PRB|RSK|EXE|LRN|ORC|UIX|REP|OPS|REL)-[0-9]{3}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
           }
         }
       },
@@ -1230,7 +1343,7 @@
       ],
       "properties": {
         "schema_version": {
-          "const": "1.0.0"
+          "const": "1.1.0"
         },
         "plan_version": {
           "const": "1.1"

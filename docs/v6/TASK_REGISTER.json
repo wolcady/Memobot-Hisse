@@ -22,25 +22,29 @@
       "id": "V6-GOV-002",
       "phase_id": "V6-GOV",
       "title": "Tek doğruluk kaynağı ve issue eşlemesi",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 19,
-      "evidence": [],
+      "evidence": [
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48181902619",
+        "Windows validation: GOV-002 register/scope validation, npm test and build success.",
+        "https://github.com/wolcady/Memobot-Hisse/issues/10"
+      ],
       "acceptance": "24 faz ve 146 görev ayrıntılı plan kapsamı; faz kabul kapıları ve repo referansları; gerçek GitHub Issue eşlemesi; V1.1 zorunlu okuma sözleşmesi ve referans doğrulama CI.",
-      "commit_sha": null,
-      "ci_run_id": null,
+      "commit_sha": "f863fd3e8998df26c223703b488fc2cd06620e7e",
+      "ci_run_id": 48181902619,
       "resource_status": "NOT_APPLICABLE"
     },
     {
       "id": "V6-GOV-003",
       "phase_id": "V6-GOV",
       "title": "Çapraz faz kayıt mekanizması",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 19,
       "evidence": [],
-      "acceptance": null,
+      "acceptance": "Çapraz faz şeması, kaynak/hedef referansları, çoklu hedef ayrı kayıt, incoming/outgoing raporu, kanıtsız kapanış ve blocker varken DONE engeli, onaylı non-critical erteleme, yeniden açma ve tekrar test sentetik doğrulaması.",
       "commit_sha": null,
       "ci_run_id": null,
-      "resource_status": "UNKNOWN"
+      "resource_status": "NOT_APPLICABLE"
     },
     {
       "id": "V6-GOV-004",

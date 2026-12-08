@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "plan_version": "1.1",
   "kind": "cross_phase",
   "records": [
@@ -16,6 +16,65 @@
       "acceptance": "Feed enum ve eksik feed ret testi; VAL-004 tekrar doğrulaması.",
       "evidence": [
         "Master Plan V1.1 s.8; örnek, gerçek bulgu değil"
+      ],
+      "finding_type": "DATA_CONTRACT",
+      "target_phase_id": "V6-UDA",
+      "verification": "PENDING_VERIFICATION",
+      "temporary_mitigation": "Feed belirsiz kayıtları sinyal ve eğitimden çıkar.",
+      "retest_plan": "UDA-003 feed doğrulaması; VAL-004 sızıntı testi.",
+      "due_phase_id": "V6-UDA",
+      "related_id": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Temsili kayıt; gerçek tespit değil.",
+          "evidence": [
+            "Master Plan V1.1 s.8; örnek, gerçek bulgu değil"
+          ],
+          "commit_sha": null,
+          "ci_run_id": null,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        }
+      ]
+    },
+    {
+      "id": "V6-XPH-0002",
+      "title": "TEMSİLİ: IEX/SIP VAL tekrar testi",
+      "status": "OPEN",
+      "source_task_id": "V6-AUD-002",
+      "target_task_id": "V6-VAL-004",
+      "relation": "REQUIRES_RETEST",
+      "severity": "HIGH",
+      "blocking": true,
+      "owner": "VAL",
+      "acceptance": "Aynı feed ile replay ve sızıntı testi.",
+      "evidence": [
+        "Master Plan V1.1 s.8; örnek, gerçek bulgu değil"
+      ],
+      "finding_type": "DATA_CONTRACT",
+      "target_phase_id": "V6-VAL",
+      "verification": "PENDING_VERIFICATION",
+      "temporary_mitigation": "Feed belirsiz kayıtları sinyal ve eğitimden çıkar.",
+      "retest_plan": "VAL-004 bağımsız sızıntı testi.",
+      "due_phase_id": "V6-VAL",
+      "related_id": "V6-XPH-0001",
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Temsili kayıt; gerçek tespit değil.",
+          "evidence": [
+            "Master Plan V1.1 s.8; örnek, gerçek bulgu değil"
+          ],
+          "commit_sha": null,
+          "ci_run_id": null,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        }
       ]
     }
   ]
