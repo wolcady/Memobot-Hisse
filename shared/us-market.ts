@@ -392,7 +392,34 @@ export const usOptionStrategyLabels: Record<UsOptionStrategyId,string> = {
   OPT_TREND:'Trend devamı',OPT_MOMENTUM:'Momentum',OPT_BREAKOUT:'Kanal kırılımı',
   OPT_VOLATILITY:'Volatilite sıkışması',OPT_MEAN_REVERSION:'Ortalamaya dönüş',
 }
+export interface UsOptionMarketContext {
+  version: string
+  asOf: string | null
+  evaluatedAt: string
+  state: 'RISK_ON' | 'RISK_OFF' | 'MIXED' | 'INSUFFICIENT'
+  score: number | null
+  spy: number | null
+  qqq: number | null
+  iwm: number | null
+  sectorCoverage: number
+  sectorBreadth: number | null
+  vix: UsVixClose | null
+  volatility: 'LOW' | 'NORMAL' | 'HIGH' | 'EXTREME' | 'UNKNOWN'
+  reasons: string[]
+}
+export interface UsOptionMarketGate {
+  contextVersion: string
+  side: 'CALL' | 'PUT'
+  status: 'PASS' | 'BLOCKED'
+  sectorProxy: string | null
+  sectorChange: number | null
+  relativePoints: number | null
+  reasons: string[]
+}
+
 export interface UsOptionDirectionEvidence {
+  marketGate?: UsOptionMarketGate
+
   primaryStrategy?: UsOptionStrategyId
   targetSource?: 'OBSERVED_LEVEL' | 'RISK_PROJECTION' | 'MEAN'
 
@@ -469,6 +496,7 @@ export interface UsOptionScanProgress {
   state: 'RUNNING' | 'COMPLETE' | 'EXPIRED' | 'SUPERSEDED' | 'CANCELLED'
   total: number
   pending: string[]
+  marketContext?: UsOptionMarketContext
   directions?: Record<string, UsOptionDirectionEvidence>
   outcomes: { symbol: string; status: UsOptionScanOutcome; reason: string }[]
 }
@@ -599,6 +627,7 @@ export interface UsScanPerformance {
 }
 
 export interface UsScanReport {
+  optionMarket?: UsOptionMarketContext
   performance?: UsScanPerformance
   id: string
   at: string
