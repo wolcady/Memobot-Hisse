@@ -9,10 +9,11 @@ import { evaluateOptionLiquidity,liquidityShortlist } from './option-liquidity.t
 import { evaluateOptionScore,summarizeOptionScores } from './option-score.ts'
 import { optionRiskSchema,parseOptionRisk,riskDay,riskReturns,optionRiskSnapshot,evaluateOptionRisk } from './option-risk.ts'
 import type { UsOptionRiskEvidence } from '../../shared/us-market.ts'
+import { fetchMonitorSource,monitorOption,sessionQuote,snapshotQuote,type MonitorSource } from './option-monitor.ts'
 import { optionPortfolioSchema,optionPortfolioView,makePortfolioEntry,reservePortfolioEntry,settlePortfolioExit } from './option-portfolio.ts'
 import { atm30Sample, optionIvSchema, storeOptionIv, optionIvHistory, volatilityContext, evaluateOptionVolatility } from './option-volatility.ts'
 import {
-  observeOption, optionDay, optionDirection, optionModel, optionWait, parseUsOptionSettings, selectOption, UsOptionInputError,
+  observeOption, optionDay, optionQuoteAge, optionDirection, optionModel, optionWait, parseUsOptionSettings, selectOption, UsOptionInputError,
 } from './options-strategy.ts'
 
 export const usOptionSchema = [
@@ -236,20 +237,23 @@ export function startUsOptions(database: () => DatabaseSync) {
     }
     const [sources, stockSources] = provider ? await Promise.all([
       Promise.allSettled([...groups].map(async ([feed, rows]) =>
-        [feed, await provider.optionQuotes([...new Set(rows.map(row => row.contract.symbol))], feed)] as const)),
+        [feed, await fetchMonitorSource(provider,[...new Set(rows.map(row => row.contract.symbol))],feed)] as const)),
       Promise.allSettled([...underlyings].map(async ([feed, symbols]) => [feed, await provider.quotes([...symbols], feed)] as const)),
     ]) : [[], []]
-    const quotes = new Map<UsOptionFeed, ReadonlyMap<string, Quote>>(sources.flatMap(result => result.status === 'fulfilled' ? [result.value] : []))
+    const monitored = new Map<UsOptionFeed,MonitorSource>(sources.flatMap(result => result.status === 'fulfilled' ? [result.value] : []))
     const stocks = new Map<UsStockFeed, ReadonlyMap<string, Quote>>(stockSources.flatMap(result => result.status === 'fulfilled' ? [result.value] : []))
     const update = database().prepare("UPDATE us_option_records SET value = ?, status = ? WHERE id = ? AND status = 'OPEN' AND value = ?")
     for (const previous of open) {
-      const fetched = quotes.get(previous.optionFeed)?.get(previous.contract.symbol)
-      const session = active.get(previous.exchange)
-      const sourceAt = Date.parse(fetched?.at ?? '')
-      const quote = fetched && session && Date.parse(session.core_start) <= sourceAt && sourceAt <= Date.parse(session.core_end) ? fetched : undefined
-      const stock = stocks.get(previous.stockFeed)?.get(previous.symbol)
-      const latest = observeOption(previous, quote, Date.now(), stock)
-      if (latest === previous) continue
+      const source=monitored.get(previous.optionFeed),session=active.get(previous.exchange),checkedAt=Date.now()
+      const snapshot=source?.snapshots.get(previous.contract.symbol),fallback=source?.fallback.get(previous.contract.symbol)
+      const sq=sessionQuote(snapshotQuote(snapshot),session,checkedAt,optionQuoteAge(previous.optionFeed))
+      const fq=sessionQuote(fallback,session,checkedAt,optionQuoteAge(previous.optionFeed))
+      const quote=sq&&(!fq||Date.parse(sq.at)>=Date.parse(fq.at))?sq:fq
+      const stock= sessionQuote(stocks.get(previous.stockFeed)?.get(previous.symbol),session,checkedAt,120000,false)
+      const observed=observeOption(previous,quote,checkedAt,stock)
+      if(observed===previous&&!session&&previous.monitoring?.state==='SESSION_CLOSED')continue
+      const monitoring=monitorOption(previous,{session,snapshot,fallback,stock,now:checkedAt,closed:observed.status!=='OPEN'})
+      const latest={...observed,monitoring}
       const db=database()
       db.exec('BEGIN IMMEDIATE')
       let changed=false
@@ -263,6 +267,7 @@ export function startUsOptions(database: () => DatabaseSync) {
     riskBook(Date.now(),undefined,true)
     const failure = [...days, ...sources, ...stockSources].find(result => result.status === 'rejected')
     if (failure?.status === 'rejected') throw failure.reason
+    if([...monitored.values()].some(source=>source.degraded))throw Error('Opsiyon snapshot kapsamı eksik; mümkün olan fiyat takibi yedek akışla sürdürüldü.')
   }
   return { settings, saveSettings, view, recommend, follow, hasOpen }
 }

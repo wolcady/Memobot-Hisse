@@ -116,7 +116,7 @@ export function UsOptions() {
       <Link className="button secondary" to="/abd-bildirimler">Telegram</Link>
     </>} />
     <section className="panel">
-      <PanelHeading title="Otonom opsiyon taraması" description="V5-013 · ABD Top 100 + ETF havuzu · Her tamamlanmış 15 dakikalık otomatik tarama" />
+      <PanelHeading title="Otonom opsiyon taraması" description="V5-014 · ABD Top 100 + ETF havuzu · Her tamamlanmış 15 dakikalık otomatik tarama" />
       <div className="settings-body">
         <p><strong>V5 ilk sürüm: yalnızca CALL ve PUT satın alma (sanal takip).</strong></p>
         <p>Açık opsiyon satışı: Kapalı · Çok bacaklı stratejiler: Kapalı · Gerçek emir: Kapalı.</p>
@@ -178,6 +178,15 @@ export function UsOptions() {
       <div className="settings-body">
         <p>Geçmiş yalnızca tamamlanmış zincirlerden oluşur; 52 haftalık Rank/Percentile için en az 200 geçmiş gün ve 330 takvim günü kapsamı gerekir. Yeni veri yoksa eski değer kullanılmaz.</p>
         {view?.scan?.chainAudits&&<div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Dayanak / yön</th><th>ATM 30G</th><th>Örnek</th><th>IV Rank</th><th>IV Percentile</th><th>HV20 / HV60</th></tr></thead><tbody>{Object.values(view.scan.chainAudits).map(a=>{const v=a.volatilityContext;const f=(n:number|null|undefined)=>n==null?'—':decimal.format(n*100)+'%';return <tr key={a.underlying}><td>{a.underlying} / {a.side}</td><td>{f(v?.atm30)}</td><td>{v?.historyDays??'—'}</td><td>{v?.ivRank==null?'—':decimal.format(v.ivRank)}</td><td>{v?.ivPercentile==null?'—':decimal.format(v.ivPercentile)+'%'}</td><td>{f(v?.hv20)} / {f(v?.hv60)}</td></tr>})}</tbody></table></div>}
+      </div>
+    </section>
+    <section className="panel">
+      <PanelHeading title="Açık pozisyonların otonom takibi" description="Yaklaşık 60 saniyelik yenileme hedefi · normal seans · aynı fiyat akışı" />
+      <div className="settings-body">
+        <div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Sözleşme</th><th>Son gözlem / durum</th><th>Prim (bid)</th><th>Dayanak</th><th>IV / değişim</th><th>Delta</th><th>Brüt PnL</th><th>Risk uyarıları</th></tr></thead><tbody>
+        {(view?.records??[]).filter(r=>r.status==='OPEN').map(r=>{const m=r.monitoring;return <tr key={r.id}><td><button type="button" className="button secondary small" onClick={()=>setSelected(r.id)}>{r.contract.symbol}</button></td><td>{m?time.format(new Date(m.observedAt))+' · '+m.state:'İlk takip bekleniyor'}</td><td>{money(m?.bid??null)}</td><td>{money(m?.underlying??null)}</td><td>{m?.iv==null?'—':decimal.format(m.iv*100)+'%'} / {m?.ivChangePoints==null?'—':decimal.format(m.ivChangePoints)+' puan'}</td><td>{m?.greeks?.delta==null?'—':greekDecimal.format(m.greeks.delta)}</td><td>{money(m?.unrealizedPnlUsd??null)}</td><td>{m?.alerts.join(' · ')||'—'}</td></tr>})}
+        </tbody></table></div>
+        <p>Son gözlemdeki değerler anlık gerçekleşme garantisi değildir; model hesaplanma zamanı bilinmiyor. Veri eksikliğinde güncel değer boş bırakılır. Uyarılar çıkış kuralını değiştirmez.</p>
       </div>
     </section>
     <section className="panel">
@@ -374,6 +383,15 @@ function OptionCard({ record }: { record: UsOptionRecommendation }) {
       actions={<Badge tone="teal">{optionsLabels[record.status]}</Badge>} />
     <div className="settings-body">
       <p>{record.strategy} · {record.strategyVersion} · {record.reason}</p>
+      {record.monitoring&&<div className="fundamental-table-wrap">
+        <h4>Son pozisyon gözlemi: {record.monitoring.state} · {time.format(new Date(record.monitoring.observedAt))}</h4>
+        <p>Kaynak: {record.monitoring.source} · Kotasyon: {record.monitoring.quoteAt?time.format(new Date(record.monitoring.quoteAt)):'—'} · Bid/ask: {money(record.monitoring.bid)} / {money(record.monitoring.ask)} · Dayanak: {money(record.monitoring.underlying)}</p>
+        <p>IV: {record.monitoring.iv===null?'—':decimal.format(record.monitoring.iv*100)+'%'} · IV değişimi: {record.monitoring.ivChangePoints===null?'—':decimal.format(record.monitoring.ivChangePoints)+' puan'} · Vade: {record.monitoring.daysToExpiry} gün · Kalan prim değeri riski: {money(record.monitoring.remainingPremiumRiskUsd)}</p>
+        <table className="fundamental-table"><thead><tr><th>Delta</th><th>Gamma</th><th>Theta</th><th>Vega</th><th>Rho</th></tr></thead><tbody><tr>{(['delta','gamma','theta','vega','rho'] as const).map(k=><td key={k}>{record.monitoring?.greeks?.[k]==null?'—':greekDecimal.format(record.monitoring.greeks[k]!)}</td>)}</tr></tbody></table>
+        <p>Gözlenen en yüksek / düşük prim getirisi: {record.monitoring.maxObservedReturnPercent===null?'—':decimal.format(record.monitoring.maxObservedReturnPercent)+'%'} / {record.monitoring.minObservedReturnPercent===null?'—':decimal.format(record.monitoring.minObservedReturnPercent)+'%'} · Stop mesafesi: {record.monitoring.stopDistancePercent===null?'—':decimal.format(record.monitoring.stopDistancePercent)+'%'} · Hedef mesafesi: {record.monitoring.targetDistancePercent===null?'—':decimal.format(record.monitoring.targetDistancePercent)+'%'}</p>
+        <p>{record.monitoring.alerts.join(' · ')||'Son gözlemde uyarı yok.'} · {record.monitoring.points.length} saklanan gözlem · Greeks hesaplama zamanı bilinmiyor.</p>
+        <details><summary>Son 20 fiyat ve model gözlemi</summary><table className="fundamental-table"><thead><tr><th>Kotasyon</th><th>Bid</th><th>Dayanak</th><th>IV</th><th>Delta</th></tr></thead><tbody>{record.monitoring.points.slice(-20).reverse().map(p=><tr key={p.quoteAt}><td>{time.format(new Date(p.quoteAt))}</td><td>{money(p.bid)}</td><td>{money(p.underlying)}</td><td>{p.iv===null?'—':decimal.format(p.iv*100)+'%'}</td><td>{p.delta===null?'—':greekDecimal.format(p.delta)}</td></tr>)}</tbody></table></details>
+      </div>}
       {record.portfolioEntry?<p>Sanal portföy: {record.portfolioEntry.quantity} sözleşme · Giriş maliyeti {money(record.portfolioEntry.costUsd)} · {record.status==='OPEN'?'Açık':record.exitBid===null?'Çıkış ölçülemedi':'Ölçülen brüt PnL '+money(Math.round((record.exitBid*record.portfolioEntry.multiplier*record.portfolioEntry.quantity-record.portfolioEntry.costUsd)*100)/100)}</p>:<p>Eski takip kaydı · Sanal USD portföyüne dahil değil.</p>}
       {record.riskEvidence&&<div className="fundamental-table-wrap">
         <h4>Risk ve pozisyon büyüklüğü</h4><p>Sözleşme adedi: {record.riskEvidence.quantity} · Toplam prim: {money(record.riskEvidence.premiumUsd)} · Azami prim kaybı: {money(record.riskEvidence.maximumLossUsd)} · Planlanan stop kaybı: {money(record.riskEvidence.plannedStopLossUsd)}</p>

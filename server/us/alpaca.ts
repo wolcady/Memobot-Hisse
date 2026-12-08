@@ -457,6 +457,25 @@ export function alpacaPaperClient(access: Credentials, request: typeof fetch = f
       }
       throw new AlpacaRequestError('Opsiyon hacim sayfaları tamamlanamadı.')
     },
+    async optionSnapshots(symbols:readonly string[],feed:UsOptionFeed){
+      if(!symbols.length||symbols.length>100)throw new AlpacaRequestError('Opsiyon snapshot paketi geçersiz.')
+      const query=new URLSearchParams({symbols:[...new Set(symbols)].join(','),feed,limit:'100'})
+      const result=new Map<string,UsOptionChain['contracts'][number]>(),tokens=new Set<string>()
+      for(let i=0;i<3;i++){
+        const page=await get<{snapshots?:Record<string,OptionSnapshot>;next_page_token?:string|null}>(dataOrigin,'/v1beta1/options/snapshots',query)
+        if(!page?.snapshots||typeof page.snapshots!=='object'||Array.isArray(page.snapshots))throw new AlpacaRequestError('Opsiyon snapshot verisi doğrulanamadı.')
+        const now=Date.now()
+        for(const [symbol,snapshot] of Object.entries(page.snapshots)){
+          if(!symbols.includes(symbol)||result.has(symbol)||!snapshot||typeof snapshot!=='object'||Array.isArray(snapshot))throw new AlpacaRequestError('Opsiyon snapshot kimliği çelişkili.')
+          const item=optionContract(symbol,snapshot,now)
+          if(item)result.set(symbol,item)
+        }
+        if(!page.next_page_token)return result
+        if(typeof page.next_page_token!=='string'||tokens.has(page.next_page_token))break
+        tokens.add(page.next_page_token);query.set('page_token',page.next_page_token)
+      }
+      throw new AlpacaRequestError('Opsiyon snapshot sayfaları tamamlanamadı.')
+    },
     async optionQuotes(symbols: readonly string[], feed: UsOptionFeed) {
       if (symbols.length === 0 || symbols.length > 100) throw new AlpacaRequestError('Opsiyon kotasyon paketi geçersiz.')
       const data = await get<{ quotes?: Record<string, OptionSnapshot['latestQuote']> }>(dataOrigin, '/v1beta1/options/quotes/latest',

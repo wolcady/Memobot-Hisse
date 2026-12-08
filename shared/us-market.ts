@@ -677,7 +677,48 @@ export interface UsOptionPortfolioView {
   movements:UsOptionPortfolioMovement[]
   reasons:string[]
 }
+export interface UsOptionMonitorPoint {
+  at:string
+  quoteAt:string
+  bid:number
+  ask:number
+  underlying:number|null
+  iv:number|null
+  delta:number|null
+  gamma:number|null
+  theta:number|null
+  vega:number|null
+  rho:number|null
+}
+export interface UsOptionMonitoring {
+  version:string
+  observedAt:string
+  state:'CURRENT'|'PARTIAL'|'UNAVAILABLE'|'SESSION_CLOSED'|'CLOSED'
+  source:'SNAPSHOT'|'QUOTE_FALLBACK'|'NONE'
+  quoteAt:string|null
+  bid:number|null
+  ask:number|null
+  underlyingAt:string|null
+  underlying:number|null
+  underlyingChangePercent:number|null
+  greeks:UsOptionGreeksSnapshot|null
+  iv:number|null
+  ivChangePoints:number|null
+  premiumReturnPercent:number|null
+  positionValueUsd:number|null
+  unrealizedPnlUsd:number|null
+  remainingPremiumRiskUsd:number|null
+  stopDistancePercent:number|null
+  targetDistancePercent:number|null
+  spreadPercent:number|null
+  daysToExpiry:number
+  maxObservedReturnPercent:number|null
+  minObservedReturnPercent:number|null
+  alerts:string[]
+  points:UsOptionMonitorPoint[]
+}
 export interface UsOptionRecommendation {
+  monitoring?:UsOptionMonitoring
   portfolioEntry?: UsOptionPortfolioEntry
   riskEvidence?: UsOptionRiskEvidence
   scoreEvidence?: UsOptionScoreEvidence
