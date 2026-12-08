@@ -14,7 +14,7 @@ export function newOptionScan(report: UsScanReport, top: readonly string[], now:
   const at = new Date(now).toISOString()
   const job: UsOptionScanProgress = { scanId: report.id, feed:report.settings.feed, policyVersion:report.policyVersion, barEnd: report.marketBarEnd,
     publishedAt: report.publishedAt ?? report.at, updatedAt: at, state: 'RUNNING',
-    total: symbols.length, pending: [], directions: {}, outcomes: [] }
+    total: symbols.length, pending: [], marketContext:report.optionMarket, directions: {}, outcomes: [] }
   const rows = new Map(report.results.map(row => [row.symbol,row]))
   for (const symbol of symbols) {
     const reason=excluded.get(symbol)
