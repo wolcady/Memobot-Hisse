@@ -24,6 +24,7 @@ import { researchAvailable, runFundamentalResearch, UsResearchError } from './fu
 import type { ResearchCredentials } from './fundamental-research.ts'
 import { startUsOptions, usOptionSchema } from './options-ledger.ts'
 import { UsOptionInputError } from './options-strategy.ts'
+import { buildOptionMarket } from './option-market.ts'
 import { parseOptionUniverse, freshOptionUniverse, optionUniverseView, optionUnderlying, optionScanAsset, optionEtfs, type OptionUniverseSnapshot } from './option-universe.ts'
 import { newOptionScan, endOptionScan, recordOptionScan, optionScanFresh, optionScanBatchSize, shouldEnqueueOptionScan } from './option-scan.ts'
 import { paperOrderSchema, startPaperOrders } from './paper-orders.ts'
@@ -471,8 +472,9 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     const now=Date.now(), snapshot=optionUniverse()
     const excluded=new Map<string,string>()
     for(const symbol of top) if(!optionUnderlying(snapshot,symbol,now))excluded.set(symbol,'Opsiyon uygunluğu veya güncel katalog doğrulanamadı.')
-    save('option-scan/source/'+report.id,report)
-    saveOptionScan(newOptionScan(report,[...top],now,excluded))
+    const source={...report,optionMarket:buildOptionMarket(report,archivedVix(report.publishedAt??report.at))}
+    save('option-scan/source/'+report.id,source)
+    saveOptionScan(newOptionScan(source,[...top],now,excluded))
   }
   function startOptionWork(manual = false) {
     if (closing || optionsTask || (!manual && !automate) || (file !== ':memory:' && !existsSync(file))) return
@@ -1314,7 +1316,8 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
             const asset = selectedOptionAsset(symbol)
             const underlying=optionUnderlying(optionUniverse(),asset.symbol,Date.now())
             const job=optionScan()
-            const report = (job?read<UsScanReport>('option-scan/source/'+job.scanId):undefined)??scanView().report??undefined
+            const source = (job?read<UsScanReport>('option-scan/source/'+job.scanId):undefined)??scanView().report??undefined
+            const report=source?{...source,optionMarket:source.optionMarket??buildOptionMarket(source,archivedVix(source.publishedAt??source.at))}:undefined
             const row = report?.results.find(item => item.symbol === asset.symbol)
             const policy = activePolicy()
             const allowed = policy && policy.version === report?.policyVersion &&
