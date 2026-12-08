@@ -432,7 +432,20 @@ export interface UsOptionDecision {
   recommendation: UsOptionRecommendation | null
 }
 
+export type UsOptionScanOutcome = 'WAIT' | 'TRACKING' | 'SKIPPED' | 'ERROR'
+export interface UsOptionScanProgress {
+  scanId: string
+  barEnd: string | null
+  publishedAt: string
+  updatedAt: string
+  state: 'RUNNING' | 'COMPLETE' | 'EXPIRED' | 'SUPERSEDED' | 'CANCELLED'
+  total: number
+  pending: string[]
+  outcomes: { symbol: string; status: UsOptionScanOutcome; reason: string }[]
+}
+
 export interface UsOptionView {
+  scan?: UsOptionScanProgress | null
   settings: UsOptionSettings
   records: UsOptionRecommendation[]
   model: UsOptionModel
