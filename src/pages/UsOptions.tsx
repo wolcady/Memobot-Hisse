@@ -105,7 +105,7 @@ export function UsOptions() {
       <Link className="button secondary" to="/abd-bildirimler">Telegram</Link>
     </>} />
     <section className="panel">
-      <PanelHeading title="Otonom opsiyon taraması" description="V5-004 · ABD Top 100 + ETF havuzu · Her tamamlanmış 15 dakikalık otomatik tarama" />
+      <PanelHeading title="Otonom opsiyon taraması" description="V5-005 · ABD Top 100 + ETF havuzu · Her tamamlanmış 15 dakikalık otomatik tarama" />
       <div className="settings-body">
         <p><strong>V5 ilk sürüm: yalnızca CALL ve PUT satın alma (sanal takip).</strong></p>
         <p>Açık opsiyon satışı: Kapalı · Çok bacaklı stratejiler: Kapalı · Gerçek emir: Kapalı.</p>
@@ -126,12 +126,28 @@ export function UsOptions() {
       </div>
     </section>
     <section className="panel">
+      <PanelHeading title="Opsiyon piyasa ve volatilite bağlamı" description="Son taramaya sabitlenmiş piyasa verisi · VIX günlük kapanışı" />
+      <div className="settings-body">
+        {view?.scan?.marketContext ? (() => {
+          const m=view.scan.marketContext
+          const percent=(value:number|null)=>value===null?'—':decimal.format(value)+'%'
+          return <>
+            <p><strong>{({RISK_ON:'Risk-on',RISK_OFF:'Risk-off',MIXED:'Karma / nötr',INSUFFICIENT:'Yetersiz veri'})[m.state]}</strong> · Yön puanı: {m.score??'—'} / ±100 · {m.asOf?time.format(new Date(m.asOf)):'—'}</p>
+            <div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>SPY</th><th>QQQ</th><th>IWM</th><th>Sektör katılımı</th><th>VIX kapanışı</th></tr></thead><tbody><tr><td>{percent(m.spy)}</td><td>{percent(m.qqq)}</td><td>{percent(m.iwm)}</td><td>{percent(m.sectorBreadth)} · kapsam {decimal.format(m.sectorCoverage*100)}%</td><td>{m.vix?decimal.format(m.vix.close)+' · '+m.vix.day:'—'}</td></tr></tbody></table></div>
+            <p>Volatilite: {({LOW:'Düşük',NORMAL:'Normal',HIGH:'Yüksek',EXTREME:'Aşırı',UNKNOWN:'Bilinmiyor'})[m.volatility]} · {m.vix?'Günlük kapanış, anlık VIX değildir.':'Güncel günlük kapanış bekleniyor.'}</p>
+            {m.reasons.map(reason=><p key={reason}>{reason}</p>)}
+          </>
+        })():<p>İlk piyasa bağlamı bekleniyor. Yeni opsiyon önerileri doğrulanmış bağlam gerektirir.</p>}
+        <p>VIX 30 ve üzeri: yalnızca güçlü yön uyumlu devam stratejileri. 40 ve üzeri: yeni CALL/PUT önerileri kapalı. Sektör ETF katılımı tüm hisse piyasasının genişliği değildir.</p>
+      </div>
+    </section>
+    <section className="panel">
       <PanelHeading title="Bağımsız opsiyon stratejileri" description="15 dakikalık kapanmış dayanak mumları · CALL ve PUT · İlk kural sürümü" />
       <div className="settings-body">
         <div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Strateji</th><th>CALL tetikleri</th><th>PUT tetikleri</th><th>Birincil seçim</th></tr></thead><tbody>
           {usOptionStrategyIds.map(id=>{
             const evidence=Object.values(view?.scan?.directions??{}).filter(item=>item.version==='option-setups-v1')
-            const ready=!!view?.scan&&evidence.length>0
+            const ready=!!view?.scan?.marketContext&&view.scan.marketContext.state!=='INSUFFICIENT'
             return <tr key={id}><td>{usOptionStrategyLabels[id]}</td><td>{ready?evidence.filter(item=>item.side==='CALL'&&item.strategies.includes(id)).length:'—'}</td><td>{ready?evidence.filter(item=>item.side==='PUT'&&item.strategies.includes(id)).length:'—'}</td><td>{ready?evidence.filter(item=>item.primaryStrategy===id).length:'—'}</td></tr>
           })}
         </tbody></table></div>
@@ -267,6 +283,7 @@ function OptionCard({ record }: { record: UsOptionRecommendation }) {
       actions={<Badge tone="teal">{optionsLabels[record.status]}</Badge>} />
     <div className="settings-body">
       <p>{record.strategy} · {record.strategyVersion} · {record.reason}</p>
+      {record.directionEvidence?.marketGate && <p>Piyasa kapısı: {record.directionEvidence.marketGate.status==='PASS'?'Geçti':'Engelli'} · Sektör {record.directionEvidence.marketGate.sectorProxy??'Eşleme yok'} · Göreli hareket {record.directionEvidence.marketGate.relativePoints===null?'—':decimal.format(record.directionEvidence.marketGate.relativePoints)+' puan'}</p>}
       {record.directionEvidence && <p>Bağımsız yön: {record.directionEvidence.side} · {record.directionEvidence.primaryStrategy ? usOptionStrategyLabels[record.directionEvidence.primaryStrategy] : record.directionEvidence.confirmation === 'TREND' ? 'Trend' : 'Kırılım'} · Hacim {decimal.format(record.directionEvidence.volumeRatio)}x · Momentum {decimal.format(record.directionEvidence.momentum3Percent)}% · Dayanak hedef {money(record.directionEvidence.underlyingTarget)} {record.directionEvidence.targetSource==='RISK_PROJECTION'?'(2R projeksiyon)':record.directionEvidence.targetSource==='MEAN'?'(ortalama)':record.directionEvidence.targetSource==='OBSERVED_LEVEL'?'(gözlenen seviye)':''} · Kâr/risk {decimal.format(record.directionEvidence.underlyingRewardRisk)} · {record.directionEvidence.version}</p>}
       <dl>
         <dt>Kullanım fiyatı ve delta</dt><dd>{money(record.contract.strike)} / {record.contract.delta === null ? '—' : decimal.format(record.contract.delta)}</dd>
