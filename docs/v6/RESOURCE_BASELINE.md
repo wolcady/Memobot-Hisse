@@ -1,6 +1,6 @@
 # V6 kaynak başlangıç kaydı — 08.12.2026
 
-Durum: BLOCKED / UNKNOWN (gerçek Windows makinesine ölçüm erişimi yok). Hedef masaüstü henüz kurulmadı; eski laptop çalışıyor. CI runner değerleri gerçek PC ölçümü sayılmaz.
+Durum: DEVELOPMENT_READY / RESOURCE_UNKNOWN. Kullanıcı eski laptopta denenen ölçümde null değerler gördüğünü, borsanın kapalı olduğunu bildirdi; ham rapor paylaşılmadı. 08.12.2026 kullanıcı kararıyla eski laptop ölçümü ve özel iki bot eş zamanlı yük testi zorunlu olmaktan çıkarıldı. Hedef donanım tasarım temelidir, performans ölçümü değildir. Eksik ölçümler geliştirmeyi bloke etmez; yeni yerel bileşenler hedef PC'de ölçülmeden etkinleştirilmez. CI runner değerleri gerçek PC ölçümü sayılmaz.
 
 | Ölçüt | Hedef | Mevcut ölçüm |
 |---|---|---|
@@ -30,10 +30,10 @@ powershell -NoProfile -File "$env:TEMP\measure-hisse-resources.ps1" -RepoRoot "$
 ```
 Port gerçek Hisse portuyla değiştirilebilir. Script botu başlatmaz/durdurmaz, anahtar okumaz, repo branch değiştirmez. Rapor varsayılan olarak TEMP altında JSON; kullanıcı paylaşmadan hiçbir yere gönderilmez. Root veya süreç kapsamı bulunamazsa UNKNOWN. WDDM GPU süreç ölçümü bu sürümde yok. Disk sayımı dosya boyutlarını toplar; gerçek tahsis, hardlink ve açık WAL değişimi farklı olabilir. Windows'ta çalıştırma ve ölçüm henüz doğrulanmadı.
 
-## Sonraki ölçüm kayıtları
-- BASE-LAPTOP-001: mevcut V5, kısa pasif örnek, bekliyor.
-- BASE-DESKTOP-001: hedef PC, tek bot canlı, bekliyor.
-- BASE-DESKTOP-002: iki bot canlı, bekliyor.
-- BASE-DESKTOP-003: onaylı yerel ağır iş + canlı, bekliyor.
-- BASE-DESKTOP-004: 24 saat normal kullanım, bekliyor.
-Kısa örnek tanısaldır; hedef makine uygunluğu veya P95 SLA kanıtı değildir.
+## Ölçüm kayıtları ve kapsam kararı
+- BASE-LAPTOP-001: WAIVED_BY_USER; eski laptop ölçümü artık zorunlu değil. Null değerler ölçüm başarısı sayılmaz.
+- BASE-DESKTOP-001: DEFERRED; hedef PC'de yeni yerel bileşenler için aktivasyon öncesi ölçüm.
+- BASE-DESKTOP-002: WAIVED_BY_USER; özel eş zamanlı iki bot yük testi zorunlu değil.
+- BASE-DESKTOP-003: DEFERRED; yeni yerel ağır işlerin izole kaynak/latency kabulü, aktivasyondan önce.
+- BASE-DESKTOP-004: NORMAL_MONITORING; normal 7/24 pasif izleme, ayrı stres testi veya geliştirme ön koşulu değil.
+Kısa örnek tanısaldır; hedef makine uygunluğu veya P95 SLA kanıtı değildir. WAIVED ölçümün başarılı olduğu anlamına gelmez.
