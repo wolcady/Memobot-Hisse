@@ -24,7 +24,7 @@ import { researchAvailable, runFundamentalResearch, UsResearchError } from './fu
 import type { ResearchCredentials } from './fundamental-research.ts'
 import { startUsOptions, usOptionSchema } from './options-ledger.ts'
 import { UsOptionInputError } from './options-strategy.ts'
-import { newOptionScan, endOptionScan, recordOptionScan, optionScanFresh, optionScanBatchSize } from './option-scan.ts'
+import { newOptionScan, endOptionScan, recordOptionScan, optionScanFresh, optionScanBatchSize, shouldEnqueueOptionScan } from './option-scan.ts'
 import { paperOrderSchema, startPaperOrders } from './paper-orders.ts'
 import { parseUsPaperLimits, usPaperPreflight, UsPaperRiskInputError } from './paper-risk.ts'
 import { startUsRangeArchive, usRangeArchiveSchema } from './range-archive.ts'
@@ -439,7 +439,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
   function optionsView() { return { ...options.view(optionError), scan: optionScan() ?? null } }
   function enqueueOptionScan(report: UsScanReport, top: ReadonlySet<string>) {
     const prior = optionScan()
-    if (prior?.scanId === report.id) return
+    if (!shouldEnqueueOptionScan(prior,report,[...top])) return
     if (prior) save('option-scan/archive/'+prior.scanId,endOptionScan(prior,'SUPERSEDED',Date.now()))
     saveOptionScan(newOptionScan(report,[...top],Date.now()))
   }
