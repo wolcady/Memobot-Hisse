@@ -68,25 +68,28 @@
       "id": "V6-GOV-005",
       "phase_id": "V6-GOV",
       "title": "ADR, risk, teknik borç ve erteleme",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 19,
-      "evidence": [],
+      "evidence": [
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48298416858",
+        "GOV-005 CI: governance register validation, npm test and build success."
+      ],
       "acceptance": "ADR, risk, change, debt ve deferral sicilleri; kalıcı görev kimliği kilidi, sahip/kanıt/approval/closure kontrolleri, onaysız riskli değişiklik ve blocker erteleme reddi, devir raporu, CI.",
-      "commit_sha": null,
-      "ci_run_id": null,
+      "commit_sha": "bf96500afbe0d82ea39857b72f07b14e32f56ef7",
+      "ci_run_id": 48298416858,
       "resource_status": "NOT_APPLICABLE"
     },
     {
       "id": "V6-GOV-006",
       "phase_id": "V6-GOV",
       "title": "Tek CI, branch ve ilerleme disiplini",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 19,
       "evidence": [],
-      "acceptance": null,
+      "acceptance": "Tek CI ve branch/lease sözleşmesi, SHA/run/job kabul kanıtı, faz/görev ilerleme kapısı, rollback ve açık kullanıcı onayı ayrımı; sentetik negatif testler; CI ve sonrasında faz kapanış/devir kaydı.",
       "commit_sha": null,
       "ci_run_id": null,
-      "resource_status": "UNKNOWN"
+      "resource_status": "NOT_APPLICABLE"
     },
     {
       "id": "V6-AUD-001",

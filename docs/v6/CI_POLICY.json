@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "plan_version": "1.1",
+  "repository": "wolcady/Memobot-Hisse",
+  "development_branch": "v6-foundation",
+  "protected_branch": "main",
+  "protected_main_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
+  "workflow": ".github/workflows/ci.yml",
+  "required_job": "Windows tests and build",
+  "required_steps": [
+    "Validate V6 governance registers",
+    "Run npm test",
+    "Run npm run build"
+  ],
+  "priority": "ONE_TASK_ONE_CI",
+  "approval_required": [
+    "MAIN_MERGE",
+    "DEPLOY",
+    "PUBLIC",
+    "RISK_CHANGE",
+    "ORDER_PERMISSION",
+    "MODEL_ACTIVATION",
+    "PAID_RESOURCE",
+    "RESOURCE_LIMIT_CHANGE"
+  ],
+  "rollback": {
+    "development": "REVERT_REVIEWED_COMMIT",
+    "production": "EXPLICIT_USER_APPROVAL_AND_VERIFIED_BACKUP",
+    "force_push": false
+  },
+  "progress": {
+    "accepted": "DONE_WITH_VERIFIED_CI_EVIDENCE",
+    "denominator": 146,
+    "phase_denominator": 24
+  }
+}

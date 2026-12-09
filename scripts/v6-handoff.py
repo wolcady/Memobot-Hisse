@@ -10,7 +10,7 @@ from jsonschema import Draft202012Validator
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs" / "v6"
 ACTIVE = {"OPEN", "IN_PROGRESS", "VALIDATING", "REOPENED"}
-READ = ["DONANIM.md","AGENTS.md","docs/v6/RESOURCE_BASELINE.md","docs/v6/MASTER_PLAN.md","docs/v6/PLAN_SCOPE.json","docs/v6/PHASE_REGISTER.json","docs/v6/TASK_REGISTER.json","docs/v6/CROSS_PHASE_REGISTER.json","docs/v6/RISK_REGISTER.json","docs/v6/DECISION_LOG.json","docs/v6/CHECKPOINT.json","docs/v6/CROSS_PHASE_PROTOCOL.md","docs/v6/HANDOFF_PROTOCOL.md","docs/v6/GOVERNANCE_PROTOCOL.md","docs/v6/CHANGE_LOG.json","docs/v6/TECH_DEBT_REGISTER.json","docs/v6/DEFERRAL_REGISTER.json","docs/v6/TASK_ID_LOCK.json"]
+READ = ["DONANIM.md","AGENTS.md","docs/v6/RESOURCE_BASELINE.md","docs/v6/MASTER_PLAN.md","docs/v6/PLAN_SCOPE.json","docs/v6/PHASE_REGISTER.json","docs/v6/TASK_REGISTER.json","docs/v6/CROSS_PHASE_REGISTER.json","docs/v6/RISK_REGISTER.json","docs/v6/DECISION_LOG.json","docs/v6/CHECKPOINT.json","docs/v6/CROSS_PHASE_PROTOCOL.md","docs/v6/HANDOFF_PROTOCOL.md","docs/v6/GOVERNANCE_PROTOCOL.md","docs/v6/CHANGE_LOG.json","docs/v6/TECH_DEBT_REGISTER.json","docs/v6/DEFERRAL_REGISTER.json","docs/v6/TASK_ID_LOCK.json","docs/v6/CI_POLICY.json","docs/v6/CI_EVIDENCE.json","docs/v6/CI_PROTOCOL.md"]
 def load(name):
     return json.loads((DOCS / name).read_text(encoding="utf-8"))
 def need(ok, reason):

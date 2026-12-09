@@ -17,3 +17,6 @@ Her görevden önce docs/v6/MASTER_PLAN.md, PLAN_SCOPE.json, PHASE_REGISTER.json
 
 ## GOV-005 yönetim sicilleri
 GOVERNANCE_PROTOCOL.md, CHANGE_LOG.json, TECH_DEBT_REGISTER.json, DEFERRAL_REGISTER.json ve TASK_ID_LOCK.json zorunlu okuma. Hassas değişiklik ayrı açık onay; engelleyici/yüksek/kritik/belirsiz iş ertelenmez. Geçmiş ID ve kayıtlar silinmez. CI sicil tutarlılığıdır; kullanıcı onayı veya gerçek host kanıtı değildir.
+
+## GOV-006 CI ve kabul disiplini
+CI_PROTOCOL.md, CI_POLICY.json, CI_EVIDENCE.json zorunlu. Önce gerçek HEAD/main/run/job/aktif CI kontrolü; aktif CI sırasında yeni push yok. DONE için gerçek SHA/run/job/adım kanıtı; faz DONE ancak görevler ve incoming kapısı tamam. Tek normal fast-forward commit; force push, Main/deploy/public/risk/emir/model ve kaynak limit değişikliği ayrı onay. Progress sicilden hesaplanır.

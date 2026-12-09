@@ -115,3 +115,6 @@ subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-handoff.py
 
 # GOV-005: same CI job; governance contracts and task identity lock.
 subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-governance.py'), 'self-test'], check=True)
+
+# GOV-006: CI evidence and progress, in the same validation job.
+subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-ci-gate.py'), 'self-test'], check=True)
