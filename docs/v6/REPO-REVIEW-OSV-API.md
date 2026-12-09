@@ -9,3 +9,6 @@
 7. SEC-003/XPH-0002, future OPS-005; no BIST/US/OPT trading/model/DB impact. Runtime Python closure and Actions/toolchain advisories are separate incomplete scope.
 8. Risks: API outage, rate limit, evolving response, advisory gaps, private package disclosure; fail-closed and fixed allowlist; no retries or paid fallback, no automatic update. Reviewed revert only. No weighted score until measured evidence.
 Approval: 10.12.2026 — kullanıcı: 'öneri kabul devam edelim' (OSV-Scanner yerine doğrudan ücretsiz OSV API; yalnız public paket isim/sürümleri, mevcut CI, özel veri/kaynak kodu yok, yeni paket yok).
+
+CI 48416419808/job 148705621661 exact HEAD c9392402ab317e43cdac4006b42e70ce1a8aa8c4 SUCCESS; approved OSV API 200/200, 0 affected identities, 9 synthetic checks, NO_KNOWN_ADVISORIES; 329 tests/323 pass/6 skip/0 fail, governance and build PASS. Scope only pinned npm and CI Python, not runtime Python or action internals.
+Approved opt-in CI implementation passed; no automatic updates. Future allowlist changes require review; current approval does not expand runtime scope.

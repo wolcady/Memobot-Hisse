@@ -320,7 +320,11 @@
         "docs/v6/SEC-003-OSV-ALLOWLIST.json",
         "scripts/v6-osv-audit.py",
         "V6-ADR-0008",
-        "Approved direct OSV API implemented, opt-in CI pending; 200 exact public identities only. Main protection and Dependabot unchanged; XPH-0002 IN_PROGRESS."
+        "Approved direct OSV API implemented, opt-in CI pending; 200 exact public identities only. Main protection and Dependabot unchanged; XPH-0002 IN_PROGRESS.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48416419808",
+        "CI 48416419808/job 148705621661 exact HEAD c9392402ab317e43cdac4006b42e70ce1a8aa8c4 SUCCESS; approved OSV API 200/200, 0 affected identities, 9 synthetic checks, NO_KNOWN_ADVISORIES; 329 tests/323 pass/6 skip/0 fail, governance and build PASS. Scope only pinned npm and CI Python, not runtime Python or action internals.",
+        "scripts/v6-sbom-license.py",
+        "Python SBOM/license and npm graph reference/license coverage CI_PENDING."
       ],
       "acceptance": "Exact action pins, minimum permissions and trusted fork/PR policy, actual Main protection and Dependabot configuration/approval, full CI and runtime dependency inventory, R56 transitive pins/hashes/offline schema controls, SBOM and advisory coverage, negative tests and exact CI evidence; no acceptance until verified or explicitly documented permitted scope limits. No automatic updates/merge or new tool integration without approval.",
       "commit_sha": null,

@@ -27,3 +27,6 @@ Plan adayı https://github.com/giampaolo/psutil (BSD-3-Clause, https://github.co
 ## SEC-003 progress
 CI 48412087914/job 148690157206 exact HEAD f2b4d6a71cd523d1fea4a9acfb128c19a12875f9 SUCCESS; 9/9 official PyPI wheel metadata/bytes SHA-256 matched, 6 synthetic checks, 0 PyPI version metadata advisories across 9; npm ci installed 141, audited 142, reported 0 vulnerabilities; 329 tests 323 pass 6 skipped 0 fail. No assertion of full advisory coverage.
 Six governance wheel hashes verified and CI lock prepared; explicit offline registry already passed 3 negative tests in CI 48409733636. New hash-enforced installation CI pending. License/SBOM/OSV coverage and XPH-0002 still OPEN; no CLD/LRN or host use approved.
+
+CI 48416419808/job 148705621661 exact HEAD c9392402ab317e43cdac4006b42e70ce1a8aa8c4 SUCCESS; approved OSV API 200/200, 0 affected identities, 9 synthetic checks, NO_KNOWN_ADVISORIES; 329 tests/323 pass/6 skip/0 fail, governance and build PASS. Scope only pinned npm and CI Python, not runtime Python or action internals.
+Hash-enforced install previously passed CI 48413812172; local Python SBOM/license evidence pending new CI. XPH-0002 IN_PROGRESS. No runtime or CLD/LRN approval.

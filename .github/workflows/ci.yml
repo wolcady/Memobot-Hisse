@@ -79,6 +79,13 @@ jobs:
         run: |
           python scripts/v6-osv-audit.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: SEC-003 SBOM and license evidence
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/v6-foundation' && contains(github.event.head_commit.message, '[sec003-license]') }}
+        shell: pwsh
+        timeout-minutes: 5
+        run: |
+          python scripts/v6-sbom-license.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - run: node --check scripts/watchdog.mjs
       - run: npm test
       - run: npm run build
