@@ -39,6 +39,13 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python scripts/v6-secret-audit.py --repo .
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: SEC-003 public wheel byte verification
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/v6-foundation' && contains(github.event.head_commit.message, '[sec003-wheel]') }}
+        shell: pwsh
+        timeout-minutes: 5
+        run: |
+          python scripts/v6-public-wheel-check.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Install Python rendering dependencies
         shell: pwsh
         run: |

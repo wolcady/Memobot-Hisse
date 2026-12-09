@@ -9,3 +9,5 @@
 7. SEC-003 and OPS-005 evidence; no BIST/US/OPT, DB, trading/model impacts.
 8. Risks: extra dependency supply chain, install scripts, incorrect SBOM scope, license omissions, private package disclosure; no untrusted workspace or runtime scan, no public artifact by default. Prefer native baseline; new external tool only after explicit approval and security/hash gate. Weighted total UNKNOWN.
 Sources: https://github.com/CycloneDX/cyclonedx-node-npm/releases/tag/v7.0.1 ; https://github.com/CycloneDX/cyclonedx-node-npm/blob/v7.0.1/package.json ; https://github.com/advisories/GHSA-v75r-vx73-82pj ; https://docs.npmjs.com/cli/commands/npm-sbom/ ; https://github.com/anchore/syft/releases/tag/v1.57.2
+
+Native baseline CI 48409733636/job 148681725951 SUCCESS: 191/191 unique lock identities, installed 141, optional/platform absent 50, zero missing required/extra identities; 3 synthetic checks. No external package. Full dependency graph/schema/license comparison remains pending; candidate decision not final.
