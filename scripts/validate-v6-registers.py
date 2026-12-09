@@ -134,3 +134,6 @@ subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-dependency
 
 # SEC-005: offline zero-cost reference preflight.
 subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-zero-cost.py')], check=True)
+
+# SEC-006: offline public approval and egress reference gate.
+subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-public-gate.py')], check=True)

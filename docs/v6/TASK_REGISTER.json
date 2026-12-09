@@ -421,13 +421,25 @@
       "id": "V6-SEC-006",
       "phase_id": "V6-SEC",
       "title": "Public onay ve blokaj",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 21,
-      "evidence": [],
-      "acceptance": null,
+      "evidence": [
+        "docs/v6/SEC-006-PUBLIC-GATE.md",
+        "docs/v6/SEC-006-PUBLIC-POLICY.json",
+        "scripts/v6-public-gate.py",
+        "V6-ADR-0007",
+        "V6-ADR-0011",
+        "V6-XPH-0020",
+        "V6-XPH-0021",
+        "V6-XPH-0029",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48428047742",
+        "SEC-005 final closure exact HEAD 56d75e787f7a59749a50a461d0011dd825d57706 / CI 48428047742/job 148746882013 SUCCESS; required steps passed.",
+        "Offline composite public approval and block gate; no actual approval, no new repo or publication."
+      ],
+      "acceptance": "Explicit separate publication approval rule and empty real registry, scoped exact digest/surface/destination checks, fail-closed source/free/private/security/approval reasons, negative tests and downstream actual enforcement blockers; no publication or activation without separate owner approval.",
       "commit_sha": null,
       "ci_run_id": null,
-      "resource_status": "UNKNOWN"
+      "resource_status": "NOT_APPLICABLE"
     },
     {
       "id": "V6-BDA-001",

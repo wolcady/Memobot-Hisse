@@ -75,7 +75,9 @@
         "docs/v6/SEC-001-AUDIT.md",
         "docs/v6/SEC-002-PUBLIC-READINESS.md",
         "docs/v6/SEC-002-ACCESS-MATRIX.md",
-        "V6-ADR-0007"
+        "V6-ADR-0007",
+        "docs/v6/SEC-006-PUBLIC-GATE.md",
+        "docs/v6/SEC-006-PUBLIC-POLICY.json"
       ],
       "owner": "V6-SEC",
       "source_task_id": "V6-GOV-001",
@@ -173,7 +175,9 @@
         "docs/v6/SEC-005-ZERO-COST.md",
         "docs/v6/SEC-005-ZERO-COST-POLICY.json",
         "V6-XPH-0029",
-        "SEC-005 owner screenshot visually verified; RISK remains OPEN pending CLD-007 trusted quota and enforcement."
+        "SEC-005 owner screenshot visually verified; RISK remains OPEN pending CLD-007 trusted quota and enforcement.",
+        "docs/v6/SEC-006-PUBLIC-GATE.md",
+        "docs/v6/SEC-006-PUBLIC-POLICY.json"
       ],
       "owner": "V6-CLD",
       "source_task_id": "V6-GOV-001",

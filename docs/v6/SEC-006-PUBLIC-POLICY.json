@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0.0",
+  "scope": "NEW_V6_PUBLIC_RESEARCH_AND_CLOUD_EGRESS",
+  "default": "DENY",
+  "publication_decision_id": "V6-ADR-0007",
+  "publication_decision_status": "APPROVAL_PENDING",
+  "approved_publications": [],
+  "allowed_public_content": [
+    "REVIEWED_CODE",
+    "SYNTHETIC_FIXTURE",
+    "SYNTHETIC_RESULT",
+    "PERMITTED_AGGREGATE",
+    "PERMITTED_MANIFEST",
+    "VERIFIED_MODEL_CANDIDATE"
+  ],
+  "denied_public_content": [
+    "PRIVATE_ACCOUNT",
+    "PRIVATE_TRADES",
+    "CREDENTIAL",
+    "RUNTIME_CONFIG",
+    "DATABASE",
+    "BACKUP",
+    "RAW_MARKET_DATA",
+    "UNKNOWN"
+  ],
+  "allowed_surfaces": [
+    "REPOSITORY",
+    "RUNNER_INPUT",
+    "LOG",
+    "CACHE",
+    "CHECKPOINT",
+    "ARTIFACT",
+    "RELEASE"
+  ],
+  "reason_codes": [
+    "BLOCKED_PRIVATE_DATA",
+    "BLOCKED_LICENSE",
+    "BLOCKED_FREE_DATA",
+    "BLOCKED_APPROVAL",
+    "BLOCKED_SECURITY"
+  ],
+  "paid_fallback": false,
+  "quota_bypass": false,
+  "unauthorized_access": false,
+  "runtime_activation_authorized": false
+}

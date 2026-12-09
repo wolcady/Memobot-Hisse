@@ -875,13 +875,16 @@
       "evidence": [
         "docs/v6/SEC-002-PUBLIC-READINESS.md",
         "docs/v6/SEC-002-ACCESS-MATRIX.md",
-        "V6-ADR-0007"
+        "V6-ADR-0007",
+        "docs/v6/SEC-006-PUBLIC-GATE.md",
+        "docs/v6/SEC-006-PUBLIC-POLICY.json",
+        "scripts/v6-public-gate.py"
       ],
       "finding_type": "PUBLIC_DATA_BOUNDARY",
       "target_phase_id": "V6-CLD",
       "verification": "PENDING_VERIFICATION",
       "temporary_mitigation": "Tasarım ve izin matrisi kaydı; yeni repo/yayın/aktarım yok. Gerçek izin veya sınıflandırma eksikse aktarım bloke.",
-      "retest_plan": "CLD-003: sentetik allow, private/restricted/unknown deny; kaynak ve lisans/entitlement eksikliği, ham veri veya credential sızıntısı negatif testleri.",
+      "retest_plan": "CLD-003: sentetik allow, private/restricted/unknown deny; kaynak ve lisans/entitlement eksikliği, ham veri veya credential sızıntısı negatif testleri. Integrate SEC-006 exact publication approval/manifest/payload binding and canonical block reasons with trusted runtime evidence; synthetic positives only until separate owner approval.",
       "due_phase_id": "V6-CLD",
       "related_id": null,
       "history": [
@@ -915,13 +918,16 @@
       "evidence": [
         "docs/v6/SEC-002-PUBLIC-READINESS.md",
         "docs/v6/SEC-002-ACCESS-MATRIX.md",
-        "V6-ADR-0007"
+        "V6-ADR-0007",
+        "docs/v6/SEC-006-PUBLIC-GATE.md",
+        "docs/v6/SEC-006-PUBLIC-POLICY.json",
+        "scripts/v6-public-gate.py"
       ],
       "finding_type": "PUBLIC_ARTIFACT_BOUNDARY",
       "target_phase_id": "V6-CLD",
       "verification": "PENDING_VERIFICATION",
       "temporary_mitigation": "Tasarım ve izin matrisi kaydı; yeni repo/yayın/aktarım yok. Gerçek izin veya sınıflandırma eksikse aktarım bloke.",
-      "retest_plan": "CLD-006: sentetik manifest, private payload, unknown license, secret-like output, unsafe checkpoint ve incomplete/invalid hash negatif testleri.",
+      "retest_plan": "CLD-006: sentetik manifest, private payload, unknown license, secret-like output, unsafe checkpoint ve incomplete/invalid hash negatif testleri. Integrate SEC-006 exact publication approval/manifest/payload binding and canonical block reasons with trusted runtime evidence; synthetic positives only until separate owner approval.",
       "due_phase_id": "V6-CLD",
       "related_id": null,
       "history": [
@@ -1233,13 +1239,16 @@
         "docs/v6/SEC-005-ZERO-COST.md",
         "docs/v6/SEC-005-ZERO-COST-POLICY.json",
         "scripts/v6-zero-cost.py",
-        "Owner budget configuration visually verified; fresh authenticated quota/atomic lease and runtime enforcement still pending. See SEC-005 final scoped acceptance."
+        "Owner budget configuration visually verified; fresh authenticated quota/atomic lease and runtime enforcement still pending. See SEC-005 final scoped acceptance.",
+        "docs/v6/SEC-006-PUBLIC-GATE.md",
+        "docs/v6/SEC-006-PUBLIC-POLICY.json",
+        "scripts/v6-public-gate.py"
       ],
       "finding_type": "ZERO_COST_BOUNDARY",
       "target_phase_id": "V6-CLD",
       "verification": "PENDING_VERIFICATION",
       "temporary_mitigation": "Owner screenshot shows zero budgets and usage blocked, included alerts enabled. No new potentially billable research until fresh trusted quota, reservations and workflow enforcement verified. Existing standard CI unchanged.",
-      "retest_plan": "CLD-007 verify real owner/account evidence and quota snapshot, shared reservation race/stale/exhausted/paid negative cases, soft stop and checkpoint, no data egress or paid fallback; retain zero additional cost.",
+      "retest_plan": "CLD-007 verify real owner/account evidence and quota snapshot, shared reservation race/stale/exhausted/paid negative cases, soft stop and checkpoint, no data egress or paid fallback; retain zero additional cost. Integrate SEC-006 exact publication approval/manifest/payload binding and canonical block reasons with trusted runtime evidence; synthetic positives only until separate owner approval.",
       "due_phase_id": "V6-CLD",
       "related_id": null,
       "history": [
