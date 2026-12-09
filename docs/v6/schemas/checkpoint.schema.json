@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "V6 checkpoint 1.1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "plan_version",
+    "phase_id",
+    "task_id",
+    "branch",
+    "base_sha",
+    "main_sha",
+    "head_sha",
+    "ci_run_id",
+    "status",
+    "deployed_sha",
+    "resource_status",
+    "note",
+    "hardware",
+    "resource_effect"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.1.0"
+    },
+    "plan_version": {
+      "const": "1.1"
+    },
+    "phase_id": {
+      "type": "string",
+      "pattern": "^V6-[A-Z]{3}$"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^V6-[A-Z]{3}-[0-9]{3}$"
+    },
+    "branch": {
+      "const": "v6-foundation"
+    },
+    "base_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "main_sha": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "head_sha": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ci_run_id": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "status": {
+      "enum": [
+        "CI_PENDING",
+        "CI_PASSED",
+        "IN_PROGRESS",
+        "BLOCKED",
+        "DONE",
+        "UNKNOWN"
+      ]
+    },
+    "deployed_sha": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "resource_status": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "UNKNOWN",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1
+    },
+    "hardware": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "revision_status",
+        "last_recorded_blob_sha",
+        "reference",
+        "resource_baseline",
+        "open_measurement_ids",
+        "blocking_ids",
+        "activation_allowed"
+      ],
+      "properties": {
+        "revision_status": {
+          "enum": [
+            "PENDING_CONFIRMATION",
+            "CONFIRMED"
+          ]
+        },
+        "last_recorded_blob_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "reference": {
+          "const": "DONANIM.md"
+        },
+        "resource_baseline": {
+          "const": "docs/v6/RESOURCE_BASELINE.md"
+        },
+        "open_measurement_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "blocking_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "activation_allowed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "resource_effect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "execution",
+        "runtime_change",
+        "measurement",
+        "reason",
+        "shared_schedule"
+      ],
+      "properties": {
+        "execution": {
+          "enum": [
+            "CI_ONLY",
+            "LOCAL",
+            "CLOUD",
+            "HYBRID",
+            "NONE",
+            "UNKNOWN"
+          ]
+        },
+        "runtime_change": {
+          "type": "boolean"
+        },
+        "measurement": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "UNKNOWN",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "shared_schedule": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

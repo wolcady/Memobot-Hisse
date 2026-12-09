@@ -1,0 +1,10 @@
+# V6 GOV-004 — Checkpoint ve devir protokolü
+Master Plan V1.1 s.9,19,48–49. Araç salt okunur; runtime/DB, ağ, emir veya model aktivasyonu yok.
+- Her görev başında gerçek branch/main/CI'ı GitHub'dan doğrula; CHECKPOINT.json son kabul edilmiş referansı taşır, yeni commit kendi SHA'sını bilemez. Gerçek CI yoksa UNKNOWN/CI_PENDING; yeni görev açılmaz. Şema 1.1.0; eski checkpoint commit geçmişinde korunur.
+- `python scripts/v6-handoff.py verify` şema, görev/faz, son kabul edilmiş SHA/CI ve donanım blob kimliği kontrolü.
+- `python scripts/v6-handoff.py checkpoint` mevcut doğrulanabilir kayıt JSON'u; yeni görev sonucu ve kanıtı kontrollü commit içinde güncelle.
+- `python scripts/v6-handoff.py report --phase V6-GOV` giriş/çıkış, açık görev, incoming/outgoing/bloker ve sonraki faz/ilk görev.
+- `python scripts/v6-handoff.py handoff --phase V6-GOV` kapanış ve sonraki sohbet promptu taslağı; tüm görevler DONE, ön koşullar DONE, incoming kapalı ve faz DONE olmadan "TASLAK" olarak kalır. Faz sonunda gerçek CLOSE/HANDOFF dosyalarına kaydet; sicil farkı, gerçek kanıt, rollback/host/onay bilgilerini tamamla. Otomatik phase DONE veya deploy yok.
+- `python scripts/v6-handoff.py self-test` CI'da giriş/çıkış dry-run ve negatif testler. CI yalnız sicil ve üretici doğrulamasıdır, gerçek donanım/host kanıtı değildir.
+## Donanım değişikliği kontrolü
+DONANIM.md blob SHA'sı checkpoint'e bağlı; dosya değiştiğinde checkpoint ve kaynak etkisi aynı commit'te güncellenir. 09.12.2026 kullanıcı yeni specs bildirdi; erişilen kaynaklarda yeni liste bulunmadı. Eski sözleşme yalnız son kayıtlı referans; yeni donanım uydurulmaz, kaynak bütçesi artırılmaz. V6-XPH-0001 / V6-RISK-0011 açık; donanımdan bağımsız geliştirme sürer, yerel aktivasyon kapalı. Yeni liste onaylandığında DONANIM.md, AGENTS.md, RESOURCE_BASELINE.md, MASTER_PLAN.md ve checkpoint tutarlılığı gözden geçirilir; CLD/OPS kapasite, disk ve Python/GPU uyumu tekrar değerlendirilir. Ölçüm UNKNOWN ise aktivasyon yok.

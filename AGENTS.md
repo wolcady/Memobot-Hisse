@@ -11,3 +11,6 @@ Her görev başlamadan önce kökteki [DONANIM.md](DONANIM.md) ve [kaynak ölç�
 
 ## V6 merkezi proje hafızası
 Her görevden önce docs/v6/MASTER_PLAN.md, PLAN_SCOPE.json, PHASE_REGISTER.json, TASK_REGISTER.json, CROSS_PHASE_REGISTER.json, RISK_REGISTER.json, DECISION_LOG.json, CHECKPOINT.json, önceki CLOSE/HANDOFF ve ilgili siciller okunur. Gerçek SHA/main/CI yeniden doğrulanır. Issue #10 takip aynası; sicil otoritedir. Kapsam değişikliği kaydedilir. CI fail ise ilerleme yok. Faz kapanışı ve devir kanıtı repoya kaydedilir.
+
+## Donanım revizyonu kontrolü
+09.12.2026: yeni specs değişikliği bildirildi; yeni değerler henüz doğrulanmadı. Yukarıdaki donanım yalnız son kayıtlı referans. CHECKPOINT.json hardware alanı ve HANDOFF_PROTOCOL.md okunur; V6-XPH-0001 / V6-RISK-0011 çözülmeden yeni yerel bileşen aktivasyonu yok. Donanımdan bağımsız geliştirme sürer. Yeni onaylı konfigürasyon geldiğinde donanım ve kaynak kayıtları aynı değişiklikte güncellenir.

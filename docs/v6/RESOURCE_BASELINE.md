@@ -39,3 +39,6 @@ Port gerçek Hisse portuyla değiştirilebilir. Script botu başlatmaz/durdurmaz
 - BASE-DESKTOP-003: DEFERRED; yeni yerel ağır işlerin izole kaynak/latency kabulü, aktivasyondan önce.
 - BASE-DESKTOP-004: NORMAL_MONITORING; normal 7/24 pasif izleme, ayrı stres testi veya geliştirme ön koşulu değil.
 Kısa örnek tanısaldır; hedef makine uygunluğu veya P95 SLA kanıtı değildir. WAIVED ölçümün başarılı olduğu anlamına gelmez.
+
+## Açık donanım revizyonu (09.12.2026)
+Yeni specs değişikliği kullanıcı tarafından bildirildi. Yeni liste UNKNOWN; yukarıdaki değerler son kayıtlı referanstır, yeni makine uygunluk kanıtı değildir. V6-XPH-0001 / V6-RISK-0011; yeni yerel aktivasyon yok, donanımdan bağımsız geliştirme devam. Yeni onaylı sözleşme ve hedef ölçümüyle yeniden değerlendir.

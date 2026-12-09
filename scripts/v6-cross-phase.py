@@ -90,6 +90,15 @@ def self_test():
     phases = load("PHASE_REGISTER.json")["records"]
     live = load("CROSS_PHASE_REGISTER.json")
     verify_cross(live, tasks, phases)
+    # Synthetic tests must not depend on future real phase completion.
+    tasks = copy.deepcopy(tasks)
+    phases = copy.deepcopy(phases)
+    for t in tasks:
+        if t["id"] in ("V6-UDA-003", "V6-VAL-004"):
+            t["status"] = "PLANNED"
+    for p in phases:
+        if p["id"] in ("V6-UDA", "V6-VAL"):
+            p["status"] = "PLANNED"
     sample = load("fixtures/cross_phase.example.json")
     verify_cross(sample, tasks, phases)
     need(len(sample["records"]) == 2 and next_id(sample["records"]) == "V6-XPH-0003", "multi-target ID")

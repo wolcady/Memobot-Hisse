@@ -82,6 +82,17 @@
       "mitigation": "Locked OOS, WF, shadow, rollback",
       "status": "OPEN",
       "evidence": []
+    },
+    {
+      "id": "V6-RISK-0011",
+      "phase_id": "V6-OPS",
+      "title": "Hedef donanım değişikliği bildirildi; yeni specs UNKNOWN",
+      "mitigation": "V6-XPH-0001: onaylı yeni liste ve kaynak ölçümü olmadan yerel aktivasyon yok; donanımdan bağımsız geliştirme devam.",
+      "status": "OPEN",
+      "evidence": [
+        "09.12.2026 kullanıcı bildirimi: donanım specs değişti; yeni bileşen listesi erişilen kaynaklarda doğrulanamadı.",
+        "DONANIM.md blob a93954beadd17da02e81c8a2f206e182ab6ea52d (son kayıtlı, yeni konfigürasyon değil)."
+      ]
     }
   ]
 }

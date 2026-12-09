@@ -2,5 +2,45 @@
   "schema_version": "1.1.0",
   "plan_version": "1.1",
   "kind": "cross_phase",
-  "records": []
+  "records": [
+    {
+      "id": "V6-XPH-0001",
+      "title": "Yeni hedef donanım revizyonu doğrulanmadı",
+      "status": "OPEN",
+      "source_task_id": "V6-GOV-004",
+      "target_task_id": "V6-OPS-001",
+      "relation": "BLOCKS",
+      "severity": "HIGH",
+      "blocking": true,
+      "owner": "OPS",
+      "acceptance": "Yeni kullanıcı onaylı CPU/RAM/GPU/disk/OS sözleşmesi ve bütçeler sürümlenmiş; hedef PC'de ilgili bileşenlerin aktivasyon öncesi kaynak ve latency kabul ölçümü PASS.",
+      "evidence": [
+        "09.12.2026 kullanıcı bildirimi: donanım specs değişti; yeni bileşen listesi erişilen kaynaklarda doğrulanamadı.",
+        "DONANIM.md blob a93954beadd17da02e81c8a2f206e182ab6ea52d (son kayıtlı, yeni konfigürasyon değil)."
+      ],
+      "finding_type": "HARDWARE_REVISION",
+      "target_phase_id": "V6-OPS",
+      "verification": "PENDING_VERIFICATION",
+      "temporary_mitigation": "Son kayıtlı donanım yalnız geçici referans; yeni yerel bileşen aktivasyonu ve kapasite artışı yok. Donanımdan bağımsız geliştirme devam eder.",
+      "retest_plan": "Yeni donanım sözleşmesi ve kaynak bütçesi doğrulaması; CPU/RAM/VRAM/disk/worker/latency ölçümü, CLD kaynak sınıflandırmasının yeniden değerlendirilmesi.",
+      "due_phase_id": "V6-OPS",
+      "related_id": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Kullanıcı değişiklik bildirdi; yeni değerler teyit bekliyor.",
+          "evidence": [
+            "09.12.2026 kullanıcı bildirimi: donanım specs değişti; yeni bileşen listesi erişilen kaynaklarda doğrulanamadı.",
+            "DONANIM.md blob a93954beadd17da02e81c8a2f206e182ab6ea52d (son kayıtlı, yeni konfigürasyon değil)."
+          ],
+          "commit_sha": null,
+          "ci_run_id": null,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        }
+      ]
+    }
+  ]
 }
