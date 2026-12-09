@@ -10,3 +10,6 @@ Master Plan V1.1 / s.19. Mevcut .github/workflows/ci.yml tek geliştirme CI hatt
 Geliştirmede hata: son doğrulanmış SHA ve diff'i kaydet, V6 üzerinde kontrollü düzeltme veya reviewed revert; normal fast-forward push, history rewrite/force push yok. Main ve V5 korunur. Üretim geri dönüşü ayrı açık onay, gerçek host SHA, açık emir/pozisyon, veritabanı uyumlu backup/restore, Bekçi ve risk mutabakatı gerektirir. Bu görevde rollback çalıştırılmadı; gerçek restore OPS/REL kanıtı UNKNOWN.
 ## Kullanıcı onayı
 Main merge, deploy, public, risk değişikliği, emir yetkisi, model aktivasyonu, ücretli kaynak (V6 sıfır ücret politikası ayrıca korunur) ve kaynak limit değişikliği ayrı açık onay gerektirir. CI veya model sonucu onay değildir. Donanım revizyonu V6-XPH-0001 / V6-RISK-0011 / V6-CHG-0001 açık; yerel aktivasyon kapalı. Donanımdan bağımsız AUD devam edebilir ancak GOV kapanışı ve CI kabulünden sonra.
+
+## Windows test izolasyonu
+DPAPI bağlantı testleri `npm test` içinde önce ayrı, seri çalışır; ardından kalan tüm test dosyaları çalışır. İki komut `&&` ile bağlıdır, hiçbir hata kabul edilmez. Tek workflow/job ve zorunlu `Run npm test` adımı korunur. Toplam test sayısı iki çıktının toplamıdır. Şifreleme/timeout/test beklentileri değişmedi.

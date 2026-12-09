@@ -41,14 +41,16 @@
       "phase_id": "V6-AUD",
       "evidence": [
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/48299549552",
-        "Attempt 1 job 148287867926: 2 credential tests failed near 10s; attempt 2 job 148289731375: same SHA passed."
+        "Attempt 1 job 148287867926: 2 credential tests failed near 10s; attempt 2 job 148289731375: same SHA passed.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48300775715",
+        "Closure job 148292156754: test 114 HTTP 500 after 10.2s; test 115 passed; 317 pass, 1 fail, 6 skip; governance PASS."
       ],
       "owner": "V6-AUD",
       "source_task_id": "V6-GOV-006",
       "target_task_id": "V6-AUD-006",
       "severity": "UNKNOWN",
       "blocking": false,
-      "mitigation": "Aynı SHA tekrarında başarı; kök neden kanıtlanmadı. AUD'de test kararlılığı ve gerekirse güvenli timeout değerlendirmesi; DPAPI/şifreleme veya test zorunluluğu zayıflatılmaz.",
+      "mitigation": "DPAPI testleri diğer test dosyalarından önce ayrı ve seri çalıştırılır; tüm kalan testler aynı npm test kapısında çalışır. Şifreleme kodu, timeout ve test beklentileri değiştirilmez. Runner yükü hipotezdir, kök neden kesinleşmedi. AUD-006 kararlılık değerlendirmesi devam eder.",
       "acceptance": "İlk hata ve rerun kanıtı incelenir, tekrarlanabilirlik/etki değerlendirilir; gerekli iyileştirme ve regresyon kanıtı kaydedilir.",
       "related_id": null,
       "approval_ref": null,
@@ -58,6 +60,16 @@
           "reason": "CI ilk denemede başarısız, ikinci denemede aynı SHA başarılı; kalıcı hata veya runner kök nedeni doğrulanmadı.",
           "evidence": [
             "https://github.com/wolcady/Memobot-Hisse/actions/runs/48299549552"
+          ],
+          "approval_ref": null,
+          "commit_sha": null,
+          "ci_run_id": null
+        },
+        {
+          "status": "OPEN",
+          "reason": "Kapanış CI aynı 10s civarı hatayı tekrarladı. Test zamanlaması izolasyonu uygulanıyor; yeni CI bekleniyor.",
+          "evidence": [
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/48300775715"
           ],
           "approval_ref": null,
           "commit_sha": null,

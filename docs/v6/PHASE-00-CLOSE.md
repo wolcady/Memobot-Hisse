@@ -30,3 +30,6 @@ Kabul: 100% kayıt referansı ve devir dry-run. Son CI tüm sicil doğrulamalar�
 
 ## Sonraki faz
 V6-AUD / ilk görev V6-AUD-001. GOV önkoşulu kayıt olarak DONE; bu kapanış commit'inin gerçek SHA ve tek CI sonucu başarılı ise başlat. PHASE-00-HANDOFF.md ve PHASE-01-START.md oku. Son HEAD ile checkpoint'teki son kabul edilmiş geliştirme SHA farklı olabilir; bu beklenen durum, canlı CI teyit edilmeden kabul değil.
+
+## Kapanış CI düzeltmesi
+https://github.com/wolcady/Memobot-Hisse/actions/runs/48300775715 — 317 başarılı, 1 başarısız (DPAPI test 114, 10.2s), 6 skipped; governance PASS. package.json içinde bağlantı testleri diğer testlerden önce ayrı seri çalıştırılır; diğer test kapsamı ve şifreleme kodu korunur. Nedensellik henüz kanıtlanmadı; V6-DEBT-0002 açık. Son HEAD CI success olmadan AUD açılmaz.

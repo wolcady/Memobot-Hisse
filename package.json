@@ -8,7 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "start": "node --env-file-if-exists=.env server/main.ts",
-    "test": "node --test server/connections/*.test.ts server/bist/*.test.ts server/news/*.test.ts server/bulletins/*.test.ts server/strategy/*.test.ts server/fundamental/*.test.ts server/decision/*.test.ts server/backtest/*.test.ts server/us/*.test.ts"
+    "test": "node --test --test-concurrency=1 server/connections/*.test.ts && node --test server/bist/*.test.ts server/news/*.test.ts server/bulletins/*.test.ts server/strategy/*.test.ts server/fundamental/*.test.ts server/decision/*.test.ts server/backtest/*.test.ts server/us/*.test.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.2.6",
