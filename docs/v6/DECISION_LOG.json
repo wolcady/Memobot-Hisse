@@ -256,6 +256,47 @@
           "ci_run_id": null
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0008",
+      "title": "Doğrudan OSV API ile public bağımlılık denetimi",
+      "status": "DONE",
+      "phase_id": "V6-SEC",
+      "owner": "V6-SEC",
+      "source_task_id": "V6-SEC-003",
+      "category": "SECURITY",
+      "rationale": "R47 binary güvenlik belirsizliği; mevcut Python stdlib ile sınırlı public package/version sorgusu, ek dependency yok.",
+      "alternatives": [
+        "OSV-Scanner v2.7.1 (HOLD)",
+        "Mevcut npm audit/PyPI metadata (kapsam sınırlı)",
+        "Doğrudan OSV querybatch API (onaylandı)"
+      ],
+      "consequences": "Yalnız mevcut 191 npm ve 9 CI Python public kimliğinin sabit allowlist'i, tek güvenilir V6 push CI opt-in, ücretsiz HTTPS; private data, source, manifest upload, credentials, runtime, auto remediation, yeni package, repo settings veya Main değişikliği yok. Liste genişletme ve yeni scope ayrı inceleme/onay. API erişimi/hata/bulgu kabul kapısı; CI kanıtı bekleniyor.",
+      "supersedes": null,
+      "approval_ref": "10.12.2026 — kullanıcı: 'öneri kabul devam edelim' (OSV-Scanner yerine doğrudan ücretsiz OSV API; yalnız public paket isim/sürümleri, mevcut CI, özel veri/kaynak kodu yok, yeni paket yok).",
+      "evidence": [
+        "docs/v6/REPO-REVIEW-OSV-API.md",
+        "docs/v6/SEC-003-OSV-ALLOWLIST.json",
+        "scripts/v6-osv-audit.py",
+        "https://google.github.io/osv.dev/api/",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48413812172"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Kullanıcı sınırlı OSV API yaklaşımını açıkça onayladı; teknik uygulama kabulü değil.",
+          "evidence": [
+            "docs/v6/REPO-REVIEW-OSV-API.md",
+            "docs/v6/SEC-003-OSV-ALLOWLIST.json",
+            "scripts/v6-osv-audit.py",
+            "https://google.github.io/osv.dev/api/",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/48413812172"
+          ],
+          "approval_ref": "10.12.2026 — kullanıcı: 'öneri kabul devam edelim' (OSV-Scanner yerine doğrudan ücretsiz OSV API; yalnız public paket isim/sürümleri, mevcut CI, özel veri/kaynak kodu yok, yeni paket yok).",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     }
   ]
 }

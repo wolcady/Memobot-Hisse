@@ -9,3 +9,5 @@
 7. Scope SEC-003/OPS-005, no trade/model/DB changes.
 8. Risks: scanner supply chain, untrusted manifests/config, package metadata disclosure, network unavailability, stale DB. Only approved public package metadata egress, no private source/logs/secrets or uploads; fail closed. No third-party integration before explicit approval; reviewed revert. Weighted score UNKNOWN.
 Sources: https://github.com/google/osv-scanner/releases/tag/v2.7.1 ; https://github.com/google/osv-scanner/blob/v2.7.1/go.mod ; https://go.dev/doc/devel/release ; https://google.github.io/osv-scanner/
+
+10.12.2026: ADR-0008 explicit user approval of direct public OSV API alternative only (see docs/v6/REPO-REVIEW-OSV-API.md). R47 binary remains HOLD, not installed or approved; no candidate ID change. API CI pending.

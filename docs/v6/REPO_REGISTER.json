@@ -443,7 +443,11 @@
         "docs/v6/REPO-REVIEW-R47.md",
         "https://github.com/google/osv-scanner/releases/tag/v2.7.1",
         "https://go.dev/doc/devel/release",
-        "Go 1.27.3 source/toolchain release evidence; later security fixes 1.27.4. Actual binary build version, reachability and digest/provenance UNKNOWN; HOLD before execution. No approval or install."
+        "Go 1.27.3 source/toolchain release evidence; later security fixes 1.27.4. Actual binary build version, reachability and digest/provenance UNKNOWN; HOLD before execution. No approval or install.",
+        "docs/v6/REPO-REVIEW-OSV-API.md",
+        "V6-ADR-0008",
+        "10.12.2026 — kullanıcı: 'öneri kabul devam edelim' (OSV-Scanner yerine doğrudan ücretsiz OSV API; yalnız public paket isim/sürümleri, mevcut CI, özel veri/kaynak kodu yok, yeni paket yok).",
+        "OSV API alternative only, R47 executable not approved; CI pending."
       ]
     },
     {

@@ -27,3 +27,8 @@ Activate exact previously observed CI-only versions in two platform-specific loc
 
 ## Lifecycle correction
 CI 48413321010/job 148694532228 FAILURE at 96a17bf: both hash-locked install commands completed before cross-phase validator rejected XPH-0002 OPEN to OPEN; npm tests/build not run. Correct only invalid lifecycle transition to IN_PROGRESS; preserve evidence, no validator change, no closure.
+
+## Approved OSV API increment
+CI 48413812172/job 148696298083 exact HEAD eafd2bd683611ba5a049986c83c6568b1b67a1c1 SUCCESS; both hash-locked installs and pip check, governance, offline schema, 329 tests/323 pass/6 skip/0 fail, build PASS. XPH-0002 lifecycle corrected, remains IN_PROGRESS.
+10.12.2026 — kullanıcı: 'öneri kabul devam edelim' (OSV-Scanner yerine doğrudan ücretsiz OSV API; yalnız public paket isim/sürümleri, mevcut CI, özel veri/kaynak kodu yok, yeni paket yok).
+ADR-0008: direct public OSV querybatch via existing Python stdlib; 200 identities (191 npm lock + 9 CI PyPI) exact static allowlist and lock equality; four bounded batches, no private packages, repo content, paths, hashes, credentials, or runtime data sent. No redirects, no proxy, fixed HTTPS endpoint, response size/time bounds, nine synthetic checks. Findings or UNKNOWN fail the opt-in CI step; no auto remediation. Public advisory IDs and approved identities only. Does not cover actual runtime Python closure or toolchain/infrastructure advisories. No new package, no new workflow, no settings changes; R47 scanner remains CANDIDATE/HOLD, API alternative approved. XPH-0002 remains IN_PROGRESS; license and Python SBOM evidence pending. GPU NO; no runtime impact.

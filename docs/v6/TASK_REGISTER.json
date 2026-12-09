@@ -313,7 +313,14 @@
         "requirements-ci-render-win-py312.lock.txt",
         "CI-only exact hash lock enforcement CI_PENDING; no version upgrades. OSV query proposal and owner settings approval pending.",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/48413321010",
-        "CI 48413321010/job 148694532228 FAILURE at 96a17bf: both hash-locked install commands completed before cross-phase validator rejected XPH-0002 OPEN to OPEN; npm tests/build not run. Correct only invalid lifecycle transition to IN_PROGRESS; preserve evidence, no validator change, no closure."
+        "CI 48413321010/job 148694532228 FAILURE at 96a17bf: both hash-locked install commands completed before cross-phase validator rejected XPH-0002 OPEN to OPEN; npm tests/build not run. Correct only invalid lifecycle transition to IN_PROGRESS; preserve evidence, no validator change, no closure.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48413812172",
+        "CI 48413812172/job 148696298083 exact HEAD eafd2bd683611ba5a049986c83c6568b1b67a1c1 SUCCESS; both hash-locked installs and pip check, governance, offline schema, 329 tests/323 pass/6 skip/0 fail, build PASS. XPH-0002 lifecycle corrected, remains IN_PROGRESS.",
+        "docs/v6/REPO-REVIEW-OSV-API.md",
+        "docs/v6/SEC-003-OSV-ALLOWLIST.json",
+        "scripts/v6-osv-audit.py",
+        "V6-ADR-0008",
+        "Approved direct OSV API implemented, opt-in CI pending; 200 exact public identities only. Main protection and Dependabot unchanged; XPH-0002 IN_PROGRESS."
       ],
       "acceptance": "Exact action pins, minimum permissions and trusted fork/PR policy, actual Main protection and Dependabot configuration/approval, full CI and runtime dependency inventory, R56 transitive pins/hashes/offline schema controls, SBOM and advisory coverage, negative tests and exact CI evidence; no acceptance until verified or explicitly documented permitted scope limits. No automatic updates/merge or new tool integration without approval.",
       "commit_sha": null,
