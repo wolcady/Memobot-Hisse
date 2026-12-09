@@ -484,8 +484,8 @@
       "id": "V6-R54",
       "title": "psutil",
       "url": "https://github.com/giampaolo/psutil",
-      "status": "APPROVAL_PENDING",
-      "pin": "psutil==7.2.2 (proposed, not installed)",
+      "status": "REGISTERED",
+      "pin": "psutil==7.2.2",
       "license": "BSD-3-Clause",
       "evidence": [
         "docs/v6/REPO-REVIEW-R56.md#r54--aud-fazı-ön-tarama",
@@ -496,7 +496,10 @@
         "https://pypi.org/project/psutil/7.2.2/",
         "https://github.com/giampaolo/psutil/releases/tag/release-7.2.2",
         "https://github.com/giampaolo/psutil/security",
-        "AUD-004 proposed isolated OPS-001 measurement adapter/benchmark only; user approval pending, target host and dependency security UNKNOWN. PowerShell retained. Additional alternatives disposition in review."
+        "AUD-004 proposed isolated OPS-001 measurement adapter/benchmark only; user approval pending, target host and dependency security UNKNOWN. PowerShell retained. Additional alternatives disposition in review.",
+        "V6-ADR-0003 — 09.12.2026 — kullanıcı sohbetindeki açık onay: V6-R54 psutil 7.2.2 için önerilen izole entegrasyon ve OPS-001 benchmark kapsamını onaylıyorum. Onayı sicile kaydet.",
+        "Onay yalnız psutil==7.2.2 için ayrı test ortamında ölçüm adaptörü, sentetik Windows CI testi ve OPS-001 benchmark kapsamındadır. PowerShell bağımsız referans olarak kalır. Paket hash/metadata ve güvenlik doğrulaması kurulumdan önce gerekir. V5 venv, canlı aktivasyon, risk/emir/model yetkisi, ücretli kaynak veya kaynak bütçesi değişikliği kapsam dışıdır. Gerçek hedef donanım ve kaynak kabulü UNKNOWN. Bu commit yalnız onay kaydıdır; kurulum/benchmark yapılmadı.",
+        "OPS-001: isolated benchmark pending; no installation or activation."
       ]
     },
     {

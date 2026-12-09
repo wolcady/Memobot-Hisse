@@ -162,7 +162,7 @@
       "id": "V6-AUD-004",
       "phase_id": "V6-AUD",
       "title": "Kaynak darboğazları ve ölçüm",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 20,
       "evidence": [
         "docs/v6/AUD-004-RESOURCE-AUDIT.md",
@@ -171,11 +171,14 @@
         "V6-XPH-0006",
         "V6-R54",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/48311901507",
-        "CI 48311901507/job 148330979534 failed in cross-phase validator: V6-XPH-0006 invalid related target. related_id is reserved for same-source multi-target findings; V6-XPH-0001 originates GOV-004, not AUD-004. Remove invalid structural link only; hardware blocker remains independent, referenced as evidence. No validator weakening."
+        "CI 48311901507/job 148330979534 failed in cross-phase validator: V6-XPH-0006 invalid related target. related_id is reserved for same-source multi-target findings; V6-XPH-0001 originates GOV-004, not AUD-004. Remove invalid structural link only; hardware blocker remains independent, referenced as evidence. No validator weakening.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48321774058",
+        "Job 148365929514: governance, npm test and build SUCCESS; 324 tests, 318 passed, 6 skipped, zero failed; isolated DPAPI 3/3; cross-phase 12 negative checks PASS.",
+        "V6-ADR-0003 — R54 scoped user approval; execution pending OPS-001."
       ],
       "acceptance": "Source bottleneck/worker/I/O/network/429/latency inventory, target measurement contract and R54 eight-criterion proposal; actual metrics UNKNOWN, existing waivers and hardware gate preserved; repo approval independent; required CI before task acceptance.",
-      "commit_sha": null,
-      "ci_run_id": null,
+      "commit_sha": "e46459b7400e9f2613f268e7108d10ebae6b56f3",
+      "ci_run_id": 48321774058,
       "resource_status": "UNKNOWN"
     },
     {

@@ -37,3 +37,10 @@ https://github.com/prometheus-community/windows_exporter/blob/main/LICENSE
 https://github.com/mhammond/pywin32
 https://pypi.org/project/pywin32/312/
 Master Plan weighted total UNKNOWN (actual overhead, project parity, full security checks missing); no unsupported score. Explicit approval requested for test/optional implementation, not runtime activation.
+
+## Kullanıcı onayı — V6-ADR-0003
+09.12.2026 — kullanıcı sohbetindeki açık onay: V6-R54 psutil 7.2.2 için önerilen izole entegrasyon ve OPS-001 benchmark kapsamını onaylıyorum. Onayı sicile kaydet.
+
+Onay yalnız psutil==7.2.2 için ayrı test ortamında ölçüm adaptörü, sentetik Windows CI testi ve OPS-001 benchmark kapsamındadır. PowerShell bağımsız referans olarak kalır. Paket hash/metadata ve güvenlik doğrulaması kurulumdan önce gerekir. V5 venv, canlı aktivasyon, risk/emir/model yetkisi, ücretli kaynak veya kaynak bütçesi değişikliği kapsam dışıdır. Gerçek hedef donanım ve kaynak kabulü UNKNOWN. Bu commit yalnız onay kaydıdır; kurulum/benchmark yapılmadı.
+
+Sicil durumu REGISTERED = onay kaydedildi; CI_PASSED/ACTIVE değildir. OPS-001 görevi PLANNED; onaylı test tamamlandığında kanıt, ölçüm ve karar sicile eklenir. Entegrasyon fayda sağlamazsa PowerShell korunur.

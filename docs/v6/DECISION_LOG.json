@@ -69,6 +69,42 @@
           "ci_run_id": 48181902619
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0003",
+      "title": "V6-R54 psutil 7.2.2 izole ölçüm ve OPS-001 benchmark onayı",
+      "status": "DONE",
+      "phase_id": "V6-AUD",
+      "owner": "V6-AUD",
+      "source_task_id": "V6-AUD-004",
+      "category": "RESOURCE",
+      "rationale": "PowerShell ölçüm referansını koruyarak süreç/CPU/RAM/I/O telemetrisinin ek değerini izole testte ölçmek; kullanıcı açıkça onayladı.",
+      "alternatives": [
+        "Mevcut PowerShell ile devam",
+        "psutil 7.2.2 izole adaptör ve karşılaştırmalı benchmark"
+      ],
+      "consequences": "Onay yalnız psutil==7.2.2 için ayrı test ortamında ölçüm adaptörü, sentetik Windows CI testi ve OPS-001 benchmark kapsamındadır. PowerShell bağımsız referans olarak kalır. Paket hash/metadata ve güvenlik doğrulaması kurulumdan önce gerekir. V5 venv, canlı aktivasyon, risk/emir/model yetkisi, ücretli kaynak veya kaynak bütçesi değişikliği kapsam dışıdır. Gerçek hedef donanım ve kaynak kabulü UNKNOWN. Bu commit yalnız onay kaydıdır; kurulum/benchmark yapılmadı.",
+      "supersedes": null,
+      "approval_ref": "09.12.2026 — kullanıcı sohbetindeki açık onay: V6-R54 psutil 7.2.2 için önerilen izole entegrasyon ve OPS-001 benchmark kapsamını onaylıyorum. Onayı sicile kaydet.",
+      "evidence": [
+        "docs/v6/REPO-REVIEW-R54.md#kullanıcı-onayı--v6-adr-0003",
+        "docs/v6/REPO_REGISTER.json#V6-R54",
+        "09.12.2026 — kullanıcı sohbetindeki açık onay: V6-R54 psutil 7.2.2 için önerilen izole entegrasyon ve OPS-001 benchmark kapsamını onaylıyorum. Onayı sicile kaydet."
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Kullanıcı sınırlı entegrasyon ve benchmark kapsamını onayladı; uygulama ve aktivasyon kabulü değildir.",
+          "evidence": [
+            "docs/v6/REPO-REVIEW-R54.md#kullanıcı-onayı--v6-adr-0003",
+            "docs/v6/REPO_REGISTER.json#V6-R54",
+            "09.12.2026 — kullanıcı sohbetindeki açık onay: V6-R54 psutil 7.2.2 için önerilen izole entegrasyon ve OPS-001 benchmark kapsamını onaylıyorum. Onayı sicile kaydet."
+          ],
+          "approval_ref": "09.12.2026 — kullanıcı sohbetindeki açık onay: V6-R54 psutil 7.2.2 için önerilen izole entegrasyon ve OPS-001 benchmark kapsamını onaylıyorum. Onayı sicile kaydet.",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     }
   ]
 }
