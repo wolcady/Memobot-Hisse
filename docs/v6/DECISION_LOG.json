@@ -383,6 +383,44 @@
           "ci_run_id": 48422163387
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0011",
+      "title": "Kişisel, ticari olmayan veri kullanımı ve amaç bazlı izin ayrımı",
+      "status": "DONE",
+      "phase_id": "V6-SEC",
+      "owner": "V6-SEC",
+      "source_task_id": "V6-SEC-004",
+      "category": "SECURITY",
+      "rationale": "User confirmed personal non-commercial research, not a sold service. A commercial-use restriction alone is not a reason to reject otherwise authorized personal processing; personal use is not blanket automation/retention/ML/cloud authorization.",
+      "alternatives": [
+        "Require commercial-use rights for all personal research (rejected)",
+        "Treat personal use as blanket provider authorization (rejected)",
+        "Separate purpose and operation-specific source rights; fail closed for unverified rights (selected)"
+      ],
+      "consequences": "No provider eligibility upgrade, raw data transfer, paid resource, integration, runtime activation or trading authority. Existing V5 and already approved scoped CI remain unchanged. BDA/UDA/ODA/NWS/CLD/LRN must preserve source-specific restrictions and verify account/series/feed rights; public redistribution separately prohibited unless verified and approved.",
+      "supersedes": null,
+      "approval_ref": "2026-12-10 — user clarified personal, non-commercial research for own use only; no provider-rights, public, runtime, order or cloud approval.",
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md",
+        "docs/v6/SEC-004-RIGHTS-POLICY.json",
+        "https://www.tradingview.com/policies/",
+        "https://fred.stlouisfed.org/legal/terms/",
+        "https://www.borsaistanbul.com/sss/veri-dagitim-ve-endeks-lisanslama"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Record explicit personal non-commercial scope, no waiver of provider rights or activation gates.",
+          "evidence": [
+            "docs/v6/SEC-004-SOURCE-RIGHTS.md",
+            "docs/v6/SEC-004-RIGHTS-POLICY.json"
+          ],
+          "approval_ref": "2026-12-10 — user clarified personal, non-commercial research for own use only; no provider-rights, public, runtime, order or cloud approval.",
+          "commit_sha": "a593eb5ca5dacd7507d7020add2f70b4afabf223",
+          "ci_run_id": 48423735386
+        }
+      ]
     }
   ]
 }

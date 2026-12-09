@@ -366,7 +366,12 @@
         "docs/v6/SOURCE_REGISTER.json",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/48422843103",
         "CI 48422843103/job 148728477519 exact HEAD 92f41eac042607b7583315684ef6281df2527f00 SUCCESS; required governance/test/build PASS; SEC-003 final record verified.",
-        "Initial 18 source identities, explicit rights states, 3 HIGH downstream gates XPH-0024/25/26; no data acquisition or activation. CI_PENDING. Further license/gate work outstanding."
+        "Initial 18 source identities, explicit rights states, 3 HIGH downstream gates XPH-0024/25/26; no data acquisition or activation. CI_PENDING. Further license/gate work outstanding.",
+        "Initial source matrix CI 48423735386/job 148731638599 exact HEAD a593eb5ca5dacd7507d7020add2f70b4afabf223 SUCCESS; required governance/test/build passed.",
+        "V6-ADR-0011",
+        "docs/v6/SEC-004-RIGHTS-POLICY.json",
+        "scripts/v6-source-rights.py",
+        "Personal non-commercial purpose and offline operation-specific fail-closed reference gate implemented; new CI_PENDING. Provider-specific authorization and dependency license review still outstanding."
       ],
       "acceptance": "Initial source register and rights matrix plus official evidence, purpose-specific fail-closed gate and negative tests, exact dependency license inventory, per-source unresolved entitlements and downstream acceptance; no source activation or publication without approval. Complete further verification before DONE.",
       "commit_sha": null,

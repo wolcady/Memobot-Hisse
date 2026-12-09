@@ -1,0 +1,296 @@
+{
+  "schema_version": "1.0.0",
+  "scope": "NEW_V6_SOURCE_RESEARCH_ONLY",
+  "purpose": "PERSONAL_NON_COMMERCIAL",
+  "default": "DENY",
+  "records": [
+    {
+      "source_id": "V6-SRC-0001",
+      "source_status": "BLOCKED_LICENSE",
+      "rights": {
+        "acquisition": "UNKNOWN",
+        "retention": "UNKNOWN",
+        "model_training": "UNKNOWN",
+        "cloud": "DENY",
+        "redistribution": "DENY",
+        "commercial": "UNKNOWN"
+      },
+      "authorization": null,
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md"
+      ]
+    },
+    {
+      "source_id": "V6-SRC-0002",
+      "source_status": "CANDIDATE",
+      "rights": {
+        "acquisition": "UNKNOWN",
+        "retention": "UNKNOWN",
+        "model_training": "UNKNOWN",
+        "cloud": "DENY",
+        "redistribution": "DENY",
+        "commercial": "UNKNOWN"
+      },
+      "authorization": null,
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md"
+      ]
+    },
+    {
+      "source_id": "V6-SRC-0003",
+      "source_status": "BLOCKED_LICENSE",
+      "rights": {
+        "acquisition": "DENY",
+        "retention": "DENY",
+        "model_training": "DENY",
+        "cloud": "DENY",
+        "redistribution": "DENY",
+        "commercial": "DENY"
+      },
+      "authorization": null,
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md"
+      ]
+    },
+    {
+      "source_id": "V6-SRC-0004",
+      "source_status": "BLOCKED_LICENSE",
+      "rights": {
+        "acquisition": "UNKNOWN",
+        "retention": "UNKNOWN",
+        "model_training": "UNKNOWN",
+        "cloud": "DENY",
+        "redistribution": "DENY",
+        "commercial": "UNKNOWN"
+      },
+      "authorization": null,
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md"
+      ]
+    },
+    {
+      "source_id": "V6-SRC-0005",
+      "source_status": "BLOCKED_LICENSE",
+      "rights": {
+        "acquisition": "DENY",
+        "retention": "DENY",
+        "model_training": "DENY",
+        "cloud": "DENY",
+        "redistribution": "DENY",
+        "commercial": "DENY"
+      },
+      "authorization": null,
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md"
+      ]
+    },
+    {
+      "source_id": "V6-SRC-0006",
+      "source_status": "CANDIDATE",
+      "rights": {
+        "acquisition": "UNKNOWN",
+        "retention": "UNKNOWN",
+        "model_training": "UNKNOWN",
+        "cloud": "DENY",
+        "redistribution": "DENY",
+        "commercial": "UNKNOWN"
+      },
+      "authorization": null,
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md"
+      ]
+    },
+    {
+      "source_id": "V6-SRC-0007",
+      "source_status": "BLOCKED_FREE_DATA",
+      "rights": {
+        "acquisition": "UNKNOWN",
+        "retention": "UNKNOWN",
+        "model_training": "UNKNOWN",
+        "cloud": "DENY",
+        "redistribution": "DENY",
+        "commercial": "UNKNOWN"
+      },
+      "authorization": null,
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md"
+      ]
+    },
+    {
+      "source_id": "V6-SRC-0008",
+      "source_status": "CANDIDATE",
+      "rights": {
+        "acquisition": "UNKNOWN",
+        "retention": "UNKNOWN",
+        "model_training": "UNKNOWN",
+        "cloud": "DENY",
+        "redistribution": "DENY",
+        "commercial": "UNKNOWN"
+      },
+      "authorization": null,
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md"
+      ]
+    },
+    {
+      "source_id": "V6-SRC-0009",
+      "source_status": "BLOCKED_FREE_DATA",
+      "rights": {
+        "acquisition": "UNKNOWN",
+        "retention": "UNKNOWN",
+        "model_training": "UNKNOWN",
+        "cloud": "DENY",
+        "redistribution": "DENY",
+        "commercial": "UNKNOWN"
+      },
+      "authorization": null,
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md"
+      ]
+    },
+    {
+      "source_id": "V6-SRC-0010",
+      "source_status": "CANDIDATE",
+      "rights": {
+        "acquisition": "CONDITIONAL",
+        "retention": "CONDITIONAL",
+        "model_training": "UNKNOWN",
+        "cloud": "DENY_PENDING",
+        "redistribution": "DENY_PENDING",
+        "commercial": "CONDITIONAL"
+      },
+      "authorization": null,
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md"
+      ]
+    },
+    {
+      "source_id": "V6-SRC-0011",
+      "source_status": "BLOCKED_LICENSE",
+      "rights": {
+        "acquisition": "DENY",
+        "retention": "DENY",
+        "model_training": "DENY",
+        "cloud": "DENY",
+        "redistribution": "DENY",
+        "commercial": "DENY"
+      },
+      "authorization": null,
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md"
+      ]
+    },
+    {
+      "source_id": "V6-SRC-0012",
+      "source_status": "CANDIDATE",
+      "rights": {
+        "acquisition": "UNKNOWN",
+        "retention": "UNKNOWN",
+        "model_training": "UNKNOWN",
+        "cloud": "DENY",
+        "redistribution": "DENY",
+        "commercial": "UNKNOWN"
+      },
+      "authorization": null,
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md"
+      ]
+    },
+    {
+      "source_id": "V6-SRC-0013",
+      "source_status": "CANDIDATE",
+      "rights": {
+        "acquisition": "CONDITIONAL",
+        "retention": "CONDITIONAL",
+        "model_training": "UNKNOWN",
+        "cloud": "DENY_PENDING",
+        "redistribution": "DENY_PENDING",
+        "commercial": "CONDITIONAL"
+      },
+      "authorization": null,
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md"
+      ]
+    },
+    {
+      "source_id": "V6-SRC-0014",
+      "source_status": "CANDIDATE",
+      "rights": {
+        "acquisition": "CONDITIONAL",
+        "retention": "CONDITIONAL",
+        "model_training": "UNKNOWN",
+        "cloud": "DENY_PENDING",
+        "redistribution": "DENY_PENDING",
+        "commercial": "CONDITIONAL"
+      },
+      "authorization": null,
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md"
+      ]
+    },
+    {
+      "source_id": "V6-SRC-0015",
+      "source_status": "CANDIDATE",
+      "rights": {
+        "acquisition": "UNKNOWN",
+        "retention": "UNKNOWN",
+        "model_training": "UNKNOWN",
+        "cloud": "DENY",
+        "redistribution": "DENY",
+        "commercial": "UNKNOWN"
+      },
+      "authorization": null,
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md"
+      ]
+    },
+    {
+      "source_id": "V6-SRC-0016",
+      "source_status": "CANDIDATE",
+      "rights": {
+        "acquisition": "UNKNOWN",
+        "retention": "UNKNOWN",
+        "model_training": "UNKNOWN",
+        "cloud": "DENY",
+        "redistribution": "DENY",
+        "commercial": "UNKNOWN"
+      },
+      "authorization": null,
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md"
+      ]
+    },
+    {
+      "source_id": "V6-SRC-0017",
+      "source_status": "REGISTERED",
+      "rights": {
+        "acquisition": "CONDITIONAL",
+        "retention": "CONDITIONAL",
+        "model_training": "UNKNOWN",
+        "cloud": "DENY_PENDING",
+        "redistribution": "DENY_PENDING",
+        "commercial": "CONDITIONAL"
+      },
+      "authorization": null,
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md"
+      ]
+    },
+    {
+      "source_id": "V6-SRC-0018",
+      "source_status": "CI_PASSED",
+      "rights": {
+        "acquisition": "CONDITIONAL",
+        "retention": "CONDITIONAL",
+        "model_training": "UNKNOWN",
+        "cloud": "DENY_PENDING",
+        "redistribution": "DENY_PENDING",
+        "commercial": "UNKNOWN"
+      },
+      "authorization": null,
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md"
+      ]
+    }
+  ]
+}
