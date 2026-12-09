@@ -51,3 +51,6 @@ Kod referansları yukarıdaki immutable main SHA'ya göre. İncelenen kaynaklard
 - Eski laptop ve özel çift bot testi WAIVED (V6-DEF-0001/0002); PASS değil. Main, V5, risk/emir/model/public/deploy dokunulmadı.
 - Kaynak etkisi: CI_ONLY; runtime değişikliği yok; ölçüm NOT_APPLICABLE bu dokümantasyon işi için, gerçek host UNKNOWN. Ortak zamanlama değişikliği yok.
 - Kabul: Git ref zinciri ve CI kayıtları sabit; runtime UNKNOWN ve kullanıcı bildirimi ayrı; tek yeni CI başarı ve kabul kaydı şart. Son kabul edilmiş checkpoint GOV-006 olarak kalır; kendi commit SHA'sı tahmin edilmez.
+
+## AUD-001 tamamlayıcı repo denetimi
+İlk CI 48302760902/job 148299126691 SUCCESS; 318/324, 6 skipped, 0 fail. R56 değerlendirme ve mevcut kullanım kanıtı REPO-REVIEW-R56.md; R54 ön tarama ve AUD-004 hedefi. REPO_REVIEW_PROTOCOL.md tüm fazlarda zorunlu. V6-XPH-0002 → SEC-003; yeni repo entegrasyonu yok. İlk commit değişmedi; bu ek normal fast-forward commit ve ayrı, sıralı tek CI; AUD-002 açılmadı.

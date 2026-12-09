@@ -380,3 +380,6 @@ Repo adayları: V6-R42, V6-R43.
 - **V6-REL-004:** Sunucuda SHA, sağlık, üç motor, cloud polling, veri kalitesi, risk, kaynak; kontrollü gölge; eski V5'e geri dönüş testi.
 - **V6-REL-005:** Model onayı: en az belirlenen örneklem, net maliyetli OOS, shadow ve stres; hisse PAPER canary ve opsiyon PAPER ayrı preflight/onay; gerçek para kapsam dışı.
 - **V6-REL-006:** Release notes, güncel master plan, nihai görev/deney/model/risk sicilleri, işletim kılavuzu ve sonraki faz/versiyon için devir; bitiş kriterlerini kanıtla.
+
+## Fazlar arası repo değerlendirme kapısı (09.12.2026 kullanıcı talimatı)
+REPO_REVIEW_PROTOCOL.md bağlayıcıdır: her fazın plan adayları ve faydalı yeni alternatifler incelenir; öneriler sekiz başlıkla kullanıcıya sunulur, açık onaydan önce entegrasyon yok. Test/ret/kanıt REPO_REGISTER.json ve ilgili sicillerde, kapanış ve devir promptunda yer alır. V1.1'in 24 faz/146 görev/56 başlangıç adayı/100 deney kimlikleri korunur.

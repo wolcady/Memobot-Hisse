@@ -20,3 +20,6 @@ GOVERNANCE_PROTOCOL.md, CHANGE_LOG.json, TECH_DEBT_REGISTER.json, DEFERRAL_REGIS
 
 ## GOV-006 CI ve kabul disiplini
 CI_PROTOCOL.md, CI_POLICY.json, CI_EVIDENCE.json zorunlu. Önce gerçek HEAD/main/run/job/aktif CI kontrolü; aktif CI sırasında yeni push yok. DONE için gerçek SHA/run/job/adım kanıtı; faz DONE ancak görevler ve incoming kapısı tamam. Tek normal fast-forward commit; force push, Main/deploy/public/risk/emir/model ve kaynak limit değişikliği ayrı onay. Progress sicilden hesaplanır.
+
+## Repo değerlendirme ve onay kapısı (AUD-001)
+Her fazda Master Plan repo adaylarının tamamını ve faydalı yeni alternatifleri araştır. docs/v6/REPO_REVIEW_PROTOCOL.md ve REPO_REGISTER.json zorunlu. Yeni repo önerisi sekiz başlıklı değerlendirme ve açık kullanıcı onayı olmadan entegre edilmez. Onaylı repo hedef görevde test edilir; kanıt, pin, lisans, kaynak etkisi ve ret gerekçesi sicile yazılır. Faz kapanış/devir promptu bu kuralı taşır.

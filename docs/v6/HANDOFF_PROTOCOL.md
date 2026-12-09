@@ -8,3 +8,6 @@ Master Plan V1.1 s.9,19,48–49. Araç salt okunur; runtime/DB, ağ, emir veya m
 - `python scripts/v6-handoff.py self-test` CI'da giriş/çıkış dry-run ve negatif testler. CI yalnız sicil ve üretici doğrulamasıdır, gerçek donanım/host kanıtı değildir.
 ## Donanım değişikliği kontrolü
 DONANIM.md blob SHA'sı checkpoint'e bağlı; dosya değiştiğinde checkpoint ve kaynak etkisi aynı commit'te güncellenir. 09.12.2026 kullanıcı yeni specs bildirdi; erişilen kaynaklarda yeni liste bulunmadı. Eski sözleşme yalnız son kayıtlı referans; yeni donanım uydurulmaz, kaynak bütçesi artırılmaz. V6-XPH-0001 / V6-RISK-0011 açık; donanımdan bağımsız geliştirme sürer, yerel aktivasyon kapalı. Yeni liste onaylandığında DONANIM.md, AGENTS.md, RESOURCE_BASELINE.md, MASTER_PLAN.md ve checkpoint tutarlılığı gözden geçirilir; CLD/OPS kapasite, disk ve Python/GPU uyumu tekrar değerlendirilir. Ölçüm UNKNOWN ise aktivasyon yok.
+
+## Repo değerlendirme devri
+REPO_REVIEW_PROTOCOL.md ve REPO_REGISTER.json her fazın zorunlu okuma listesinde. Kapanışta tüm plan repo adayları, yeni alternatifler, kullanıcı onayı, pin/lisans, test/benchmark, güvenlik ve kaynak UNKNOWN, ret gerekçesi ile hedef görevler raporlanır. Sonraki sohbet promptu sekiz başlıklı değerlendirme ve onay öncesi entegrasyon yasağını içerir.

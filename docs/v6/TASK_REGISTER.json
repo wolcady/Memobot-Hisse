@@ -104,9 +104,14 @@
       "evidence": [
         "docs/v6/AUD-001-BASELINE.md",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/48077306126",
-        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48301438485"
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48301438485",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48302760902",
+        "Initial AUD-001 CI success: job 148299126691, 318/324 pass, 6 skipped, 0 fail; additional repo documentation requires own CI.",
+        "docs/v6/REPO-REVIEW-R56.md",
+        "docs/v6/REPO_REVIEW_PROTOCOL.md",
+        "V6-XPH-0002"
       ],
-      "acceptance": "Main ve branch zinciri, CI run/job/adım/log referansları sabit; gerçek host SHA ve runtime şeması UNKNOWN, UI bildirimi bağımsız kanıttan ayrı. Yeni tek CI başarı ve kabul kanıtı zorunlu.",
+      "acceptance": "Main ve branch zinciri, CI run/job/adım/log referansları sabit; gerçek host SHA ve runtime şeması UNKNOWN, UI bildirimi bağımsız kanıttan ayrı. Yeni tek CI başarı ve kabul kanıtı zorunlu. R56 mevcut CI kullanımı ve değerlendirme kaydı; yeni repo onay/devir protokolü, ek CI kabulü.",
       "commit_sha": null,
       "ci_run_id": null,
       "resource_status": "NOT_APPLICABLE"

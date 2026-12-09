@@ -486,8 +486,13 @@
       "url": "https://github.com/giampaolo/psutil",
       "status": "CANDIDATE",
       "pin": null,
-      "license": null,
-      "evidence": []
+      "license": "BSD-3-Clause",
+      "evidence": [
+        "docs/v6/REPO-REVIEW-R56.md#r54--aud-fazı-ön-tarama",
+        "https://github.com/giampaolo/psutil",
+        "https://github.com/giampaolo/psutil/blob/master/LICENSE",
+        "AUD-004: candidate only, no install or integration; compare existing PowerShell measurement, determine pin, complete review and get user approval before integration."
+      ]
     },
     {
       "id": "V6-R55",
@@ -502,10 +507,17 @@
       "id": "V6-R56",
       "title": "jsonschema",
       "url": "https://github.com/python-jsonschema/jsonschema",
-      "status": "CANDIDATE",
-      "pin": null,
-      "license": null,
-      "evidence": []
+      "status": "CI_PASSED",
+      "pin": "jsonschema==4.23.0",
+      "license": "MIT",
+      "evidence": [
+        "docs/v6/REPO-REVIEW-R56.md",
+        "https://pypi.org/project/jsonschema/4.23.0/",
+        "https://github.com/python-jsonschema/jsonschema/security/advisories",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48302760902",
+        "AUD-001 initial SHA a5f60e964f6ab9166e0c47c8531f409c1840e5a4 / job 148299126691: pinned install and all governance checks passed; existing CI-only use, not approval for runtime or CLD/LRN expansion.",
+        "SEC-003: transitive pin/hash/SBOM/advisory checks pending; host/resource benchmark UNKNOWN."
+      ]
     }
   ]
 }

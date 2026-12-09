@@ -41,6 +41,47 @@
           "deferred_to_task_id": null
         }
       ]
+    },
+    {
+      "id": "V6-XPH-0002",
+      "title": "R56 CI transitif bağımlılık pin/hash ve güvenlik kanıtı eksik",
+      "status": "OPEN",
+      "source_task_id": "V6-AUD-001",
+      "target_task_id": "V6-SEC-003",
+      "relation": "AFFECTS",
+      "severity": "MEDIUM",
+      "blocking": false,
+      "owner": "SEC",
+      "acceptance": "R56 ve transitifleri için sürüm/hash, lisans, SBOM/advisory taraması ve offline ref/manifest güvenlik kararları; gerekli değişiklikler tek CI ve negatif test ile doğrulanır.",
+      "evidence": [
+        "docs/v6/REPO-REVIEW-R56.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48302760902",
+        "a5f60e964f6ab9166e0c47c8531f409c1840e5a4:.github/workflows/ci.yml — direct version pin only; log shows resolved transitives."
+      ],
+      "finding_type": "DEPENDENCY_SUPPLY_CHAIN",
+      "target_phase_id": "V6-SEC",
+      "verification": "VERIFIED",
+      "temporary_mitigation": "Mevcut pinli CI-only kullanım korunur; yeni entegrasyon, versiyon yükseltme ve runtime yok; sadece kontrollü yerel şemalar.",
+      "retest_plan": "SEC-003 bağımlılık güvenliği; mevcut Draft 2020-12 ve tüm GOV CI negatif testlerini yeniden çalıştır; dış ref/format politikası için uygun negatif test.",
+      "due_phase_id": "V6-SEC",
+      "related_id": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Doğrudan pin doğrulandı, transitif pin/hash ve kapsamlı güvenlik taraması kanıtı bulunmadı; zafiyet varlığı iddia edilmez.",
+          "evidence": [
+            "docs/v6/REPO-REVIEW-R56.md",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/48302760902",
+            "a5f60e964f6ab9166e0c47c8531f409c1840e5a4:.github/workflows/ci.yml — direct version pin only; log shows resolved transitives."
+          ],
+          "commit_sha": null,
+          "ci_run_id": null,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        }
+      ]
     }
   ]
 }
