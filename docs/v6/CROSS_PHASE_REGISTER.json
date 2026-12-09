@@ -482,6 +482,129 @@
           "deferred_to_task_id": null
         }
       ]
+    },
+    {
+      "id": "V6-XPH-0012",
+      "title": "Altı PostgreSQL entegrasyon testi test DB yokluğunda atlanıyor",
+      "status": "OPEN",
+      "source_task_id": "V6-AUD-006",
+      "target_task_id": "V6-REL-002",
+      "relation": "AFFECTS",
+      "severity": "MEDIUM",
+      "blocking": false,
+      "owner": "V6-REL",
+      "acceptance": "Altı test izole sentetik PostgreSQL rol/DB ile gerçekten çalışır, 6/6 geçer; test DB yoksa coverage UNKNOWN, canlı DB yasak.",
+      "evidence": [
+        "docs/v6/AUD-006-V5-REFERENCE.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48324017492",
+        "server/backtest/v6-aud-reference.test.ts"
+      ],
+      "finding_type": "POSTGRES_COVERAGE",
+      "target_phase_id": "V6-REL",
+      "verification": "VERIFIED",
+      "temporary_mitigation": "Mevcut 6 skip açık; yeni workflow veya gizli bağlantı yok.",
+      "retest_plan": "REL-002: 6 test, versioned fixture, no live DB, SEC-003/004 izin/kota.",
+      "due_phase_id": "V6-REL",
+      "related_id": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Audit scope documented; actual integration/host acceptance pending.",
+          "evidence": [
+            "docs/v6/AUD-006-V5-REFERENCE.md",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/48324017492",
+            "server/backtest/v6-aud-reference.test.ts"
+          ],
+          "commit_sha": null,
+          "ci_run_id": null,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        }
+      ]
+    },
+    {
+      "id": "V6-XPH-0013",
+      "title": "DPAPI aralıklı CI hatasının kök nedeni doğrulanmadı",
+      "status": "OPEN",
+      "source_task_id": "V6-AUD-006",
+      "target_task_id": "V6-REL-002",
+      "relation": "AFFECTS",
+      "severity": "MEDIUM",
+      "blocking": false,
+      "owner": "V6-REL",
+      "acceptance": "Seri izolasyon korunur, temiz Windows runner tekrarları, credential masking/cross-origin ve doğru Windows kimliği restore kanıtı.",
+      "evidence": [
+        "docs/v6/AUD-006-V5-REFERENCE.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48324017492",
+        "server/backtest/v6-aud-reference.test.ts"
+      ],
+      "finding_type": "DPAPI_STABILITY",
+      "target_phase_id": "V6-REL",
+      "verification": "VERIFIED",
+      "temporary_mitigation": "Mevcut 3 seri test; şifreleme, timeout, assertion değişmez.",
+      "retest_plan": "REL-002 Windows tekrarları; OPS-004 account-bound encrypted restore.",
+      "due_phase_id": "V6-REL",
+      "related_id": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Audit scope documented; actual integration/host acceptance pending.",
+          "evidence": [
+            "docs/v6/AUD-006-V5-REFERENCE.md",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/48324017492",
+            "server/backtest/v6-aud-reference.test.ts"
+          ],
+          "commit_sha": null,
+          "ci_run_id": null,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        }
+      ]
+    },
+    {
+      "id": "V6-XPH-0014",
+      "title": "Gerçek V5 backup/restore ve broker mutabakatı kanıtı yok",
+      "status": "OPEN",
+      "source_task_id": "V6-AUD-006",
+      "target_task_id": "V6-OPS-004",
+      "relation": "AFFECTS",
+      "severity": "MEDIUM",
+      "blocking": false,
+      "owner": "V6-OPS",
+      "acceptance": "Gerçek hedefte onaylı consistent backup, manifest ve ayrı restore; SQLite WAL, PostgreSQL, DPAPI, schema/hash, broker reconciliation ve rollback doğrulanır.",
+      "evidence": [
+        "docs/v6/AUD-006-V5-REFERENCE.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48324017492",
+        "server/backtest/v6-aud-reference.test.ts"
+      ],
+      "finding_type": "RESTORE_EVIDENCE",
+      "target_phase_id": "V6-OPS",
+      "verification": "PENDING_VERIFICATION",
+      "temporary_mitigation": "Yalnız temp SQLite sentetik test, çalışan V5 ve emirler dokunulmaz.",
+      "retest_plan": "OPS-004 ve REL-004: isolated restore, tamper/partial/disk-full/version mismatch and fail-closed broker reconciliation.",
+      "due_phase_id": "V6-OPS",
+      "related_id": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Audit scope documented; actual integration/host acceptance pending.",
+          "evidence": [
+            "docs/v6/AUD-006-V5-REFERENCE.md",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/48324017492",
+            "server/backtest/v6-aud-reference.test.ts"
+          ],
+          "commit_sha": null,
+          "ci_run_id": null,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        }
+      ]
     }
   ]
 }

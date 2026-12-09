@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0.0",
+  "source": "SYNTHETIC",
+  "source_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
+  "disclaimer": "Hand-authored test inputs; no market, user, broker or actual performance data. Not a research/training dataset.",
+  "bist": {
+    "input": {
+      "tracking": false,
+      "terminal": null,
+      "terminalOrderUnknown": false,
+      "criticalDataReady": true,
+      "invalidated": false,
+      "riskVeto": false,
+      "confirmedBuy": true,
+      "confirmedSell": false,
+      "eligible": true,
+      "previousEpisode": "NONE",
+      "freshSetup": true
+    },
+    "expected": {
+      "action": "BUY_CANDIDATE",
+      "reason": "FIRST_SETUP",
+      "veto": "RISK_VETO",
+      "missing": "WAIT_DATA"
+    }
+  },
+  "us": {
+    "end": "2026-12-04T15:00:00.000Z",
+    "bar": {
+      "start": "2026-12-04T14:45:00.000Z",
+      "end": "2026-12-04T15:00:00.000Z",
+      "sourceAt": "2026-12-04T15:00:00.000Z",
+      "receivedAt": "2026-12-04T15:00:00.000Z",
+      "delaySeconds": 0,
+      "open": 100,
+      "high": 103,
+      "low": 99,
+      "close": 102,
+      "volume": 1800,
+      "session": "2026-12-04",
+      "sessionSize": 26,
+      "sessionIndex": 1
+    },
+    "signal": {
+      "strategy": "ALPHA_V2",
+      "version": "alpha-example",
+      "direction": "AL",
+      "score": 95,
+      "reason": "Synthetic",
+      "entry": 102,
+      "stop": 100,
+      "target": null,
+      "available": true
+    },
+    "expected": {
+      "direction": "AL",
+      "score": 85,
+      "stop": 100,
+      "target": 106,
+      "veto": "BEKLE"
+    }
+  },
+  "replay": {
+    "start": "2025-11-28T14:30:00.000Z",
+    "assessed": "2025-11-28T17:00:00.000Z",
+    "settings": {
+      "commissionBps": 10,
+      "slippageBps": 20,
+      "maxHoldBars": 3
+    },
+    "pre": [
+      9.5,
+      15,
+      6,
+      12
+    ],
+    "ambiguous": [
+      10.2,
+      12,
+      8.9,
+      11
+    ],
+    "limit": [
+      [
+        10.5,
+        12.5,
+        9.8,
+        10.4
+      ],
+      [
+        10.4,
+        12.3,
+        10.1,
+        12.1
+      ]
+    ],
+    "expected": {
+      "stop": 9,
+      "entry": 10.2,
+      "target": 12
+    }
+  },
+  "option": {
+    "at": "2025-11-24T15:30:00.000Z",
+    "signalAt": "2025-11-24T15:15:00.000Z",
+    "expiry": "2025-12-19",
+    "quantity": 2,
+    "multiplier": 100,
+    "entry": 1,
+    "stop": 0.7,
+    "target": 1.8,
+    "bids": [
+      1.2,
+      1.5,
+      1.1
+    ],
+    "settings": {
+      "lookbackDays": 90,
+      "feed": "opra",
+      "feePerContractUsd": 0.65,
+      "slippageBps": 10
+    },
+    "expected": {
+      "gross": 20,
+      "cost": 3.02,
+      "net": 16.98,
+      "exit": 1.1,
+      "reason": "TRAILING_STOP"
+    }
+  }
+}

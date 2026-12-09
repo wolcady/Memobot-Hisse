@@ -10,7 +10,10 @@
       "phase_id": "V6-AUD",
       "evidence": [
         "V6-RISK-0007",
-        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48180302462"
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48180302462",
+        "docs/v6/AUD-006-V5-REFERENCE.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48324017492",
+        "V6-XPH-0012"
       ],
       "owner": "V6-AUD",
       "source_task_id": "V6-GOV-005",
@@ -31,6 +34,18 @@
           "approval_ref": null,
           "commit_sha": null,
           "ci_run_id": null
+        },
+        {
+          "status": "OPEN",
+          "reason": "AUD-006 identified all six tests and missing test DB gate; actual integration tests still not executed; target finding tracks remaining proof.",
+          "evidence": [
+            "docs/v6/AUD-006-V5-REFERENCE.md",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/48324017492",
+            "V6-XPH-0012"
+          ],
+          "approval_ref": null,
+          "commit_sha": null,
+          "ci_run_id": null
         }
       ]
     },
@@ -43,7 +58,10 @@
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/48299549552",
         "Attempt 1 job 148287867926: 2 credential tests failed near 10s; attempt 2 job 148289731375: same SHA passed.",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/48300775715",
-        "Closure job 148292156754: test 114 HTTP 500 after 10.2s; test 115 passed; 317 pass, 1 fail, 6 skip; governance PASS."
+        "Closure job 148292156754: test 114 HTTP 500 after 10.2s; test 115 passed; 317 pass, 1 fail, 6 skip; governance PASS.",
+        "docs/v6/AUD-006-V5-REFERENCE.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48324017492",
+        "V6-XPH-0013"
       ],
       "owner": "V6-AUD",
       "source_task_id": "V6-GOV-006",
@@ -70,6 +88,18 @@
           "reason": "Kapanış CI aynı 10s civarı hatayı tekrarladı. Test zamanlaması izolasyonu uygulanıyor; yeni CI bekleniyor.",
           "evidence": [
             "https://github.com/wolcady/Memobot-Hisse/actions/runs/48300775715"
+          ],
+          "approval_ref": null,
+          "commit_sha": null,
+          "ci_run_id": null
+        },
+        {
+          "status": "OPEN",
+          "reason": "AUD-006 reviews prior failure and serial CI pass; root cause UNKNOWN, actual repeated validation deferred to target finding.",
+          "evidence": [
+            "docs/v6/AUD-006-V5-REFERENCE.md",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/48324017492",
+            "V6-XPH-0013"
           ],
           "approval_ref": null,
           "commit_sha": null,

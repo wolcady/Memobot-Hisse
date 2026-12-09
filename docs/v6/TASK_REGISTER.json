@@ -187,7 +187,7 @@
       "id": "V6-AUD-005",
       "phase_id": "V6-AUD",
       "title": "Veri, öğrenme ve model boşlukları",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 20,
       "evidence": [
         "docs/v6/AUD-005-DATA-LEARNING-AUDIT.md",
@@ -197,24 +197,35 @@
         "V6-XPH-0010",
         "V6-XPH-0011",
         "docs/v6/DATASET_REGISTER.json",
-        "docs/v6/MODEL_REGISTRY.json"
+        "docs/v6/MODEL_REGISTRY.json",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48324017492",
+        "Job 148374088948: governance, npm test, build SUCCESS; 324 tests, 318 passed, 6 skipped, zero failed; DPAPI 3/3."
       ],
       "acceptance": "BIST/US/OPT forward, historical/replay, virtual/PAPER and model/learning coverage and source restrictions audited; actual host/archive/model UNKNOWN; five cross-phase gaps and existing risks documented; no fabricated dataset/model evidence; single CI required.",
-      "commit_sha": null,
-      "ci_run_id": null,
+      "commit_sha": "53649129445f0fb81e161ceb91f398f434df5250",
+      "ci_run_id": 48324017492,
       "resource_status": "NOT_APPLICABLE"
     },
     {
       "id": "V6-AUD-006",
       "phase_id": "V6-AUD",
       "title": "V5 karşılaştırma ve geri yükleme",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 20,
-      "evidence": [],
-      "acceptance": null,
+      "evidence": [
+        "docs/v6/AUD-006-V5-REFERENCE.md",
+        "docs/v6/fixtures/aud-006-v5-reference.json",
+        "server/backtest/v6-aud-reference.test.ts",
+        "V6-XPH-0012",
+        "V6-XPH-0013",
+        "V6-XPH-0014",
+        "V6-DEBT-0001",
+        "V6-DEBT-0002"
+      ],
+      "acceptance": "Synthetic V5 decision/fill/report golden tests plus closed SQLite isolated backup/restore/hash/tamper test in existing npm test; six skipped PostgreSQL and DPAPI debt reviewed, actual host/PG/live restore UNKNOWN and tracked; required CI before acceptance.",
       "commit_sha": null,
       "ci_run_id": null,
-      "resource_status": "UNKNOWN"
+      "resource_status": "NOT_APPLICABLE"
     },
     {
       "id": "V6-SEC-001",

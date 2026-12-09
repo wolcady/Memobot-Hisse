@@ -171,7 +171,11 @@
       "title": "Altı skipped test nedeni incelenmedi",
       "mitigation": "CI log ve envanter",
       "status": "OPEN",
-      "evidence": [],
+      "evidence": [
+        "docs/v6/AUD-006-V5-REFERENCE.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48324017492",
+        "V6-XPH-0012"
+      ],
       "owner": "V6-AUD",
       "source_task_id": "V6-GOV-001",
       "target_task_id": "V6-AUD-006",
@@ -186,6 +190,18 @@
           "status": "OPEN",
           "reason": "Başlangıç risk sicilinden taşındı; risk skoru ölçülmedi.",
           "evidence": [],
+          "approval_ref": null,
+          "commit_sha": null,
+          "ci_run_id": null
+        },
+        {
+          "status": "OPEN",
+          "reason": "AUD-006 identified all six tests and missing test DB gate; actual integration tests still not executed; target finding tracks remaining proof.",
+          "evidence": [
+            "docs/v6/AUD-006-V5-REFERENCE.md",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/48324017492",
+            "V6-XPH-0012"
+          ],
           "approval_ref": null,
           "commit_sha": null,
           "ci_run_id": null
