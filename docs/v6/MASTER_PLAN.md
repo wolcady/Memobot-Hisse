@@ -383,3 +383,6 @@ Repo adayları: V6-R42, V6-R43.
 
 ## Fazlar arası repo değerlendirme kapısı (09.12.2026 kullanıcı talimatı)
 REPO_REVIEW_PROTOCOL.md bağlayıcıdır: her fazın plan adayları ve faydalı yeni alternatifler incelenir; öneriler sekiz başlıkla kullanıcıya sunulur, açık onaydan önce entegrasyon yok. Test/ret/kanıt REPO_REGISTER.json ve ilgili sicillerde, kapanış ve devir promptunda yer alır. V1.1'in 24 faz/146 görev/56 başlangıç adayı/100 deney kimlikleri korunur.
+
+## Bağlayıcı kullanıcı kararı — GPU değerlendirme (V6-ADR-0005 / V6-CHG-0002)
+Her görevde ve repo/model değerlendirmesinde CPU, GPU/CUDA ve ücretsiz bulut uygunluğu gerekçelendirilir; fayda beklenen GPU hızlandırmalı alternatifler ihmal edilmez. Ağır GPU adayları da incelenir; ölçülmüş ve onaylanmış yerel sınıf ile mevcut kaynak bütçeleri içinde kullanılır. Yeni yerel çalışma sınıfı/limit değişikliği ayrı onay; ağır cloud işin otomatik yerel fallback'i yok. CPU parite, kaynak/latency ölçümü, iki bot ortak lease, CPU fallback ve aktivasyon kapıları DONANIM.md/AGENTS.md gereğince korunur. CLD, VAL, FAC, BQT, UQT, OPR, OQT, NWS, PRB, LRN, OPS ve ilgili görevlerde raporlanır. 24 faz, 146 görev, 56 repo, 100 deney ve önceki kabul kanıtları değişmez.

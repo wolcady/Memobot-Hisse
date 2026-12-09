@@ -139,6 +139,46 @@
           "ci_run_id": null
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0005",
+      "title": "Her görevde GPU hızlandırma fırsatını değerlendir",
+      "status": "DONE",
+      "phase_id": "V6-GOV",
+      "owner": "V6-GOV",
+      "source_task_id": "V6-GOV-005",
+      "category": "RESOURCE",
+      "rationale": "Boş GPU kapasitesini yararlı sayısal işlerde değerlendirmek; CPU-only alışkanlığı nedeniyle performans fırsatını kaçırmamak.",
+      "alternatives": [
+        "CPU-only varsayılan",
+        "Ölçüm ve fayda temelli CPU/GPU/ücretsiz cloud seçimi"
+      ],
+      "consequences": "GPU adaylarını değerlendirme zorunlu; GPU aktivasyonu, ağır yerel sınıf veya bütçe değişikliği otomatik değil. 3 GiB Hisse VRAM, 4 worker, CPU fallback, lease, doğruluk ve gerçek donanım kabul kapısı korunur. Donanım revizyonu açık, Main/V5 ve SEC-001 blokajı değişmez.",
+      "supersedes": null,
+      "approval_ref": "09.12.2026 — kullanıcı talimatı: Her işe başlarken okunan dosyaya GPU kapasitesinden yararlanma kuralı ekle; uygun veya ağır GPU işinden kaçınılmasın. Kaynak bütçesi artışı ya da canlı aktivasyon talep edilmedi.",
+      "evidence": [
+        "AGENTS.md",
+        "DONANIM.md",
+        "docs/v6/RESOURCE_BASELINE.md",
+        "docs/v6/MASTER_PLAN.md",
+        "docs/v6/HANDOFF_PROTOCOL.md"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Kullanıcı GPU değerlendirme politikasını açıkça talep etti; uygulama/aktivasyon onayı değildir.",
+          "evidence": [
+            "AGENTS.md",
+            "DONANIM.md",
+            "docs/v6/RESOURCE_BASELINE.md",
+            "docs/v6/MASTER_PLAN.md",
+            "docs/v6/HANDOFF_PROTOCOL.md"
+          ],
+          "approval_ref": "09.12.2026 — kullanıcı talimatı: Her işe başlarken okunan dosyaya GPU kapasitesinden yararlanma kuralı ekle; uygun veya ağır GPU işinden kaçınılmasın. Kaynak bütçesi artışı ya da canlı aktivasyon talep edilmedi.",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     }
   ]
 }

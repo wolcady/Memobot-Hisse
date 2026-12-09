@@ -11,3 +11,6 @@ DONANIM.md blob SHA'sı checkpoint'e bağlı; dosya değiştiğinde checkpoint v
 
 ## Repo değerlendirme devri
 REPO_REVIEW_PROTOCOL.md ve REPO_REGISTER.json her fazın zorunlu okuma listesinde. Kapanışta tüm plan repo adayları, yeni alternatifler, kullanıcı onayı, pin/lisans, test/benchmark, güvenlik ve kaynak UNKNOWN, ret gerekçesi ile hedef görevler raporlanır. Sonraki sohbet promptu sekiz başlıklı değerlendirme ve onay öncesi entegrasyon yasağını içerir.
+
+## GPU kararının devri (V6-ADR-0005)
+Her sonraki faz başlangıç ve handoff promptu AGENTS.md/DONANIM.md GPU değerlendirme kuralını taşır: CPU/GPU/ücretsiz bulut uygunluğunu karşılaştır, ölçülebilir fayda varsa GPU adayını ihmal etme; GPU parite, VRAM/CPU/RAM, süre ve canlı gecikme kanıtı, ortak lease, mevcut bütçeler ve CPU fallback korunur. GPU ağır adayları değerlendir; çalışma sınıfı değişikliği ayrı onay, ölçüm UNKNOWN ise aktivasyon yok. GPU uygunluğu YES/NO/UNKNOWN, gerekçe, kanıt ve kaynak tercihi her görev raporunda yer alır.

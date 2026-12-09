@@ -45,3 +45,6 @@ Yeni specs değişikliği kullanıcı tarafından bildirildi. Yeni liste UNKNOWN
 
 ## AUD-004 source audit (09.12.2026)
 See AUD-004-RESOURCE-AUDIT.md for bottleneck hypotheses, worker/queue inventory, measurement fields and OPS retest. V6-XPH-0006 → OPS-002. R54 psutil approval pending (REPO-REVIEW-R54.md), PowerShell retained. Actual CPU/RSS/RAM/I/O/disk/VRAM/network/latency/429 UNKNOWN, no new target acceptance, no activation.
+
+## GPU değerlendirme standardı (V6-ADR-0005)
+Her görevde CPU/GPU/bulut uygunluğu gerekçelendirilir; uygun GPU işleri için CPU parite ve uçtan uca süre/throughput, peak VRAM/RAM/CPU, veri transferi, canlı gecikme ve diğer bot/ekran baskısı ölçümü. Gerçek ölçümler UNKNOWN, aktivasyon yok. DONANIM.md bütçeleri, ortak lease ve CPU fallback korunur; ağır GPU adayları değerlendirilir, mevcut çalışma sınıfı dışına geçiş ayrı onay ister.

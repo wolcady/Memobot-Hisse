@@ -51,6 +51,73 @@
           "ci_run_id": null
         }
       ]
+    },
+    {
+      "id": "V6-CHG-0002",
+      "title": "GPU fırsat değerlendirmesi kalıcı görev başlangıç kuralı",
+      "status": "IMPLEMENTED",
+      "phase_id": "V6-GOV",
+      "owner": "V6-GOV",
+      "source_task_id": "V6-GOV-005",
+      "category": "RESOURCE",
+      "rationale": "Kullanıcı GPU kapasitesinin uygun hesaplarda kullanılmasını istiyor.",
+      "affected_task_ids": [
+        "V6-CLD-005",
+        "V6-VAL-001",
+        "V6-FAC-006",
+        "V6-BQT-003",
+        "V6-UQT-003",
+        "V6-OPR-005",
+        "V6-OQT-006",
+        "V6-NWS-002",
+        "V6-PRB-004",
+        "V6-LRN-003",
+        "V6-OPS-001",
+        "V6-OPS-002"
+      ],
+      "before": "GPU isteğe bağlı; CPU fallback ve ölçüm kapısı mevcut.",
+      "after": "Her görevde GPU uygunluğu gerekçeli değerlendirilir; uygun GPU adayları CPU referansıyla ölçülür. Mevcut bütçe ve sınıf korunur.",
+      "impact": "Dokümantasyon ve devir politikası; çalışma kodu, workflow, görev sayısı, aktivasyon değişmedi.",
+      "acceptance": "Bağlayıcı dosyalar tutarlı, checkpoint donanım blob SHA eşleşir, tek CI başarılı; gerçek GPU benchmark OPS ve ilgili görevlerde.",
+      "decision_id": "V6-ADR-0005",
+      "approval_ref": "09.12.2026 — kullanıcı talimatı: Her işe başlarken okunan dosyaya GPU kapasitesinden yararlanma kuralı ekle; uygun veya ağır GPU işinden kaçınılmasın. Kaynak bütçesi artışı ya da canlı aktivasyon talep edilmedi.",
+      "evidence": [
+        "AGENTS.md",
+        "DONANIM.md",
+        "docs/v6/RESOURCE_BASELINE.md",
+        "docs/v6/MASTER_PLAN.md",
+        "docs/v6/HANDOFF_PROTOCOL.md"
+      ],
+      "history": [
+        {
+          "status": "APPROVED",
+          "reason": "Kullanıcı açık politika talimatı",
+          "evidence": [
+            "AGENTS.md",
+            "DONANIM.md",
+            "docs/v6/RESOURCE_BASELINE.md",
+            "docs/v6/MASTER_PLAN.md",
+            "docs/v6/HANDOFF_PROTOCOL.md"
+          ],
+          "approval_ref": "09.12.2026 — kullanıcı talimatı: Her işe başlarken okunan dosyaya GPU kapasitesinden yararlanma kuralı ekle; uygun veya ağır GPU işinden kaçınılmasın. Kaynak bütçesi artışı ya da canlı aktivasyon talep edilmedi.",
+          "commit_sha": null,
+          "ci_run_id": null
+        },
+        {
+          "status": "IMPLEMENTED",
+          "reason": "Bağlayıcı dokümantasyon güncellendi; CI doğrulaması bekliyor.",
+          "evidence": [
+            "AGENTS.md",
+            "DONANIM.md",
+            "docs/v6/RESOURCE_BASELINE.md",
+            "docs/v6/MASTER_PLAN.md",
+            "docs/v6/HANDOFF_PROTOCOL.md"
+          ],
+          "approval_ref": "09.12.2026 — kullanıcı talimatı: Her işe başlarken okunan dosyaya GPU kapasitesinden yararlanma kuralı ekle; uygun veya ağır GPU işinden kaçınılmasın. Kaynak bütçesi artışı ya da canlı aktivasyon talep edilmedi.",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     }
   ]
 }
