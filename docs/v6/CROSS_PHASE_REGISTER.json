@@ -259,6 +259,229 @@
           "deferred_to_task_id": null
         }
       ]
+    },
+    {
+      "id": "V6-XPH-0007",
+      "title": "BIST seçilen/kapanan tahmin örneklemi tüm aday evreninin karşı-olgusal sonucunu temsil etmiyor",
+      "status": "OPEN",
+      "source_task_id": "V6-AUD-005",
+      "target_task_id": "V6-BQT-006",
+      "relation": "AFFECTS",
+      "severity": "MEDIUM",
+      "blocking": false,
+      "owner": "V6-BQT",
+      "acceptance": "Seçilen, reddedilen ve açılmayan adayların karar anı snapshot/ID, veto ve uygulanabilir outcome kapsamı ayrı; eksik fiyat/likidite unknown. BIST gerçek emir yok.",
+      "evidence": [
+        "docs/v6/AUD-005-DATA-LEARNING-AUDIT.md",
+        "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/research/experiments.ts#L11-L49",
+        "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/research/runtime.ts",
+        "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/backtest/observations.ts"
+      ],
+      "finding_type": "SELECTION_COVERAGE",
+      "target_phase_id": "V6-BQT",
+      "verification": "VERIFIED",
+      "temporary_mitigation": "Mevcut forward tahminleri yalnız gözlenen kohort olarak etiketle; evren performansı diye genelleme.",
+      "retest_plan": "BQT-006 ve PRB-006 sentetik rejected/no-entry/censored ve as-of parity; BDA-002 mevcut PIT riski korunur.",
+      "due_phase_id": "V6-BQT",
+      "related_id": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Verified scope restriction from immutable V5 source; actual host archive, statistical performance and data entitlement UNKNOWN.",
+          "evidence": [
+            "docs/v6/AUD-005-DATA-LEARNING-AUDIT.md",
+            "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/research/experiments.ts#L11-L49",
+            "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/research/runtime.ts",
+            "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/backtest/observations.ts"
+          ],
+          "commit_sha": null,
+          "ci_run_id": null,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        }
+      ]
+    },
+    {
+      "id": "V6-XPH-0008",
+      "title": "V5 replay/araştırma kıyaslarında kilitli final OOS ve deney düzeyi çoklu test kontrolü henüz kanıtlanmadı",
+      "status": "OPEN",
+      "source_task_id": "V6-AUD-005",
+      "target_task_id": "V6-VAL-002",
+      "relation": "AFFECTS",
+      "severity": "MEDIUM",
+      "blocking": false,
+      "owner": "V6-VAL",
+      "acceptance": "Üç motor için ayrı immutable snapshot, kronolojik train/validation/locked OOS, purge/embargo ve deney/fold manifest; label availability, overlap, multiple testing değerlendirmesi. OOS tekrar tuning girdisi olmaz.",
+      "evidence": [
+        "docs/v6/AUD-005-DATA-LEARNING-AUDIT.md",
+        "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/research/experiments.ts#L11-L49",
+        "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/backtest/strategy-replay-runtime.ts",
+        "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us/forward-models.ts",
+        "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us/option-learning.ts"
+      ],
+      "finding_type": "VALIDATION_SCOPE",
+      "target_phase_id": "V6-VAL",
+      "verification": "VERIFIED",
+      "temporary_mitigation": "V5 shadow/frozen evidence korunur, CI veya mevcut holdout başarıları model aktivasyonuna çevrilmez.",
+      "retest_plan": "VAL-002/004/006: sentetik delayed labels, overlapping horizons, repeated selection, train/test boundaries; gerçek veri kanıtı ayrı.",
+      "due_phase_id": "V6-VAL",
+      "related_id": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Verified scope restriction from immutable V5 source; actual host archive, statistical performance and data entitlement UNKNOWN.",
+          "evidence": [
+            "docs/v6/AUD-005-DATA-LEARNING-AUDIT.md",
+            "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/research/experiments.ts#L11-L49",
+            "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/backtest/strategy-replay-runtime.ts",
+            "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us/forward-models.ts",
+            "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us/option-learning.ts"
+          ],
+          "commit_sha": null,
+          "ci_run_id": null,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        }
+      ]
+    },
+    {
+      "id": "V6-XPH-0009",
+      "title": "ABD forward kalibrasyonu zamanında ölçülen seçili örneklere bağlı; tüm reddedilen aday ve PAPER/sim ayrımı V6 olay sözleşmesinde eksik",
+      "status": "OPEN",
+      "source_task_id": "V6-AUD-005",
+      "target_task_id": "V6-UQT-006",
+      "relation": "AFFECTS",
+      "severity": "MEDIUM",
+      "blocking": false,
+      "owner": "V6-UQT",
+      "acceptance": "US feed/strategy/policy/decision version ve sim/PAPER ayrı olaylar; rejected/no-trigger/late/missing örnekleri ve kapsama paydası; broker fill ile sanal replay karıştırılmaz.",
+      "evidence": [
+        "docs/v6/AUD-005-DATA-LEARNING-AUDIT.md",
+        "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us/forward.ts#L106-L130",
+        "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us/forward-models.ts#L29-L48",
+        "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us/model-portfolio.ts"
+      ],
+      "finding_type": "FORWARD_COHORT",
+      "target_phase_id": "V6-UQT",
+      "verification": "VERIFIED",
+      "temporary_mitigation": "Mevcut forward ve model portföy sanal kapsamı korunur, PAPER izinleri değişmez.",
+      "retest_plan": "UQT-006/LRN-001/PRB-006: feed mismatch, rejected/no-trigger, late outcome, actual vs synthetic fills and immutable cohort tests.",
+      "due_phase_id": "V6-UQT",
+      "related_id": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Verified scope restriction from immutable V5 source; actual host archive, statistical performance and data entitlement UNKNOWN.",
+          "evidence": [
+            "docs/v6/AUD-005-DATA-LEARNING-AUDIT.md",
+            "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us/forward.ts#L106-L130",
+            "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us/forward-models.ts#L29-L48",
+            "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us/model-portfolio.ts"
+          ],
+          "commit_sha": null,
+          "ci_run_id": null,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        }
+      ]
+    },
+    {
+      "id": "V6-XPH-0010",
+      "title": "Opsiyon replay yalnız geçmişte kabul edilmiş sanal pozisyonları kapsıyor; reddedilen zincir adaylarının tarihsel karar snapshot'ı tam değil",
+      "status": "OPEN",
+      "source_task_id": "V6-AUD-005",
+      "target_task_id": "V6-ODA-004",
+      "relation": "AFFECTS",
+      "severity": "MEDIUM",
+      "blocking": false,
+      "owner": "V6-ODA",
+      "acceptance": "İzinli as-of chain/aday/red nedeni, quote/Greeks/IV/dayanak/metadata/coverage hash ve feed saklama; lisans ve erişim bilinmiyorsa bloklu; tüm evren backtest iddiası yok.",
+      "evidence": [
+        "docs/v6/AUD-005-DATA-LEARNING-AUDIT.md",
+        "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us/option-backtest.ts#L95-L134",
+        "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us/option-backtest.ts#L26-L39",
+        "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us/options-ledger.ts"
+      ],
+      "finding_type": "OPTION_CHAIN_ARCHIVE",
+      "target_phase_id": "V6-ODA",
+      "verification": "VERIFIED",
+      "temporary_mitigation": "Mevcut observed admission replay ve indicative/OPRA ayrımı korunur. V6-RISK-0001/0002 açık; synthetic pricing gerçek performans değildir.",
+      "retest_plan": "ODA-004/005/OQT-006: chain completeness, admission-only scope, missing/rejected/overflow, immutable as-of and separate feed replay.",
+      "due_phase_id": "V6-ODA",
+      "related_id": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Verified scope restriction from immutable V5 source; actual host archive, statistical performance and data entitlement UNKNOWN.",
+          "evidence": [
+            "docs/v6/AUD-005-DATA-LEARNING-AUDIT.md",
+            "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us/option-backtest.ts#L95-L134",
+            "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us/option-backtest.ts#L26-L39",
+            "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us/options-ledger.ts"
+          ],
+          "commit_sha": null,
+          "ci_run_id": null,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        }
+      ]
+    },
+    {
+      "id": "V6-XPH-0011",
+      "title": "V5 öğrenme yolları ayrı yerel arşiv ve kalibrasyonlar; V6 ortak olay/manifest ve onaylı model yaşam döngüsü henüz yok",
+      "status": "OPEN",
+      "source_task_id": "V6-AUD-005",
+      "target_task_id": "V6-LRN-001",
+      "relation": "AFFECTS",
+      "severity": "MEDIUM",
+      "blocking": false,
+      "owner": "V6-LRN",
+      "acceptance": "BIST/US/OPT ayrı karar/veto/outcome event IDs ve label as-of, feed/execution/version lineage; immutable dataset/model manifest, hash/seed, approval/drift/rollback; target frequency ve net win ayrı etiket.",
+      "evidence": [
+        "docs/v6/AUD-005-DATA-LEARNING-AUDIT.md",
+        "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/research/model.ts",
+        "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us/forward-models.ts",
+        "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us/option-learning.ts",
+        "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us/options-strategy.ts",
+        "docs/v6/MODEL_REGISTRY.json",
+        "docs/v6/DATASET_REGISTER.json"
+      ],
+      "finding_type": "LEARNING_LINEAGE",
+      "target_phase_id": "V6-LRN",
+      "verification": "VERIFIED",
+      "temporary_mitigation": "Mevcut V5 modelleri baseline; yeni model aktive edilmez. Opsiyon scoreProfiles sıralaması ve legacy adjustment ayrımı korunur; gerçek model/dataset sicili boş bırakılır.",
+      "retest_plan": "LRN-001/002/004/006 ve PRB-001/002: duplicate/censored/unverified, feed mix, late label, artifact hash, shadow/active and user approval negative tests.",
+      "due_phase_id": "V6-LRN",
+      "related_id": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Verified scope restriction from immutable V5 source; actual host archive, statistical performance and data entitlement UNKNOWN.",
+          "evidence": [
+            "docs/v6/AUD-005-DATA-LEARNING-AUDIT.md",
+            "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/research/model.ts",
+            "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us/forward-models.ts",
+            "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us/option-learning.ts",
+            "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us/options-strategy.ts",
+            "docs/v6/MODEL_REGISTRY.json",
+            "docs/v6/DATASET_REGISTER.json"
+          ],
+          "commit_sha": null,
+          "ci_run_id": null,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        }
+      ]
     }
   ]
 }
