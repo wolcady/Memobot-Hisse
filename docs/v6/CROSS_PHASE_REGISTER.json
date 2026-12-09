@@ -82,6 +82,49 @@
           "deferred_to_task_id": null
         }
       ]
+    },
+    {
+      "id": "V6-XPH-0003",
+      "title": "ABD hisse ve opsiyon ortak risk hesabı yerine mevcut hisse preflight diğer varlıkları veto ediyor",
+      "status": "OPEN",
+      "source_task_id": "V6-AUD-002",
+      "target_task_id": "V6-RSK-003",
+      "relation": "AFFECTS",
+      "severity": "MEDIUM",
+      "blocking": false,
+      "owner": "RSK",
+      "acceptance": "Hisse+opsiyon aynı dayanak toplam premium/delta-equivalent ve hesap maruziyetinin fail-closed birleşik kontrolü; bilinmeyen hesap/pozisyon yeni risk alamaz; mevcut veto korunur; EXE regresyon kanıtı.",
+      "evidence": [
+        "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us/paper-risk.ts#L71-L77",
+        "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us/option-risk.ts",
+        "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us/option-paper.ts",
+        "docs/v6/AUD-002-ENGINE-INVENTORY.md §5"
+      ],
+      "finding_type": "CROSS_ENGINE_EXPOSURE",
+      "target_phase_id": "V6-RSK",
+      "verification": "VERIFIED",
+      "temporary_mitigation": "Mevcut hisse other-assets vetosu ve opsiyon PAPER kapalı tutulur; izin/risk artırımı yok.",
+      "retest_plan": "Sentetik ortak dayanak, ayrı ve bilinmeyen pozisyon, partial fill, açık emir, risk bütçesi ve legacy veto testleri; RSK-003 ve EXE retest.",
+      "due_phase_id": "V6-RSK",
+      "related_id": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Kaynak kodunda mevcut conservative gate ve ayrı sanal risk kitapları; planlanan birleşik maruziyet henüz kanıtlanmadı.",
+          "evidence": [
+            "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us/paper-risk.ts#L71-L77",
+            "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us/option-risk.ts",
+            "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us/option-paper.ts",
+            "docs/v6/AUD-002-ENGINE-INVENTORY.md §5"
+          ],
+          "commit_sha": null,
+          "ci_run_id": null,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        }
+      ]
     }
   ]
 }

@@ -99,6 +99,9 @@ def self_test():
     for t in ts:
         if t["phase_id"]=="V6-GOV":
             t["status"]="DONE" if t["id"].endswith(("001","002","003")) else "PLANNED"
+        elif t["phase_id"]=="V6-AUD":
+            t["status"]="PLANNED"
+    next(x for x in ps if x["id"]=="V6-AUD")["status"]="PLANNED"
     next(x for x in ps if x["id"]=="V6-GOV")["status"]="IN_PROGRESS"
     report=phase_report("V6-GOV",ts,ps,findings)
     need(report["done"]==3 and not report["closure_ready"] and report["next_phase"]=="V6-AUD","open GOV draft")
@@ -119,7 +122,7 @@ def self_test():
             return
         raise AssertionError("invalid checkpoint accepted")
     for change in (
-        lambda v:v.update(task_id="V6-AUD-001"),
+        lambda v:v.update(phase_id="V6-GOV" if v["phase_id"]!="V6-GOV" else "V6-AUD"),
         lambda v:v.update(ci_run_id=None),
         lambda v:v.update(head_sha="f"*40),
         lambda v:v["hardware"].update(last_recorded_blob_sha="0"*40),

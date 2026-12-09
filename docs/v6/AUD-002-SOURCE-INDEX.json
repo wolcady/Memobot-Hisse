@@ -1,0 +1,1553 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "V6-AUD-002",
+  "source_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
+  "scope": "Source tree paths and blob SHAs only; presence is not proof of execution, feature correctness, or full line-by-line audit.",
+  "files": [
+    {
+      "path": "docs/STRATEJI-GUNCELLEMESI.md",
+      "blob_sha": "d233fc2a217c84d0839d1f411000e69c12a171f0",
+      "kind": "DOC"
+    },
+    {
+      "path": "docs/bist-backtest.md",
+      "blob_sha": "37a97bc674c2e5cf138a618cbb7de3e247620788",
+      "kind": "DOC"
+    },
+    {
+      "path": "docs/bist-bulletins.md",
+      "blob_sha": "d26921116c33e3df1c21af63970ea215c36d7c6c",
+      "kind": "DOC"
+    },
+    {
+      "path": "docs/bist-data-agent.md",
+      "blob_sha": "be8a923ff20fbd2b241a9c03c68f0b47e11a90c8",
+      "kind": "DOC"
+    },
+    {
+      "path": "docs/bist-decision-agent.md",
+      "blob_sha": "4ddfcf3b5ae5ed01a16fdf7077e2bb10c7ead644",
+      "kind": "DOC"
+    },
+    {
+      "path": "docs/bist-fundamental-agent.md",
+      "blob_sha": "66f92ae4bb5d7e26fafb3b773ff4cb011f34754e",
+      "kind": "DOC"
+    },
+    {
+      "path": "docs/bist-monitor.md",
+      "blob_sha": "837df21a2ddc273ca1f2db9330b2a25574d70708",
+      "kind": "DOC"
+    },
+    {
+      "path": "docs/bist-news-agent.md",
+      "blob_sha": "6128972d297458d17709fb0ae19c0478c6e18908",
+      "kind": "DOC"
+    },
+    {
+      "path": "docs/bist-technical-strategy.md",
+      "blob_sha": "e4014231878debed3bf57157aecfb7b0f4a0aa74",
+      "kind": "DOC"
+    },
+    {
+      "path": "docs/bist-us-work-plan.md",
+      "blob_sha": "45a5c8fd9c265520176552b0c0b195de3f470482",
+      "kind": "DOC"
+    },
+    {
+      "path": "docs/us-fundamental-plan.md",
+      "blob_sha": "fccd548a9e3e54c56f168a353d089d5f29ca7aa2",
+      "kind": "DOC"
+    },
+    {
+      "path": "docs/v5-006-option-events.md",
+      "blob_sha": "306995965a5599c05ff1f703bf8adcc885d0938f",
+      "kind": "DOC"
+    },
+    {
+      "path": "docs/v5-007-option-chain.md",
+      "blob_sha": "381e1275c4a5ff8ee2c1d25c1be533c86e15cad3",
+      "kind": "DOC"
+    },
+    {
+      "path": "docs/v5-008-option-greeks.md",
+      "blob_sha": "4cde9393350945fa628c65b5bf28d5423cdb7a96",
+      "kind": "DOC"
+    },
+    {
+      "path": "docs/v5-009-option-volatility.md",
+      "blob_sha": "df3a5b1b814ff244a03982cac53f9070c4c09cf5",
+      "kind": "DOC"
+    },
+    {
+      "path": "docs/v5-010-option-liquidity.md",
+      "blob_sha": "ef19c44d6fcbfe5ea8eb50ca6f22d23b35b2b8e6",
+      "kind": "DOC"
+    },
+    {
+      "path": "docs/v5-011-option-score.md",
+      "blob_sha": "ca72d347f7629a92c0157c6f3f675f947c02e69f",
+      "kind": "DOC"
+    },
+    {
+      "path": "docs/v5-012-option-risk.md",
+      "blob_sha": "d248576172f532d3f43cdf558b22a8374968733b",
+      "kind": "DOC"
+    },
+    {
+      "path": "docs/v5-013-option-portfolio.md",
+      "blob_sha": "97118962d4bad43775a188e98f7dd83870abb3db",
+      "kind": "DOC"
+    },
+    {
+      "path": "docs/v5-014-option-monitor.md",
+      "blob_sha": "1f3eb9ccbc76d8090270f9637f8ca3255b6ad53a",
+      "kind": "DOC"
+    },
+    {
+      "path": "docs/v5-015-option-exit.md",
+      "blob_sha": "9cefabe16dc3b6f37f2e0f4eed83b125dc58af41",
+      "kind": "DOC"
+    },
+    {
+      "path": "docs/v5-016-option-backtest.md",
+      "blob_sha": "310dfafdf2aed1ea7fea30e85722cd6987ec2477",
+      "kind": "DOC"
+    },
+    {
+      "path": "docs/v5-017-option-learning.md",
+      "blob_sha": "2eba46bebf931fbf1649cb7972ae39b42101dc9c",
+      "kind": "DOC"
+    },
+    {
+      "path": "docs/v5-018-option-telegram.md",
+      "blob_sha": "6c17d40d8af020a491f82572c3832f7d7541f047",
+      "kind": "DOC"
+    },
+    {
+      "path": "docs/v5-019-option-ui.md",
+      "blob_sha": "72640eb996e7f38ff9d7768ac6d5ea915914dc24",
+      "kind": "DOC"
+    },
+    {
+      "path": "docs/v5-020-option-report.md",
+      "blob_sha": "0964cdaefb9d2930aaea4e199440969bd38f97d3",
+      "kind": "DOC"
+    },
+    {
+      "path": "docs/v5-021-option-performance.md",
+      "blob_sha": "34a8945d3f5cbea29230bb75d0e52263551005ce",
+      "kind": "DOC"
+    },
+    {
+      "path": "docs/v5-022-option-paper.md",
+      "blob_sha": "b8d951a6142752d8c569bbed47356909cece6490",
+      "kind": "DOC"
+    },
+    {
+      "path": "docs/v5-023-option-regression.md",
+      "blob_sha": "0df4e5699202b63f96f71b807ad58ea830adf97e",
+      "kind": "DOC"
+    },
+    {
+      "path": "requirements-borsapy.txt",
+      "blob_sha": "f0b3253bb8ec0314d7299d4aeab2b23c5210f888",
+      "kind": "DEPENDENCY"
+    },
+    {
+      "path": "requirements-us-research.txt",
+      "blob_sha": "92905a4c53403ac36c46da426b203a5c7cdce0a0",
+      "kind": "DEPENDENCY"
+    },
+    {
+      "path": "server/analysis/market.ts",
+      "blob_sha": "b68492c7a82965931a2c1f01d5bd1646fc3f6552",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/analysis/runtime.ts",
+      "blob_sha": "b2ea19f3cfa3c08cb1699fde4a26a254915f26df",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/backtest/backtest.test.ts",
+      "blob_sha": "a4e14470356a4fb9c28ea36b13cd5cfcc2271a33",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/backtest/engine.ts",
+      "blob_sha": "3beda0f9089544f130fa8d2b61ae52dfe9b652b7",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/backtest/history.ts",
+      "blob_sha": "29bcd00d2b9b5aa4dc9e7b27e4fb2113acc8de4a",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/backtest/intraday-pilot.ts",
+      "blob_sha": "ec34df1b28da0cf154cb6a440e25e33ea197e790",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/backtest/observations.ts",
+      "blob_sha": "599f11734718fd310edbfab80240fd4727ae19af",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/backtest/replay-bars.ts",
+      "blob_sha": "7d348a2c88dfaaae3c9174c8957b9dac86d73622",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/backtest/runtime.test.ts",
+      "blob_sha": "bf8760a5bc73e5ab8bb221dd3e2fdd728929b5f4",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/backtest/runtime.ts",
+      "blob_sha": "f20471712b05186b6123f889368fe0cc11082ba7",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/backtest/store.ts",
+      "blob_sha": "86e6b6a3f8cb6de2be80fef6aadf7e30f4806752",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/backtest/strategy-replay-python.ts",
+      "blob_sha": "b4587ad7b3760da3d890f99549c4e2087ce03327",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/backtest/strategy-replay-runtime.ts",
+      "blob_sha": "1cd632fc742d98d9ce32d004a4563f81cd9a87c7",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/backtest/strategy-replay.test.ts",
+      "blob_sha": "2d4d2a74af17b0d45ffd8c812c4edfb091ee396d",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/backtest/strategy-replay.ts",
+      "blob_sha": "68124d7d740f5b8447d01ae845548c12fff4aa94",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/backtest/strategy_replay_pybroker.py",
+      "blob_sha": "db4370cdd1def811dd8f5e169244ed3cf05ce0cf",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/backtest/test-fixtures.ts",
+      "blob_sha": "6445b05201ecb2b7fc43a97f65576d1b7a751b78",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/bist/agent.test.ts",
+      "blob_sha": "c44bc30befb6d0a5a6e93085a30f51db9f9a881b",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/bist/agent.ts",
+      "blob_sha": "a6c63e8825c4d71263f29a56ae67827b33d547b4",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/bist/borsapy.test.ts",
+      "blob_sha": "97b7f2972d0403e2c028ebd1e2db75818c164fce",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/bist/borsapy.ts",
+      "blob_sha": "d6e30b78afb6ce24f95e636504d9237d65920df6",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/bist/borsapy_reader.py",
+      "blob_sha": "1b7179ba4fac27cb06a81a2184cbf9389e139de3",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/bist/burkut-eod.test.ts",
+      "blob_sha": "72713505f29196b89138872e7f7e12f59ef2874b",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/bist/burkut-eod.ts",
+      "blob_sha": "68300ab329d96d5774f544613029ab401a0898ae",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/bist/calendar.ts",
+      "blob_sha": "19c9c0bbb59dbf4c907cb6da828d8fb5a6f6dd8b",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/bist/candles.test.ts",
+      "blob_sha": "1432265a6d28c4645fb24be3f6cfa5d3fa15b9ad",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/bist/candles.ts",
+      "blob_sha": "855dd77be58a02e1252f7aa421b50bff8128105c",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/bist/closing-integration.test.ts",
+      "blob_sha": "4fbb6e45a4e6c5a6aca81589cf437a5fd5013d66",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/bist/daily-analysis.test.ts",
+      "blob_sha": "716d6881cd9be375dc8cfcf2be79b84b69ff794d",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/bist/daily-operations.test.ts",
+      "blob_sha": "1e40b31a9c75ef2c95e32f9483005c3df7932dce",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/bist/decision-market.ts",
+      "blob_sha": "9fb174f6302f4376b656ac9e9943820b01fdf6cd",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/bist/fundamental-strategies.test.ts",
+      "blob_sha": "8226ee47f19f29df7bbaef2749f3b0fa4794a46d",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/bist/intraday-pilot.test.ts",
+      "blob_sha": "8237394fcb06b4c8ea9b86da9136d1ca9fe59005",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/bist/market-candles.test.ts",
+      "blob_sha": "bb82443450f8323e6733214d7df0f0db51c49b11",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/bist/market-candles.ts",
+      "blob_sha": "a833e2c9369170e15f981c8b2bd0aebcc9024754",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/bist/monitor-strategy.test.ts",
+      "blob_sha": "483074a916718fb212660eb804312fc15ed747c3",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/bist/monitor-universe.test.ts",
+      "blob_sha": "e3aae466d7ce31285757f9b4c363798e0fcab3ec",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/bist/monitor.test.ts",
+      "blob_sha": "8da9c3d8a953888bebd88551f76e5b4e6eaff02e",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/bist/opportunities.test.ts",
+      "blob_sha": "0567adc84ee861c5c66a8efe09fa9d85bf100d46",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/bist/opportunities.ts",
+      "blob_sha": "55146900353259cafbdd6e05f4f644b304891d2f",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/bist/portfolio-access.test.ts",
+      "blob_sha": "0bd76bb30650f60ff95998d39d25a654f98f0160",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/bist/provider.ts",
+      "blob_sha": "18b25e1483d974235422f45411644e8970fe9e42",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/bist/research.test.ts",
+      "blob_sha": "1afa7c48f983c7ece15b17062cda27ff22b3bf72",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/bist/runtime.ts",
+      "blob_sha": "e89d5a042dd4e0a51f0697a1ffbffc84826b49a8",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/bist/store.ts",
+      "blob_sha": "d38e86a221703f8cd5202ad3e7c7db9f5c36af7c",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/bist/test_borsapy_reader.py",
+      "blob_sha": "d26d70431d5aaab194ad07e23e90193954606c15",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/bulletins/analysis.ts",
+      "blob_sha": "46224e43c022733393322d76ba438d6c10fb4531",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/bulletins/bulletins.test.ts",
+      "blob_sha": "3d558aee10691e5f71333ae3e3a79cc62df12ba8",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/bulletins/config.ts",
+      "blob_sha": "d21bfd45e6e78a273d8a18b839052f14b31d8db2",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/bulletins/extract.ts",
+      "blob_sha": "656206fe37d99fd60dcd3f23ec37ceb5eeacf6f1",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/bulletins/mailbox.ts",
+      "blob_sha": "55ce6b1d3470ed906538ab392539b644f34aa7b0",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/bulletins/runtime.ts",
+      "blob_sha": "42a38ba672c4e837e7d7c386f10cb57ee602ffc4",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/connections/config.ts",
+      "blob_sha": "73991f020ed4d660c5b548b960b2cfe3d5f02b52",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/connections/connections.test.ts",
+      "blob_sha": "8f4fc8480fab05feae8204d902eac222e789dda9",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/connections/runtime.ts",
+      "blob_sha": "80c2699cf0785926b808655d1d1882602acb3a8c",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/connections/store.ts",
+      "blob_sha": "4fe882824379585fefb3d2d96b3522b2e2c773c3",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/decision/config.ts",
+      "blob_sha": "662a98f7289ec35fb94068e634dc13920ee53c56",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/decision/decision.test.ts",
+      "blob_sha": "bf37b271d7b9285352251b07569296583220d198",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/decision/evaluate.ts",
+      "blob_sha": "3cd1d01e864a8825e2c0f5790fe88c31f9ffe384",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/decision/news.ts",
+      "blob_sha": "82e9506ec28db934bf31b60f7c3612d719728360",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/decision/runtime.test.ts",
+      "blob_sha": "31d50ae0c11c9d19d931593bc00b5dec2af2eaaa",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/decision/runtime.ts",
+      "blob_sha": "09816f194149424cd12eeeeb65abad8a8395f5f2",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/decision/store.ts",
+      "blob_sha": "a88718d0f1edf6375b476c24e60ae577ddcde456",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/decision/test-fixtures.ts",
+      "blob_sha": "0ad8f5c00be43152d28c21012f6f767f4e63e7e3",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/fundamental/calculations.ts",
+      "blob_sha": "bca26c8d7a9018831e3e9eba80787ecd675f2e81",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/fundamental/combine.ts",
+      "blob_sha": "b2232040f96a7a6e553fcd451cf90924ef498613",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/fundamental/config.ts",
+      "blob_sha": "3328afe4ff184a66be62b1fa91d293c3cb5ce097",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/fundamental/fundamental.test.ts",
+      "blob_sha": "63ef0a8bd82750970c94ece72dc7e5c7dc5b0992",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/fundamental/provider.ts",
+      "blob_sha": "4c3b7554858b7dc0ec33bf723fb42750d2d4d33b",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/fundamental/reports.ts",
+      "blob_sha": "bf863b37699848fccf85cc29bd29ed44e569f0cb",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/fundamental/runtime.test.ts",
+      "blob_sha": "d48aa1131de62a3fc9cb86317b8a3fafa433fb02",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/fundamental/runtime.ts",
+      "blob_sha": "7736092d149888e1c1bdb4d24864fea01da4f568",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/fundamental/scoring.ts",
+      "blob_sha": "d642b8f757deb7597d2df367074ccb9ef0b5c0f4",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/fundamental/store.ts",
+      "blob_sha": "07b1c873aed51da864d6b1eb6247ff6ba186eb7e",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/fundamental/test-fixtures.ts",
+      "blob_sha": "e52bffe0f2c4972ca2e8db34beda9e88a4af9ea1",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/mail/disclosures.ts",
+      "blob_sha": "a8a590894f2e3cd7820f7ce02cb21d5d8d91565f",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/mail/folder.ts",
+      "blob_sha": "89c6f68fbf7a4eb0b4a605be7ed376c9509e705a",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/mail/runtime.ts",
+      "blob_sha": "fbff864ab0849250b5e2781da2d3f13fe96e6819",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/main.ts",
+      "blob_sha": "13b67efc308d5610df1b94a55911899ae30d433c",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/model-portfolio/account.ts",
+      "blob_sha": "94833d0921e20606c0f13adfea6638dc53dbce1a",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/model-portfolio/plan.ts",
+      "blob_sha": "4bd065378b40725426189cc5655e3ee1945b936c",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/model-portfolio/runtime.ts",
+      "blob_sha": "90c062b0780614dc060733a541bb342234472afa",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/monitor/borsapy.ts",
+      "blob_sha": "5c6fd6c38a5d5e581908f626dbd478f228cf9fb7",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/monitor/calendar.ts",
+      "blob_sha": "098edf59a476016fac73deb36d57f816398f4c2d",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/monitor/context.ts",
+      "blob_sha": "84f70acc4a40ae821154ebfda1b0fc61fbcc1997",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/monitor/decision-v2.ts",
+      "blob_sha": "019924224bf096e0f393fef956eb1469a2b0cf8e",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/monitor/delivery.ts",
+      "blob_sha": "20b443b168ce6429d77450b45e3c68df0d4ece59",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/monitor/evidence-outcomes.ts",
+      "blob_sha": "d0be790207200bf80441695294740b0c10a99478",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/monitor/evidence-v2.ts",
+      "blob_sha": "2931552c1c0f1a0ae8e155e3a21cb3aa6669ec41",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/monitor/execution-v2.ts",
+      "blob_sha": "e303d07b7d35cae191a67f7e89f7f84834ec0824",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/monitor/fundamental.ts",
+      "blob_sha": "4c84501ee2541a0e5e29f56473786ea9755c1336",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/monitor/ledger.ts",
+      "blob_sha": "338d548302ffb4ff78e2df31b4312df47600402d",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/monitor/memory-v2.ts",
+      "blob_sha": "cb7c55f1b84e22d7cfef8a14ce208a30f330c3f1",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/monitor/price-tick.ts",
+      "blob_sha": "4d99d2a41c2ed2963f880c4a4c2f9d45e2858441",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/monitor/runtime.ts",
+      "blob_sha": "64d28223331b2ca1ecd2106070eca64ccfd3d194",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/monitor/scoring.ts",
+      "blob_sha": "e2cca9c88ffba85872e554db5b5d7013d6f6ee13",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/monitor/screen.ts",
+      "blob_sha": "8c8662d70949caeccc3fa8db76dd54ea098d1c1f",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/monitor/signal-journal.ts",
+      "blob_sha": "3a9ab48a792fbb499c456e8d813fb347028e17b6",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/monitor/source.ts",
+      "blob_sha": "290ca0e59a6a971a71f91d27b3ebbd323dec3932",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/monitor/statistics-v2.ts",
+      "blob_sha": "c50f4a1e53b43026fd19ddd68ebae69834c86648",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/monitor/store.ts",
+      "blob_sha": "c945b5a588de37999001205f0cf472f1ee542e49",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/monitor/technical-v2.ts",
+      "blob_sha": "06542b07e55ecaad485a0b160ebd10e1f3840c53",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/monitor/telegram.ts",
+      "blob_sha": "b468a352e97d5f36b92a5035bd1a35b06e4fb2d7",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/news/news.test.ts",
+      "blob_sha": "59d63c71b4048e688423423ab8cc80cf19d54392",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/news/normalize.ts",
+      "blob_sha": "464f0f491e8290b4e7d8e3fc246595308ec5f4de",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/news/provider.ts",
+      "blob_sha": "2ff1254253e51bb71f6321e82ae9210483200e98",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/news/runtime.ts",
+      "blob_sha": "55cee87c64475447584adeeb41834ae77928112f",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/news/store.ts",
+      "blob_sha": "3aca0e52e47376133dfe363d208cf1286248533f",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/portfolio/accounting.ts",
+      "blob_sha": "b43f4d88a4de885de81aa0aaaddb1fcc3a78ac55",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/portfolio/analytics.ts",
+      "blob_sha": "29804b2259c211b6a573cdd7936fbb3fa7b79aed",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/portfolio/risk.ts",
+      "blob_sha": "a99a14ca8db590c741c4341c499f7360a253d8a3",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/portfolio/runtime.ts",
+      "blob_sha": "4818df1378f76b07222219da63b68dcab35da253",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/postgres.ts",
+      "blob_sha": "7dc00279eda8542693e8863ab992f15b1200774b",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/report/content.ts",
+      "blob_sha": "418ee76df1d696ead93aafbff0f4e51e72d2a085",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/report/evidence.ts",
+      "blob_sha": "9cb5f3a71e91a4eec4132b0f7814a8093d95e159",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/report/experiments.ts",
+      "blob_sha": "e0430abc6b59e20541f2011f3637e3c1e481242a",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/report/forecast-calibration.ts",
+      "blob_sha": "cc4aa13edd4266ede69b8b9f7aeadf77a2f75f16",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/report/model-summary.ts",
+      "blob_sha": "158da735b8a2e2adb53288cd7bf2fc2425c84338",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/report/runtime.ts",
+      "blob_sha": "58265ccc8b016b9fae0ac6c338dd0e41d99c5509",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/report/smtp.ts",
+      "blob_sha": "34cfd702c3118ae452253c962499947a6de526cc",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/report/v2-calibration.ts",
+      "blob_sha": "d9305d626ad9e6b46dd244069bf5640b07425b06",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/report/v2-model-study.ts",
+      "blob_sha": "a6f7547bf209ec64b94f0402e830394371e1cee9",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/research/audit.ts",
+      "blob_sha": "0e2b040793ce7f7742694966f9be8566d37389e1",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/research/chart.ts",
+      "blob_sha": "6ddb30303ccdf38237585d11f3a0b3f966790957",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/research/experiments.ts",
+      "blob_sha": "e2bec7d50b72f816328753df4c474ff0b85e2426",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/research/forward-horizons.ts",
+      "blob_sha": "9b6aa9c8b5d1a04feac4e43c176a5a196fac2246",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/research/http.ts",
+      "blob_sha": "34c8d66fee7c42cd2820ff87a1ac7a1ead3d65be",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/research/margin.py",
+      "blob_sha": "2eb6c35f4bd8724885a3c41e4174ae86f543a125",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/research/margin.ts",
+      "blob_sha": "c7afced307c78141fcf8d31c86f7baf3196e9b19",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/research/model.ts",
+      "blob_sha": "3713c27a007ffcf115480b7eaa857eadc0b10bf8",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/research/picture.ts",
+      "blob_sha": "264137a5016c23a56a02e34067d8b04712a747dd",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/research/postscript.ts",
+      "blob_sha": "b20d2f23e38fac5b22908001f93894b8eae5e0f2",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/research/recommendation-memory.test.ts",
+      "blob_sha": "02076d45df011f398bcf1a970909bfba588488d4",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/research/recommendation-memory.ts",
+      "blob_sha": "31bc7028e103ac830444b4cd154f1a467792fbbd",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/research/render.py",
+      "blob_sha": "ca0f9238b1d9ca5ed5cefe902f0459359c3f3333",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/research/runtime.ts",
+      "blob_sha": "d4fc8e19c348b65c2b2c267d37462cbd56333b22",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/research/storage.ts",
+      "blob_sha": "8962b1f8da6b8fb045234ad85ef9ae6dae8b514c",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/research/study.ts",
+      "blob_sha": "b9e6f67911f9bda6d76a3b14d1e76da23da73ff9",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/research/technical.ts",
+      "blob_sha": "f691452034330fd2958a93a5134115533e9def35",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/research/tracking.ts",
+      "blob_sha": "c0aa517a841f99efc8e745824d3c6bc5bed99c03",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/statistics/observations.ts",
+      "blob_sha": "f977edce8dce4e1c698abcd3ee9cc3bd27975a59",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/statistics/runtime.ts",
+      "blob_sha": "26d9e4c33066e0ff845d044e3f49b45ba90c566b",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/strategy/alpha-trend-v2.ts",
+      "blob_sha": "832a1a4bcf08c3d91902251e6181ecd90cdb82a8",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/strategy/alpha_trend_v2.py",
+      "blob_sha": "9860f543511011f4fd04324e6e1aad117a24b0e1",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/strategy/borsapy.test.ts",
+      "blob_sha": "75006c563f806d128b803fc5afcf9e56f2a1672c",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/strategy/borsapy.ts",
+      "blob_sha": "0ae3b2a6eae254e8818af7ab7782b3d5157414a4",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/strategy/data.ts",
+      "blob_sha": "9e1241eea9b19dfe6576a53f0e75a81cd84d4830",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/strategy/ema-v2.ts",
+      "blob_sha": "0cb449cb7facbd9bcea9bc829cbe10bffc44c6ef",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/strategy/ema_v2.py",
+      "blob_sha": "1e1e860a7ae6af40ef475a699ad3870f7a6113ae",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/strategy/engine.ts",
+      "blob_sha": "b2fb99ed412f7855ba1c563a52e3e2f8c41e2e66",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/strategy/indicators.ts",
+      "blob_sha": "cdaaa43be11690c06d8210ff96f3878defb460a1",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/strategy/market-structure.ts",
+      "blob_sha": "7e89effa31d59fa5439e4b6019d198d157dd2343",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/strategy/rules.ts",
+      "blob_sha": "daf3f8313f87ca9397b94cbe554818dca4336e53",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/strategy/runtime.test.ts",
+      "blob_sha": "c425673b7a38ec317b1f7bfb8f0e6bdfd4daa5b5",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/strategy/runtime.ts",
+      "blob_sha": "eff9c9da95932b127c331713752af9c3faf730fe",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/strategy/settings.ts",
+      "blob_sha": "0bae760400abc889f29a97fcbc355ae21e46b643",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/strategy/simple.ts",
+      "blob_sha": "e04f062b238c7159fdf7db6ea145d02e62afef0a",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/strategy/store.ts",
+      "blob_sha": "62a279522b51001da308f02846e456a41b180981",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/strategy/strategy.test.ts",
+      "blob_sha": "55270ed029baeff3b13845f5b82a38c22d9c18ab",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/strategy/structure.ts",
+      "blob_sha": "c8330a36fa176bb2a2d87873bad01856a4ea4da3",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/strategy/supertrend.py",
+      "blob_sha": "00b57ea9451f6a6b6a336a856ad1fd959b5d9b1e",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/strategy/supertrend.ts",
+      "blob_sha": "da8335d7cc68a504c7dc415cf0f7a078e20bf8d0",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/strategy/technical_ohlcv.py",
+      "blob_sha": "c486a17dc3d0036645173a28cedc1d04e2ef924c",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/strategy/test_alpha_trend_v2.py",
+      "blob_sha": "c8a98319c324276077556ce72a1f4a63fd5f50f8",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/strategy/test_ema_v2.py",
+      "blob_sha": "099bc0c21231020f0a06017513f0aa275a4d92fc",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/ui-request.ts",
+      "blob_sha": "9c3e8c93675be8ac2d12efa67fb5b75294470be5",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/alpaca.ts",
+      "blob_sha": "df65f626caaa0c5e982a1666e4b6c6201e5dcb4a",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/closing-report.ts",
+      "blob_sha": "915f8d1e1034ef7c96dbd01f75154a2fcea4c1bf",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/decision-v2.test.ts",
+      "blob_sha": "15be910c02071112a87b99828d88fa9a12fe6c14",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/us/decision-v2.ts",
+      "blob_sha": "39d01fbc0ce181cc4fd0966f61fc18d6f481ea7c",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/disclosures.test.ts",
+      "blob_sha": "89749a023f2ab3d433c05be3418e6d86fa98724f",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/us/disclosures.ts",
+      "blob_sha": "4445c572406c1bbe20c5891f67b614295a2ddc8d",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/forward-models.test.ts",
+      "blob_sha": "871d02611faa65619dedf2280e58561f356509de",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/us/forward-models.ts",
+      "blob_sha": "6b95613e87a61f0284cffd8495e34450a3a6d123",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/forward.test.ts",
+      "blob_sha": "3d4d4646754812df94ce9cb815d856413c980268",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/us/forward.ts",
+      "blob_sha": "4932868b14a8d379d00cc578ae1d1842a7e49ec9",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/fundamental-filter.ts",
+      "blob_sha": "2344756c16764e0d0450f66aec083fe08c76fdb1",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/fundamental-research.ts",
+      "blob_sha": "56123767e015a1ba57da8a8b17ed4e5ce6eff8da",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/fundamental_research.py",
+      "blob_sha": "3e97c0e731e001ab1e91451851af8b4a19a875fb",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/market-pulse.test.ts",
+      "blob_sha": "0d288bd89c71ef1d242c9086092a603dd54e28e3",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/us/market-pulse.ts",
+      "blob_sha": "b6b7a999afc956e9a3330420f7e5413e802dc3c4",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/model-portfolio.ts",
+      "blob_sha": "a52e8dd7787a73fc6b77ee0822a99b0ab0bb266d",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/option-access.ts",
+      "blob_sha": "b3430afea4ac959560674e040cabe6d20567b757",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/option-backtest.test.ts",
+      "blob_sha": "85c09eadced9b5a0ab1677b56f44e257e48cc557",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/us/option-backtest.ts",
+      "blob_sha": "21480a7bcf3a9a7f08306e182372904596787daa",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/option-chain.test.ts",
+      "blob_sha": "a687158d1738bb97610d85406252ce3443dada3f",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/us/option-chain.ts",
+      "blob_sha": "9f0d05d09e456f30ea72dcef322756ccfb874da1",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/option-closing-report.test.ts",
+      "blob_sha": "90aa10658564f94051f378ec686c8701a3f0c967",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/us/option-closing-report.ts",
+      "blob_sha": "f96cd88428b81b5a747f7bd41d9bef163af3aa98",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/option-dashboard.test.ts",
+      "blob_sha": "f46cc28f96973602bc954ed87b154e9d13b386db",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/us/option-events.test.ts",
+      "blob_sha": "86e2b14d91844f0245bec11c4dd132c6399dbbf3",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/us/option-events.ts",
+      "blob_sha": "e16d3e240386f4a67eeb21ba38450eb56d434178",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/option-exit.test.ts",
+      "blob_sha": "fa0ff8b06a0d1d2cfb7b8df1fc949ca869779a42",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/us/option-exit.ts",
+      "blob_sha": "b4e00b44f228a49da176c4997072b3064ea1d2da",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/option-greeks.test.ts",
+      "blob_sha": "27fed1352e849044fcaff156b3dd316bf4fdead2",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/us/option-greeks.ts",
+      "blob_sha": "3c088cc1a8f616e365bc1a757f3a0b758db1c779",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/option-learning.test.ts",
+      "blob_sha": "709734dd247946032366e7903bacf8e8c2239eee",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/us/option-learning.ts",
+      "blob_sha": "9cdfd05c11d8fd4160f0ae4335f3f52988bff9d2",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/option-liquidity.test.ts",
+      "blob_sha": "7dcb67389bd1788cefb96662b9255e0b6695d88b",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/us/option-liquidity.ts",
+      "blob_sha": "0c84a63f136b08eafa2955afaa754e79857364f7",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/option-market.test.ts",
+      "blob_sha": "ad32ad619e51be2bc670d4fc5204f0a39512b8d6",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/us/option-market.ts",
+      "blob_sha": "7dc48911726b918365d29f3c2d162f0a480e1b7b",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/option-monitor.test.ts",
+      "blob_sha": "004c51ebab21d43600f87eb5f0d25071d05740f8",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/us/option-monitor.ts",
+      "blob_sha": "87c99182e7b3f9c8ba97d075a716600525b65f4f",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/option-notices.test.ts",
+      "blob_sha": "b8435dae1cbd99c5802035bc6bc00ee39ea3c5e5",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/us/option-notices.ts",
+      "blob_sha": "a52bfc74c800c6e49a77ea0bb504520aefddc38a",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/option-paper.test.ts",
+      "blob_sha": "55032c0092f60046f6976b8ea4dc6d2faed3135d",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/us/option-paper.ts",
+      "blob_sha": "89b992b0716bdda60027a0199d19b56dda4e6df7",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/option-portfolio.test.ts",
+      "blob_sha": "ba2ab33cb406e8f0e330e3947a8aa21a07f53daa",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/us/option-portfolio.ts",
+      "blob_sha": "33e7bb10685c073ee7ea564c644db107602f1507",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/option-reference-cache.test.ts",
+      "blob_sha": "93ed9160d523663445da0908af849d3737a741e6",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/us/option-reference-cache.ts",
+      "blob_sha": "b6734221a1a4d01e5fc9a5b111190c472d86c5de",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/option-risk.test.ts",
+      "blob_sha": "7c1ace4e7cb8d0dc2e7c32065a2a51f79f971db6",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/us/option-risk.ts",
+      "blob_sha": "c6fb8fc33a6e3c89f57e61795aa848a0fb5d9b1f",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/option-scan.test.ts",
+      "blob_sha": "2b0b19b4b76b924ae9bad7ace38d361a3bc08237",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/us/option-scan.ts",
+      "blob_sha": "66d2e00e788c7fec814b77fe81d753e978b9940f",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/option-score.test.ts",
+      "blob_sha": "bf2ca3c391833d0a137ab5c12b2b71023ae383f5",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/us/option-score.ts",
+      "blob_sha": "d16886fdab84a6ca16951490d74c7bdfe2d2478d",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/option-setups.test.ts",
+      "blob_sha": "55655f4bcdd056c899bb4917e160deb172f512b7",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/us/option-setups.ts",
+      "blob_sha": "98ebf009d4554c27addf71278f278b69ca28dabb",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/option-test-fixtures.ts",
+      "blob_sha": "090b16bcef6fa9d7d876c8a64ebfecd6c25a8ec4",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/us/option-universe.test.ts",
+      "blob_sha": "b908a0ed03e6418ff3d16bda2e2c26de78214c2e",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/us/option-universe.ts",
+      "blob_sha": "769ea9b322b719152798fe21a7620fdc8b0f25eb",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/option-update-safety.test.ts",
+      "blob_sha": "09ff97c73459890dd3522f694b32d4bb1a544141",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/us/option-update-safety.ts",
+      "blob_sha": "9bc2015084fba4966864247a5f568895cb89e262",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/option-volatility.test.ts",
+      "blob_sha": "a5c562a4d8b810b6e0c4129fe8617d2a1f185248",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/us/option-volatility.ts",
+      "blob_sha": "7b5082ab7d574c99d57ccbe0127ccce2f59a6382",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/options-ledger.ts",
+      "blob_sha": "c28986f97c1784ceb479e97df5acfee3839a7012",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/options-strategy.test.ts",
+      "blob_sha": "cdd9af5e0ecb8c37e4468e580d6ed5f351d9ba79",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/us/options-strategy.ts",
+      "blob_sha": "5708d59583632dcf7b1debfa1986298af2db1be8",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/overview-metrics.test.ts",
+      "blob_sha": "6f7cda95a1a292baad241720cbac63eb5ab4eb11",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/us/overview-metrics.ts",
+      "blob_sha": "44e8d9911ebd47dfdb047d8ee09e9bceba8f128c",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/paper-orders.test.ts",
+      "blob_sha": "5efd42e8fb7c650c888a657a91e28ad8dfb7352c",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/us/paper-orders.ts",
+      "blob_sha": "208decc1f70a8d696aa8d3b78495ed9743a2f1b4",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/paper-risk.ts",
+      "blob_sha": "f1f700f0e86eac6c5e72ef399c6078003e578a8d",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/range-archive.ts",
+      "blob_sha": "1933d5d2593aa90affbde204f12a4a7f2a2a314a",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/resource-scheduler.test.ts",
+      "blob_sha": "3de6708aa1617873d66ac419ac5a41b2f52f4444",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/us/resource-scheduler.ts",
+      "blob_sha": "6af01170ef2e57e9c3b59b97e854d6033d9d6d86",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/runtime.ts",
+      "blob_sha": "82aad5b0d85f464d6eaf5c4185b9f8b2126ad534",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/sec.ts",
+      "blob_sha": "7f950752dd495346dfc3720685803962683db8eb",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/strategy-adapter.ts",
+      "blob_sha": "24a7660b88f0cc16275aeed9a0eadc94aa79a88a",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/technical.ts",
+      "blob_sha": "c9aa9e333fb3d136a97acdcd4c26e01bccc3d98c",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/telegram.test.ts",
+      "blob_sha": "735c0d84a910b6b6f55e29db477da3e075085949",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/us/telegram.ts",
+      "blob_sha": "e01602e4e04e9e1b56c9cc4103b486f4248794e2",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/universe-ranking.test.ts",
+      "blob_sha": "1b8bb848280d79b93c101beea1403619faaf3e02",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/us/universe-ranking.ts",
+      "blob_sha": "77c8f7b3faf265dec61c9c3d1b74b70032964dd2",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/us/us-market.test.ts",
+      "blob_sha": "5062c62f80e786d9e84ebff78e5d2d13e63e3c32",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/us/vix.test.ts",
+      "blob_sha": "246f8bb8c399b5277ba48cda5ed0dccffcd18027",
+      "kind": "TEST"
+    },
+    {
+      "path": "server/us/vix.ts",
+      "blob_sha": "f15d2de1254a543693c54ad367b4b0dbb91a0a1c",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "server/watchdog.ts",
+      "blob_sha": "13419b1f07c483ea9fb8c16b48880ba81dce617b",
+      "kind": "SOURCE"
+    },
+    {
+      "path": "shared/backtest.ts",
+      "blob_sha": "6beb3a9e5159f273ddd5324fb1462bcdb4530d2f",
+      "kind": "CONTRACT"
+    },
+    {
+      "path": "shared/bist.ts",
+      "blob_sha": "e3e7889e25fb6bbac37b7b6f99a253c6b30b237d",
+      "kind": "CONTRACT"
+    },
+    {
+      "path": "shared/bist100.ts",
+      "blob_sha": "ec06358b62970ba7903acb590026a88128c41069",
+      "kind": "CONTRACT"
+    },
+    {
+      "path": "shared/borsapy.ts",
+      "blob_sha": "4d36acaafaf462cd4439815c61577f88e40bf77b",
+      "kind": "CONTRACT"
+    },
+    {
+      "path": "shared/bulletins.ts",
+      "blob_sha": "48a7334dfe6e753263f5b54d8b4a0f2d83c6a0eb",
+      "kind": "CONTRACT"
+    },
+    {
+      "path": "shared/closing-report.ts",
+      "blob_sha": "3e54e24198624cb6ed36f711e6430e60434c25bf",
+      "kind": "CONTRACT"
+    },
+    {
+      "path": "shared/connections.ts",
+      "blob_sha": "5a9f5543af5c6a31673b12b5231ec64373c015e3",
+      "kind": "CONTRACT"
+    },
+    {
+      "path": "shared/daily-analysis.ts",
+      "blob_sha": "338ba93ac34bb0c98709106a20e95ff58d9bb06e",
+      "kind": "CONTRACT"
+    },
+    {
+      "path": "shared/decision.ts",
+      "blob_sha": "6a42e7b30752875a5e5a0e8a38bcc0b5ebcbcf09",
+      "kind": "CONTRACT"
+    },
+    {
+      "path": "shared/disclosure.ts",
+      "blob_sha": "69f6b7a66b7cfcf6d64c7fda17ccda1a53e28af8",
+      "kind": "CONTRACT"
+    },
+    {
+      "path": "shared/eod-prices.ts",
+      "blob_sha": "a63af014b65370a52cd8d496dc9cbf82c1ddc894",
+      "kind": "CONTRACT"
+    },
+    {
+      "path": "shared/fundamental-strategies.ts",
+      "blob_sha": "72c8ff9963cdc307da3ad1436592c1eaed07356c",
+      "kind": "CONTRACT"
+    },
+    {
+      "path": "shared/fundamental.ts",
+      "blob_sha": "47f78b20dcbeeaad928344161a276c19074eec23",
+      "kind": "CONTRACT"
+    },
+    {
+      "path": "shared/intraday-pilot.ts",
+      "blob_sha": "da7b2b2fcbc37123fd75b96d2ab5519eca372cf3",
+      "kind": "CONTRACT"
+    },
+    {
+      "path": "shared/market-candles.ts",
+      "blob_sha": "56808dc1456887d21c02107ef4b475f101696bb7",
+      "kind": "CONTRACT"
+    },
+    {
+      "path": "shared/model-portfolio.ts",
+      "blob_sha": "496b804d1d20fc158066d0478f7e7582e0944d51",
+      "kind": "CONTRACT"
+    },
+    {
+      "path": "shared/models.ts",
+      "blob_sha": "94a510b0d9fee072e27c5ee5172eb1e91e9a7653",
+      "kind": "CONTRACT"
+    },
+    {
+      "path": "shared/monitor.ts",
+      "blob_sha": "214dd8e063149ab6bf856a677b2158ffcc8d7569",
+      "kind": "CONTRACT"
+    },
+    {
+      "path": "shared/news.ts",
+      "blob_sha": "3e1c8264f73e867357ab392979058c8f739c2868",
+      "kind": "CONTRACT"
+    },
+    {
+      "path": "shared/opportunities.ts",
+      "blob_sha": "3d28bdae31cc629a96be6c839678fea47307da1d",
+      "kind": "CONTRACT"
+    },
+    {
+      "path": "shared/option-dashboard.ts",
+      "blob_sha": "6e8c5ee366b5ecbcc4956b469de8aacc1b515299",
+      "kind": "CONTRACT"
+    },
+    {
+      "path": "shared/portfolio.ts",
+      "blob_sha": "c5b82803f52696f22e7c6a0d5da39921a873628f",
+      "kind": "CONTRACT"
+    },
+    {
+      "path": "shared/recommendation-memory.ts",
+      "blob_sha": "eec18e88ec195d9d9304d3957861e9e89586b197",
+      "kind": "CONTRACT"
+    },
+    {
+      "path": "shared/research.ts",
+      "blob_sha": "91da4093227dfc09b8b3c2a8a919a4ff7df566d5",
+      "kind": "CONTRACT"
+    },
+    {
+      "path": "shared/signal-journal.ts",
+      "blob_sha": "06c8e59f2f92bf753a72077534e61adb55984408",
+      "kind": "CONTRACT"
+    },
+    {
+      "path": "shared/strategy-replay.ts",
+      "blob_sha": "5ed9d72ec0a03a7097f5b9449a3c71224819c206",
+      "kind": "CONTRACT"
+    },
+    {
+      "path": "shared/strategy.ts",
+      "blob_sha": "feb0a6b1ca417d975b40fad10188aea0ade18779",
+      "kind": "CONTRACT"
+    },
+    {
+      "path": "shared/us-market.ts",
+      "blob_sha": "b6df1468cef41fc7e9baca1f314233aa19444baf",
+      "kind": "CONTRACT"
+    }
+  ]
+}

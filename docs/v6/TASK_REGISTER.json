@@ -99,7 +99,7 @@
       "id": "V6-AUD-001",
       "phase_id": "V6-AUD",
       "title": "Main, CI ve runtime referansı",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 20,
       "evidence": [
         "docs/v6/AUD-001-BASELINE.md",
@@ -109,24 +109,32 @@
         "Initial AUD-001 CI success: job 148299126691, 318/324 pass, 6 skipped, 0 fail; additional repo documentation requires own CI.",
         "docs/v6/REPO-REVIEW-R56.md",
         "docs/v6/REPO_REVIEW_PROTOCOL.md",
-        "V6-XPH-0002"
+        "V6-XPH-0002",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48307591526",
+        "Job 148315960701: required governance/npm test/build steps success; 324 total, 318 pass, 0 fail, 6 skipped; DPAPI connections 3/3. Repo review handoff dry-run PASS."
       ],
       "acceptance": "Main ve branch zinciri, CI run/job/adım/log referansları sabit; gerçek host SHA ve runtime şeması UNKNOWN, UI bildirimi bağımsız kanıttan ayrı. Yeni tek CI başarı ve kabul kanıtı zorunlu. R56 mevcut CI kullanımı ve değerlendirme kaydı; yeni repo onay/devir protokolü, ek CI kabulü.",
-      "commit_sha": null,
-      "ci_run_id": null,
+      "commit_sha": "660ca95bf68ee4aebedf68dcac9a545cb26aac5a",
+      "ci_run_id": 48307591526,
       "resource_status": "NOT_APPLICABLE"
     },
     {
       "id": "V6-AUD-002",
       "phase_id": "V6-AUD",
       "title": "Motor, ajan, strateji ve risk envanteri",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 20,
-      "evidence": [],
-      "acceptance": null,
+      "evidence": [
+        "docs/v6/AUD-002-ENGINE-INVENTORY.md",
+        "docs/v6/AUD-002-SOURCE-INDEX.json",
+        "https://github.com/wolcady/Memobot-Hisse/tree/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us",
+        "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/shared/strategy.ts",
+        "V6-XPH-0003"
+      ],
+      "acceptance": "BIST/US/OPT source file, agent, API/DB anchors, strategy IDs and parameter/formula references, risk vetoes and default/SHADOW/virtual/PAPER distinctions; all runtime UNKNOWN; immutable source index. Required CI successful before acceptance.",
       "commit_sha": null,
       "ci_run_id": null,
-      "resource_status": "UNKNOWN"
+      "resource_status": "NOT_APPLICABLE"
     },
     {
       "id": "V6-AUD-003",
