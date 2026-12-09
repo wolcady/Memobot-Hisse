@@ -386,3 +386,6 @@ REPO_REVIEW_PROTOCOL.md bağlayıcıdır: her fazın plan adayları ve faydalı 
 
 ## Bağlayıcı kullanıcı kararı — GPU değerlendirme (V6-ADR-0005 / V6-CHG-0002)
 Her görevde ve repo/model değerlendirmesinde CPU, GPU/CUDA ve ücretsiz bulut uygunluğu gerekçelendirilir; fayda beklenen GPU hızlandırmalı alternatifler ihmal edilmez. Ağır GPU adayları da incelenir; ölçülmüş ve onaylanmış yerel sınıf ile mevcut kaynak bütçeleri içinde kullanılır. Yeni yerel çalışma sınıfı/limit değişikliği ayrı onay; ağır cloud işin otomatik yerel fallback'i yok. CPU parite, kaynak/latency ölçümü, iki bot ortak lease, CPU fallback ve aktivasyon kapıları DONANIM.md/AGENTS.md gereğince korunur. CLD, VAL, FAC, BQT, UQT, OPR, OQT, NWS, PRB, LRN, OPS ve ilgili görevlerde raporlanır. 24 faz, 146 görev, 56 repo, 100 deney ve önceki kabul kanıtları değişmez.
+
+## Bulut backtest ve GPU koordinasyonu (V6-ADR-0006 / V6-CHG-0003)
+[CLOUD_BACKTEST_PROTOCOL.md](CLOUD_BACKTEST_PROTOCOL.md) bağlayıcı kabul açıklaması: hosted job 6 saat hard limit, 60–120 dk hedef, gerçek kapasite preflight, bounded partition/checkpoint/resume, tek-parça parite, incomplete veto. CLD-001/004/005/006/007, VAL-001/002, LRN-003/004, UIX-004, REP-002, OPS-001/002/003, REL-002 görevlerinde uygulanır. GPU ADR-0005 korunur; dinamik VRAM yalnız OPS-002 fizibilite adayı, ayrı onay. Görev sayısı, bütçeler ve izinler değişmez.

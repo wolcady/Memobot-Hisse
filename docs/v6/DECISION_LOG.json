@@ -179,6 +179,44 @@
           "ci_run_id": null
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0006",
+      "title": "Bulut backtest dayanıklılığı ve kaynak farkındalığı",
+      "status": "DONE",
+      "phase_id": "V6-GOV",
+      "owner": "V6-GOV",
+      "source_task_id": "V6-GOV-005",
+      "category": "RESOURCE",
+      "rationale": "Hosted job 6 saat ve sınırlı kaynaklar nedeniyle eksik/tekrarlı backtestlerin model kabulüne girmesini önle.",
+      "alternatives": [
+        "Tek uzun job",
+        "Ölçümlü bounded job, resume ve parite"
+      ],
+      "consequences": "V1.1 hedefi ve limitleri korunur; görev kabul açıklaması ve devir. Yeni ağır yerel sınıf, dinamik VRAM, bağımlılık, public/deploy/model yetkisi onaylanmadı; runtime uygulanmadı.",
+      "supersedes": null,
+      "approval_ref": "09.12.2026 — kullanıcı talimatı: bulut backtest sınırları ve bu konuşmadaki önemli koordinasyon bilgilerini ilgili görev ve gelecek fazların okuyacağı kayıtlara ekle. Kaynak limiti, yeni yerel ağır iş sınıfı ve canlı aktivasyon onayı verilmedi.",
+      "evidence": [
+        "docs/v6/CLOUD_BACKTEST_PROTOCOL.md",
+        "AGENTS.md",
+        "docs/v6/MASTER_PLAN.md",
+        "docs/v6/HANDOFF_PROTOCOL.md"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Kullanıcının koordinasyon kaydı talebi; teknik uygulama değil.",
+          "evidence": [
+            "docs/v6/CLOUD_BACKTEST_PROTOCOL.md",
+            "AGENTS.md",
+            "docs/v6/MASTER_PLAN.md",
+            "docs/v6/HANDOFF_PROTOCOL.md"
+          ],
+          "approval_ref": "09.12.2026 — kullanıcı talimatı: bulut backtest sınırları ve bu konuşmadaki önemli koordinasyon bilgilerini ilgili görev ve gelecek fazların okuyacağı kayıtlara ekle. Kaynak limiti, yeni yerel ağır iş sınıfı ve canlı aktivasyon onayı verilmedi.",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     }
   ]
 }

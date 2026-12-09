@@ -118,6 +118,73 @@
           "ci_run_id": null
         }
       ]
+    },
+    {
+      "id": "V6-CHG-0003",
+      "title": "Bulut süre/kapasite, resume ve parite kabul açıklaması",
+      "status": "IMPLEMENTED",
+      "phase_id": "V6-GOV",
+      "owner": "V6-GOV",
+      "source_task_id": "V6-GOV-005",
+      "category": "RESOURCE",
+      "rationale": "Uzun backtest güvenliği sonraki fazlarda unutulmasın.",
+      "affected_task_ids": [
+        "V6-CLD-001",
+        "V6-CLD-004",
+        "V6-CLD-005",
+        "V6-CLD-006",
+        "V6-CLD-007",
+        "V6-VAL-001",
+        "V6-VAL-002",
+        "V6-LRN-003",
+        "V6-LRN-004",
+        "V6-UIX-004",
+        "V6-REP-002",
+        "V6-OPS-001",
+        "V6-OPS-002",
+        "V6-OPS-003",
+        "V6-REL-002"
+      ],
+      "before": "V1.1 60–120 dk hedef ve genel manifest/checkpoint hükümleri.",
+      "after": "Runner preflight, parça manifesti, resume, parite/incomplete gate, GPU ve görev bazlı kabul.",
+      "impact": "Dokümantasyon/sicil/devir üreticisi; görev sayıları, SEC statüsü, limitler ve canlı sistem değişmez.",
+      "acceptance": "Tek CI; kayıt ve handoff doğrulaması. Gerçek workflow/GPU/backtest kanıtı ilgili görevlerde.",
+      "decision_id": "V6-ADR-0006",
+      "approval_ref": "09.12.2026 — kullanıcı talimatı: bulut backtest sınırları ve bu konuşmadaki önemli koordinasyon bilgilerini ilgili görev ve gelecek fazların okuyacağı kayıtlara ekle. Kaynak limiti, yeni yerel ağır iş sınıfı ve canlı aktivasyon onayı verilmedi.",
+      "evidence": [
+        "docs/v6/CLOUD_BACKTEST_PROTOCOL.md",
+        "AGENTS.md",
+        "docs/v6/MASTER_PLAN.md",
+        "docs/v6/HANDOFF_PROTOCOL.md"
+      ],
+      "history": [
+        {
+          "status": "APPROVED",
+          "reason": "Kullanıcı kalıcı koordinasyon kaydını istedi.",
+          "evidence": [
+            "docs/v6/CLOUD_BACKTEST_PROTOCOL.md",
+            "AGENTS.md",
+            "docs/v6/MASTER_PLAN.md",
+            "docs/v6/HANDOFF_PROTOCOL.md"
+          ],
+          "approval_ref": "09.12.2026 — kullanıcı talimatı: bulut backtest sınırları ve bu konuşmadaki önemli koordinasyon bilgilerini ilgili görev ve gelecek fazların okuyacağı kayıtlara ekle. Kaynak limiti, yeni yerel ağır iş sınıfı ve canlı aktivasyon onayı verilmedi.",
+          "commit_sha": null,
+          "ci_run_id": null
+        },
+        {
+          "status": "IMPLEMENTED",
+          "reason": "Plan açıklaması ve devir kaydı; CI bekleniyor.",
+          "evidence": [
+            "docs/v6/CLOUD_BACKTEST_PROTOCOL.md",
+            "AGENTS.md",
+            "docs/v6/MASTER_PLAN.md",
+            "docs/v6/HANDOFF_PROTOCOL.md"
+          ],
+          "approval_ref": "09.12.2026 — kullanıcı talimatı: bulut backtest sınırları ve bu konuşmadaki önemli koordinasyon bilgilerini ilgili görev ve gelecek fazların okuyacağı kayıtlara ekle. Kaynak limiti, yeni yerel ağır iş sınıfı ve canlı aktivasyon onayı verilmedi.",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     }
   ]
 }

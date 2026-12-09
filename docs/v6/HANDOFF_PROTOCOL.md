@@ -14,3 +14,6 @@ REPO_REVIEW_PROTOCOL.md ve REPO_REGISTER.json her fazın zorunlu okuma listesind
 
 ## GPU kararının devri (V6-ADR-0005)
 Her sonraki faz başlangıç ve handoff promptu AGENTS.md/DONANIM.md GPU değerlendirme kuralını taşır: CPU/GPU/ücretsiz bulut uygunluğunu karşılaştır, ölçülebilir fayda varsa GPU adayını ihmal etme; GPU parite, VRAM/CPU/RAM, süre ve canlı gecikme kanıtı, ortak lease, mevcut bütçeler ve CPU fallback korunur. GPU ağır adayları değerlendir; çalışma sınıfı değişikliği ayrı onay, ölçüm UNKNOWN ise aktivasyon yok. GPU uygunluğu YES/NO/UNKNOWN, gerekçe, kanıt ve kaynak tercihi her görev raporunda yer alır.
+
+## Bulut backtest devri (V6-ADR-0006)
+CLOUD_BACKTEST_PROTOCOL.md ve ilgili XPH'ler her faz promptunda zorunlu okuma. CLD/VAL/LRN/OPS/UIX/REP/REL kabulünde süre/kapasite preflight, checkpoint/resume, parite, incomplete veto, gerçek kaynak kanıtı ve açık onay adayları devredilir. Dinamik VRAM/ağır yerel sınıf ayrı onay; mevcut sınırlar korunur.

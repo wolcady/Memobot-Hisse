@@ -605,6 +605,206 @@
           "deferred_to_task_id": null
         }
       ]
+    },
+    {
+      "id": "V6-XPH-0015",
+      "title": "Kesintide checkpoint ve tam parça bütünlüğü",
+      "status": "OPEN",
+      "source_task_id": "V6-GOV-005",
+      "target_task_id": "V6-CLD-004",
+      "relation": "BLOCKS",
+      "severity": "HIGH",
+      "blocking": true,
+      "owner": "V6-CLD",
+      "acceptance": "Manifest, atomik checksum, idempotent resume, eksik/çift/uyumsuz partition reddi.",
+      "evidence": [
+        "docs/v6/CLOUD_BACKTEST_PROTOCOL.md",
+        "V6-ADR-0006",
+        "V6-CHG-0003"
+      ],
+      "finding_type": "CHECKPOINT_RESUME",
+      "target_phase_id": "V6-CLD",
+      "verification": "PENDING_VERIFICATION",
+      "temporary_mitigation": "Plan kaydı; çalışma kodu/aktivasyon yok. Mevcut limitler ve güvenlik korunur.",
+      "retest_plan": "Kesinti, expired/corrupt checkpoint, retry, CLD-006 artifact.",
+      "due_phase_id": "V6-CLD",
+      "related_id": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Koordinasyon gereksinimi; gerçek uygulama/test bekliyor.",
+          "evidence": [
+            "docs/v6/CLOUD_BACKTEST_PROTOCOL.md",
+            "V6-ADR-0006"
+          ],
+          "commit_sha": null,
+          "ci_run_id": null,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        }
+      ]
+    },
+    {
+      "id": "V6-XPH-0016",
+      "title": "Hosted runner kapasitesi ve süre bütçesi",
+      "status": "OPEN",
+      "source_task_id": "V6-GOV-005",
+      "target_task_id": "V6-CLD-005",
+      "relation": "BLOCKS",
+      "severity": "HIGH",
+      "blocking": true,
+      "owner": "V6-CLD",
+      "acceptance": "Gerçek CPU/RAM/disk preflight, 60–120 dk hedef/6 saat hard limit, soft deadline/upload rezervi.",
+      "evidence": [
+        "docs/v6/CLOUD_BACKTEST_PROTOCOL.md",
+        "V6-ADR-0006",
+        "V6-CHG-0003"
+      ],
+      "finding_type": "CLOUD_RESOURCE",
+      "target_phase_id": "V6-CLD",
+      "verification": "PENDING_VERIFICATION",
+      "temporary_mitigation": "Plan kaydı; çalışma kodu/aktivasyon yok. Mevcut limitler ve güvenlik korunur.",
+      "retest_plan": "Benchmark, timeout/OOM/disk guard, lease, CLD-007 kota.",
+      "due_phase_id": "V6-CLD",
+      "related_id": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Koordinasyon gereksinimi; gerçek uygulama/test bekliyor.",
+          "evidence": [
+            "docs/v6/CLOUD_BACKTEST_PROTOCOL.md",
+            "V6-ADR-0006"
+          ],
+          "commit_sha": null,
+          "ci_run_id": null,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        }
+      ]
+    },
+    {
+      "id": "V6-XPH-0017",
+      "title": "Parçalı ve tek-parça backtest eşdeğerliği",
+      "status": "OPEN",
+      "source_task_id": "V6-GOV-005",
+      "target_task_id": "V6-VAL-001",
+      "relation": "BLOCKS",
+      "severity": "HIGH",
+      "blocking": true,
+      "owner": "V6-VAL",
+      "acceptance": "Resume CPU referansı karar/dolum/sermaye/pozisyon/equity ve metrik paritesi; incomplete veto.",
+      "evidence": [
+        "docs/v6/CLOUD_BACKTEST_PROTOCOL.md",
+        "V6-ADR-0006",
+        "V6-CHG-0003"
+      ],
+      "finding_type": "BACKTEST_PARITY",
+      "target_phase_id": "V6-VAL",
+      "verification": "PENDING_VERIFICATION",
+      "temporary_mitigation": "Plan kaydı; çalışma kodu/aktivasyon yok. Mevcut limitler ve güvenlik korunur.",
+      "retest_plan": "Tek-parça vs parçalı, duplicate/missing/corrupt, warmup ve VAL-002 PIT/OOS.",
+      "due_phase_id": "V6-VAL",
+      "related_id": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Koordinasyon gereksinimi; gerçek uygulama/test bekliyor.",
+          "evidence": [
+            "docs/v6/CLOUD_BACKTEST_PROTOCOL.md",
+            "V6-ADR-0006"
+          ],
+          "commit_sha": null,
+          "ci_run_id": null,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        }
+      ]
+    },
+    {
+      "id": "V6-XPH-0018",
+      "title": "GPU kaynak paylaşımı ve ağır yerel sınıf değerlendirmesi",
+      "status": "OPEN",
+      "source_task_id": "V6-GOV-005",
+      "target_task_id": "V6-OPS-002",
+      "relation": "AFFECTS",
+      "severity": "MEDIUM",
+      "blocking": false,
+      "owner": "V6-OPS",
+      "acceptance": "Mevcut limitlerde lease/VRAM guard, CPU fallback, benchmark; dinamik paylaşım fizibilitesi ayrı onay.",
+      "evidence": [
+        "docs/v6/CLOUD_BACKTEST_PROTOCOL.md",
+        "V6-ADR-0006",
+        "V6-CHG-0003"
+      ],
+      "finding_type": "GPU_RESOURCE",
+      "target_phase_id": "V6-OPS",
+      "verification": "PENDING_VERIFICATION",
+      "temporary_mitigation": "Plan kaydı; çalışma kodu/aktivasyon yok. Mevcut limitler ve güvenlik korunur.",
+      "retest_plan": "OPS-001 gerçek ölçüm, GPU baskısı/iptal/fallback, canlı latency; dinamik yalnız onaylıysa.",
+      "due_phase_id": "V6-OPS",
+      "related_id": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Koordinasyon gereksinimi; gerçek uygulama/test bekliyor.",
+          "evidence": [
+            "docs/v6/CLOUD_BACKTEST_PROTOCOL.md",
+            "V6-ADR-0006"
+          ],
+          "commit_sha": null,
+          "ci_run_id": null,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        }
+      ]
+    },
+    {
+      "id": "V6-XPH-0019",
+      "title": "Parçalı bulut sonuçlarının UI ve rapor görünümü",
+      "status": "OPEN",
+      "source_task_id": "V6-GOV-005",
+      "target_task_id": "V6-UIX-004",
+      "relation": "AFFECTS",
+      "severity": "MEDIUM",
+      "blocking": false,
+      "owner": "V6-UIX",
+      "acceptance": "Gerçek progress, checkpoint, profil, retry, incomplete/failed; nihai başarı yalnız tam sonuç.",
+      "evidence": [
+        "docs/v6/CLOUD_BACKTEST_PROTOCOL.md",
+        "V6-ADR-0006",
+        "V6-CHG-0003"
+      ],
+      "finding_type": "CLOUD_OBSERVABILITY",
+      "target_phase_id": "V6-UIX",
+      "verification": "PENDING_VERIFICATION",
+      "temporary_mitigation": "Plan kaydı; çalışma kodu/aktivasyon yok. Mevcut limitler ve güvenlik korunur.",
+      "retest_plan": "UIX-004/REP-002 sentetik incomplete, timeout, failed, retry, complete.",
+      "due_phase_id": "V6-UIX",
+      "related_id": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Koordinasyon gereksinimi; gerçek uygulama/test bekliyor.",
+          "evidence": [
+            "docs/v6/CLOUD_BACKTEST_PROTOCOL.md",
+            "V6-ADR-0006"
+          ],
+          "commit_sha": null,
+          "ci_run_id": null,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        }
+      ]
     }
   ]
 }

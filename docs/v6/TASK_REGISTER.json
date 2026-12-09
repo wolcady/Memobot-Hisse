@@ -529,7 +529,7 @@
       "status": "PLANNED",
       "plan_page": 25,
       "evidence": [],
-      "acceptance": null,
+      "acceptance": "Üç motor artımlı bounded workflow, CI önceliği. Ayrıntı: docs/v6/CLOUD_BACKTEST_PROTOCOL.md; gerçek test kanıtı görevde eklenir.",
       "commit_sha": null,
       "ci_run_id": null,
       "resource_status": "UNKNOWN"
@@ -565,7 +565,7 @@
       "status": "PLANNED",
       "plan_page": 25,
       "evidence": [],
-      "acceptance": null,
+      "acceptance": "Versioned partition/checkpoint manifest, idempotent resume, eksik/çift/hash uyumsuz parça reddi. Ayrıntı: docs/v6/CLOUD_BACKTEST_PROTOCOL.md; gerçek test kanıtı görevde eklenir.",
       "commit_sha": null,
       "ci_run_id": null,
       "resource_status": "UNKNOWN"
@@ -577,7 +577,7 @@
       "status": "PLANNED",
       "plan_page": 25,
       "evidence": [],
-      "acceptance": null,
+      "acceptance": "Runner kapasite/throughput preflight, 60–120 dk hedef, soft deadline/upload rezervi; CPU/GPU/cloud ve mevcut bütçeler. Ayrıntı: docs/v6/CLOUD_BACKTEST_PROTOCOL.md; gerçek test kanıtı görevde eklenir.",
       "commit_sha": null,
       "ci_run_id": null,
       "resource_status": "UNKNOWN"
@@ -589,7 +589,7 @@
       "status": "PLANNED",
       "plan_page": 25,
       "evidence": [],
-      "acceptance": null,
+      "acceptance": "Kalıcı izinli atomik checksum checkpoint/artifact; tüm parçalar geçerli ise publish. Ayrıntı: docs/v6/CLOUD_BACKTEST_PROTOCOL.md; gerçek test kanıtı görevde eklenir.",
       "commit_sha": null,
       "ci_run_id": null,
       "resource_status": "UNKNOWN"
@@ -601,7 +601,7 @@
       "status": "PLANNED",
       "plan_page": 25,
       "evidence": [],
-      "acceptance": null,
+      "acceptance": "6 saat hard limit, ücretsiz kota/retention, güvenli erteleme; ücretli/otomatik ağır yerel fallback yok. Ayrıntı: docs/v6/CLOUD_BACKTEST_PROTOCOL.md; gerçek test kanıtı görevde eklenir.",
       "commit_sha": null,
       "ci_run_id": null,
       "resource_status": "UNKNOWN"
@@ -613,7 +613,7 @@
       "status": "PLANNED",
       "plan_page": 26,
       "evidence": [],
-      "acceptance": null,
+      "acceptance": "Tek-parça vs bölünmüş+resume aynı veri/seed/maliyet; karar/dolum/sermaye/equity/risk paritesi ve kesinti testi. Ayrıntı: docs/v6/CLOUD_BACKTEST_PROTOCOL.md; gerçek test kanıtı görevde eklenir.",
       "commit_sha": null,
       "ci_run_id": null,
       "resource_status": "UNKNOWN"
@@ -625,7 +625,7 @@
       "status": "PLANNED",
       "plan_page": 26,
       "evidence": [],
-      "acceptance": null,
+      "acceptance": "Partition/fold state, warmup/PIT/OOS ve birleşik metrik kontrolü. Ayrıntı: docs/v6/CLOUD_BACKTEST_PROTOCOL.md; gerçek test kanıtı görevde eklenir.",
       "commit_sha": null,
       "ci_run_id": null,
       "resource_status": "UNKNOWN"
@@ -1429,7 +1429,7 @@
       "status": "PLANNED",
       "plan_page": 37,
       "evidence": [],
-      "acceptance": null,
+      "acceptance": "Bounded Optuna, izinli kalıcı study/checkpoint, trial ID ve resume; GPU onay kapısı. Ayrıntı: docs/v6/CLOUD_BACKTEST_PROTOCOL.md; gerçek test kanıtı görevde eklenir.",
       "commit_sha": null,
       "ci_run_id": null,
       "resource_status": "UNKNOWN"
@@ -1441,7 +1441,7 @@
       "status": "PLANNED",
       "plan_page": 37,
       "evidence": [],
-      "acceptance": null,
+      "acceptance": "Incomplete deney/model champion kıyasına girmez. Ayrıntı: docs/v6/CLOUD_BACKTEST_PROTOCOL.md; gerçek test kanıtı görevde eklenir.",
       "commit_sha": null,
       "ci_run_id": null,
       "resource_status": "UNKNOWN"
@@ -1585,7 +1585,7 @@
       "status": "PLANNED",
       "plan_page": 39,
       "evidence": [],
-      "acceptance": null,
+      "acceptance": "Gerçek parça/checkpoint/runner/timeout/retry/incomplete; tahminler etiketli. Ayrıntı: docs/v6/CLOUD_BACKTEST_PROTOCOL.md; gerçek test kanıtı görevde eklenir.",
       "commit_sha": null,
       "ci_run_id": null,
       "resource_status": "UNKNOWN"
@@ -1645,7 +1645,7 @@
       "status": "PLANNED",
       "plan_page": 40,
       "evidence": [],
-      "acceptance": null,
+      "acceptance": "Parçalar, incomplete/failed, kapasite ve kaynak gerekçesi raporu. Ayrıntı: docs/v6/CLOUD_BACKTEST_PROTOCOL.md; gerçek test kanıtı görevde eklenir.",
       "commit_sha": null,
       "ci_run_id": null,
       "resource_status": "UNKNOWN"
@@ -1705,7 +1705,7 @@
       "status": "PLANNED",
       "plan_page": 41,
       "evidence": [],
-      "acceptance": null,
+      "acceptance": "CPU/GPU throughput/parite/peak VRAM/RAM/latency gerçek hedef ölçümü. Ayrıntı: docs/v6/CLOUD_BACKTEST_PROTOCOL.md; gerçek test kanıtı görevde eklenir.",
       "commit_sha": null,
       "ci_run_id": null,
       "resource_status": "UNKNOWN"
@@ -1717,7 +1717,7 @@
       "status": "PLANNED",
       "plan_page": 41,
       "evidence": [],
-      "acceptance": null,
+      "acceptance": "Ortak lease, batch/thread/memory guard, CPU fallback; dinamik VRAM fizibilite ve ayrı onay. Ayrıntı: docs/v6/CLOUD_BACKTEST_PROTOCOL.md; gerçek test kanıtı görevde eklenir.",
       "commit_sha": null,
       "ci_run_id": null,
       "resource_status": "UNKNOWN"
@@ -1729,7 +1729,7 @@
       "status": "PLANNED",
       "plan_page": 41,
       "evidence": [],
-      "acceptance": null,
+      "acceptance": "Kesinti/kota/retention/checkpoint/artifact hatasında fail closed. Ayrıntı: docs/v6/CLOUD_BACKTEST_PROTOCOL.md; gerçek test kanıtı görevde eklenir.",
       "commit_sha": null,
       "ci_run_id": null,
       "resource_status": "UNKNOWN"
@@ -1789,7 +1789,7 @@
       "status": "PLANNED",
       "plan_page": 42,
       "evidence": [],
-      "acceptance": null,
+      "acceptance": "Mevcut regresyonlar + timeout/resume/parite/incomplete veto. Ayrıntı: docs/v6/CLOUD_BACKTEST_PROTOCOL.md; gerçek test kanıtı görevde eklenir.",
       "commit_sha": null,
       "ci_run_id": null,
       "resource_status": "UNKNOWN"
