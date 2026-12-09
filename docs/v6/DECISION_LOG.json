@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "plan_version": "1.1",
   "kind": "decision",
   "records": [
@@ -12,6 +12,62 @@
       "evidence": [
         "DONANIM.md",
         "docs/v6/RESOURCE_BASELINE.md"
+      ],
+      "owner": "V6-GOV",
+      "source_task_id": "V6-GOV-001",
+      "category": "HARDWARE",
+      "alternatives": [
+        "Önceki i5 hedefi",
+        "Kayıtlı i7 hedefi"
+      ],
+      "consequences": "Mevcut limitler ve V5 izolasyonu korunur; yeni ölçüm şart.",
+      "supersedes": null,
+      "approval_ref": "DONANIM.md; docs/v6/RESOURCE_BASELINE.md — kayıtlı kullanıcı kararı (08–09.12.2026)",
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Önceki kayıtlı kullanıcı kararı; yeni donanım teyidi değildir.",
+          "evidence": [
+            "DONANIM.md",
+            "docs/v6/RESOURCE_BASELINE.md"
+          ],
+          "approval_ref": "DONANIM.md; docs/v6/RESOURCE_BASELINE.md — kayıtlı kullanıcı kararı (08–09.12.2026)",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
+    },
+    {
+      "id": "V6-ADR-0002",
+      "title": "Tek merkezi GitHub takip Issue",
+      "status": "DONE",
+      "phase_id": "V6-GOV",
+      "rationale": "146 ayrı Issue yerine #10; sicil otorite.",
+      "evidence": [
+        "https://github.com/wolcady/Memobot-Hisse/issues/10",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48181902619"
+      ],
+      "owner": "V6-GOV",
+      "source_task_id": "V6-GOV-002",
+      "category": "DESIGN",
+      "alternatives": [
+        "Her görev için ayrı Issue",
+        "Tek ana takip Issue"
+      ],
+      "consequences": "Daha az Issue yönetimi; görev ID ile eşleme zorunlu.",
+      "supersedes": null,
+      "approval_ref": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "GOV-002 CI doğrulandı.",
+          "evidence": [
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/48181902619"
+          ],
+          "approval_ref": null,
+          "commit_sha": "f863fd3e8998df26c223703b488fc2cd06620e7e",
+          "ci_run_id": 48181902619
+        }
       ]
     }
   ]

@@ -10,7 +10,7 @@ from jsonschema import Draft202012Validator
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs" / "v6"
 ACTIVE = {"OPEN", "IN_PROGRESS", "VALIDATING", "REOPENED"}
-READ = ["DONANIM.md","AGENTS.md","docs/v6/RESOURCE_BASELINE.md","docs/v6/MASTER_PLAN.md","docs/v6/PLAN_SCOPE.json","docs/v6/PHASE_REGISTER.json","docs/v6/TASK_REGISTER.json","docs/v6/CROSS_PHASE_REGISTER.json","docs/v6/RISK_REGISTER.json","docs/v6/DECISION_LOG.json","docs/v6/CHECKPOINT.json","docs/v6/CROSS_PHASE_PROTOCOL.md","docs/v6/HANDOFF_PROTOCOL.md"]
+READ = ["DONANIM.md","AGENTS.md","docs/v6/RESOURCE_BASELINE.md","docs/v6/MASTER_PLAN.md","docs/v6/PLAN_SCOPE.json","docs/v6/PHASE_REGISTER.json","docs/v6/TASK_REGISTER.json","docs/v6/CROSS_PHASE_REGISTER.json","docs/v6/RISK_REGISTER.json","docs/v6/DECISION_LOG.json","docs/v6/CHECKPOINT.json","docs/v6/CROSS_PHASE_PROTOCOL.md","docs/v6/HANDOFF_PROTOCOL.md","docs/v6/GOVERNANCE_PROTOCOL.md","docs/v6/CHANGE_LOG.json","docs/v6/TECH_DEBT_REGISTER.json","docs/v6/DEFERRAL_REGISTER.json","docs/v6/TASK_ID_LOCK.json"]
 def load(name):
     return json.loads((DOCS / name).read_text(encoding="utf-8"))
 def need(ok, reason):
@@ -88,6 +88,7 @@ def render(phase_id,tasks,phases,findings,cp):
       "Oku: "+fmt(READ)+"; önceki CLOSE/HANDOFF ve ilgili repo/deney/model/veri sicilleri.",
       f"Hedef faz açık incoming: {fmt(target_report['incoming']) if target_report else 'Yok'}; ön koşullar: {fmt(target_report['missing_prerequisites']) if target_report else 'Yok'}.",
       "Sadece hedef görev. Blokeri çözmeden kapanış yok; CI fail/UNKNOWN ise yeni göreve geçme. Donanım teyitsizse yeni yerel aktivasyon yok. Kod repoda; kısa Türkçe commit/CI/kısıt/ilerleme raporu."])
+    lines.extend(["## Açık yönetim kayıtları"] + [name+": "+fmt([r["id"] for r in load(name+".json")["records"] if r["status"] not in ("DONE","CLOSED","REJECTED","SUPERSEDED","ROLLED_BACK","WAIVED")]) for name in ("DECISION_LOG","RISK_REGISTER","BUG_REGISTER","CHANGE_LOG","TECH_DEBT_REGISTER","DEFERRAL_REGISTER")])
     return "\n".join(lines)+"\n"
 def self_test():
     tasks,phases,findings,cp=context()

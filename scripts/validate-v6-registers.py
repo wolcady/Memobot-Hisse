@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from jsonschema import Draft202012Validator
 ROOT = Path(__file__).resolve().parents[1] / "docs" / "v6"
-NAMES = {"phase":"PHASE_REGISTER","task":"TASK_REGISTER","repo":"REPO_REGISTER","experiment":"EXPERIMENT_REGISTER","model":"MODEL_REGISTRY","dataset":"DATASET_REGISTER","cross_phase":"CROSS_PHASE_REGISTER","risk":"RISK_REGISTER","decision":"DECISION_LOG","bug":"BUG_REGISTER","dependency":"DEPENDENCY_REGISTER","change":"CHANGE_LOG","source":"SOURCE_REGISTER"}
+NAMES = {"phase":"PHASE_REGISTER","task":"TASK_REGISTER","repo":"REPO_REGISTER","experiment":"EXPERIMENT_REGISTER","model":"MODEL_REGISTRY","dataset":"DATASET_REGISTER","cross_phase":"CROSS_PHASE_REGISTER","risk":"RISK_REGISTER","decision":"DECISION_LOG","bug":"BUG_REGISTER","dependency":"DEPENDENCY_REGISTER","change":"CHANGE_LOG","source":"SOURCE_REGISTER","debt":"TECH_DEBT_REGISTER","deferral":"DEFERRAL_REGISTER"}
 def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 schema = load(ROOT / "schemas/register.schema.json")
@@ -112,3 +112,6 @@ subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-cross-phas
 
 # GOV-004: same CI job, no additional workflow.
 subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-handoff.py'), 'self-test'], check=True)
+
+# GOV-005: same CI job; governance contracts and task identity lock.
+subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-governance.py'), 'self-test'], check=True)

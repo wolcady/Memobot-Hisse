@@ -53,25 +53,28 @@
       "id": "V6-GOV-004",
       "phase_id": "V6-GOV",
       "title": "Checkpoint ve devir üreticisi",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 19,
-      "evidence": [],
+      "evidence": [
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48296487126",
+        "GOV-004 CI success; checkpoint, handoff dry-run and regression/build."
+      ],
       "acceptance": "Sürümlü checkpoint şeması; giriş/çıkış ve devir üreticisi; son kanıtlı SHA/CI, kaynak ve donanım revizyonu, ölçüm blokajları, cross-phase ve onaylar; başarılı sentetik dry-run ve negatif testler.",
-      "commit_sha": null,
-      "ci_run_id": null,
+      "commit_sha": "d8834b74f0003eb2d1447b7d87c8a6f396332aed",
+      "ci_run_id": 48296487126,
       "resource_status": "NOT_APPLICABLE"
     },
     {
       "id": "V6-GOV-005",
       "phase_id": "V6-GOV",
       "title": "ADR, risk, teknik borç ve erteleme",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 19,
       "evidence": [],
-      "acceptance": null,
+      "acceptance": "ADR, risk, change, debt ve deferral sicilleri; kalıcı görev kimliği kilidi, sahip/kanıt/approval/closure kontrolleri, onaysız riskli değişiklik ve blocker erteleme reddi, devir raporu, CI.",
       "commit_sha": null,
       "ci_run_id": null,
-      "resource_status": "UNKNOWN"
+      "resource_status": "NOT_APPLICABLE"
     },
     {
       "id": "V6-GOV-006",

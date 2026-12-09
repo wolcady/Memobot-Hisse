@@ -1,6 +1,56 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "plan_version": "1.1",
   "kind": "change",
-  "records": []
+  "records": [
+    {
+      "id": "V6-CHG-0001",
+      "title": "Yeni hedef donanım revizyonu",
+      "status": "APPROVAL_PENDING",
+      "phase_id": "V6-GOV",
+      "rationale": "Kullanıcı specs değiştiğini bildirdi; yeni konfigürasyon henüz doğrulanmadı.",
+      "evidence": [
+        "V6-XPH-0001",
+        "V6-RISK-0011",
+        "docs/v6/RESOURCE_BASELINE.md"
+      ],
+      "owner": "V6-GOV",
+      "source_task_id": "V6-GOV-004",
+      "category": "HARDWARE",
+      "affected_task_ids": [
+        "V6-AUD-004",
+        "V6-CLD-005",
+        "V6-OPS-001",
+        "V6-OPS-002"
+      ],
+      "before": "Son kayıtlı DONANIM.md",
+      "after": "UNKNOWN — yeni bileşen ve bütçe onayı bekleniyor.",
+      "impact": "Yerel aktivasyon kapalı, donanımdan bağımsız geliştirme devam.",
+      "acceptance": "Onaylı liste ve kaynak sözleşmesi, tutarlılık, hedef ölçüm; limit artışı ayrı onay.",
+      "decision_id": null,
+      "approval_ref": null,
+      "history": [
+        {
+          "status": "PROPOSED",
+          "reason": "Değişiklik bildirildi.",
+          "evidence": [
+            "V6-XPH-0001"
+          ],
+          "approval_ref": null,
+          "commit_sha": null,
+          "ci_run_id": null
+        },
+        {
+          "status": "APPROVAL_PENDING",
+          "reason": "Yeni liste ve sınırlar bekleniyor.",
+          "evidence": [
+            "V6-RISK-0011"
+          ],
+          "approval_ref": null,
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
+    }
+  ]
 }

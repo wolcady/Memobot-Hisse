@@ -1,0 +1,737 @@
+{
+  "schema_version": "1.0.0",
+  "plan_version": "1.1",
+  "source_commit": "d8834b74f0003eb2d1447b7d87c8a6f396332aed",
+  "task_ids": [
+    {
+      "id": "V6-GOV-001",
+      "phase_id": "V6-GOV",
+      "title": "Kalıcı ID ve JSON şemaları"
+    },
+    {
+      "id": "V6-GOV-002",
+      "phase_id": "V6-GOV",
+      "title": "Tek doğruluk kaynağı ve issue eşlemesi"
+    },
+    {
+      "id": "V6-GOV-003",
+      "phase_id": "V6-GOV",
+      "title": "Çapraz faz kayıt mekanizması"
+    },
+    {
+      "id": "V6-GOV-004",
+      "phase_id": "V6-GOV",
+      "title": "Checkpoint ve devir üreticisi"
+    },
+    {
+      "id": "V6-GOV-005",
+      "phase_id": "V6-GOV",
+      "title": "ADR, risk, teknik borç ve erteleme"
+    },
+    {
+      "id": "V6-GOV-006",
+      "phase_id": "V6-GOV",
+      "title": "Tek CI, branch ve ilerleme disiplini"
+    },
+    {
+      "id": "V6-AUD-001",
+      "phase_id": "V6-AUD",
+      "title": "Main, CI ve runtime referansı"
+    },
+    {
+      "id": "V6-AUD-002",
+      "phase_id": "V6-AUD",
+      "title": "Motor, ajan, strateji ve risk envanteri"
+    },
+    {
+      "id": "V6-AUD-003",
+      "phase_id": "V6-AUD",
+      "title": "UI, API ve rapor envanteri"
+    },
+    {
+      "id": "V6-AUD-004",
+      "phase_id": "V6-AUD",
+      "title": "Kaynak darboğazları ve ölçüm"
+    },
+    {
+      "id": "V6-AUD-005",
+      "phase_id": "V6-AUD",
+      "title": "Veri, öğrenme ve model boşlukları"
+    },
+    {
+      "id": "V6-AUD-006",
+      "phase_id": "V6-AUD",
+      "title": "V5 karşılaştırma ve geri yükleme"
+    },
+    {
+      "id": "V6-SEC-001",
+      "phase_id": "V6-SEC",
+      "title": "Geçmiş ve sır denetimi"
+    },
+    {
+      "id": "V6-SEC-002",
+      "phase_id": "V6-SEC",
+      "title": "Public uygunluk"
+    },
+    {
+      "id": "V6-SEC-003",
+      "phase_id": "V6-SEC",
+      "title": "Actions izinleri ve tedarik güvenliği"
+    },
+    {
+      "id": "V6-SEC-004",
+      "phase_id": "V6-SEC",
+      "title": "Ücretsiz kaynak ve lisans sicili"
+    },
+    {
+      "id": "V6-SEC-005",
+      "phase_id": "V6-SEC",
+      "title": "Sıfır ücret politikası"
+    },
+    {
+      "id": "V6-SEC-006",
+      "phase_id": "V6-SEC",
+      "title": "Public onay ve blokaj"
+    },
+    {
+      "id": "V6-BDA-001",
+      "phase_id": "V6-BDA",
+      "title": "Sağlayıcı benchmark"
+    },
+    {
+      "id": "V6-BDA-002",
+      "phase_id": "V6-BDA",
+      "title": "PIT evren ve şirket aksiyonları"
+    },
+    {
+      "id": "V6-BDA-003",
+      "phase_id": "V6-BDA",
+      "title": "Seans ve fiyat/kur verisi"
+    },
+    {
+      "id": "V6-BDA-004",
+      "phase_id": "V6-BDA",
+      "title": "Finansal tablo PIT"
+    },
+    {
+      "id": "V6-BDA-005",
+      "phase_id": "V6-BDA",
+      "title": "Artımlı çekim ve kalite"
+    },
+    {
+      "id": "V6-BDA-006",
+      "phase_id": "V6-BDA",
+      "title": "EOD fallback ve gecikme"
+    },
+    {
+      "id": "V6-UDA-001",
+      "phase_id": "V6-UDA",
+      "title": "Alpaca Basic erişim"
+    },
+    {
+      "id": "V6-UDA-002",
+      "phase_id": "V6-UDA",
+      "title": "Evren ve takvim"
+    },
+    {
+      "id": "V6-UDA-003",
+      "phase_id": "V6-UDA",
+      "title": "OHLCV ve aksiyonlar"
+    },
+    {
+      "id": "V6-UDA-004",
+      "phase_id": "V6-UDA",
+      "title": "SEC EDGAR PIT"
+    },
+    {
+      "id": "V6-UDA-005",
+      "phase_id": "V6-UDA",
+      "title": "Makro kaynaklar"
+    },
+    {
+      "id": "V6-UDA-006",
+      "phase_id": "V6-UDA",
+      "title": "Batch/stream ve lineage"
+    },
+    {
+      "id": "V6-ODA-001",
+      "phase_id": "V6-ODA",
+      "title": "V5 zincir denetimi"
+    },
+    {
+      "id": "V6-ODA-002",
+      "phase_id": "V6-ODA",
+      "title": "Indicative/OPRA erişimi"
+    },
+    {
+      "id": "V6-ODA-003",
+      "phase_id": "V6-ODA",
+      "title": "As-of zincir ve sözleşme"
+    },
+    {
+      "id": "V6-ODA-004",
+      "phase_id": "V6-ODA",
+      "title": "Karar snapshot arşivi"
+    },
+    {
+      "id": "V6-ODA-005",
+      "phase_id": "V6-ODA",
+      "title": "Tarihsel replay kapsamı"
+    },
+    {
+      "id": "V6-ODA-006",
+      "phase_id": "V6-ODA",
+      "title": "Ayrı kohort ve PAPER kapısı"
+    },
+    {
+      "id": "V6-CLD-001",
+      "phase_id": "V6-CLD",
+      "title": "Üç araştırma workflow"
+    },
+    {
+      "id": "V6-CLD-002",
+      "phase_id": "V6-CLD",
+      "title": "İzinli cloud veri"
+    },
+    {
+      "id": "V6-CLD-003",
+      "phase_id": "V6-CLD",
+      "title": "Kaynaktan çekim ve özel yol"
+    },
+    {
+      "id": "V6-CLD-004",
+      "phase_id": "V6-CLD",
+      "title": "Dataset manifest"
+    },
+    {
+      "id": "V6-CLD-005",
+      "phase_id": "V6-CLD",
+      "title": "Kuyruk ve kaynak sınırı"
+    },
+    {
+      "id": "V6-CLD-006",
+      "phase_id": "V6-CLD",
+      "title": "Artifact ve güvenli dağıtım"
+    },
+    {
+      "id": "V6-CLD-007",
+      "phase_id": "V6-CLD",
+      "title": "Kota, süre ve fallback"
+    },
+    {
+      "id": "V6-VAL-001",
+      "phase_id": "V6-VAL",
+      "title": "Replay benchmark"
+    },
+    {
+      "id": "V6-VAL-002",
+      "phase_id": "V6-VAL",
+      "title": "PIT ve OOS bölme"
+    },
+    {
+      "id": "V6-VAL-003",
+      "phase_id": "V6-VAL",
+      "title": "Gerçekçi maliyet ve dolum"
+    },
+    {
+      "id": "V6-VAL-004",
+      "phase_id": "V6-VAL",
+      "title": "Sızıntı kontrolleri"
+    },
+    {
+      "id": "V6-VAL-005",
+      "phase_id": "V6-VAL",
+      "title": "Metrikler ve istatistik"
+    },
+    {
+      "id": "V6-VAL-006",
+      "phase_id": "V6-VAL",
+      "title": "Deney protokolü"
+    },
+    {
+      "id": "V6-UXF-001",
+      "phase_id": "V6-UXF",
+      "title": "UI envanteri ve navigasyon"
+    },
+    {
+      "id": "V6-UXF-002",
+      "phase_id": "V6-UXF",
+      "title": "Tasarım tokenları"
+    },
+    {
+      "id": "V6-UXF-003",
+      "phase_id": "V6-UXF",
+      "title": "Kontrol Merkezi"
+    },
+    {
+      "id": "V6-UXF-004",
+      "phase_id": "V6-UXF",
+      "title": "Quant Lab prototipi"
+    },
+    {
+      "id": "V6-UXF-005",
+      "phase_id": "V6-UXF",
+      "title": "Grafik ve manuel yetki"
+    },
+    {
+      "id": "V6-UXF-006",
+      "phase_id": "V6-UXF",
+      "title": "Görsel regresyon"
+    },
+    {
+      "id": "V6-FAC-001",
+      "phase_id": "V6-FAC",
+      "title": "Faktörler"
+    },
+    {
+      "id": "V6-FAC-002",
+      "phase_id": "V6-FAC",
+      "title": "PIT standardizasyon"
+    },
+    {
+      "id": "V6-FAC-003",
+      "phase_id": "V6-FAC",
+      "title": "Volatilite benchmark"
+    },
+    {
+      "id": "V6-FAC-004",
+      "phase_id": "V6-FAC",
+      "title": "Rejim modelleri"
+    },
+    {
+      "id": "V6-FAC-005",
+      "phase_id": "V6-FAC",
+      "title": "V5 strateji feature"
+    },
+    {
+      "id": "V6-FAC-006",
+      "phase_id": "V6-FAC",
+      "title": "Rejim ağırlığı ve OOS"
+    },
+    {
+      "id": "V6-BQT-001",
+      "phase_id": "V6-BQT",
+      "title": "BIST TL/USD rejim"
+    },
+    {
+      "id": "V6-BQT-002",
+      "phase_id": "V6-BQT",
+      "title": "Temel ve teknik faktör"
+    },
+    {
+      "id": "V6-BQT-003",
+      "phase_id": "V6-BQT",
+      "title": "Sıralama benchmark"
+    },
+    {
+      "id": "V6-BQT-004",
+      "phase_id": "V6-BQT",
+      "title": "Momentum/reversal/drift"
+    },
+    {
+      "id": "V6-BQT-005",
+      "phase_id": "V6-BQT",
+      "title": "Getiri ve horizon"
+    },
+    {
+      "id": "V6-BQT-006",
+      "phase_id": "V6-BQT",
+      "title": "İleri izleme"
+    },
+    {
+      "id": "V6-UQT-001",
+      "phase_id": "V6-UQT",
+      "title": "ABD evren ve rejim"
+    },
+    {
+      "id": "V6-UQT-002",
+      "phase_id": "V6-UQT",
+      "title": "Qlib ve SEC faktör"
+    },
+    {
+      "id": "V6-UQT-003",
+      "phase_id": "V6-UQT",
+      "title": "ML karşılaştırma"
+    },
+    {
+      "id": "V6-UQT-004",
+      "phase_id": "V6-UQT",
+      "title": "StatArb"
+    },
+    {
+      "id": "V6-UQT-005",
+      "phase_id": "V6-UQT",
+      "title": "Portföy adayları"
+    },
+    {
+      "id": "V6-UQT-006",
+      "phase_id": "V6-UQT",
+      "title": "PAPER ve sanal arşiv"
+    },
+    {
+      "id": "V6-OPR-001",
+      "phase_id": "V6-OPR",
+      "title": "Fiyatlama benchmark"
+    },
+    {
+      "id": "V6-OPR-002",
+      "phase_id": "V6-OPR",
+      "title": "Greeks ve IV solver"
+    },
+    {
+      "id": "V6-OPR-003",
+      "phase_id": "V6-OPR",
+      "title": "IV yüzeyi"
+    },
+    {
+      "id": "V6-OPR-004",
+      "phase_id": "V6-OPR",
+      "title": "Volatilite tahmini"
+    },
+    {
+      "id": "V6-OPR-005",
+      "phase_id": "V6-OPR",
+      "title": "Monte Carlo"
+    },
+    {
+      "id": "V6-OPR-006",
+      "phase_id": "V6-OPR",
+      "title": "Model değer ve maliyet"
+    },
+    {
+      "id": "V6-OQT-001",
+      "phase_id": "V6-OQT",
+      "title": "Bağımsız karar"
+    },
+    {
+      "id": "V6-OQT-002",
+      "phase_id": "V6-OQT",
+      "title": "CALL/PUT seçimi"
+    },
+    {
+      "id": "V6-OQT-003",
+      "phase_id": "V6-OQT",
+      "title": "Net EV"
+    },
+    {
+      "id": "V6-OQT-004",
+      "phase_id": "V6-OQT",
+      "title": "Olasılık ve çıkış"
+    },
+    {
+      "id": "V6-OQT-005",
+      "phase_id": "V6-OQT",
+      "title": "İleri araştırma"
+    },
+    {
+      "id": "V6-OQT-006",
+      "phase_id": "V6-OQT",
+      "title": "Chain replay"
+    },
+    {
+      "id": "V6-NWS-001",
+      "phase_id": "V6-NWS",
+      "title": "İzinli olay kaynakları"
+    },
+    {
+      "id": "V6-NWS-002",
+      "phase_id": "V6-NWS",
+      "title": "Sentiment benchmark"
+    },
+    {
+      "id": "V6-NWS-003",
+      "phase_id": "V6-NWS",
+      "title": "Event study"
+    },
+    {
+      "id": "V6-NWS-004",
+      "phase_id": "V6-NWS",
+      "title": "IV crush ve olay riski"
+    },
+    {
+      "id": "V6-NWS-005",
+      "phase_id": "V6-NWS",
+      "title": "Untrusted haber"
+    },
+    {
+      "id": "V6-NWS-006",
+      "phase_id": "V6-NWS",
+      "title": "No-news OOS"
+    },
+    {
+      "id": "V6-PRB-001",
+      "phase_id": "V6-PRB",
+      "title": "Etiketler"
+    },
+    {
+      "id": "V6-PRB-002",
+      "phase_id": "V6-PRB",
+      "title": "Kalibrasyon"
+    },
+    {
+      "id": "V6-PRB-003",
+      "phase_id": "V6-PRB",
+      "title": "Net EV"
+    },
+    {
+      "id": "V6-PRB-004",
+      "phase_id": "V6-PRB",
+      "title": "Meta-label challenger"
+    },
+    {
+      "id": "V6-PRB-005",
+      "phase_id": "V6-PRB",
+      "title": "Açıklama ve drift"
+    },
+    {
+      "id": "V6-PRB-006",
+      "phase_id": "V6-PRB",
+      "title": "Karşı-olgusal sonuç"
+    },
+    {
+      "id": "V6-RSK-001",
+      "phase_id": "V6-RSK",
+      "title": "Motor risk bütçeleri"
+    },
+    {
+      "id": "V6-RSK-002",
+      "phase_id": "V6-RSK",
+      "title": "Kovaryans ve stres"
+    },
+    {
+      "id": "V6-RSK-003",
+      "phase_id": "V6-RSK",
+      "title": "Opsiyon Greeks maruziyet"
+    },
+    {
+      "id": "V6-RSK-004",
+      "phase_id": "V6-RSK",
+      "title": "Portföy optimizasyonu"
+    },
+    {
+      "id": "V6-RSK-005",
+      "phase_id": "V6-RSK",
+      "title": "Sınırlı Kelly"
+    },
+    {
+      "id": "V6-RSK-006",
+      "phase_id": "V6-RSK",
+      "title": "Kill switch ve mutabakat"
+    },
+    {
+      "id": "V6-EXE-001",
+      "phase_id": "V6-EXE",
+      "title": "BIST öneri"
+    },
+    {
+      "id": "V6-EXE-002",
+      "phase_id": "V6-EXE",
+      "title": "Hisse PAPER"
+    },
+    {
+      "id": "V6-EXE-003",
+      "phase_id": "V6-EXE",
+      "title": "Opsiyon PAPER preflight"
+    },
+    {
+      "id": "V6-EXE-004",
+      "phase_id": "V6-EXE",
+      "title": "Single-leg ve mutabakat"
+    },
+    {
+      "id": "V6-EXE-005",
+      "phase_id": "V6-EXE",
+      "title": "Çıkış deneyleri"
+    },
+    {
+      "id": "V6-EXE-006",
+      "phase_id": "V6-EXE",
+      "title": "Özel işlem kaydı ve onay"
+    },
+    {
+      "id": "V6-LRN-001",
+      "phase_id": "V6-LRN",
+      "title": "Olay sözleşmesi"
+    },
+    {
+      "id": "V6-LRN-002",
+      "phase_id": "V6-LRN",
+      "title": "Özel outcome araştırma"
+    },
+    {
+      "id": "V6-LRN-003",
+      "phase_id": "V6-LRN",
+      "title": "Optuna"
+    },
+    {
+      "id": "V6-LRN-004",
+      "phase_id": "V6-LRN",
+      "title": "Champion–Challenger"
+    },
+    {
+      "id": "V6-LRN-005",
+      "phase_id": "V6-LRN",
+      "title": "Model sicil ve drift"
+    },
+    {
+      "id": "V6-LRN-006",
+      "phase_id": "V6-LRN",
+      "title": "Aday onay ve rollback"
+    },
+    {
+      "id": "V6-ORC-001",
+      "phase_id": "V6-ORC",
+      "title": "Bağımsız skor"
+    },
+    {
+      "id": "V6-ORC-002",
+      "phase_id": "V6-ORC",
+      "title": "Ensemble deneyleri"
+    },
+    {
+      "id": "V6-ORC-003",
+      "phase_id": "V6-ORC",
+      "title": "Veto önceliği"
+    },
+    {
+      "id": "V6-ORC-004",
+      "phase_id": "V6-ORC",
+      "title": "Motor izolasyonu"
+    },
+    {
+      "id": "V6-ORC-005",
+      "phase_id": "V6-ORC",
+      "title": "Opportunity Radar"
+    },
+    {
+      "id": "V6-ORC-006",
+      "phase_id": "V6-ORC",
+      "title": "Karar izi"
+    },
+    {
+      "id": "V6-UIX-001",
+      "phase_id": "V6-UIX",
+      "title": "Kontrol Merkezi"
+    },
+    {
+      "id": "V6-UIX-002",
+      "phase_id": "V6-UIX",
+      "title": "BIST/US sayfaları"
+    },
+    {
+      "id": "V6-UIX-003",
+      "phase_id": "V6-UIX",
+      "title": "Opsiyon ekranları"
+    },
+    {
+      "id": "V6-UIX-004",
+      "phase_id": "V6-UIX",
+      "title": "Bulut Optimizasyonu"
+    },
+    {
+      "id": "V6-UIX-005",
+      "phase_id": "V6-UIX",
+      "title": "Backtest ve Öğrenme"
+    },
+    {
+      "id": "V6-UIX-006",
+      "phase_id": "V6-UIX",
+      "title": "Rapor ve Sistem"
+    },
+    {
+      "id": "V6-UIX-007",
+      "phase_id": "V6-UIX",
+      "title": "Regresyon ve erişim"
+    },
+    {
+      "id": "V6-REP-001",
+      "phase_id": "V6-REP",
+      "title": "MD/JSON sözleşmesi"
+    },
+    {
+      "id": "V6-REP-002",
+      "phase_id": "V6-REP",
+      "title": "Günlük Quant raporu"
+    },
+    {
+      "id": "V6-REP-003",
+      "phase_id": "V6-REP",
+      "title": "Telegram"
+    },
+    {
+      "id": "V6-REP-004",
+      "phase_id": "V6-REP",
+      "title": "Run bağlantı ve ilerleme"
+    },
+    {
+      "id": "V6-REP-005",
+      "phase_id": "V6-REP",
+      "title": "Gmail uyumluluğu"
+    },
+    {
+      "id": "V6-REP-006",
+      "phase_id": "V6-REP",
+      "title": "Model raporu"
+    },
+    {
+      "id": "V6-OPS-001",
+      "phase_id": "V6-OPS",
+      "title": "Hedef PC ölçümü"
+    },
+    {
+      "id": "V6-OPS-002",
+      "phase_id": "V6-OPS",
+      "title": "Kaynak optimizasyonu"
+    },
+    {
+      "id": "V6-OPS-003",
+      "phase_id": "V6-OPS",
+      "title": "Kesinti ve fallback"
+    },
+    {
+      "id": "V6-OPS-004",
+      "phase_id": "V6-OPS",
+      "title": "Bekçi ve backup"
+    },
+    {
+      "id": "V6-OPS-005",
+      "phase_id": "V6-OPS",
+      "title": "Güvenlik"
+    },
+    {
+      "id": "V6-OPS-006",
+      "phase_id": "V6-OPS",
+      "title": "Pasif izleme ve recovery"
+    },
+    {
+      "id": "V6-REL-001",
+      "phase_id": "V6-REL",
+      "title": "Sicil kapanış"
+    },
+    {
+      "id": "V6-REL-002",
+      "phase_id": "V6-REL",
+      "title": "Final regresyon"
+    },
+    {
+      "id": "V6-REL-003",
+      "phase_id": "V6-REL",
+      "title": "Onaylı Main dağıtım"
+    },
+    {
+      "id": "V6-REL-004",
+      "phase_id": "V6-REL",
+      "title": "Host ve rollback"
+    },
+    {
+      "id": "V6-REL-005",
+      "phase_id": "V6-REL",
+      "title": "Model onayı"
+    },
+    {
+      "id": "V6-REL-006",
+      "phase_id": "V6-REL",
+      "title": "Release ve devir"
+    }
+  ]
+}

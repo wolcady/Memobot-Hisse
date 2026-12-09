@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "plan_version": "1.1",
+  "kind": "debt",
+  "records": [
+    {
+      "id": "V6-DEBT-0001",
+      "title": "V5 atlanan testlerin kapsamı",
+      "status": "OPEN",
+      "phase_id": "V6-AUD",
+      "evidence": [
+        "V6-RISK-0007",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48180302462"
+      ],
+      "owner": "V6-AUD",
+      "source_task_id": "V6-GOV-005",
+      "target_task_id": "V6-AUD-006",
+      "severity": "UNKNOWN",
+      "blocking": false,
+      "mitigation": "Altı atlanan testin nedenleri ve kapsama etkisi AUD sırasında incelenecek; mevcut CI sonucu tek başına kapsama kanıtı değil.",
+      "acceptance": "Her skipped test gerekçesi ve gereken ek test belgelenir.",
+      "related_id": "V6-RISK-0007",
+      "approval_ref": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Atlanan testler doğrulanmış; hata varlığı veya önem derecesi henüz bilinmiyor.",
+          "evidence": [
+            "V6-RISK-0007"
+          ],
+          "approval_ref": null,
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
+    }
+  ]
+}

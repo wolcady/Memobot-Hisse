@@ -739,7 +739,17 @@
         "status",
         "phase_id",
         "mitigation",
-        "evidence"
+        "evidence",
+        "owner",
+        "source_task_id",
+        "history",
+        "approval_ref",
+        "target_task_id",
+        "severity",
+        "likelihood",
+        "blocking",
+        "acceptance",
+        "related_id"
       ],
       "properties": {
         "id": {
@@ -752,37 +762,11 @@
         },
         "status": {
           "enum": [
-            "PLANNED",
-            "IN_PROGRESS",
-            "BLOCKED",
-            "IMPLEMENTED",
-            "CI_PENDING",
-            "CI_PASSED",
-            "VALIDATING",
-            "SHADOW",
-            "APPROVAL_PENDING",
-            "DONE",
-            "REJECTED",
-            "DEFERRED",
-            "ROLLED_BACK",
-            "REOPENED",
             "OPEN",
+            "IN_PROGRESS",
+            "VALIDATING",
             "CLOSED",
-            "CANDIDATE",
-            "REGISTERED",
-            "MATH_VALIDATED",
-            "BACKTESTED",
-            "OOS_VALIDATED",
-            "CANARY",
-            "ACTIVE",
-            "BLOCKED_DATA",
-            "SUSPENDED",
-            "DRIFT_DETECTED",
-            "ARCHIVED",
-            "UNKNOWN",
-            "BLOCKED_FREE_DATA",
-            "BLOCKED_LICENSE",
-            "BLOCKED_PRIVATE_DATA"
+            "REOPENED"
           ]
         },
         "phase_id": {
@@ -799,6 +783,130 @@
             "type": "string",
             "minLength": 1
           }
+        },
+        "owner": {
+          "type": "string",
+          "pattern": "^V6-(GOV|AUD|SEC|BDA|UDA|ODA|CLD|VAL|UXF|FAC|BQT|UQT|OPR|OQT|NWS|PRB|RSK|EXE|LRN|ORC|UIX|REP|OPS|REL)$"
+        },
+        "source_task_id": {
+          "type": "string",
+          "pattern": "^V6-(GOV|AUD|SEC|BDA|UDA|ODA|CLD|VAL|UXF|FAC|BQT|UQT|OPR|OQT|NWS|PRB|RSK|EXE|LRN|ORC|UIX|REP|OPS|REL)-[0-9]{3}$"
+        },
+        "history": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "status",
+              "reason",
+              "evidence",
+              "approval_ref",
+              "commit_sha",
+              "ci_run_id"
+            ],
+            "properties": {
+              "status": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "approval_ref": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "commit_sha": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{40}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "ci_run_id": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "approval_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "target_task_id": {
+          "type": "string",
+          "pattern": "^V6-(GOV|AUD|SEC|BDA|UDA|ODA|CLD|VAL|UXF|FAC|BQT|UQT|OPR|OQT|NWS|PRB|RSK|EXE|LRN|ORC|UIX|REP|OPS|REL)-[0-9]{3}$"
+        },
+        "severity": {
+          "enum": [
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "CRITICAL",
+            "UNKNOWN"
+          ]
+        },
+        "likelihood": {
+          "enum": [
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "UNKNOWN"
+          ]
+        },
+        "blocking": {
+          "type": "boolean"
+        },
+        "acceptance": {
+          "type": "string",
+          "minLength": 1
+        },
+        "related_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^V6-(ADR|RISK|BUG|CHG|DEBT|DEF|XPH)-[0-9]{4}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "additionalProperties": false
@@ -811,7 +919,15 @@
         "status",
         "phase_id",
         "rationale",
-        "evidence"
+        "evidence",
+        "owner",
+        "source_task_id",
+        "history",
+        "approval_ref",
+        "category",
+        "alternatives",
+        "consequences",
+        "supersedes"
       ],
       "properties": {
         "id": {
@@ -824,37 +940,11 @@
         },
         "status": {
           "enum": [
-            "PLANNED",
-            "IN_PROGRESS",
-            "BLOCKED",
-            "IMPLEMENTED",
-            "CI_PENDING",
-            "CI_PASSED",
-            "VALIDATING",
-            "SHADOW",
+            "PROPOSED",
             "APPROVAL_PENDING",
             "DONE",
             "REJECTED",
-            "DEFERRED",
-            "ROLLED_BACK",
-            "REOPENED",
-            "OPEN",
-            "CLOSED",
-            "CANDIDATE",
-            "REGISTERED",
-            "MATH_VALIDATED",
-            "BACKTESTED",
-            "OOS_VALIDATED",
-            "CANARY",
-            "ACTIVE",
-            "BLOCKED_DATA",
-            "SUSPENDED",
-            "DRIFT_DETECTED",
-            "ARCHIVED",
-            "UNKNOWN",
-            "BLOCKED_FREE_DATA",
-            "BLOCKED_LICENSE",
-            "BLOCKED_PRIVATE_DATA"
+            "SUPERSEDED"
           ]
         },
         "phase_id": {
@@ -871,6 +961,129 @@
             "type": "string",
             "minLength": 1
           }
+        },
+        "owner": {
+          "type": "string",
+          "pattern": "^V6-(GOV|AUD|SEC|BDA|UDA|ODA|CLD|VAL|UXF|FAC|BQT|UQT|OPR|OQT|NWS|PRB|RSK|EXE|LRN|ORC|UIX|REP|OPS|REL)$"
+        },
+        "source_task_id": {
+          "type": "string",
+          "pattern": "^V6-(GOV|AUD|SEC|BDA|UDA|ODA|CLD|VAL|UXF|FAC|BQT|UQT|OPR|OQT|NWS|PRB|RSK|EXE|LRN|ORC|UIX|REP|OPS|REL)-[0-9]{3}$"
+        },
+        "history": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "status",
+              "reason",
+              "evidence",
+              "approval_ref",
+              "commit_sha",
+              "ci_run_id"
+            ],
+            "properties": {
+              "status": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "approval_ref": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "commit_sha": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{40}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "ci_run_id": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "approval_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "category": {
+          "enum": [
+            "DESIGN",
+            "HARDWARE",
+            "SCOPE",
+            "SECURITY",
+            "RISK",
+            "ORDER",
+            "MODEL",
+            "DEPLOY",
+            "PUBLIC",
+            "COST",
+            "RESOURCE"
+          ]
+        },
+        "alternatives": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "consequences": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supersedes": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^V6-(ADR|RISK|BUG|CHG|DEBT|DEF|XPH)-[0-9]{4}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "additionalProperties": false
@@ -1031,7 +1244,18 @@
         "status",
         "phase_id",
         "rationale",
-        "evidence"
+        "evidence",
+        "owner",
+        "source_task_id",
+        "history",
+        "approval_ref",
+        "category",
+        "affected_task_ids",
+        "before",
+        "after",
+        "impact",
+        "acceptance",
+        "decision_id"
       ],
       "properties": {
         "id": {
@@ -1044,37 +1268,13 @@
         },
         "status": {
           "enum": [
-            "PLANNED",
-            "IN_PROGRESS",
-            "BLOCKED",
-            "IMPLEMENTED",
-            "CI_PENDING",
-            "CI_PASSED",
-            "VALIDATING",
-            "SHADOW",
+            "PROPOSED",
             "APPROVAL_PENDING",
+            "APPROVED",
+            "IMPLEMENTED",
             "DONE",
             "REJECTED",
-            "DEFERRED",
-            "ROLLED_BACK",
-            "REOPENED",
-            "OPEN",
-            "CLOSED",
-            "CANDIDATE",
-            "REGISTERED",
-            "MATH_VALIDATED",
-            "BACKTESTED",
-            "OOS_VALIDATED",
-            "CANARY",
-            "ACTIVE",
-            "BLOCKED_DATA",
-            "SUSPENDED",
-            "DRIFT_DETECTED",
-            "ARCHIVED",
-            "UNKNOWN",
-            "BLOCKED_FREE_DATA",
-            "BLOCKED_LICENSE",
-            "BLOCKED_PRIVATE_DATA"
+            "ROLLED_BACK"
           ]
         },
         "phase_id": {
@@ -1091,6 +1291,143 @@
             "type": "string",
             "minLength": 1
           }
+        },
+        "owner": {
+          "type": "string",
+          "pattern": "^V6-(GOV|AUD|SEC|BDA|UDA|ODA|CLD|VAL|UXF|FAC|BQT|UQT|OPR|OQT|NWS|PRB|RSK|EXE|LRN|ORC|UIX|REP|OPS|REL)$"
+        },
+        "source_task_id": {
+          "type": "string",
+          "pattern": "^V6-(GOV|AUD|SEC|BDA|UDA|ODA|CLD|VAL|UXF|FAC|BQT|UQT|OPR|OQT|NWS|PRB|RSK|EXE|LRN|ORC|UIX|REP|OPS|REL)-[0-9]{3}$"
+        },
+        "history": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "status",
+              "reason",
+              "evidence",
+              "approval_ref",
+              "commit_sha",
+              "ci_run_id"
+            ],
+            "properties": {
+              "status": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "approval_ref": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "commit_sha": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{40}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "ci_run_id": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "approval_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "category": {
+          "enum": [
+            "DOCUMENTATION",
+            "DESIGN",
+            "HARDWARE",
+            "SCOPE",
+            "SECURITY",
+            "RISK",
+            "ORDER",
+            "MODEL",
+            "DEPLOY",
+            "PUBLIC",
+            "COST",
+            "RESOURCE"
+          ]
+        },
+        "affected_task_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^V6-(GOV|AUD|SEC|BDA|UDA|ODA|CLD|VAL|UXF|FAC|BQT|UQT|OPR|OQT|NWS|PRB|RSK|EXE|LRN|ORC|UIX|REP|OPS|REL)-[0-9]{3}$"
+          }
+        },
+        "before": {
+          "type": "string",
+          "minLength": 1
+        },
+        "after": {
+          "type": "string",
+          "minLength": 1
+        },
+        "impact": {
+          "type": "string",
+          "minLength": 1
+        },
+        "acceptance": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decision_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^V6-(ADR|RISK|BUG|CHG|DEBT|DEF|XPH)-[0-9]{4}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "additionalProperties": false
@@ -1168,6 +1505,362 @@
         }
       },
       "additionalProperties": false
+    },
+    "debt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "status",
+        "phase_id",
+        "evidence",
+        "owner",
+        "source_task_id",
+        "history",
+        "approval_ref",
+        "target_task_id",
+        "severity",
+        "blocking",
+        "mitigation",
+        "acceptance",
+        "related_id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^V6-DEBT-[0-9]{4}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "OPEN",
+            "IN_PROGRESS",
+            "VALIDATING",
+            "CLOSED",
+            "REOPENED"
+          ]
+        },
+        "phase_id": {
+          "type": "string",
+          "pattern": "^V6-(GOV|AUD|SEC|BDA|UDA|ODA|CLD|VAL|UXF|FAC|BQT|UQT|OPR|OQT|NWS|PRB|RSK|EXE|LRN|ORC|UIX|REP|OPS|REL)$"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "owner": {
+          "type": "string",
+          "pattern": "^V6-(GOV|AUD|SEC|BDA|UDA|ODA|CLD|VAL|UXF|FAC|BQT|UQT|OPR|OQT|NWS|PRB|RSK|EXE|LRN|ORC|UIX|REP|OPS|REL)$"
+        },
+        "source_task_id": {
+          "type": "string",
+          "pattern": "^V6-(GOV|AUD|SEC|BDA|UDA|ODA|CLD|VAL|UXF|FAC|BQT|UQT|OPR|OQT|NWS|PRB|RSK|EXE|LRN|ORC|UIX|REP|OPS|REL)-[0-9]{3}$"
+        },
+        "history": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "status",
+              "reason",
+              "evidence",
+              "approval_ref",
+              "commit_sha",
+              "ci_run_id"
+            ],
+            "properties": {
+              "status": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "approval_ref": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "commit_sha": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{40}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "ci_run_id": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "approval_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "target_task_id": {
+          "type": "string",
+          "pattern": "^V6-(GOV|AUD|SEC|BDA|UDA|ODA|CLD|VAL|UXF|FAC|BQT|UQT|OPR|OQT|NWS|PRB|RSK|EXE|LRN|ORC|UIX|REP|OPS|REL)-[0-9]{3}$"
+        },
+        "severity": {
+          "enum": [
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "CRITICAL",
+            "UNKNOWN"
+          ]
+        },
+        "blocking": {
+          "type": "boolean"
+        },
+        "mitigation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "acceptance": {
+          "type": "string",
+          "minLength": 1
+        },
+        "related_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^V6-(ADR|RISK|BUG|CHG|DEBT|DEF|XPH)-[0-9]{4}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "deferral": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "status",
+        "phase_id",
+        "evidence",
+        "owner",
+        "source_task_id",
+        "history",
+        "approval_ref",
+        "target_task_id",
+        "scope",
+        "reason",
+        "blocking",
+        "severity",
+        "related_id",
+        "acceptance"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^V6-DEF-[0-9]{4}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "PROPOSED",
+            "APPROVAL_PENDING",
+            "DEFERRED",
+            "WAIVED",
+            "CLOSED",
+            "REOPENED",
+            "REJECTED"
+          ]
+        },
+        "phase_id": {
+          "type": "string",
+          "pattern": "^V6-(GOV|AUD|SEC|BDA|UDA|ODA|CLD|VAL|UXF|FAC|BQT|UQT|OPR|OQT|NWS|PRB|RSK|EXE|LRN|ORC|UIX|REP|OPS|REL)$"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "owner": {
+          "type": "string",
+          "pattern": "^V6-(GOV|AUD|SEC|BDA|UDA|ODA|CLD|VAL|UXF|FAC|BQT|UQT|OPR|OQT|NWS|PRB|RSK|EXE|LRN|ORC|UIX|REP|OPS|REL)$"
+        },
+        "source_task_id": {
+          "type": "string",
+          "pattern": "^V6-(GOV|AUD|SEC|BDA|UDA|ODA|CLD|VAL|UXF|FAC|BQT|UQT|OPR|OQT|NWS|PRB|RSK|EXE|LRN|ORC|UIX|REP|OPS|REL)-[0-9]{3}$"
+        },
+        "history": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "status",
+              "reason",
+              "evidence",
+              "approval_ref",
+              "commit_sha",
+              "ci_run_id"
+            ],
+            "properties": {
+              "status": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "approval_ref": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "commit_sha": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{40}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "ci_run_id": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "approval_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "target_task_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^V6-(GOV|AUD|SEC|BDA|UDA|ODA|CLD|VAL|UXF|FAC|BQT|UQT|OPR|OQT|NWS|PRB|RSK|EXE|LRN|ORC|UIX|REP|OPS|REL)-[0-9]{3}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "blocking": {
+          "type": "boolean"
+        },
+        "severity": {
+          "enum": [
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "CRITICAL",
+            "UNKNOWN"
+          ]
+        },
+        "related_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^V6-(ADR|RISK|BUG|CHG|DEBT|DEF|XPH)-[0-9]{4}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "acceptance": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
     }
   },
   "oneOf": [
@@ -1370,7 +2063,7 @@
       ],
       "properties": {
         "schema_version": {
-          "const": "1.0.0"
+          "const": "1.1.0"
         },
         "plan_version": {
           "const": "1.1"
@@ -1397,7 +2090,7 @@
       ],
       "properties": {
         "schema_version": {
-          "const": "1.0.0"
+          "const": "1.1.0"
         },
         "plan_version": {
           "const": "1.1"
@@ -1478,7 +2171,7 @@
       ],
       "properties": {
         "schema_version": {
-          "const": "1.0.0"
+          "const": "1.1.0"
         },
         "plan_version": {
           "const": "1.1"
@@ -1521,6 +2214,60 @@
         }
       },
       "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "plan_version",
+        "kind",
+        "records"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "plan_version": {
+          "const": "1.1"
+        },
+        "kind": {
+          "const": "debt"
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/debt"
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "plan_version",
+        "kind",
+        "records"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "plan_version": {
+          "const": "1.1"
+        },
+        "kind": {
+          "const": "deferral"
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/deferral"
+          }
+        }
+      }
     }
   ]
 }

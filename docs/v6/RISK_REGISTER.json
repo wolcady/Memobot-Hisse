@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "plan_version": "1.1",
   "kind": "risk",
   "records": [
@@ -9,7 +9,26 @@
       "title": "OPRA ücretsiz erişim doğrulanmadı",
       "mitigation": "Opsiyon PAPER kapalı; indicative ayrı",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [],
+      "owner": "V6-ODA",
+      "source_task_id": "V6-GOV-001",
+      "target_task_id": "V6-ODA-002",
+      "severity": "UNKNOWN",
+      "likelihood": "UNKNOWN",
+      "blocking": false,
+      "acceptance": "Entitlement ve feed kanıtı; yoksa PAPER kapalı.",
+      "related_id": null,
+      "approval_ref": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Başlangıç risk sicilinden taşındı; risk skoru ölçülmedi.",
+          "evidence": [],
+          "approval_ref": null,
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     },
     {
       "id": "V6-RISK-0002",
@@ -17,7 +36,26 @@
       "title": "Tarihsel zincir/PIT evren eksik olabilir",
       "mitigation": "Kapsama ve ileri arşiv",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [],
+      "owner": "V6-ODA",
+      "source_task_id": "V6-GOV-001",
+      "target_task_id": "V6-ODA-005",
+      "severity": "UNKNOWN",
+      "likelihood": "UNKNOWN",
+      "blocking": false,
+      "acceptance": "Kapsama ve PIT kanıtı; eksik dönem ayrı.",
+      "related_id": null,
+      "approval_ref": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Başlangıç risk sicilinden taşındı; risk skoru ölçülmedi.",
+          "evidence": [],
+          "approval_ref": null,
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     },
     {
       "id": "V6-RISK-0003",
@@ -25,7 +63,26 @@
       "title": "Public veri veya sır sızıntısı",
       "mitigation": "Tarama ve ayrı onay",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [],
+      "owner": "V6-SEC",
+      "source_task_id": "V6-GOV-001",
+      "target_task_id": "V6-SEC-001",
+      "severity": "UNKNOWN",
+      "likelihood": "UNKNOWN",
+      "blocking": false,
+      "acceptance": "Sır/lisans taraması ve onay.",
+      "related_id": null,
+      "approval_ref": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Başlangıç risk sicilinden taşındı; risk skoru ölçülmedi.",
+          "evidence": [],
+          "approval_ref": null,
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     },
     {
       "id": "V6-RISK-0004",
@@ -33,7 +90,26 @@
       "title": "GitHub ücretsiz kota/şartlar",
       "mitigation": "Ücretli fallback yok",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [],
+      "owner": "V6-CLD",
+      "source_task_id": "V6-GOV-001",
+      "target_task_id": "V6-CLD-007",
+      "severity": "UNKNOWN",
+      "likelihood": "UNKNOWN",
+      "blocking": false,
+      "acceptance": "Kota/şart ve maliyet kontrolü.",
+      "related_id": null,
+      "approval_ref": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Başlangıç risk sicilinden taşındı; risk skoru ölçülmedi.",
+          "evidence": [],
+          "approval_ref": null,
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     },
     {
       "id": "V6-RISK-0005",
@@ -41,7 +117,26 @@
       "title": "Özel veri cloud eğitimi izni",
       "mitigation": "İzinli yol veya ölçümlü küçük iş",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [],
+      "owner": "V6-LRN",
+      "source_task_id": "V6-GOV-001",
+      "target_task_id": "V6-LRN-002",
+      "severity": "UNKNOWN",
+      "likelihood": "UNKNOWN",
+      "blocking": false,
+      "acceptance": "İzinli araştırma yolu veya blokaj.",
+      "related_id": null,
+      "approval_ref": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Başlangıç risk sicilinden taşındı; risk skoru ölçülmedi.",
+          "evidence": [],
+          "approval_ref": null,
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     },
     {
       "id": "V6-RISK-0006",
@@ -49,7 +144,26 @@
       "title": "Gerçek host ve kaynak bilinmiyor",
       "mitigation": "Hedef PC aktivasyon ölçümü",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [],
+      "owner": "V6-AUD",
+      "source_task_id": "V6-GOV-001",
+      "target_task_id": "V6-AUD-004",
+      "severity": "UNKNOWN",
+      "likelihood": "UNKNOWN",
+      "blocking": false,
+      "acceptance": "Host/ölçüm kanıtı veya açık UNKNOWN.",
+      "related_id": null,
+      "approval_ref": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Başlangıç risk sicilinden taşındı; risk skoru ölçülmedi.",
+          "evidence": [],
+          "approval_ref": null,
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     },
     {
       "id": "V6-RISK-0007",
@@ -57,7 +171,26 @@
       "title": "Altı skipped test nedeni incelenmedi",
       "mitigation": "CI log ve envanter",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [],
+      "owner": "V6-AUD",
+      "source_task_id": "V6-GOV-001",
+      "target_task_id": "V6-AUD-006",
+      "severity": "UNKNOWN",
+      "likelihood": "UNKNOWN",
+      "blocking": false,
+      "acceptance": "Altı skipped test gerekçesi ve regresyon kapsamı.",
+      "related_id": null,
+      "approval_ref": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Başlangıç risk sicilinden taşındı; risk skoru ölçülmedi.",
+          "evidence": [],
+          "approval_ref": null,
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     },
     {
       "id": "V6-RISK-0008",
@@ -65,7 +198,26 @@
       "title": "BIST PIT ve lisans",
       "mitigation": "Kaynak şartı ve kapsam",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [],
+      "owner": "V6-BDA",
+      "source_task_id": "V6-GOV-001",
+      "target_task_id": "V6-BDA-002",
+      "severity": "UNKNOWN",
+      "likelihood": "UNKNOWN",
+      "blocking": false,
+      "acceptance": "PIT ve lisans kanıtı.",
+      "related_id": null,
+      "approval_ref": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Başlangıç risk sicilinden taşındı; risk skoru ölçülmedi.",
+          "evidence": [],
+          "approval_ref": null,
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     },
     {
       "id": "V6-RISK-0009",
@@ -73,7 +225,26 @@
       "title": "Ücretsiz olay takvimi eksik olabilir",
       "mitigation": "Entitlement ve veto",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [],
+      "owner": "V6-NWS",
+      "source_task_id": "V6-GOV-001",
+      "target_task_id": "V6-NWS-004",
+      "severity": "UNKNOWN",
+      "likelihood": "UNKNOWN",
+      "blocking": false,
+      "acceptance": "Olay kapsamı ve veto testi.",
+      "related_id": null,
+      "approval_ref": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Başlangıç risk sicilinden taşındı; risk skoru ölçülmedi.",
+          "evidence": [],
+          "approval_ref": null,
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     },
     {
       "id": "V6-RISK-0010",
@@ -81,7 +252,26 @@
       "title": "Overfit/leakage/drift",
       "mitigation": "Locked OOS, WF, shadow, rollback",
       "status": "OPEN",
-      "evidence": []
+      "evidence": [],
+      "owner": "V6-VAL",
+      "source_task_id": "V6-GOV-001",
+      "target_task_id": "V6-VAL-004",
+      "severity": "UNKNOWN",
+      "likelihood": "UNKNOWN",
+      "blocking": false,
+      "acceptance": "Sızıntı/OOS testleri.",
+      "related_id": null,
+      "approval_ref": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Başlangıç risk sicilinden taşındı; risk skoru ölçülmedi.",
+          "evidence": [],
+          "approval_ref": null,
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     },
     {
       "id": "V6-RISK-0011",
@@ -92,6 +282,28 @@
       "evidence": [
         "09.12.2026 kullanıcı bildirimi: donanım specs değişti; yeni bileşen listesi erişilen kaynaklarda doğrulanamadı.",
         "DONANIM.md blob a93954beadd17da02e81c8a2f206e182ab6ea52d (son kayıtlı, yeni konfigürasyon değil)."
+      ],
+      "owner": "V6-OPS",
+      "source_task_id": "V6-GOV-004",
+      "target_task_id": "V6-OPS-001",
+      "severity": "HIGH",
+      "likelihood": "UNKNOWN",
+      "blocking": true,
+      "acceptance": "Yeni onaylı specs ve ölçüm PASS.",
+      "related_id": "V6-XPH-0001",
+      "approval_ref": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Başlangıç risk sicilinden taşındı; risk skoru ölçülmedi.",
+          "evidence": [
+            "09.12.2026 kullanıcı bildirimi: donanım specs değişti; yeni bileşen listesi erişilen kaynaklarda doğrulanamadı.",
+            "DONANIM.md blob a93954beadd17da02e81c8a2f206e182ab6ea52d (son kayıtlı, yeni konfigürasyon değil)."
+          ],
+          "approval_ref": null,
+          "commit_sha": null,
+          "ci_run_id": null
+        }
       ]
     }
   ]

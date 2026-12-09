@@ -14,3 +14,6 @@ Her görevden önce docs/v6/MASTER_PLAN.md, PLAN_SCOPE.json, PHASE_REGISTER.json
 
 ## Donanım revizyonu kontrolü
 09.12.2026: yeni specs değişikliği bildirildi; yeni değerler henüz doğrulanmadı. Yukarıdaki donanım yalnız son kayıtlı referans. CHECKPOINT.json hardware alanı ve HANDOFF_PROTOCOL.md okunur; V6-XPH-0001 / V6-RISK-0011 çözülmeden yeni yerel bileşen aktivasyonu yok. Donanımdan bağımsız geliştirme sürer. Yeni onaylı konfigürasyon geldiğinde donanım ve kaynak kayıtları aynı değişiklikte güncellenir.
+
+## GOV-005 yönetim sicilleri
+GOVERNANCE_PROTOCOL.md, CHANGE_LOG.json, TECH_DEBT_REGISTER.json, DEFERRAL_REGISTER.json ve TASK_ID_LOCK.json zorunlu okuma. Hassas değişiklik ayrı açık onay; engelleyici/yüksek/kritik/belirsiz iş ertelenmez. Geçmiş ID ve kayıtlar silinmez. CI sicil tutarlılığıdır; kullanıcı onayı veya gerçek host kanıtı değildir.

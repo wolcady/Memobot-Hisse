@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0.0",
+  "plan_version": "1.1",
+  "kind": "deferral",
+  "records": [
+    {
+      "id": "V6-DEF-0001",
+      "title": "Eski laptop başlangıç ölçümü",
+      "status": "WAIVED",
+      "phase_id": "V6-AUD",
+      "evidence": [
+        "DONANIM.md; docs/v6/RESOURCE_BASELINE.md — kayıtlı kullanıcı kararı (08–09.12.2026)",
+        "BASE-LAPTOP-001"
+      ],
+      "owner": "V6-AUD",
+      "source_task_id": "V6-AUD-004",
+      "target_task_id": null,
+      "scope": "Yalnız BASE-LAPTOP-001; hedef yeni bileşen kabul ölçümü ve pasif izleme kapsam dışında değildir.",
+      "reason": "Kayıtlı kullanıcı kararı; ayrı test zorunluluğu kaldırıldı.",
+      "blocking": false,
+      "severity": "LOW",
+      "related_id": null,
+      "acceptance": "WAIVED ölçüm PASS veya görev DONE değildir; yeni bileşen aktivasyon ölçümü korunur.",
+      "approval_ref": "DONANIM.md; docs/v6/RESOURCE_BASELINE.md — kayıtlı kullanıcı kararı (08–09.12.2026)",
+      "history": [
+        {
+          "status": "WAIVED",
+          "reason": "Önceden kayıtlı kullanıcı kapsam kararı.",
+          "evidence": [
+            "DONANIM.md; docs/v6/RESOURCE_BASELINE.md — kayıtlı kullanıcı kararı (08–09.12.2026)",
+            "BASE-LAPTOP-001"
+          ],
+          "approval_ref": "DONANIM.md; docs/v6/RESOURCE_BASELINE.md — kayıtlı kullanıcı kararı (08–09.12.2026)",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
+    },
+    {
+      "id": "V6-DEF-0002",
+      "title": "Özel iki bot eş zamanlı yük testi",
+      "status": "WAIVED",
+      "phase_id": "V6-AUD",
+      "evidence": [
+        "DONANIM.md; docs/v6/RESOURCE_BASELINE.md — kayıtlı kullanıcı kararı (08–09.12.2026)",
+        "BASE-DESKTOP-002"
+      ],
+      "owner": "V6-AUD",
+      "source_task_id": "V6-AUD-004",
+      "target_task_id": null,
+      "scope": "Yalnız BASE-DESKTOP-002; hedef yeni bileşen kabul ölçümü ve pasif izleme kapsam dışında değildir.",
+      "reason": "Kayıtlı kullanıcı kararı; ayrı test zorunluluğu kaldırıldı.",
+      "blocking": false,
+      "severity": "LOW",
+      "related_id": null,
+      "acceptance": "WAIVED ölçüm PASS veya görev DONE değildir; yeni bileşen aktivasyon ölçümü korunur.",
+      "approval_ref": "DONANIM.md; docs/v6/RESOURCE_BASELINE.md — kayıtlı kullanıcı kararı (08–09.12.2026)",
+      "history": [
+        {
+          "status": "WAIVED",
+          "reason": "Önceden kayıtlı kullanıcı kapsam kararı.",
+          "evidence": [
+            "DONANIM.md; docs/v6/RESOURCE_BASELINE.md — kayıtlı kullanıcı kararı (08–09.12.2026)",
+            "BASE-DESKTOP-002"
+          ],
+          "approval_ref": "DONANIM.md; docs/v6/RESOURCE_BASELINE.md — kayıtlı kullanıcı kararı (08–09.12.2026)",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
+    }
+  ]
+}
