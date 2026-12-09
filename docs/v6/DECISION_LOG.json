@@ -340,6 +340,49 @@
           "ci_run_id": null
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0010",
+      "title": "SEC-003 repo/CI kapsamı kabulü ve sonraki aktivasyon kapıları",
+      "status": "DONE",
+      "phase_id": "V6-SEC",
+      "owner": "V6-SEC",
+      "source_task_id": "V6-SEC-003",
+      "category": "SECURITY",
+      "rationale": "Repo ve CI güvenlik kontrolleri doğrulandı; mevcut V5'i ve doğrulanmamış hedef hostu değiştirmeden görev kapsamı kabulü. Gerçek runtime ve repo geneli SHA uygulaması kendi zorunlu aktivasyon/release görevlerinde engelleyici kanıt gerektirir.",
+      "alternatives": [
+        "V5/Main ve hostu şimdi değiştirmek (yasak/onaysız)",
+        "Belirsiz güvenlik kontrollerini kaldırmak veya ertelemek (reddedildi)",
+        "Repo/CI kapsamı kabulü, OPS-005 ve REL-003 engelleyici kapıları (onaylandı)"
+      ],
+      "consequences": "User-approved scoped repository and V6 CI acceptance: three Action SHA pins, minimum permissions, trusted workflow/fork policy, active Main Ruleset, Dependabot screenshot, 191 npm + 9 Python SBOM/license metadata and OSV 200/200 no known advisories, verified hash lock and offline reference tests; XPH-0002 CLOSED. Actual runtime inventory/security and global SHA enforcement remain OPEN HIGH blocking XPH-0022 OPS-005 and XPH-0023 REL-003, not waived; no runtime activation or Main transfer. Full legal license review SEC-004; advisory coverage and SBOM semantic/schema/legal limits recorded. 10.12.2026 — kullanıcı: 'Cl tamamönerilerini kabul ediyorum' (SEC-003 repo/CI kapsamı kabulü; gerçek runtime OPS-005/XPH-0022 ve repo geneli SHA REL-003/XPH-0023 engelleyici kapıları korunur).",
+      "supersedes": null,
+      "approval_ref": "10.12.2026 — kullanıcı: 'Cl tamamönerilerini kabul ediyorum' (SEC-003 repo/CI kapsamı kabulü; gerçek runtime OPS-005/XPH-0022 ve repo geneli SHA REL-003/XPH-0023 engelleyici kapıları korunur).",
+      "evidence": [
+        "docs/v6/SEC-003-SUPPLY-CHAIN.md",
+        "docs/v6/SEC-003-OWNER-SETTINGS.md",
+        "docs/v6/SEC-003-RUNTIME-DEPENDENCY-BOUNDARY.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48422163387",
+        "V6-XPH-0022",
+        "V6-XPH-0023"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Kullanıcı dar kabul kapsamını açıkça onayladı; iki HIGH blocker açık kalır, waiver/deferral yok.",
+          "evidence": [
+            "docs/v6/SEC-003-SUPPLY-CHAIN.md",
+            "docs/v6/SEC-003-OWNER-SETTINGS.md",
+            "docs/v6/SEC-003-RUNTIME-DEPENDENCY-BOUNDARY.md",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/48422163387",
+            "V6-XPH-0022",
+            "V6-XPH-0023"
+          ],
+          "approval_ref": "10.12.2026 — kullanıcı: 'Cl tamamönerilerini kabul ediyorum' (SEC-003 repo/CI kapsamı kabulü; gerçek runtime OPS-005/XPH-0022 ve repo geneli SHA REL-003/XPH-0023 engelleyici kapıları korunur).",
+          "commit_sha": "dfd8dc80f1e64d9760fb4801edc6ce0187623e17",
+          "ci_run_id": 48422163387
+        }
+      ]
     }
   ]
 }

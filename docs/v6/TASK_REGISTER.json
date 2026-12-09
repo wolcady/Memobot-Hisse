@@ -289,7 +289,7 @@
       "id": "V6-SEC-003",
       "phase_id": "V6-SEC",
       "title": "Actions izinleri ve tedarik güvenliği",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 21,
       "evidence": [
         "docs/v6/SEC-003-SUPPLY-CHAIN.md",
@@ -344,11 +344,15 @@
         "docs/v6/SEC-003-RUNTIME-DEPENDENCY-BOUNDARY.md",
         "V6-XPH-0022",
         "V6-XPH-0023",
-        "Repository/CI scope complete; proposed scoped acceptance pending user confirmation, actual host remains UNKNOWN and blocked."
+        "Repository/CI scope complete; proposed scoped acceptance pending user confirmation, actual host remains UNKNOWN and blocked.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48422163387",
+        "CI 48422163387/job 148726051322 exact HEAD dfd8dc80f1e64d9760fb4801edc6ce0187623e17 SUCCESS; all three mandatory steps success, 329 tests, 323 pass, 6 PostgreSQL skip, 0 fail. Main unchanged and protected by active Ruleset 29146996; V6 unaffected; 23 cross-phase findings, 22 OPEN and 1 CLOSED. Dependabot owner screenshot independently reviewed visually: dependency graph ON, automatic submission disabled, Dependabot alerts ON, security updates OFF, grouped updates OFF, version updates not configured (create dependabot.yml shown), malware alerts OFF, one auto-triage rule enabled (contents unknown). Settings API unavailable; no assertion of independent API verification of Dependabot. Actions screenshot and workflow controls recorded; actual fork egress/security test remains OPS-005. No additional settings changes.",
+        "V6-ADR-0010",
+        "10.12.2026 — kullanıcı: 'Cl tamamönerilerini kabul ediyorum' (SEC-003 repo/CI kapsamı kabulü; gerçek runtime OPS-005/XPH-0022 ve repo geneli SHA REL-003/XPH-0023 engelleyici kapıları korunur)."
       ],
-      "acceptance": "Exact action pins, minimum permissions and trusted fork/PR policy, actual Main protection and Dependabot configuration/approval, full CI and runtime dependency inventory, R56 transitive pins/hashes/offline schema controls, SBOM and advisory coverage, negative tests and exact CI evidence; no acceptance until verified or explicitly documented permitted scope limits. No automatic updates/merge or new tool integration without approval.",
-      "commit_sha": null,
-      "ci_run_id": null,
+      "acceptance": "User-approved scoped repository and V6 CI acceptance: three Action SHA pins, minimum permissions, trusted workflow/fork policy, active Main Ruleset, Dependabot screenshot, 191 npm + 9 Python SBOM/license metadata and OSV 200/200 no known advisories, verified hash lock and offline reference tests; XPH-0002 CLOSED. Actual runtime inventory/security and global SHA enforcement remain OPEN HIGH blocking XPH-0022 OPS-005 and XPH-0023 REL-003, not waived; no runtime activation or Main transfer. Full legal license review SEC-004; advisory coverage and SBOM semantic/schema/legal limits recorded. 10.12.2026 — kullanıcı: 'Cl tamamönerilerini kabul ediyorum' (SEC-003 repo/CI kapsamı kabulü; gerçek runtime OPS-005/XPH-0022 ve repo geneli SHA REL-003/XPH-0023 engelleyici kapıları korunur).",
+      "commit_sha": "dfd8dc80f1e64d9760fb4801edc6ce0187623e17",
+      "ci_run_id": 48422163387,
       "resource_status": "NOT_APPLICABLE"
     },
     {
