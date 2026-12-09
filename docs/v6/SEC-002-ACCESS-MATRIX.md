@@ -1,5 +1,5 @@
 # V6-SEC-002 — Veri ve erişim matrisi (önerilen sözleşme)
-10.12.2026 | CI_PENDING | ADR-0007 | Uygulanmadı
+10.12.2026 | DONE — assessment only | ADR-0007 | Uygulanmadı
 A = aday, ancak açık sınıflandırma/lisans/yayın onayı + allowlist; D = DENY; C = yalnız izinli, erişim kontrollü ücretsiz alan ve ayrı onay; yerel erişim de rol ve amaçla sınırlı. Varsayılan DENY. Public repo/log/cache/artifact okuyucusunun yetkisi güven sınırı değildir. Secret masking tek başına koruma değil.
 | İçerik | Yerel/özel operasyon | Public Git kodu | Public runner girdisi | Public log/cache/artifact |
 |---|---|---|---|---|
@@ -22,3 +22,5 @@ A = aday, ancak açık sınıflandırma/lisans/yayın onayı + allowlist; D = DE
 | Yerel bot/model import | Mevcut risk/emir yetkisi değişmez | Doğrulanmış izinli çıktı import; aktivasyon ayrı onay |
 ## Fail-closed kontrol noktaları
 Sınıflandırma ve source/dataset ID, lisans/entitlement, kullanım/saklama/yeniden dağıtım/cloud izni, kod ve veri SHA, manifest ve çıktı kontrolü, ücretsiz bütçe ve yetkili workflow; eksikse ilgili BLOCKED kodu. Secret veya private payload varsa deny; raw log ve artifact yükleme yok. No private tokens in public research. SEC-003/004/005/006 ve CLD-003/006 doğrulama görevleri ayrı; XPH-0020/0021. Şu an gerçek veri veya model aktarımı yapılmadı. Main, V5, visibility, DPAPI, kaynak bütçesi ve uzun cloud backtest politikası değişmedi.
+
+Kabul: https://github.com/wolcady/Memobot-Hisse/actions/runs/48406535219; tasarım değerlendirmesi, uygulama veya yayın izni değil. ADR-0007 APPROVAL_PENDING.

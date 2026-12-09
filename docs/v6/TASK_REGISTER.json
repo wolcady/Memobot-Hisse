@@ -266,7 +266,7 @@
       "id": "V6-SEC-002",
       "phase_id": "V6-SEC",
       "title": "Public uygunluk",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 21,
       "evidence": [
         "docs/v6/SEC-002-PUBLIC-READINESS.md",
@@ -276,11 +276,13 @@
         "V6-ADR-0007",
         "V6-XPH-0020",
         "V6-XPH-0021",
-        "Read-only metadata: existing PUBLIC, no license detected, no tracked dataset/model binaries in checked extensions, source/dataset registries empty. Publication suitability NOT_APPROVED; no repository or visibility change."
+        "Read-only metadata: existing PUBLIC, no license detected, no tracked dataset/model binaries in checked extensions, source/dataset registries empty. Publication suitability NOT_APPROVED; no repository or visibility change.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48406535219",
+        "Exact HEAD 0891a7a670bdc3dab7aa1ae6860191c80a10945c; CI 48406535219/job 148670230461 SUCCESS; governance/test/build required steps SUCCESS. 329 tests, 323 pass, 6 PostgreSQL skips, zero fail; DPAPI serial 3/3. SEC-001 opt-in audit step skipped as expected for SEC-002 documentation commit. Assessment accepted, not authorization for publication, repo creation, visibility change, license, data transfer or runtime activation."
       ],
-      "acceptance": "Publication readiness report and explicit data/access matrix; compare existing public, private-only, clean public research architecture; document gaps, consent gates, zero-cost and future cloud acceptance. CI success required for assessment acceptance; actual publication/creation/visibility/license approval remains separate.",
-      "commit_sha": null,
-      "ci_run_id": null,
+      "acceptance": "Publication-readiness assessment and access matrix accepted with exact CI evidence; ADR-0007 remains APPROVAL_PENDING for actual separation/publication. Existing public repo not certified publication-ready; RISK-0003 OPEN; CLD-003/006 XPH-0020/0021 implementation gates preserved. No new repo, visibility or runtime changes.",
+      "commit_sha": "0891a7a670bdc3dab7aa1ae6860191c80a10945c",
+      "ci_run_id": 48406535219,
       "resource_status": "NOT_APPLICABLE"
     },
     {

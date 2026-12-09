@@ -1,5 +1,5 @@
 # V6-SEC-002 — Public GitHub uygunluk raporu
-10.12.2026 | CI_PENDING | V1.1 s.21 | ADR-0007 APPROVAL_PENDING
+10.12.2026 | DONE — assessment only | V1.1 s.21 | ADR-0007 APPROVAL_PENDING
 ## Giriş ve kanıt
 SEC-001 DONE; kabul kayıt CI 48405055530/job 148664900052 SUCCESS (ff21ffc84fe513b4e1f1f396feb4f1d62e75dd50), zorunlu üç adım başarılı, Main değişmedi, aktif CI yok. SEC-001 denetimi yalnız erişilen kapsam: iki UI placeholder FALSE_POSITIVE, doğrulanmış sır 0; üç erişilemeyen job ve diğer erişilemeyen yüzeyler UNKNOWN, RISK-0003 OPEN. Bu rapor yeni yayın onayı değildir.
 ## Mevcut durum
@@ -25,3 +25,8 @@ V6-ADR-0007 APPROVAL_PENDING yalnız ayrı repo/visibility/yayın kararı; mevcu
 - https://docs.github.com/en/actions/concepts/billing-and-usage
 - https://docs.github.com/en/billing/concepts/product-billing/github-actions
 - https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository
+
+## Kabul kanıtı
+Exact HEAD 0891a7a670bdc3dab7aa1ae6860191c80a10945c; CI 48406535219/job 148670230461 SUCCESS; governance/test/build required steps SUCCESS. 329 tests, 323 pass, 6 PostgreSQL skips, zero fail; DPAPI serial 3/3. SEC-001 opt-in audit step skipped as expected for SEC-002 documentation commit. Assessment accepted, not authorization for publication, repo creation, visibility change, license, data transfer or runtime activation.
+https://github.com/wolcady/Memobot-Hisse/actions/runs/48406535219
+Nihai kayıt CI başarılı olmadan SEC-003 açılmaz. SEC-003 R47/R48 and XPH-0002; gerçek entegrasyon için ayrı repo değerlendirme/onay kapısı geçerli.
