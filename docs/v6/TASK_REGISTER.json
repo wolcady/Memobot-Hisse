@@ -397,7 +397,7 @@
       "id": "V6-SEC-005",
       "phase_id": "V6-SEC",
       "title": "Sıfır ücret politikası",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 21,
       "evidence": [
         "docs/v6/SEC-005-ZERO-COST.md",
@@ -405,11 +405,16 @@
         "scripts/v6-zero-cost.py",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/48426451283",
         "SEC-004 closing record exact HEAD 9740700a1031d7f8f1b5a6b61ba481ba7153dd90 / CI 48426451283/job 148741236145 SUCCESS; required steps passed.",
-        "Initial offline zero additional cost reference guard; owner actual billing and quota UNKNOWN; XPH-0029 open."
+        "Initial offline zero additional cost reference guard; owner actual billing and quota UNKNOWN; XPH-0029 open.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48427236853",
+        "Exact HEAD 6601634f7dce9e8748d4e6cd5bec2a5c3b881850; CI 48427236853/job 148744008202 SUCCESS; mandatory governance/test/build success; 28 negative checks and two positive/warning checks PASS; 329 tests, 323 passed, six PostgreSQL skipped, zero fail; DPAPI 3/3.",
+        "2026-12-10 owner-provided billing screenshots visually reviewed: personal GitHub Free, account-level zero additional budget and Usage blocked for Actions, Git LFS, Codespaces, Packages and All AI Credit SKUs; included usage alerts On; Actions billable usage zero at observation. No raw screenshot, private account consumption figures or payment details retained in public repository. Evidence is point-in-time, not authenticated fresh quota or independent API verification; exact alert thresholds and SKU interactions not independently verified.",
+        "V6-XPH-0029",
+        "V6-RISK-0004"
       ],
-      "acceptance": "Zero additional spend policy, official service limits/terms, offline preflight fail-closed tests, verified owner hard-stop/alerts or explicit blocked state, downstream quota/reservation/dispatch gate; no paid service, activation or Main change.",
-      "commit_sha": null,
-      "ci_run_id": null,
+      "acceptance": "Scoped zero additional cost policy and owner budget/alerts assessment accepted. Standard hosted runner only; paid APIs/LLM/storage/fallback, heavy local fallback and keepalive prohibited. Offline reference preflight verified by 2 positive/warning and 28 negative checks; owner screenshot shows account-level zero budgets/usage blocked and included alerts enabled. No account settings changed. Actual fresh trusted quota, cost projection, atomic cross-bot reservation and safe monitor/stop/dispatch remain mandatory CLD-007/XPH-0029 HIGH blocking, RISK-0004 OPEN; no automatic or paid research activation. No guarantee of future billing; no raw private account data published. Existing CI and Main/V5 unchanged.",
+      "commit_sha": "6601634f7dce9e8748d4e6cd5bec2a5c3b881850",
+      "ci_run_id": 48427236853,
       "resource_status": "NOT_APPLICABLE"
     },
     {

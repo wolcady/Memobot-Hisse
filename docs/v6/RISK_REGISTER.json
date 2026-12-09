@@ -172,7 +172,8 @@
       "evidence": [
         "docs/v6/SEC-005-ZERO-COST.md",
         "docs/v6/SEC-005-ZERO-COST-POLICY.json",
-        "V6-XPH-0029"
+        "V6-XPH-0029",
+        "SEC-005 owner screenshot visually verified; RISK remains OPEN pending CLD-007 trusted quota and enforcement."
       ],
       "owner": "V6-CLD",
       "source_task_id": "V6-GOV-001",

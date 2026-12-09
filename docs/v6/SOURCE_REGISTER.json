@@ -255,7 +255,8 @@
         "docs/v6/SEC-004-RIGHTS-POLICY.json",
         "V6-ADR-0011: personal non-commercial purpose only; operation-specific rights unverified unless independently established; no eligibility upgrade.",
         "docs/v6/SEC-005-ZERO-COST.md",
-        "2026-12-10 official billing/terms review: public standard compute free; private included compute monetary credit; actual account/storage/cache quota and budget UNKNOWN; CLD-007 XPH-0029."
+        "2026-12-10 official billing/terms review: public standard compute free; private included compute monetary credit; actual account/storage/cache quota and budget UNKNOWN; CLD-007 XPH-0029.",
+        "SEC-005 owner budget controls visually verified, point-in-time only; no fresh trusted quota or research authorization; XPH-0029 remains open."
       ]
     },
     {
