@@ -68,6 +68,8 @@
         "V6-ADR-0004",
         "docs/v6/SEC-001-AUDIT.md",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/48361313491",
+        "docs/v6/SEC-001-AUDIT.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48402405496",
         "docs/v6/SEC-001-AUDIT.md"
       ],
       "owner": "V6-SEC",
@@ -114,6 +116,17 @@
           "evidence": [
             "docs/v6/SEC-001-AUDIT.md",
             "https://github.com/wolcady/Memobot-Hisse/actions/runs/48361313491"
+          ],
+          "approval_ref": null,
+          "commit_sha": null,
+          "ci_run_id": null
+        },
+        {
+          "status": "OPEN",
+          "reason": "Both observed heuristic matches adjudicated FALSE_POSITIVE based on independent source/UI inspection; remaining exposure scope UNKNOWN; risk stays OPEN.",
+          "evidence": [
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/48402405496",
+            "docs/v6/SEC-001-AUDIT.md"
           ],
           "approval_ref": null,
           "commit_sha": null,

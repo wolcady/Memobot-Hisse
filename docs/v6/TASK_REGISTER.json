@@ -233,7 +233,7 @@
       "id": "V6-SEC-001",
       "phase_id": "V6-SEC",
       "title": "Geçmiş ve sır denetimi",
-      "status": "CI_PENDING",
+      "status": "VALIDATING",
       "plan_page": 21,
       "evidence": [
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/48326115072",
@@ -249,7 +249,9 @@
         "Existing Git and Python standard-library heuristic audit implemented; local synthetic Linux self-test 5 checks PASS, Windows CI and reachable history results pending. No full coverage or task acceptance claimed. No third-party scanner executed.",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/48361313491",
         "CI 48361313491/job 148508305886 exact HEAD 9c75d456c686b6b8f468e84d71a52ac035e015fd: required governance/test/build and synthetic/history step SUCCESS; 329 tests, 323 pass, 6 skipped, zero fail; 2105 reachable objects, 1220 scanned, 34 unique ref tips, 2 credential_url matching objects, other six rules zero. REVIEW_REQUIRED; no confirmed secret or clean audit.",
-        "Bounded credential classification added (scheme, generic pair, host category, current HEAD, source category, change-commit count). No raw paths, values, object IDs, commit IDs or network verification; CI_PENDING; no acceptance."
+        "Bounded credential classification added (scheme, generic pair, host category, current HEAD, source category, change-commit count). No raw paths, values, object IDs, commit IDs or network verification; CI_PENDING; no acceptance.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48402405496",
+        "CI 48402405496/job 148655391292 SUCCESS; exact HEAD 12452f39b4a29e943b60389154076d410043556b; governance/test/build/history audit all successful, 329 tests (323 pass, 6 skipped), synthetic 11/11; 2115 reachable, 1226 scanned, 34 unique ref tips; 2 PostgreSQL objects. Independent connector review of current and initial source confirms both matches are identical generic example literals in UI placeholder metadata, not default values or server-side credentials; UI input uses separate value and placeholder fields. Both findings FALSE_POSITIVE (placeholder); no credential value, raw URL or host emitted. Classification is source-based, not live credential verification. Other audit surfaces remain open; SEC-001 not accepted."
       ],
       "acceptance": "Read-only reachable history audit, explicit inventory and coverage limits (including LFS/releases/artifacts/CI logs/issues/config/examples), redacted findings and separate remediation approval as applicable; sufficient audit evidence and successful CI required. Any scanner must pass security/hash gate; manual heuristic not equivalent to full scanner coverage. No acceptance yet.",
       "commit_sha": null,
