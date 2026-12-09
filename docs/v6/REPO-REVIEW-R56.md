@@ -30,3 +30,16 @@ Six governance wheel hashes verified and CI lock prepared; explicit offline regi
 
 CI 48416419808/job 148705621661 exact HEAD c9392402ab317e43cdac4006b42e70ce1a8aa8c4 SUCCESS; approved OSV API 200/200, 0 affected identities, 9 synthetic checks, NO_KNOWN_ADVISORIES; 329 tests/323 pass/6 skip/0 fail, governance and build PASS. Scope only pinned npm and CI Python, not runtime Python or action internals.
 Hash-enforced install previously passed CI 48413812172; local Python SBOM/license evidence pending new CI. XPH-0002 IN_PROGRESS. No runtime or CLD/LRN approval.
+
+## SEC-003 scoped acceptance — XPH-0002
+CI 48417543891/job 148709635885 exact HEAD fb2feecd6b5725d1d85939fecdc33d01e675830e SUCCESS; governance, npm test (329 total, 323 pass, 6 PostgreSQL skip, 0 fail), build PASS. Local Python inventory 9/9, license claims 9/9, R56 six all have license file metadata/presence; 7 MIT, 1 MIT-CMU, 1 PSF-2.0 total; et-xmlfile/openpyxl no separately detected license files, metadata MIT. Python inventory SHA256 c8510378c2ad6b389c0dc1d69a550601a6e3ef2fa53619d2aba0fb0f18992b38. npm lock 191 components, 192 graph nodes, 269 edges, 0 missing graph nodes/licenses; installed 141 components, 142 nodes, 218 edges, 0 missing graph nodes/licenses. Five synthetic checks PASS, INVENTORY_CHECK_PASS. Metadata and graph reference coverage, not full CycloneDX schema/semantic edge parity or legal clearance.
+R56 existing Windows/Python 3.12 CI-only finding resolved: 6 exact version/hash wheel identities verified against PyPI metadata/bytes and hash-enforced install; offline schema guard and negative tests; OSV 6 included in 200/200 query with no known advisories; six installed license claims and license-file presence verified; local SBOM inventory validated against lock. No runtime, CLD/LRN extension, full legal clearance or future security guarantee. R56 scoped closure only.
+https://github.com/wolcady/Memobot-Hisse/actions/runs/48417543891
+https://github.com/wolcady/Memobot-Hisse/actions/runs/48412087914
+https://github.com/wolcady/Memobot-Hisse/actions/runs/48413812172
+https://github.com/wolcady/Memobot-Hisse/actions/runs/48416419808
+https://github.com/wolcady/Memobot-Hisse/actions/runs/48409733636
+docs/v6/REPO-REVIEW-R56.md
+requirements-ci-governance-win-py312.lock.txt
+scripts/v6-sbom-license.py
+Closure record CI pending. Existing CI-only R56 remains CI_PASSED; new host/runtime/CLD/LRN use still requires separate review and approval.

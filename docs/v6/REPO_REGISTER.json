@@ -436,7 +436,7 @@
       "id": "V6-R47",
       "title": "osv-scanner",
       "url": "https://github.com/google/osv-scanner",
-      "status": "CANDIDATE",
+      "status": "REJECTED",
       "pin": "v2.7.1",
       "license": "Apache-2.0",
       "evidence": [
@@ -447,14 +447,16 @@
         "docs/v6/REPO-REVIEW-OSV-API.md",
         "V6-ADR-0008",
         "10.12.2026 — kullanıcı: 'öneri kabul devam edelim' (OSV-Scanner yerine doğrudan ücretsiz OSV API; yalnız public paket isim/sürümleri, mevcut CI, özel veri/kaynak kodu yok, yeni paket yok).",
-        "OSV API alternative only, R47 executable not approved; CI pending."
+        "OSV API alternative only, R47 executable not approved; CI pending.",
+        "Rejected for SEC-003 execution at v2.7.1 only; approved direct OSV API alternative 200/200 succeeded CI 48416419808; binary toolchain provenance/security remains unknown. Not a permanent rejection.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48416419808"
       ]
     },
     {
       "id": "V6-R48",
       "title": "cyclonedx-node-npm",
       "url": "https://github.com/CycloneDX/cyclonedx-node-npm",
-      "status": "CANDIDATE",
+      "status": "REJECTED",
       "pin": "v7.0.1",
       "license": "Apache-2.0",
       "evidence": [
@@ -462,7 +464,9 @@
         "https://github.com/CycloneDX/cyclonedx-node-npm/releases/tag/v7.0.1",
         "https://github.com/advisories/GHSA-v75r-vx73-82pj",
         "https://docs.npmjs.com/cli/commands/npm-sbom/",
-        "Prefer existing npm sbom as baseline; additional package not needed until coverage comparison. No new installation or approval; candidate retained."
+        "Prefer existing npm sbom as baseline; additional package not needed until coverage comparison. No new installation or approval; candidate retained.",
+        "Not selected for current SEC-003 scope: native npm SBOM verified lock identity coverage 191/191, graph refs and licenses complete; external package adds unverified supply chain without demonstrated need. Reassess for stricter schema/graph scope or OPS-005 if necessary.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48417543891"
       ]
     },
     {
@@ -554,7 +558,16 @@
         "https://github.com/python-jsonschema/jsonschema/security/advisories",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/48302760902",
         "AUD-001 initial SHA a5f60e964f6ab9166e0c47c8531f409c1840e5a4 / job 148299126691: pinned install and all governance checks passed; existing CI-only use, not approval for runtime or CLD/LRN expansion.",
-        "SEC-003: transitive pin/hash/SBOM/advisory checks pending; host/resource benchmark UNKNOWN."
+        "SEC-003: transitive pin/hash/SBOM/advisory checks pending; host/resource benchmark UNKNOWN.",
+        "R56 existing Windows/Python 3.12 CI-only finding resolved: 6 exact version/hash wheel identities verified against PyPI metadata/bytes and hash-enforced install; offline schema guard and negative tests; OSV 6 included in 200/200 query with no known advisories; six installed license claims and license-file presence verified; local SBOM inventory validated against lock. No runtime, CLD/LRN extension, full legal clearance or future security guarantee. R56 scoped closure only.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48417543891",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48412087914",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48413812172",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48416419808",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48409733636",
+        "docs/v6/REPO-REVIEW-R56.md",
+        "requirements-ci-governance-win-py312.lock.txt",
+        "scripts/v6-sbom-license.py"
       ]
     }
   ]

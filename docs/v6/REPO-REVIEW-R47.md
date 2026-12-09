@@ -11,3 +11,5 @@
 Sources: https://github.com/google/osv-scanner/releases/tag/v2.7.1 ; https://github.com/google/osv-scanner/blob/v2.7.1/go.mod ; https://go.dev/doc/devel/release ; https://google.github.io/osv-scanner/
 
 10.12.2026: ADR-0008 explicit user approval of direct public OSV API alternative only (see docs/v6/REPO-REVIEW-OSV-API.md). R47 binary remains HOLD, not installed or approved; no candidate ID change. API CI pending.
+
+REJECTED for this task at v2.7.1 only: binary gate remains unresolved, approved direct API returned 200/200 and zero known advisories CI 48416419808. Future safe pin may be reconsidered. No executable installed.

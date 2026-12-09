@@ -45,7 +45,7 @@
     {
       "id": "V6-XPH-0002",
       "title": "R56 CI transitif bağımlılık pin/hash ve güvenlik kanıtı eksik",
-      "status": "IN_PROGRESS",
+      "status": "CLOSED",
       "source_task_id": "V6-AUD-001",
       "target_task_id": "V6-SEC-003",
       "relation": "AFFECTS",
@@ -60,7 +60,15 @@
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/48412087914",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/48409733636",
         "requirements-ci-governance-win-py312.lock.txt",
-        "docs/v6/SEC-003-R56-WHEEL-METADATA.md"
+        "docs/v6/SEC-003-R56-WHEEL-METADATA.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48417543891",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48412087914",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48413812172",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48416419808",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48409733636",
+        "docs/v6/REPO-REVIEW-R56.md",
+        "requirements-ci-governance-win-py312.lock.txt",
+        "scripts/v6-sbom-license.py"
       ],
       "finding_type": "DEPENDENCY_SUPPLY_CHAIN",
       "target_phase_id": "V6-SEC",
@@ -97,6 +105,34 @@
           "ci_run_id": null,
           "acceptance_evidence": [],
           "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        },
+        {
+          "status": "CLOSED",
+          "reason": "R56 existing Windows/Python 3.12 CI-only finding resolved: 6 exact version/hash wheel identities verified against PyPI metadata/bytes and hash-enforced install; offline schema guard and negative tests; OSV 6 included in 200/200 query with no known advisories; six installed license claims and license-file presence verified; local SBOM inventory validated against lock. No runtime, CLD/LRN extension, full legal clearance or future security guarantee. R56 scoped closure only.",
+          "evidence": [
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/48417543891",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/48412087914",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/48413812172",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/48416419808",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/48409733636",
+            "docs/v6/REPO-REVIEW-R56.md",
+            "requirements-ci-governance-win-py312.lock.txt",
+            "scripts/v6-sbom-license.py"
+          ],
+          "commit_sha": "fb2feecd6b5725d1d85939fecdc33d01e675830e",
+          "ci_run_id": 48417543891,
+          "acceptance_evidence": [
+            "9/9 CI wheel identity/hash and license inventory; R56 6/6",
+            "OSV 200/200; R56 included; 0 known advisories",
+            "Python SBOM exact installed identity/hash scope; no legal clearance"
+          ],
+          "retest_evidence": [
+            "48413812172 hash-enforced installs, governance and offline tests PASS",
+            "48409733636 offline schema negative tests PASS",
+            "48417543891 five inventory checks, governance, npm test/build PASS"
+          ],
           "approval_ref": null,
           "deferred_to_task_id": null
         }
