@@ -1,5 +1,5 @@
 # V6-SEC-006 — Public approval and block states
-10.12.2026 | CI_PENDING | Master Plan V1.1 p.21
+10.12.2026 | DONE — scoped reference | Master Plan V1.1 p.21
 Entry SEC-005 final closure exact HEAD 56d75e787f7a59749a50a461d0011dd825d57706; CI 48428047742/job 148746882013 SUCCESS; mandatory governance/test/build PASS. Main unchanged; no active CI. SEC-001 through SEC-005 accepted in scoped assessment/CI boundaries, not authorization for publication or actual research dispatch. Existing repo public; no visibility or Main change.
 
 ## Binding decision
@@ -12,3 +12,7 @@ docs/v6/SEC-006-PUBLIC-POLICY.json, scripts/v6-public-gate.py; composes SEC-004 
 - BLOCKED_APPROVAL: no exact active owner approval, or approval-related cost gate veto.
 - BLOCKED_SECURITY: unsafe operation, invalid identity/hash, incomplete manifest or untrusted scan/commit.
 These are reference decisions, not authenticated runtime evidence or real security scans. Single synthetic positive, negative scenarios including all 18 current source IDs; no actual eligible publication. Existing CI only, no egress. Actual CLD-003/006/007 trusted inputs, runtime egress enforcement, signed/verified approval evidence, atomic quota reservation, manifest and real tests required; REL-003 release authorization separate. XPH-0020/21/29 HIGH blocking, XPH-0023 preserved, RISK-0003/0004 OPEN. SEC-006 remains CI_PENDING. CPU metadata only, GPU NO, no host activation/resource change.
+
+## Final scoped acceptance — 10.12.2026
+Exact HEAD b31b4ca3bce5391e32439979993e4373a02808ea, CI [48428774615](https://github.com/wolcady/Memobot-Hisse/actions/runs/48428774615), job 148749401634 SUCCESS; all mandatory steps PASS; 329 npm tests (323 pass, six PostgreSQL skipped, zero fail), isolated DPAPI 3/3. Scoped publication approval and fail-closed reference policy accepted: empty actual approval registry; exact destination/surface/content/code SHA/manifest and payload digests/source scope/expiry matching; composed SEC-004 rights and SEC-005 cost guards; private/security/license/free/approval block reasons; one synthetic positive and 62 negative checks PASS. All 18 existing source identities remain unauthorized for new publication. ADR-0007 APPROVAL_PENDING; no actual publication, new repo, visibility change, source activation or dispatch. Actual trusted evidence, byte-binding, egress and quota enforcement required in CLD-003/006/007, release approval REL-003; XPH-0020/21/29 and XPH-0023 retained, RISK-0003/0004 OPEN. No legal or exhaustive security clearance asserted.
+SEC phase acceptance 6/6; closure record itself must pass CI before BDA. See PHASE-02-CLOSE.md and PHASE-02-HANDOFF.md.

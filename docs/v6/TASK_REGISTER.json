@@ -421,7 +421,7 @@
       "id": "V6-SEC-006",
       "phase_id": "V6-SEC",
       "title": "Public onay ve blokaj",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 21,
       "evidence": [
         "docs/v6/SEC-006-PUBLIC-GATE.md",
@@ -434,11 +434,13 @@
         "V6-XPH-0029",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/48428047742",
         "SEC-005 final closure exact HEAD 56d75e787f7a59749a50a461d0011dd825d57706 / CI 48428047742/job 148746882013 SUCCESS; required steps passed.",
-        "Offline composite public approval and block gate; no actual approval, no new repo or publication."
+        "Offline composite public approval and block gate; no actual approval, no new repo or publication.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48428774615",
+        "Exact HEAD b31b4ca3bce5391e32439979993e4373a02808ea; CI 48428774615/job 148749401634 SUCCESS; governance/test/build PASS, SEC-006 one synthetic positive and 62 negatives PASS, zero real approvals; 329 npm tests 323 passed, 6 skipped, 0 failed, DPAPI isolated 3/3."
       ],
-      "acceptance": "Explicit separate publication approval rule and empty real registry, scoped exact digest/surface/destination checks, fail-closed source/free/private/security/approval reasons, negative tests and downstream actual enforcement blockers; no publication or activation without separate owner approval.",
-      "commit_sha": null,
-      "ci_run_id": null,
+      "acceptance": "Scoped publication approval and fail-closed reference policy accepted: empty actual approval registry; exact destination/surface/content/code SHA/manifest and payload digests/source scope/expiry matching; composed SEC-004 rights and SEC-005 cost guards; private/security/license/free/approval block reasons; one synthetic positive and 62 negative checks PASS. All 18 existing source identities remain unauthorized for new publication. ADR-0007 APPROVAL_PENDING; no actual publication, new repo, visibility change, source activation or dispatch. Actual trusted evidence, byte-binding, egress and quota enforcement required in CLD-003/006/007, release approval REL-003; XPH-0020/21/29 and XPH-0023 retained, RISK-0003/0004 OPEN. No legal or exhaustive security clearance asserted.",
+      "commit_sha": "b31b4ca3bce5391e32439979993e4373a02808ea",
+      "ci_run_id": 48428774615,
       "resource_status": "NOT_APPLICABLE"
     },
     {
