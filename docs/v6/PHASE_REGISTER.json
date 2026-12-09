@@ -60,7 +60,7 @@
       "id": "V6-BDA",
       "number": 3,
       "title": "BIST veri ajanı ve point-in-time arşiv",
-      "status": "PLANNED",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "V6-AUD",
         "V6-SEC"

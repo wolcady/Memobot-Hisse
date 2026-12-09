@@ -302,7 +302,10 @@
       "title": "BIST PIT ve lisans",
       "mitigation": "Kaynak şartı ve kapsam",
       "status": "OPEN",
-      "evidence": [],
+      "evidence": [
+        "docs/v6/BDA-001-PROVIDER-REVIEW.md",
+        "Current price/action/PIT and storage entitlement unverified; risk remains OPEN for BDA-002."
+      ],
       "owner": "V6-BDA",
       "source_task_id": "V6-GOV-001",
       "target_task_id": "V6-BDA-002",

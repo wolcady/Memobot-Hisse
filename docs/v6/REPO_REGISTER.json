@@ -8,9 +8,13 @@
       "title": "borsapy",
       "url": "https://github.com/saidsurucu/borsapy",
       "status": "CANDIDATE",
-      "pin": null,
-      "license": null,
-      "evidence": []
+      "pin": "0.11.0",
+      "license": "Apache-2.0",
+      "evidence": [
+        "docs/v6/REPO-REVIEW-R01.md",
+        "https://pypi.org/project/borsapy/0.11.0/",
+        "Existing declared version and upstream metadata only; runtime bytes/security/data entitlement UNKNOWN, no new approval."
+      ]
     },
     {
       "id": "V6-R02",

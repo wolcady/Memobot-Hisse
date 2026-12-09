@@ -447,9 +447,15 @@
       "id": "V6-BDA-001",
       "phase_id": "V6-BDA",
       "title": "Sağlayıcı benchmark",
-      "status": "PLANNED",
+      "status": "BLOCKED_LICENSE",
       "plan_page": 22,
-      "evidence": [],
+      "evidence": [
+        "docs/v6/BDA-001-PROVIDER-REVIEW.md",
+        "docs/v6/REPO-REVIEW-R01.md",
+        "scripts/v6-bda-provider-preflight.py",
+        "V6-XPH-0024",
+        "V6-RISK-0008"
+      ],
       "acceptance": null,
       "commit_sha": null,
       "ci_run_id": null,

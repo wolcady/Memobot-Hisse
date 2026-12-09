@@ -14,7 +14,9 @@
         "2026-12-10 initial official source review; no new activation. Data vendor/exchange entitlement required; delayed/EOD visibility is not authorization for non-display or derived data. Actual plan/rate/PIT unknown.",
         "Alternative: Licensed vendor or explicitly permitted EOD source; BDA-001.",
         "docs/v6/SEC-004-RIGHTS-POLICY.json",
-        "V6-ADR-0011: personal non-commercial purpose only; operation-specific rights unverified unless independently established; no eligibility upgrade."
+        "V6-ADR-0011: personal non-commercial purpose only; operation-specific rights unverified unless independently established; no eligibility upgrade.",
+        "docs/v6/BDA-001-PROVIDER-REVIEW.md",
+        "BDA-001 read-only comparison 10.12.2026; no entitlement upgrade, actual rate/latency/PIT UNKNOWN."
       ]
     },
     {
@@ -28,7 +30,9 @@
         "2026-12-10 initial official source review; no new activation. Existing code and requirements pin 0.11.0; adapter license not provider data license. Provider-by-provider exact version terms and rates pending.",
         "Alternative: R01 review and permitted source adapters BDA-001.",
         "docs/v6/SEC-004-RIGHTS-POLICY.json",
-        "V6-ADR-0011: personal non-commercial purpose only; operation-specific rights unverified unless independently established; no eligibility upgrade."
+        "V6-ADR-0011: personal non-commercial purpose only; operation-specific rights unverified unless independently established; no eligibility upgrade.",
+        "docs/v6/BDA-001-PROVIDER-REVIEW.md",
+        "BDA-001 read-only comparison 10.12.2026; no entitlement upgrade, actual rate/latency/PIT UNKNOWN."
       ]
     },
     {
@@ -42,7 +46,9 @@
         "2026-12-10 initial official source review; no new activation. Automated collection/non-display and ML use restricted without express authorization; official interfaces governed separately. Existing reader references TradingViewStream; actual live use UNKNOWN.",
         "Alternative: Permission or replacement with licensed data; BDA-001. No Main/V5 edit.",
         "docs/v6/SEC-004-RIGHTS-POLICY.json",
-        "V6-ADR-0011: personal non-commercial purpose only; operation-specific rights unverified unless independently established; no eligibility upgrade."
+        "V6-ADR-0011: personal non-commercial purpose only; operation-specific rights unverified unless independently established; no eligibility upgrade.",
+        "docs/v6/BDA-001-PROVIDER-REVIEW.md",
+        "BDA-001 read-only comparison 10.12.2026; no entitlement upgrade, actual rate/latency/PIT UNKNOWN."
       ]
     },
     {
@@ -56,7 +62,9 @@
         "2026-12-10 initial official source review; no new activation. Public page, BIST data delayed at least 15 minutes; automation, bulk access, retention, rate and redistribution entitlement unproved.",
         "Alternative: Authorized vendor/EOD source; BDA-001.",
         "docs/v6/SEC-004-RIGHTS-POLICY.json",
-        "V6-ADR-0011: personal non-commercial purpose only; operation-specific rights unverified unless independently established; no eligibility upgrade."
+        "V6-ADR-0011: personal non-commercial purpose only; operation-specific rights unverified unless independently established; no eligibility upgrade.",
+        "docs/v6/BDA-001-PROVIDER-REVIEW.md",
+        "BDA-001 read-only comparison 10.12.2026; no entitlement upgrade, actual rate/latency/PIT UNKNOWN."
       ]
     },
     {
@@ -70,7 +78,9 @@
         "2026-12-10 initial official source review; no new activation. Website informational use; copying, application, distribution and retention require written MKK permission. Existing news adapter requires contractReference and token; no verified free entitlement.",
         "Alternative: Authorized REST agreement or separately permitted company IR; NWS-001.",
         "docs/v6/SEC-004-RIGHTS-POLICY.json",
-        "V6-ADR-0011: personal non-commercial purpose only; operation-specific rights unverified unless independently established; no eligibility upgrade."
+        "V6-ADR-0011: personal non-commercial purpose only; operation-specific rights unverified unless independently established; no eligibility upgrade.",
+        "docs/v6/BDA-001-PROVIDER-REVIEW.md",
+        "BDA-001 read-only comparison 10.12.2026; no entitlement upgrade, actual rate/latency/PIT UNKNOWN."
       ]
     },
     {

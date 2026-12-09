@@ -137,3 +137,6 @@ subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-zero-cost.
 
 # SEC-006: offline public approval and egress reference gate.
 subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-public-gate.py')], check=True)
+
+# BDA-001: offline source eligibility preflight, same CI, no provider requests.
+subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-bda-provider-preflight.py')], check=True)
