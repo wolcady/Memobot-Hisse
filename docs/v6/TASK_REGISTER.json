@@ -169,7 +169,9 @@
         "docs/v6/REPO-REVIEW-R54.md",
         "docs/v6/RESOURCE_BASELINE.md",
         "V6-XPH-0006",
-        "V6-R54"
+        "V6-R54",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48311901507",
+        "CI 48311901507/job 148330979534 failed in cross-phase validator: V6-XPH-0006 invalid related target. related_id is reserved for same-source multi-target findings; V6-XPH-0001 originates GOV-004, not AUD-004. Remove invalid structural link only; hardware blocker remains independent, referenced as evidence. No validator weakening."
       ],
       "acceptance": "Source bottleneck/worker/I/O/network/429/latency inventory, target measurement contract and R54 eight-criterion proposal; actual metrics UNKNOWN, existing waivers and hardware gate preserved; repo approval independent; required CI before task acceptance.",
       "commit_sha": null,

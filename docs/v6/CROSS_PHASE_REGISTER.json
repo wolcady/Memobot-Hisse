@@ -226,7 +226,10 @@
         "server/us/resource-scheduler.ts",
         "server/bist/borsapy.ts",
         "server/research/picture.ts",
-        "server/us/fundamental-research.ts"
+        "server/us/fundamental-research.ts",
+        "Independent hardware activation prerequisite: V6-XPH-0001 (GOV-004 → OPS-001); not a same-source multi-target related_id.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48311901507",
+        "CI 48311901507/job 148330979534 failed in cross-phase validator: V6-XPH-0006 invalid related target. related_id is reserved for same-source multi-target findings; V6-XPH-0001 originates GOV-004, not AUD-004. Remove invalid structural link only; hardware blocker remains independent, referenced as evidence. No validator weakening."
       ],
       "finding_type": "RESOURCE_CONTROL",
       "target_phase_id": "V6-OPS",
@@ -234,7 +237,7 @@
       "temporary_mitigation": "Existing worker settings and limits unchanged, no new local activation, independent broker reconciliation preserved.",
       "retest_plan": "Synthetic saturation/cancel/churn/child worker tests; OPS-001 confirmed target measurement and OPS-006 passive monitoring; no dedicated dual-bot stress test.",
       "due_phase_id": "V6-OPS",
-      "related_id": "V6-XPH-0001",
+      "related_id": null,
       "history": [
         {
           "status": "OPEN",
@@ -244,7 +247,9 @@
             "server/us/resource-scheduler.ts",
             "server/bist/borsapy.ts",
             "server/research/picture.ts",
-            "server/us/fundamental-research.ts"
+            "server/us/fundamental-research.ts",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/48311901507",
+            "CI 48311901507/job 148330979534 failed in cross-phase validator: V6-XPH-0006 invalid related target. related_id is reserved for same-source multi-target findings; V6-XPH-0001 originates GOV-004, not AUD-004. Remove invalid structural link only; hardware blocker remains independent, referenced as evidence. No validator weakening."
           ],
           "commit_sha": null,
           "ci_run_id": null,
