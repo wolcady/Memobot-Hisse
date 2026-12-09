@@ -56,7 +56,11 @@
       "evidence": [
         "docs/v6/REPO-REVIEW-R56.md",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/48302760902",
-        "a5f60e964f6ab9166e0c47c8531f409c1840e5a4:.github/workflows/ci.yml — direct version pin only; log shows resolved transitives."
+        "a5f60e964f6ab9166e0c47c8531f409c1840e5a4:.github/workflows/ci.yml — direct version pin only; log shows resolved transitives.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48412087914",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48409733636",
+        "requirements-ci-governance-win-py312.lock.txt",
+        "docs/v6/SEC-003-R56-WHEEL-METADATA.md"
       ],
       "finding_type": "DEPENDENCY_SUPPLY_CHAIN",
       "target_phase_id": "V6-SEC",
@@ -73,6 +77,21 @@
             "docs/v6/REPO-REVIEW-R56.md",
             "https://github.com/wolcady/Memobot-Hisse/actions/runs/48302760902",
             "a5f60e964f6ab9166e0c47c8531f409c1840e5a4:.github/workflows/ci.yml — direct version pin only; log shows resolved transitives."
+          ],
+          "commit_sha": null,
+          "ci_run_id": null,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        },
+        {
+          "status": "OPEN",
+          "reason": "R56 six official wheel hashes verified, offline schema guard tests passed. Hash-enforced installation pending CI; license/SBOM/advisory evidence remains incomplete.",
+          "evidence": [
+            "requirements-ci-governance-win-py312.lock.txt",
+            "docs/v6/SEC-003-R56-WHEEL-METADATA.md",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/48412087914"
           ],
           "commit_sha": null,
           "ci_run_id": null,
