@@ -210,7 +210,7 @@
       "id": "V6-AUD-006",
       "phase_id": "V6-AUD",
       "title": "V5 karşılaştırma ve geri yükleme",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 20,
       "evidence": [
         "docs/v6/AUD-006-V5-REFERENCE.md",
@@ -220,11 +220,13 @@
         "V6-XPH-0013",
         "V6-XPH-0014",
         "V6-DEBT-0001",
-        "V6-DEBT-0002"
+        "V6-DEBT-0002",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48325168049",
+        "Job 148378155888: required governance, npm test, build SUCCESS; 329 total, 323 passed, 6 skipped, zero failed; DPAPI 3/3; five AUD-006 synthetic tests PASS, including closed SQLite restore/hash/tamper and decision/fill/report parity."
       ],
       "acceptance": "Synthetic V5 decision/fill/report golden tests plus closed SQLite isolated backup/restore/hash/tamper test in existing npm test; six skipped PostgreSQL and DPAPI debt reviewed, actual host/PG/live restore UNKNOWN and tracked; required CI before acceptance.",
-      "commit_sha": null,
-      "ci_run_id": null,
+      "commit_sha": "514d02f6d410e7d9e1a6f8723094cb432bb9bb90",
+      "ci_run_id": 48325168049,
       "resource_status": "NOT_APPLICABLE"
     },
     {
