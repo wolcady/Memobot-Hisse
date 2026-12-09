@@ -319,7 +319,11 @@
         "docs/v6/SEC-003-OWNER-SETTINGS.md",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/48418382770",
         "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule",
-        "https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/configure-dependabot-alerts"
+        "https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/configure-dependabot-alerts",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48419252700",
+        "https://github.com/wolcady/Memobot-Hisse/rules/29146996",
+        "docs/v6/SEC-003-OWNER-SETTINGS.md",
+        "CI 48419252700/job 148715707987 exact HEAD 62be7dbe6f5a12b17dc7bd1e14359ea43648bb1c SUCCESS; required governance, npm test, build success. Main SHA d787b3c9808a5fc55255213a3ca35bc1cecc2cf7 unchanged and protected=true; V6-foundation protected=false; Ruleset 29146996 active, target refs/heads/main only, no bypass, deletion/non_fast_forward/pull_request rules, 0 mandatory reviews, strict required status check Windows tests and build (GitHub Actions integration 15368); auto_merge=false. Repo visibility unchanged. Owner Actions screenshot shows read repository contents/packages, create/approve PR off, all external contributors require approval, all actions allowed, repository-wide SHA requirement off, 90-day retention. User states 'depedabotta hazır' after instructions to enable dependency graph/alerts and disable security updates. Dependabot state owner-reported, independent API unavailable (unsupported endpoints); no claim verified by API. Fork PR secrets control not displayed; public PR default security boundary and current V6 workflow no explicit secrets/privileged PR event; repository-level settings not independently verified."
       ],
       "history": [
         {

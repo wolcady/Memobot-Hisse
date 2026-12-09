@@ -940,6 +940,86 @@
           "deferred_to_task_id": null
         }
       ]
+    },
+    {
+      "id": "V6-XPH-0022",
+      "title": "Gerçek hedef runtime bağımlılık ve güvenlik kanıtı",
+      "status": "OPEN",
+      "source_task_id": "V6-SEC-003",
+      "target_task_id": "V6-OPS-005",
+      "relation": "AFFECTS",
+      "severity": "HIGH",
+      "blocking": true,
+      "owner": "V6-OPS",
+      "acceptance": "Actual target Windows/Python environments and Node runtime inventory, approved public identity scope, direct/transitive pin/hash and license/SBOM/advisory evidence, trusted/fork/egress tests, no unresolved blockers; before activation. No private metadata disclosure.",
+      "evidence": [
+        "docs/v6/SEC-003-RUNTIME-DEPENDENCY-BOUNDARY.md",
+        "docs/v6/SEC-003-OWNER-SETTINGS.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48419252700"
+      ],
+      "finding_type": "RUNTIME_SUPPLY_CHAIN",
+      "target_phase_id": "V6-OPS",
+      "verification": "PENDING_VERIFICATION",
+      "temporary_mitigation": "No new runtime activation; CI-only 200 approved identities remain separate. RISK-0006/0011 and XPH-0001 preserved.",
+      "retest_plan": "OPS-005 local read-only inventory, lock mismatch and unsafe egress negative cases, authorized audit, exact verified evidence.",
+      "due_phase_id": "V6-OPS",
+      "related_id": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Actual runtime host closure is unknown; repository declaration inventory is not installed environment proof; required OPS security gate, no waiver.",
+          "evidence": [
+            "docs/v6/SEC-003-RUNTIME-DEPENDENCY-BOUNDARY.md",
+            "docs/v6/SEC-003-OWNER-SETTINGS.md"
+          ],
+          "commit_sha": null,
+          "ci_run_id": null,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        }
+      ]
+    },
+    {
+      "id": "V6-XPH-0023",
+      "title": "Main geçişinde repo geneli SHA ve CI politika kapısı",
+      "status": "OPEN",
+      "source_task_id": "V6-SEC-003",
+      "target_task_id": "V6-REL-003",
+      "relation": "AFFECTS",
+      "severity": "HIGH",
+      "blocking": true,
+      "owner": "V6-REL",
+      "acceptance": "Before approved Main transfer, review every affected workflow/action SHA and security provenance; verify required CI/status check and protected branch compatibility; enable repository-wide full SHA policy only when all affected workflows are compatible and explicitly approved; no bypass or unreviewed legacy break.",
+      "evidence": [
+        "docs/v6/SEC-003-RUNTIME-DEPENDENCY-BOUNDARY.md",
+        "docs/v6/SEC-003-OWNER-SETTINGS.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48419252700"
+      ],
+      "finding_type": "ACTION_PIN_RELEASE_GATE",
+      "target_phase_id": "V6-REL",
+      "verification": "PENDING_VERIFICATION",
+      "temporary_mitigation": "Keep global SHA enforcement off while Main V5 uses tags; V6 exact pins and active Main PR/CI rules maintained.",
+      "retest_plan": "REL-003 preflight verify all action pins, required CI integration, trusted PR workflow and Main ruleset; no deployment or merge without approval.",
+      "due_phase_id": "V6-REL",
+      "related_id": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Current Main uses mutable action tags. Turning on global enforcement now could break V5 CI; required release gate, not waived.",
+          "evidence": [
+            "docs/v6/SEC-003-RUNTIME-DEPENDENCY-BOUNDARY.md",
+            "docs/v6/SEC-003-OWNER-SETTINGS.md"
+          ],
+          "commit_sha": null,
+          "ci_run_id": null,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        }
+      ]
     }
   ]
 }
