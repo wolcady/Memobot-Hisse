@@ -125,6 +125,90 @@
           "deferred_to_task_id": null
         }
       ]
+    },
+    {
+      "id": "V6-XPH-0004",
+      "title": "Birleşik rapor BIST kapanış tetikleyicisine ve ABD son 50 yerel emir kapsamına bağlı",
+      "status": "OPEN",
+      "source_task_id": "V6-AUD-003",
+      "target_task_id": "V6-REP-001",
+      "relation": "AFFECTS",
+      "severity": "MEDIUM",
+      "blocking": false,
+      "owner": "REP",
+      "acceptance": "Üç motorun holiday/partial coverage ve gross/net kapsamı açık; mevcut MD/JSON schema 3 ve Gmail uyumluluğu bozulmadan test edilir.",
+      "evidence": [
+        "docs/v6/AUD-003-UI-INVENTORY.md §3",
+        "server/report/runtime.ts",
+        "server/us/closing-report.ts",
+        "docs/v5-020-option-report.md"
+      ],
+      "finding_type": "REPORT_COMPATIBILITY",
+      "target_phase_id": "V6-REP",
+      "verification": "VERIFIED",
+      "temporary_mitigation": "V5 trigger/format değiştirilmez; coverage scope açık, eksik kayıtlar sıfır/başarı kabul edilmez.",
+      "retest_plan": "REP-001 ve REP-005: US-only holiday, >50 orders, frozen historical fixture, Gmail idempotency.",
+      "due_phase_id": "V6-REP",
+      "related_id": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "V5 source/documented limitation; no live validation or runtime change.",
+          "evidence": [
+            "docs/v6/AUD-003-UI-INVENTORY.md §3",
+            "server/report/runtime.ts",
+            "server/us/closing-report.ts",
+            "docs/v5-020-option-report.md"
+          ],
+          "commit_sha": null,
+          "ci_run_id": null,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        }
+      ]
+    },
+    {
+      "id": "V6-XPH-0005",
+      "title": "Opsiyon Telegram state commit ve enqueue arası crash penceresi",
+      "status": "OPEN",
+      "source_task_id": "V6-AUD-003",
+      "target_task_id": "V6-REP-003",
+      "relation": "AFFECTS",
+      "severity": "MEDIUM",
+      "blocking": false,
+      "owner": "REP",
+      "acceptance": "Durum geçişi/outbox crash recovery ve tekrar gönderim güvenliği sentetik test ile kanıtlanır; uncertain delivery duplicate olmaz.",
+      "evidence": [
+        "docs/v6/AUD-003-UI-INVENTORY.md §4",
+        "docs/v5-018-option-telegram.md",
+        "server/us/telegram.ts"
+      ],
+      "finding_type": "REPORT_COMPATIBILITY",
+      "target_phase_id": "V6-REP",
+      "verification": "VERIFIED",
+      "temporary_mitigation": "Mevcut opt-in/destination-bound outbox korunur; canlı bildirim veya izin değişikliği yok.",
+      "retest_plan": "Crash after commit before enqueue, retry, destination change, uncertain send and duplicate event tests.",
+      "due_phase_id": "V6-REP",
+      "related_id": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "V5 source/documented limitation; no live validation or runtime change.",
+          "evidence": [
+            "docs/v6/AUD-003-UI-INVENTORY.md §4",
+            "docs/v5-018-option-telegram.md",
+            "server/us/telegram.ts"
+          ],
+          "commit_sha": null,
+          "ci_run_id": null,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        }
+      ]
     }
   ]
 }

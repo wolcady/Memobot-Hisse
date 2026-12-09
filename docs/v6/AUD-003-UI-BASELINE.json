@@ -1,0 +1,593 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "V6-AUD-003",
+  "source_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
+  "routes": [
+    {
+      "route": "/",
+      "element": "Overview"
+    },
+    {
+      "route": "/gunluk-analiz",
+      "element": "DailyAnalysis"
+    },
+    {
+      "route": "/istatistiksel-modeller",
+      "element": "ModelLibrary"
+    },
+    {
+      "route": "/portfoy",
+      "element": "Portfolio"
+    },
+    {
+      "route": "/model-portfoy",
+      "element": "ModelPortfolio"
+    },
+    {
+      "route": "/abd-model-portfoy",
+      "element": "UsModelPortfolio"
+    },
+    {
+      "route": "/fiyatlar",
+      "element": "MarketPrices"
+    },
+    {
+      "route": "/abd-piyasasi",
+      "element": "UsMarket"
+    },
+    {
+      "route": "/abd-opsiyon",
+      "element": "UsOptions"
+    },
+    {
+      "route": "/abd-temel-filtre",
+      "element": "UsFundamentalFilters"
+    },
+    {
+      "route": "/abd-teknik-tarama",
+      "element": "UsTechnicalScan"
+    },
+    {
+      "route": "/abd-paper-risk",
+      "element": "UsPaperRisk"
+    },
+    {
+      "route": "/abd-bildirimler",
+      "element": "UsNotifications"
+    },
+    {
+      "route": "/firsatlar",
+      "element": "Navigate",
+      "redirect": "/"
+    },
+    {
+      "route": "/kapanis-listeleri",
+      "element": "Opportunities"
+    },
+    {
+      "route": "/tarama",
+      "element": "Scanner"
+    },
+    {
+      "route": "/izleme-listem",
+      "element": "Watchlist"
+    },
+    {
+      "route": "/ajanlar",
+      "element": "Agents"
+    },
+    {
+      "route": "/temel-stratejiler",
+      "element": "FundamentalStrategies"
+    },
+    {
+      "route": "/teknik-stratejiler",
+      "element": "TechnicalStrategies"
+    },
+    {
+      "route": "/backtest",
+      "element": "Backtest"
+    },
+    {
+      "route": "/strateji-tekrar",
+      "element": "StrategyReplay"
+    },
+    {
+      "route": "/bildirimler",
+      "element": "Notifications"
+    },
+    {
+      "route": "/performans",
+      "element": "Performance"
+    },
+    {
+      "route": "/gelismis-tarama",
+      "element": "Research",
+      "mode": "scan"
+    },
+    {
+      "route": "/takip",
+      "element": "Research",
+      "mode": "track"
+    },
+    {
+      "route": "/tahmin-arsivi",
+      "element": "Research",
+      "mode": "archive"
+    },
+    {
+      "route": "/oneri-hafizasi",
+      "element": "RecommendationMemory"
+    },
+    {
+      "route": "/tahmin-performansi",
+      "element": "Research",
+      "mode": "stats"
+    },
+    {
+      "route": "/ayarlar",
+      "element": "Settings"
+    },
+    {
+      "route": "/hisse/:symbol",
+      "element": "StockDetail"
+    },
+    {
+      "route": "*",
+      "element": "section"
+    }
+  ],
+  "nav": [
+    {
+      "route": "/",
+      "label": "Otomatik Tarama"
+    },
+    {
+      "route": "/gunluk-analiz",
+      "label": "Günlük Analiz"
+    },
+    {
+      "route": "/fiyatlar",
+      "label": "Piyasa Fiyatları"
+    },
+    {
+      "route": "/abd-piyasasi",
+      "label": "ABD Piyasası"
+    },
+    {
+      "route": "/abd-opsiyon",
+      "label": "ABD Opsiyonları"
+    },
+    {
+      "route": "/izleme-listem",
+      "label": "İzleme Listem"
+    },
+    {
+      "route": "/portfoy",
+      "label": "Portföy"
+    },
+    {
+      "route": "/model-portfoy",
+      "label": "BIST Model Portföy"
+    },
+    {
+      "route": "/abd-model-portfoy",
+      "label": "ABD Model Portföy"
+    },
+    {
+      "route": "/gelismis-tarama",
+      "label": "Gelişmiş Hisse Tarama"
+    },
+    {
+      "route": "/takip",
+      "label": "Seçilmiş Hisse Takibi"
+    },
+    {
+      "route": "/tahmin-arsivi",
+      "label": "Hisse Tahmin Arşivi"
+    },
+    {
+      "route": "/oneri-hafizasi",
+      "label": "Öneri Hafızası"
+    },
+    {
+      "route": "/tahmin-performansi",
+      "label": "Tahmin ve Strateji Performansı"
+    },
+    {
+      "route": "/temel-stratejiler",
+      "label": "Temel Stratejiler"
+    },
+    {
+      "route": "/teknik-stratejiler",
+      "label": "Teknik Stratejiler"
+    },
+    {
+      "route": "/backtest",
+      "label": "Tarihsel Doğrulama"
+    },
+    {
+      "route": "/performans",
+      "label": "Başarı Oranı"
+    },
+    {
+      "route": "/istatistiksel-modeller",
+      "label": "İstatistiksel Modeller"
+    },
+    {
+      "route": "/ajanlar",
+      "label": "Ajanlar"
+    },
+    {
+      "route": "/bildirimler",
+      "label": "Raporlar"
+    },
+    {
+      "route": "/ayarlar",
+      "label": "Ayarlar"
+    }
+  ],
+  "api": [
+    {
+      "path": "/api/bist/data-agent",
+      "contract": "shared/bist.ts",
+      "handler": "server/bist/runtime.ts",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "scope": "status",
+      "anchor": "/api/bist/data-agent"
+    },
+    {
+      "path": "/api/bist/borsapy",
+      "contract": "shared/borsapy.ts",
+      "handler": "server/bist/borsapy.ts",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "scope": "catalog/company/history",
+      "anchor": "/api/bist/borsapy"
+    },
+    {
+      "path": "/api/bist/bulletins",
+      "contract": "shared/bulletins.ts",
+      "handler": "server/bulletins/runtime.ts",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "scope": "broker mail feed; local/authorized Tailscale",
+      "anchor": "/api/bist/bulletins"
+    },
+    {
+      "path": "/api/bist/closing-report",
+      "contract": "shared/closing-report.ts",
+      "handler": "server/report/runtime.ts",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "scope": "date, format=json|md; status/download",
+      "anchor": "/api/bist/closing-report"
+    },
+    {
+      "path": "/api/settings/connections",
+      "contract": "shared/connections.ts",
+      "handler": "server/connections/runtime.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "scope": "local settings/test; secrets masked",
+      "anchor": "/api/settings/connections"
+    },
+    {
+      "path": "/api/bist/daily-analysis",
+      "contract": "shared/daily-analysis.ts",
+      "handler": "server/analysis/runtime.ts",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "scope": "date, symbol",
+      "anchor": "/api/bist/daily-analysis"
+    },
+    {
+      "path": "/api/bist/decisions",
+      "contract": "shared/decision.ts",
+      "handler": "server/decision/runtime.ts",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "scope": "run/history; separate local write guard",
+      "anchor": "/api/bist/decisions"
+    },
+    {
+      "path": "/api/bist/eod-market",
+      "contract": "shared/eod-prices.ts",
+      "handler": "server/bist/burkut-eod.ts",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "scope": "Bürküt EOD",
+      "anchor": "/api/bist/eod-market"
+    },
+    {
+      "path": "/api/bist/fundamental-strategies",
+      "contract": "shared/fundamental-strategies.ts",
+      "handler": "server/monitor/fundamental.ts",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "scope": "symbol",
+      "anchor": "/api/bist/fundamental-strategies"
+    },
+    {
+      "path": "/api/bist/fundamentals",
+      "contract": "shared/fundamental.ts",
+      "handler": "server/fundamental/runtime.ts",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "scope": "symbol/run, evaluate",
+      "anchor": "/api/bist/fundamentals"
+    },
+    {
+      "path": "/api/bist/intraday-pilot",
+      "contract": "shared/intraday-pilot.ts",
+      "handler": "server/backtest/intraday-pilot.ts",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "scope": "pilot evidence",
+      "anchor": "/api/bist/intraday-pilot"
+    },
+    {
+      "path": "/api/bist/market-candles",
+      "contract": "shared/market-candles.ts",
+      "handler": "server/bist/market-candles.ts",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "scope": "scope",
+      "anchor": "/api/bist/market-candles"
+    },
+    {
+      "path": "/api/bist/model-portfolio",
+      "contract": "shared/model-portfolio.ts",
+      "handler": "server/model-portfolio/runtime.ts",
+      "methods": [
+        "GET"
+      ],
+      "scope": "virtual portfolio",
+      "anchor": "/api/bist/model-portfolio"
+    },
+    {
+      "path": "/api/bist/models",
+      "contract": "shared/models.ts",
+      "handler": "server/statistics/runtime.ts",
+      "methods": [
+        "GET"
+      ],
+      "scope": "symbol/model library",
+      "anchor": "/api/bist/models"
+    },
+    {
+      "path": "/api/bist/monitor",
+      "contract": "shared/monitor.ts",
+      "handler": "server/monitor/runtime.ts",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "scope": "workspace monitor feed",
+      "anchor": "/api/bist/monitor"
+    },
+    {
+      "path": "/api/bist/news",
+      "contract": "shared/news.ts",
+      "handler": "server/news/runtime.ts",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "scope": "universe,symbol,watchlist",
+      "anchor": "/api/bist/news"
+    },
+    {
+      "path": "/api/bist/opportunities",
+      "contract": "shared/opportunities.ts",
+      "handler": "server/bist/opportunities.ts",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "scope": "latest / refresh",
+      "anchor": "/api/bist/opportunities"
+    },
+    {
+      "path": "/api/bist/portfolio",
+      "contract": "shared/portfolio.ts",
+      "handler": "server/portfolio/runtime.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "scope": "manual ledger; portfolioWriteRequest",
+      "anchor": "/api/bist/portfolio"
+    },
+    {
+      "path": "/api/bist/research",
+      "contract": "shared/research.ts",
+      "handler": "server/research/http.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "scope": "memory, archive, symbol, image/final; save/cancel/xlsx/check/text/picture",
+      "anchor": "/api/bist/research"
+    },
+    {
+      "path": "/api/backtest/strategy-replay",
+      "contract": "shared/strategy-replay.ts",
+      "handler": "server/backtest/strategy-replay-runtime.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "scope": "local only; models, replay, freeze",
+      "anchor": "/api/backtest/strategy-replay"
+    },
+    {
+      "path": "/api/bist/strategies",
+      "contract": "shared/strategy.ts",
+      "handler": "server/strategy/runtime.ts",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "scope": "universe,watchlist,symbol,run,preview; evaluation",
+      "anchor": "/api/bist/strategies"
+    },
+    {
+      "path": "/api/bist/strategies/supertrend",
+      "contract": "shared/strategy.ts",
+      "handler": "server/monitor/runtime.ts",
+      "methods": [
+        "POST"
+      ],
+      "scope": "supertrendPath template; local write",
+      "anchor": "${strategyPath}/supertrend"
+    },
+    {
+      "path": "/api/bist/strategies/version",
+      "contract": "shared/strategy.ts",
+      "handler": "server/monitor/runtime.ts",
+      "methods": [
+        "POST"
+      ],
+      "scope": "strategyVersionPath template; S01/S02 V1/V2",
+      "anchor": "${strategyPath}/version"
+    },
+    {
+      "path": "/api/us/market",
+      "contract": "shared/us-market.ts",
+      "handler": "server/us/runtime.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "scope": "all US/OPT sections and action dispatch",
+      "anchor": "/api/us/market"
+    },
+    {
+      "path": "/api/bist/backtests",
+      "contract": "shared/backtest.ts",
+      "handler": "server/backtest/runtime.ts",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "scope": "prepare/run/history",
+      "anchor": "/api/bist/backtests"
+    },
+    {
+      "path": "/api/watchdog/health",
+      "contract": "server/watchdog.ts",
+      "handler": "server/watchdog.ts",
+      "methods": [
+        "GET"
+      ],
+      "scope": "supervisor secret",
+      "anchor": "/api/watchdog/health"
+    },
+    {
+      "path": "/api/watchdog/status",
+      "contract": "server/watchdog.ts",
+      "handler": "server/watchdog.ts",
+      "methods": [
+        "GET"
+      ],
+      "scope": "uiRequest",
+      "anchor": "/api/watchdog/status"
+    },
+    {
+      "path": "/api/watchdog/approve",
+      "contract": "server/watchdog.ts",
+      "handler": "server/watchdog.ts",
+      "methods": [
+        "POST"
+      ],
+      "scope": "portfolioWriteRequest, exact SHA approval",
+      "anchor": "/api/watchdog/approve"
+    }
+  ],
+  "report_anchors": [
+    {
+      "file": "server/report/smtp.ts",
+      "tokens": [
+        "memobot_hisse_gunluk_",
+        "MemoBot Hisse Günlük Strateji Raporu | ",
+        ".json",
+        ".md",
+        "messageId",
+        "smtp.gmail.com"
+      ]
+    },
+    {
+      "file": "server/report/runtime.ts",
+      "tokens": [
+        "memobot_bist_us_daily_v1",
+        "schema_version: 3",
+        "BIST: bist",
+        "US:",
+        "OPTIONS:",
+        "SYSTEM:",
+        "UNCERTAIN",
+        "WAITING",
+        "PENDING",
+        "SENDING",
+        "SENT",
+        "RETRY"
+      ]
+    },
+    {
+      "file": "server/report/content.ts",
+      "tokens": [
+        "memobot_bist_daily_v1",
+        "schema_version: 2",
+        "signal_journal",
+        "execution_audit",
+        "candidate_evidence",
+        "strategy_statistics",
+        "chart_data",
+        "manual_trades",
+        "shadow_experiments"
+      ]
+    },
+    {
+      "file": "server/us/option-closing-report.ts",
+      "tokens": [
+        "option-closing-v1",
+        "VIRTUAL_LONG_ONLY",
+        "byFeed",
+        "settlementVerified",
+        "GENERATION_TIME_NOT_EXACT_CLOSE",
+        "UNAVAILABLE_FOR_HISTORICAL_DAY"
+      ]
+    }
+  ]
+}

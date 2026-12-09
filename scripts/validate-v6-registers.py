@@ -118,3 +118,6 @@ subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-governance
 
 # GOV-006: CI evidence and progress, in the same validation job.
 subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-ci-gate.py'), 'self-test'], check=True)
+
+# AUD-003: static V5 UI/API/report contract loss check in same CI.
+subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-ui-baseline.py')], check=True)

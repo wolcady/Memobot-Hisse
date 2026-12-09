@@ -122,31 +122,39 @@
       "id": "V6-AUD-002",
       "phase_id": "V6-AUD",
       "title": "Motor, ajan, strateji ve risk envanteri",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 20,
       "evidence": [
         "docs/v6/AUD-002-ENGINE-INVENTORY.md",
         "docs/v6/AUD-002-SOURCE-INDEX.json",
         "https://github.com/wolcady/Memobot-Hisse/tree/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us",
         "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/shared/strategy.ts",
-        "V6-XPH-0003"
+        "V6-XPH-0003",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48309127798",
+        "Job 148321287471: governance, npm test and build success; 324 total, 318 passed, 6 skipped, zero failed; isolated connections 3/3."
       ],
       "acceptance": "BIST/US/OPT source file, agent, API/DB anchors, strategy IDs and parameter/formula references, risk vetoes and default/SHADOW/virtual/PAPER distinctions; all runtime UNKNOWN; immutable source index. Required CI successful before acceptance.",
-      "commit_sha": null,
-      "ci_run_id": null,
+      "commit_sha": "aa3cfbc7c6d1adb90c2c88dc35ed6fc471fe9998",
+      "ci_run_id": 48309127798,
       "resource_status": "NOT_APPLICABLE"
     },
     {
       "id": "V6-AUD-003",
       "phase_id": "V6-AUD",
       "title": "UI, API ve rapor envanteri",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 20,
-      "evidence": [],
-      "acceptance": null,
+      "evidence": [
+        "docs/v6/AUD-003-UI-INVENTORY.md",
+        "docs/v6/AUD-003-UI-BASELINE.json",
+        "scripts/v6-ui-baseline.py",
+        "V6-XPH-0004",
+        "V6-XPH-0005"
+      ],
+      "acceptance": "32 source routes (including redirect and wildcard), 22 menu items, 28 API path contracts and form/chart/settings/report/Telegram mapping; static loss test and planned behavioral regression, runtime unknown; single CI required.",
       "commit_sha": null,
       "ci_run_id": null,
-      "resource_status": "UNKNOWN"
+      "resource_status": "NOT_APPLICABLE"
     },
     {
       "id": "V6-AUD-004",
