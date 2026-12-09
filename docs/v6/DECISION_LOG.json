@@ -297,6 +297,45 @@
           "ci_run_id": null
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0009",
+      "title": "Main koruması ve kontrollü Dependabot uyarıları",
+      "status": "DONE",
+      "phase_id": "V6-SEC",
+      "owner": "V6-SEC",
+      "source_task_id": "V6-SEC-003",
+      "category": "SECURITY",
+      "rationale": "Main dalı korumasız; kullanıcı onayı ile PR ve CI kapısı, force push/silme engeli, kontrollü bağımlılık uyarıları; tek CI ve V5 koruması.",
+      "alternatives": [
+        "Mevcut korumasız Main (reddedildi)",
+        "Otomatik Dependabot PR ve merge (şimdilik uygun değil)",
+        "Main PR/CI koruması ve uyarı-only Dependabot (onaylandı)"
+      ],
+      "consequences": "Karar onaylandı, ayarlar uygulanmadı. Repo sahibi UI üzerinden uygulamalı; bağlı araç yönetim yazma yetkisi yok. Main içeriği, V5 çalışma, V6 dalı, görünürlük, ücret ve merge değişmez. Otomatik PR/merge yok. Actions izinleri ve fork ayrımı ayrıca doğrulanacak; ayar kanıtı ve gerçek runtime bağımlılık kapsamı olmadan SEC-003 DONE değil.",
+      "supersedes": null,
+      "approval_ref": "10.12.2026 — kullanıcı: 'Onaylıyorum' (Main PR/CI koruması, force push/silme engeli, Dependabot alerts açık, otomatik PR/merge kapalı; önceki SEC-003 önerisi).",
+      "evidence": [
+        "docs/v6/SEC-003-OWNER-SETTINGS.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48418382770",
+        "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule",
+        "https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/configure-dependabot-alerts"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Kullanıcı önerilen Main ve Dependabot ayarlarını açıkça onayladı. Bu karar kaydı ayarların uygulandığı anlamına gelmez.",
+          "evidence": [
+            "docs/v6/SEC-003-OWNER-SETTINGS.md",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/48418382770",
+            "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule",
+            "https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/configure-dependabot-alerts"
+          ],
+          "approval_ref": "10.12.2026 — kullanıcı: 'Onaylıyorum' (Main PR/CI koruması, force push/silme engeli, Dependabot alerts açık, otomatik PR/merge kapalı; önceki SEC-003 önerisi).",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     }
   ]
 }
