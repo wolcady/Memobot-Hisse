@@ -266,13 +266,22 @@
       "id": "V6-SEC-002",
       "phase_id": "V6-SEC",
       "title": "Public uygunluk",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 21,
-      "evidence": [],
-      "acceptance": null,
+      "evidence": [
+        "docs/v6/SEC-002-PUBLIC-READINESS.md",
+        "docs/v6/SEC-002-ACCESS-MATRIX.md",
+        "docs/v6/SEC-001-AUDIT.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48405055530",
+        "V6-ADR-0007",
+        "V6-XPH-0020",
+        "V6-XPH-0021",
+        "Read-only metadata: existing PUBLIC, no license detected, no tracked dataset/model binaries in checked extensions, source/dataset registries empty. Publication suitability NOT_APPROVED; no repository or visibility change."
+      ],
+      "acceptance": "Publication readiness report and explicit data/access matrix; compare existing public, private-only, clean public research architecture; document gaps, consent gates, zero-cost and future cloud acceptance. CI success required for assessment acceptance; actual publication/creation/visibility/license approval remains separate.",
       "commit_sha": null,
       "ci_run_id": null,
-      "resource_status": "UNKNOWN"
+      "resource_status": "NOT_APPLICABLE"
     },
     {
       "id": "V6-SEC-003",

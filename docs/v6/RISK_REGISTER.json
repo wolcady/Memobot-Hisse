@@ -72,7 +72,10 @@
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/48402405496",
         "docs/v6/SEC-001-AUDIT.md",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/48403338296",
-        "docs/v6/SEC-001-AUDIT.md"
+        "docs/v6/SEC-001-AUDIT.md",
+        "docs/v6/SEC-002-PUBLIC-READINESS.md",
+        "docs/v6/SEC-002-ACCESS-MATRIX.md",
+        "V6-ADR-0007"
       ],
       "owner": "V6-SEC",
       "source_task_id": "V6-GOV-001",
@@ -140,6 +143,19 @@
           "evidence": [
             "https://github.com/wolcady/Memobot-Hisse/actions/runs/48403338296",
             "docs/v6/SEC-001-AUDIT.md"
+          ],
+          "approval_ref": null,
+          "commit_sha": null,
+          "ci_run_id": null
+        },
+        {
+          "status": "OPEN",
+          "reason": "Existing repository already public; scoped secret audit does not certify publication suitability. No root license, source/data registries empty, residual exposure unknown. Separation proposed; publication and permissions unchanged.",
+          "evidence": [
+            "docs/v6/SEC-002-PUBLIC-READINESS.md",
+            "docs/v6/SEC-002-ACCESS-MATRIX.md",
+            "docs/v6/SEC-001-AUDIT.md",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/48405055530"
           ],
           "approval_ref": null,
           "commit_sha": null,

@@ -217,6 +217,45 @@
           "ci_run_id": null
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0007",
+      "title": "Operasyonel repo ile temiz public araştırma reposunun ayrılması önerisi",
+      "status": "APPROVAL_PENDING",
+      "phase_id": "V6-SEC",
+      "owner": "V6-SEC",
+      "source_task_id": "V6-SEC-002",
+      "category": "PUBLIC",
+      "rationale": "Public kod/log/artifact erişimi ve veri/lisans belirsizliği nedeniyle operasyonel içerik ile izinli ücretsiz araştırma yükünü ayırmak; Master Plan V1.1 SEC-002 tercihine uygun.",
+      "alternatives": [
+        "Mevcut public repo ile sınırlı CI (geçici mevcut durum; yayın uygunluğu onaylanmadı)",
+        "Yalnız private repo ve doğrulanmış ücretsiz kota (kota dışı işler bloke)",
+        "Ayrı temiz public araştırma reposu, özel operasyonel alan (öneri)"
+      ],
+      "consequences": "Sadece tasarım ve uygunluk raporu. Yeni repo oluşturma, görünürlük değişikliği, kod kopyalama, yayın, iş akışı veya erişim ayarı, lisans seçimi, veri aktarımı ve aktivasyon onaylanmış değildir. SEC-003/004/005/006 ve CLD görevleri kendi kabul kapılarına tabidir. Main/V5 korunur; uzun backtestler bulutta kalır, ücretsiz ve izinli yol yoksa bloklanır.",
+      "supersedes": null,
+      "approval_ref": null,
+      "evidence": [
+        "docs/v6/SEC-002-PUBLIC-READINESS.md",
+        "docs/v6/SEC-002-ACCESS-MATRIX.md",
+        "docs/v6/SEC-001-AUDIT.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48405055530"
+      ],
+      "history": [
+        {
+          "status": "APPROVAL_PENDING",
+          "reason": "Araştırma reposu tasarımı önerildi; gerçek oluşturma/yayın/görünürlük ve lisans için ayrı açık onay gerekli.",
+          "evidence": [
+            "docs/v6/SEC-002-PUBLIC-READINESS.md",
+            "docs/v6/SEC-002-ACCESS-MATRIX.md",
+            "docs/v6/SEC-001-AUDIT.md",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/48405055530"
+          ],
+          "approval_ref": null,
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     }
   ]
 }
