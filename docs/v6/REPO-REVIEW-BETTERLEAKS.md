@@ -31,3 +31,12 @@ Initial current-tree metadata, branch/tag/release/artifact inventory and limited
 - https://github.com/advisories/GHSA-w4h6-9gpx-7gm5
 - https://devxgroup.io/free-resources/betterleaks-setup-guide
 - https://go.dev/security/vuln/database
+
+## 09.12.2026 — security gate FAIL, pin rejected
+Upstream open issue #540 (30.11.2026) reports three high findings for the v1.10.1 image binary, based on Trivy. The upstream v1.10.1 go.mod independently confirms klauspost/compress v1.18.6, golang.org/x/crypto v0.53.0, and golang.org/x/text v0.39.0; affected module ranges and fixed versions are documented by the cited advisories. Binary-specific reachability and local bytes remain UNKNOWN. Under the conditional approval/security gate, do not run v1.10.1. Upstream latest release API still returns v1.10.1. A different release or custom patched build needs independent assessment and user approval. Official artifact download still fails DNS in this environment. Prior approval is retained as conditional historical evidence, not blanket approval. No scanner execution or integration. Continue only permitted manual audit using existing Git and Python standard library; no new third-party package.
+- https://github.com/betterleaks/betterleaks/issues/540
+- https://github.com/betterleaks/betterleaks/blob/v1.10.1/go.mod
+- https://github.com/advisories/GHSA-259r-337f-4rfw
+- https://pkg.go.dev/vuln/GO-2026-6303
+- https://pkg.go.dev/vuln/GO-2026-6629
+- docs/v6/SEC-001-AUDIT.md

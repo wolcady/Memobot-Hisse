@@ -422,7 +422,14 @@
         "V6-ADR-0004",
         "https://github.com/betterleaks/betterleaks/releases/tag/v1.10.1",
         "https://github.com/betterleaks/betterleaks/security/advisories/GHSA-93cv-92xc-php5",
-        "Alternative Betterleaks v1.10.1: user conditional test approval recorded, BLOCKED before execution; no new dependency or activation. Separate candidate note preserves 56 baseline records."
+        "Alternative Betterleaks v1.10.1: user conditional test approval recorded, BLOCKED before execution; no new dependency or activation. Separate candidate note preserves 56 baseline records.",
+        "https://github.com/betterleaks/betterleaks/issues/540",
+        "https://github.com/betterleaks/betterleaks/blob/v1.10.1/go.mod",
+        "https://github.com/advisories/GHSA-259r-337f-4rfw",
+        "https://pkg.go.dev/vuln/GO-2026-6303",
+        "https://pkg.go.dev/vuln/GO-2026-6629",
+        "docs/v6/SEC-001-AUDIT.md",
+        "Betterleaks v1.10.1 alternative: security gate FAIL at dependency version level; REJECTED for execution under ADR-0004. Full binary/advisory reachability UNKNOWN; no package installed. Manual review continues."
       ]
     },
     {
