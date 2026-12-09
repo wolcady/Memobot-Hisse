@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "currency": "USD",
+  "additional_spend_limit_cents": 0,
+  "default": "BLOCKED_FREE_DATA",
+  "allowed_runner_labels": [
+    "ubuntu-latest",
+    "windows-latest"
+  ],
+  "allowed_workload": "SOFTWARE_PROJECT_TEST_RESEARCH",
+  "research_timeout_minutes_max": 120,
+  "hosted_hard_limit_minutes": 360,
+  "max_concurrent_heavy_jobs": 1,
+  "warning_percent": 90,
+  "stop_percent": 100,
+  "quota_snapshot_max_age_seconds": 900,
+  "paid_fallback": false,
+  "heavy_local_fallback": false,
+  "keepalive": false,
+  "owner_billing_evidence": "UNKNOWN",
+  "research_activation_authorized": false,
+  "evidence": [
+    "docs/v6/SEC-005-ZERO-COST.md",
+    "https://docs.github.com/en/actions/concepts/billing-and-usage",
+    "https://docs.github.com/en/billing/reference/product-usage-included",
+    "https://docs.github.com/en/billing/how-tos/set-up-budgets",
+    "https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features"
+  ]
+}

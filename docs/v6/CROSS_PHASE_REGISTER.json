@@ -1217,6 +1217,47 @@
           "deferred_to_task_id": null
         }
       ]
+    },
+    {
+      "id": "V6-XPH-0029",
+      "title": "Ücretsiz bulut hesap kotası, bütçe ve ortak rezervasyon kapısı",
+      "status": "OPEN",
+      "source_task_id": "V6-SEC-004",
+      "target_task_id": "V6-CLD-007",
+      "relation": "AFFECTS",
+      "severity": "HIGH",
+      "blocking": true,
+      "owner": "V6-CLD",
+      "acceptance": "Verify actual account plan, billing hard stop/alerts and fresh shared compute/storage allowance, terms and approved rights; conservative estimate and atomic cross-bot lease/reservation; monitor/stop safely before charges; unknown or exceeded -> BLOCKED_FREE_DATA; no paid fallback or keepalive.",
+      "evidence": [
+        "docs/v6/SEC-005-ZERO-COST.md",
+        "docs/v6/SEC-005-ZERO-COST-POLICY.json",
+        "scripts/v6-zero-cost.py"
+      ],
+      "finding_type": "ZERO_COST_BOUNDARY",
+      "target_phase_id": "V6-CLD",
+      "verification": "PENDING_VERIFICATION",
+      "temporary_mitigation": "No new potentially billable research until account controls, quotas and workflow gates verified. Existing standard CI unchanged.",
+      "retest_plan": "CLD-007 verify real owner/account evidence and quota snapshot, shared reservation race/stale/exhausted/paid negative cases, soft stop and checkpoint, no data egress or paid fallback; retain zero additional cost.",
+      "due_phase_id": "V6-CLD",
+      "related_id": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Official free allowance and billing terms reviewed; actual account controls and shared quotas unknown. Offline reference not runtime enforcement.",
+          "evidence": [
+            "docs/v6/SEC-005-ZERO-COST.md",
+            "docs/v6/SEC-005-ZERO-COST-POLICY.json",
+            "scripts/v6-zero-cost.py"
+          ],
+          "commit_sha": null,
+          "ci_run_id": null,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        }
+      ]
     }
   ]
 }

@@ -253,7 +253,9 @@
         "2026-12-10 initial official source review; no new activation. Standard public runner compute free subject to terms; software-project related dev/test, proportionate workload only; general compute/live service not permitted. Private quota and long research workload suitability pending.",
         "Alternative: SEC-005/CLD-007 verify account quota and workload; no keepalive or paid fallback.",
         "docs/v6/SEC-004-RIGHTS-POLICY.json",
-        "V6-ADR-0011: personal non-commercial purpose only; operation-specific rights unverified unless independently established; no eligibility upgrade."
+        "V6-ADR-0011: personal non-commercial purpose only; operation-specific rights unverified unless independently established; no eligibility upgrade.",
+        "docs/v6/SEC-005-ZERO-COST.md",
+        "2026-12-10 official billing/terms review: public standard compute free; private included compute monetary credit; actual account/storage/cache quota and budget UNKNOWN; CLD-007 XPH-0029."
       ]
     },
     {

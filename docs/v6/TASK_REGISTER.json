@@ -397,13 +397,20 @@
       "id": "V6-SEC-005",
       "phase_id": "V6-SEC",
       "title": "Sıfır ücret politikası",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 21,
-      "evidence": [],
-      "acceptance": null,
+      "evidence": [
+        "docs/v6/SEC-005-ZERO-COST.md",
+        "docs/v6/SEC-005-ZERO-COST-POLICY.json",
+        "scripts/v6-zero-cost.py",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48426451283",
+        "SEC-004 closing record exact HEAD 9740700a1031d7f8f1b5a6b61ba481ba7153dd90 / CI 48426451283/job 148741236145 SUCCESS; required steps passed.",
+        "Initial offline zero additional cost reference guard; owner actual billing and quota UNKNOWN; XPH-0029 open."
+      ],
+      "acceptance": "Zero additional spend policy, official service limits/terms, offline preflight fail-closed tests, verified owner hard-stop/alerts or explicit blocked state, downstream quota/reservation/dispatch gate; no paid service, activation or Main change.",
       "commit_sha": null,
       "ci_run_id": null,
-      "resource_status": "UNKNOWN"
+      "resource_status": "NOT_APPLICABLE"
     },
     {
       "id": "V6-SEC-006",

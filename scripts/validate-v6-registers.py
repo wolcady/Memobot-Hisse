@@ -131,3 +131,6 @@ subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-source-rig
 
 # SEC-004: exact offline dependency license inventory.
 subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-dependency-licenses.py')], check=True)
+
+# SEC-005: offline zero-cost reference preflight.
+subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-zero-cost.py')], check=True)

@@ -167,9 +167,13 @@
       "id": "V6-RISK-0004",
       "phase_id": "V6-CLD",
       "title": "GitHub ücretsiz kota/şartlar",
-      "mitigation": "Ücretli fallback yok",
+      "mitigation": "No paid fallback; verified account-level zero additional budget, quota/terms and cross-bot reservation before new cloud research; UNKNOWN fail closed. Existing CI unchanged.",
       "status": "OPEN",
-      "evidence": [],
+      "evidence": [
+        "docs/v6/SEC-005-ZERO-COST.md",
+        "docs/v6/SEC-005-ZERO-COST-POLICY.json",
+        "V6-XPH-0029"
+      ],
       "owner": "V6-CLD",
       "source_task_id": "V6-GOV-001",
       "target_task_id": "V6-CLD-007",
