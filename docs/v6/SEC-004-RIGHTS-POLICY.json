@@ -88,7 +88,7 @@
       "source_id": "V6-SRC-0006",
       "source_status": "CANDIDATE",
       "rights": {
-        "acquisition": "UNKNOWN",
+        "acquisition": "CONDITIONAL",
         "retention": "UNKNOWN",
         "model_training": "UNKNOWN",
         "cloud": "DENY",
@@ -97,7 +97,11 @@
       },
       "authorization": null,
       "evidence": [
-        "docs/v6/SEC-004-SOURCE-RIGHTS.md"
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md",
+        "docs/v6/SEC-004-LICENSE-REVIEW.md",
+        "https://docs.alpaca.markets/us/docs/about-market-data-api",
+        "https://s3.amazonaws.com/files.alpaca.markets/disclosures/library/TermsAndConditions.pdf",
+        "https://docs.alpaca.markets/us/docs/paper-trading"
       ]
     },
     {
@@ -120,7 +124,7 @@
       "source_id": "V6-SRC-0008",
       "source_status": "CANDIDATE",
       "rights": {
-        "acquisition": "UNKNOWN",
+        "acquisition": "CONDITIONAL",
         "retention": "UNKNOWN",
         "model_training": "UNKNOWN",
         "cloud": "DENY",
@@ -129,7 +133,11 @@
       },
       "authorization": null,
       "evidence": [
-        "docs/v6/SEC-004-SOURCE-RIGHTS.md"
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md",
+        "docs/v6/SEC-004-LICENSE-REVIEW.md",
+        "https://docs.alpaca.markets/us/docs/about-market-data-api",
+        "https://s3.amazonaws.com/files.alpaca.markets/disclosures/library/TermsAndConditions.pdf",
+        "https://docs.alpaca.markets/us/docs/paper-trading"
       ]
     },
     {
@@ -184,7 +192,7 @@
       "source_id": "V6-SRC-0012",
       "source_status": "CANDIDATE",
       "rights": {
-        "acquisition": "UNKNOWN",
+        "acquisition": "CONDITIONAL",
         "retention": "UNKNOWN",
         "model_training": "UNKNOWN",
         "cloud": "DENY",
@@ -193,7 +201,11 @@
       },
       "authorization": null,
       "evidence": [
-        "docs/v6/SEC-004-SOURCE-RIGHTS.md"
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md",
+        "docs/v6/SEC-004-LICENSE-REVIEW.md",
+        "https://evds3.tcmb.gov.tr/igmevdsms-dis/documents/showDocument?docId=18",
+        "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Bottom+Menu/Diger/Kullanim+Sartlari",
+        "https://evds3.tcmb.gov.tr/dokumanlar"
       ]
     },
     {
@@ -289,7 +301,10 @@
       },
       "authorization": null,
       "evidence": [
-        "docs/v6/SEC-004-SOURCE-RIGHTS.md"
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md",
+        "docs/v6/SEC-004-LICENSE-REVIEW.md",
+        "https://google.github.io/osv.dev/api/",
+        "https://google.github.io/osv.dev/faq/"
       ]
     }
   ]

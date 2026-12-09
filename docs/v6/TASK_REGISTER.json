@@ -371,7 +371,12 @@
         "V6-ADR-0011",
         "docs/v6/SEC-004-RIGHTS-POLICY.json",
         "scripts/v6-source-rights.py",
-        "Personal non-commercial purpose and offline operation-specific fail-closed reference gate implemented; new CI_PENDING. Provider-specific authorization and dependency license review still outstanding."
+        "Personal non-commercial purpose and offline operation-specific fail-closed reference gate implemented; new CI_PENDING. Provider-specific authorization and dependency license review still outstanding.",
+        "Second CI 48424620014/job 148734759689 SUCCESS exact HEAD e18644155d286bece331fa9ba006317e07100f70; source rights gate 18 identities/16 negative cases; 329 tests, 323 pass, 6 skipped, 0 fail.",
+        "docs/v6/SEC-004-LICENSE-REVIEW.md",
+        "docs/v6/SEC-004-DEPENDENCY-LICENSES.json",
+        "scripts/v6-dependency-licenses.py",
+        "docs/v6/SEC-004-RIGHTS-POLICY.json"
       ],
       "acceptance": "Initial source register and rights matrix plus official evidence, purpose-specific fail-closed gate and negative tests, exact dependency license inventory, per-source unresolved entitlements and downstream acceptance; no source activation or publication without approval. Complete further verification before DONE.",
       "commit_sha": null,

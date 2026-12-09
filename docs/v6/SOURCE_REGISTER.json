@@ -84,7 +84,12 @@
         "2026-12-10 initial official source review; no new activation. Trading API Basic free; IEX realtime, 30 WS symbols, history since 2016, latest 15min restriction, 200 history requests/min. Account entitlement, feed-specific scope and data agreements unverified.",
         "Alternative: IEX-only scoped research after UDA-001 entitlement; delayed SIP separately checked.",
         "docs/v6/SEC-004-RIGHTS-POLICY.json",
-        "V6-ADR-0011: personal non-commercial purpose only; operation-specific rights unverified unless independently established; no eligibility upgrade."
+        "V6-ADR-0011: personal non-commercial purpose only; operation-specific rights unverified unless independently established; no eligibility upgrade.",
+        "docs/v6/SEC-004-LICENSE-REVIEW.md",
+        "https://docs.alpaca.markets/us/docs/about-market-data-api",
+        "https://s3.amazonaws.com/files.alpaca.markets/disclosures/library/TermsAndConditions.pdf",
+        "https://docs.alpaca.markets/us/docs/paper-trading",
+        "Personal Trading API explicitly documented; account-specific IEX entitlement, nonprofessional terms, retention/training/cloud and international applicability remain unverified. PAPER-only account docs explicitly mention IEX."
       ]
     },
     {
@@ -112,7 +117,12 @@
         "2026-12-10 initial official source review; no new activation. Basic indicative only, 200 WS quote subscriptions, latest 15min history limitation, 200 history requests/min; actual chain coverage/entitlement unknown.",
         "Alternative: Separate indicative research cohort only after ODA-002; not OPRA.",
         "docs/v6/SEC-004-RIGHTS-POLICY.json",
-        "V6-ADR-0011: personal non-commercial purpose only; operation-specific rights unverified unless independently established; no eligibility upgrade."
+        "V6-ADR-0011: personal non-commercial purpose only; operation-specific rights unverified unless independently established; no eligibility upgrade.",
+        "docs/v6/SEC-004-LICENSE-REVIEW.md",
+        "https://docs.alpaca.markets/us/docs/about-market-data-api",
+        "https://s3.amazonaws.com/files.alpaca.markets/disclosures/library/TermsAndConditions.pdf",
+        "https://docs.alpaca.markets/us/docs/paper-trading",
+        "Basic indicative feed is documented; PAPER-only IEX wording requires separate options-account entitlement verification; no OPRA/PAPER activation, retention or ML permission assumed."
       ]
     },
     {
@@ -168,7 +178,12 @@
         "2026-12-10 initial official source review; no new activation. Open-data portal, also third-party series; 2026-46 announces revised terms and MCP. Obtain current terms, series owner rights and exact API limits before use; no inference from open access.",
         "Alternative: Original TCMB releases or approved EVDS series; UDA-005.",
         "docs/v6/SEC-004-RIGHTS-POLICY.json",
-        "V6-ADR-0011: personal non-commercial purpose only; operation-specific rights unverified unless independently established; no eligibility upgrade."
+        "V6-ADR-0011: personal non-commercial purpose only; operation-specific rights unverified unless independently established; no eligibility upgrade.",
+        "docs/v6/SEC-004-LICENSE-REVIEW.md",
+        "https://evds3.tcmb.gov.tr/igmevdsms-dis/documents/showDocument?docId=18",
+        "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Bottom+Menu/Diger/Kullanim+Sartlari",
+        "https://evds3.tcmb.gov.tr/dokumanlar",
+        "EVDS official terms section 2 allow web service access and attributed reuse; TCMB general terms and third-party series conditions apply. Prioritize TCMB-origin series; exact API quota, retention/ML/cloud scope and series evidence pending UDA-005."
       ]
     },
     {
@@ -252,7 +267,11 @@
         "2026-12-10 initial official source review; no new activation. ADR-0008 only 200 fixed public dependency identities; successful CI 48416419808. Ongoing quota/terms, advisory redistribution rights separate review; no private payload.",
         "Alternative: Existing scoped CI use only; SEC-004 terms review.",
         "docs/v6/SEC-004-RIGHTS-POLICY.json",
-        "V6-ADR-0011: personal non-commercial purpose only; operation-specific rights unverified unless independently established; no eligibility upgrade."
+        "V6-ADR-0011: personal non-commercial purpose only; operation-specific rights unverified unless independently established; no eligibility upgrade.",
+        "docs/v6/SEC-004-LICENSE-REVIEW.md",
+        "https://google.github.io/osv.dev/api/",
+        "https://google.github.io/osv.dev/faq/",
+        "OSV API documents no current rate limit and 32 MiB HTTP/1.1 response cap; not perpetual unlimited entitlement. Existing ADR-0008 200 identities only; no advisory redistribution or expanded query scope."
       ]
     }
   ]

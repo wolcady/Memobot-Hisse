@@ -128,3 +128,6 @@ offline_schema_self_test()
 
 # SEC-004: offline new-source rights contract; no runtime authorization.
 subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-source-rights.py')], check=True)
+
+# SEC-004: exact offline dependency license inventory.
+subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-dependency-licenses.py')], check=True)

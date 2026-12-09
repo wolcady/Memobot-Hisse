@@ -1031,10 +1031,12 @@
       "severity": "HIGH",
       "blocking": true,
       "owner": "V6-BDA",
-      "acceptance": "Explicit allowed provider/endpoint and automated use, retention, quota, commercial/cloud rights; TradingView restricted routes excluded unless written permission; no unlicensed BIST data pipeline.",
+      "acceptance": "Explicit allowed provider/endpoint, automated personal use, retention and quota; commercial/cloud rights recorded separately (not prerequisites for exclusively personal local use); TradingView restricted routes excluded unless written permission; no unlicensed BIST data pipeline.",
       "evidence": [
         "docs/v6/SEC-004-SOURCE-RIGHTS.md",
-        "docs/v6/SOURCE_REGISTER.json"
+        "docs/v6/SOURCE_REGISTER.json",
+        "V6-ADR-0011",
+        "docs/v6/SEC-004-LICENSE-REVIEW.md"
       ],
       "finding_type": "SOURCE_LICENSE_BOUNDARY",
       "target_phase_id": "V6-BDA",
@@ -1128,6 +1130,84 @@
           "evidence": [
             "docs/v6/SEC-004-SOURCE-RIGHTS.md",
             "docs/v6/SOURCE_REGISTER.json"
+          ],
+          "commit_sha": null,
+          "ci_run_id": null,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        }
+      ]
+    },
+    {
+      "id": "V6-XPH-0027",
+      "title": "Alpaca IEX kişisel hesap ve veri kapsamı",
+      "status": "OPEN",
+      "source_task_id": "V6-SEC-004",
+      "target_task_id": "V6-UDA-001",
+      "relation": "AFFECTS",
+      "severity": "HIGH",
+      "blocking": true,
+      "owner": "V6-UDA",
+      "acceptance": "Verify actual account agreement/region/nonprofessional eligibility, Basic IEX and any delayed SIP scope, storage/ML rights and exact quota; operation-specific gate before new data acquisition; no paid or live order activation.",
+      "evidence": [
+        "docs/v6/SEC-004-LICENSE-REVIEW.md",
+        "docs/v6/SEC-004-RIGHTS-POLICY.json"
+      ],
+      "finding_type": "SOURCE_LICENSE_BOUNDARY",
+      "target_phase_id": "V6-UDA",
+      "verification": "PENDING_VERIFICATION",
+      "temporary_mitigation": "No new automated acquisition, retention, training or cloud/public transfer without verified source-specific rights; no change to Main/V5.",
+      "retest_plan": "Verify official terms/contract and exact entitlement, permitted fallback, fail-closed negative test for unlicensed/unknown source, evidence in source register.",
+      "due_phase_id": "V6-UDA",
+      "related_id": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Official personal-use documentation is conditional; exact account-specific data scope remains unverified.",
+          "evidence": [
+            "docs/v6/SEC-004-LICENSE-REVIEW.md",
+            "docs/v6/SEC-004-RIGHTS-POLICY.json"
+          ],
+          "commit_sha": null,
+          "ci_run_id": null,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        }
+      ]
+    },
+    {
+      "id": "V6-XPH-0028",
+      "title": "Alpaca indicative opsiyon hesap yetkisi",
+      "status": "OPEN",
+      "source_task_id": "V6-SEC-004",
+      "target_task_id": "V6-ODA-002",
+      "relation": "AFFECTS",
+      "severity": "HIGH",
+      "blocking": true,
+      "owner": "V6-ODA",
+      "acceptance": "Verify actual indicative options entitlement versus Paper-only IEX wording; separate feed, retention/ML rights, exact quota and chain scope; OPRA/PAPER gate stays disabled absent verified free entitlement and separate approval.",
+      "evidence": [
+        "docs/v6/SEC-004-LICENSE-REVIEW.md",
+        "docs/v6/SEC-004-RIGHTS-POLICY.json"
+      ],
+      "finding_type": "SOURCE_LICENSE_BOUNDARY",
+      "target_phase_id": "V6-ODA",
+      "verification": "PENDING_VERIFICATION",
+      "temporary_mitigation": "No new automated acquisition, retention, training or cloud/public transfer without verified source-specific rights; no change to Main/V5.",
+      "retest_plan": "Verify official terms/contract and exact entitlement, permitted fallback, fail-closed negative test for unlicensed/unknown source, evidence in source register.",
+      "due_phase_id": "V6-ODA",
+      "related_id": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Official personal-use documentation is conditional; exact account-specific data scope remains unverified.",
+          "evidence": [
+            "docs/v6/SEC-004-LICENSE-REVIEW.md",
+            "docs/v6/SEC-004-RIGHTS-POLICY.json"
           ],
           "commit_sha": null,
           "ci_run_id": null,
