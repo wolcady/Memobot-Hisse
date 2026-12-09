@@ -233,10 +233,15 @@
       "id": "V6-SEC-001",
       "phase_id": "V6-SEC",
       "title": "Geçmiş ve sır denetimi",
-      "status": "PLANNED",
+      "status": "BLOCKED",
       "plan_page": 21,
-      "evidence": [],
-      "acceptance": null,
+      "evidence": [
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48326115072",
+        "docs/v6/REPO-REVIEW-BETTERLEAKS.md",
+        "V6-ADR-0004",
+        "Read-only inventory and limited manual pattern spot checks completed; no complete repository-history audit. Binary download unavailable; actual hash and dependency security UNKNOWN; no scan execution."
+      ],
+      "acceptance": "Verified scanner provenance, exact artifact SHA-256 and applicable direct/transitive advisories before execution; isolated synthetic positive/negative and failure-mode tests; scoped repository audit with explicit UNKNOWN for inaccessible surfaces, redacted evidence and separate remediation approval. No acceptance yet.",
       "commit_sha": null,
       "ci_run_id": null,
       "resource_status": "UNKNOWN"

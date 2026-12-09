@@ -412,10 +412,18 @@
       "id": "V6-R46",
       "title": "gitleaks",
       "url": "https://github.com/gitleaks/gitleaks",
-      "status": "CANDIDATE",
-      "pin": null,
-      "license": null,
-      "evidence": []
+      "status": "REJECTED",
+      "pin": "v8.30.1",
+      "license": "MIT",
+      "evidence": [
+        "https://github.com/advisories/GHSA-w4h6-9gpx-7gm5",
+        "CVE-2026-124039: report permission weakness; evaluated pin rejected for SEC-001, not a permanent rejection of future patched versions.",
+        "docs/v6/REPO-REVIEW-BETTERLEAKS.md",
+        "V6-ADR-0004",
+        "https://github.com/betterleaks/betterleaks/releases/tag/v1.10.1",
+        "https://github.com/betterleaks/betterleaks/security/advisories/GHSA-93cv-92xc-php5",
+        "Alternative Betterleaks v1.10.1: user conditional test approval recorded, BLOCKED before execution; no new dependency or activation. Separate candidate note preserves 56 baseline records."
+      ]
     },
     {
       "id": "V6-R47",

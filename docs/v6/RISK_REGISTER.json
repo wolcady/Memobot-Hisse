@@ -63,7 +63,10 @@
       "title": "Public veri veya sır sızıntısı",
       "mitigation": "Tarama ve ayrı onay",
       "status": "OPEN",
-      "evidence": [],
+      "evidence": [
+        "docs/v6/REPO-REVIEW-BETTERLEAKS.md",
+        "V6-ADR-0004"
+      ],
       "owner": "V6-SEC",
       "source_task_id": "V6-GOV-001",
       "target_task_id": "V6-SEC-001",
@@ -78,6 +81,16 @@
           "status": "OPEN",
           "reason": "Başlangıç risk sicilinden taşındı; risk skoru ölçülmedi.",
           "evidence": [],
+          "approval_ref": null,
+          "commit_sha": null,
+          "ci_run_id": null
+        },
+        {
+          "status": "OPEN",
+          "reason": "Preliminary read-only review is not a full secret audit; scanner gate blocked. No visibility change approved or executed.",
+          "evidence": [
+            "docs/v6/REPO-REVIEW-BETTERLEAKS.md"
+          ],
           "approval_ref": null,
           "commit_sha": null,
           "ci_run_id": null

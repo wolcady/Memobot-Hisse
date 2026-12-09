@@ -41,7 +41,7 @@
       "id": "V6-SEC",
       "number": 2,
       "title": "Public GitHub, sıfır ücret ve tedarik güvenliği",
-      "status": "PLANNED",
+      "status": "BLOCKED",
       "dependencies": [
         "V6-GOV",
         "V6-AUD"

@@ -11,7 +11,7 @@
   "status": "DONE",
   "deployed_sha": null,
   "resource_status": "NOT_APPLICABLE",
-  "note": "AUD 6/6 accepted on task CI; closure commit must separately pass CI before SEC-001. R54 scoped approval, no installation; real host, hardware and restore UNKNOWN. SEC remains PLANNED.",
+  "note": "AUD 6/6 accepted on task CI and closure CI 48326115072 success (eb93cb9d1c9c802acae205ec57d11f5ca0efb190). SEC-001 conditional approval V6-ADR-0004 recorded; blocked before scanner execution due unavailable artifact download and unverified actual hash/dependency security. Last accepted task checkpoint unchanged. See docs/v6/REPO-REVIEW-BETTERLEAKS.md.",
   "hardware": {
     "revision_status": "PENDING_CONFIRMATION",
     "last_recorded_blob_sha": "a93954beadd17da02e81c8a2f206e182ab6ea52d",

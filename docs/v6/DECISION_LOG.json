@@ -105,6 +105,40 @@
           "ci_run_id": null
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0004",
+      "title": "Betterleaks v1.10.1 conditional isolated SEC-001 test",
+      "status": "DONE",
+      "phase_id": "V6-SEC",
+      "owner": "V6-SEC",
+      "source_task_id": "V6-SEC-001",
+      "category": "SECURITY",
+      "rationale": "Evaluate a maintained alternative to R46 without changing product runtime; published advisory and binary provenance must be reviewed before execution.",
+      "alternatives": [
+        "Manual read-only review",
+        "Gitleaks v8.30.1 (not accepted for this test)",
+        "Betterleaks v1.10.1 conditional isolated synthetic test"
+      ],
+      "consequences": "Approval is not execution, dependency installation, production activation or scope expansion. Actual download/hash and direct/transitive advisory clearance remain UNKNOWN; fail closed. No public/private change, Main/V5 change, or credential validation. Preserve the original 56 plan repo IDs; track this alternative in R46 evidence until controlled registry expansion is separately approved.",
+      "supersedes": null,
+      "approval_ref": "09.12.2026 — explicit user approval: Betterleaks v1.10.1 isolated SEC-001 synthetic test only, conditional on security and hash verification; no repository visibility change.",
+      "evidence": [
+        "docs/v6/REPO-REVIEW-BETTERLEAKS.md",
+        "https://github.com/betterleaks/betterleaks/releases/tag/v1.10.1"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Conditional test approval recorded; execution blocked before download/hash/security clearance.",
+          "evidence": [
+            "docs/v6/REPO-REVIEW-BETTERLEAKS.md"
+          ],
+          "approval_ref": "09.12.2026 — explicit user approval: Betterleaks v1.10.1 isolated SEC-001 synthetic test only, conditional on security and hash verification; no repository visibility change.",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     }
   ]
 }
