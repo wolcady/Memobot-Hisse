@@ -29,6 +29,80 @@ def git(root, *args, data=None):
     return subprocess.run(["git", "-C", str(root), *args], input=data, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, check=True, timeout=60, env=env).stdout
 
 
+# Diagnostic output is deliberately an allowlisted vocabulary. Never emit userinfo,
+# host names, raw paths, object IDs, commit IDs or source lines in public CI.
+GENERIC_USER = {b"user", b"username", b"test", b"dummy", b"example", b"placeholder", b"postgres", b"your_user", b"your_username", b"db_user"}
+GENERIC_PASS = {b"pass", b"password", b"test", b"dummy", b"example", b"placeholder", b"changeme", b"your_password", b"db_password", b"postgres"}
+PLACEHOLDER_HOST = {b"host", b"hostname", b"server", b"db_host", b"your_host", b"example.com", b"example.org", b"example.net"}
+
+
+def credential_classes(raw):
+    result = []
+    for match in RULES["credential_url"].finditer(raw):
+        scheme, pair = match.group().split(b"://", 1)
+        user, password = pair[:-1].split(b":", 1)
+        generic = user.lower() in GENERIC_USER and password.lower() in GENERIC_PASS
+        tail = raw[match.end():match.end()+512]
+        host_match = re.match(rb"(\[[0-9a-fA-F:]+\]|[A-Za-z0-9_.-]+)(?=[:/?#\s'\"\x60;,)\]}]|$)", tail)
+        host = host_match.group(1).lower().rstrip(b".") if host_match else b""
+        if host in (b"localhost", b"127.0.0.1", b"[::1]"):
+            host_class = "LOOPBACK"
+        elif host in PLACEHOLDER_HOST or host.endswith((b".example", b".invalid", b".test")):
+            host_class = "PLACEHOLDER_OR_RESERVED"
+        else:
+            host_class = "OTHER_OR_UNKNOWN"
+        label = "PLACEHOLDER_CANDIDATE" if generic and host_class == "PLACEHOLDER_OR_RESERVED" else "LOCAL_TEST_CANDIDATE" if generic and host_class == "LOOPBACK" else "UNRESOLVED"
+        result.append({"scheme": scheme.decode("ascii").lower(), "userinfo": "GENERIC_PAIR" if generic else "OTHER_OR_UNKNOWN", "host_class": host_class, "assessment": label})
+    return result
+
+
+def head_blob_ids(root):
+    result = set()
+    for entry in git(root, "ls-tree", "-r", "-z", "HEAD").split(b"\x00"):
+        if not entry:
+            continue
+        meta = entry.split(b"\t", 1)[0].split()
+        if len(meta) == 3 and meta[1] == b"blob" and OID.fullmatch(meta[2]):
+            result.add(meta[2])
+    return result
+
+
+def credential_summary(root, oid, kind, raw, current):
+    details = credential_classes(raw)
+    # Representative historical path is used only to classify context in memory.
+    # Paths/ref names may themselves contain sensitive data and are never emitted.
+    # Find-object yields change commits, not every commit containing the object.
+    context = "COMMIT_OR_TAG" if kind != b"blob" else "OTHER_OR_UNKNOWN"
+    change_count = None
+    if kind == b"blob":
+        commits = git(root, "log", "--all", "--no-patch", "--format=%H", "--find-object="+oid.decode("ascii")).splitlines()
+        commits = [x for x in commits if OID.fullmatch(x)]
+        change_count = len(commits)
+        categories = set()
+        for commit in commits[:20]:
+            for entry in git(root, "ls-tree", "-r", "-z", commit.decode("ascii")).split(b"\x00"):
+                if b"\t" not in entry:
+                    continue
+                metadata, path = entry.split(b"\t", 1)
+                if metadata.split()[-1:] != [oid]:
+                    continue
+                lower = path.lower()
+                if re.search(rb"(?:^|/)(?:tests?|fixtures?|__tests__)(?:/|$)|(?:\.test\.|\.spec\.)", lower):
+                    categories.add("TEST_OR_FIXTURE")
+                elif lower.endswith((b".md", b".txt", b".rst")):
+                    categories.add("DOCUMENTATION")
+                elif b".env" in lower or b"config" in lower:
+                    categories.add("CONFIG")
+                else:
+                    categories.add("OTHER_SOURCE")
+        if categories:
+            context = "+".join(sorted(categories))
+    counts = {}
+    for detail in details:
+        key = tuple(detail[k] for k in ("scheme", "userinfo", "host_class", "assessment"))
+        counts[key] = counts.get(key, 0) + 1
+    return {"object_kind": kind.decode("ascii"), "present_in_head": oid in current, "source_category": context, "object_change_commits": change_count, "match_count": len(details), "class_counts": [{"scheme": k[0], "userinfo": k[1], "host_class": k[2], "assessment": k[3], "count": n} for k,n in sorted(counts.items())]}
+
 def audit(root, max_blob=MAX_BLOB, max_total=MAX_TOTAL):
     if git(root, "rev-parse", "--is-shallow-repository").strip() != b"false":
         return {"status": "UNKNOWN", "reason": "shallow_history"}
@@ -48,6 +122,9 @@ def audit(root, max_blob=MAX_BLOB, max_total=MAX_TOTAL):
     if len(meta) != len(objects):
         raise ValueError("incomplete_metadata")
     counts = {k: 0 for k in RULES}
+    current = head_blob_ids(root)
+    current.add(git(root, "rev-parse", "HEAD").strip())
+    credential_findings = []
     out = {"reachable_objects": len(objects), "unique_ref_tips": len(refs), "blobs": 0, "commits_and_tags": 0, "scanned": 0, "skipped_size": 0, "skipped_binary": 0, "lfs_pointers": 0, "matching_objects": 0, "scanned_bytes": 0}
     for expected, row in zip(objects, meta):
         parts = row.split()
@@ -80,6 +157,10 @@ def audit(root, max_blob=MAX_BLOB, max_total=MAX_TOTAL):
         for name in matched:
             counts[name] += 1
         out["matching_objects"] += bool(matched)
+        if "credential_url" in matched and len(credential_findings) < 20:
+            credential_findings.append(credential_summary(root, oid, kind, raw, current))
+    out["credential_findings"] = credential_findings
+    out["credential_findings_truncated"] = counts["credential_url"] > len(credential_findings)
     out["rule_object_counts"] = counts
     out["status"] = "REVIEW_REQUIRED" if out["matching_objects"] else "UNKNOWN" if any(out[k] for k in ("skipped_size", "skipped_binary", "lfs_pointers")) else "NO_HEURISTIC_MATCH"
     # NO_HEURISTIC_MATCH never means no secret; coverage is limited to patterns and reachable text.
@@ -111,7 +192,25 @@ def self_test():
         git(root, "add", "--", "binary.dat")
         git(root, "commit", "-qm", "synthetic binary")
         assert audit(root)["skipped_binary"] == 1
-    return {"self_test": "PASS", "checks": 5}
+        # Build examples from separate fragments so the audit code itself is not a fixture hit.
+        proto = "postgresql" + "://"
+        sample = proto + "user" + ":" + "password" + "@" + "example.invalid" + "/db"
+        local = proto + "user" + ":" + "password" + "@" + "localhost" + "/db"
+        unresolved = proto + "sample-account" + ":" + "synthetic-not-a-real-secret" + "@" + "other-host" + "/db"
+        assert credential_classes(sample.encode())[0]["assessment"] == "PLACEHOLDER_CANDIDATE"
+        assert credential_classes(local.encode())[0]["assessment"] == "LOCAL_TEST_CANDIDATE"
+        assert credential_classes(unresolved.encode())[0]["assessment"] == "UNRESOLVED"
+        (root / "fixture.test.txt").write_text(sample, encoding="utf-8")
+        git(root, "add", "--", "fixture.test.txt")
+        git(root, "commit", "-qm", "synthetic URL fixture")
+        found = audit(root)["credential_findings"]
+        assert len(found) == 1 and found[0]["present_in_head"] and found[0]["source_category"] == "TEST_OR_FIXTURE"
+        safe = json.dumps(found)
+        assert sample not in safe and "example.invalid" not in safe and "fixture.test.txt" not in safe and "password" not in safe
+        git(root, "rm", "-q", "--", "fixture.test.txt")
+        git(root, "commit", "-qm", "synthetic URL removal")
+        assert not audit(root)["credential_findings"][0]["present_in_head"]
+    return {"self_test": "PASS", "checks": 11}
 
 
 def main():
