@@ -45,7 +45,7 @@
     {
       "id": "V6-XPH-0002",
       "title": "R56 CI transitif bağımlılık pin/hash ve güvenlik kanıtı eksik",
-      "status": "OPEN",
+      "status": "IN_PROGRESS",
       "source_task_id": "V6-AUD-001",
       "target_task_id": "V6-SEC-003",
       "relation": "AFFECTS",
@@ -86,8 +86,8 @@
           "deferred_to_task_id": null
         },
         {
-          "status": "OPEN",
-          "reason": "R56 six official wheel hashes verified, offline schema guard tests passed. Hash-enforced installation pending CI; license/SBOM/advisory evidence remains incomplete.",
+          "status": "IN_PROGRESS",
+          "reason": "R56 six official wheel hashes verified, offline schema guard tests passed. Hash-enforced installation pending CI; license/SBOM/advisory evidence remains incomplete. Lifecycle correction: OPEN to IN_PROGRESS; original discovery and evidence retained. CI 48413321010 failed on invalid duplicate OPEN transition.",
           "evidence": [
             "requirements-ci-governance-win-py312.lock.txt",
             "docs/v6/SEC-003-R56-WHEEL-METADATA.md",
