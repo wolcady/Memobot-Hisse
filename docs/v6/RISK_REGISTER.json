@@ -70,6 +70,8 @@
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/48361313491",
         "docs/v6/SEC-001-AUDIT.md",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/48402405496",
+        "docs/v6/SEC-001-AUDIT.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48403338296",
         "docs/v6/SEC-001-AUDIT.md"
       ],
       "owner": "V6-SEC",
@@ -126,6 +128,17 @@
           "reason": "Both observed heuristic matches adjudicated FALSE_POSITIVE based on independent source/UI inspection; remaining exposure scope UNKNOWN; risk stays OPEN.",
           "evidence": [
             "https://github.com/wolcady/Memobot-Hisse/actions/runs/48402405496",
+            "docs/v6/SEC-001-AUDIT.md"
+          ],
+          "approval_ref": null,
+          "commit_sha": null,
+          "ci_run_id": null
+        },
+        {
+          "status": "OPEN",
+          "reason": "SEC-001 scoped audit accepted with zero confirmed secrets and explicit inaccessible scope; no claim of absence or public release authorization. Risk stays OPEN.",
+          "evidence": [
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/48403338296",
             "docs/v6/SEC-001-AUDIT.md"
           ],
           "approval_ref": null,

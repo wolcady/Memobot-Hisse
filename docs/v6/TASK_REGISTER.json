@@ -233,7 +233,7 @@
       "id": "V6-SEC-001",
       "phase_id": "V6-SEC",
       "title": "Geçmiş ve sır denetimi",
-      "status": "VALIDATING",
+      "status": "DONE",
       "plan_page": 21,
       "evidence": [
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/48326115072",
@@ -251,12 +251,16 @@
         "CI 48361313491/job 148508305886 exact HEAD 9c75d456c686b6b8f468e84d71a52ac035e015fd: required governance/test/build and synthetic/history step SUCCESS; 329 tests, 323 pass, 6 skipped, zero fail; 2105 reachable objects, 1220 scanned, 34 unique ref tips, 2 credential_url matching objects, other six rules zero. REVIEW_REQUIRED; no confirmed secret or clean audit.",
         "Bounded credential classification added (scheme, generic pair, host category, current HEAD, source category, change-commit count). No raw paths, values, object IDs, commit IDs or network verification; CI_PENDING; no acceptance.",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/48402405496",
-        "CI 48402405496/job 148655391292 SUCCESS; exact HEAD 12452f39b4a29e943b60389154076d410043556b; governance/test/build/history audit all successful, 329 tests (323 pass, 6 skipped), synthetic 11/11; 2115 reachable, 1226 scanned, 34 unique ref tips; 2 PostgreSQL objects. Independent connector review of current and initial source confirms both matches are identical generic example literals in UI placeholder metadata, not default values or server-side credentials; UI input uses separate value and placeholder fields. Both findings FALSE_POSITIVE (placeholder); no credential value, raw URL or host emitted. Classification is source-based, not live credential verification. Other audit surfaces remain open; SEC-001 not accepted."
+        "CI 48402405496/job 148655391292 SUCCESS; exact HEAD 12452f39b4a29e943b60389154076d410043556b; governance/test/build/history audit all successful, 329 tests (323 pass, 6 skipped), synthetic 11/11; 2115 reachable, 1226 scanned, 34 unique ref tips; 2 PostgreSQL objects. Independent connector review of current and initial source confirms both matches are identical generic example literals in UI placeholder metadata, not default values or server-side credentials; UI input uses separate value and placeholder fields. Both findings FALSE_POSITIVE (placeholder); no credential value, raw URL or host emitted. Classification is source-based, not live credential verification. Other audit surfaces remain open; SEC-001 not accepted.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48403338296",
+        "CI 48403338296/job 148658750444 SUCCESS; exact HEAD 72c1b1c66781a3be3f4a6ee944ba6eb13bebd735; required governance/test/build SUCCESS; 329 tests, 323 pass, 6 skip, zero fail; DPAPI separate 3/3. Actual history and classification run 48402405496/job 148655391292 SUCCESS (11/11 synthetic).",
+        "Snapshot: 35 branch names, 34 unique tips, 0 tags, releases and current artifacts; 506 current tree entries, not truncated; no sensitive-name or LFS config path match in current tree. Reachable-history audit at prior HEAD 12452f3: 2115 objects, 1226 scanned text/commit/tag objects, no size/binary skips, zero LFS pointers; two known UI placeholder matches FALSE_POSITIVE. 10 issue/PR title/body records checked, 0 issue comments, 0 PR inline comments, 0 reviews across 9 PRs. All 116 listed workflow runs enumerated; 3 runs had two attempts (119 attempts total), 9 attempts returned zero jobs, 110 jobs enumerated, 107 accessible logs scanned with seven heuristic rule families, zero matches. Three canceled jobs returned 404 on both log attempts, empty step lists (147406310087, 147398930964, 147393285890); no accessible log or recorded steps, not certified as scanned. No raw secrets or log lines stored. No confirmed secret in inspected scope.",
+        "Acceptance means scoped read-only audit execution and disposition of all observed matches, not proof of secret absence, exhaustive history, or public release permission. Three inaccessible canceled job logs remain UNKNOWN, as do deleted/expired surfaces, unreachable objects, encoded secrets, historical content not returned by GitHub, LFS payload inventory beyond zero observed pointer objects and any untracked/local host data. No live credential verification or external scanner. Risk V6-RISK-0003 remains OPEN; SEC-002/006 public suitability/approval gates and SEC-003 supply-chain gate remain separate. No visibility change, credential rotation, revoke or history rewrite justified by the two placeholders. Review scope before any publication; investigate new findings or later-accessible surfaces. No paid resource; GPU NO (text and API I/O), CPU/connector and existing Windows CI, no target host activation."
       ],
-      "acceptance": "Read-only reachable history audit, explicit inventory and coverage limits (including LFS/releases/artifacts/CI logs/issues/config/examples), redacted findings and separate remediation approval as applicable; sufficient audit evidence and successful CI required. Any scanner must pass security/hash gate; manual heuristic not equivalent to full scanner coverage. No acceptance yet.",
-      "commit_sha": null,
-      "ci_run_id": null,
-      "resource_status": "UNKNOWN"
+      "acceptance": "Scoped Git history and all enumerated accessible publication surfaces manually/heuristically audited; 2/2 observed matches adjudicated FALSE_POSITIVE; zero confirmed secrets in inspected scope. Unknown inaccessible surfaces explicitly documented, residual risk OPEN, no public approval. Exact required CI success verified; final record CI before SEC-002.",
+      "commit_sha": "72c1b1c66781a3be3f4a6ee944ba6eb13bebd735",
+      "ci_run_id": 48403338296,
+      "resource_status": "NOT_APPLICABLE"
     },
     {
       "id": "V6-SEC-002",

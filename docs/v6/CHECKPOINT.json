@@ -1,17 +1,17 @@
 {
   "schema_version": "1.1.0",
   "plan_version": "1.1",
-  "phase_id": "V6-AUD",
-  "task_id": "V6-AUD-006",
+  "phase_id": "V6-SEC",
+  "task_id": "V6-SEC-001",
   "branch": "v6-foundation",
   "base_sha": "9fe31b4af2c9c0c902b7edc035cf1832442ca05b",
   "main_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
-  "head_sha": "514d02f6d410e7d9e1a6f8723094cb432bb9bb90",
-  "ci_run_id": 48325168049,
+  "head_sha": "72c1b1c66781a3be3f4a6ee944ba6eb13bebd735",
+  "ci_run_id": 48403338296,
   "status": "DONE",
   "deployed_sha": null,
   "resource_status": "NOT_APPLICABLE",
-  "note": "AUD 6/6 accepted on task CI and closure CI 48326115072 success (eb93cb9d1c9c802acae205ec57d11f5ca0efb190). SEC-001 conditional approval V6-ADR-0004 recorded; blocked before scanner execution due unavailable artifact download and unverified actual hash/dependency security. Last accepted task checkpoint unchanged. See docs/v6/REPO-REVIEW-BETTERLEAKS.md. GPU değerlendirme politikası V6-ADR-0005 / V6-CHG-0002; donanım revizyonu ve SEC-001 blokajı değişmedi. Önceki SEC-001 kayıt CI 48328530619 SUCCESS, scanner testi değil. GPU politika CI 48329637512/job 148394212228 required steps SUCCESS (e52ce1696f6c57cc799c6798a807e5140d277707); koordinasyon açıklaması ADR-0006/CHG-0003, CLOUD_BACKTEST_PROTOCOL.md, XPH-0015–0019; son kabul edilen görev ve SEC-001 blokajı değişmedi. SEC-001: Betterleaks v1.10.1 security gate FAIL at source dependency level, no execution; manual Git/Python audit CI_PENDING; prior accepted checkpoint unchanged. 19 cross-phase records retained. SEC-001 first audit CI 48361313491 SUCCESS; REVIEW_REQUIRED (2 credential_url matching objects). Redacted diagnostic follow-up CI_PENDING; no acceptance, no visibility change. Second audit CI 48402405496 SUCCESS; two matches manually adjudicated FALSE_POSITIVE (same UI placeholder across two source versions); SEC-001 VALIDATING, remaining scope UNKNOWN. Prior accepted checkpoint unchanged.",
+  "note": "SEC-001 scoped audit accepted on verified 72c1b1c / CI 48403338296; history/classification CI 48402405496; 2 FALSE_POSITIVE, 0 confirmed secrets in inspected scope. 116 runs, 119 attempts, 110 jobs, 107 accessible logs zero matches; 3 canceled job logs 404/empty steps UNKNOWN; other inaccessible scope and V6-RISK-0003 OPEN. Betterleaks rejected/no execution. No publication approval or visibility change. Final record commit must separately pass CI before SEC-002. GPU and cloud protocols, 19 cross-phase records, DPAPI isolation, 6 PostgreSQL skips and hardware revision blocker unchanged.",
   "hardware": {
     "revision_status": "PENDING_CONFIRMATION",
     "last_recorded_blob_sha": "a19876be400320699aaaf14a4a90fbfe5d8d3bca",
@@ -30,7 +30,7 @@
     "execution": "CI_ONLY",
     "runtime_change": false,
     "measurement": "NOT_APPLICABLE",
-    "reason": "Dokümantasyon ve salt okunur doğrulama; yeni yerel bileşen yok.",
+    "reason": "Salt okunur GitHub metadata/log ve CI doğrulaması; GPU uygunluğu NO, yeni yerel bileşen yok.",
     "shared_schedule": "NO_RUNTIME_CHANGE"
   }
 }
