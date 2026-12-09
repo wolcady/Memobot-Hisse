@@ -142,28 +142,36 @@
       "id": "V6-AUD-003",
       "phase_id": "V6-AUD",
       "title": "UI, API ve rapor envanteri",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 20,
       "evidence": [
         "docs/v6/AUD-003-UI-INVENTORY.md",
         "docs/v6/AUD-003-UI-BASELINE.json",
         "scripts/v6-ui-baseline.py",
         "V6-XPH-0004",
-        "V6-XPH-0005"
+        "V6-XPH-0005",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48310950613",
+        "Job 148327644568: governance, npm test and build success; AUD-003 static baseline 32/22/28 and 3 negative checks PASS; 324 tests, 318 passed, 6 skipped, 0 fail."
       ],
       "acceptance": "32 source routes (including redirect and wildcard), 22 menu items, 28 API path contracts and form/chart/settings/report/Telegram mapping; static loss test and planned behavioral regression, runtime unknown; single CI required.",
-      "commit_sha": null,
-      "ci_run_id": null,
+      "commit_sha": "39c18d5488ff37d13b59cde59c1ba3716f56be80",
+      "ci_run_id": 48310950613,
       "resource_status": "NOT_APPLICABLE"
     },
     {
       "id": "V6-AUD-004",
       "phase_id": "V6-AUD",
       "title": "Kaynak darboğazları ve ölçüm",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 20,
-      "evidence": [],
-      "acceptance": null,
+      "evidence": [
+        "docs/v6/AUD-004-RESOURCE-AUDIT.md",
+        "docs/v6/REPO-REVIEW-R54.md",
+        "docs/v6/RESOURCE_BASELINE.md",
+        "V6-XPH-0006",
+        "V6-R54"
+      ],
+      "acceptance": "Source bottleneck/worker/I/O/network/429/latency inventory, target measurement contract and R54 eight-criterion proposal; actual metrics UNKNOWN, existing waivers and hardware gate preserved; repo approval independent; required CI before task acceptance.",
       "commit_sha": null,
       "ci_run_id": null,
       "resource_status": "UNKNOWN"

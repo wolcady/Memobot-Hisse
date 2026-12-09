@@ -42,3 +42,6 @@ Kısa örnek tanısaldır; hedef makine uygunluğu veya P95 SLA kanıtı değild
 
 ## Açık donanım revizyonu (09.12.2026)
 Yeni specs değişikliği kullanıcı tarafından bildirildi. Yeni liste UNKNOWN; yukarıdaki değerler son kayıtlı referanstır, yeni makine uygunluk kanıtı değildir. V6-XPH-0001 / V6-RISK-0011; yeni yerel aktivasyon yok, donanımdan bağımsız geliştirme devam. Yeni onaylı sözleşme ve hedef ölçümüyle yeniden değerlendir.
+
+## AUD-004 source audit (09.12.2026)
+See AUD-004-RESOURCE-AUDIT.md for bottleneck hypotheses, worker/queue inventory, measurement fields and OPS retest. V6-XPH-0006 → OPS-002. R54 psutil approval pending (REPO-REVIEW-R54.md), PowerShell retained. Actual CPU/RSS/RAM/I/O/disk/VRAM/network/latency/429 UNKNOWN, no new target acceptance, no activation.

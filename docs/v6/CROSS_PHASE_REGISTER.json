@@ -209,6 +209,51 @@
           "deferred_to_task_id": null
         }
       ]
+    },
+    {
+      "id": "V6-XPH-0006",
+      "title": "Strategy queue does not establish total worker/native thread budget or bounded queue age",
+      "status": "OPEN",
+      "source_task_id": "V6-AUD-004",
+      "target_task_id": "V6-OPS-002",
+      "relation": "AFFECTS",
+      "severity": "MEDIUM",
+      "blocking": false,
+      "owner": "OPS",
+      "acceptance": "Prove bounded queue/age and process ownership, native thread budget, isolation and live latency parity for all approved local workers; do not activate without target measurement.",
+      "evidence": [
+        "docs/v6/AUD-004-RESOURCE-AUDIT.md §1",
+        "server/us/resource-scheduler.ts",
+        "server/bist/borsapy.ts",
+        "server/research/picture.ts",
+        "server/us/fundamental-research.ts"
+      ],
+      "finding_type": "RESOURCE_CONTROL",
+      "target_phase_id": "V6-OPS",
+      "verification": "VERIFIED",
+      "temporary_mitigation": "Existing worker settings and limits unchanged, no new local activation, independent broker reconciliation preserved.",
+      "retest_plan": "Synthetic saturation/cancel/churn/child worker tests; OPS-001 confirmed target measurement and OPS-006 passive monitoring; no dedicated dual-bot stress test.",
+      "due_phase_id": "V6-OPS",
+      "related_id": "V6-XPH-0001",
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Source queue covers shared strategy workers only; no source proof of global native worker limit or bounded pending queue.",
+          "evidence": [
+            "docs/v6/AUD-004-RESOURCE-AUDIT.md §1",
+            "server/us/resource-scheduler.ts",
+            "server/bist/borsapy.ts",
+            "server/research/picture.ts",
+            "server/us/fundamental-research.ts"
+          ],
+          "commit_sha": null,
+          "ci_run_id": null,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        }
+      ]
     }
   ]
 }

@@ -484,14 +484,19 @@
       "id": "V6-R54",
       "title": "psutil",
       "url": "https://github.com/giampaolo/psutil",
-      "status": "CANDIDATE",
-      "pin": null,
+      "status": "APPROVAL_PENDING",
+      "pin": "psutil==7.2.2 (proposed, not installed)",
       "license": "BSD-3-Clause",
       "evidence": [
         "docs/v6/REPO-REVIEW-R56.md#r54--aud-fazı-ön-tarama",
         "https://github.com/giampaolo/psutil",
         "https://github.com/giampaolo/psutil/blob/master/LICENSE",
-        "AUD-004: candidate only, no install or integration; compare existing PowerShell measurement, determine pin, complete review and get user approval before integration."
+        "AUD-004: candidate only, no install or integration; compare existing PowerShell measurement, determine pin, complete review and get user approval before integration.",
+        "docs/v6/REPO-REVIEW-R54.md",
+        "https://pypi.org/project/psutil/7.2.2/",
+        "https://github.com/giampaolo/psutil/releases/tag/release-7.2.2",
+        "https://github.com/giampaolo/psutil/security",
+        "AUD-004 proposed isolated OPS-001 measurement adapter/benchmark only; user approval pending, target host and dependency security UNKNOWN. PowerShell retained. Additional alternatives disposition in review."
       ]
     },
     {
