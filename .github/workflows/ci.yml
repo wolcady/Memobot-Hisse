@@ -53,6 +53,13 @@ jobs:
           python -m pip install "jsonschema==4.23.0"
           python scripts/validate-v6-registers.py
       - run: npm ci
+      - name: SEC-003 native npm SBOM identity coverage
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/v6-foundation' && contains(github.event.head_commit.message, '[sec003-sbom]') }}
+        shell: pwsh
+        timeout-minutes: 5
+        run: |
+          python scripts/v6-npm-sbom.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - run: node --check scripts/watchdog.mjs
       - run: npm test
       - run: npm run build

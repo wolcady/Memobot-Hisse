@@ -7,6 +7,7 @@ import hashlib
 import json
 from pathlib import Path
 from jsonschema import Draft202012Validator
+from v6_offline_schema import offline_validator
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs" / "v6"
 ACTIVE = {"OPEN", "IN_PROGRESS", "VALIDATING", "REOPENED"}
@@ -25,7 +26,7 @@ def context():
 def verify_checkpoint(cp, tasks, phases, findings):
     schema=load("schemas/checkpoint.schema.json")
     Draft202012Validator.check_schema(schema)
-    Draft202012Validator(schema).validate(cp)
+    offline_validator(schema).validate(cp)
     t={x["id"]:x for x in tasks}; p={x["id"]:x for x in phases}
     need(cp["task_id"] in t and cp["phase_id"] in p and t[cp["task_id"]]["phase_id"]==cp["phase_id"],"checkpoint task/phase mismatch")
     need((cp["head_sha"] is None)==(cp["ci_run_id"] is None),"partial verified CI reference")

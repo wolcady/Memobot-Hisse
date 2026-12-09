@@ -3,13 +3,14 @@ import copy
 import json
 from pathlib import Path
 from jsonschema import Draft202012Validator
+from v6_offline_schema import offline_validator, self_test as offline_schema_self_test
 ROOT = Path(__file__).resolve().parents[1] / "docs" / "v6"
 NAMES = {"phase":"PHASE_REGISTER","task":"TASK_REGISTER","repo":"REPO_REGISTER","experiment":"EXPERIMENT_REGISTER","model":"MODEL_REGISTRY","dataset":"DATASET_REGISTER","cross_phase":"CROSS_PHASE_REGISTER","risk":"RISK_REGISTER","decision":"DECISION_LOG","bug":"BUG_REGISTER","dependency":"DEPENDENCY_REGISTER","change":"CHANGE_LOG","source":"SOURCE_REGISTER","debt":"TECH_DEBT_REGISTER","deferral":"DEFERRAL_REGISTER"}
 def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 schema = load(ROOT / "schemas/register.schema.json")
 Draft202012Validator.check_schema(schema)
-validator = Draft202012Validator(schema)
+validator = offline_validator(schema)
 def require(condition, message):
     if not condition:
         raise ValueError(message)
@@ -73,7 +74,7 @@ plan = load(ROOT / "PLAN_SCOPE.json")
 plan_schema = load(ROOT / "schemas/plan-scope.schema.json")
 Draft202012Validator.check_schema(plan_schema)
 def verify_plan(value):
-    Draft202012Validator(plan_schema).validate(value)
+    offline_validator(plan_schema).validate(value)
     expected_phases = {p["id"]: p for p in registers["phase"]["records"]}
     expected_tasks = {t["id"]: t for t in registers["task"]["records"]}
     require(len({p["id"] for p in value["phases"]}) == 24, "duplicate plan phase")
@@ -121,3 +122,6 @@ subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-ci-gate.py
 
 # AUD-003: static V5 UI/API/report contract loss check in same CI.
 subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-ui-baseline.py')], check=True)
+
+# SEC-003: existing local schema reference policy; no external retrieval.
+offline_schema_self_test()

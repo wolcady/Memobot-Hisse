@@ -296,7 +296,13 @@
         "docs/v6/REPO-REVIEW-R47.md",
         "docs/v6/REPO-REVIEW-R48.md",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/48407318338",
-        "Three existing Actions exact previously executed commit SHAs pinned; no version change; npm lock 191/191 sha512. R47/R48 read-only review; no external scanner run. Main protection API 403; rulesets list empty; settings and actual protection remain UNKNOWN. XPH-0002 remains OPEN."
+        "Three existing Actions exact previously executed commit SHAs pinned; no version change; npm lock 191/191 sha512. R47/R48 read-only review; no external scanner run. Main protection API 403; rulesets list empty; settings and actual protection remain UNKNOWN. XPH-0002 remains OPEN.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48408869919",
+        "CI 48408869919/job 148678631439 exact HEAD 99f0a2f545893d27e0cbda4ff186138c274a158f SUCCESS; 329 tests, 323 pass, 6 skipped, zero fail. All three existing Action SHA pins validated.",
+        "scripts/v6-npm-sbom.py",
+        "scripts/v6_offline_schema.py",
+        "docs/v6/SEC-003-R56-WHEEL-METADATA.md",
+        "Native npm SBOM identity comparison and offline schema guard CI_PENDING; 5/6 official expected wheel hashes, rpds-py UNKNOWN; no install lock yet, XPH-0002 OPEN."
       ],
       "acceptance": "Exact action pins, minimum permissions and trusted fork/PR policy, actual Main protection and Dependabot configuration/approval, full CI and runtime dependency inventory, R56 transitive pins/hashes/offline schema controls, SBOM and advisory coverage, negative tests and exact CI evidence; no acceptance until verified or explicitly documented permitted scope limits. No automatic updates/merge or new tool integration without approval.",
       "commit_sha": null,

@@ -12,3 +12,7 @@ R47/R48 review files; compare native npm SBOM (CycloneDX and SPDX), Python inven
 - https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference
 - https://docs.npmjs.com/cli/commands/npm-sbom/
 - https://github.com/wolcady/Memobot-Hisse/actions/runs/48407318338
+
+## Second increment
+CI 48408869919/job 148678631439 exact HEAD 99f0a2f545893d27e0cbda4ff186138c274a158f SUCCESS; 329 tests, 323 pass, 6 skipped, zero fail. All three existing Action SHA pins validated.
+Native npm CycloneDX SBOM lock-only/installed identity comparison implemented using existing npm, no additional package or upload. Synthetic checks and aggregate counts; package/version set coverage only, not full graph/schema/OSV validation. CI opt-in marker [sec003-sbom], same existing job. Existing local governance validators use explicit offline referencing.Registry; 3 negative cases, no external ref retrieval and no CLD/LRN integration. Five official expected R56 wheel hashes recorded in draft; rpds-py official digest unavailable, no active hash lock yet. XPH-0002 OPEN. No repo settings, new integration, network advisory query or runtime changes; GPU NO. No acceptance pending CI and remaining security evidence.
