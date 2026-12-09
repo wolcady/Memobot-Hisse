@@ -359,7 +359,7 @@
       "id": "V6-SEC-004",
       "phase_id": "V6-SEC",
       "title": "Ücretsiz kaynak ve lisans sicili",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 21,
       "evidence": [
         "docs/v6/SEC-004-SOURCE-RIGHTS.md",
@@ -376,11 +376,21 @@
         "docs/v6/SEC-004-LICENSE-REVIEW.md",
         "docs/v6/SEC-004-DEPENDENCY-LICENSES.json",
         "scripts/v6-dependency-licenses.py",
-        "docs/v6/SEC-004-RIGHTS-POLICY.json"
+        "docs/v6/SEC-004-RIGHTS-POLICY.json",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48425902750",
+        "Exact HEAD f37a865a5a736d92d003aeba0d5baeda077cec45; CI 48425902750/job 148739332094 SUCCESS. Source guard 18 identities, personal positive and 16 negative checks PASS; dependency inventory 191 npm/9 CI Python/5 unresolved runtime declarations and five negative checks PASS; npm tests 329 total, 323 passed, six PostgreSQL skips, zero failed; DPAPI isolated 3/3. Required governance/test/build PASS.",
+        "V6-XPH-0024",
+        "V6-XPH-0025",
+        "V6-XPH-0026",
+        "V6-XPH-0027",
+        "V6-XPH-0028",
+        "V6-XPH-0022",
+        "V6-XPH-0020",
+        "V6-XPH-0021"
       ],
-      "acceptance": "Initial source register and rights matrix plus official evidence, purpose-specific fail-closed gate and negative tests, exact dependency license inventory, per-source unresolved entitlements and downstream acceptance; no source activation or publication without approval. Complete further verification before DONE.",
-      "commit_sha": null,
-      "ci_run_id": null,
+      "acceptance": "Source-rights and zero-cost eligibility assessment accepted for the repository/CI scope: 18 source identities and separate acquisition/retention/training/cloud/redistribution/commercial states; ADR-0011 personal non-commercial purpose; offline fail-closed source guard, synthetic positive and 16 negative tests; exact 191 npm and 9 CI Python dependency license identities, 5 unresolved runtime declarations and five inventory negative tests. Provider/account/feed/series-specific rights and actual runtime closure remain unverified, with HIGH blocking downstream XPH-0024/25/26/27/28 and XPH-0022, and cloud/public gates XPH-0020/21. No new-source activation, redistribution authorization, paid service, publication, runtime or Main change. No full legal clearance asserted. All required CI steps passed.",
+      "commit_sha": "f37a865a5a736d92d003aeba0d5baeda077cec45",
+      "ci_run_id": 48425902750,
       "resource_status": "NOT_APPLICABLE"
     },
     {
