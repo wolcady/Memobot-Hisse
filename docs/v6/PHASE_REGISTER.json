@@ -23,7 +23,7 @@
       "id": "V6-AUD",
       "number": 1,
       "title": "V5 kaynak kodu ve operasyon denetimi",
-      "status": "PLANNED",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "V6-GOV"
       ],

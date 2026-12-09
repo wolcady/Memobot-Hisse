@@ -99,13 +99,17 @@
       "id": "V6-AUD-001",
       "phase_id": "V6-AUD",
       "title": "Main, CI ve runtime referansı",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 20,
-      "evidence": [],
-      "acceptance": null,
+      "evidence": [
+        "docs/v6/AUD-001-BASELINE.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48077306126",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48301438485"
+      ],
+      "acceptance": "Main ve branch zinciri, CI run/job/adım/log referansları sabit; gerçek host SHA ve runtime şeması UNKNOWN, UI bildirimi bağımsız kanıttan ayrı. Yeni tek CI başarı ve kabul kanıtı zorunlu.",
       "commit_sha": null,
       "ci_run_id": null,
-      "resource_status": "UNKNOWN"
+      "resource_status": "NOT_APPLICABLE"
     },
     {
       "id": "V6-AUD-002",
