@@ -83,12 +83,16 @@
       "id": "V6-GOV-006",
       "phase_id": "V6-GOV",
       "title": "Tek CI, branch ve ilerleme disiplini",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 19,
-      "evidence": [],
+      "evidence": [
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48299549552",
+        "Run attempt 2 / job 148289731375: V6 register validation and GOV-002–006 PASS; npm test 324 total, 318 pass, 6 skip, 0 fail; build success.",
+        "Attempt 1: DPAPI credential tests timed out or failed at approximately 10 seconds; same SHA rerun succeeded. Root cause not conclusively established."
+      ],
       "acceptance": "Tek CI ve branch/lease sözleşmesi, SHA/run/job kabul kanıtı, faz/görev ilerleme kapısı, rollback ve açık kullanıcı onayı ayrımı; sentetik negatif testler; CI ve sonrasında faz kapanış/devir kaydı.",
-      "commit_sha": null,
-      "ci_run_id": null,
+      "commit_sha": "786d86f08fa2868d4141c6089c979444550faba6",
+      "ci_run_id": 48299549552,
       "resource_status": "NOT_APPLICABLE"
     },
     {

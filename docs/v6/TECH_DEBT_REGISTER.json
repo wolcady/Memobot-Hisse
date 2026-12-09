@@ -33,6 +33,37 @@
           "ci_run_id": null
         }
       ]
+    },
+    {
+      "id": "V6-DEBT-0002",
+      "title": "Windows CI DPAPI aralıklı hata / zaman aşımı gözlemi",
+      "status": "OPEN",
+      "phase_id": "V6-AUD",
+      "evidence": [
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48299549552",
+        "Attempt 1 job 148287867926: 2 credential tests failed near 10s; attempt 2 job 148289731375: same SHA passed."
+      ],
+      "owner": "V6-AUD",
+      "source_task_id": "V6-GOV-006",
+      "target_task_id": "V6-AUD-006",
+      "severity": "UNKNOWN",
+      "blocking": false,
+      "mitigation": "Aynı SHA tekrarında başarı; kök neden kanıtlanmadı. AUD'de test kararlılığı ve gerekirse güvenli timeout değerlendirmesi; DPAPI/şifreleme veya test zorunluluğu zayıflatılmaz.",
+      "acceptance": "İlk hata ve rerun kanıtı incelenir, tekrarlanabilirlik/etki değerlendirilir; gerekli iyileştirme ve regresyon kanıtı kaydedilir.",
+      "related_id": null,
+      "approval_ref": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "CI ilk denemede başarısız, ikinci denemede aynı SHA başarılı; kalıcı hata veya runner kök nedeni doğrulanmadı.",
+          "evidence": [
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/48299549552"
+          ],
+          "approval_ref": null,
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,8 @@
+# PHASE-01-START — AUD / V5 kaynak kodu ve operasyon denetimi
+Plan V1.1, önkoşul GOV. İlk görev V6-AUD-001.
+1. PHASE-00-CLOSE.md, PHASE-00-HANDOFF.md, CHECKPOINT.json ve CI_EVIDENCE.json oku. Kapanış commit'inin gerçek branch HEAD ve CI run/job/required steps success olduğunu GitHub'da teyit et. Main beklenen SHA d787b3c9808a5fc55255213a3ca35bc1cecc2cf7; aktif CI yok; force push yok. Başarısız/UNKNOWN ise AUD açma, GOV kapanışını düzelt.
+2. DONANIM.md, AGENTS.md, RESOURCE_BASELINE.md, MASTER_PLAN.md, PLAN_SCOPE.json ve tüm ilgili siciller/protokoller (CI_POLICY, CI_PROTOCOL, CROSS_PHASE_PROTOCOL, HANDOFF_PROTOCOL, GOVERNANCE_PROTOCOL, TASK_ID_LOCK dahil) oku. Donanım revizyonu UNKNOWN: V6-XPH-0001, RISK-0011, CHG-0001; yeni liste ve ölçüm yoksa yerel aktivasyon yok.
+3. V6-AUD-001 kapsamı: Main SHA, branch zinciri, CI sonuçları, gerçek host deployed SHA ve runtime şema sürümünü sabitle. Kullanıcı bildirimi bağımsız test kanıtı değildir; gerçek host erişimi yoksa UNKNOWN. V5 Main ve çalışan laptop korunur. 6 skipped test ve DPAPI rerun teknik borçları AUD-006'ya kayıtlı.
+4. Sadece hedef görev; AUD-002–006'yı aynı anda uygulama. Çapraz bulguları ID, kanıt, hedef ve kabul kriteriyle kaydet. Tek mantıksal commit/tek CI; kabul öncesi yeni görev yok. Main/deploy/public/risk/emir/model/kaynak limiti açık onay olmadan değişmez. BIST emir yok, US PAPER ve OPT PAPER ayrı yetki. Ücretli fallback yok. Kaynak etkisi ve gerçek ölçüm durumu ayrı.
+5. Rapor Türkçe, kısa: görev, yapılan işler, commit/CI, kısıtlar, kaynak etkisi, ilerleme ve sonraki görev. Faz sonunda kapanış/checkpoint/handoff.
+AUD kabul: tüm mevcut ekran, API, strateji ve rapor envanteri; bilinmeyenler açıkça işaretli. R54 psutil yalnız aday; ölçüm kapısı korunur.

@@ -1,0 +1,4 @@
+# PHASE-00-HANDOFF — AUD devir
+GOV görevleri 6/6 kabul edildi; son geliştirme CI https://github.com/wolcady/Memobot-Hisse/actions/runs/48299549552, 318/324 passed, 6 skipped, 0 fail, build success. Bu dosyayı içeren kapanış commit'inin yeni CI'ı ayrı kapıdır. GitHub'da gerçek HEAD/CI doğrulanmadan AUD başlatılmaz.
+Yeni sohbete aktarılacak başlangıç talimatı:
+> MemoBot Hisse V6 Quant Master Plan V1.1 — Faz 01 AUD. Repo wolcady/Memobot-Hisse, v6-foundation. Önce docs/v6/PHASE-00-CLOSE.md, docs/v6/PHASE-00-HANDOFF.md ve docs/v6/PHASE-01-START.md dosyalarını oku; ilgili tüm sicilleri, AGENTS.md ve DONANIM.md'yi aç. Gerçek HEAD/main/CI ve açık blokajları kontrol et. Kapanış CI başarılıysa yalnız V6-AUD-001'i uygula. Main ve V5'i koru. Donanım değişikliği henüz doğrulanmadı, yeni yerel aktivasyon yok. Kısa Türkçe geliştirme raporu, gerçek commit/CI, kısıt, kaynak etkisi ve ilerleme ver. Her görev tek CI; kabul olmadan sonraki göreve geçme.
