@@ -2,5 +2,222 @@
   "schema_version": "1.0.0",
   "plan_version": "1.1",
   "kind": "source",
-  "records": []
+  "records": [
+    {
+      "id": "V6-SRC-0001",
+      "title": "Borsa Istanbul market data",
+      "status": "BLOCKED_LICENSE",
+      "url": "https://www.borsaistanbul.com/sss/veri-dagitim-ve-endeks-lisanslama",
+      "license": null,
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md",
+        "2026-12-10 initial official source review; no new activation. Data vendor/exchange entitlement required; delayed/EOD visibility is not authorization for non-display or derived data. Actual plan/rate/PIT unknown.",
+        "Alternative: Licensed vendor or explicitly permitted EOD source; BDA-001."
+      ]
+    },
+    {
+      "id": "V6-SRC-0002",
+      "title": "borsapy provider adapter",
+      "status": "CANDIDATE",
+      "url": "https://github.com/saidsurucu/borsapy",
+      "license": null,
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md",
+        "2026-12-10 initial official source review; no new activation. Existing code and requirements pin 0.11.0; adapter license not provider data license. Provider-by-provider exact version terms and rates pending.",
+        "Alternative: R01 review and permitted source adapters BDA-001."
+      ]
+    },
+    {
+      "id": "V6-SRC-0003",
+      "title": "TradingView data service",
+      "status": "BLOCKED_LICENSE",
+      "url": "https://www.tradingview.com/policies/",
+      "license": null,
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md",
+        "2026-12-10 initial official source review; no new activation. Automated collection/non-display and ML use restricted without express authorization; official interfaces governed separately. Existing reader references TradingViewStream; actual live use UNKNOWN.",
+        "Alternative: Permission or replacement with licensed data; BDA-001. No Main/V5 edit."
+      ]
+    },
+    {
+      "id": "V6-SRC-0004",
+      "title": "Is Yatirim historical prices",
+      "status": "BLOCKED_LICENSE",
+      "url": "https://www.isyatirim.com.tr/tr-tr/analiz/hisse/Sayfalar/Tarihsel-Fiyat-Bilgileri.aspx",
+      "license": null,
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md",
+        "2026-12-10 initial official source review; no new activation. Public page, BIST data delayed at least 15 minutes; automation, bulk access, retention, rate and redistribution entitlement unproved.",
+        "Alternative: Authorized vendor/EOD source; BDA-001."
+      ]
+    },
+    {
+      "id": "V6-SRC-0005",
+      "title": "KAP/MKK",
+      "status": "BLOCKED_LICENSE",
+      "url": "https://kap.org.tr/tr/icerik/Diger/telif-hakki-ve-cekince-ihbari",
+      "license": null,
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md",
+        "2026-12-10 initial official source review; no new activation. Website informational use; copying, application, distribution and retention require written MKK permission. Existing news adapter requires contractReference and token; no verified free entitlement.",
+        "Alternative: Authorized REST agreement or separately permitted company IR; NWS-001."
+      ]
+    },
+    {
+      "id": "V6-SRC-0006",
+      "title": "Alpaca Basic IEX equities",
+      "status": "CANDIDATE",
+      "url": "https://docs.alpaca.markets/us/docs/about-market-data-api",
+      "license": null,
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md",
+        "2026-12-10 initial official source review; no new activation. Trading API Basic free; IEX realtime, 30 WS symbols, history since 2016, latest 15min restriction, 200 history requests/min. Account entitlement, feed-specific scope and data agreements unverified.",
+        "Alternative: IEX-only scoped research after UDA-001 entitlement; delayed SIP separately checked."
+      ]
+    },
+    {
+      "id": "V6-SRC-0007",
+      "title": "Alpaca SIP equities",
+      "status": "BLOCKED_FREE_DATA",
+      "url": "https://docs.alpaca.markets/us/docs/about-market-data-api",
+      "license": null,
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md",
+        "2026-12-10 initial official source review; no new activation. Full real-time coverage not in Basic; paid Plus not allowed. Delayed historical SIP entitlement separately test; no real-time claim.",
+        "Alternative: Basic IEX or verified delayed SIP; UDA-001."
+      ]
+    },
+    {
+      "id": "V6-SRC-0008",
+      "title": "Alpaca indicative options",
+      "status": "CANDIDATE",
+      "url": "https://docs.alpaca.markets/us/docs/about-market-data-api",
+      "license": null,
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md",
+        "2026-12-10 initial official source review; no new activation. Basic indicative only, 200 WS quote subscriptions, latest 15min history limitation, 200 history requests/min; actual chain coverage/entitlement unknown.",
+        "Alternative: Separate indicative research cohort only after ODA-002; not OPRA."
+      ]
+    },
+    {
+      "id": "V6-SRC-0009",
+      "title": "Alpaca OPRA options",
+      "status": "BLOCKED_FREE_DATA",
+      "url": "https://docs.alpaca.markets/us/docs/about-market-data-api",
+      "license": null,
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md",
+        "2026-12-10 initial official source review; no new activation. Basic does not provide real-time OPRA; Plus paid. No free verified OPRA entitlement or historical full-chain replay.",
+        "Alternative: Indicative separate research/synthetic test; no PAPER activation."
+      ]
+    },
+    {
+      "id": "V6-SRC-0010",
+      "title": "SEC EDGAR filings/XBRL",
+      "status": "CANDIDATE",
+      "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+      "license": null,
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md",
+        "2026-12-10 initial official source review; no new activation. Public APIs; SEC says public filing content free to access/reuse; max 10 requests/sec per user across machines, identify user agent; avoid PII and third-party attachments, PIT accession/acceptance timestamps.",
+        "Alternative: UDA-004, NWS-001; verify scope and separate cloud/public approval."
+      ]
+    },
+    {
+      "id": "V6-SRC-0011",
+      "title": "FRED/ALFRED",
+      "status": "BLOCKED_LICENSE",
+      "url": "https://fred.stlouisfed.org/legal/terms/",
+      "license": null,
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md",
+        "2026-12-10 initial official source review; no new activation. Current legal terms prohibit software/ML development/training use and storage/cache/archive through FRED services/API; series rights also vary. API key and limits not unlimited.",
+        "Alternative: Direct BLS, BEA, Treasury, other original agencies; UDA-005."
+      ]
+    },
+    {
+      "id": "V6-SRC-0012",
+      "title": "TCMB EVDS3",
+      "status": "CANDIDATE",
+      "url": "https://evds3.tcmb.gov.tr/hakkinda",
+      "license": null,
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md",
+        "2026-12-10 initial official source review; no new activation. Open-data portal, also third-party series; 2026-46 announces revised terms and MCP. Obtain current terms, series owner rights and exact API limits before use; no inference from open access.",
+        "Alternative: Original TCMB releases or approved EVDS series; UDA-005."
+      ]
+    },
+    {
+      "id": "V6-SRC-0013",
+      "title": "US BLS direct macro",
+      "status": "CANDIDATE",
+      "url": "https://www.bls.gov/developers/termsOfService.htm",
+      "license": null,
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md",
+        "2026-12-10 initial official source review; no new activation. Secondary use permitted by BLS terms subject to attribution/retrieval date/disclaimer, no misleading modification; API FAQ 50 requests/10sec, registration/day caps need verify for exact use.",
+        "Alternative: Candidate replacement for FRED labor/inflation; UDA-005."
+      ]
+    },
+    {
+      "id": "V6-SRC-0014",
+      "title": "US BEA direct macro",
+      "status": "CANDIDATE",
+      "url": "https://www.bea.gov/help/faq/147",
+      "license": null,
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md",
+        "2026-12-10 initial official source review; no new activation. Default public domain unless otherwise stated; series exceptions and API key/limits/vintage completeness pending.",
+        "Alternative: Candidate replacement for FRED GDP; UDA-005."
+      ]
+    },
+    {
+      "id": "V6-SRC-0015",
+      "title": "US Treasury direct yields",
+      "status": "CANDIDATE",
+      "url": "https://home.treasury.gov/interest-rates-data-csv-archive/",
+      "license": null,
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md",
+        "2026-12-10 initial official source review; no new activation. Official historical CSV and XML availability; confirm exact terms/series, retrieval limit and revision timestamps; no FRED access needed.",
+        "Alternative: Candidate yield curve/risk-free series; UDA-005."
+      ]
+    },
+    {
+      "id": "V6-SRC-0016",
+      "title": "Company IR / RSS news",
+      "status": "CANDIDATE",
+      "url": "https://www.sec.gov/about/developer-resources",
+      "license": null,
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md",
+        "2026-12-10 initial official source review; no new activation. No universal RSS license. Individual publisher URL, terms, full-text, retention/ML, third-party copyrights, quota required; no blanket use. SEC link is alternative not license for others.",
+        "Alternative: Per-publisher registry; NWS-001."
+      ]
+    },
+    {
+      "id": "V6-SRC-0017",
+      "title": "GitHub Actions standard runner",
+      "status": "REGISTERED",
+      "url": "https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features",
+      "license": null,
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md",
+        "2026-12-10 initial official source review; no new activation. Standard public runner compute free subject to terms; software-project related dev/test, proportionate workload only; general compute/live service not permitted. Private quota and long research workload suitability pending.",
+        "Alternative: SEC-005/CLD-007 verify account quota and workload; no keepalive or paid fallback."
+      ]
+    },
+    {
+      "id": "V6-SRC-0018",
+      "title": "OSV public querybatch",
+      "status": "CI_PASSED",
+      "url": "https://google.github.io/osv.dev/api/",
+      "license": null,
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md",
+        "2026-12-10 initial official source review; no new activation. ADR-0008 only 200 fixed public dependency identities; successful CI 48416419808. Ongoing quota/terms, advisory redistribution rights separate review; no private payload.",
+        "Alternative: Existing scoped CI use only; SEC-004 terms review."
+      ]
+    }
+  ]
 }

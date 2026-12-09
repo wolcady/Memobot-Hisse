@@ -1020,6 +1020,123 @@
           "deferred_to_task_id": null
         }
       ]
+    },
+    {
+      "id": "V6-XPH-0024",
+      "title": "BIST veri sağlayıcısı lisans ve non-display kapısı",
+      "status": "OPEN",
+      "source_task_id": "V6-SEC-004",
+      "target_task_id": "V6-BDA-001",
+      "relation": "AFFECTS",
+      "severity": "HIGH",
+      "blocking": true,
+      "owner": "V6-BDA",
+      "acceptance": "Explicit allowed provider/endpoint and automated use, retention, quota, commercial/cloud rights; TradingView restricted routes excluded unless written permission; no unlicensed BIST data pipeline.",
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md",
+        "docs/v6/SOURCE_REGISTER.json"
+      ],
+      "finding_type": "SOURCE_LICENSE_BOUNDARY",
+      "target_phase_id": "V6-BDA",
+      "verification": "PENDING_VERIFICATION",
+      "temporary_mitigation": "No new automated acquisition, retention, training or cloud/public transfer without verified source-specific rights; no change to Main/V5.",
+      "retest_plan": "Verify official terms/contract and exact entitlement, permitted fallback, fail-closed negative test for unlicensed/unknown source, evidence in source register.",
+      "due_phase_id": "V6-BDA",
+      "related_id": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "TradingViewStream exists in reader; official TradingView terms restrict automation/ML, BIST non-display rights and Is Yatirim access unverified.",
+          "evidence": [
+            "docs/v6/SEC-004-SOURCE-RIGHTS.md",
+            "docs/v6/SOURCE_REGISTER.json"
+          ],
+          "commit_sha": null,
+          "ci_run_id": null,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        }
+      ]
+    },
+    {
+      "id": "V6-XPH-0025",
+      "title": "KAP ve haber kaynakları saklama/otomasyon izni",
+      "status": "OPEN",
+      "source_task_id": "V6-SEC-004",
+      "target_task_id": "V6-NWS-001",
+      "relation": "AFFECTS",
+      "severity": "HIGH",
+      "blocking": true,
+      "owner": "V6-NWS",
+      "acceptance": "MKK contract or authorized feed, verified quota and purpose/retention/ML rights; publisher-specific RSS/IR permissions; missing entitlement blocks activation.",
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md",
+        "docs/v6/SOURCE_REGISTER.json"
+      ],
+      "finding_type": "SOURCE_LICENSE_BOUNDARY",
+      "target_phase_id": "V6-NWS",
+      "verification": "PENDING_VERIFICATION",
+      "temporary_mitigation": "No new automated acquisition, retention, training or cloud/public transfer without verified source-specific rights; no change to Main/V5.",
+      "retest_plan": "Verify official terms/contract and exact entitlement, permitted fallback, fail-closed negative test for unlicensed/unknown source, evidence in source register.",
+      "due_phase_id": "V6-NWS",
+      "related_id": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "KAP website terms restrict use/copy/retention absent written permission; existing adapter contract gate remains.",
+          "evidence": [
+            "docs/v6/SEC-004-SOURCE-RIGHTS.md",
+            "docs/v6/SOURCE_REGISTER.json"
+          ],
+          "commit_sha": null,
+          "ci_run_id": null,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        }
+      ]
+    },
+    {
+      "id": "V6-XPH-0026",
+      "title": "Makro kaynak FRED lisans kapısı ve doğrudan alternatifler",
+      "status": "OPEN",
+      "source_task_id": "V6-SEC-004",
+      "target_task_id": "V6-UDA-005",
+      "relation": "AFFECTS",
+      "severity": "HIGH",
+      "blocking": true,
+      "owner": "V6-UDA",
+      "acceptance": "No FRED archival/ML/software use absent separate written permission; verify direct BLS/BEA/Treasury/EVDS series rights, quotas, PIT and revisions before acquisition/training.",
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md",
+        "docs/v6/SOURCE_REGISTER.json"
+      ],
+      "finding_type": "SOURCE_LICENSE_BOUNDARY",
+      "target_phase_id": "V6-UDA",
+      "verification": "PENDING_VERIFICATION",
+      "temporary_mitigation": "No new automated acquisition, retention, training or cloud/public transfer without verified source-specific rights; no change to Main/V5.",
+      "retest_plan": "Verify official terms/contract and exact entitlement, permitted fallback, fail-closed negative test for unlicensed/unknown source, evidence in source register.",
+      "due_phase_id": "V6-UDA",
+      "related_id": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "FRED current service/API terms restrict software/ML and storage; direct official alternatives only candidates.",
+          "evidence": [
+            "docs/v6/SEC-004-SOURCE-RIGHTS.md",
+            "docs/v6/SOURCE_REGISTER.json"
+          ],
+          "commit_sha": null,
+          "ci_run_id": null,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        }
+      ]
     }
   ]
 }

@@ -359,13 +359,19 @@
       "id": "V6-SEC-004",
       "phase_id": "V6-SEC",
       "title": "Ücretsiz kaynak ve lisans sicili",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 21,
-      "evidence": [],
-      "acceptance": null,
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md",
+        "docs/v6/SOURCE_REGISTER.json",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48422843103",
+        "CI 48422843103/job 148728477519 exact HEAD 92f41eac042607b7583315684ef6281df2527f00 SUCCESS; required governance/test/build PASS; SEC-003 final record verified.",
+        "Initial 18 source identities, explicit rights states, 3 HIGH downstream gates XPH-0024/25/26; no data acquisition or activation. CI_PENDING. Further license/gate work outstanding."
+      ],
+      "acceptance": "Initial source register and rights matrix plus official evidence, purpose-specific fail-closed gate and negative tests, exact dependency license inventory, per-source unresolved entitlements and downstream acceptance; no source activation or publication without approval. Complete further verification before DONE.",
       "commit_sha": null,
       "ci_run_id": null,
-      "resource_status": "UNKNOWN"
+      "resource_status": "NOT_APPLICABLE"
     },
     {
       "id": "V6-SEC-005",
