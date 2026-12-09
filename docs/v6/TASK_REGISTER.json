@@ -289,13 +289,19 @@
       "id": "V6-SEC-003",
       "phase_id": "V6-SEC",
       "title": "Actions izinleri ve tedarik güvenliği",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 21,
-      "evidence": [],
-      "acceptance": null,
+      "evidence": [
+        "docs/v6/SEC-003-SUPPLY-CHAIN.md",
+        "docs/v6/REPO-REVIEW-R47.md",
+        "docs/v6/REPO-REVIEW-R48.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48407318338",
+        "Three existing Actions exact previously executed commit SHAs pinned; no version change; npm lock 191/191 sha512. R47/R48 read-only review; no external scanner run. Main protection API 403; rulesets list empty; settings and actual protection remain UNKNOWN. XPH-0002 remains OPEN."
+      ],
+      "acceptance": "Exact action pins, minimum permissions and trusted fork/PR policy, actual Main protection and Dependabot configuration/approval, full CI and runtime dependency inventory, R56 transitive pins/hashes/offline schema controls, SBOM and advisory coverage, negative tests and exact CI evidence; no acceptance until verified or explicitly documented permitted scope limits. No automatic updates/merge or new tool integration without approval.",
       "commit_sha": null,
       "ci_run_id": null,
-      "resource_status": "UNKNOWN"
+      "resource_status": "NOT_APPLICABLE"
     },
     {
       "id": "V6-SEC-004",

@@ -437,18 +437,29 @@
       "title": "osv-scanner",
       "url": "https://github.com/google/osv-scanner",
       "status": "CANDIDATE",
-      "pin": null,
-      "license": null,
-      "evidence": []
+      "pin": "v2.7.1",
+      "license": "Apache-2.0",
+      "evidence": [
+        "docs/v6/REPO-REVIEW-R47.md",
+        "https://github.com/google/osv-scanner/releases/tag/v2.7.1",
+        "https://go.dev/doc/devel/release",
+        "Go 1.27.3 source/toolchain release evidence; later security fixes 1.27.4. Actual binary build version, reachability and digest/provenance UNKNOWN; HOLD before execution. No approval or install."
+      ]
     },
     {
       "id": "V6-R48",
       "title": "cyclonedx-node-npm",
       "url": "https://github.com/CycloneDX/cyclonedx-node-npm",
       "status": "CANDIDATE",
-      "pin": null,
-      "license": null,
-      "evidence": []
+      "pin": "v7.0.1",
+      "license": "Apache-2.0",
+      "evidence": [
+        "docs/v6/REPO-REVIEW-R48.md",
+        "https://github.com/CycloneDX/cyclonedx-node-npm/releases/tag/v7.0.1",
+        "https://github.com/advisories/GHSA-v75r-vx73-82pj",
+        "https://docs.npmjs.com/cli/commands/npm-sbom/",
+        "Prefer existing npm sbom as baseline; additional package not needed until coverage comparison. No new installation or approval; candidate retained."
+      ]
     },
     {
       "id": "V6-R49",
