@@ -1049,7 +1049,10 @@
         "https://www.tradingview.com/policies/",
         "docs/v6/BDA-001-EOD-OPTIONS.md",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/48430866384",
-        "scripts/v6-bda-eod-comparison.py"
+        "scripts/v6-bda-eod-comparison.py",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48481134596",
+        "https://datacedar.com/docs",
+        "https://datacedar.com/data-rights"
       ],
       "finding_type": "SOURCE_LICENSE_BOUNDARY",
       "target_phase_id": "V6-BDA",
