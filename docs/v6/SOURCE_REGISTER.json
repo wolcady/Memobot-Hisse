@@ -32,7 +32,11 @@
         "docs/v6/SEC-004-RIGHTS-POLICY.json",
         "V6-ADR-0011: personal non-commercial purpose only; operation-specific rights unverified unless independently established; no eligibility upgrade.",
         "docs/v6/BDA-001-PROVIDER-REVIEW.md",
-        "BDA-001 read-only comparison 10.12.2026; no entitlement upgrade, actual rate/latency/PIT UNKNOWN."
+        "BDA-001 read-only comparison 10.12.2026; no entitlement upgrade, actual rate/latency/PIT UNKNOWN.",
+        "docs/v6/NWS-MAIL-SOURCE-ADDENDUM.md",
+        "https://github.com/saidsurucu/borsapy/blob/v0.11.0/borsapy/_providers/kap.py",
+        "https://github.com/saidsurucu/borsapy/blob/v0.11.0/borsapy/ticker.py",
+        "2026-12-10 user pointed out borsapy KAP functionality. Exact pinned v0.11.0 source inspected read-only: Ticker.news calls KAPProvider.get_disclosures(symbol, default limit 20); returns Date, Title, URL parsed from KAP public website embedded Next.js data, not MKK sandbox REST. Ticker.get_news_content obtains raw disclosure HTML; calendar and earnings_dates available. Candidate for NWS-001; upstream permission, actual availability/freshness, history coverage, rate limits and retention/training rights unknown; no live query or integration, no rights waiver. Expired BorsaDirekt and paid production/sandbox exclusions unchanged."
       ]
     },
     {
@@ -92,7 +96,11 @@
         "2026-12-10 user-provided official portal overview: active free plan 6 calls/min, automatic app approval; OpenAPI 3.0.3 11 GET paths, dev gateway Basic Auth. Actual account, production and retention entitlement UNKNOWN; no authorization.",
         "10.12.2026: User-provided official authenticated portal screenshot shows MemoBot Hisse registered under KAP Veri Yayın Servisleri with the free plan, 6 calls/min. User explicitly selected one API credential pair and one shared connection; no parallel keys for quota expansion. Registration evidence only; actual access, dev vs production data, storage/training rights, aggregate limits and minimal live test remain unverified.",
         "2026-12-10: user-executed authorized MKK portal tests (reported excerpts, not independent bot execution): T01 latest-index, T02 members, T03 memberSecurities, T04 disclosures passed sampled response checks; T05 FR filter and historical report detail succeeded, numerical extraction untested; T06 not run; T07 freshness FAIL, latest returned index dated 31.12.2023, quota behavior untested. Free dev gateway is NOT eligible for current news/financial decisions; historical/test use candidate only pending rights and coverage. No live production entitlement, no OHLCV benchmark, no new integration.",
-        "2026-12-10 disposition: user confirmed free KAP API is sandbox and current production requires paid package; retain existing documentation/sample-test findings only, exclude sandbox and paid production from planned active BIST feeds under zero-additional-cost scope. No recurring sandbox polling, bulk historical downloads, model training or integration. Manual fresh-index recheck unchanged, current-index cross-check returned ER005 (disclosure not found), user-reported. Historical completeness and retention/training rights not verified. Preserve source ID and deny policy; no credential/account deletion, no V5 change. Reconsider only on materially new official evidence and separate approval."
+        "2026-12-10 disposition: user confirmed free KAP API is sandbox and current production requires paid package; retain existing documentation/sample-test findings only, exclude sandbox and paid production from planned active BIST feeds under zero-additional-cost scope. No recurring sandbox polling, bulk historical downloads, model training or integration. Manual fresh-index recheck unchanged, current-index cross-check returned ER005 (disclosure not found), user-reported. Historical completeness and retention/training rights not verified. Preserve source ID and deny policy; no credential/account deletion, no V5 change. Reconsider only on materially new official evidence and separate approval.",
+        "docs/v6/NWS-MAIL-SOURCE-ADDENDUM.md",
+        "https://github.com/saidsurucu/borsapy/blob/v0.11.0/borsapy/_providers/kap.py",
+        "https://github.com/saidsurucu/borsapy/blob/v0.11.0/borsapy/ticker.py",
+        "2026-12-10 user pointed out borsapy KAP functionality. Exact pinned v0.11.0 source inspected read-only: Ticker.news calls KAPProvider.get_disclosures(symbol, default limit 20); returns Date, Title, URL parsed from KAP public website embedded Next.js data, not MKK sandbox REST. Ticker.get_news_content obtains raw disclosure HTML; calendar and earnings_dates available. Candidate for NWS-001; upstream permission, actual availability/freshness, history coverage, rate limits and retention/training rights unknown; no live query or integration, no rights waiver. Expired BorsaDirekt and paid production/sandbox exclusions unchanged."
       ]
     },
     {

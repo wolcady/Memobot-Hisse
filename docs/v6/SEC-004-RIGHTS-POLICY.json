@@ -33,7 +33,11 @@
       },
       "authorization": null,
       "evidence": [
-        "docs/v6/SEC-004-SOURCE-RIGHTS.md"
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md",
+        "docs/v6/NWS-MAIL-SOURCE-ADDENDUM.md",
+        "https://github.com/saidsurucu/borsapy/blob/v0.11.0/borsapy/_providers/kap.py",
+        "https://github.com/saidsurucu/borsapy/blob/v0.11.0/borsapy/ticker.py",
+        "2026-12-10 user pointed out borsapy KAP functionality. Exact pinned v0.11.0 source inspected read-only: Ticker.news calls KAPProvider.get_disclosures(symbol, default limit 20); returns Date, Title, URL parsed from KAP public website embedded Next.js data, not MKK sandbox REST. Ticker.get_news_content obtains raw disclosure HTML; calendar and earnings_dates available. Candidate for NWS-001; upstream permission, actual availability/freshness, history coverage, rate limits and retention/training rights unknown; no live query or integration, no rights waiver. Expired BorsaDirekt and paid production/sandbox exclusions unchanged."
       ]
     },
     {
@@ -89,7 +93,11 @@
         "https://apiportal.mkk.com.tr/products/6765bc408e6d51715bccf5a5/detail",
         "docs/v6/BDA-001-KAP-OPENAPI-REVIEW.md",
         "https://apigwdev.mkk.com.tr/api/vyk?openapi",
-        "2026-12-10 disposition: user confirmed free KAP API is sandbox and current production requires paid package; retain existing documentation/sample-test findings only, exclude sandbox and paid production from planned active BIST feeds under zero-additional-cost scope. No recurring sandbox polling, bulk historical downloads, model training or integration. Manual fresh-index recheck unchanged, current-index cross-check returned ER005 (disclosure not found), user-reported. Historical completeness and retention/training rights not verified. Preserve source ID and deny policy; no credential/account deletion, no V5 change. Reconsider only on materially new official evidence and separate approval."
+        "2026-12-10 disposition: user confirmed free KAP API is sandbox and current production requires paid package; retain existing documentation/sample-test findings only, exclude sandbox and paid production from planned active BIST feeds under zero-additional-cost scope. No recurring sandbox polling, bulk historical downloads, model training or integration. Manual fresh-index recheck unchanged, current-index cross-check returned ER005 (disclosure not found), user-reported. Historical completeness and retention/training rights not verified. Preserve source ID and deny policy; no credential/account deletion, no V5 change. Reconsider only on materially new official evidence and separate approval.",
+        "docs/v6/NWS-MAIL-SOURCE-ADDENDUM.md",
+        "https://github.com/saidsurucu/borsapy/blob/v0.11.0/borsapy/_providers/kap.py",
+        "https://github.com/saidsurucu/borsapy/blob/v0.11.0/borsapy/ticker.py",
+        "2026-12-10 user pointed out borsapy KAP functionality. Exact pinned v0.11.0 source inspected read-only: Ticker.news calls KAPProvider.get_disclosures(symbol, default limit 20); returns Date, Title, URL parsed from KAP public website embedded Next.js data, not MKK sandbox REST. Ticker.get_news_content obtains raw disclosure HTML; calendar and earnings_dates available. Candidate for NWS-001; upstream permission, actual availability/freshness, history coverage, rate limits and retention/training rights unknown; no live query or integration, no rights waiver. Expired BorsaDirekt and paid production/sandbox exclusions unchanged."
       ]
     },
     {
