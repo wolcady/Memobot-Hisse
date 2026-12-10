@@ -86,7 +86,9 @@
         "https://www.kap.org.tr/tr/api/about/content-file/8a019492945fbe080194b26d8bed4873",
         "https://www.mkk.com.tr/haberler/mkk-api-portal-yayinda",
         "docs/v6/NWS-MAIL-SOURCE-ADDENDUM.md",
-        "https://apiportal.mkk.com.tr/products/6765bc408e6d51715bccf5a5/detail"
+        "https://apiportal.mkk.com.tr/products/6765bc408e6d51715bccf5a5/detail",
+        "docs/v6/BDA-001-KAP-OPENAPI-REVIEW.md",
+        "https://apigwdev.mkk.com.tr/api/vyk?openapi"
       ]
     },
     {

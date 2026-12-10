@@ -86,7 +86,10 @@
         "https://www.mkk.com.tr/haberler/mkk-api-portal-yayinda",
         "2026-12-10 official portal test vs production distinction; 12 portal announced, 11 REST listed; production contract/IP/API-key mandatory, personal zero-cost scope and limits UNKNOWN.",
         "docs/v6/NWS-MAIL-SOURCE-ADDENDUM.md",
-        "https://apiportal.mkk.com.tr/products/6765bc408e6d51715bccf5a5/detail"
+        "https://apiportal.mkk.com.tr/products/6765bc408e6d51715bccf5a5/detail",
+        "docs/v6/BDA-001-KAP-OPENAPI-REVIEW.md",
+        "https://apigwdev.mkk.com.tr/api/vyk?openapi",
+        "2026-12-10 user-provided official portal overview: active free plan 6 calls/min, automatic app approval; OpenAPI 3.0.3 11 GET paths, dev gateway Basic Auth. Actual account, production and retention entitlement UNKNOWN; no authorization."
       ]
     },
     {

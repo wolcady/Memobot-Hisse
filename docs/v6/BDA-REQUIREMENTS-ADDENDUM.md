@@ -40,3 +40,6 @@ Docs-only update, CPU-only existing CI; GPU NO, no new runtime workers/dependenc
 
 ## User follow-up — MKK product page and email source channel
 See [NWS-MAIL-SOURCE-ADDENDUM.md](NWS-MAIL-SOURCE-ADDENDUM.md): user product screenshot unreadable at supplied resolution; exact official portal product URL recorded, production access not verified. Preserve existing Osmanlı/BorsaDirekt read-only mail collector, plan free BIST and US official/issuer/broker newsletters with separate verified rights and security. Carry to BDA-004/005, UDA-005, NWS-001–006 and UXF-005. No actual mailbox access/subscription or new provider activation.
+
+## Verified MKK product export follow-up
+Read [BDA-001-KAP-OPENAPI-REVIEW.md](BDA-001-KAP-OPENAPI-REVIEW.md): readable official free plan 6 calls/min, 11 GET OpenAPI paths, dev gateway, Basic Auth. Earlier quota UNKNOWN superseded for published plan only; actual production/retention/account rights remain unverified. Carry to BDA-002/004/005, NWS-001/005 and UXF-005.
