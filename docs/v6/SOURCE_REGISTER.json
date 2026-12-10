@@ -90,7 +90,8 @@
         "docs/v6/BDA-001-KAP-OPENAPI-REVIEW.md",
         "https://apigwdev.mkk.com.tr/api/vyk?openapi",
         "2026-12-10 user-provided official portal overview: active free plan 6 calls/min, automatic app approval; OpenAPI 3.0.3 11 GET paths, dev gateway Basic Auth. Actual account, production and retention entitlement UNKNOWN; no authorization.",
-        "10.12.2026: User-provided official authenticated portal screenshot shows MemoBot Hisse registered under KAP Veri Yayın Servisleri with the free plan, 6 calls/min. User explicitly selected one API credential pair and one shared connection; no parallel keys for quota expansion. Registration evidence only; actual access, dev vs production data, storage/training rights, aggregate limits and minimal live test remain unverified."
+        "10.12.2026: User-provided official authenticated portal screenshot shows MemoBot Hisse registered under KAP Veri Yayın Servisleri with the free plan, 6 calls/min. User explicitly selected one API credential pair and one shared connection; no parallel keys for quota expansion. Registration evidence only; actual access, dev vs production data, storage/training rights, aggregate limits and minimal live test remain unverified.",
+        "2026-12-10: user-executed authorized MKK portal tests (reported excerpts, not independent bot execution): T01 latest-index, T02 members, T03 memberSecurities, T04 disclosures passed sampled response checks; T05 FR filter and historical report detail succeeded, numerical extraction untested; T06 not run; T07 freshness FAIL, latest returned index dated 31.12.2023, quota behavior untested. Free dev gateway is NOT eligible for current news/financial decisions; historical/test use candidate only pending rights and coverage. No live production entitlement, no OHLCV benchmark, no new integration."
       ]
     },
     {
