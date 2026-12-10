@@ -93,6 +93,13 @@ jobs:
         run: |
           python scripts/v6-bda-synthetic-benchmark.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: BDA-001 synthetic worker scaling
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/v6-foundation' && contains(github.event.head_commit.message, '[bda001-scaling]') }}
+        shell: pwsh
+        timeout-minutes: 5
+        run: |
+          python scripts/v6-bda-scaling-benchmark.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - run: node --check scripts/watchdog.mjs
       - run: npm test
       - run: npm run build
