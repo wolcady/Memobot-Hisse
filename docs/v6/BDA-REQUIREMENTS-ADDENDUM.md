@@ -43,3 +43,6 @@ See [NWS-MAIL-SOURCE-ADDENDUM.md](NWS-MAIL-SOURCE-ADDENDUM.md): user product scr
 
 ## Verified MKK product export follow-up
 Read [BDA-001-KAP-OPENAPI-REVIEW.md](BDA-001-KAP-OPENAPI-REVIEW.md): readable official free plan 6 calls/min, 11 GET OpenAPI paths, dev gateway, Basic Auth. Earlier quota UNKNOWN superseded for published plan only; actual production/retention/account rights remain unverified. Carry to BDA-002/004/005, NWS-001/005 and UXF-005.
+
+## KAP sandbox disposition (supersedes earlier integration proposals)
+See [BDA-001-KAP-OPENAPI-REVIEW.md](BDA-001-KAP-OPENAPI-REVIEW.md). User confirmed free plan is sandbox, current production paid. Keep documentation only, no active connection or further downloads/training, no paid subscription. Existing BorsaDirekt/Osmanli email retained as baseline; Midas KAP news page is candidate for NWS-001 official source/rights review, no activation. Preserve missing current KAP coverage as explicit quality gap; no replacement claims. Carry to BDA-002/004/005 and NWS-001/005/UXF. No rights/status upgrade or task advancement.

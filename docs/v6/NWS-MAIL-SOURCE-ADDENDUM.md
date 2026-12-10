@@ -29,3 +29,6 @@ Resources: documentation only, CPU-only existing CI, GPU NO; no new dependency/s
 
 ## MKK evidence update
 Earlier screenshot limitation superseded by user-provided readable overview and OpenAPI export. See [BDA-001-KAP-OPENAPI-REVIEW.md](BDA-001-KAP-OPENAPI-REVIEW.md) for 11 GET paths, free 6/min and remaining production/retention/auth uncertainty; no activation or mail change.
+
+## KAP sandbox disposition (supersedes earlier integration proposals)
+See [BDA-001-KAP-OPENAPI-REVIEW.md](BDA-001-KAP-OPENAPI-REVIEW.md). User confirmed free plan is sandbox, current production paid. Keep documentation only, no active connection or further downloads/training, no paid subscription. Existing BorsaDirekt/Osmanli email retained as baseline; Midas KAP news page is candidate for NWS-001 official source/rights review, no activation. Preserve missing current KAP coverage as explicit quality gap; no replacement claims. Carry to BDA-002/004/005 and NWS-001/005/UXF. No rights/status upgrade or task advancement.
