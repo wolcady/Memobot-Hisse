@@ -36,7 +36,9 @@
         "docs/v6/NWS-MAIL-SOURCE-ADDENDUM.md",
         "https://github.com/saidsurucu/borsapy/blob/v0.11.0/borsapy/_providers/kap.py",
         "https://github.com/saidsurucu/borsapy/blob/v0.11.0/borsapy/ticker.py",
-        "2026-12-10 user pointed out borsapy KAP functionality. Exact pinned v0.11.0 source inspected read-only: Ticker.news calls KAPProvider.get_disclosures(symbol, default limit 20); returns Date, Title, URL parsed from KAP public website embedded Next.js data, not MKK sandbox REST. Ticker.get_news_content obtains raw disclosure HTML; calendar and earnings_dates available. Candidate for NWS-001; upstream permission, actual availability/freshness, history coverage, rate limits and retention/training rights unknown; no live query or integration, no rights waiver. Expired BorsaDirekt and paid production/sandbox exclusions unchanged."
+        "2026-12-10 user pointed out borsapy KAP functionality. Exact pinned v0.11.0 source inspected read-only: Ticker.news calls KAPProvider.get_disclosures(symbol, default limit 20); returns Date, Title, URL parsed from KAP public website embedded Next.js data, not MKK sandbox REST. Ticker.get_news_content obtains raw disclosure HTML; calendar and earnings_dates available. Candidate for NWS-001; upstream permission, actual availability/freshness, history coverage, rate limits and retention/training rights unknown; no live query or integration, no rights waiver. Expired BorsaDirekt and paid production/sandbox exclusions unchanged.",
+        "docs/v6/BDA-001-DATA-ARCHITECTURE.md",
+        "2026-12-10 user approved the BIST/US target data architecture and explicitly clarified Bürküt is a secondary validation/fallback source, not primary. User reports existing Bürküt API working and retention permitted; record as user-reported, not independently verified provider contract or benchmark. Main planned BIST routes are borsapy delayed price and Is Yatirim fundamentals; US Alpaca Basic IEX and SEC EDGAR. No repeat broad search, no mandatory Bürküt-only benchmark. BDA-001 still BLOCKED_LICENSE: exact permitted upstream feed scope and genuine matched comparison not evidenced. Architecture approval is not authorization to activate an unverified source."
       ]
     },
     {
@@ -68,7 +70,9 @@
         "docs/v6/SEC-004-RIGHTS-POLICY.json",
         "V6-ADR-0011: personal non-commercial purpose only; operation-specific rights unverified unless independently established; no eligibility upgrade.",
         "docs/v6/BDA-001-PROVIDER-REVIEW.md",
-        "BDA-001 read-only comparison 10.12.2026; no entitlement upgrade, actual rate/latency/PIT UNKNOWN."
+        "BDA-001 read-only comparison 10.12.2026; no entitlement upgrade, actual rate/latency/PIT UNKNOWN.",
+        "docs/v6/BDA-001-DATA-ARCHITECTURE.md",
+        "2026-12-10 user approved the BIST/US target data architecture and explicitly clarified Bürküt is a secondary validation/fallback source, not primary. User reports existing Bürküt API working and retention permitted; record as user-reported, not independently verified provider contract or benchmark. Main planned BIST routes are borsapy delayed price and Is Yatirim fundamentals; US Alpaca Basic IEX and SEC EDGAR. No repeat broad search, no mandatory Bürküt-only benchmark. BDA-001 still BLOCKED_LICENSE: exact permitted upstream feed scope and genuine matched comparison not evidenced. Architecture approval is not authorization to activate an unverified source."
       ]
     },
     {
@@ -331,7 +335,9 @@
         "server/connections/runtime.ts",
         "Existing code and user-reported connection; free plan documentation, actual account entitlement, exact non-display/retention/training rights UNKNOWN. No new acquisition.",
         "docs/v6/BDA-001-DELAYED-DATA-BASELINE.md",
-        "2026-12-10 user supplied Bürküt FREE/PRO limits screenshot and approved quota/benchmark preparation. FREE documented 1000 credits/month, 10 requests/min, one key; single history <=1 year/250 sessions, batch <=5 symbols/90 sessions (1 credit), single corporate actions last year, all-market corporate actions unavailable; EOD and stocks list 1 credit each, quota 0 credits/0 rate tokens. Headers X-Quota-Limit/Used/Remaining/Cost/Reset, X-RateLimit-Limit/Remaining, Retry-After; 400 INVALID_PARAMETER, 401 UNAUTHORIZED, 403 PLAN_LIMIT_EXCEEDED, 429 RATE_LIMIT_EXCEEDED or MONTHLY_QUOTA_EXCEEDED. User confirms personal noncommercial/private Git intent; not proof of provider retention/non-display/ML rights; account actual quota unknown. Approved planning caps only; offline controls, no real requests or activation."
+        "2026-12-10 user supplied Bürküt FREE/PRO limits screenshot and approved quota/benchmark preparation. FREE documented 1000 credits/month, 10 requests/min, one key; single history <=1 year/250 sessions, batch <=5 symbols/90 sessions (1 credit), single corporate actions last year, all-market corporate actions unavailable; EOD and stocks list 1 credit each, quota 0 credits/0 rate tokens. Headers X-Quota-Limit/Used/Remaining/Cost/Reset, X-RateLimit-Limit/Remaining, Retry-After; 400 INVALID_PARAMETER, 401 UNAUTHORIZED, 403 PLAN_LIMIT_EXCEEDED, 429 RATE_LIMIT_EXCEEDED or MONTHLY_QUOTA_EXCEEDED. User confirms personal noncommercial/private Git intent; not proof of provider retention/non-display/ML rights; account actual quota unknown. Approved planning caps only; offline controls, no real requests or activation.",
+        "docs/v6/BDA-001-DATA-ARCHITECTURE.md",
+        "2026-12-10 user approved the BIST/US target data architecture and explicitly clarified Bürküt is a secondary validation/fallback source, not primary. User reports existing Bürküt API working and retention permitted; record as user-reported, not independently verified provider contract or benchmark. Main planned BIST routes are borsapy delayed price and Is Yatirim fundamentals; US Alpaca Basic IEX and SEC EDGAR. No repeat broad search, no mandatory Bürküt-only benchmark. BDA-001 still BLOCKED_LICENSE: exact permitted upstream feed scope and genuine matched comparison not evidenced. Architecture approval is not authorization to activate an unverified source."
       ]
     }
   ]
