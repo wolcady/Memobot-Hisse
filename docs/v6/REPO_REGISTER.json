@@ -15,7 +15,9 @@
         "https://pypi.org/project/borsapy/0.11.0/",
         "Existing declared version and upstream metadata only; runtime bytes/security/data entitlement UNKNOWN, no new approval.",
         "docs/v6/BDA-001-EOD-OPTIONS.md",
-        "2026-12-10 user approved retaining existing baseline and researching free permitted EOD; no integration or provider permission."
+        "2026-12-10 user approved retaining existing baseline and researching free permitted EOD; no integration or provider permission.",
+        "docs/v6/BDA-001-SYNTHETIC-BENCHMARK.md",
+        "Official borsapy README personal/educational use and TradingView upstream restrictions rechecked 10.12.2026; no provider rights or installation approval upgrade."
       ]
     },
     {

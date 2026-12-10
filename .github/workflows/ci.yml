@@ -86,6 +86,13 @@ jobs:
         run: |
           python scripts/v6-sbom-license.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: BDA-001 synthetic comparator benchmark
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/v6-foundation' && contains(github.event.head_commit.message, '[bda001-benchmark]') }}
+        shell: pwsh
+        timeout-minutes: 5
+        run: |
+          python scripts/v6-bda-synthetic-benchmark.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - run: node --check scripts/watchdog.mjs
       - run: npm test
       - run: npm run build
