@@ -9,7 +9,7 @@ RIGHTS = runpy.run_path(str(ROOT / "scripts" / "v6-source-rights.py"))
 allowed = RIGHTS["allowed"]
 purpose = RIGHTS["PURPOSE"]
 operations = ["acquisition", "retention"]
-BIST_IDS = ("V6-SRC-0001", "V6-SRC-0002", "V6-SRC-0003", "V6-SRC-0004", "V6-SRC-0005")
+BIST_IDS = ("V6-SRC-0001", "V6-SRC-0002", "V6-SRC-0003", "V6-SRC-0004", "V6-SRC-0005", "V6-SRC-0019")
 
 def require(condition, message):
     if not condition:
@@ -46,7 +46,7 @@ def self_test():
         require(not ready(bad, scope, 1, True), "unverified retention accepted")
     require(not allowed(row, purpose, ["model_training"], scope), "training without permission")
     require(not allowed(row, purpose, ["cloud"], scope), "cloud without permission")
-    print("BDA-001 offline preflight PASS: 5 real identities denied, 1 synthetic positive, 15 negative controls; real provider benchmark NOT RUN.")
+    print("BDA-001 offline preflight PASS: 6 real identities denied, 1 synthetic positive, 15 negative controls; real provider benchmark NOT RUN.")
 
 if __name__ == "__main__":
     self_test()

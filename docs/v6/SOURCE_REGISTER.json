@@ -286,6 +286,23 @@
         "https://google.github.io/osv.dev/faq/",
         "OSV API documents no current rate limit and 32 MiB HTTP/1.1 response cap; not perpetual unlimited entitlement. Existing ADR-0008 200 identities only; no advisory redistribution or expanded query scope."
       ]
+    },
+    {
+      "id": "V6-SRC-0019",
+      "title": "Bürküt BIST delayed/EOD API (existing V5 adapter)",
+      "status": "BLOCKED_LICENSE",
+      "url": "https://burkutportfoy.com/developers",
+      "license": null,
+      "evidence": [
+        "docs/v6/BDA-001-DELAYED-DATA-BASELINE.md",
+        "https://burkutportfoy.com/developers",
+        "https://burkutportfoy.com/metodoloji",
+        "https://burkutportfoy.com/blog/yfinance-alternatifi-bist-api-python-rehberi",
+        "server/bist/burkut-eod.ts",
+        "server/bist/market-candles.ts",
+        "server/connections/runtime.ts",
+        "Existing code and user-reported connection; free plan documentation, actual account entitlement, exact non-display/retention/training rights UNKNOWN. No new acquisition."
+      ]
     }
   ]
 }

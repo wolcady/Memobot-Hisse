@@ -36,3 +36,6 @@ CPU-only offline CI; GPU NO (I/O/metadata, CUDA overhead not justified); no new 
 
 ## Follow-up — 10.12.2026
 Initial CI verified https://github.com/wolcady/Memobot-Hisse/actions/runs/48430866384 (job 148756803632 SUCCESS); rights preflight and mandatory test/build passed. User approved research-only borsapy + permitted EOD. See docs/v6/BDA-001-EOD-OPTIONS.md for additional candidates and synthetic matched sample comparator; no real provider benchmark/entitlement. BLOCKED_LICENSE retained.
+
+## Existing Bürküt correction and delayed-data scope — 10.12.2026
+See docs/v6/BDA-001-DELAYED-DATA-BASELINE.md; source V6-SRC-0019 registered for existing V5 adapter (no authorization). User selected delayed BIST, Bürküt EOD/reconciliation and existing İş Yatırım fundamental path. Not a real-time requirement, no permission upgrade. Preserve all earlier evidence; BDA-001 BLOCKED_LICENSE.

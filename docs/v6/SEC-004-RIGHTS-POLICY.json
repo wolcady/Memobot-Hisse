@@ -306,6 +306,28 @@
         "https://google.github.io/osv.dev/api/",
         "https://google.github.io/osv.dev/faq/"
       ]
+    },
+    {
+      "source_id": "V6-SRC-0019",
+      "source_status": "BLOCKED_LICENSE",
+      "rights": {
+        "acquisition": "CONDITIONAL",
+        "retention": "UNKNOWN",
+        "model_training": "UNKNOWN",
+        "cloud": "DENY",
+        "redistribution": "DENY",
+        "commercial": "UNKNOWN"
+      },
+      "authorization": null,
+      "evidence": [
+        "docs/v6/BDA-001-DELAYED-DATA-BASELINE.md",
+        "https://burkutportfoy.com/developers",
+        "https://burkutportfoy.com/metodoloji",
+        "https://burkutportfoy.com/blog/yfinance-alternatifi-bist-api-python-rehberi",
+        "server/bist/burkut-eod.ts",
+        "server/bist/market-candles.ts",
+        "server/connections/runtime.ts"
+      ]
     }
   ]
 }
