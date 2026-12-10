@@ -22,3 +22,6 @@ Provider current docs https://burkutportfoy.com/developers advertise 1000 free m
 ## Remaining acceptance
 Provider API publishes automated use examples; exact BIST non-display scope, retention/training permission, account terms and current quota must be verified before any new automated V6 acquisition. BIST official https://www.borsaistanbul.com/sss/veri-dagitim-ve-endeks-lisanslama states non-display agreement requirement. Neither delayed data nor current implementation automatically resolves rights. Real benchmark NOT RUN; synthetic preflight extends denial test to Bürküt. XPH-0024 HIGH OPEN; RISK-0008 OPEN. Do not restart search for unlimited real-time feed as an acceptance requirement. BDA-001 still blocked, no BDA-002 start until acceptance. Existing V5 remains untouched.
 Resources: docs/offline CI only, GPU NO, no new local CPU/RAM/SSD/VRAM runtime load or other bot changes, actual measurements UNKNOWN; no paid/cloud acquisition or publication; existing budgets/DPAPI preserved.
+
+## Follow-up user requirements
+See docs/v6/BDA-REQUIREMENTS-ADDENDUM.md for official KAP REST evidence, existing 15m archive/aggregation, multi-period financial comparison and automatic stock-detail loading, task mapping and acceptance tests. Prior CI https://github.com/wolcady/Memobot-Hisse/actions/runs/48482990961 SUCCESS. No runtime integration or acceptance.

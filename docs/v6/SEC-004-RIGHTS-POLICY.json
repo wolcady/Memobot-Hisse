@@ -81,7 +81,10 @@
       },
       "authorization": null,
       "evidence": [
-        "docs/v6/SEC-004-SOURCE-RIGHTS.md"
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md",
+        "docs/v6/BDA-REQUIREMENTS-ADDENDUM.md",
+        "https://www.kap.org.tr/tr/api/about/content-file/8a019492945fbe080194b26d8bed4873",
+        "https://www.mkk.com.tr/haberler/mkk-api-portal-yayinda"
       ]
     },
     {
