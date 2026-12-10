@@ -13,7 +13,9 @@
       "evidence": [
         "docs/v6/REPO-REVIEW-R01.md",
         "https://pypi.org/project/borsapy/0.11.0/",
-        "Existing declared version and upstream metadata only; runtime bytes/security/data entitlement UNKNOWN, no new approval."
+        "Existing declared version and upstream metadata only; runtime bytes/security/data entitlement UNKNOWN, no new approval.",
+        "docs/v6/BDA-001-EOD-OPTIONS.md",
+        "2026-12-10 user approved retaining existing baseline and researching free permitted EOD; no integration or provider permission."
       ]
     },
     {

@@ -140,3 +140,6 @@ subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-public-gat
 
 # BDA-001: offline source eligibility preflight, same CI, no provider requests.
 subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-bda-provider-preflight.py')], check=True)
+
+# BDA-001: matched synthetic EOD comparison, no live source or provider dependency.
+subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-bda-eod-comparison.py')], check=True)

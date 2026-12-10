@@ -33,3 +33,6 @@ Use same explicitly permitted instrument/date/frame, currency, adjustment, marke
 
 ## Resource and cross-phase effect
 CPU-only offline CI; GPU NO (I/O/metadata, CUDA overhead not justified); no new runtime package, DB, service, job, port or schedule. No target-host CPU/RAM/GPU/disk measurement: UNKNOWN; no activation. Existing 4 GiB live/8 GiB research/12 GiB total, <=4 heavy workers/native threads, <=3 GiB VRAM and <=150 GB hot disk unchanged. Future permitted acquisition local bounded; cloud denied absent separate rights. Other bot unaffected by code path (no runtime change); actual shared-host impact unmeasured. RISK-0008 PIT/actions remains BDA-002, XPH-0025 NWS-001 preserved; no downstream activation or waiver. Rollback: normal reviewed V6 revert if necessary; Main untouched.
+
+## Follow-up — 10.12.2026
+Initial CI verified https://github.com/wolcady/Memobot-Hisse/actions/runs/48430866384 (job 148756803632 SUCCESS); rights preflight and mandatory test/build passed. User approved research-only borsapy + permitted EOD. See docs/v6/BDA-001-EOD-OPTIONS.md for additional candidates and synthetic matched sample comparator; no real provider benchmark/entitlement. BLOCKED_LICENSE retained.

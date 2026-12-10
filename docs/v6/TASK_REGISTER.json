@@ -454,7 +454,10 @@
         "docs/v6/REPO-REVIEW-R01.md",
         "scripts/v6-bda-provider-preflight.py",
         "V6-XPH-0024",
-        "V6-RISK-0008"
+        "V6-RISK-0008",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48430866384",
+        "docs/v6/BDA-001-EOD-OPTIONS.md",
+        "scripts/v6-bda-eod-comparison.py"
       ],
       "acceptance": null,
       "commit_sha": null,
