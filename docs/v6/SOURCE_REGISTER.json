@@ -329,7 +329,9 @@
         "server/bist/burkut-eod.ts",
         "server/bist/market-candles.ts",
         "server/connections/runtime.ts",
-        "Existing code and user-reported connection; free plan documentation, actual account entitlement, exact non-display/retention/training rights UNKNOWN. No new acquisition."
+        "Existing code and user-reported connection; free plan documentation, actual account entitlement, exact non-display/retention/training rights UNKNOWN. No new acquisition.",
+        "docs/v6/BDA-001-DELAYED-DATA-BASELINE.md",
+        "2026-12-10 user supplied Bürküt FREE/PRO limits screenshot and approved quota/benchmark preparation. FREE documented 1000 credits/month, 10 requests/min, one key; single history <=1 year/250 sessions, batch <=5 symbols/90 sessions (1 credit), single corporate actions last year, all-market corporate actions unavailable; EOD and stocks list 1 credit each, quota 0 credits/0 rate tokens. Headers X-Quota-Limit/Used/Remaining/Cost/Reset, X-RateLimit-Limit/Remaining, Retry-After; 400 INVALID_PARAMETER, 401 UNAUTHORIZED, 403 PLAN_LIMIT_EXCEEDED, 429 RATE_LIMIT_EXCEEDED or MONTHLY_QUOTA_EXCEEDED. User confirms personal noncommercial/private Git intent; not proof of provider retention/non-display/ML rights; account actual quota unknown. Approved planning caps only; offline controls, no real requests or activation."
       ]
     }
   ]
