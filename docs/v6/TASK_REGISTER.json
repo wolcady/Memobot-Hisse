@@ -465,7 +465,10 @@
         "docs/v6/BDA-REQUIREMENTS-ADDENDUM.md",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/48482990961",
         "https://www.kap.org.tr/tr/api/about/content-file/8a019492945fbe080194b26d8bed4873",
-        "https://www.mkk.com.tr/haberler/mkk-api-portal-yayinda"
+        "https://www.mkk.com.tr/haberler/mkk-api-portal-yayinda",
+        "docs/v6/NWS-MAIL-SOURCE-ADDENDUM.md",
+        "https://apiportal.mkk.com.tr/products/6765bc408e6d51715bccf5a5/detail",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48484203209"
       ],
       "acceptance": null,
       "commit_sha": null,
