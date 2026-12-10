@@ -1063,7 +1063,8 @@
         "docs/v6/NWS-MAIL-SOURCE-ADDENDUM.md",
         "https://apiportal.mkk.com.tr/products/6765bc408e6d51715bccf5a5/detail",
         "docs/v6/BDA-001-KAP-OPENAPI-REVIEW.md",
-        "https://apigwdev.mkk.com.tr/api/vyk?openapi"
+        "https://apigwdev.mkk.com.tr/api/vyk?openapi",
+        "10.12.2026: User-provided official authenticated portal screenshot shows MemoBot Hisse registered under KAP Veri Yayın Servisleri with the free plan, 6 calls/min. User explicitly selected one API credential pair and one shared connection; no parallel keys for quota expansion. Registration evidence only; actual access, dev vs production data, storage/training rights, aggregate limits and minimal live test remain unverified."
       ],
       "finding_type": "SOURCE_LICENSE_BOUNDARY",
       "target_phase_id": "V6-BDA",
@@ -1109,7 +1110,8 @@
         "docs/v6/NWS-MAIL-SOURCE-ADDENDUM.md",
         "https://apiportal.mkk.com.tr/products/6765bc408e6d51715bccf5a5/detail",
         "docs/v6/BDA-001-KAP-OPENAPI-REVIEW.md",
-        "https://apigwdev.mkk.com.tr/api/vyk?openapi"
+        "https://apigwdev.mkk.com.tr/api/vyk?openapi",
+        "10.12.2026: User-provided official authenticated portal screenshot shows MemoBot Hisse registered under KAP Veri Yayın Servisleri with the free plan, 6 calls/min. User explicitly selected one API credential pair and one shared connection; no parallel keys for quota expansion. Registration evidence only; actual access, dev vs production data, storage/training rights, aggregate limits and minimal live test remain unverified."
       ],
       "finding_type": "SOURCE_LICENSE_BOUNDARY",
       "target_phase_id": "V6-NWS",
