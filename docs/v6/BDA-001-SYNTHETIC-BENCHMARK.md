@@ -13,3 +13,20 @@ CI_PENDING until exact run and logs verified; actual target PC and shared-bot re
 ## Multiprocess scaling follow-up
 User approved 1/2/4 worker comparison within existing resource and hybrid architecture constraints. Nine synthetic scaling scenarios prepared in existing CI, fixed four key-disjoint shards, full serial result parity, cold and warm wall time, partial measured CPU and observed process peak RSS sum (not simultaneous aggregate), CI_PENDING. No new package, separate workflow, network request, local activation, source rights upgrade or task acceptance; XPH-0024 HIGH OPEN, BDA-001 BLOCKED_LICENSE, BDA-002 PLANNED.
 Each of 30/100/500 symbols x 250 synthetic dates is run in a fresh process for each configured worker count. All use a spawned pool (including 1 worker), 4 fixed symbol shards, 1 cold result and 5 warm trials. All occurrences of each key stay in one shard, aggregate counters and Decimal OHLC maxima must match the full unpartitioned serial result. Warm wall includes IPC and reduction, cold includes pool creation/first result; input fixture/serial reference preparation excluded from timing. CPU metric excludes child IPC/initialization. Parent peak includes serial reference; sum of observed process peaks is not a simultaneous process-tree RSS measurement. Record actual worker utilization, no assertion of speedup. No target PC or GPU performance extrapolation. DPAPI tests remain isolated, no overlapping benchmark and test stages. Cloud benchmark is development validation, not a change to production workload placement.
+
+## Verified scaling results
+10.12.2026 exact scaling SHA f83fe7c6d38ab42366e7bf837a91a172d731055c, CI 48534362131/job 149109692547 SUCCESS; governance, scaling, npm test/build PASS; 329 tests, 323 pass, 6 PostgreSQL skip, 0 fail, isolated DPAPI 3/3. Nine scenarios, 45 warm trials and 9 cold results with serial parity. At 500 symbols/125000 pairs, 1/2/4 workers warm wall p50 2.4670864/1.1835168/0.9835752 s, p95 nearest rank 2.8805915/1.8812012/1.0587184 s, observed process peak RSS sums 393166848/485924864/672743424 bytes (not simultaneous aggregate RSS). All configured worker counts observed per warm trial. Four-worker 2.51x throughput vs one worker; two-worker 2.08x. Recommendation for future measured implementation: 1-2 workers for small/one-shot jobs, up to 4 for wide CPU-bound batches, bounded by source rate limits and host budget, no automatic runtime change. GitHub Windows runner only, CPU-only, target host and live provider latency UNKNOWN; no source rights or live benchmark upgrade. XPH-0024 HIGH OPEN, BDA-001 BLOCKED_LICENSE; BDA-002 PLANNED. No further synthetic benchmark needed for this comparator unless workload changes. Record-only CI pending.
+
+| Synthetic symbols | Workers | Warm p50 s | Warm p95 s | Pairs/s | Sum of observed process peaks bytes |
+|---:|---:|---:|---:|---:|---:|
+| 30 | 1 | 0.0762374 | 0.0948027 | 98376.9 | 66367488 |
+| 30 | 2 | 0.0603985 | 0.06104 | 124175.3 | 94187520 |
+| 30 | 4 | 0.0490069 | 0.0496112 | 153039.7 | 147296256 |
+| 100 | 1 | 0.2920654 | 0.3573526 | 85597.3 | 118480896 |
+| 100 | 2 | 0.2534503 | 0.2797912 | 98638.7 | 156196864 |
+| 100 | 4 | 0.1707507 | 0.1931883 | 146412.3 | 228646912 |
+| 500 | 1 | 2.4670864 | 2.8805915 | 50667.1 | 393166848 |
+| 500 | 2 | 1.1835168 | 1.8812012 | 105617.4 | 485924864 |
+| 500 | 4 | 0.9835752 | 1.0587184 | 127087.4 | 672743424 |
+
+[CI/job evidence](https://github.com/wolcady/Memobot-Hisse/actions/runs/48534362131/job/149109692547). Warm p95 with five samples is the maximum, not a statistically robust tail estimate. No extrapolation to target host or real feed; parallel computation does not imply concurrent provider requests.
