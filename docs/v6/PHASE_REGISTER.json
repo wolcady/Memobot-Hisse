@@ -158,7 +158,7 @@
       "id": "V6-UXF",
       "number": 8,
       "title": "Tam arayüz dönüşümü: tasarım sistemi",
-      "status": "PLANNED",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "V6-AUD",
         "V6-GOV"

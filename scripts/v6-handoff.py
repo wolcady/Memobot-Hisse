@@ -11,7 +11,7 @@ from v6_offline_schema import offline_validator
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs" / "v6"
 ACTIVE = {"OPEN", "IN_PROGRESS", "VALIDATING", "REOPENED"}
-READ = ["DONANIM.md","AGENTS.md","docs/v6/RESOURCE_BASELINE.md","docs/v6/MASTER_PLAN.md","docs/v6/PLAN_SCOPE.json","docs/v6/PHASE_REGISTER.json","docs/v6/TASK_REGISTER.json","docs/v6/CROSS_PHASE_REGISTER.json","docs/v6/RISK_REGISTER.json","docs/v6/DECISION_LOG.json","docs/v6/CHECKPOINT.json","docs/v6/CROSS_PHASE_PROTOCOL.md","docs/v6/HANDOFF_PROTOCOL.md","docs/v6/CLOUD_BACKTEST_PROTOCOL.md","docs/v6/GOVERNANCE_PROTOCOL.md","docs/v6/CHANGE_LOG.json","docs/v6/TECH_DEBT_REGISTER.json","docs/v6/DEFERRAL_REGISTER.json","docs/v6/TASK_ID_LOCK.json","docs/v6/CI_POLICY.json","docs/v6/CI_EVIDENCE.json","docs/v6/CI_PROTOCOL.md","docs/v6/REPO_REVIEW_PROTOCOL.md","docs/v6/REPO_REGISTER.json"]
+READ = ["DONANIM.md","AGENTS.md","docs/v6/RESOURCE_BASELINE.md","docs/v6/MASTER_PLAN.md","docs/v6/PLAN_SCOPE.json","docs/v6/PHASE_REGISTER.json","docs/v6/TASK_REGISTER.json","docs/v6/CROSS_PHASE_REGISTER.json","docs/v6/RISK_REGISTER.json","docs/v6/DECISION_LOG.json","docs/v6/CHECKPOINT.json","docs/v6/CROSS_PHASE_PROTOCOL.md","docs/v6/HANDOFF_PROTOCOL.md","docs/v6/CLOUD_BACKTEST_PROTOCOL.md","docs/v6/GOVERNANCE_PROTOCOL.md","docs/v6/CHANGE_LOG.json","docs/v6/TECH_DEBT_REGISTER.json","docs/v6/DEFERRAL_REGISTER.json","docs/v6/TASK_ID_LOCK.json","docs/v6/CI_POLICY.json","docs/v6/CI_EVIDENCE.json","docs/v6/CI_PROTOCOL.md","docs/v6/REPO_REVIEW_PROTOCOL.md","docs/v6/REPO_REGISTER.json","docs/v6/NOTION_TRACKING_PROTOCOL.md"]
 def load(name):
     return json.loads((DOCS / name).read_text(encoding="utf-8"))
 def need(ok, reason):
@@ -57,6 +57,9 @@ def phase_report(phase_id,tasks,phases,findings):
     incomplete=[t["id"] for t in own if t["status"]!="DONE"]
     blocked=[f["id"] for f in incoming if f["blocking"] or f["severity"] in ("HIGH","CRITICAL") or f["relation"]=="REQUIRES_RETEST"]
     next_phase=next((x for x in sorted(phases,key=lambda x:x["number"]) if x["number"]>phase["number"] and x["status"]!="DONE"),None)
+    # Explicit user-approved return from UXF to the suspended BDA checkpoint.
+    if phase_id=="V6-UXF" and p["V6-BDA"]["status"]!="DONE":
+        next_phase=p["V6-BDA"]
     return {"phase_id":phase_id,"status":phase["status"],"entry_ready":not prereq,"missing_prerequisites":prereq,"done":len(own)-len(incomplete),"total":len(own),"incomplete":incomplete,"incoming":[f["id"] for f in incoming],"outgoing":[f["id"] for f in outgoing],"blocking":blocked,"closure_ready":not prereq and not incomplete and not incoming,"next_phase":next_phase["id"] if next_phase else None,"next_task":next((i for i in next_phase["task_ids"] if by[i]["status"]!="DONE"),None) if next_phase else None}
 def render(phase_id,tasks,phases,findings,cp):
     report=phase_report(phase_id,tasks,phases,findings)
@@ -87,6 +90,7 @@ def render(phase_id,tasks,phases,findings,cp):
       "## Operasyon / onay","Rollback referansı: son kabul edilmiş HEAD; gerçek restore/host kanıtı UNKNOWN, ayrıca doğrula. Ücret/entitlement kanıtı ilgili fazda. Main/deploy/public/risk/emir/model aktivasyonu ayrı açık onay.",
       "## Sonraki sohbet promptu",f"Hedef {target}; ilk görev {first}. {'Önce gerçek HEAD/main/CI ve kapanış kanıtını doğrula.' if ready else 'Bu taslakla sonraki fazı başlatma; önce mevcut fazı tamamla ve kabul et.'}",
       "Oku: "+fmt(READ)+"; önceki CLOSE/HANDOFF ve ilgili repo/deney/model/veri sicilleri.",
+      "Notion: görev öncesi mevcut kayıtları oku; her görev/durum/CI değişiminde mevcut görev, faz ve panoyu güncelle. GitHub doğrulanmış sicilleri otorite; erişim/yazma hatasını checkpoint ve devirde açık senkronizasyon olarak kaydet. START/CLOSE/HANDOFF ve yeni sohbet promptunda zorunlu. Hassas veri aktarma.",
       "CLOUD_BACKTEST_PROTOCOL.md: 6 saat hosted job hard limit, 60–120 dk hedef, kapasite, bounded partition/checkpoint/resume, tek-parça parite ve incomplete veto; GPU/CPU/cloud ve mevcut sınırlar; dinamik VRAM ayrı onay.",
       f"Hedef faz açık incoming: {fmt(target_report['incoming']) if target_report else 'Yok'}; ön koşullar: {fmt(target_report['missing_prerequisites']) if target_report else 'Yok'}.",
       "Her fazın Master Plan repo adaylarını incele ve yeni alternatifleri araştır. Yeni repo önerisinde amaç/katkı, mevcut çözüm, lisans/güvenlik/bakım, matematik/teknik, CPU/RAM/GPU/disk, yerel/bulut, diğer ajan/motor/faz etkisi, risk/alternatifleri sun; açık kullanıcı onayından önce entegrasyon yok. Onaylı adayları hedef görevde test et; REPO_REGISTER.json ve ilgili sicillere kanıt/ret gerekçesi yaz. Faz kapanışında tüm aday kararları ve açık onayları devret. REPO_REVIEW_PROTOCOL.md bağlayıcı.",
@@ -117,6 +121,9 @@ def self_test():
     text=render("V6-GOV",ts,ps,findings,cp)
     need("DEVIR HAZIR" in text and "V6-AUD-001" in text and hw_text(cp) in text,"handoff content")
     need("REPO_REVIEW_PROTOCOL.md" in text and "REPO_REGISTER.json" in text and "açık kullanıcı onayından önce entegrasyon yok" in text,"repo review handoff missing")
+    need("NOTION_TRACKING_PROTOCOL.md" in text and "Notion: görev öncesi" in text and "her görev/durum/CI" in text,"Notion handoff rule missing")
+    if next(x for x in ps if x["id"]=="V6-BDA")["status"]!="DONE":
+        need(phase_report("V6-UXF",ts,ps,findings)["next_phase"]=="V6-BDA","UXF must return to unfinished BDA")
     def reject(v):
         try:
             verify_checkpoint(v,tasks,phases,findings)

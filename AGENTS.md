@@ -32,3 +32,6 @@ Her fazda Master Plan repo adaylarının tamamını ve faydalı yeni alternatifl
 
 ## Bulut backtest dayanıklılığı — V6-ADR-0006 / V6-CHG-0003
 [docs/v6/CLOUD_BACKTEST_PROTOCOL.md](docs/v6/CLOUD_BACKTEST_PROTOCOL.md) her görevde zorunlu referans. Hosted job 6 saat hard limit; mevcut 60–120 dk hedef, gerçek runner kapasitesi, güvenli parçalama, kalıcı checkpoint/resume, tek-parça parite ve incomplete sonuç vetosu. İlgili görev ve XPH kayıtlarını oku. GPU mevcut sınırları, CPU fallback, ağır yerel sınıf ve yeni repo onay kapıları değişmez. Dinamik VRAM sadece OPS-002 fizibilite adayı; ayrı onay gerekir. Sonraki faz promptuna aktar; uygulama/test olmadan DONE yok.
+
+## Notion coordination — V6-ADR-0012 / V6-CHG-0004
+[NOTION_TRACKING_PROTOCOL.md](docs/v6/NOTION_TRACKING_PROTOCOL.md) is mandatory: read existing Notion records before every task; sync existing task/phase/dashboard on every status and CI change; GitHub verified registers prevail. Preserve blocked/unknown status and log failed sync in checkpoint/handoff. Every future START, CLOSE, HANDOFF and generated chat prompt carries this rule. No private trade, credentials, account or licensed raw data transfer.

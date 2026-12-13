@@ -389,3 +389,6 @@ Her görevde ve repo/model değerlendirmesinde CPU, GPU/CUDA ve ücretsiz bulut 
 
 ## Bulut backtest ve GPU koordinasyonu (V6-ADR-0006 / V6-CHG-0003)
 [CLOUD_BACKTEST_PROTOCOL.md](CLOUD_BACKTEST_PROTOCOL.md) bağlayıcı kabul açıklaması: hosted job 6 saat hard limit, 60–120 dk hedef, gerçek kapasite preflight, bounded partition/checkpoint/resume, tek-parça parite, incomplete veto. CLD-001/004/005/006/007, VAL-001/002, LRN-003/004, UIX-004, REP-002, OPS-001/002/003, REL-002 görevlerinde uygulanır. GPU ADR-0005 korunur; dinamik VRAM yalnız OPS-002 fizibilite adayı, ayrı onay. Görev sayısı, bütçeler ve izinler değişmez.
+
+## Notion coordination — V6-ADR-0012 / V6-CHG-0004
+[NOTION_TRACKING_PROTOCOL.md](NOTION_TRACKING_PROTOCOL.md) is mandatory: read existing Notion records before every task; sync existing task/phase/dashboard on every status and CI change; GitHub verified registers prevail. Preserve blocked/unknown status and log failed sync in checkpoint/handoff. Every future START, CLOSE, HANDOFF and generated chat prompt carries this rule. No private trade, credentials, account or licensed raw data transfer.

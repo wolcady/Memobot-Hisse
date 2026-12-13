@@ -17,3 +17,6 @@ Her sonraki faz başlangıç ve handoff promptu AGENTS.md/DONANIM.md GPU değerl
 
 ## Bulut backtest devri (V6-ADR-0006)
 CLOUD_BACKTEST_PROTOCOL.md ve ilgili XPH'ler her faz promptunda zorunlu okuma. CLD/VAL/LRN/OPS/UIX/REP/REL kabulünde süre/kapasite preflight, checkpoint/resume, parite, incomplete veto, gerçek kaynak kanıtı ve açık onay adayları devredilir. Dinamik VRAM/ağır yerel sınıf ayrı onay; mevcut sınırlar korunur.
+
+## Notion coordination — V6-ADR-0012 / V6-CHG-0004
+[NOTION_TRACKING_PROTOCOL.md](NOTION_TRACKING_PROTOCOL.md) is mandatory: read existing Notion records before every task; sync existing task/phase/dashboard on every status and CI change; GitHub verified registers prevail. Preserve blocked/unknown status and log failed sync in checkpoint/handoff. Every future START, CLOSE, HANDOFF and generated chat prompt carries this rule. No private trade, credentials, account or licensed raw data transfer.

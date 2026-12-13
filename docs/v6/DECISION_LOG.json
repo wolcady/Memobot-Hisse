@@ -423,6 +423,47 @@
           "ci_run_id": 48423735386
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0012",
+      "title": "Notion kalıcı proje takibi ve UXF geçici faz geçişi",
+      "status": "DONE",
+      "phase_id": "V6-GOV",
+      "owner": "V6-GOV",
+      "source_task_id": "V6-GOV-005",
+      "category": "DESIGN",
+      "rationale": "User requires complementary Notion tracking at each task/status and in all future phase handoffs; UXF prerequisites satisfied while BDA-001 awaits real evidence.",
+      "alternatives": [
+        "GitHub only",
+        "Duplicate Notion workspace",
+        "Existing Notion records as complementary mirror with GitHub authority (selected)"
+      ],
+      "consequences": "No new task, dependency, runtime, paid service or scope change; BDA-001 blocked and BDA-002 planned. Policy implementation/CI and actual sync verified separately.",
+      "supersedes": null,
+      "approval_ref": "2026-12-13 — explicit user instruction: permanent Notion tracking in every phase, UXF entry while BDA-001 remains blocked; no scope/dependency/runtime change.",
+      "evidence": [
+        "docs/v6/NOTION_TRACKING_PROTOCOL.md",
+        "AGENTS.md",
+        "docs/v6/HANDOFF_PROTOCOL.md",
+        "scripts/v6-handoff.py",
+        "docs/v6/PHASE-08-START.md"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Explicit user decision recorded; implementation acceptance separate.",
+          "evidence": [
+            "docs/v6/NOTION_TRACKING_PROTOCOL.md",
+            "AGENTS.md",
+            "docs/v6/HANDOFF_PROTOCOL.md",
+            "scripts/v6-handoff.py",
+            "docs/v6/PHASE-08-START.md"
+          ],
+          "approval_ref": "2026-12-13 — explicit user instruction: permanent Notion tracking in every phase, UXF entry while BDA-001 remains blocked; no scope/dependency/runtime change.",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     }
   ]
 }
