@@ -923,17 +923,19 @@
       "id": "V6-UXF-003",
       "phase_id": "V6-UXF",
       "title": "Kontrol Merkezi",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 27,
       "evidence": [
         "docs/v6/UXF-003-CONTROL-CENTER.md",
         "docs/v6/UXF-003-CONTROL-CONTRACT.json",
         "scripts/v6-uxf-control.py",
-        "12 field groups, 3 independent engines, 8 synthetic fixtures, 9 negatives; actual telemetry UNKNOWN; V0.31 preserved."
+        "12 field groups, 3 independent engines, 8 synthetic fixtures, 9 negatives; actual telemetry UNKNOWN; V0.31 preserved.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/49300741641",
+        "Exact SHA 6f0688f07dd40765d3e1308d1d5161d6bd6f188a / CI 49300741641 / job 151692054923 SUCCESS; 3 engines, 12 field groups, 8 synthetic fixtures, 9 negative controls PASS; 329 npm tests, 323 pass, 6 skip, 0 fail; isolated DPAPI 3/3; build PASS."
       ],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "acceptance": "Scoped static Control Center design contract accepted against immutable V0.31 source: three isolated engines (BIST signal/manual, US PAPER, OPT virtual), 12 field groups, 8 synthetic-only fixtures and 9 negative controls verified; fixed BIST/US summary, OPT separate context, read-only candidate GET paths, distinct ledger/PnL/provenance/freshness and UNKNOWN/DEMO, resource/cloud display contracts. Actual telemetry, authenticated read-only runtime integration, browser behavior and target-host measurements UNKNOWN; XPH-0032 HIGH OPEN UIX-001; UIX-004/006/007 retests and OPS-001 measurement gate retained. XPH-0001/0019/0030/0031 unchanged. No source, dependency, order authority, runtime, resource or Main/V5 change.",
+      "commit_sha": "6f0688f07dd40765d3e1308d1d5161d6bd6f188a",
+      "ci_run_id": 49300741641,
       "resource_status": "NOT_APPLICABLE"
     },
     {
