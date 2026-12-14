@@ -879,7 +879,7 @@
       "id": "V6-UXF-001",
       "phase_id": "V6-UXF",
       "title": "UI envanteri ve navigasyon",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 27,
       "evidence": [
         "design/v6/v0.31/README.md",
@@ -890,11 +890,13 @@
         "docs/v6/UXF-001-ROUTE-MAP.json",
         "scripts/v6-uxf-navigation.py",
         "docs/v6/REPO-REVIEW-UXF.md",
-        "Entry CI 49293803758 verified; mapping static, new CI pending. User approved V0.31 visual reference. Browser/runtime parity pending."
+        "Entry CI 49293803758 verified; mapping static, new CI pending. User approved V0.31 visual reference. Browser/runtime parity pending.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/49295404563",
+        "Exact SHA 5a564d055daf54ba2141967df754c6f0b3625e0c / CI 49295404563 / job 151673341007 SUCCESS; UXF-001 static mapping 32/22/28 and 6 negative controls PASS; AUD-003 3 negative loss checks PASS; 329 npm tests: 323 pass, 6 skip, 0 fail; isolated DPAPI 3/3; build PASS."
       ],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "acceptance": "Scoped design inventory and navigation mapping accepted: all 32 legacy routes, 22 menu entries, 28 API contracts mapped to approved immutable V0.31 design; existing route and authorization contracts retained; static coverage and six negative controls PASS, existing AUD guard PASS. Actual browser/backend feature parity, runtime navigation and performance remain UNKNOWN and subject to UXF-006/UIX-007 (XPH-0030 HIGH OPEN). No dependency, source activation, runtime, Main/V5 or authorization change.",
+      "commit_sha": "5a564d055daf54ba2141967df754c6f0b3625e0c",
+      "ci_run_id": 49295404563,
       "resource_status": "NOT_APPLICABLE"
     },
     {
