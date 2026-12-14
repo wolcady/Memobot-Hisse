@@ -1,0 +1,587 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "V6-UXF-004",
+  "status": "DESIGN_CONTRACT_ONLY",
+  "source": "design/v6/v0.31/prototype.html",
+  "tabs": [
+    {
+      "id": "overview",
+      "label": "Genel Bakış"
+    },
+    {
+      "id": "factors",
+      "label": "Faktörler"
+    },
+    {
+      "id": "optimize",
+      "label": "Optimizasyon"
+    },
+    {
+      "id": "validate",
+      "label": "Doğrulama"
+    },
+    {
+      "id": "learn",
+      "label": "Öğrenme"
+    },
+    {
+      "id": "registry",
+      "label": "Model Registry"
+    }
+  ],
+  "factors": [
+    {
+      "id": "FAC-MOM",
+      "name": "Momentum",
+      "group": "Trend / fiyat",
+      "markets": [
+        "bist",
+        "us"
+      ],
+      "method": "20/60 gün, kesitsel momentum",
+      "repos": "R08 / R24"
+    },
+    {
+      "id": "FAC-REV",
+      "name": "Reversal",
+      "group": "Trend / fiyat",
+      "markets": [
+        "bist",
+        "us"
+      ],
+      "method": "5 günlük tersine dönüş",
+      "repos": "R24 / R17"
+    },
+    {
+      "id": "FAC-VAL",
+      "name": "Değer",
+      "group": "Temel",
+      "markets": [
+        "bist",
+        "us"
+      ],
+      "method": "F/K, FD/FAVÖK, F/NS; sektör bağlamı",
+      "repos": "R08 / R24"
+    },
+    {
+      "id": "FAC-QUAL",
+      "name": "Kalite / kârlılık",
+      "group": "Temel",
+      "markets": [
+        "bist",
+        "us"
+      ],
+      "method": "ROIC, marj, nakit akışı, borç",
+      "repos": "R08 / R24"
+    },
+    {
+      "id": "FAC-GROW",
+      "name": "Büyüme",
+      "group": "Temel",
+      "markets": [
+        "bist",
+        "us"
+      ],
+      "method": "PIT gelir / kâr büyümesi",
+      "repos": "R08 / R24"
+    },
+    {
+      "id": "FAC-LIQ",
+      "name": "Likidite / hacim",
+      "group": "Mikroyapı",
+      "markets": [
+        "bist",
+        "us",
+        "opt"
+      ],
+      "method": "Hacim, spread, işlem kapasitesi",
+      "repos": "R17 / R14"
+    },
+    {
+      "id": "FAC-BETA",
+      "name": "Beta / korelasyon",
+      "group": "Risk / rejim",
+      "markets": [
+        "bist",
+        "us"
+      ],
+      "method": "Rolling beta ve piyasa duyarlılığı",
+      "repos": "R14 / R16"
+    },
+    {
+      "id": "FAC-VOL",
+      "name": "Volatilite",
+      "group": "Risk / rejim",
+      "markets": [
+        "bist",
+        "us",
+        "opt"
+      ],
+      "method": "ATR, EWMA, GARCH/HAR-RV",
+      "repos": "R13 / R14"
+    },
+    {
+      "id": "FAC-REG",
+      "name": "Rejim",
+      "group": "Risk / rejim",
+      "markets": [
+        "bist",
+        "us",
+        "opt"
+      ],
+      "method": "HMM filtrelenmiş olasılık, ADX",
+      "repos": "R15 / R14"
+    },
+    {
+      "id": "FAC-TECH",
+      "name": "Teknik yapı",
+      "group": "Trend / fiyat",
+      "markets": [
+        "bist",
+        "us"
+      ],
+      "method": "EMA, kırılım, destek/direnç",
+      "repos": "R08 / R17"
+    },
+    {
+      "id": "FAC-IV",
+      "name": "IV / realized vol farkı",
+      "group": "Opsiyon",
+      "markets": [
+        "opt"
+      ],
+      "method": "IV-RV, vade/yüzey; feed ayrı",
+      "repos": "R18 / R13"
+    },
+    {
+      "id": "FAC-GREEK",
+      "name": "Greeks / vade",
+      "group": "Opsiyon",
+      "markets": [
+        "opt"
+      ],
+      "method": "Delta, gamma, theta, vega, DTE",
+      "repos": "R18"
+    },
+    {
+      "id": "FAC-NEWS",
+      "name": "Haber / olay etkisi",
+      "group": "Olay",
+      "markets": [
+        "bist",
+        "us",
+        "opt"
+      ],
+      "method": "Yayın zamanı, as-of, duygu",
+      "repos": "R23 / R17"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "QEXP-B-001",
+      "market": "bist",
+      "name": "EMA momentum · kesitsel",
+      "job": "AUTO-001",
+      "test": "BT-2601",
+      "status": "done",
+      "method": "Vector tarama + event replay",
+      "trials": 60,
+      "seed": 42,
+      "folds": 5,
+      "snapshot": "DEMO-B-1201",
+      "model": "QL-B-02",
+      "provenance": "DEMO"
+    },
+    {
+      "id": "QEXP-B-002",
+      "market": "bist",
+      "name": "Faktör ağırlığı araştırması",
+      "job": "AUTO-007",
+      "test": null,
+      "status": "queued",
+      "method": "Optuna · çok amaçlı",
+      "trials": 100,
+      "seed": 42,
+      "folds": 5,
+      "snapshot": "DEMO-B-1201",
+      "model": null,
+      "provenance": "DEMO"
+    },
+    {
+      "id": "QEXP-U-001",
+      "market": "us",
+      "name": "Kalite + momentum challenger",
+      "job": "AUTO-003",
+      "test": "BT-2604",
+      "status": "done",
+      "method": "Walk-forward / Optuna",
+      "trials": 80,
+      "seed": 42,
+      "folds": 5,
+      "snapshot": "DEMO-U-1201",
+      "model": "QL-U-02",
+      "provenance": "DEMO"
+    },
+    {
+      "id": "QEXP-U-002",
+      "market": "us",
+      "name": "EMA parametre hassasiyeti",
+      "job": "AUTO-005",
+      "test": "BT-2607",
+      "status": "running",
+      "method": "Optuna · pruning",
+      "trials": 120,
+      "seed": 42,
+      "folds": 5,
+      "snapshot": "DEMO-U-1201",
+      "model": null,
+      "provenance": "DEMO"
+    },
+    {
+      "id": "QEXP-U-003",
+      "market": "us",
+      "name": "Eksik veri negatif kontrolü",
+      "job": "AUTO-006",
+      "test": "BT-2609",
+      "status": "failed",
+      "method": "Event replay · veto",
+      "trials": 20,
+      "seed": 42,
+      "folds": 5,
+      "snapshot": "DEMO-U-1201",
+      "model": null,
+      "provenance": "DEMO"
+    },
+    {
+      "id": "QEXP-O-001",
+      "market": "opt",
+      "name": "Kırılım + volatilite",
+      "job": "AUTO-004",
+      "test": "BT-2606",
+      "status": "done",
+      "method": "Event replay · prim maliyeti",
+      "trials": 40,
+      "seed": 42,
+      "folds": 5,
+      "snapshot": "DEMO-O-1201",
+      "model": "QL-O-02",
+      "provenance": "DEMO"
+    },
+    {
+      "id": "QEXP-O-002",
+      "market": "opt",
+      "name": "Fiyatlama ve likidite",
+      "job": "AUTO-008",
+      "test": null,
+      "status": "queued",
+      "method": "QuantLib · stres",
+      "trials": 50,
+      "seed": 42,
+      "folds": 5,
+      "snapshot": "DEMO-O-1201",
+      "model": null,
+      "provenance": "DEMO"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "AUTO-001",
+      "test": "BT-2601",
+      "market": "bist",
+      "status": "done"
+    },
+    {
+      "id": "AUTO-002",
+      "test": "BT-2602",
+      "market": "bist",
+      "status": "done"
+    },
+    {
+      "id": "AUTO-003",
+      "test": "BT-2604",
+      "market": "us",
+      "status": "done"
+    },
+    {
+      "id": "AUTO-004",
+      "test": "BT-2606",
+      "market": "opt",
+      "status": "done"
+    },
+    {
+      "id": "AUTO-005",
+      "test": "BT-2607",
+      "market": "us",
+      "status": "running"
+    },
+    {
+      "id": "AUTO-006",
+      "test": "BT-2609",
+      "market": "us",
+      "status": "failed"
+    },
+    {
+      "id": "AUTO-007",
+      "test": null,
+      "market": "bist",
+      "status": "queued"
+    },
+    {
+      "id": "AUTO-008",
+      "test": null,
+      "market": "opt",
+      "status": "queued"
+    }
+  ],
+  "backtests": [
+    {
+      "id": "BT-2601",
+      "mode": "auto",
+      "market": "bist"
+    },
+    {
+      "id": "BT-2602",
+      "mode": "auto",
+      "market": "bist"
+    },
+    {
+      "id": "BT-2603",
+      "mode": "manual",
+      "market": "bist"
+    },
+    {
+      "id": "BT-2604",
+      "mode": "auto",
+      "market": "us"
+    },
+    {
+      "id": "BT-2605",
+      "mode": "manual",
+      "market": "us"
+    },
+    {
+      "id": "BT-2606",
+      "mode": "auto",
+      "market": "opt"
+    },
+    {
+      "id": "BT-2607",
+      "mode": "auto",
+      "market": "us"
+    },
+    {
+      "id": "BT-2608",
+      "mode": "manual",
+      "market": "bist"
+    },
+    {
+      "id": "BT-2609",
+      "mode": "auto",
+      "market": "us"
+    }
+  ],
+  "models": [
+    {
+      "id": "QL-B-01",
+      "market": "bist",
+      "role": "champion",
+      "version": "V1",
+      "name": "BIST faktör baseline",
+      "snapshot": "DEMO-B-1201",
+      "state": "reference",
+      "provenance": "DEMO",
+      "active": false
+    },
+    {
+      "id": "QL-B-02",
+      "market": "bist",
+      "role": "challenger",
+      "version": "V2",
+      "name": "EMA + faktör birleşimi",
+      "snapshot": "DEMO-B-1201",
+      "state": "review",
+      "provenance": "DEMO",
+      "active": false
+    },
+    {
+      "id": "QL-U-01",
+      "market": "us",
+      "role": "champion",
+      "version": "V1",
+      "name": "ABD kalite baseline",
+      "snapshot": "DEMO-U-1201",
+      "state": "reference",
+      "provenance": "DEMO",
+      "active": false
+    },
+    {
+      "id": "QL-U-02",
+      "market": "us",
+      "role": "challenger",
+      "version": "V2",
+      "name": "Kalite + momentum",
+      "snapshot": "DEMO-U-1201",
+      "state": "review",
+      "provenance": "DEMO",
+      "active": false
+    },
+    {
+      "id": "QL-O-01",
+      "market": "opt",
+      "role": "champion",
+      "version": "V1",
+      "name": "Long prim baseline",
+      "snapshot": "DEMO-O-1201",
+      "state": "reference",
+      "provenance": "DEMO",
+      "active": false
+    },
+    {
+      "id": "QL-O-02",
+      "market": "opt",
+      "role": "challenger",
+      "version": "V2",
+      "name": "IV + kırılım",
+      "snapshot": "DEMO-O-1201",
+      "state": "blocked",
+      "provenance": "DEMO",
+      "active": false
+    }
+  ],
+  "gates": [
+    {
+      "id": "G01",
+      "name": "Veri kaynağı / lisans",
+      "evidence": "PIT, as-of, feed ayrımı, kullanım ve cloud hakkı",
+      "actual": "UNKNOWN"
+    },
+    {
+      "id": "G02",
+      "name": "Snapshot / tekrar üretim",
+      "evidence": "Manifest hash, seed, sürüm, evren ve maliyet sözleşmesi",
+      "actual": "UNKNOWN"
+    },
+    {
+      "id": "G03",
+      "name": "Sızıntı / survivorship",
+      "evidence": "Look-ahead, split/delist, train-only preprocessing",
+      "actual": "UNKNOWN"
+    },
+    {
+      "id": "G04",
+      "name": "Locked OOS / walk-forward",
+      "evidence": "Purged folds, embargo, seçim yanlılığı, CPCV uygunluğu",
+      "actual": "UNKNOWN"
+    },
+    {
+      "id": "G05",
+      "name": "Maliyet / yürütme gerçekçiliği",
+      "evidence": "Spread, slippage, komisyon, kur, partial fill, opsiyon çarpanı",
+      "actual": "UNKNOWN"
+    },
+    {
+      "id": "G06",
+      "name": "İstatistiksel yeterlilik",
+      "evidence": "Etkin N, IC/ICIR, GA, çoklu test düzeltmesi, PF/EV",
+      "actual": "UNKNOWN"
+    },
+    {
+      "id": "G07",
+      "name": "Stres / kuyruk riski",
+      "evidence": "Bootstrap, Monte Carlo, rejim ve likidite stresleri",
+      "actual": "UNKNOWN"
+    },
+    {
+      "id": "G08",
+      "name": "Kalibrasyon / drift",
+      "evidence": "Brier, log loss, reliability, PSI/feature drift",
+      "actual": "UNKNOWN"
+    },
+    {
+      "id": "G09",
+      "name": "Champion–Challenger",
+      "evidence": "Aynı locked OOS, aynı maliyet, shadow, parite",
+      "actual": "UNKNOWN"
+    },
+    {
+      "id": "G10",
+      "name": "Kaynak / güvenlik",
+      "evidence": "Ücretsiz kota, host ölçümü, checkpoint bütünlüğü, imza",
+      "actual": "UNKNOWN"
+    },
+    {
+      "id": "G11",
+      "name": "Yetki / aktivasyon",
+      "evidence": "Kullanıcı onayı, risk kapıları, rollback ve broker mutabakatı",
+      "actual": "UNKNOWN"
+    }
+  ],
+  "comparisons": [
+    {
+      "market": "bist",
+      "champion": "QL-B-01",
+      "challenger": "QL-B-02",
+      "actual_equivalence": "UNKNOWN",
+      "promotion": false
+    },
+    {
+      "market": "us",
+      "champion": "QL-U-01",
+      "challenger": "QL-U-02",
+      "actual_equivalence": "UNKNOWN",
+      "promotion": false
+    },
+    {
+      "market": "opt",
+      "champion": "QL-O-01",
+      "challenger": "QL-O-02",
+      "actual_equivalence": "UNKNOWN",
+      "promotion": false
+    }
+  ],
+  "job_statuses": [
+    "QUEUED",
+    "RUNNING",
+    "INCOMPLETE",
+    "FAILED",
+    "CANCELLED",
+    "BLOCKED",
+    "DONE_VERIFIED",
+    "UNKNOWN"
+  ],
+  "actual": {
+    "dataset": "UNKNOWN",
+    "rights": "UNKNOWN",
+    "host": "UNKNOWN",
+    "scientific": "UNKNOWN",
+    "registry": "UNKNOWN",
+    "activation": "DISABLED"
+  },
+  "authority": {
+    "dispatch": false,
+    "training": false,
+    "activation": false,
+    "rollback": false,
+    "remote_write": false,
+    "paid_fallback": false,
+    "heavy_local_fallback": false
+  },
+  "lineage_fields": [
+    "market",
+    "experiment_id",
+    "run_id",
+    "dataset_hash",
+    "feed",
+    "as_of",
+    "rights",
+    "code_sha",
+    "config_hash",
+    "seed",
+    "folds",
+    "cost_model",
+    "partition_manifest",
+    "checkpoint_hash",
+    "artifact_hash"
+  ],
+  "fixture_scope": "SYNTHETIC_REFERENCE_ONLY"
+}

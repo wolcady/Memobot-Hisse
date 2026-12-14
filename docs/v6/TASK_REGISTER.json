@@ -942,13 +942,18 @@
       "id": "V6-UXF-004",
       "phase_id": "V6-UXF",
       "title": "Quant Lab prototipi",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 27,
-      "evidence": [],
+      "evidence": [
+        "docs/v6/UXF-004-QUANT-LAB.md",
+        "docs/v6/UXF-004-QUANT-CONTRACT.json",
+        "scripts/v6-uxf-quant.py",
+        "6 tabs, 13 factors, 7 demo experiments, 11 gates, 6 demo models, 3 comparisons, 12 negatives; scientific/runtime UNKNOWN."
+      ],
       "acceptance": null,
       "commit_sha": null,
       "ci_run_id": null,
-      "resource_status": "UNKNOWN"
+      "resource_status": "NOT_APPLICABLE"
     },
     {
       "id": "V6-UXF-005",
@@ -1823,7 +1828,9 @@
       "plan_page": 39,
       "evidence": [
         "docs/v6/UXF-003-CONTROL-CENTER.md",
-        "UXF-003 cloud and resource state/units/as-of; XPH-0019 and OPS-001 evidence mandatory, unknown not estimated."
+        "UXF-003 cloud and resource state/units/as-of; XPH-0019 and OPS-001 evidence mandatory, unknown not estimated.",
+        "docs/v6/UXF-004-QUANT-LAB.md",
+        "UXF-004 actual queue/checkpoint/partial/failed and artifact states, no DEMO as real; XPH-0019 retained."
       ],
       "acceptance": "Gerçek parça/checkpoint/runner/timeout/retry/incomplete; tahminler etiketli. Ayrıntı: docs/v6/CLOUD_BACKTEST_PROTOCOL.md; gerçek test kanıtı görevde eklenir.",
       "commit_sha": null,
@@ -1865,7 +1872,9 @@
       "plan_page": 39,
       "evidence": [
         "docs/v6/UXF-003-CONTROL-CENTER.md",
-        "UXF-003 integrated state, market/ledger separation and read-only; XPH-0030/0031/0032."
+        "UXF-003 integrated state, market/ledger separation and read-only; XPH-0030/0031/0032.",
+        "docs/v6/UXF-004-QUANT-LAB.md",
+        "UXF-004 six tabs, market filters, demo isolation, details and read-only actual registry; XPH-0033 integration retest."
       ],
       "acceptance": null,
       "commit_sha": null,
