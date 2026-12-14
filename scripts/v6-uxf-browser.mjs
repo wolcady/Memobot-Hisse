@@ -7,18 +7,23 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 import { setTimeout as delay } from 'node:timers/promises';
+import { buildCandidate } from './v6-uxf-build-candidate.mjs';
 const root=resolve(import.meta.dirname,'..');
+const candidateMode=process.argv.includes('--candidate');
+const logPrefix=candidateMode?'V6 UXF-006 V0.32':'V6 UXF-006';
 const json=p=>JSON.parse(readFileSync(join(root,p),'utf8'));
 const task=json('docs/v6/TASK_REGISTER.json').records.find(x=>x.id==='V6-UXF-006');
 if (!process.argv.includes('--run') && !(process.env.GITHUB_ACTIONS==='true'&&['CI_PENDING','VALIDATING','IN_PROGRESS'].includes(task.status))) {
-  console.log('V6 UXF-006 browser diagnostic NOT RUN (explicit test scope); no acceptance claim.');
+  console.log(logPrefix+' browser diagnostic NOT RUN (explicit test scope); no acceptance claim.');
   process.exit(0);
 }
 const manifest=json('design/v6/v0.31/MANIFEST.json');
 const tokens=json('docs/v6/UXF-002-TOKENS.json');
-const bytes=execFileSync('git',['show','HEAD:design/v6/v0.31/prototype.html'],{cwd:root,maxBuffer:2*1024*1024});
+const original=execFileSync('git',['show','HEAD:design/v6/v0.31/prototype.html'],{cwd:root,maxBuffer:2*1024*1024});
 const hash=b=>createHash('sha256').update(b).digest('hex');
-if (hash(bytes)!==manifest.source.sha256 || bytes.length!==manifest.source.bytes) throw Error('immutable V0.31 blob differs from approved manifest');
+if (hash(original)!==manifest.source.sha256 || original.length!==manifest.source.bytes) throw Error('immutable V0.31 blob differs from approved manifest');
+const bytes=candidateMode?buildCandidate(original):original;
+const expectedSha=hash(bytes);
 const browserPaths=process.platform==='win32' ? [
   ...[process.env['ProgramFiles'],process.env['ProgramFiles(x86)']].filter(Boolean).flatMap(p=>[
     join(p,'Google','Chrome','Application','chrome.exe'),join(p,'Microsoft','Edge','Application','msedge.exe')
@@ -89,7 +94,7 @@ function scan({theme,width,screens,selectors,allViews,pairs}){
   if(preview.dataset.stTheme!==theme)throw Error('theme selection did not apply');
   const actual=getComputedStyle(preview);
   const tokenResult=pairs.map(p=>{
-    const resolved=k=>k.startsWith('#')?k:(actual.getPropertyValue('--stc-'+k).trim()||color(k));
+    const resolved=k=>k.startsWith('--')?actual.getPropertyValue(k).trim():k.startsWith('#')?k:(actual.getPropertyValue('--stc-'+k).trim()||color(k));
     const fg=resolved(p.fg),bg=resolved(p.bg);
     return {theme,id:p.id,fg,bg,ratio:+ratio(fromHex(fg),fromHex(bg)).toFixed(4),minimum:p.min};
   });
@@ -139,7 +144,7 @@ try {
   const sourceUrl='http://127.0.0.1:'+port+'/prototype.html';
   const localResponse=await fetch(sourceUrl,{signal:AbortSignal.timeout(5000)});
   const localBytes=Buffer.from(await localResponse.arrayBuffer());
-  if(!localResponse.ok||hash(localBytes)!==manifest.source.sha256)throw Error('loopback source delivery verification failed');
+  if(!localResponse.ok||hash(localBytes)!==expectedSha)throw Error('loopback source delivery verification failed');
   let fulfilled=0,deliveryError=null;
   const blockedRequests=[];
   proc=spawn(browser,['--headless=new','--remote-debugging-port=0','--remote-debugging-address=127.0.0.1',
@@ -182,7 +187,7 @@ try {
   await viewport(1440);
   await cdp('Fetch.enable',{patterns:[{urlPattern:'*',requestStage:'Request'}]});
   const navigation=await cdp('Page.navigate',{url:sourceUrl});
-  console.log('V6 UXF-006 navigation '+JSON.stringify({errorText:navigation.errorText??null,frameId:navigation.frameId,loaderId:navigation.loaderId}));
+  console.log(logPrefix+' navigation '+JSON.stringify({errorText:navigation.errorText??null,frameId:navigation.frameId,loaderId:navigation.loaderId}));
   if(navigation.errorText)throw Error('prototype navigation failed: '+navigation.errorText);
   // A freshly initialized prototype has its lock overlay HIDDEN, not visible.
   const bootReady=state=>state?.navCount>0&&state.lockHidden===true&&state.shellInert===false&&state.bootError===null;
@@ -194,7 +199,7 @@ try {
     [{navCount:1,lockHidden:true,shellInert:true,bootError:null},false],
     [{navCount:1,lockHidden:true,shellInert:false,bootError:'synthetic boot error'},false]
   ])if(bootReady(state)!==expected)throw Error('boot readiness predicate regression');
-  console.log('V6 UXF-006 boot predicate PASS: unlocked, locked, missing nav/overlay, inert shell, boot error');
+  console.log(logPrefix+' boot predicate PASS: unlocked, locked, missing nav/overlay, inert shell, boot error');
   let ready=false,bootState=null,lastEvaluationError=null;
   for(let i=0;i<100;i++){
     try{
@@ -203,17 +208,17 @@ try {
     }catch(e){lastEvaluationError=String(e);await delay(100);continue}
     if(deliveryError)throw Error('CDP document delivery failed: '+deliveryError);
     if(bootState?.bootError)throw Error('prototype reported boot failure: '+JSON.stringify(bootState));
-    ready=bootReady(bootState)&&bootState.url===sourceUrl&&bootState.title==='MemoBot Design Studio — V0.31'&&bootState.previewPresent&&fulfilled===1;
+    ready=bootReady(bootState)&&bootState.url===sourceUrl&&bootState.title===(candidateMode?'MemoBot Design Studio — V0.32':'MemoBot Design Studio — V0.31')&&bootState.previewPresent&&fulfilled===1;
     if(ready)break;
     await delay(100);
   }
   if(!ready)throw Error('prototype did not initialize unlocked: '+JSON.stringify({bootState,lastEvaluationError,runtimeErrors,fulfilled,deliveryError,blockedRequests}));
-  console.log('V6 UXF-006 verified source delivery '+JSON.stringify({sha256:hash(localBytes),bytes:localBytes.length,fulfilled,bootState}));
+  console.log(logPrefix+' verified source delivery '+JSON.stringify({sha256:hash(localBytes),bytes:localBytes.length,fulfilled,bootState}));
   // Keep the Fetch allowlist active throughout the entire browser diagnostic.
   for(const theme of Object.keys(tokens.theme_names)){
     for(const width of [320,390,820,1440]){
       await viewport(width);
-      const r=await invoke(scan,{theme,width,screens,selectors,allViews,pairs:tokens.contrast_pairs});
+      const r=await invoke(scan,{theme,width,screens,selectors,allViews,pairs:tokens.contrast_pairs.map(p=>candidateMode?({...p,fg:({focus_on_canvas:'--ux32-focus',quant_good_on_panel:'--ux32-good',quant_warn_on_panel:'--ux32-warn',quant_bad_on_panel:'--ux32-bad'})[p.id]??p.fg}):p)});
       for(const id of r.seen)coverage.add(id);
       for(const v of r.result){
         if(v.visible.length!==1||v.visible[0]!==v.expected||!v.tabOK)finding('navigation',{theme,width,name:v.name,visible:v.visible,tabOK:v.tabOK});
@@ -257,6 +262,7 @@ try {
   await evaluate("document.querySelector('[data-cmscenario=\"offline\"]').click();document.querySelector('button[data-page=\"Faktörler\"]').click()");
   const empty=await evaluate("(()=>{const e=document.querySelector('#qlSearch');if(!e)return false;e.value='NO_MATCH_UXF_006';e.dispatchEvent(new Event('input',{bubbles:true}));return document.querySelector('#quantScreen').innerText.includes('Eşleşen faktör yok')})()");
   status('explicit_empty_filter',empty,{syntheticFilter:true});
+  if(empty&&await evaluate("Boolean(document.querySelector('#quantScreen .ql-empty')?.getClientRects().length)"))coverage.add('empty');
   await evaluate("document.querySelector('button[data-page=\"Ana Sayfa\"]').click();document.querySelector('[data-action=\"refresh\"]').click()");
   if(await evaluate("!document.querySelector('#toast').hidden"))coverage.add('toast');
   for(const id of selectors.map(x=>x[0]))if(!coverage.has(id))finding('component_not_observed',id);
@@ -268,15 +274,15 @@ try {
   if(fulfilled!==1)throw Error('unexpected prototype document delivery count: '+fulfilled);
   for(const e of runtimeErrors)finding('runtime_exception',e);
   const times=matrix.flatMap(x=>x.domSwitchMs).sort((a,b)=>a-b);
-  const summary={sourceSha256:hash(bytes),browser:version.product,protocol:version.protocolVersion,renderCases:times.length,viewports:[320,390,820,1440],themes:Object.keys(tokens.theme_names),screenshots:screenshots.length,
+  const summary={version:candidateMode?'0.32':'0.31',sourceSha256:hash(bytes),baseSha256:hash(original),browser:version.product,protocol:version.protocolVersion,renderCases:times.length,viewports:[320,390,820,1440],themes:Object.keys(tokens.theme_names),screenshots:screenshots.length,
     domSwitchP50Ms:times[Math.floor(times.length*.5)],domSwitchP95Ms:times[Math.floor(times.length*.95)],host:'UNKNOWN',coverage:[...coverage].sort(),findingCount:findings.length,acceptance:'NOT_ACCEPTED'};
-  console.log('V6 UXF-006 BROWSER SUMMARY '+JSON.stringify(summary));
-  console.log('V6 UXF-006 TOKEN REVIEW '+JSON.stringify(contrastTokens.filter(x=>x.ratio<x.minimum)));
-  console.log('V6 UXF-006 STATE CHECKS '+JSON.stringify(stateChecks));
-  for(const m of matrix)console.log('V6 UXF-006 MATRIX '+JSON.stringify({...m,domSwitchMs:undefined}));
-  for(const s of screenshots)console.log('V6 UXF-006 SCREENSHOT '+JSON.stringify(s));
-  for(const f of findings)console.log('V6 UXF-006 FINDING '+JSON.stringify(f));
-  console.log('V6 UXF-006 diagnostic execution complete; findings require review, no DONE or WCAG claim.');
+  console.log(logPrefix+' BROWSER SUMMARY '+JSON.stringify(summary));
+  console.log(logPrefix+' TOKEN REVIEW '+JSON.stringify(contrastTokens.filter(x=>x.ratio<x.minimum)));
+  console.log(logPrefix+' STATE CHECKS '+JSON.stringify(stateChecks));
+  for(const m of matrix)console.log(logPrefix+' MATRIX '+JSON.stringify({...m,domSwitchMs:undefined}));
+  for(const s of screenshots)console.log(logPrefix+' SCREENSHOT '+JSON.stringify(s));
+  for(const f of findings)console.log(logPrefix+' FINDING '+JSON.stringify(f));
+  console.log(logPrefix+' diagnostic execution complete; findings require review, no DONE or WCAG claim.');
 } finally {
   if(ws?.readyState===WebSocket.OPEN){try{await cdp('Browser.close')}catch{}ws.close()}
   if(proc&&!proc.killed)proc.kill();

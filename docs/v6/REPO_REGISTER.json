@@ -393,12 +393,20 @@
       "id": "V6-R43",
       "title": "playwright",
       "url": "https://github.com/microsoft/playwright",
-      "status": "CANDIDATE",
-      "pin": null,
-      "license": null,
+      "status": "REGISTERED",
+      "pin": "playwright-core@1.66.0",
+      "license": "Apache-2.0",
       "evidence": [
         "docs/v6/REPO-REVIEW-UXF.md",
-        "docs/v6/UXF-006-BROWSER-ACCEPTANCE.md"
+        "docs/v6/UXF-006-BROWSER-ACCEPTANCE.md",
+        "V6-ADR-0015",
+        "design/v6/v0.32/MANIFEST.json",
+        "design/v6/v0.32/accessibility.css",
+        "design/v6/v0.32/accessibility.js",
+        "scripts/v6-uxf-build-candidate.mjs",
+        "scripts/v6-uxf-r43-preflight.mjs",
+        "docs/v6/REPO-REVIEW-UXF.md",
+        "Official upstream v1.66.0 package manifest: https://github.com/microsoft/playwright/blob/v1.66.0/packages/playwright-core/package.json; no declared deps; use core to avoid browser downloads. Registry/byte/OSV preflight pending; no install."
       ]
     },
     {

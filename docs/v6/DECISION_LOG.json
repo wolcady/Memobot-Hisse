@@ -538,6 +538,48 @@
           "ci_run_id": null
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0015",
+      "title": "V0.32 erişilebilirlik düzeltme önerisi ve R43 test-only onay",
+      "status": "DONE",
+      "phase_id": "V6-UXF",
+      "owner": "V6-UXF",
+      "source_task_id": "V6-UXF-006",
+      "category": "DESIGN",
+      "rationale": "Actual V0.31 browser diagnostics revealed contrast, 320px weekly overflow and drawer focus defects. Owner approved scoped correction preparation and test-only Playwright pin subject to checks.",
+      "alternatives": [
+        "Preserve V0.31 with unresolved issues",
+        "Separate V0.32 accessibility proposal plus isolated test tooling (selected)"
+      ],
+      "consequences": "Immutable V0.31, scoped prototype proposal, playwright-core@1.66.0 candidate pin for CI-only testing after package security/notice checks; no dependency in production package, no runtime/authority change, no paid services. Public identity-only npm/OSV preflight for this package; no account/runtime data. Final visual review still pending.",
+      "supersedes": null,
+      "approval_ref": "2026-12-14 — user replied 'yap' to proposal: preserve V0.31, prepare V0.32 accessibility corrections and add Playwright v1.66.0 test-only after security checks. Scope isolated CI prototype tests, no production dependency/activation; final visual review still required.",
+      "evidence": [
+        "design/v6/v0.32/MANIFEST.json",
+        "design/v6/v0.32/accessibility.css",
+        "design/v6/v0.32/accessibility.js",
+        "scripts/v6-uxf-build-candidate.mjs",
+        "scripts/v6-uxf-r43-preflight.mjs",
+        "docs/v6/REPO-REVIEW-UXF.md"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Explicit preparation and conditional test dependency approval recorded; actual install and UXF acceptance separate.",
+          "evidence": [
+            "design/v6/v0.32/MANIFEST.json",
+            "design/v6/v0.32/accessibility.css",
+            "design/v6/v0.32/accessibility.js",
+            "scripts/v6-uxf-build-candidate.mjs",
+            "scripts/v6-uxf-r43-preflight.mjs",
+            "docs/v6/REPO-REVIEW-UXF.md"
+          ],
+          "approval_ref": "2026-12-14 — user replied 'yap' to proposal: preserve V0.31, prepare V0.32 accessibility corrections and add Playwright v1.66.0 test-only after security checks. Scope isolated CI prototype tests, no production dependency/activation; final visual review still required.",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     }
   ]
 }

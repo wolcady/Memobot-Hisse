@@ -1,0 +1,2 @@
+# V0.32 — Accessibility proposal (not accepted)
+Immutable V0.31 + deterministic isolated overlay. Build preview using `node scripts/v6-uxf-build-candidate.mjs --write-preview /tmp/memobot-v0.32-preview.html` (choose a new path). Existing CI compares baseline/candidate. No backend or real order changes. Review actual rendered screenshots before final acceptance. The first targeted pass does not claim all contrast/state/chart issues resolved.

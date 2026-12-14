@@ -1,0 +1,17 @@
+{
+  "version": "0.32",
+  "status": "PROPOSED_NOT_ACCEPTED",
+  "base_version": "0.31",
+  "base_sha256": "285abe95b5dbdd3b4d8e4dac68a34fd2cbf430a8a84202105227896bb07fff76",
+  "base_bytes": 691291,
+  "source_components": [
+    "accessibility.css",
+    "accessibility.js"
+  ],
+  "builder": "scripts/v6-uxf-build-candidate.mjs",
+  "scope": "accessibility-only candidate; contrast, responsive weekly report, drawer focus and reduced motion; synthetic prototype only",
+  "user_instruction": "14.12.2026 — user 'yap' following V0.32 correction and test-only Playwright v1.66.0 proposal; not final visual acceptance",
+  "visual_review": "PENDING",
+  "runtime": "NOT_IMPLEMENTED",
+  "dependency_activation": "NONE"
+}
