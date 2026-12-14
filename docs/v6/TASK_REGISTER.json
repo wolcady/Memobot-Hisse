@@ -903,18 +903,20 @@
       "id": "V6-UXF-002",
       "phase_id": "V6-UXF",
       "title": "Tasarım tokenları",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 27,
       "evidence": [
         "docs/v6/UXF-002-DESIGN-SYSTEM.md",
         "docs/v6/UXF-002-TOKENS.json",
         "scripts/v6-uxf-tokens.py",
         "5 themes, 4040 extracted palette values, 13 component contracts, 45 static contrast samples; 6 REVIEW; browser UNKNOWN; source unchanged.",
-        "CI 49297389855/job 151680324178 FAILURE: XPH-0031 same-phase finding. Corrected target to UIX-007; UXF-006 remains mandatory for prototype browser acceptance. Retry CI pending."
+        "CI 49297389855/job 151680324178 FAILURE: XPH-0031 same-phase finding. Corrected target to UIX-007; UXF-006 remains mandatory for prototype browser acceptance. Retry CI pending.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/49297881089",
+        "Exact SHA 7c67a1ff26dbcbf152f502530146b725a8bfbe62 / CI 49297881089 / job 151682020200 SUCCESS; 5 themes, 4040 source palette values, 13 component contracts, 45 contrast samples, 4 negative controls PASS; 329 npm tests, 323 pass, 6 skip, 0 fail; isolated DPAPI 3/3; build PASS."
       ],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "acceptance": "Scoped static design-token and shared component contract accepted against immutable V0.31 source. Five palettes, 4040 values, 13 components, 45 contrast sample calculations and four negative checks verified; six sample pairings REVIEW (Slate 2, Daylight 4). UXF-006 mandatory actual browser accessibility and contrast acceptance remains open; UIX-007 integrated retest XPH-0031 HIGH OPEN. No WCAG certification, visual corrections, runtime, dependency, resource or Main/V5 change. Host UNKNOWN, GPU NO.",
+      "commit_sha": "7c67a1ff26dbcbf152f502530146b725a8bfbe62",
+      "ci_run_id": 49297881089,
       "resource_status": "NOT_APPLICABLE"
     },
     {
