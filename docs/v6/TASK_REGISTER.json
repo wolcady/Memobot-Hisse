@@ -942,17 +942,19 @@
       "id": "V6-UXF-004",
       "phase_id": "V6-UXF",
       "title": "Quant Lab prototipi",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 27,
       "evidence": [
         "docs/v6/UXF-004-QUANT-LAB.md",
         "docs/v6/UXF-004-QUANT-CONTRACT.json",
         "scripts/v6-uxf-quant.py",
-        "6 tabs, 13 factors, 7 demo experiments, 11 gates, 6 demo models, 3 comparisons, 12 negatives; scientific/runtime UNKNOWN."
+        "6 tabs, 13 factors, 7 demo experiments, 11 gates, 6 demo models, 3 comparisons, 12 negatives; scientific/runtime UNKNOWN.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/49303955179",
+        "Exact SHA b98d70e0a4bec2c26db446fe80301e5423a42cbe / CI 49303955179 / job 151703303537 SUCCESS; 6 tabs, 13 factors, 7 DEMO experiments, 11 UNKNOWN gates, 6 DEMO models, 3 comparisons and 12 negative controls PASS; 329 npm tests, 323 pass, 6 skip, 0 fail; isolated DPAPI 3/3; build PASS."
       ],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "acceptance": "Scoped static Quant Lab design contract accepted against immutable V0.31 source: six tabs, 13 factor definitions, seven DEMO experiments linked to AUTO/BT references, 11 UNKNOWN scientific gates, six DEMO models and three market-specific Champion–Challenger comparisons; 12 negative controls verified. Scientific results, actual data rights, real job/registry integration, browser and target host remain UNKNOWN; XPH-0033 HIGH OPEN UIX-005, UIX-004/007 retests and CLD/VAL/FAC/LRN/OPS evidence required. No dispatch, model activation, paid/heavy local fallback, dependency, runtime, authority or Main/V5 change; 100 experiment register unchanged.",
+      "commit_sha": "b98d70e0a4bec2c26db446fe80301e5423a42cbe",
+      "ci_run_id": 49303955179,
       "resource_status": "NOT_APPLICABLE"
     },
     {
