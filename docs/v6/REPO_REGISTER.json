@@ -407,7 +407,9 @@
         "scripts/v6-uxf-r43-preflight.mjs",
         "docs/v6/REPO-REVIEW-UXF.md",
         "Official upstream v1.66.0 package manifest: https://github.com/microsoft/playwright/blob/v1.66.0/packages/playwright-core/package.json; no declared deps; use core to avoid browser downloads. Registry/byte/OSV preflight pending; no install.",
-        "CI 49314444623 job 151740490754: exact registry tarball SHA-512 sha512-VjAtmvoI0E5oNYeas7l4sVNybr2Q0fW67YLQGdXQgYvG4YV2DivtSDRaKnVuJuRYhqE6lBs/Mbq7B0FELupSjA==, 3274058 bytes, 125 entries, Apache-2.0 package LICENSE, zero OSV advisories for package itself, no declared deps, not installed/executed. Upstream ThirdPartyNotices confirms bundled code sidecars; actual bundled identity/licenses/security need separate review. Pin enforced in subsequent preflight."
+        "CI 49314444623 job 151740490754: exact registry tarball SHA-512 sha512-VjAtmvoI0E5oNYeas7l4sVNybr2Q0fW67YLQGdXQgYvG4YV2DivtSDRaKnVuJuRYhqE6lBs/Mbq7B0FELupSjA==, 3274058 bytes, 125 entries, Apache-2.0 package LICENSE, zero OSV advisories for package itself, no declared deps, not installed/executed. Upstream ThirdPartyNotices confirms bundled code sidecars; actual bundled identity/licenses/security need separate review. Pin enforced in subsequent preflight.",
+        "docs/v6/UXF-006-R43-BUNDLED-INVENTORY.json",
+        "81 unique bundled public npm identities from two exact notices, third native notice libwebp/Emscripten version UNKNOWN; OSV batch pending. No execute/install."
       ]
     },
     {
@@ -415,11 +417,15 @@
       "title": "recharts",
       "url": "https://github.com/recharts/recharts",
       "status": "CANDIDATE",
-      "pin": null,
-      "license": null,
+      "pin": "recharts@3.11.3",
+      "license": "MIT",
       "evidence": [
         "docs/v6/REPO-REVIEW-UXF.md",
-        "docs/v6/UXF-006-BROWSER-ACCEPTANCE.md"
+        "docs/v6/UXF-006-BROWSER-ACCEPTANCE.md",
+        "docs/v6/REPO-REVIEW-R44.md",
+        "https://github.com/recharts/recharts/releases/tag/v3.11.3",
+        "https://github.com/recharts/recharts/blob/v3.11.3/package.json",
+        "Read-only seven-criterion review; candidate exact evaluation pin, not approved install. Empirical scores UNKNOWN; isolated UIX-005 benchmark proposal."
       ]
     },
     {

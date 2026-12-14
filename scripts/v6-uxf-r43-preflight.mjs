@@ -48,7 +48,7 @@ try {
     if(/\.LICENSE(?:\.txt)?$/i.test(path)){
       const contentText=content.toString('utf8');
       bundledLicenseFiles.push({path,sha256:createHash('sha256').update(content).digest('hex'),bytes:content.length});
-      console.log('R43 BUNDLED NOTICE '+JSON.stringify({path,text:contentText}));
+      console.log('R43 BUNDLED NOTICE VERIFIED '+JSON.stringify({path,bytes:content.length}));
     }
     pos+=512+Math.ceil(size/512)*512;
   }
@@ -56,6 +56,14 @@ try {
   for(const key of ['dependencies','optionalDependencies','peerDependencies','bundledDependencies','bundleDependencies'])need(!Object.keys(pkg[key]??{}).length,'archive unexpected dependency '+key);
   for(const key of ['preinstall','install','postinstall'])need(!pkg.scripts?.[key],'archive lifecycle '+key);
   need(license?.includes('Apache License')&&license.includes('Version 2.0'),'archive license text');
+  const inventory=JSON.parse(readFileSync(resolve(root,'docs/v6/UXF-006-R43-BUNDLED-INVENTORY.json'),'utf8'));
+  need(inventory.integrity===dist.integrity,'bundled inventory pin mismatch');
+  need(JSON.stringify(inventory.sidecars)===JSON.stringify(bundledLicenseFiles),'bundled sidecar mismatch');
+  const queries=inventory.identities.map(x=>({package:{ecosystem:'npm',name:x.name},version:x.version}));
+  const batch=await (await fetchExact('https://api.osv.dev/v1/querybatch',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({queries})})).json();
+  need(Array.isArray(batch.results)&&batch.results.length===queries.length,'OSV batch coverage mismatch');
+  const hits=batch.results.flatMap((x,i)=>(x.vulns??[]).map(v=>({name:queries[i].package.name,version:queries[i].version,id:v.id})));
+  console.log('R43 BUNDLED OSV '+JSON.stringify({count:queries.length,results:batch.results.length,hits,nativeComponents:inventory.native_components,status:hits.length?'REVIEW_ADVISORIES':'NPM_ONLY_PASS_NATIVE_UNKNOWN',installed:false,executed:false}));
   console.log('R43 SECURITY PREFLIGHT '+JSON.stringify({...identity,status:'PASS_METADATA_BYTES_OSV',integrity:dist.integrity,tarball:dist.tarball,bytes:tarball.length,files,license:pkg.license,noticesPresent:!!notices,bundledLicenseFiles,osvAdvisories:0,dependencies:0,executed:false,installed:false}));
 }catch(error){
   // Do not confuse a diagnostic CI with package approval; fail closed before any install.

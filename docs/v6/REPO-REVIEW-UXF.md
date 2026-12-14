@@ -10,3 +10,6 @@ Selected playwright-core@1.66.0 instead of full runner or browser downloads: off
 
 ## R43 exact artifact and bundled code review
 CI 49314444623 / job 151740490754 confirmed package SHA-512 sha512-VjAtmvoI0E5oNYeas7l4sVNybr2Q0fW67YLQGdXQgYvG4YV2DivtSDRaKnVuJuRYhqE6lBs/Mbq7B0FELupSjA==, size 3274058, 125 entries, Apache-2.0 package LICENSE, zero top-level OSV results, zero declared external dependencies. Not a full dependency clearance: upstream https://github.com/microsoft/playwright/blob/v1.66.0/packages/playwright-core/ThirdPartyNotices.txt confirms bundled third-party npm code in lib with sidecar license files. Pin exact integrity and extract sidecar content/hash from verified archive next CI. Review component identity/version, licenses and advisories before isolated execution. No new package execution or distribution in this commit.
+
+## Detailed R44 review and R43 bundled inventory — 14.12.2026
+See REPO-REVIEW-R44.md for all seven weighted criteria, official source/tag v3.11.3 and comparative benchmark proposal. R44 CANDIDATE, no installation or score. CI 49315443706 verified three R43 sidecar hashes; 81 unique npm identities inventoried, batch OSV next; native exact versions UNKNOWN. No final security clearance, package execution or activation.
