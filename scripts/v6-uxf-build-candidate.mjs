@@ -14,6 +14,10 @@ export function buildCandidate(original){
   const replace=(a,b)=>{if(h.split(a).length!==2)throw Error('unexpected source anchor '+a);h=h.replace(a,b)};
   replace('<title>MemoBot Design Studio — V0.31</title>','<title>MemoBot Design Studio — V0.32</title>');
   replace('V0.31 · DEMO işlemler · Canlı bağlantı yok','V0.32 · DEMO · erişilebilirlik önerisi');
+  const chart=readFileSync(join(root,'design/v6/v0.32/chart-accessibility.js'),'utf8');
+  if(/<\/script/i.test(chart))throw Error('unsafe chart script');
+  replace('function bindChart(t){',chart+'\nfunction bindChart(t){');
+  replace('ohlc(a.at(-1));svg.addEventListener(\'pointermove\'', 'ohlc(a.at(-1));uxf032ChartAccessibility(svg,a,ohlc,snapY);svg.addEventListener(\'pointermove\'');
   replace('</style></head>','</style><style id="uxf032-a11y">'+css+'</style></head>');
   replace('</body></html>','<script id="uxf032-drawer">'+js+'</script></body></html>');
   return Buffer.from(h,'utf8');

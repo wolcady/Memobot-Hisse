@@ -265,6 +265,23 @@ try {
   if(empty&&await evaluate("Boolean(document.querySelector('#quantScreen .ql-empty')?.getClientRects().length)"))coverage.add('empty');
   await evaluate("document.querySelector('button[data-page=\"Ana Sayfa\"]').click();document.querySelector('[data-action=\"refresh\"]').click()");
   if(await evaluate("!document.querySelector('#toast').hidden"))coverage.add('toast');
+  if(candidateMode){
+    await evaluate("document.querySelector('button[data-page=\"Trade Journal\"]').click()");
+    const found=await evaluate("(()=>{const rows=[...document.querySelectorAll('#journalScreen [data-jtrade]')].map(x=>x.dataset.jtrade);for(const id of rows){const row=[...document.querySelectorAll('#journalScreen [data-jtrade]')].find(x=>x.dataset.jtrade===id);if(!row)continue;row.click();document.querySelector('#journalScreen .jd-tabs [data-jtab=\"chart\"]')?.click();if(document.querySelector('#priceChartSvg'))return true;document.querySelector('#journalScreen [data-jclose]')?.click()}return false})()");
+    if(found){
+      await evaluate("document.querySelector('#priceChartSvg').focus()");
+      await press('Home','Home',36);
+      const first=await evaluate("document.querySelector('.ux32-chart-cursor')?.textContent.includes('Mum 1 / 40')===true");
+      await press('ArrowRight','ArrowRight',39);
+      const second=await evaluate("document.querySelector('.ux32-chart-cursor')?.textContent.includes('Mum 2 / 40')===true");
+      await press('End','End',35);
+      const last=await evaluate("document.querySelector('.ux32-chart-cursor')?.textContent.includes('Mum 40 / 40')===true");
+      await press('Escape','Escape',27);
+      const reset=await evaluate("document.querySelector('#crosshair')?.getAttribute('visibility')==='hidden'");
+      const table=await evaluate("document.querySelectorAll('.ux32-chart-data tbody tr').length===40&&document.querySelector('.ux32-chart-data table')?.getAttribute('aria-label').includes('gerçek fiyat değil')");
+      status('synthetic_chart_keyboard_table',first&&second&&last&&reset&&table,{first,second,last,reset,table});
+    }else status('synthetic_chart_keyboard_table',false,{reason:'synthetic chart not found'});
+  }
   for(const id of selectors.map(x=>x[0]))if(!coverage.has(id))finding('component_not_observed',id);
   // Live loading/stale/error data sources not implemented in V0.31: don't claim integration.
   finding('actual_loading_stale_error','NOT_PROVEN: prototype offline/demo only; real integration UIX-007');

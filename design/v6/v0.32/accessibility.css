@@ -71,3 +71,11 @@
 .preview[data-st-theme="light"] :is(.nw-rel,.ql-link){color:#21596b}
 .preview[data-st-theme="light"] :is(#manualBTScreen .sub,#newsScreen .sub,#addTradeScreen .sub){color:#4b5258}
 .preview[data-st-theme="light"] .cal-cell:not(.has:has(b.gain,b.loss)) b.gain{color:#175b40!important}
+
+/* Pass 4: original .jt-manual declares !important; match its cascade. */
+.preview[data-st-theme="light"] .jt-manual{color:#704708!important}
+.preview .ux32-chart-cursor{font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.preview .ux32-chart-data{max-width:100%;overflow:auto;font-size:11px;margin-top:8px}
+.preview .ux32-chart-data summary{cursor:pointer}
+.preview .ux32-chart-data table{border-collapse:collapse;width:100%;margin-top:6px}
+.preview .ux32-chart-data th,.preview .ux32-chart-data td{padding:5px;border:1px solid currentColor;text-align:right;white-space:nowrap}

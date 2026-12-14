@@ -13,3 +13,6 @@ CI 49314444623 / job 151740490754 confirmed package SHA-512 sha512-VjAtmvoI0E5oN
 
 ## Detailed R44 review and R43 bundled inventory — 14.12.2026
 See REPO-REVIEW-R44.md for all seven weighted criteria, official source/tag v3.11.3 and comparative benchmark proposal. R44 CANDIDATE, no installation or score. CI 49315443706 verified three R43 sidecar hashes; 81 unique npm identities inventoried, batch OSV next; native exact versions UNKNOWN. No final security clearance, package execution or activation.
+
+## R43 native provenance and npm result
+CI 49318598145 / job 151755292717: 81 unique bundled npm identities, 81 results, zero OSV hits. Official v1.66.0 utils/libwebp-wasm/build.sh pins libwebp 3757b8afeb54e305eaef18502812a9a88b7ed662; README identifies post-1.6.0 commit and tested emcc 6.0.2, but build installs latest unless toolchain present. Tagged wasm git blob 123677272bfbc4370d80c10e88770d894e346ee8. Verify exact npm blob and OSV commit; static compiler-string inspection only. Emscripten exact artifact version UNKNOWN, complete bundled license/security acceptance not yet asserted. No package execution or installation.

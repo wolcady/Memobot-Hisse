@@ -675,14 +675,30 @@
   "native_components": [
     {
       "name": "libwebp",
-      "version": "UNKNOWN",
+      "version": "upstream build source pin 3757b8afeb54e305eaef18502812a9a88b7ed662 (post-1.6.0); published binary link pending",
+      "commit": "3757b8afeb54e305eaef18502812a9a88b7ed662",
       "license": "BSD-3-Clause + patent grant"
     },
     {
       "name": "Emscripten",
-      "version": "UNKNOWN",
+      "version": "UNKNOWN exact build; upstream tested emcc 6.0.2, build script uses latest",
       "license": "MIT OR NCSA"
     }
   ],
-  "status": "BUNDLED_OSV_PENDING_NATIVE_VERSION_UNKNOWN"
+  "status": "NPM_OSV_PASS_NATIVE_PROVENANCE_PENDING",
+  "npm_osv_evidence": {
+    "run_id": 49318598145,
+    "count": 81,
+    "results": 81,
+    "hits": []
+  },
+  "native_source": {
+    "tag": "v1.66.0",
+    "build": "https://github.com/microsoft/playwright/blob/v1.66.0/utils/libwebp-wasm/build.sh",
+    "readme": "https://github.com/microsoft/playwright/blob/v1.66.0/utils/libwebp-wasm/README.md",
+    "wasm_git_blob": "123677272bfbc4370d80c10e88770d894e346ee8",
+    "introduced_commit": "f3114b3e9f1aea9f0c123551ebf67ded08dddca2",
+    "emscripten_tested_tag": "6.0.2",
+    "emscripten_tested_commit": "7a2d97d627ff4945eae28847ce0387ac52b92c09"
+  }
 }

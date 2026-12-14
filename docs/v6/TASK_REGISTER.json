@@ -1013,7 +1013,12 @@
         "docs/v6/UXF-006-V032-PASS2-RESULTS.json",
         "docs/v6/UXF-006-R43-BUNDLED-INVENTORY.json",
         "docs/v6/REPO-REVIEW-R44.md",
-        "Pass 2 1040 render, 80 hashes, 45 tokens, 13 components; 1440px 216->72 contrast samples, pass 3 scoped remaining colors; R43 bundled exact npm identities OSV preflight, native components versions unknown; R44 seven criteria source review, no scores or install."
+        "Pass 2 1040 render, 80 hashes, 45 tokens, 13 components; 1440px 216->72 contrast samples, pass 3 scoped remaining colors; R43 bundled exact npm identities OSV preflight, native components versions unknown; R44 seven criteria source review, no scores or install.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/49318598145",
+        "docs/v6/UXF-006-V032-PASS3-RESULTS.json",
+        "design/v6/v0.32/chart-accessibility.js",
+        "docs/v6/UXF-006-R43-BUNDLED-INVENTORY.json",
+        "Pass3 1040 renders, 80 hashes, 45 tokens and 5 states PASS; 1440px residual Daylight 2 (same jt-manual !important), others zero. Pass4 CSS and synthetic chart keyboard/table; exact libwebp source pin and tagged wasm blob provenance checks, Emscripten exact build UNKNOWN, npm 81/81 OSV zero hits, no install."
       ],
       "acceptance": null,
       "commit_sha": null,

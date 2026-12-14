@@ -30,6 +30,7 @@ try {
   need('sha512-'+createHash('sha512').update(tarball).digest('base64')===dist.integrity,'tarball SHA-512 mismatch');
   const tar=gunzipSync(tarball,{maxOutputLength:128*1024*1024});
   let pkg,license,notices,files=0;
+  let wasmEvidence=null;
   const bundledLicenseFiles=[];
   const seen=new Set();
   for(let pos=0;pos+512<=tar.length;){
@@ -42,6 +43,12 @@ try {
     need(['','0','5'].includes(type),'unexpected archive entry type '+type);
     need(!seen.has(path),'duplicate archive path');seen.add(path);files++;
     const content=tar.subarray(pos+512,pos+512+size);
+    if(path==='package/lib/webp_codec.wasm'){
+      const gitBlob=createHash('sha1').update(Buffer.from('blob '+content.length+'\0')).update(content).digest('hex');
+      // Inspect only static bytes, never instantiate or execute the wasm.
+      const printable=content.toString('latin1').match(/[\x20-\x7e]{8,}/g)??[];
+      wasmEvidence={gitBlob,bytes:content.length,compilerStrings:printable.filter(x=>/emscripten|clang|LLVM/i.test(x)).map(x=>x.slice(0,250)).slice(0,20)};
+    }
     if(path==='package/package.json')pkg=JSON.parse(content.toString('utf8'));
     if(path==='package/LICENSE')license=content.toString('utf8');
     if(/\/(?:NOTICE|ThirdPartyNotices(?:\.txt)?)$/i.test(path))notices=true;
@@ -59,6 +66,10 @@ try {
   const inventory=JSON.parse(readFileSync(resolve(root,'docs/v6/UXF-006-R43-BUNDLED-INVENTORY.json'),'utf8'));
   need(inventory.integrity===dist.integrity,'bundled inventory pin mismatch');
   need(JSON.stringify(inventory.sidecars)===JSON.stringify(bundledLicenseFiles),'bundled sidecar mismatch');
+  need(wasmEvidence?.gitBlob===inventory.native_source.wasm_git_blob,'published wasm differs from upstream source blob');
+  const nativeQuery={commit:inventory.native_components[0].commit};
+  const nativeAdvisories=await (await fetchExact('https://api.osv.dev/v1/query',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(nativeQuery)})).json();
+  console.log('R43 NATIVE PROVENANCE '+JSON.stringify({wasmEvidence,sourceCommit:nativeQuery.commit,libwebpCommitAdvisories:(nativeAdvisories.vulns??[]).map(v=>v.id),emscriptenExactVersion:'UNKNOWN unless compiler evidence proves it',installed:false,executed:false}));
   const queries=inventory.identities.map(x=>({package:{ecosystem:'npm',name:x.name},version:x.version}));
   const batch=await (await fetchExact('https://api.osv.dev/v1/querybatch',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({queries})})).json();
   need(Array.isArray(batch.results)&&batch.results.length===queries.length,'OSV batch coverage mismatch');
