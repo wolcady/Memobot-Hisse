@@ -396,7 +396,9 @@
       "status": "CANDIDATE",
       "pin": null,
       "license": null,
-      "evidence": []
+      "evidence": [
+        "docs/v6/REPO-REVIEW-UXF.md"
+      ]
     },
     {
       "id": "V6-R44",
@@ -405,7 +407,9 @@
       "status": "CANDIDATE",
       "pin": null,
       "license": null,
-      "evidence": []
+      "evidence": [
+        "docs/v6/REPO-REVIEW-UXF.md"
+      ]
     },
     {
       "id": "V6-R45",
@@ -414,7 +418,9 @@
       "status": "CANDIDATE",
       "pin": null,
       "license": null,
-      "evidence": []
+      "evidence": [
+        "docs/v6/REPO-REVIEW-UXF.md"
+      ]
     },
     {
       "id": "V6-R46",

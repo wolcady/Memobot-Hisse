@@ -122,6 +122,7 @@ subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-ci-gate.py
 
 # AUD-003: static V5 UI/API/report contract loss check in same CI.
 subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-ui-baseline.py')], check=True)
+subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-uxf-navigation.py')], check=True)
 
 # SEC-003: existing local schema reference policy; no external retrieval.
 offline_schema_self_test()

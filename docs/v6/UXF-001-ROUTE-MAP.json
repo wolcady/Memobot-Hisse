@@ -1,0 +1,912 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "V6-UXF-001",
+  "source_sha": "3e5ecf72ab813d1aeb41234c23742adb1f47f34b",
+  "v5_baseline_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
+  "design_ref": "design/v6/v0.31/prototype.html",
+  "status": "DESIGN_MAPPING_ONLY",
+  "routes": [
+    {
+      "route": "/",
+      "element": "Overview",
+      "design_view": "dashboardScreen",
+      "implementation_task": "V6-UIX-001",
+      "features": "BIST/US/OPT overview, radar, comparison, bulletin, chart, exact SHA watchdog",
+      "legacy_url": "PRESERVE",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "route": "/gunluk-analiz",
+      "element": "DailyAnalysis",
+      "design_view": "reportsScreen",
+      "implementation_task": "V6-UIX-006",
+      "features": "date/symbol, heatmap, breadth, daily charts, closing file and Gmail status",
+      "legacy_url": "PRESERVE",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "route": "/istatistiksel-modeller",
+      "element": "ModelLibrary",
+      "design_view": "statLibScreen",
+      "implementation_task": "V6-UIX-005",
+      "features": "symbol and model library; model observation",
+      "legacy_url": "PRESERVE",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "route": "/portfoy",
+      "element": "Portfolio",
+      "design_view": "journalScreen",
+      "implementation_task": "V6-UIX-006",
+      "features": "manual ledger accounting, edits, risk; not model portfolio",
+      "legacy_url": "PRESERVE",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "route": "/model-portfoy",
+      "element": "ModelPortfolio",
+      "design_view": "modelScreen",
+      "implementation_task": "V6-UIX-002",
+      "features": "BIST virtual weekly portfolio, revision and performance",
+      "legacy_url": "PRESERVE",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "route": "/abd-model-portfoy",
+      "element": "UsModelPortfolio",
+      "design_view": "modelScreen",
+      "implementation_task": "V6-UIX-002",
+      "features": "US USD virtual ledger isolated; no orders",
+      "legacy_url": "PRESERVE",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "route": "/fiyatlar",
+      "element": "MarketPrices",
+      "design_view": "dashboardScreen",
+      "implementation_task": "V6-UIX-002",
+      "features": "BIST prices, history, timeframe, EOD and company data",
+      "legacy_url": "PRESERVE",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "route": "/abd-piyasasi",
+      "element": "UsMarket",
+      "design_view": "dashboardScreen",
+      "implementation_task": "V6-UIX-002",
+      "features": "US exchange/universe, feed, symbol query, SEC filings, research and price",
+      "legacy_url": "PRESERVE",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "route": "/abd-opsiyon",
+      "element": "UsOptions",
+      "design_view": "dashboardScreen",
+      "implementation_task": "V6-UIX-003",
+      "features": "OPT chain, strike/expiry, Greeks, IV, quote, risk, virtual follow and settings; not just dashboard",
+      "legacy_url": "PRESERVE",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "route": "/abd-temel-filtre",
+      "element": "UsFundamentalFilters",
+      "design_view": "fundamentalScreen",
+      "implementation_task": "V6-UIX-002",
+      "features": "US SIC policy, thresholds, save/reset/disable",
+      "legacy_url": "PRESERVE",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "route": "/abd-teknik-tarama",
+      "element": "UsTechnicalScan",
+      "design_view": "fundamentalScreen",
+      "implementation_task": "V6-UIX-002",
+      "features": "US feed/universe/strategy scan, history and disclosure",
+      "legacy_url": "PRESERVE",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "route": "/abd-paper-risk",
+      "element": "UsPaperRisk",
+      "design_view": "riskScreen",
+      "implementation_task": "V6-UIX-006",
+      "features": "US limits, preflight, paper mode and reconcile; server authority",
+      "legacy_url": "PRESERVE",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "route": "/abd-bildirimler",
+      "element": "UsNotifications",
+      "design_view": "notifyScreen",
+      "implementation_task": "V6-UIX-006",
+      "features": "US paper/signals/options opt-in and history",
+      "legacy_url": "PRESERVE",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "route": "/firsatlar",
+      "element": "Navigate",
+      "redirect": "/",
+      "design_view": "dashboardScreen",
+      "implementation_task": "V6-UIX-001",
+      "features": "preserve replace redirect to /",
+      "legacy_url": "PRESERVE",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "route": "/kapanis-listeleri",
+      "element": "Opportunities",
+      "design_view": "reportsScreen",
+      "implementation_task": "V6-UIX-006",
+      "features": "saved daily/weekly candidate lists, period",
+      "legacy_url": "PRESERVE",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "route": "/tarama",
+      "element": "Scanner",
+      "design_view": "dashboardScreen",
+      "implementation_task": "V6-UIX-002",
+      "features": "Scanner automatic screening; not identical to overview",
+      "legacy_url": "PRESERVE",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "route": "/izleme-listem",
+      "element": "Watchlist",
+      "design_view": "personalWatchScreen",
+      "implementation_task": "V6-UIX-006",
+      "features": "watchlist creation/membership and day/week persistence",
+      "legacy_url": "PRESERVE",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "route": "/ajanlar",
+      "element": "Agents",
+      "design_view": "controlScreen",
+      "implementation_task": "V6-UIX-006",
+      "features": "BIST data agent, technical/monitor, news and source status",
+      "legacy_url": "PRESERVE",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "route": "/temel-stratejiler",
+      "element": "FundamentalStrategies",
+      "design_view": "fundamentalScreen",
+      "implementation_task": "V6-UIX-002",
+      "features": "BIST score, filters, symbol and thresholds",
+      "legacy_url": "PRESERVE",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "route": "/teknik-stratejiler",
+      "element": "TechnicalStrategies",
+      "design_view": "fundamentalScreen",
+      "implementation_task": "V6-UIX-002",
+      "features": "BIST symbol/period/params/enable, S01/S02 V1/V2, SuperTrend",
+      "legacy_url": "PRESERVE",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "route": "/backtest",
+      "element": "Backtest",
+      "design_view": "backtestScreen",
+      "implementation_task": "V6-UIX-005",
+      "features": "replay prepare/run, horizon, metrics and IntradayPilot",
+      "legacy_url": "PRESERVE",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "route": "/strateji-tekrar",
+      "element": "StrategyReplay",
+      "design_view": "manualBTScreen",
+      "implementation_task": "V6-UIX-005",
+      "features": "BIST/US replay, freeze, forward evidence/models",
+      "legacy_url": "PRESERVE",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "route": "/bildirimler",
+      "element": "Notifications",
+      "design_view": "notifyScreen",
+      "implementation_task": "V6-UIX-006",
+      "features": "BIST session/entry/exit/close/report, news",
+      "legacy_url": "PRESERVE",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "route": "/performans",
+      "element": "Performance",
+      "design_view": "weeklyScreen",
+      "implementation_task": "V6-UIX-006",
+      "features": "performance ledger, sample/strategy/date and return",
+      "legacy_url": "PRESERVE",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "route": "/gelismis-tarama",
+      "element": "Research",
+      "mode": "scan",
+      "design_view": "dashboardScreen",
+      "implementation_task": "V6-UIX-002",
+      "features": "research scan ranking, experimental scores, columns, chart",
+      "legacy_url": "PRESERVE",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "route": "/takip",
+      "element": "Research",
+      "mode": "track",
+      "design_view": "journalScreen",
+      "implementation_task": "V6-UIX-002",
+      "features": "research virtual tracking settings/cancel/chart",
+      "legacy_url": "PRESERVE",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "route": "/tahmin-arsivi",
+      "element": "Research",
+      "mode": "archive",
+      "design_view": "journalScreen",
+      "implementation_task": "V6-UIX-006",
+      "features": "research archive, final image and export",
+      "legacy_url": "PRESERVE",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "route": "/oneri-hafizasi",
+      "element": "RecommendationMemory",
+      "design_view": "journalScreen",
+      "implementation_task": "V6-UIX-006",
+      "features": "recommendation memory/filter/detail/ComparisonV2",
+      "legacy_url": "PRESERVE",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "route": "/tahmin-performansi",
+      "element": "Research",
+      "mode": "stats",
+      "design_view": "weeklyScreen",
+      "implementation_task": "V6-UIX-006",
+      "features": "research prediction and strategy statistics",
+      "legacy_url": "PRESERVE",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "route": "/ayarlar",
+      "element": "Settings",
+      "design_view": "settingsScreen",
+      "implementation_task": "V6-UIX-006",
+      "features": "all connection save/delete/test, masking, error and local DPAPI",
+      "legacy_url": "PRESERVE",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "route": "/hisse/:symbol",
+      "element": "StockDetail",
+      "design_view": "dashboardScreen",
+      "implementation_task": "V6-UIX-002",
+      "features": "BIST deep link symbol, candle, watchlist, news, financials, decision; cache-first",
+      "legacy_url": "PRESERVE",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "route": "*",
+      "element": "section",
+      "design_view": null,
+      "implementation_task": "V6-UIX-007",
+      "features": "preserve explicit 404 and back to /",
+      "legacy_url": "PRESERVE",
+      "parity": "PENDING_UIX"
+    }
+  ],
+  "nav": [
+    {
+      "route": "/",
+      "label": "Otomatik Tarama",
+      "design_view": "dashboardScreen",
+      "legacy_url": "PRESERVE"
+    },
+    {
+      "route": "/gunluk-analiz",
+      "label": "Günlük Analiz",
+      "design_view": "reportsScreen",
+      "legacy_url": "PRESERVE"
+    },
+    {
+      "route": "/fiyatlar",
+      "label": "Piyasa Fiyatları",
+      "design_view": "dashboardScreen",
+      "legacy_url": "PRESERVE"
+    },
+    {
+      "route": "/abd-piyasasi",
+      "label": "ABD Piyasası",
+      "design_view": "dashboardScreen",
+      "legacy_url": "PRESERVE"
+    },
+    {
+      "route": "/abd-opsiyon",
+      "label": "ABD Opsiyonları",
+      "design_view": "dashboardScreen",
+      "legacy_url": "PRESERVE"
+    },
+    {
+      "route": "/izleme-listem",
+      "label": "İzleme Listem",
+      "design_view": "personalWatchScreen",
+      "legacy_url": "PRESERVE"
+    },
+    {
+      "route": "/portfoy",
+      "label": "Portföy",
+      "design_view": "journalScreen",
+      "legacy_url": "PRESERVE"
+    },
+    {
+      "route": "/model-portfoy",
+      "label": "BIST Model Portföy",
+      "design_view": "modelScreen",
+      "legacy_url": "PRESERVE"
+    },
+    {
+      "route": "/abd-model-portfoy",
+      "label": "ABD Model Portföy",
+      "design_view": "modelScreen",
+      "legacy_url": "PRESERVE"
+    },
+    {
+      "route": "/gelismis-tarama",
+      "label": "Gelişmiş Hisse Tarama",
+      "design_view": "dashboardScreen",
+      "legacy_url": "PRESERVE"
+    },
+    {
+      "route": "/takip",
+      "label": "Seçilmiş Hisse Takibi",
+      "design_view": "journalScreen",
+      "legacy_url": "PRESERVE"
+    },
+    {
+      "route": "/tahmin-arsivi",
+      "label": "Hisse Tahmin Arşivi",
+      "design_view": "journalScreen",
+      "legacy_url": "PRESERVE"
+    },
+    {
+      "route": "/oneri-hafizasi",
+      "label": "Öneri Hafızası",
+      "design_view": "journalScreen",
+      "legacy_url": "PRESERVE"
+    },
+    {
+      "route": "/tahmin-performansi",
+      "label": "Tahmin ve Strateji Performansı",
+      "design_view": "weeklyScreen",
+      "legacy_url": "PRESERVE"
+    },
+    {
+      "route": "/temel-stratejiler",
+      "label": "Temel Stratejiler",
+      "design_view": "fundamentalScreen",
+      "legacy_url": "PRESERVE"
+    },
+    {
+      "route": "/teknik-stratejiler",
+      "label": "Teknik Stratejiler",
+      "design_view": "fundamentalScreen",
+      "legacy_url": "PRESERVE"
+    },
+    {
+      "route": "/backtest",
+      "label": "Tarihsel Doğrulama",
+      "design_view": "backtestScreen",
+      "legacy_url": "PRESERVE"
+    },
+    {
+      "route": "/performans",
+      "label": "Başarı Oranı",
+      "design_view": "weeklyScreen",
+      "legacy_url": "PRESERVE"
+    },
+    {
+      "route": "/istatistiksel-modeller",
+      "label": "İstatistiksel Modeller",
+      "design_view": "statLibScreen",
+      "legacy_url": "PRESERVE"
+    },
+    {
+      "route": "/ajanlar",
+      "label": "Ajanlar",
+      "design_view": "controlScreen",
+      "legacy_url": "PRESERVE"
+    },
+    {
+      "route": "/bildirimler",
+      "label": "Raporlar",
+      "design_view": "notifyScreen",
+      "legacy_url": "PRESERVE"
+    },
+    {
+      "route": "/ayarlar",
+      "label": "Ayarlar",
+      "design_view": "settingsScreen",
+      "legacy_url": "PRESERVE"
+    }
+  ],
+  "api": [
+    {
+      "path": "/api/bist/data-agent",
+      "contract": "shared/bist.ts",
+      "handler": "server/bist/runtime.ts",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "scope": "status",
+      "anchor": "/api/bist/data-agent",
+      "design_view": "controlScreen",
+      "contract_status": "PRESERVE",
+      "authorization": "SERVER_UNCHANGED",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "path": "/api/bist/borsapy",
+      "contract": "shared/borsapy.ts",
+      "handler": "server/bist/borsapy.ts",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "scope": "catalog/company/history",
+      "anchor": "/api/bist/borsapy",
+      "design_view": "dashboardScreen",
+      "contract_status": "PRESERVE",
+      "authorization": "SERVER_UNCHANGED",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "path": "/api/bist/bulletins",
+      "contract": "shared/bulletins.ts",
+      "handler": "server/bulletins/runtime.ts",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "scope": "broker mail feed; local/authorized Tailscale",
+      "anchor": "/api/bist/bulletins",
+      "design_view": "dashboardScreen",
+      "contract_status": "PRESERVE",
+      "authorization": "SERVER_UNCHANGED",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "path": "/api/bist/closing-report",
+      "contract": "shared/closing-report.ts",
+      "handler": "server/report/runtime.ts",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "scope": "date, format=json|md; status/download",
+      "anchor": "/api/bist/closing-report",
+      "design_view": "reportsScreen",
+      "contract_status": "PRESERVE",
+      "authorization": "SERVER_UNCHANGED",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "path": "/api/settings/connections",
+      "contract": "shared/connections.ts",
+      "handler": "server/connections/runtime.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "scope": "local settings/test; secrets masked",
+      "anchor": "/api/settings/connections",
+      "design_view": "settingsScreen",
+      "contract_status": "PRESERVE",
+      "authorization": "SERVER_UNCHANGED",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "path": "/api/bist/daily-analysis",
+      "contract": "shared/daily-analysis.ts",
+      "handler": "server/analysis/runtime.ts",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "scope": "date, symbol",
+      "anchor": "/api/bist/daily-analysis",
+      "design_view": "reportsScreen",
+      "contract_status": "PRESERVE",
+      "authorization": "SERVER_UNCHANGED",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "path": "/api/bist/decisions",
+      "contract": "shared/decision.ts",
+      "handler": "server/decision/runtime.ts",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "scope": "run/history; separate local write guard",
+      "anchor": "/api/bist/decisions",
+      "design_view": "dashboardScreen",
+      "contract_status": "PRESERVE",
+      "authorization": "SERVER_UNCHANGED",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "path": "/api/bist/eod-market",
+      "contract": "shared/eod-prices.ts",
+      "handler": "server/bist/burkut-eod.ts",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "scope": "Bürküt EOD",
+      "anchor": "/api/bist/eod-market",
+      "design_view": "dashboardScreen",
+      "contract_status": "PRESERVE",
+      "authorization": "SERVER_UNCHANGED",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "path": "/api/bist/fundamental-strategies",
+      "contract": "shared/fundamental-strategies.ts",
+      "handler": "server/monitor/fundamental.ts",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "scope": "symbol",
+      "anchor": "/api/bist/fundamental-strategies",
+      "design_view": "fundamentalScreen",
+      "contract_status": "PRESERVE",
+      "authorization": "SERVER_UNCHANGED",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "path": "/api/bist/fundamentals",
+      "contract": "shared/fundamental.ts",
+      "handler": "server/fundamental/runtime.ts",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "scope": "symbol/run, evaluate",
+      "anchor": "/api/bist/fundamentals",
+      "design_view": "fundamentalScreen",
+      "contract_status": "PRESERVE",
+      "authorization": "SERVER_UNCHANGED",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "path": "/api/bist/intraday-pilot",
+      "contract": "shared/intraday-pilot.ts",
+      "handler": "server/backtest/intraday-pilot.ts",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "scope": "pilot evidence",
+      "anchor": "/api/bist/intraday-pilot",
+      "design_view": "backtestScreen",
+      "contract_status": "PRESERVE",
+      "authorization": "SERVER_UNCHANGED",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "path": "/api/bist/market-candles",
+      "contract": "shared/market-candles.ts",
+      "handler": "server/bist/market-candles.ts",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "scope": "scope",
+      "anchor": "/api/bist/market-candles",
+      "design_view": "dashboardScreen",
+      "contract_status": "PRESERVE",
+      "authorization": "SERVER_UNCHANGED",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "path": "/api/bist/model-portfolio",
+      "contract": "shared/model-portfolio.ts",
+      "handler": "server/model-portfolio/runtime.ts",
+      "methods": [
+        "GET"
+      ],
+      "scope": "virtual portfolio",
+      "anchor": "/api/bist/model-portfolio",
+      "design_view": "modelScreen",
+      "contract_status": "PRESERVE",
+      "authorization": "SERVER_UNCHANGED",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "path": "/api/bist/models",
+      "contract": "shared/models.ts",
+      "handler": "server/statistics/runtime.ts",
+      "methods": [
+        "GET"
+      ],
+      "scope": "symbol/model library",
+      "anchor": "/api/bist/models",
+      "design_view": "statLibScreen",
+      "contract_status": "PRESERVE",
+      "authorization": "SERVER_UNCHANGED",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "path": "/api/bist/monitor",
+      "contract": "shared/monitor.ts",
+      "handler": "server/monitor/runtime.ts",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "scope": "workspace monitor feed",
+      "anchor": "/api/bist/monitor",
+      "design_view": "dashboardScreen",
+      "contract_status": "PRESERVE",
+      "authorization": "SERVER_UNCHANGED",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "path": "/api/bist/news",
+      "contract": "shared/news.ts",
+      "handler": "server/news/runtime.ts",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "scope": "universe,symbol,watchlist",
+      "anchor": "/api/bist/news",
+      "design_view": "newsScreen",
+      "contract_status": "PRESERVE",
+      "authorization": "SERVER_UNCHANGED",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "path": "/api/bist/opportunities",
+      "contract": "shared/opportunities.ts",
+      "handler": "server/bist/opportunities.ts",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "scope": "latest / refresh",
+      "anchor": "/api/bist/opportunities",
+      "design_view": "reportsScreen",
+      "contract_status": "PRESERVE",
+      "authorization": "SERVER_UNCHANGED",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "path": "/api/bist/portfolio",
+      "contract": "shared/portfolio.ts",
+      "handler": "server/portfolio/runtime.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "scope": "manual ledger; portfolioWriteRequest",
+      "anchor": "/api/bist/portfolio",
+      "design_view": "journalScreen",
+      "contract_status": "PRESERVE",
+      "authorization": "SERVER_UNCHANGED",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "path": "/api/bist/research",
+      "contract": "shared/research.ts",
+      "handler": "server/research/http.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "scope": "memory, archive, symbol, image/final; save/cancel/xlsx/check/text/picture",
+      "anchor": "/api/bist/research",
+      "design_view": "journalScreen",
+      "contract_status": "PRESERVE",
+      "authorization": "SERVER_UNCHANGED",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "path": "/api/backtest/strategy-replay",
+      "contract": "shared/strategy-replay.ts",
+      "handler": "server/backtest/strategy-replay-runtime.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "scope": "local only; models, replay, freeze",
+      "anchor": "/api/backtest/strategy-replay",
+      "design_view": "manualBTScreen",
+      "contract_status": "PRESERVE",
+      "authorization": "SERVER_UNCHANGED",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "path": "/api/bist/strategies",
+      "contract": "shared/strategy.ts",
+      "handler": "server/strategy/runtime.ts",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "scope": "universe,watchlist,symbol,run,preview; evaluation",
+      "anchor": "/api/bist/strategies",
+      "design_view": "fundamentalScreen",
+      "contract_status": "PRESERVE",
+      "authorization": "SERVER_UNCHANGED",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "path": "/api/bist/strategies/supertrend",
+      "contract": "shared/strategy.ts",
+      "handler": "server/monitor/runtime.ts",
+      "methods": [
+        "POST"
+      ],
+      "scope": "supertrendPath template; local write",
+      "anchor": "${strategyPath}/supertrend",
+      "design_view": "fundamentalScreen",
+      "contract_status": "PRESERVE",
+      "authorization": "SERVER_UNCHANGED",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "path": "/api/bist/strategies/version",
+      "contract": "shared/strategy.ts",
+      "handler": "server/monitor/runtime.ts",
+      "methods": [
+        "POST"
+      ],
+      "scope": "strategyVersionPath template; S01/S02 V1/V2",
+      "anchor": "${strategyPath}/version",
+      "design_view": "fundamentalScreen",
+      "contract_status": "PRESERVE",
+      "authorization": "SERVER_UNCHANGED",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "path": "/api/us/market",
+      "contract": "shared/us-market.ts",
+      "handler": "server/us/runtime.ts",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "scope": "all US/OPT sections and action dispatch",
+      "anchor": "/api/us/market",
+      "design_view": "dashboardScreen",
+      "contract_status": "PRESERVE",
+      "authorization": "SERVER_UNCHANGED",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "path": "/api/bist/backtests",
+      "contract": "shared/backtest.ts",
+      "handler": "server/backtest/runtime.ts",
+      "methods": [
+        "GET",
+        "HEAD",
+        "POST"
+      ],
+      "scope": "prepare/run/history",
+      "anchor": "/api/bist/backtests",
+      "design_view": "backtestScreen",
+      "contract_status": "PRESERVE",
+      "authorization": "SERVER_UNCHANGED",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "path": "/api/watchdog/health",
+      "contract": "server/watchdog.ts",
+      "handler": "server/watchdog.ts",
+      "methods": [
+        "GET"
+      ],
+      "scope": "supervisor secret",
+      "anchor": "/api/watchdog/health",
+      "design_view": "controlScreen",
+      "contract_status": "PRESERVE",
+      "authorization": "SERVER_UNCHANGED",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "path": "/api/watchdog/status",
+      "contract": "server/watchdog.ts",
+      "handler": "server/watchdog.ts",
+      "methods": [
+        "GET"
+      ],
+      "scope": "uiRequest",
+      "anchor": "/api/watchdog/status",
+      "design_view": "controlScreen",
+      "contract_status": "PRESERVE",
+      "authorization": "SERVER_UNCHANGED",
+      "parity": "PENDING_UIX"
+    },
+    {
+      "path": "/api/watchdog/approve",
+      "contract": "server/watchdog.ts",
+      "handler": "server/watchdog.ts",
+      "methods": [
+        "POST"
+      ],
+      "scope": "portfolioWriteRequest, exact SHA approval",
+      "anchor": "/api/watchdog/approve",
+      "design_view": "controlScreen",
+      "contract_status": "PRESERVE",
+      "authorization": "SERVER_UNCHANGED",
+      "parity": "PENDING_UIX"
+    }
+  ],
+  "report_anchors": [
+    {
+      "file": "server/report/smtp.ts",
+      "tokens": [
+        "memobot_hisse_gunluk_",
+        "MemoBot Hisse Günlük Strateji Raporu | ",
+        ".json",
+        ".md",
+        "messageId",
+        "smtp.gmail.com"
+      ]
+    },
+    {
+      "file": "server/report/runtime.ts",
+      "tokens": [
+        "memobot_bist_us_daily_v1",
+        "schema_version: 3",
+        "BIST: bist",
+        "US:",
+        "OPTIONS:",
+        "SYSTEM:",
+        "UNCERTAIN",
+        "WAITING",
+        "PENDING",
+        "SENDING",
+        "SENT",
+        "RETRY"
+      ]
+    },
+    {
+      "file": "server/report/content.ts",
+      "tokens": [
+        "memobot_bist_daily_v1",
+        "schema_version: 2",
+        "signal_journal",
+        "execution_audit",
+        "candidate_evidence",
+        "strategy_statistics",
+        "chart_data",
+        "manual_trades",
+        "shadow_experiments"
+      ]
+    },
+    {
+      "file": "server/us/option-closing-report.ts",
+      "tokens": [
+        "option-closing-v1",
+        "VIRTUAL_LONG_ONLY",
+        "byFeed",
+        "settlementVerified",
+        "GENERATION_TIME_NOT_EXACT_CLOSE",
+        "UNAVAILABLE_FOR_HISTORICAL_DAY"
+      ]
+    }
+  ]
+}

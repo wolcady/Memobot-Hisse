@@ -1333,6 +1333,47 @@
           "deferred_to_task_id": null
         }
       ]
+    },
+    {
+      "id": "V6-XPH-0030",
+      "title": "V5 route ve işlev paritesi / V0.31",
+      "status": "OPEN",
+      "source_task_id": "V6-UXF-001",
+      "target_task_id": "V6-UIX-007",
+      "relation": "AFFECTS",
+      "severity": "HIGH",
+      "blocking": true,
+      "owner": "V6-UIX",
+      "acceptance": "Every legacy route, 22 menu entries and 28 API contracts retain functional parity, deep links and authorization, report/Telegram compatibility; no removal before E2E evidence.",
+      "evidence": [
+        "docs/v6/UXF-001-NAVIGATION.md",
+        "docs/v6/UXF-001-ROUTE-MAP.json",
+        "scripts/v6-uxf-navigation.py"
+      ],
+      "finding_type": "UI_FUNCTION_PARITY",
+      "target_phase_id": "V6-UIX",
+      "verification": "PENDING_VERIFICATION",
+      "temporary_mitigation": "Preserve existing V5 routes and source; V0.31 reference only.",
+      "retest_plan": "UIX-007/REL-002 browser, mocked API and authorization tests per route and feature, mobile/keyboard/theme/stale/error; REP-001/003/005 report and Telegram tests.",
+      "due_phase_id": "V6-UIX",
+      "related_id": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "V0.31 screen map is not functional parity; specialized legacy features require explicit access and tests.",
+          "evidence": [
+            "docs/v6/UXF-001-NAVIGATION.md",
+            "docs/v6/UXF-001-ROUTE-MAP.json",
+            "scripts/v6-uxf-navigation.py"
+          ],
+          "commit_sha": null,
+          "ci_run_id": null,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        }
+      ]
     }
   ]
 }
