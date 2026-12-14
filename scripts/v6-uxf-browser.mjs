@@ -27,11 +27,13 @@ const browserPaths=process.platform==='win32' ? [
 const browser=browserPaths.find(existsSync);
 if(!browser) throw Error('No preinstalled supported Chromium browser; no installation authorized');
 const profile=mkdtempSync(join(tmpdir(),'memobot-uxf006-'));
+const documentHeaders={'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store',
+  'Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'"};
+// Keep the loopback-only source endpoint as a verified origin, and deliver the exact
+// bytes through CDP Fetch interception to avoid browser resolver/proxy differences.
 const server=createServer((req,res)=>{
   if(req.method!=='GET'||req.url!=='/prototype.html'){res.writeHead(404);res.end();return}
-  res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store',
-    'Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'"});
-  res.end(bytes);
+  res.writeHead(200,documentHeaders);res.end(bytes);
 });
 let proc,ws,requestId=0;
 const pending=new Map(), runtimeErrors=[];
@@ -134,10 +136,16 @@ function scan({theme,width,screens,selectors,allViews,pairs}){
 try {
   await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve)});
   const port=server.address().port;
+  const sourceUrl='http://127.0.0.1:'+port+'/prototype.html';
+  const localResponse=await fetch(sourceUrl,{signal:AbortSignal.timeout(5000)});
+  const localBytes=Buffer.from(await localResponse.arrayBuffer());
+  if(!localResponse.ok||hash(localBytes)!==manifest.source.sha256)throw Error('loopback source delivery verification failed');
+  let fulfilled=0,deliveryError=null;
+  const blockedRequests=[];
   proc=spawn(browser,['--headless=new','--remote-debugging-port=0','--remote-debugging-address=127.0.0.1',
     '--user-data-dir='+profile,'--disable-gpu','--disable-background-networking','--disable-component-update','--disable-sync',
     '--disable-extensions','--disable-default-apps','--no-first-run','--no-default-browser-check','--no-proxy-server',
-    '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost','about:blank'],{stdio:'ignore',windowsHide:true});
+    '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1','about:blank'],{stdio:'ignore',windowsHide:true});
   let spawnError;proc.on('error',e=>{spawnError=e});
   let endpoint;
   for(let i=0;i<100;i++){
@@ -160,11 +168,22 @@ try {
     const msg=JSON.parse(e.data);
     if(msg.id&&pending.has(msg.id)){const p=pending.get(msg.id);pending.delete(msg.id);clearTimeout(p.timer);msg.error?p.reject(Error(JSON.stringify(msg.error))):p.resolve(msg.result)}
     if(msg.method==='Runtime.exceptionThrown')runtimeErrors.push(msg.params.exceptionDetails.text);
+    if(msg.method==='Fetch.requestPaused'){
+      const {requestId,request,resourceType}=msg.params;
+      const allowed=request.url===sourceUrl&&request.method==='GET'&&resourceType==='Document';
+      const reply=allowed
+        ? cdp('Fetch.fulfillRequest',{requestId,responseCode:200,responseHeaders:Object.entries(documentHeaders).map(([name,value])=>({name,value})),body:bytes.toString('base64')}).then(()=>{fulfilled++})
+        : cdp('Fetch.failRequest',{requestId,errorReason:'BlockedByClient'}).then(()=>{blockedRequests.push({type:resourceType,local:request.url.startsWith('http://127.0.0.1:')})});
+      reply.catch(error=>{deliveryError=String(error)});
+    }
   });
   await cdp('Runtime.enable');await cdp('Page.enable');
   const version=await cdp('Browser.getVersion');
   await viewport(1440);
-  await cdp('Page.navigate',{url:'http://127.0.0.1:'+port+'/prototype.html'});
+  await cdp('Fetch.enable',{patterns:[{urlPattern:'*',requestStage:'Request'}]});
+  const navigation=await cdp('Page.navigate',{url:sourceUrl});
+  console.log('V6 UXF-006 navigation '+JSON.stringify({errorText:navigation.errorText??null,frameId:navigation.frameId,loaderId:navigation.loaderId}));
+  if(navigation.errorText)throw Error('prototype navigation failed: '+navigation.errorText);
   // A freshly initialized prototype has its lock overlay HIDDEN, not visible.
   const bootReady=state=>state?.navCount>0&&state.lockHidden===true&&state.shellInert===false&&state.bootError===null;
   for(const [state,expected] of [
@@ -179,16 +198,18 @@ try {
   let ready=false,bootState=null,lastEvaluationError=null;
   for(let i=0;i<100;i++){
     try{
-      bootState=await evaluate("(()=>{const lock=document.querySelector('#stLockOverlay'),shell=document.querySelector('#stAppShell'),err=document.querySelector('#previewBootError');return {navCount:document.querySelectorAll('#nav .navitem').length,lockHidden:lock?.hidden??null,shellInert:shell?.inert??null,bootError:err&&!err.hidden?err.textContent:null,documentState:document.readyState}})()");
+      bootState=await evaluate("(()=>{const lock=document.querySelector('#stLockOverlay'),shell=document.querySelector('#stAppShell'),err=document.querySelector('#previewBootError');return {navCount:document.querySelectorAll('#nav .navitem').length,lockHidden:lock?.hidden??null,shellInert:shell?.inert??null,bootError:err&&!err.hidden?err.textContent:null,documentState:document.readyState,url:location.href,title:document.title,previewPresent:!!document.querySelector('#preview')}})()");
       lastEvaluationError=null;
     }catch(e){lastEvaluationError=String(e);await delay(100);continue}
+    if(deliveryError)throw Error('CDP document delivery failed: '+deliveryError);
     if(bootState?.bootError)throw Error('prototype reported boot failure: '+JSON.stringify(bootState));
-    ready=bootReady(bootState);
+    ready=bootReady(bootState)&&bootState.url===sourceUrl&&bootState.title==='MemoBot Design Studio — V0.31'&&bootState.previewPresent&&fulfilled===1;
     if(ready)break;
     await delay(100);
   }
-  if(!ready)throw Error('prototype did not initialize unlocked: '+JSON.stringify({bootState,lastEvaluationError,runtimeErrors}));
-  console.log('V6 UXF-006 boot state '+JSON.stringify(bootState));
+  if(!ready)throw Error('prototype did not initialize unlocked: '+JSON.stringify({bootState,lastEvaluationError,runtimeErrors,fulfilled,deliveryError,blockedRequests}));
+  console.log('V6 UXF-006 verified source delivery '+JSON.stringify({sha256:hash(localBytes),bytes:localBytes.length,fulfilled,bootState}));
+  // Keep the Fetch allowlist active throughout the entire browser diagnostic.
   for(const theme of Object.keys(tokens.theme_names)){
     for(const width of [320,390,820,1440]){
       await viewport(width);
@@ -243,6 +264,8 @@ try {
   finding('actual_loading_stale_error','NOT_PROVEN: prototype offline/demo only; real integration UIX-007');
   finding('visual_reference','Screenshots captured and hashed in isolated runner; no reviewed golden image set or image-diff approval');
   finding('playwright','R43 remains CANDIDATE; native CDP diagnostic, not Playwright acceptance');
+  if(deliveryError)throw Error('CDP request isolation failed: '+deliveryError);
+  if(fulfilled!==1)throw Error('unexpected prototype document delivery count: '+fulfilled);
   for(const e of runtimeErrors)finding('runtime_exception',e);
   const times=matrix.flatMap(x=>x.domSwitchMs).sort((a,b)=>a-b);
   const summary={sourceSha256:hash(bytes),browser:version.product,protocol:version.protocolVersion,renderCases:times.length,viewports:[320,390,820,1440],themes:Object.keys(tokens.theme_names),screenshots:screenshots.length,
