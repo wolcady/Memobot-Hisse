@@ -1,4 +1,4 @@
-# V6 kaynak başlangıç kaydı — 08.12.2026 (donanım revizyonu: 09.12.2026)
+# V6 kaynak başlangıç kaydı — 08.12.2026 (donanım teyidi: 14.12.2026)
 
 Durum: DEVELOPMENT_READY / RESOURCE_UNKNOWN. Kullanıcı eski laptopta denenen ölçümde null değerler gördüğünü, borsanın kapalı olduğunu bildirdi; ham rapor paylaşılmadı. 08.12.2026 kullanıcı kararıyla eski laptop ölçümü ve özel iki bot eş zamanlı yük testi zorunlu olmaktan çıkarıldı. Hedef donanım tasarım temelidir, performans ölçümü değildir. Eksik ölçümler geliştirmeyi bloke etmez; yeni yerel bileşenler hedef PC'de ölçülmeden etkinleştirilmez. CI runner değerleri gerçek PC ölçümü sayılmaz.
 
@@ -40,8 +40,8 @@ Port gerçek Hisse portuyla değiştirilebilir. Script botu başlatmaz/durdurmaz
 - BASE-DESKTOP-004: NORMAL_MONITORING; normal 7/24 pasif izleme, ayrı stres testi veya geliştirme ön koşulu değil.
 Kısa örnek tanısaldır; hedef makine uygunluğu veya P95 SLA kanıtı değildir. WAIVED ölçümün başarılı olduğu anlamına gelmez.
 
-## Açık donanım revizyonu (09.12.2026)
-Yeni specs değişikliği kullanıcı tarafından bildirildi. Yeni liste UNKNOWN; yukarıdaki değerler son kayıtlı referanstır, yeni makine uygunluk kanıtı değildir. V6-XPH-0001 / V6-RISK-0011; yeni yerel aktivasyon yok, donanımdan bağımsız geliştirme devam. Yeni onaylı sözleşme ve hedef ölçümüyle yeniden değerlendir.
+## Donanım listesi teyitli, ölçüm açık (14.12.2026)
+Kullanıcı kayıtlı tüm parçaları teyit etti, yalnız soğutucu Scythe Mugen 6 Dual Fan Black Edition (SCMG-6000DBE). Siparişler verildi; montaj ve gerçek kaynak ölçümü UNKNOWN. V6-XPH-0001 / V6-RISK-0011 OPS-001 ölçümü bekler; yeni yerel aktivasyon yok. Intel Default Settings altında CPU package power, sıcaklık, throttling, latency ve mevcut bütçeler doğrulanır.
 
 ## AUD-004 source audit (09.12.2026)
 See AUD-004-RESOURCE-AUDIT.md for bottleneck hypotheses, worker/queue inventory, measurement fields and OPS retest. V6-XPH-0006 → OPS-002. R54 psutil approval pending (REPO-REVIEW-R54.md), PowerShell retained. Actual CPU/RSS/RAM/I/O/disk/VRAM/network/latency/429 UNKNOWN, no new target acceptance, no activation.

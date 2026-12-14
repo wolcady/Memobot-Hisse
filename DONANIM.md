@@ -1,10 +1,10 @@
 # DONANIM — MemoBot Hisse V6 kaynak ve dağıtım sözleşmesi
 
-Durum: Zorunlu tasarım girdisi (08.12.2026; nihai donanım revizyonu 09.12.2026). Ölçüm henüz yapılmadı. Kaynak limitleri hedef masaüstüne aittir; eski laptop için geçerli kapasite varsayılmaz. Önceki V6 planındaki tüm ağır işlerin yalnız bulutta çalışması yaklaşımı, aşağıdaki ölçüm kapılı yerel/bulut ayrımıyla güncellenmiştir.
+Durum: Zorunlu tasarım girdisi (08.12.2026; nihai donanım kullanıcı tarafından teyit edildi 14.12.2026; siparişler verildi). Ölçüm henüz yapılmadı. Kaynak limitleri hedef masaüstüne aittir; eski laptop için geçerli kapasite varsayılmaz. Önceki V6 planındaki tüm ağır işlerin yalnız bulutta çalışması yaklaşımı, aşağıdaki ölçüm kapılı yerel/bulut ayrımıyla güncellenmiştir.
 
 ## Hedef makine
-- Intel Core i7-14700F, 20 çekirdek / 28 mantıksal iş parçacığı, 5,4 GHz'e kadar, 65 W TDP (kullanıcı tarafından bildirilen temel değer; gerçek turbo güç sınırı değildir). Önceki i5-12400F planı geçersiz.
-- Soğutucu: Thermalright Peerless Assassin 120 Digital White, çift kule, 6 × 6 mm ısı borusu.
+- Intel Core i7-14700F, 20 çekirdek / 28 mantıksal iş parçacığı, 5,4 GHz'e kadar, 65 W işlemci temel gücü, 219 W Intel Maximum Turbo Power (gerçek sürdürülebilir tüketim ölçülür). Önceki i5-12400F planı geçersiz.
+- Soğutucu: Scythe Mugen 6 Dual Fan Black Edition (SCMG-6000DBE), tek kule, 6 × 6 mm ısı borusu, 2 × 120 mm PWM fan, 154 mm yükseklik, LGA1700. Önceki Thermalright Peerless Assassin 120 Digital White yerine. Kasa 165 mm sınırına göre nominal 11 mm açıklık; montajda RAM/fan/yan panel uyumu kontrol edilir.
 - Anakart: Gigabyte B760 Gaming X AX, LGA 1700, DDR5, ATX, Wi-Fi 6E, 2,5 GbE.
 - 32 GB (2 × 16 GB) Kingston Fury Beast DDR5 6000 MHz CL40 (KF560C40-16); etkin bellek hızı kurulumda doğrulanır.
 - NVIDIA GeForce RTX 3060 Ti, 8 GB GDDR6, CUDA; GPU zorunlu değildir.
@@ -51,3 +51,6 @@ RAM/VRAM ölçümü GiB (2^30 byte), disk hem GB (10^9) hem GiB; hedef disk kapa
 - Özellikle uygun paralel Monte Carlo, matris/vektör işlemleri, ML eğitim/çıkarımı, NLP ve batch araştırmada CUDA destekli adayları incele. CPU referansıyla aynı veri, seed, hassasiyet/tolerans ve çıktı sözleşmesi üzerinden süre, throughput, peak VRAM/RAM, CPU, aktarım maliyeti ve canlı gecikme etkisini ölç; doğruluk/parite bozuluyorsa GPU yolunu kabul etme. GPU modeli veya bağımlılığı yeni ise repo onay protokolü geçerlidir.
 - GPU için uygunluğu ölçülmüş, önceden sınıflandırılmış ve onaylı yerel işler kaynak sözleşmesi içinde çalışabilir. Ağır GPU adayı da değerlendirilir; mevcut yerel/bulut çalışma sınıfı veya kaynak sınırı dışına çıkması gerekiyorsa ayrı açık onay ve CLD/OPS kabulü gerekir. Ağır cloud işin otomatik yerel fallback'i yoktur. GPU boş kabul edilmez; gerçek kullanılabilir VRAM, ekran/Windows ve diğer bot kullanımı kontrol edilir. Hisse 3 GiB VRAM üst sınırı, diğer bot 3 GiB ve 2 GiB ortak ekran/rezerv, 4 ağır worker/native thread ve diğer bütçeler değişmez. Ortak lease, düşük öncelik, bounded batch, iptal/backpressure; GPU baskısında küçült, uygun CPU yoluna geç veya ertele. CPU fallback zorunlu; ücretsiz GitHub CI CPU-only kalır.
 - Donanım revizyonu/gerçek ölçüm UNKNOWN ise aktivasyon yok. GPU kullanımı model, emir, risk, canlı dağıtım veya kaynak limiti onayı sayılmaz. Her görev raporunda GPU uygunluğu (YES/NO/UNKNOWN), tercih edilen çalışma yeri, gerekçe ve ölçüm/kanıt (veya UNKNOWN) belirtilir; faz devir promptuna taşınır.
+
+## 14.12.2026 satın alma teyidi
+V6-ADR-0013 / V6-CHG-0001: Kullanıcı tüm diğer kayıtlı parçaların aynı olduğunu ve siparişlerin verildiğini, yalnız soğutucunun değiştiğini teyit etti. Kurulum ve gerçek host ölçümü henüz yok. Intel Default Settings, güncel uygun BIOS, doğru LGA1700 montajı, önden arkaya fan yönü; OPS-001 CPU package power, sıcaklık, throttling ve canlı latency ölçümü. Kaynak limitleri ve aktivasyon kapıları değişmez. Ürün referansları: https://www.scytheus.com/mugen6dbe ; https://antec.com/product/case/nx416L ; https://www.intel.com/content/www/us/en/products/sku/236854/intel-core-i7-processor-14700f-33m-cache-up-to-5-40-ghz/specifications.html .

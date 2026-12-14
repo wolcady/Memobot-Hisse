@@ -383,12 +383,15 @@
     {
       "id": "V6-RISK-0011",
       "phase_id": "V6-OPS",
-      "title": "Hedef donanım değişikliği bildirildi; yeni specs UNKNOWN",
-      "mitigation": "V6-XPH-0001: onaylı yeni liste ve kaynak ölçümü olmadan yerel aktivasyon yok; donanımdan bağımsız geliştirme devam.",
+      "title": "Teyitli hedef donanımın gerçek performans ölçümü UNKNOWN",
+      "mitigation": "V6-XPH-0001: liste 14.12.2026 kullanıcı teyitli; OPS-001 montaj ve kaynak/termal/latency ölçümü PASS olmadan aktivasyon yok.",
       "status": "OPEN",
       "evidence": [
         "09.12.2026 kullanıcı bildirimi: donanım specs değişti; yeni bileşen listesi erişilen kaynaklarda doğrulanamadı.",
-        "DONANIM.md blob a93954beadd17da02e81c8a2f206e182ab6ea52d (son kayıtlı, yeni konfigürasyon değil)."
+        "DONANIM.md blob a93954beadd17da02e81c8a2f206e182ab6ea52d (son kayıtlı, yeni konfigürasyon değil).",
+        "2026-12-14 — kullanıcı açık teyidi: tüm önceki parçalar aynı, siparişler verildi ve geliyor; yalnız soğutucu Scythe Mugen 6 Dual Fan Black Edition olarak değişti; DONANIM.md güncellenebilir.",
+        "V6-ADR-0013",
+        "DONANIM.md"
       ],
       "owner": "V6-OPS",
       "source_task_id": "V6-GOV-004",
@@ -408,6 +411,17 @@
             "DONANIM.md blob a93954beadd17da02e81c8a2f206e182ab6ea52d (son kayıtlı, yeni konfigürasyon değil)."
           ],
           "approval_ref": null,
+          "commit_sha": null,
+          "ci_run_id": null
+        },
+        {
+          "status": "OPEN",
+          "reason": "Satın alma teyidi var; fiziksel ölçüm yok.",
+          "evidence": [
+            "V6-ADR-0013",
+            "DONANIM.md"
+          ],
+          "approval_ref": "2026-12-14 — kullanıcı açık teyidi: tüm önceki parçalar aynı, siparişler verildi ve geliyor; yalnız soğutucu Scythe Mugen 6 Dual Fan Black Edition olarak değişti; DONANIM.md güncellenebilir.",
           "commit_sha": null,
           "ci_run_id": null
         }

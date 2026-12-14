@@ -392,3 +392,6 @@ Her görevde ve repo/model değerlendirmesinde CPU, GPU/CUDA ve ücretsiz bulut 
 
 ## Notion coordination — V6-ADR-0012 / V6-CHG-0004
 [NOTION_TRACKING_PROTOCOL.md](NOTION_TRACKING_PROTOCOL.md) is mandatory: read existing Notion records before every task; sync existing task/phase/dashboard on every status and CI change; GitHub verified registers prevail. Preserve blocked/unknown status and log failed sync in checkpoint/handoff. Every future START, CLOSE, HANDOFF and generated chat prompt carries this rule. No private trade, credentials, account or licensed raw data transfer.
+
+## 14.12.2026 donanım teyidi (V6-ADR-0013 / V6-CHG-0001)
+Kullanıcı tüm DONANIM.md parçalarının siparişini teyit etti; tek değişiklik Scythe Mugen 6 Dual Fan Black Edition. Donanım listesi CONFIRMED, fiziksel host/ölçüm UNKNOWN. OPS-001 gerçek ölçüm ve aktivasyon kapısı, XPH-0001/RISK-0011, bütçeler, Main/V5 ve görev kapsamı korunur.

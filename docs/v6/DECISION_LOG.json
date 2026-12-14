@@ -464,6 +464,44 @@
           "ci_run_id": null
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0013",
+      "title": "Hedef donanım satın alma teyidi ve soğutucu revizyonu",
+      "status": "DONE",
+      "phase_id": "V6-GOV",
+      "owner": "V6-GOV",
+      "source_task_id": "V6-GOV-004",
+      "category": "HARDWARE",
+      "rationale": "Kullanıcı tüm kayıtlı parçaların aynı olduğunu, siparişlerin verildiğini ve yalnız soğutucunun değiştiğini teyit etti.",
+      "alternatives": [
+        "Önceki Thermalright referansı",
+        "Scythe Mugen 6 Dual Fan Black Edition (satın alındı)"
+      ],
+      "consequences": "Donanım listesi CONFIRMED; gerçek montaj/ölçüm UNKNOWN, aktivasyon kapalı, kaynak bütçeleri değişmez.",
+      "supersedes": null,
+      "approval_ref": "2026-12-14 — kullanıcı açık teyidi: tüm önceki parçalar aynı, siparişler verildi ve geliyor; yalnız soğutucu Scythe Mugen 6 Dual Fan Black Edition olarak değişti; DONANIM.md güncellenebilir.",
+      "evidence": [
+        "DONANIM.md",
+        "docs/v6/RESOURCE_BASELINE.md",
+        "https://www.scytheus.com/mugen6dbe",
+        "https://antec.com/product/case/nx416L"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Kullanıcı satın alma teyidi; host kabulü değildir.",
+          "evidence": [
+            "DONANIM.md",
+            "docs/v6/RESOURCE_BASELINE.md",
+            "https://www.scytheus.com/mugen6dbe",
+            "https://antec.com/product/case/nx416L"
+          ],
+          "approval_ref": "2026-12-14 — kullanıcı açık teyidi: tüm önceki parçalar aynı, siparişler verildi ve geliyor; yalnız soğutucu Scythe Mugen 6 Dual Fan Black Edition olarak değişti; DONANIM.md güncellenebilir.",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     }
   ]
 }
