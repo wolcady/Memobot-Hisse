@@ -21,6 +21,7 @@ try {
   for(const key of ['preinstall','install','postinstall'])need(!metadata.scripts?.[key],'unexpected lifecycle '+key);
   const dist=metadata.dist;
   need(dist?.tarball==='https://registry.npmjs.org/playwright-core/-/playwright-core-1.66.0.tgz'&&/^sha512-[A-Za-z0-9+/=]+$/.test(dist.integrity),'registry artifact identity');
+  need(dist.integrity==='sha512-VjAtmvoI0E5oNYeas7l4sVNybr2Q0fW67YLQGdXQgYvG4YV2DivtSDRaKnVuJuRYhqE6lBs/Mbq7B0FELupSjA==','registry identity differs from verified pin');
   const advisory=await (await fetchExact('https://api.osv.dev/v1/query',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({package:{ecosystem:'npm',name:identity.name},version:identity.version})})).json();
   need(!advisory.vulns?.length,'OSV advisory found: '+(advisory.vulns??[]).map(x=>x.id).join(','));
   const response=await fetchExact(dist.tarball);
@@ -29,6 +30,7 @@ try {
   need('sha512-'+createHash('sha512').update(tarball).digest('base64')===dist.integrity,'tarball SHA-512 mismatch');
   const tar=gunzipSync(tarball,{maxOutputLength:128*1024*1024});
   let pkg,license,notices,files=0;
+  const bundledLicenseFiles=[];
   const seen=new Set();
   for(let pos=0;pos+512<=tar.length;){
     const header=tar.subarray(pos,pos+512);if(header.every(b=>b===0))break;
@@ -43,13 +45,18 @@ try {
     if(path==='package/package.json')pkg=JSON.parse(content.toString('utf8'));
     if(path==='package/LICENSE')license=content.toString('utf8');
     if(/\/(?:NOTICE|ThirdPartyNotices(?:\.txt)?)$/i.test(path))notices=true;
+    if(/\.LICENSE(?:\.txt)?$/i.test(path)){
+      const contentText=content.toString('utf8');
+      bundledLicenseFiles.push({path,sha256:createHash('sha256').update(content).digest('hex'),bytes:content.length});
+      console.log('R43 BUNDLED NOTICE '+JSON.stringify({path,text:contentText}));
+    }
     pos+=512+Math.ceil(size/512)*512;
   }
   need(pkg?.name===identity.name&&pkg.version===identity.version&&pkg.license==='Apache-2.0','archive manifest');
   for(const key of ['dependencies','optionalDependencies','peerDependencies','bundledDependencies','bundleDependencies'])need(!Object.keys(pkg[key]??{}).length,'archive unexpected dependency '+key);
   for(const key of ['preinstall','install','postinstall'])need(!pkg.scripts?.[key],'archive lifecycle '+key);
   need(license?.includes('Apache License')&&license.includes('Version 2.0'),'archive license text');
-  console.log('R43 SECURITY PREFLIGHT '+JSON.stringify({...identity,status:'PASS_METADATA_BYTES_OSV',integrity:dist.integrity,tarball:dist.tarball,bytes:tarball.length,files,license:pkg.license,noticesPresent:!!notices,osvAdvisories:0,dependencies:0,executed:false,installed:false}));
+  console.log('R43 SECURITY PREFLIGHT '+JSON.stringify({...identity,status:'PASS_METADATA_BYTES_OSV',integrity:dist.integrity,tarball:dist.tarball,bytes:tarball.length,files,license:pkg.license,noticesPresent:!!notices,bundledLicenseFiles,osvAdvisories:0,dependencies:0,executed:false,installed:false}));
 }catch(error){
   // Do not confuse a diagnostic CI with package approval; fail closed before any install.
   console.log('R43 SECURITY PREFLIGHT '+JSON.stringify({...identity,status:'NOT_CLEARED',reason:String(error.message).slice(0,250),executed:false,installed:false}));

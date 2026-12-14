@@ -406,7 +406,8 @@
         "scripts/v6-uxf-build-candidate.mjs",
         "scripts/v6-uxf-r43-preflight.mjs",
         "docs/v6/REPO-REVIEW-UXF.md",
-        "Official upstream v1.66.0 package manifest: https://github.com/microsoft/playwright/blob/v1.66.0/packages/playwright-core/package.json; no declared deps; use core to avoid browser downloads. Registry/byte/OSV preflight pending; no install."
+        "Official upstream v1.66.0 package manifest: https://github.com/microsoft/playwright/blob/v1.66.0/packages/playwright-core/package.json; no declared deps; use core to avoid browser downloads. Registry/byte/OSV preflight pending; no install.",
+        "CI 49314444623 job 151740490754: exact registry tarball SHA-512 sha512-VjAtmvoI0E5oNYeas7l4sVNybr2Q0fW67YLQGdXQgYvG4YV2DivtSDRaKnVuJuRYhqE6lBs/Mbq7B0FELupSjA==, 3274058 bytes, 125 entries, Apache-2.0 package LICENSE, zero OSV advisories for package itself, no declared deps, not installed/executed. Upstream ThirdPartyNotices confirms bundled code sidecars; actual bundled identity/licenses/security need separate review. Pin enforced in subsequent preflight."
       ]
     },
     {

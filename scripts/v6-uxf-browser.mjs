@@ -136,7 +136,7 @@ function scan({theme,width,screens,selectors,allViews,pairs}){
     result.push({name,expected,visible,tabOK,scroll,ms:+(performance.now()-start).toFixed(1)});
   }
   if(demo)click('[data-qldemo]');
-  return {result,seen:[...seen],tokenResult,samples,excluded,contrastFailures:lowPairs.size,worst:[...lowPairs.values()].sort((a,b)=>a.ratio-b.ratio).slice(0,12)};
+  return {result,seen:[...seen],tokenResult,samples,excluded,contrastFailures:lowPairs.size,worst:[...lowPairs.values()].sort((a,b)=>a.ratio-b.ratio)};
 }
 try {
   await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve)});

@@ -1005,7 +1005,10 @@
         "scripts/v6-uxf-build-candidate.mjs",
         "scripts/v6-uxf-r43-preflight.mjs",
         "docs/v6/REPO-REVIEW-UXF.md",
-        "V6-ADR-0015 user-approved preparation; V0.32 targeted accessibility candidate, baseline and candidate CDP comparisons; R43 exact playwright-core 1.66.0 preflight only, no package installation/execution until registry bytes, license, OSV and bundled notice review. Final user visual review and remaining evidence pending."
+        "V6-ADR-0015 user-approved preparation; V0.32 targeted accessibility candidate, baseline and candidate CDP comparisons; R43 exact playwright-core 1.66.0 preflight only, no package installation/execution until registry bytes, license, OSV and bundled notice review. Final user visual review and remaining evidence pending.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/49314444623",
+        "docs/v6/UXF-006-V032-PASS1-RESULTS.json",
+        "V0.32 pass 1 exact SHA 20146b7 / CI 49314444623 job 151740490754 SUCCESS: 1040 renders, 80 screenshot hashes; five state checks PASS, 13/13 components observed, all 45 token samples passed. Remaining 1440px Slate 36 and Daylight 85; zero observed on three other themes, no overflow. Targeted pass 2; complete per-screen failed color-pair logging and fixed hash bundled notice review before Playwright execution."
       ],
       "acceptance": null,
       "commit_sha": null,

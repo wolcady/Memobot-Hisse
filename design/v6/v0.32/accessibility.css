@@ -37,3 +37,18 @@
   .preview .weekly-screen .wr-daily{gap:3px}
 }
 @media(prefers-reduced-motion:reduce){.preview *, .preview *::before,.preview *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Pass 2: scoped fixes for actual Slate and Daylight computed-color findings.
+   Preserve dark islands (control/Telegram) instead of applying light text rules globally. */
+.preview[data-st-theme="slate"] :is(.pw-pct.loss,.status-chip.loss,.loss){color:#ffb9c1!important}
+.preview[data-st-theme="slate"] :is(.sl-row.header,.foot,.empty,.ab-table th,.bt-table th,.rp-table th,.fs-status.off,.mb-box>button small,.rp-table small,.rp-log small){color:#c7d3dd}
+.preview[data-st-theme="light"] .gain:not(.cal-cell b){color:#175b40!important}
+.preview[data-st-theme="light"] .loss:not(.cal-cell b){color:#9a2d45!important}
+.preview[data-st-theme="light"] :is(.status-chip.gain,.day.gain){background:#dcefe4;color:#175b40!important}
+.preview[data-st-theme="light"] :is(.status-chip.loss,.day.loss){background:#f5dce2;color:#9a2d45!important}
+.preview[data-st-theme="light"] .cm-node .cm-status{color:#d2e0e9}
+.preview[data-st-theme="light"] .nt-tg-head :is(b,small){color:#e4edf6}
+.preview[data-st-theme="light"] .nt-bubble :is(.nt-msg-time,.nt-msg-block small){color:#c4d9e9}
+.preview[data-st-theme="light"] .nt-msg-buttons button{background:#e1eef5;color:#185779}
+.preview[data-st-theme="light"] :is(.ab-toggle[aria-pressed=true],.at-state:not(.off)){color:#18583c}
+.preview[data-st-theme="light"] :is(.rk-alert,.bt-tag.pending,.at-alert,.im-warning,.ab-alert){color:#704708}
