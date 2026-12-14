@@ -1,0 +1,291 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "V6-UXF-003",
+  "status": "DESIGN_CONTRACT_ONLY",
+  "source": "design/v6/v0.31/prototype.html",
+  "engines": {
+    "BIST": {
+      "mode": "SIGNAL_MANUAL",
+      "currency": "TRY",
+      "allowed": [
+        "MANUAL_CONFIRMED",
+        "MODEL_VIRTUAL"
+      ],
+      "paper_enabled": false,
+      "real_orders": false
+    },
+    "US": {
+      "mode": "PAPER_ONLY",
+      "currency": "USD",
+      "allowed": [
+        "PAPER_VERIFIED",
+        "MODEL_VIRTUAL"
+      ],
+      "paper_enabled": true,
+      "real_orders": false
+    },
+    "OPT": {
+      "mode": "VIRTUAL_ONLY",
+      "currency": "USD",
+      "allowed": [
+        "VIRTUAL",
+        "MODEL_VIRTUAL"
+      ],
+      "paper_enabled": false,
+      "real_orders": false
+    }
+  },
+  "fields": [
+    {
+      "id": "market_regime",
+      "anchor": "class=\"outlook\"",
+      "contract": "BIST and US sticky summary independent of selected engine; OPT independent regime in engine detail; BUY_FAVORABLE/NEUTRAL/SELL_FAVORABLE/UNKNOWN, source/as_of and reason; no orders",
+      "read_paths": [
+        "/api/bist/monitor",
+        "/api/us/market"
+      ],
+      "target": "V6-UIX-001",
+      "source_status": "UNVERIFIED_RUNTIME"
+    },
+    {
+      "id": "engine_status",
+      "anchor": "id=\"engines\"",
+      "contract": "BIST, US, OPT independent connection, session, feed and opportunity state; unavailable is not healthy",
+      "read_paths": [
+        "/api/bist/data-agent",
+        "/api/us/market"
+      ],
+      "target": "V6-UIX-001",
+      "source_status": "UNVERIFIED_RUNTIME"
+    },
+    {
+      "id": "opportunities",
+      "anchor": "Seans / feed / fırsat: —",
+      "contract": "Count or explicit unknown, candidate identity/market/time, decision reason; recommendations not executed; no selection-triggered refresh",
+      "read_paths": [
+        "/api/bist/opportunities",
+        "/api/us/market"
+      ],
+      "target": "V6-UIX-001",
+      "source_status": "UNVERIFIED_RUNTIME"
+    },
+    {
+      "id": "positions",
+      "anchor": "id=\"positionEmpty\"",
+      "contract": "Separate manual BIST confirmed, US verified paper fills, OPT virtual positions; pending/unfilled not open; quantities/currency/mark age and partial coverage",
+      "read_paths": [
+        "/api/bist/portfolio",
+        "/api/us/market"
+      ],
+      "target": "V6-UIX-001",
+      "source_status": "UNVERIFIED_RUNTIME"
+    },
+    {
+      "id": "pnl",
+      "anchor": "id=\"positionTotal\"",
+      "contract": "Realized/unrealized, manual/paper/virtual/model/demo separate; native currency, explicit FX timestamp, instrument multiplier, fee basis and valuation coverage; unknown not zero",
+      "read_paths": [
+        "/api/bist/portfolio",
+        "/api/us/market"
+      ],
+      "target": "V6-UIX-001",
+      "source_status": "UNVERIFIED_RUNTIME"
+    },
+    {
+      "id": "performance",
+      "anchor": "id=\"metrics\"",
+      "contract": "Period and result type, denominators, win/loss and drawdown; no cross-ledger sums or fake data",
+      "read_paths": [
+        "/api/bist/portfolio",
+        "/api/us/market"
+      ],
+      "target": "V6-UIX-001",
+      "source_status": "UNVERIFIED_RUNTIME"
+    },
+    {
+      "id": "health",
+      "anchor": "id=\"health\"",
+      "contract": "Actual health and measured as_of; no numerical health score without defined inputs; unknown stays unknown",
+      "read_paths": [
+        "/api/bist/data-agent",
+        "/api/watchdog/status"
+      ],
+      "target": "V6-UIX-006",
+      "source_status": "UNVERIFIED_RUNTIME"
+    },
+    {
+      "id": "feed_age",
+      "anchor": "Veri yaşı: —",
+      "contract": "Per engine source, observation and receipt timestamps, session/calendar, rights and feed class; stale threshold supplied by provider/market policy not guessed; quote age separate from request age",
+      "read_paths": [
+        "/api/bist/data-agent",
+        "/api/bist/monitor",
+        "/api/us/market"
+      ],
+      "target": "V6-UIX-001",
+      "source_status": "UNVERIFIED_RUNTIME"
+    },
+    {
+      "id": "session",
+      "anchor": "id=\"dashboardSessions\"",
+      "contract": "Session calendar, timezone, holidays/early close; closed is not failure; unknown calendar remains unknown",
+      "read_paths": [
+        "/api/bist/monitor",
+        "/api/us/market"
+      ],
+      "target": "V6-UIX-001",
+      "source_status": "UNVERIFIED_RUNTIME"
+    },
+    {
+      "id": "cloud",
+      "anchor": "Bulut: —",
+      "contract": "Actual run ID/status, queue, verified progress/total, incomplete, error, artifact/last success, quota/retention; no fake success or paid fallback",
+      "read_paths": [],
+      "target": "V6-UIX-004",
+      "source_status": "UNVERIFIED_RUNTIME"
+    },
+    {
+      "id": "resources",
+      "anchor": "CPU / RAM: —",
+      "contract": "Host versus Hisse process tree and live/research distinction, measured CPU %, core equivalent, RSS GiB, timestamp, workers; no inferred target-host usage",
+      "read_paths": [],
+      "target": "V6-UIX-004",
+      "source_status": "UNVERIFIED_RUNTIME"
+    },
+    {
+      "id": "system_map",
+      "anchor": "id=\"controlScreen\"",
+      "contract": "Offline/normal/incident DEMO scenarios visibly separate; nodes/edges, incident/queue drilldown, data vs blocked/unknown; never green motion without measured flow",
+      "read_paths": [
+        "/api/bist/data-agent",
+        "/api/watchdog/status",
+        "/api/us/market"
+      ],
+      "target": "V6-UIX-006",
+      "source_status": "UNVERIFIED_RUNTIME"
+    }
+  ],
+  "states": [
+    "LOADING",
+    "EMPTY",
+    "UNKNOWN",
+    "STALE",
+    "ERROR",
+    "DISABLED",
+    "DEMO",
+    "AVAILABLE"
+  ],
+  "fixtures": [
+    {
+      "id": "offline",
+      "market": "BIST",
+      "mode": "SIGNAL_MANUAL",
+      "kind": "UNKNOWN",
+      "value": null,
+      "as_of": null,
+      "provenance": null,
+      "mark": null,
+      "position_state": null,
+      "display": "UNKNOWN"
+    },
+    {
+      "id": "demo",
+      "market": "US",
+      "mode": "PAPER_ONLY",
+      "kind": "DEMO",
+      "value": 12,
+      "as_of": null,
+      "provenance": "SYNTHETIC",
+      "mark": null,
+      "position_state": null,
+      "display": "DEMO"
+    },
+    {
+      "id": "stale",
+      "market": "OPT",
+      "mode": "VIRTUAL_ONLY",
+      "kind": "STALE",
+      "value": 2,
+      "as_of": "2000-01-01T00:00:00Z",
+      "provenance": "SYNTHETIC_TEST",
+      "mark": null,
+      "position_state": null,
+      "display": "STALE"
+    },
+    {
+      "id": "empty",
+      "market": "BIST",
+      "mode": "SIGNAL_MANUAL",
+      "kind": "EMPTY",
+      "value": 0,
+      "as_of": "2000-01-01T00:00:00Z",
+      "provenance": "SYNTHETIC_TEST",
+      "mark": null,
+      "position_state": null,
+      "display": "EMPTY"
+    },
+    {
+      "id": "paper_pending",
+      "market": "US",
+      "mode": "PAPER_ONLY",
+      "kind": "AVAILABLE",
+      "value": null,
+      "as_of": "2000-01-01T00:00:00Z",
+      "provenance": "SYNTHETIC_TEST",
+      "mark": null,
+      "position_state": "PENDING_FILL",
+      "display": "AVAILABLE"
+    },
+    {
+      "id": "paper_verified",
+      "market": "US",
+      "mode": "PAPER_ONLY",
+      "kind": "AVAILABLE",
+      "value": 1,
+      "as_of": "2000-01-01T00:00:00Z",
+      "provenance": "SYNTHETIC_TEST",
+      "mark": "PAPER_VERIFIED",
+      "position_state": "OPEN",
+      "display": "AVAILABLE"
+    },
+    {
+      "id": "virtual",
+      "market": "OPT",
+      "mode": "VIRTUAL_ONLY",
+      "kind": "AVAILABLE",
+      "value": 1,
+      "as_of": "2000-01-01T00:00:00Z",
+      "provenance": "SYNTHETIC_TEST",
+      "mark": "VIRTUAL",
+      "position_state": "OPEN",
+      "display": "AVAILABLE"
+    },
+    {
+      "id": "manual",
+      "market": "BIST",
+      "mode": "SIGNAL_MANUAL",
+      "kind": "AVAILABLE",
+      "value": 1,
+      "as_of": "2000-01-01T00:00:00Z",
+      "provenance": "SYNTHETIC_TEST",
+      "mark": "MANUAL_CONFIRMED",
+      "position_state": "OPEN",
+      "display": "AVAILABLE"
+    }
+  ],
+  "fixture_scope": "SYNTHETIC_TEST_ONLY",
+  "authorization": {
+    "read_method": "GET",
+    "remote": "READ_ONLY_TARGET",
+    "runtime_mutation": false,
+    "real_orders": false,
+    "host_activation": false
+  },
+  "dependencies": [
+    "V6-XPH-0001",
+    "V6-XPH-0019",
+    "V6-XPH-0030",
+    "V6-XPH-0031"
+  ],
+  "runtime_evidence": "UNKNOWN"
+}

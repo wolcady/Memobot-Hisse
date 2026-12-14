@@ -923,13 +923,18 @@
       "id": "V6-UXF-003",
       "phase_id": "V6-UXF",
       "title": "Kontrol Merkezi",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 27,
-      "evidence": [],
+      "evidence": [
+        "docs/v6/UXF-003-CONTROL-CENTER.md",
+        "docs/v6/UXF-003-CONTROL-CONTRACT.json",
+        "scripts/v6-uxf-control.py",
+        "12 field groups, 3 independent engines, 8 synthetic fixtures, 9 negatives; actual telemetry UNKNOWN; V0.31 preserved."
+      ],
       "acceptance": null,
       "commit_sha": null,
       "ci_run_id": null,
-      "resource_status": "UNKNOWN"
+      "resource_status": "NOT_APPLICABLE"
     },
     {
       "id": "V6-UXF-004",
@@ -1814,7 +1819,10 @@
       "title": "Bulut Optimizasyonu",
       "status": "PLANNED",
       "plan_page": 39,
-      "evidence": [],
+      "evidence": [
+        "docs/v6/UXF-003-CONTROL-CENTER.md",
+        "UXF-003 cloud and resource state/units/as-of; XPH-0019 and OPS-001 evidence mandatory, unknown not estimated."
+      ],
       "acceptance": "Gerçek parça/checkpoint/runner/timeout/retry/incomplete; tahminler etiketli. Ayrıntı: docs/v6/CLOUD_BACKTEST_PROTOCOL.md; gerçek test kanıtı görevde eklenir.",
       "commit_sha": null,
       "ci_run_id": null,
@@ -1838,7 +1846,10 @@
       "title": "Rapor ve Sistem",
       "status": "PLANNED",
       "plan_page": 39,
-      "evidence": [],
+      "evidence": [
+        "docs/v6/UXF-003-CONTROL-CENTER.md",
+        "UXF-003 map/health actual evidence, offline/demo distinct, read-only authority."
+      ],
       "acceptance": null,
       "commit_sha": null,
       "ci_run_id": null,
@@ -1850,7 +1861,10 @@
       "title": "Regresyon ve erişim",
       "status": "PLANNED",
       "plan_page": 39,
-      "evidence": [],
+      "evidence": [
+        "docs/v6/UXF-003-CONTROL-CENTER.md",
+        "UXF-003 integrated state, market/ledger separation and read-only; XPH-0030/0031/0032."
+      ],
       "acceptance": null,
       "commit_sha": null,
       "ci_run_id": null,

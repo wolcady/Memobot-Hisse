@@ -1416,6 +1416,47 @@
           "deferred_to_task_id": null
         }
       ]
+    },
+    {
+      "id": "V6-XPH-0032",
+      "title": "Kontrol Merkezi gerçek telemetri ve üç motor veri ayrımı",
+      "status": "OPEN",
+      "source_task_id": "V6-UXF-003",
+      "target_task_id": "V6-UIX-001",
+      "relation": "BLOCKS",
+      "severity": "HIGH",
+      "blocking": true,
+      "owner": "V6-UIX",
+      "acceptance": "Actual authenticated read-only engine/status/regime/opportunity/position/PnL/feed contract with provenance, as-of, state, separate ledger and market identity; no demo or unknown as real, no pending fill as open. Verify UIX-004/006/007 integrations independently.",
+      "evidence": [
+        "docs/v6/UXF-003-CONTROL-CENTER.md",
+        "docs/v6/UXF-003-CONTROL-CONTRACT.json",
+        "scripts/v6-uxf-control.py"
+      ],
+      "finding_type": "UI_TELEMETRY_CONTRACT",
+      "target_phase_id": "V6-UIX",
+      "verification": "PENDING_VERIFICATION",
+      "temporary_mitigation": "Design only, no runtime connection or new permissions; explicit UNKNOWN and DEMO.",
+      "retest_plan": "UIX-001 actual payload/read-only/state/engine isolation; UIX-004 cloud/resources, UIX-006 map and health, UIX-007 end-to-end; OPS-001 target host measurements separately.",
+      "due_phase_id": "V6-UIX",
+      "related_id": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "V0.31 contains placeholders and synthetic examples; actual telemetry and result provenance not proven.",
+          "evidence": [
+            "docs/v6/UXF-003-CONTROL-CENTER.md",
+            "docs/v6/UXF-003-CONTROL-CONTRACT.json",
+            "scripts/v6-uxf-control.py"
+          ],
+          "commit_sha": null,
+          "ci_run_id": null,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        }
+      ]
     }
   ]
 }

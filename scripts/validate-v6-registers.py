@@ -124,6 +124,7 @@ subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-ci-gate.py
 subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-ui-baseline.py')], check=True)
 subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-uxf-navigation.py')], check=True)
 subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-uxf-tokens.py')], check=True)
+subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-uxf-control.py')], check=True)
 
 # SEC-003: existing local schema reference policy; no external retrieval.
 offline_schema_self_test()
