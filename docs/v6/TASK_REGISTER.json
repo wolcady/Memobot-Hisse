@@ -909,7 +909,8 @@
         "docs/v6/UXF-002-DESIGN-SYSTEM.md",
         "docs/v6/UXF-002-TOKENS.json",
         "scripts/v6-uxf-tokens.py",
-        "5 themes, 4040 extracted palette values, 13 component contracts, 45 static contrast samples; 6 REVIEW; browser UNKNOWN; source unchanged."
+        "5 themes, 4040 extracted palette values, 13 component contracts, 45 static contrast samples; 6 REVIEW; browser UNKNOWN; source unchanged.",
+        "CI 49297389855/job 151680324178 FAILURE: XPH-0031 same-phase finding. Corrected target to UIX-007; UXF-006 remains mandatory for prototype browser acceptance. Retry CI pending."
       ],
       "acceptance": null,
       "commit_sha": null,
@@ -958,7 +959,11 @@
       "title": "Görsel regresyon",
       "status": "PLANNED",
       "plan_page": 27,
-      "evidence": [],
+      "evidence": [
+        "docs/v6/UXF-002-DESIGN-SYSTEM.md",
+        "docs/v6/UXF-002-TOKENS.json",
+        "Mandatory same-phase acceptance: real browser across five themes, six flagged contrast pairs and 13 component contracts, keyboard/focus/modal/drawer, responsive 320/390/820/1440, reduced motion and loading/empty/stale/error states. Resolve actual failures with explicit review of visual corrections; no DONE without evidence. UIX-007 integration separately tracked by XPH-0031."
+      ],
       "acceptance": null,
       "commit_sha": null,
       "ci_run_id": null,

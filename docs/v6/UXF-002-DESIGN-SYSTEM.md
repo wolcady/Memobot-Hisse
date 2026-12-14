@@ -19,3 +19,6 @@ Design acceptance target: WCAG AA text 4.5:1 (large text 3:1), necessary non-tex
 XPH-0031 tracks actual contrast and accessible state acceptance; no visual correction without explicit review. All 5 themes and 13 component contracts to be tested in UXF-006/UIX-007; real browser and host UNKNOWN. Existing XPH-0030 preserved.
 ## Test and resource
 Offline Python source parity, palette coverage, semantic aliases, source component markers and numerical contrast sample reproducibility; negative fixtures reject token mutation, missing theme, missing component and falsified contrast. Existing governance CI, no new workflow/dependency. CPU-only, GPU NO, CI_ONLY, host UNKNOWN; no runtime/shared-host impact, no cost, DPAPI unchanged. 19/146, UXF 1/6 until CI acceptance. BDA-001 BLOCKED_LICENSE, BDA-002 PLANNED. R43/R44/R45 still CANDIDATE.
+
+## CI correction — 14.12.2026
+CI 49297389855 failed governance because XPH-0031 targeted its own phase. Corrected cross-phase target to UIX-007 (HIGH OPEN, blocking); UXF-006 mandatory prototype contrast and accessibility acceptance remains in TASK_REGISTER evidence. No deferral, no weakened validator, no change to token source or actual browser status. Retry CI pending.

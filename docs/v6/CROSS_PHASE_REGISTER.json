@@ -1380,28 +1380,29 @@
       "title": "V0.31 kontrast ve erişilebilir durumların gerçek tarayıcı kabulü",
       "status": "OPEN",
       "source_task_id": "V6-UXF-002",
-      "target_task_id": "V6-UXF-006",
+      "target_task_id": "V6-UIX-007",
       "relation": "AFFECTS",
       "severity": "HIGH",
       "blocking": true,
-      "owner": "V6-UXF",
-      "acceptance": "Computed contrast across all five themes, keyboard/focus/modal/drawer, responsive and state variants; review and resolve real failures without unapproved visual changes; UIX-007 retest.",
+      "owner": "V6-UIX",
+      "acceptance": "UIX-007 integrated computed contrast across all five themes, keyboard/focus/modal/drawer, responsive and state variants; verify UXF-006 prototype evidence and resolve real failures without unapproved visual changes.",
       "evidence": [
         "docs/v6/UXF-002-DESIGN-SYSTEM.md",
         "docs/v6/UXF-002-TOKENS.json",
-        "scripts/v6-uxf-tokens.py"
+        "scripts/v6-uxf-tokens.py",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/49297389855"
       ],
       "finding_type": "UI_ACCESSIBILITY",
-      "target_phase_id": "V6-UXF",
+      "target_phase_id": "V6-UIX",
       "verification": "PENDING_VERIFICATION",
       "temporary_mitigation": "Preserve approved design; static sample flags only, no WCAG acceptance.",
-      "retest_plan": "UXF-006 browser/contrast and UIX-007 integration: 320/390/820/1440 widths, keyboard, focus, theme, reduced motion and error/empty/stale states; user review for visual correction.",
-      "due_phase_id": "V6-UXF",
+      "retest_plan": "UXF-006 prototype browser/contrast remains mandatory in its own task evidence; UIX-007 integration retests 320/390/820/1440 widths, keyboard, focus, theme, reduced motion and error/empty/stale states; user review for visual correction.",
+      "due_phase_id": "V6-UIX",
       "related_id": null,
       "history": [
         {
           "status": "OPEN",
-          "reason": "Static sample contrast and component contract do not prove rendered accessibility; 6 sample reviews.",
+          "reason": "Static sample contrast and component contract do not prove rendered accessibility; 6 sample reviews. Original erroneous same-phase target rejected by CI 49297389855; corrected to UIX-007 while UXF-006 retains prototype acceptance. No deferral or closure.",
           "evidence": [
             "docs/v6/UXF-002-DESIGN-SYSTEM.md",
             "docs/v6/UXF-002-TOKENS.json",
