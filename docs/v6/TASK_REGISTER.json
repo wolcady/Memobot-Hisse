@@ -903,13 +903,18 @@
       "id": "V6-UXF-002",
       "phase_id": "V6-UXF",
       "title": "Tasarım tokenları",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 27,
-      "evidence": [],
+      "evidence": [
+        "docs/v6/UXF-002-DESIGN-SYSTEM.md",
+        "docs/v6/UXF-002-TOKENS.json",
+        "scripts/v6-uxf-tokens.py",
+        "5 themes, 4040 extracted palette values, 13 component contracts, 45 static contrast samples; 6 REVIEW; browser UNKNOWN; source unchanged."
+      ],
       "acceptance": null,
       "commit_sha": null,
       "ci_run_id": null,
-      "resource_status": "UNKNOWN"
+      "resource_status": "NOT_APPLICABLE"
     },
     {
       "id": "V6-UXF-003",

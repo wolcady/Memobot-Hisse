@@ -1374,6 +1374,47 @@
           "deferred_to_task_id": null
         }
       ]
+    },
+    {
+      "id": "V6-XPH-0031",
+      "title": "V0.31 kontrast ve erişilebilir durumların gerçek tarayıcı kabulü",
+      "status": "OPEN",
+      "source_task_id": "V6-UXF-002",
+      "target_task_id": "V6-UXF-006",
+      "relation": "AFFECTS",
+      "severity": "HIGH",
+      "blocking": true,
+      "owner": "V6-UXF",
+      "acceptance": "Computed contrast across all five themes, keyboard/focus/modal/drawer, responsive and state variants; review and resolve real failures without unapproved visual changes; UIX-007 retest.",
+      "evidence": [
+        "docs/v6/UXF-002-DESIGN-SYSTEM.md",
+        "docs/v6/UXF-002-TOKENS.json",
+        "scripts/v6-uxf-tokens.py"
+      ],
+      "finding_type": "UI_ACCESSIBILITY",
+      "target_phase_id": "V6-UXF",
+      "verification": "PENDING_VERIFICATION",
+      "temporary_mitigation": "Preserve approved design; static sample flags only, no WCAG acceptance.",
+      "retest_plan": "UXF-006 browser/contrast and UIX-007 integration: 320/390/820/1440 widths, keyboard, focus, theme, reduced motion and error/empty/stale states; user review for visual correction.",
+      "due_phase_id": "V6-UXF",
+      "related_id": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Static sample contrast and component contract do not prove rendered accessibility; 6 sample reviews.",
+          "evidence": [
+            "docs/v6/UXF-002-DESIGN-SYSTEM.md",
+            "docs/v6/UXF-002-TOKENS.json",
+            "scripts/v6-uxf-tokens.py"
+          ],
+          "commit_sha": null,
+          "ci_run_id": null,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        }
+      ]
     }
   ]
 }
