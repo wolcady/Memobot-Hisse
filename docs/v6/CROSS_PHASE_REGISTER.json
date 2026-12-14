@@ -6,7 +6,7 @@
     {
       "id": "V6-XPH-0001",
       "title": "Teyitli hedef donanımın fiziksel host ölçümü bekleniyor",
-      "status": "OPEN",
+      "status": "IN_PROGRESS",
       "source_task_id": "V6-GOV-004",
       "target_task_id": "V6-OPS-001",
       "relation": "BLOCKS",
@@ -44,8 +44,8 @@
           "deferred_to_task_id": null
         },
         {
-          "status": "OPEN",
-          "reason": "Liste teyit edildi; gerçek ölçüm ve kabul eksik, blocker korunur.",
+          "status": "IN_PROGRESS",
+          "reason": "Liste kullanıcı tarafından teyit edildi; fiziksel ölçüm ve kabul eksik. Bloklayıcı kayıt IN_PROGRESS; kapanış/aktivasyon yok.",
           "evidence": [
             "V6-ADR-0013",
             "DONANIM.md"
