@@ -397,7 +397,8 @@
       "pin": null,
       "license": null,
       "evidence": [
-        "docs/v6/REPO-REVIEW-UXF.md"
+        "docs/v6/REPO-REVIEW-UXF.md",
+        "docs/v6/UXF-006-BROWSER-ACCEPTANCE.md"
       ]
     },
     {
@@ -408,7 +409,8 @@
       "pin": null,
       "license": null,
       "evidence": [
-        "docs/v6/REPO-REVIEW-UXF.md"
+        "docs/v6/REPO-REVIEW-UXF.md",
+        "docs/v6/UXF-006-BROWSER-ACCEPTANCE.md"
       ]
     },
     {
@@ -419,7 +421,8 @@
       "pin": null,
       "license": null,
       "evidence": [
-        "docs/v6/REPO-REVIEW-UXF.md"
+        "docs/v6/REPO-REVIEW-UXF.md",
+        "docs/v6/UXF-006-BROWSER-ACCEPTANCE.md"
       ]
     },
     {

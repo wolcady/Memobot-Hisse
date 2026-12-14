@@ -127,6 +127,8 @@ subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-uxf-tokens
 subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-uxf-control.py')], check=True)
 subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-uxf-quant.py')], check=True)
 subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-uxf-manual.py')], check=True)
+# UXF-006: isolated preinstalled-browser diagnostic, scoped by task status; no new packages.
+subprocess.run(['node', str(ROOT.parents[1] / 'scripts' / 'v6-uxf-browser.mjs')], check=True)
 
 # SEC-003: existing local schema reference policy; no external retrieval.
 offline_schema_self_test()
