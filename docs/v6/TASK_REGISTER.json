@@ -881,7 +881,12 @@
       "title": "UI envanteri ve navigasyon",
       "status": "PLANNED",
       "plan_page": 27,
-      "evidence": [],
+      "evidence": [
+        "design/v6/v0.31/README.md",
+        "design/v6/v0.31/MANIFEST.json",
+        "design/v6/v0.31/SCREEN-MAP.md",
+        "V0.31 visual approval and scoped reference transfer only. V5 reconciliation, technical acceptance and new commit CI pending; no task status change."
+      ],
       "acceptance": null,
       "commit_sha": null,
       "ci_run_id": null,

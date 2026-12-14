@@ -1,0 +1,79 @@
+{
+  "version": "0.31",
+  "approved_on": "2026-12-14",
+  "approval_scope": "Visual approval and explicit publication of this design package to existing public v6-foundation branch only.",
+  "content_class": [
+    "REVIEWED_CODE",
+    "SYNTHETIC_FIXTURE"
+  ],
+  "source": {
+    "file": "prototype.html",
+    "bytes": 691291,
+    "sha256": "285abe95b5dbdd3b4d8e4dac68a34fd2cbf430a8a84202105227896bb07fff76",
+    "verbatim": true
+  },
+  "screen_count": 26,
+  "main_views": [
+    "dashboardScreen",
+    "calendarScreen",
+    "journalScreen",
+    "weeklyScreen",
+    "fundamentalScreen",
+    "modelScreen",
+    "personalWatchScreen",
+    "newsScreen",
+    "statLibScreen",
+    "backtestScreen",
+    "manualBTScreen",
+    "autoBTScreen",
+    "importScreen",
+    "reportsScreen",
+    "addTradeScreen",
+    "riskScreen",
+    "controlScreen",
+    "notifyScreen",
+    "settingsScreen",
+    "quantScreen"
+  ],
+  "quant": {
+    "tabs": 6,
+    "factor_definitions": 13,
+    "example_experiments": 7,
+    "example_models": 6,
+    "mandatory_gates": 11
+  },
+  "checks": {
+    "js_syntax": "PASS",
+    "previous_simulated_dom": "PASS (design-stage recorded evidence)",
+    "real_browser": "UNKNOWN",
+    "backend": "UNKNOWN",
+    "source_pattern_scan": {
+      "email": 0,
+      "common_token": 0,
+      "private_ip": 0,
+      "private_workspace_link": 0
+    },
+    "publication_review": "Scoped authored prototype and synthetic examples only; no third-party code or licensed raw data included by this transfer. Pattern review is not exhaustive secret certification."
+  },
+  "preflight": {
+    "branch": "v6-foundation",
+    "parent": "ca53b47f4e46d26d47293563cc59a768bdd3f872",
+    "prior_ci_run": 49265856457,
+    "prior_ci_job": 151571265146,
+    "prior_ci_conclusion": "success",
+    "main": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7"
+  },
+  "technical_acceptance": {
+    "uxf": "0/6",
+    "tasks": "18/146",
+    "phases": "3/24",
+    "status": "NOT_ACCEPTED",
+    "new_ci": "PENDING"
+  },
+  "scope_exclusions": [
+    "No runtime integration",
+    "No credentials, private account/trade data, licensed raw data or private workspace links",
+    "No new dependencies, licenses, cloud research, workflow changes, paid services, deployment, trading or model activation",
+    "No change to SEC-006 real research publication policy or ADR-0007"
+  ]
+}

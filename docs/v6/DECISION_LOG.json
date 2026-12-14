@@ -502,6 +502,42 @@
           "ci_run_id": null
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0014",
+      "title": "V0.31 onaylı tasarım paketinin mevcut public V6 dalına aktarımı",
+      "status": "DONE",
+      "phase_id": "V6-UXF",
+      "owner": "V6-UXF",
+      "source_task_id": "V6-UXF-001",
+      "category": "PUBLIC",
+      "rationale": "Preserve approved design reference and exact source in version control; owner explicitly approved this scoped publication.",
+      "alternatives": [
+        "Keep only personal design archive",
+        "Publish scoped reviewed synthetic prototype and sanitized documentation (selected)"
+      ],
+      "consequences": "Only design/v6/v0.31 reference package. No wider public research/cloud approval, source rights, private data, license selection, dependency, runtime, order, model, cost, host or Main/V5 change. UXF tasks remain PLANNED, separate technical acceptance; SEC-006 research gate and ADR-0007 unchanged.",
+      "supersedes": null,
+      "approval_ref": "2026-12-14 — explicit owner approval: transfer the approved V0.31 design package to existing public v6-foundation; public visibility acceptable. Scoped design source only.",
+      "evidence": [
+        "design/v6/v0.31/MANIFEST.json",
+        "design/v6/v0.31/PUBLICATION-REVIEW.md",
+        "design/v6/v0.31/README.md"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Owner approved exact V0.31 design transfer; this decision does not constitute technical task acceptance.",
+          "evidence": [
+            "design/v6/v0.31/MANIFEST.json",
+            "design/v6/v0.31/PUBLICATION-REVIEW.md",
+            "design/v6/v0.31/README.md"
+          ],
+          "approval_ref": "2026-12-14 — explicit owner approval: transfer the approved V0.31 design package to existing public v6-foundation; public visibility acceptable. Scoped design source only.",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     }
   ]
 }

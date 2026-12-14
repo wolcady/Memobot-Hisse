@@ -1,0 +1,6 @@
+# Outstanding technical acceptance
+
+Quant Lab yer tutucuları V0.31 ile kapatıldı. Ancak bilimsel hesap, gerçek veri hakları, model/hata sicili ve telemetri entegrasyonu açık. Piyasalar alt menüleri aynı dashboard'u piyasa seçimiyle açıyor; bağımsız screener/hisse detayları ve opsiyon zinciri/IV/Greeks kapsamı henüz tam doğrulanmadı. Set 1R, Watchdog SHA onayı, eski V5 route/özellik/API eşlemesi (32 router girdisi, 22 menü, 28 API path) ve rapor/Telegram uyumu AUD-003 üzerinden tamamlanmalı. UXF-006/UIX-007 gerçek tarayıcı, klavye, mobil, tema/kontrast, loading/empty/stale/error, animasyon, görsel regresyon ve performans; R43/R44 değerlendirmesi ve R45 UIX ilişkisi açık. Yeni bağımlılık onayı yok. Teknik kabul ayrı.
+
+## UXF technical sequence
+UXF-001 V5 inventory and route/function mapping; UXF-002 tokens/theme/accessibility/state variants; UXF-003 control center; UXF-004 Quant Lab; UXF-005 charts/manual authority; UXF-006 visual regression and acceptance. User visual approval is recorded, not equivalent to CI or task DONE. No task accepted by this transfer. BDA-001 BLOCKED_LICENSE; BDA-002 PLANNED; resume BDA-001 after UXF. Host UNKNOWN; GPU NO (documentation/source transfer), no runtime or shared-host impact, no new resource class.
