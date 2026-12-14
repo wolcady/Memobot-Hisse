@@ -961,13 +961,18 @@
       "id": "V6-UXF-005",
       "phase_id": "V6-UXF",
       "title": "Grafik ve manuel yetki",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 27,
-      "evidence": [],
+      "evidence": [
+        "docs/v6/UXF-005-CHART-MANUAL.md",
+        "docs/v6/UXF-005-MANUAL-CONTRACT.json",
+        "scripts/v6-uxf-manual.py",
+        "7 chart groups, 13 POST paths, 13 control groups, 12 negatives; V5 trusted Tailscale POST exceptions explicitly inventoried; V6 target remote read-only, actual authorization UNKNOWN."
+      ],
       "acceptance": null,
       "commit_sha": null,
       "ci_run_id": null,
-      "resource_status": "UNKNOWN"
+      "resource_status": "NOT_APPLICABLE"
     },
     {
       "id": "V6-UXF-006",
@@ -978,7 +983,9 @@
       "evidence": [
         "docs/v6/UXF-002-DESIGN-SYSTEM.md",
         "docs/v6/UXF-002-TOKENS.json",
-        "Mandatory same-phase acceptance: real browser across five themes, six flagged contrast pairs and 13 component contracts, keyboard/focus/modal/drawer, responsive 320/390/820/1440, reduced motion and loading/empty/stale/error states. Resolve actual failures with explicit review of visual corrections; no DONE without evidence. UIX-007 integration separately tracked by XPH-0031."
+        "Mandatory same-phase acceptance: real browser across five themes, six flagged contrast pairs and 13 component contracts, keyboard/focus/modal/drawer, responsive 320/390/820/1440, reduced motion and loading/empty/stale/error states. Resolve actual failures with explicit review of visual corrections; no DONE without evidence. UIX-007 integration separately tracked by XPH-0031.",
+        "docs/v6/UXF-005-CHART-MANUAL.md",
+        "UXF-005 chart keyboard/responsive and prototype interaction; no real authorization claim."
       ],
       "acceptance": null,
       "commit_sha": null,
@@ -1804,7 +1811,10 @@
       "title": "BIST/US sayfaları",
       "status": "PLANNED",
       "plan_page": 39,
-      "evidence": [],
+      "evidence": [
+        "docs/v6/UXF-005-CHART-MANUAL.md",
+        "UXF-005 stock/price/model chart fidelity and preserved routes, data rights and missing data."
+      ],
       "acceptance": null,
       "commit_sha": null,
       "ci_run_id": null,
@@ -1816,7 +1826,10 @@
       "title": "Opsiyon ekranları",
       "status": "PLANNED",
       "plan_page": 39,
-      "evidence": [],
+      "evidence": [
+        "docs/v6/UXF-005-CHART-MANUAL.md",
+        "UXF-005 option contract/underlying chart and virtual/PAPER boundary."
+      ],
       "acceptance": null,
       "commit_sha": null,
       "ci_run_id": null,
@@ -1845,7 +1858,10 @@
       "title": "Backtest ve Öğrenme",
       "status": "PLANNED",
       "plan_page": 39,
-      "evidence": [],
+      "evidence": [
+        "docs/v6/UXF-005-CHART-MANUAL.md",
+        "UXF-005 backtest/chart controls and evidence provenance, R44/R45 candidate only."
+      ],
       "acceptance": null,
       "commit_sha": null,
       "ci_run_id": null,
@@ -1859,7 +1875,9 @@
       "plan_page": 39,
       "evidence": [
         "docs/v6/UXF-003-CONTROL-CENTER.md",
-        "UXF-003 map/health actual evidence, offline/demo distinct, read-only authority."
+        "UXF-003 map/health actual evidence, offline/demo distinct, read-only authority.",
+        "docs/v6/UXF-005-CHART-MANUAL.md",
+        "UXF-005 local manual ledger/settings/controls; exact SHA, DPAPI, kill switch semantics; no remote write target."
       ],
       "acceptance": null,
       "commit_sha": null,

@@ -1498,6 +1498,47 @@
           "deferred_to_task_id": null
         }
       ]
+    },
+    {
+      "id": "V6-XPH-0034",
+      "title": "Grafik ve manuel yetki: V5 uzak yazma istisnalarının V6 salt-okunur geçişi",
+      "status": "OPEN",
+      "source_task_id": "V6-UXF-005",
+      "target_task_id": "V6-UIX-007",
+      "relation": "BLOCKS",
+      "severity": "HIGH",
+      "blocking": true,
+      "owner": "V6-UIX",
+      "acceptance": "Actual server-side authenticated local write and remote GET/HEAD-only authorization for every POST/action including legacy portfolio/research/watchdog approve exceptions; direct negative requests, CSRF/identity, DPAPI, critical reauth/audit, no order permission expansion; chart/feature parity and kill semantics verified.",
+      "evidence": [
+        "docs/v6/UXF-005-CHART-MANUAL.md",
+        "docs/v6/UXF-005-MANUAL-CONTRACT.json",
+        "scripts/v6-uxf-manual.py"
+      ],
+      "finding_type": "UI_AUTHORITY_MIGRATION",
+      "target_phase_id": "V6-UIX",
+      "verification": "PENDING_VERIFICATION",
+      "temporary_mitigation": "Design contract only; existing V5 runtime untouched; remote read-only target not yet enforced.",
+      "retest_plan": "UIX-002/003/005/006 chart and control implementation; UIX-007 direct endpoint/action and browser E2E, remote deny, local allowed only under gates; OPS-004/005, EXE and REL-002 final safety retests.",
+      "due_phase_id": "V6-UIX",
+      "related_id": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "V5 portfolioWriteRequest permits specific remote POST exceptions; V6 remote read-only is a migration target requiring actual tests, not current guarantee.",
+          "evidence": [
+            "docs/v6/UXF-005-CHART-MANUAL.md",
+            "docs/v6/UXF-005-MANUAL-CONTRACT.json",
+            "scripts/v6-uxf-manual.py"
+          ],
+          "commit_sha": null,
+          "ci_run_id": null,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        }
+      ]
     }
   ]
 }

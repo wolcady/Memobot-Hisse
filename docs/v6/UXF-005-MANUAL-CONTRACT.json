@@ -1,0 +1,356 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "V6-UXF-005",
+  "status": "DESIGN_CONTRACT_ONLY",
+  "source": "design/v6/v0.31/prototype.html",
+  "charts": [
+    {
+      "id": "trade_chart",
+      "anchor": "function tradeChartPanel",
+      "routes": [
+        "/",
+        "/portfoy",
+        "/takip"
+      ],
+      "contract": "OHLC, volume, entry/exit, stop/target, trailing, expand/restore, crosshair; actual timestamp and feed, missing quote no fabricated chart",
+      "target": "V6-UIX-006",
+      "actual": "UNKNOWN"
+    },
+    {
+      "id": "stock_detail",
+      "anchor": "function pwTrackPanel",
+      "routes": [
+        "/hisse/:symbol",
+        "/fiyatlar",
+        "/abd-piyasasi",
+        "/izleme-listem"
+      ],
+      "contract": "cache-first price history, range/timeframe, 52-week extrema, MA and verified strategy markers; tracking date/price unknown not guessed; retain legacy detail and financial period comparison",
+      "target": "V6-UIX-002",
+      "actual": "UNKNOWN"
+    },
+    {
+      "id": "options_detail",
+      "anchor": "function tradeChartPanel",
+      "routes": [
+        "/abd-opsiyon"
+      ],
+      "contract": "underlying vs contract OHLC, expiry/strike/right, multiplier, OPRA/indicative split, IV/Greeks/chain, no invented quote or PAPER enable",
+      "target": "V6-UIX-003",
+      "actual": "UNKNOWN"
+    },
+    {
+      "id": "backtest_chart",
+      "anchor": "function renderBacktest",
+      "routes": [
+        "/backtest",
+        "/strateji-tekrar"
+      ],
+      "contract": "equity and drawdown, trades, strategy replay, timeframe, actual result provenance, partial/failed distinct",
+      "target": "V6-UIX-005",
+      "actual": "UNKNOWN"
+    },
+    {
+      "id": "report_chart",
+      "anchor": "function renderJournal",
+      "routes": [
+        "/gunluk-analiz",
+        "/performans",
+        "/tahmin-performansi",
+        "/oneri-hafizasi"
+      ],
+      "contract": "journal and report history, daily heatmap, performance and comparison; existing specialized drilldowns retained, measured return type and units",
+      "target": "V6-UIX-006",
+      "actual": "UNKNOWN"
+    },
+    {
+      "id": "model_chart",
+      "anchor": "function renderModel",
+      "routes": [
+        "/model-portfoy",
+        "/abd-model-portfoy"
+      ],
+      "contract": "model portfolio isolated from real/manual/PAPER, revisions and historical performance, no orders",
+      "target": "V6-UIX-002",
+      "actual": "UNKNOWN"
+    },
+    {
+      "id": "quant_chart",
+      "anchor": "function renderQuantLab",
+      "routes": [
+        "/istatistiksel-modeller"
+      ],
+      "contract": "factor and model evidence, OOS and calibration, UNKNOWN actual values; legacy statistics library remains reachable",
+      "target": "V6-UIX-005",
+      "actual": "UNKNOWN"
+    }
+  ],
+  "chart_preferences": [
+    "type",
+    "scale",
+    "cross",
+    "volume",
+    "ohlc",
+    "grid",
+    "last",
+    "arrows",
+    "path",
+    "levels",
+    "trail"
+  ],
+  "prototype_timeframes": [
+    "1m",
+    "5m",
+    "15m",
+    "1h",
+    "4h",
+    "1d"
+  ],
+  "legacy_remote_post_exceptions": [
+    "/api/bist/portfolio",
+    "/api/bist/research",
+    "/api/watchdog/approve"
+  ],
+  "post_paths": [
+    {
+      "path": "/api/settings/connections",
+      "host": "settingsScreen",
+      "anchor": "function stConnections",
+      "contract": "settings, secret masking, local DPAPI; separate test/save/delete",
+      "legacy_remote_exception": false,
+      "target_remote": "DENY",
+      "target_local": "SERVER_AUTH_AND_ACTION_GATES",
+      "runtime_changed": false
+    },
+    {
+      "path": "/api/bist/decisions",
+      "host": "dashboardScreen",
+      "anchor": "function renderAddTrade",
+      "contract": "decision run/preview; recommendation not execution",
+      "legacy_remote_exception": false,
+      "target_remote": "DENY",
+      "target_local": "SERVER_AUTH_AND_ACTION_GATES",
+      "runtime_changed": false
+    },
+    {
+      "path": "/api/bist/fundamentals",
+      "host": "fundamentalScreen",
+      "anchor": "function renderFundamental",
+      "contract": "fundamental evaluate/run",
+      "legacy_remote_exception": false,
+      "target_remote": "DENY",
+      "target_local": "SERVER_AUTH_AND_ACTION_GATES",
+      "runtime_changed": false
+    },
+    {
+      "path": "/api/bist/opportunities",
+      "host": "reportsScreen",
+      "anchor": "function renderReports",
+      "contract": "candidate refresh, not order",
+      "legacy_remote_exception": false,
+      "target_remote": "DENY",
+      "target_local": "SERVER_AUTH_AND_ACTION_GATES",
+      "runtime_changed": false
+    },
+    {
+      "path": "/api/bist/portfolio",
+      "host": "journalScreen",
+      "anchor": "function renderAddTrade",
+      "contract": "manual ledger, explicit fill confirmation, idempotent edit/close",
+      "legacy_remote_exception": true,
+      "target_remote": "DENY",
+      "target_local": "SERVER_AUTH_AND_ACTION_GATES",
+      "runtime_changed": false
+    },
+    {
+      "path": "/api/bist/research",
+      "host": "journalScreen",
+      "anchor": "function renderJournal",
+      "contract": "research save/cancel/check/text/picture/export; mixed POST actions classified server-side",
+      "legacy_remote_exception": true,
+      "target_remote": "DENY",
+      "target_local": "SERVER_AUTH_AND_ACTION_GATES",
+      "runtime_changed": false
+    },
+    {
+      "path": "/api/backtest/strategy-replay",
+      "host": "manualBTScreen",
+      "anchor": "function renderManualBT",
+      "contract": "replay run/freeze with existing gate; no model activation",
+      "legacy_remote_exception": false,
+      "target_remote": "DENY",
+      "target_local": "SERVER_AUTH_AND_ACTION_GATES",
+      "runtime_changed": false
+    },
+    {
+      "path": "/api/bist/strategies",
+      "host": "fundamentalScreen",
+      "anchor": "function renderFundamental",
+      "contract": "strategy evaluate/run and settings",
+      "legacy_remote_exception": false,
+      "target_remote": "DENY",
+      "target_local": "SERVER_AUTH_AND_ACTION_GATES",
+      "runtime_changed": false
+    },
+    {
+      "path": "/api/bist/strategies/supertrend",
+      "host": "fundamentalScreen",
+      "anchor": "function renderFundamental",
+      "contract": "SuperTrend settings",
+      "legacy_remote_exception": false,
+      "target_remote": "DENY",
+      "target_local": "SERVER_AUTH_AND_ACTION_GATES",
+      "runtime_changed": false
+    },
+    {
+      "path": "/api/bist/strategies/version",
+      "host": "fundamentalScreen",
+      "anchor": "function renderFundamental",
+      "contract": "version selection; no risk/model authority expansion",
+      "legacy_remote_exception": false,
+      "target_remote": "DENY",
+      "target_local": "SERVER_AUTH_AND_ACTION_GATES",
+      "runtime_changed": false
+    },
+    {
+      "path": "/api/us/market",
+      "host": "dashboardScreen",
+      "anchor": "function renderRiskPage",
+      "contract": "mixed US/OPT POST dispatch, read-like POST still denied remotely; paper/option gates unchanged",
+      "legacy_remote_exception": false,
+      "target_remote": "DENY",
+      "target_local": "SERVER_AUTH_AND_ACTION_GATES",
+      "runtime_changed": false
+    },
+    {
+      "path": "/api/bist/backtests",
+      "host": "backtestScreen",
+      "anchor": "function renderBacktest",
+      "contract": "prepare/run/history; execution gated by resources and permissions",
+      "legacy_remote_exception": false,
+      "target_remote": "DENY",
+      "target_local": "SERVER_AUTH_AND_ACTION_GATES",
+      "runtime_changed": false
+    },
+    {
+      "path": "/api/watchdog/approve",
+      "host": "controlScreen",
+      "anchor": "function renderControlMap",
+      "contract": "exact SHA approval local only; existing update/rollback gates",
+      "legacy_remote_exception": true,
+      "target_remote": "DENY",
+      "target_local": "SERVER_AUTH_AND_ACTION_GATES",
+      "runtime_changed": false
+    }
+  ],
+  "controls": [
+    {
+      "id": "manual_trade",
+      "anchor": "function atValidate",
+      "host": "journalScreen",
+      "contract": "Confirm actual manual fill; positive finite quantity/prices, correct market/direction, duplicate guard, pending candidate stays candidate.",
+      "actual": "UNKNOWN"
+    },
+    {
+      "id": "manual_commit",
+      "anchor": "function atCommit",
+      "host": "addTradeScreen",
+      "contract": "Demo browser commit is not live; server validation, idempotency and provenance; no broker order.",
+      "actual": "UNKNOWN"
+    },
+    {
+      "id": "personal_tracking",
+      "anchor": "function pwTrackPanel",
+      "host": "personalWatchScreen",
+      "contract": "Tracking reference not a trade; no guessed price/date; remote server writes denied.",
+      "actual": "UNKNOWN"
+    },
+    {
+      "id": "risk_draft",
+      "anchor": "function renderRiskPage",
+      "host": "riskScreen",
+      "contract": "Draft only; never weaken immutable veto/risk gates or silently apply.",
+      "actual": "UNKNOWN"
+    },
+    {
+      "id": "protection",
+      "anchor": "function stProtection",
+      "host": "settingsScreen",
+      "contract": "Server-side authentication and session required; prototype lock not auth; no secrets in browser.",
+      "actual": "UNKNOWN"
+    },
+    {
+      "id": "connections",
+      "anchor": "function stConnections",
+      "host": "settingsScreen",
+      "contract": "Local secret store/DPAPI, masking, sanitized errors, provider rights; no live authorization.",
+      "actual": "UNKNOWN"
+    },
+    {
+      "id": "backup",
+      "anchor": "function stBackup",
+      "host": "settingsScreen",
+      "contract": "Local path validation and explicit authorized action; verified manifest; no actual file write in design.",
+      "actual": "UNKNOWN"
+    },
+    {
+      "id": "kill_switch",
+      "anchor": "function stKill",
+      "host": "settingsScreen",
+      "contract": "Block new automatic entries; safe cancellation of pending entry only; protection and position monitoring continue; no automatic liquidation; reset separately authorized.",
+      "actual": "UNKNOWN"
+    },
+    {
+      "id": "notification",
+      "anchor": "function renderNotify",
+      "host": "notifyScreen",
+      "contract": "No actual dispatch; consent, target, delivery state and retry gate; remote read-only.",
+      "actual": "UNKNOWN"
+    },
+    {
+      "id": "watchdog",
+      "anchor": "function renderControlMap",
+      "host": "controlScreen",
+      "contract": "Exact SHA confirmation, separate deployment/rollback approval, no automatic update.",
+      "actual": "UNKNOWN"
+    },
+    {
+      "id": "research_schedule",
+      "anchor": "function renderAutoBT",
+      "host": "autoBTScreen",
+      "contract": "Local authorization, data rights, measured budget; no paid or heavy local fallback.",
+      "actual": "UNKNOWN"
+    },
+    {
+      "id": "import",
+      "anchor": "function renderImport",
+      "host": "importScreen",
+      "contract": "Validate format and preview; local authorized write only; untrusted files cannot change code or risk.",
+      "actual": "UNKNOWN"
+    },
+    {
+      "id": "appearance",
+      "anchor": "function renderSettingsPage",
+      "host": "settingsScreen",
+      "contract": "Non-sensitive browser-only preference allowed remotely; no server write or identity trust.",
+      "actual": "UNKNOWN"
+    }
+  ],
+  "authority": {
+    "remote_read": "AUTHORIZED_GET_HEAD_ONLY",
+    "remote_server_write": false,
+    "local_server_write": "AUTHENTICATED_AND_ACTION_AUTHORIZED",
+    "local_critical": "REAUTH_EXPLICIT_CONFIRMATION_AUDIT",
+    "browser_preferences": "NON_SENSITIVE_LOCAL_ONLY",
+    "real_orders": false,
+    "options_paper": false,
+    "bist_orders": false,
+    "model_activation": false,
+    "kill_auto_liquidation": false,
+    "kill_protection_continues": true
+  },
+  "actual_runtime": "UNKNOWN",
+  "rights": "UNKNOWN",
+  "chart_dependency": "CANDIDATE_ONLY",
+  "fixtures_scope": "SYNTHETIC_DESIGN_ONLY"
+}
