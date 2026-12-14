@@ -991,7 +991,9 @@
         "docs/v6/UXF-006-BROWSER-ACCEPTANCE.md",
         "scripts/v6-uxf-browser.mjs",
         "docs/v6/REPO-REVIEW-UXF.md",
-        "Real browser diagnostic prepared: 520 DOM render cases, five themes, four widths, 40 screenshot hashes, computed contrast, modal/drawer and reduced motion; actual browser results pending. Playwright candidate not installed; reviewed screenshot golden set and remaining component/state evidence mandatory before DONE."
+        "Real browser diagnostic prepared: 520 DOM render cases, five themes, four widths, 40 screenshot hashes, computed contrast, modal/drawer and reduced motion; actual browser results pending. Playwright candidate not installed; reviewed screenshot golden set and remaining component/state evidence mandatory before DONE.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/49310928488",
+        "CI 49310928488 / job 151727944063 FAILURE at browser diagnostic startup; prior static guards PASS, npm test/build skipped. Reversed readiness predicate required visible lock overlay despite fresh prototype protect=false; corrected to lock.hidden===true, non-inert shell and populated navigation, explicit boot-error reporting, six predicate cases. Browser findings/acceptance still pending."
       ],
       "acceptance": null,
       "commit_sha": null,

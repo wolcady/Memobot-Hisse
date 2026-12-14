@@ -165,9 +165,30 @@ try {
   const version=await cdp('Browser.getVersion');
   await viewport(1440);
   await cdp('Page.navigate',{url:'http://127.0.0.1:'+port+'/prototype.html'});
-  let ready=false;
-  for(let i=0;i<100;i++){try{ready=await evaluate("Boolean(document.querySelector('#nav .navitem')&&!document.querySelector('#stLockOverlay')?.hidden===false)")}catch{}if(ready)break;await delay(100)}
-  if(!ready)throw Error('prototype did not initialize unlocked');
+  // A freshly initialized prototype has its lock overlay HIDDEN, not visible.
+  const bootReady=state=>state?.navCount>0&&state.lockHidden===true&&state.shellInert===false&&state.bootError===null;
+  for(const [state,expected] of [
+    [{navCount:1,lockHidden:true,shellInert:false,bootError:null},true],
+    [{navCount:1,lockHidden:false,shellInert:true,bootError:null},false],
+    [{navCount:0,lockHidden:true,shellInert:false,bootError:null},false],
+    [{navCount:1,lockHidden:null,shellInert:false,bootError:null},false],
+    [{navCount:1,lockHidden:true,shellInert:true,bootError:null},false],
+    [{navCount:1,lockHidden:true,shellInert:false,bootError:'synthetic boot error'},false]
+  ])if(bootReady(state)!==expected)throw Error('boot readiness predicate regression');
+  console.log('V6 UXF-006 boot predicate PASS: unlocked, locked, missing nav/overlay, inert shell, boot error');
+  let ready=false,bootState=null,lastEvaluationError=null;
+  for(let i=0;i<100;i++){
+    try{
+      bootState=await evaluate("(()=>{const lock=document.querySelector('#stLockOverlay'),shell=document.querySelector('#stAppShell'),err=document.querySelector('#previewBootError');return {navCount:document.querySelectorAll('#nav .navitem').length,lockHidden:lock?.hidden??null,shellInert:shell?.inert??null,bootError:err&&!err.hidden?err.textContent:null,documentState:document.readyState}})()");
+      lastEvaluationError=null;
+    }catch(e){lastEvaluationError=String(e);await delay(100);continue}
+    if(bootState?.bootError)throw Error('prototype reported boot failure: '+JSON.stringify(bootState));
+    ready=bootReady(bootState);
+    if(ready)break;
+    await delay(100);
+  }
+  if(!ready)throw Error('prototype did not initialize unlocked: '+JSON.stringify({bootState,lastEvaluationError,runtimeErrors}));
+  console.log('V6 UXF-006 boot state '+JSON.stringify(bootState));
   for(const theme of Object.keys(tokens.theme_names)){
     for(const width of [320,390,820,1440]){
       await viewport(width);
