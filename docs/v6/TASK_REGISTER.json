@@ -980,7 +980,7 @@
       "id": "V6-UXF-006",
       "phase_id": "V6-UXF",
       "title": "Görsel regresyon",
-      "status": "CI_PENDING",
+      "status": "VALIDATING",
       "plan_page": 27,
       "evidence": [
         "docs/v6/UXF-002-DESIGN-SYSTEM.md",
@@ -995,7 +995,10 @@
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/49310928488",
         "CI 49310928488 / job 151727944063 FAILURE at browser diagnostic startup; prior static guards PASS, npm test/build skipped. Reversed readiness predicate required visible lock overlay despite fresh prototype protect=false; corrected to lock.hidden===true, non-inert shell and populated navigation, explicit boot-error reporting, six predicate cases. Browser findings/acceptance still pending.",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/49311654861",
-        "CI 49311654861 / job 151730549101 FAILURE: all static guards and six boot predicates PASS; actual document missing nav, overlay and shell, readyState complete; npm test/build skipped. Navigation errorText previously discarded, exact network cause UNKNOWN. Corrected diagnostic to verify local byte/hash response and intercept/fulfill only exact approved document through CDP Fetch; reject all other page requests, preserve CSP/DNS isolation, require URL/title/preview and one fulfilled document before existing readiness gate. No source or runtime change; real browser evidence pending."
+        "CI 49311654861 / job 151730549101 FAILURE: all static guards and six boot predicates PASS; actual document missing nav, overlay and shell, readyState complete; npm test/build skipped. Navigation errorText previously discarded, exact network cause UNKNOWN. Corrected diagnostic to verify local byte/hash response and intercept/fulfill only exact approved document through CDP Fetch; reject all other page requests, preserve CSP/DNS isolation, require URL/title/preview and one fulfilled document before existing readiness gate. No source or runtime change; real browser evidence pending.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/49312371448",
+        "docs/v6/UXF-006-BROWSER-RESULTS.json",
+        "Exact SHA 89891a67c6f43b36e7b828ff6b3f6382cf58f8cb / CI 49312371448 / job 151733086939 SUCCESS; diagnostic only, 520 render cases, 40 screenshot hashes, 12/13 components observed, 30 review records, 329 tests 323 pass 6 skip 0 fail DPAPI 3/3. Drawer focus escapes, weekly report 320px overflow, contrast samples in all themes, empty selector not observed; reviewed golden baseline, Playwright approval and prototype state coverage pending. No DONE."
       ],
       "acceptance": null,
       "commit_sha": null,
