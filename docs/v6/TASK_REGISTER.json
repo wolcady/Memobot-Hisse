@@ -961,17 +961,19 @@
       "id": "V6-UXF-005",
       "phase_id": "V6-UXF",
       "title": "Grafik ve manuel yetki",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 27,
       "evidence": [
         "docs/v6/UXF-005-CHART-MANUAL.md",
         "docs/v6/UXF-005-MANUAL-CONTRACT.json",
         "scripts/v6-uxf-manual.py",
-        "7 chart groups, 13 POST paths, 13 control groups, 12 negatives; V5 trusted Tailscale POST exceptions explicitly inventoried; V6 target remote read-only, actual authorization UNKNOWN."
+        "7 chart groups, 13 POST paths, 13 control groups, 12 negatives; V5 trusted Tailscale POST exceptions explicitly inventoried; V6 target remote read-only, actual authorization UNKNOWN.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/49307960295",
+        "Exact SHA 48061a914fc663dcae75adebecb8193dbdc7548c / CI 49307960295 / job 151717436538 SUCCESS; 7 chart groups, 13 POST paths, 13 controls and 12 negative controls PASS; 329 npm tests, 323 pass, 6 skip, 0 fail; isolated DPAPI 3/3; build PASS."
       ],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "acceptance": "Scoped static chart and manual authority design contract accepted against immutable V0.31 source: seven chart groups, 13 POST paths, 13 controls, 12 negative controls. Three V5 trusted Tailscale POST exceptions inventoried; V6 remote read-only and authenticated local write are migration targets, not enforced runtime behavior. XPH-0034 HIGH OPEN UIX-007; UIX-002/003/005/006 and UXF-006 retests required; actual browser/authorization/host UNKNOWN. No dependency, secret, risk, order, model activation, runtime, Main/V5 or V0.31 change. R44/R45 CANDIDATE; DPAPI isolation preserved.",
+      "commit_sha": "48061a914fc663dcae75adebecb8193dbdc7548c",
+      "ci_run_id": 49307960295,
       "resource_status": "NOT_APPLICABLE"
     },
     {
