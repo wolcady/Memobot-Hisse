@@ -14,10 +14,11 @@ import { referenceTime, freezeReferenceClock } from './v6-uxf-clock.mjs';
 const need=(v,m)=>{if(!v)throw Error(m)};
 const root=resolve(import.meta.dirname,'..'), pkgRoot=process.argv[2];
 need(process.env.GITHUB_ACTIONS==='true'&&pkgRoot,'isolated CI only');
-need(typeof WebAssembly==='undefined','Node native WASM execution must be disabled');
+// Node's own Undici HTTP parser uses bundled llhttp WASM. Preserve the trusted
+// CI Node runtime; exclude and guard the unverified Playwright WebP codec only.
+need(typeof WebAssembly==='object','Node built-in HTTP parser runtime unavailable');
 need(!existsSync(join(pkgRoot,'lib/webp_codec.wasm')),'excluded native artifact present');
-let wasmAccess=0,codecRead=0;
-Object.defineProperty(globalThis,'WebAssembly',{configurable:false,get(){wasmAccess++;throw Error('WASM is prohibited in this scoped test')}});
+let codecRead=0;
 const originalRead=fs.readFileSync;
 fs.readFileSync=function(path,...args){
   if(String(path).toLowerCase().includes('webp_codec.wasm')){codecRead++;throw Error('native codec is prohibited')}
@@ -138,6 +139,6 @@ try{
   times.sort((a,b)=>a-b);
   await context.close();
   await browser.close();
-  need(wasmAccess===0&&codecRead===0,'native codec attempted');
-  console.log('R43 PLAYWRIGHT ACCEPTANCE '+JSON.stringify({status:'PASS_SCOPED_PROTOTYPE',version:'1.66.0',candidateSha256:hash(bytes),browser:browser.version(),renderCases:times.length,matrix,images,states,components:[...coverage].sort(),domSwitchP50Ms:times[Math.floor(times.length*.5)],domSwitchP95Ms:times[Math.floor(times.length*.95)],nativeCodecExecuted:false,wasmAccess,codecRead,fulfilled,blocked,host:'UNKNOWN',ownerVisualApproval:'PENDING',runtime:'NOT_IMPLEMENTED'}));
+  need(codecRead===0&&!existsSync(join(pkgRoot,'lib/webp_codec.wasm')),'excluded native codec attempted or present');
+  console.log('R43 PLAYWRIGHT ACCEPTANCE '+JSON.stringify({status:'PASS_SCOPED_PROTOTYPE',version:'1.66.0',candidateSha256:hash(bytes),browser:browser.version(),renderCases:times.length,matrix,images,states,components:[...coverage].sort(),domSwitchP50Ms:times[Math.floor(times.length*.5)],domSwitchP95Ms:times[Math.floor(times.length*.95)],nativeCodecExecuted:false,nodeBuiltinWasmEnabled:true,codecRead,fulfilled,blocked,host:'UNKNOWN',ownerVisualApproval:'PENDING',runtime:'NOT_IMPLEMENTED'}));
 }finally{await browser.close().catch(()=>{});}

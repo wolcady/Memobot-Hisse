@@ -1,4 +1,4 @@
-// R43 exact test-only package preflight. No package execution or installation.
+// R43 exact package preflight and scoped JS-only prototype test; no package installation.
 import { createHash } from 'node:crypto';
 import { gunzipSync } from 'node:zlib';
 import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
@@ -85,7 +85,8 @@ try {
   console.log('R43 SECURITY PREFLIGHT '+JSON.stringify({...identity,status:'PASS_METADATA_BYTES_OSV',integrity:dist.integrity,tarball:dist.tarball,bytes:tarball.length,files,license:pkg.license,noticesPresent:!!notices,bundledLicenseFiles,osvAdvisories:0,dependencies:0,executed:false,installed:false}));
   // The unknown Emscripten build is NOT cleared or installed. Execute only the
   // previously approved pinned JS browser-automation scope, with the codec file
-  // physically absent and Node WebAssembly unavailable. Upstream webp.ts proves
+  // physically absent and file access forbidden. Node's own llhttp parser
+  // requires its built-in WebAssembly runtime. Upstream webp.ts proves
   // the generated module factory is lazy and reads this exact file first.
   need(hits.length===0&&(nativeAdvisories.vulns??[]).length===0,'advisory present');
   need(notices&&JSON.stringify(nativeFiles)===JSON.stringify(['package/lib/webp_codec.wasm']),'unreviewed native artifact or notices');
@@ -101,8 +102,8 @@ try {
     const childEnv=Object.fromEntries(Object.entries(process.env).filter(([k])=>/^(PATH|SystemRoot|WINDIR|COMSPEC|PATHEXT|TEMP|TMP|USERPROFILE|LOCALAPPDATA|APPDATA|ProgramFiles(\(x86\))?|ProgramData|SystemDrive|NUMBER_OF_PROCESSORS|PROCESSOR_ARCHITECTURE|GITHUB_ACTIONS)$/i.test(k)));
     childEnv.GITHUB_ACTIONS='true';
     childEnv.PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD='1';
-    console.log('R43 SCOPED JS TEST '+JSON.stringify({pin:identity.version,excluded:nativeFiles,fullPackageClearance:false,installed:false,wasmDisabled:true}));
-    const output=execFileSync(process.execPath,['--no-expose-wasm',resolve(root,'scripts/v6-uxf-playwright.mjs'),resolve(temp,'package')],{cwd:root,env:childEnv,timeout:180000,maxBuffer:1024*1024,encoding:'utf8',windowsHide:true});
+    console.log('R43 SCOPED JS TEST '+JSON.stringify({pin:identity.version,excluded:nativeFiles,fullPackageClearance:false,installed:false,nodeBuiltinWasmEnabled:true,codecExcluded:true}));
+    const output=execFileSync(process.execPath,[resolve(root,'scripts/v6-uxf-playwright.mjs'),resolve(temp,'package')],{cwd:root,env:childEnv,timeout:180000,maxBuffer:1024*1024,encoding:'utf8',windowsHide:true});
     need(output.includes('R43 PLAYWRIGHT ACCEPTANCE '),'Playwright acceptance result missing');
     console.log(output.trim());
   }finally{rmSync(temp,{recursive:true,force:true});}
