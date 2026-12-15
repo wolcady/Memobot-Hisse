@@ -94,3 +94,13 @@
 .preview .ux32-state-panel .ux32-state-status{font-weight:700}
 .preview .ux32-state-panel[data-state="stale"] .ux32-state-status{color:var(--ux32-warn)}
 .preview .ux32-state-panel[data-state="error"] .ux32-state-status{color:var(--ux32-bad)}
+
+/* Pass 6: visually reviewed shared shell, outside previous per-screen sampling. */
+.preview[data-st-theme="light"] .outlook .buy{color:#175b40;background:#d4e8db}
+.preview[data-st-theme="light"] .outlook .sell{color:#962b43;background:#f2dce2}
+.preview[data-st-theme="light"] .tele-banner.down{color:#962b43}
+.preview[data-st-theme="light"] .tele-banner.up{color:#175b40}
+.preview[data-st-theme="light"] .tele-banner.warn{color:#f2d298}
+.preview[data-st-theme="light"] .tele-banner.warn span{color:#f2e8d5}
+.preview[data-st-theme="light"] .tele-banner:not(.warn) span{color:#424b53}
+.preview[data-st-theme="light"] .topbar button:not(.primary):hover{color:#233748}

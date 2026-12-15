@@ -22,6 +22,7 @@ export function buildCandidate(original){
   if(/<\/script/i.test(state))throw Error('unsafe state script');
   replace('function renderQuantLab(){',state+'\nfunction renderQuantLab(){');
   replace('+render[qlTab]()}','+render[qlTab]();if(qlTab===\'overview\')uxf032States($(\'quantScreen\'))}');
+  replace('GENEL BAKIŞ · V0.31','GENEL BAKIŞ · V0.32');
   replace('</style></head>','</style><style id="uxf032-a11y">'+css+'</style></head>');
   replace('</body></html>','<script id="uxf032-drawer">'+js+'</script></body></html>');
   return Buffer.from(h,'utf8');

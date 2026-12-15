@@ -108,6 +108,24 @@ function scan({theme,width,screens,selectors,allViews,pairs}){
     const fg=resolved(p.fg),bg=resolved(p.bg);
     return {theme,id:p.id,fg,bg,ratio:+ratio(fromHex(fg),fromHex(bg)).toFixed(4),minimum:p.min};
   });
+  // Inspect persistent chrome separately; previous per-screen sampling did not include it.
+  const shellEvidence=[];
+  const shellColor=(el,scenario)=>{
+    if(!shown(el))return;
+    let bg=[0,0,0,0],valid=true;const fg=parse(getComputedStyle(el).color);
+    for(let cur=el;cur&&bg[3]<.999;cur=cur.parentElement){
+      const style=getComputedStyle(cur);
+      if(style.backgroundImage!=='none'||Number(style.opacity)<.999||style.filter!=='none'){valid=false;break}
+      const c=parse(style.backgroundColor);if(c)bg=blend(bg,c);
+    }
+    const computable=valid&&fg&&bg[3]>=.999;
+    shellEvidence.push({scenario,text:el.textContent.trim(),tag:el.tagName,classes:String(el.className),fg:computable?hex(blend(fg,bg)):null,bg:computable?hex(bg):null,ratio:computable?+ratio(blend(fg,bg),bg).toFixed(3):null,minimum:4.5});
+  };
+  for(let i=0;i<3;i++){
+    for(const el of document.querySelectorAll('.outlook span'))shellColor(el,'regime_'+i);
+    click('#demoCycle');
+  }
+  for(const el of document.querySelectorAll('#teleBanner b,#teleBanner span,.outlook strong,.outlook b,.outlook button'))shellColor(el,'shared_chrome');
   const result=[], seen=new Set(), lowPairs=new Map();
   let demo=false, samples=0, excluded=0;
   for(const [name,expected,tab] of screens){
@@ -146,7 +164,7 @@ function scan({theme,width,screens,selectors,allViews,pairs}){
     result.push({name,expected,visible,tabOK,scroll,ms:+(performance.now()-start).toFixed(1)});
   }
   if(demo)click('[data-qldemo]');
-  return {result,seen:[...seen],tokenResult,samples,excluded,contrastFailures:lowPairs.size,worst:[...lowPairs.values()].sort((a,b)=>a.ratio-b.ratio)};
+  return {result,seen:[...seen],tokenResult,samples,excluded,shellEvidence,contrastFailures:lowPairs.size,worst:[...lowPairs.values()].sort((a,b)=>a.ratio-b.ratio)};
 }
 try {
   await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve)});
@@ -234,6 +252,9 @@ try {
         if(v.visible.length!==1||v.visible[0]!==v.expected||!v.tabOK)finding('navigation',{theme,width,name:v.name,visible:v.visible,tabOK:v.tabOK});
         if(v.scroll.document>width+1||v.scroll.screen>v.scroll.client+1)finding('overflow',{theme,width,name:v.name,...v.scroll});
       }
+      const shellFailed=r.shellEvidence.filter(x=>x.ratio===null||x.ratio<x.minimum);
+      const regimes=new Set(r.shellEvidence.filter(x=>x.scenario.startsWith('regime_')).map(x=>x.classes));
+      status('shared_chrome_'+theme+'_'+width,shellFailed.length===0&&regimes.size===3,{theme,width,regimes:[...regimes],samples:r.shellEvidence.length,failed:shellFailed});
       if(r.contrastFailures)finding('rendered_contrast',{theme,width,count:r.contrastFailures,worst:r.worst});
       if(width===1440)contrastTokens.push(...r.tokenResult);
       matrix.push({theme,width,views:r.result.length,domSwitchMs:r.result.map(v=>v.ms),samples:r.samples,excluded:r.excluded,contrastFailures:r.contrastFailures});
