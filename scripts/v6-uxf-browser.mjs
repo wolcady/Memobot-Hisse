@@ -328,6 +328,30 @@ try {
   const times=matrix.flatMap(x=>x.domSwitchMs).sort((a,b)=>a-b);
   const summary={version:candidateMode?'0.32':'0.31',sourceSha256:hash(bytes),baseSha256:hash(original),browser:version.product,protocol:version.protocolVersion,renderCases:times.length,viewports:[320,390,820,1440],themes:Object.keys(tokens.theme_names),screenshots:screenshots.length,
     domSwitchP50Ms:times[Math.floor(times.length*.5)],domSwitchP95Ms:times[Math.floor(times.length*.95)],host:'UNKNOWN',coverage:[...coverage].sort(),findingCount:findings.length,acceptance:'NOT_ACCEPTED'};
+  // Frozen, proposed V0.32 golden hashes: identical bytes in two independent CI runs.
+  // No automatic rebaseline, tolerance, screenshot approval, or browser-version bypass.
+  if(candidateMode){
+    const g=json('docs/v6/UXF-006-V032-GOLDEN-CANDIDATE.json');
+    const key=x=>[x.theme,x.width,x.screen].join(':');
+    const compare=(expected,actual)=>{
+      const a=new Map(expected.map(x=>[key(x),x])),b=new Map(actual.map(x=>[key(x),x]));
+      if(a.size!==expected.length||b.size!==actual.length)throw Error('duplicate golden case');
+      return [...new Set([...a.keys(),...b.keys()])].filter(k=>{
+        const x=a.get(k),y=b.get(k);
+        return !x||!y||x.sha256!==y.sha256||JSON.stringify(x.pixels)!==JSON.stringify(y.pixels);
+      });
+    };
+    if(g.screenshots.length!==40||screenshots.length!==40)throw Error('golden matrix size');
+    // Negative checks exercise the same matcher; no silent missing/extra case or modified image.
+    const first=g.screenshots[0],modified={...first,sha256:'0'.repeat(64)};
+    if(compare([first],[first]).length!==0||compare([first],[modified]).length!==1||
+       compare([first],[]).length!==1||compare([],[first]).length!==1)throw Error('golden matcher self-test');
+    const identity=g.source_sha256===summary.sourceSha256&&g.base_sha256===summary.baseSha256&&
+      g.browser===summary.browser&&g.protocol===summary.protocol&&g.viewport_height===900&&g.device_scale_factor===1;
+    const mismatches=compare(g.screenshots,screenshots);
+    console.log(logPrefix+' GOLDEN CANDIDATE '+JSON.stringify({identity,matched:40-mismatches.length,total:40,mismatches,approved:false,method:'exact PNG SHA-256',negativeChecks:3}));
+    if(!identity||mismatches.length)throw Error('golden candidate changed; explicit review and controlled rebaseline required');
+  }
   console.log(logPrefix+' BROWSER SUMMARY '+JSON.stringify(summary));
   console.log(logPrefix+' TOKEN REVIEW '+JSON.stringify(contrastTokens.filter(x=>x.ratio<x.minimum)));
   console.log(logPrefix+' STATE CHECKS '+JSON.stringify(stateChecks));
