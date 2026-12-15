@@ -1,0 +1,1734 @@
+{
+  "head_sha": "4a64e59731493879301ad4ee1cf4fd9cfd1545b0",
+  "run_id": 49477892768,
+  "job_id": 152313860656,
+  "ci": "SUCCESS",
+  "required_steps": {
+    "Validate V6 governance registers": "success",
+    "Run npm test": "success",
+    "Run npm run build": "success"
+  },
+  "tests": {
+    "total": 329,
+    "passed": 323,
+    "skipped": 6,
+    "failed": 0,
+    "dpapi_passed": 3
+  },
+  "baseline": {
+    "matrix": [],
+    "screenshots": [],
+    "findings": [],
+    "reviewFrames": []
+  },
+  "candidate": {
+    "summary": {
+      "version": "0.32",
+      "sourceSha256": "6c688a7f5ceafee4c469f8c7820897fca7319a4172ba0179164028e6cdc509ef",
+      "baseSha256": "285abe95b5dbdd3b4d8e4dac68a34fd2cbf430a8a84202105227896bb07fff76",
+      "browser": "Chrome/158.0.8127.108",
+      "protocol": "1.3",
+      "renderCases": 520,
+      "viewports": [
+        320,
+        390,
+        820,
+        1440
+      ],
+      "themes": [
+        "original",
+        "midnight",
+        "slate",
+        "ocean",
+        "light"
+      ],
+      "screenshots": 40,
+      "domSwitchP50Ms": 8.4,
+      "domSwitchP95Ms": 18.8,
+      "host": "UNKNOWN",
+      "coverage": [
+        "badge",
+        "card",
+        "chart",
+        "drawer",
+        "empty",
+        "market_summary",
+        "market_switch",
+        "modal",
+        "navigation",
+        "position",
+        "progress",
+        "table",
+        "toast"
+      ],
+      "findingCount": 3,
+      "acceptance": "NOT_ACCEPTED"
+    },
+    "tokenReview": [],
+    "stateChecks": [
+      {
+        "id": "shared_chrome_original_320",
+        "status": "PASS",
+        "detail": {
+          "theme": "original",
+          "width": 320,
+          "regimes": [
+            "buy",
+            "",
+            "sell"
+          ],
+          "samples": 11,
+          "failed": []
+        }
+      },
+      {
+        "id": "synthetic_ui_states_original_320",
+        "status": "PASS",
+        "detail": {
+          "theme": "original",
+          "width": 320,
+          "ok": true,
+          "rows": [
+            {
+              "key": "loading",
+              "ok": true
+            },
+            {
+              "key": "empty",
+              "ok": true
+            },
+            {
+              "key": "stale",
+              "ok": true
+            },
+            {
+              "key": "error",
+              "ok": true
+            },
+            {
+              "key": "unknown",
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "shared_chrome_original_390",
+        "status": "PASS",
+        "detail": {
+          "theme": "original",
+          "width": 390,
+          "regimes": [
+            "buy",
+            "",
+            "sell"
+          ],
+          "samples": 11,
+          "failed": []
+        }
+      },
+      {
+        "id": "synthetic_ui_states_original_390",
+        "status": "PASS",
+        "detail": {
+          "theme": "original",
+          "width": 390,
+          "ok": true,
+          "rows": [
+            {
+              "key": "loading",
+              "ok": true
+            },
+            {
+              "key": "empty",
+              "ok": true
+            },
+            {
+              "key": "stale",
+              "ok": true
+            },
+            {
+              "key": "error",
+              "ok": true
+            },
+            {
+              "key": "unknown",
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "shared_chrome_original_820",
+        "status": "PASS",
+        "detail": {
+          "theme": "original",
+          "width": 820,
+          "regimes": [
+            "buy",
+            "",
+            "sell"
+          ],
+          "samples": 11,
+          "failed": []
+        }
+      },
+      {
+        "id": "synthetic_ui_states_original_820",
+        "status": "PASS",
+        "detail": {
+          "theme": "original",
+          "width": 820,
+          "ok": true,
+          "rows": [
+            {
+              "key": "loading",
+              "ok": true
+            },
+            {
+              "key": "empty",
+              "ok": true
+            },
+            {
+              "key": "stale",
+              "ok": true
+            },
+            {
+              "key": "error",
+              "ok": true
+            },
+            {
+              "key": "unknown",
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "shared_chrome_original_1440",
+        "status": "PASS",
+        "detail": {
+          "theme": "original",
+          "width": 1440,
+          "regimes": [
+            "buy",
+            "",
+            "sell"
+          ],
+          "samples": 12,
+          "failed": []
+        }
+      },
+      {
+        "id": "synthetic_ui_states_original_1440",
+        "status": "PASS",
+        "detail": {
+          "theme": "original",
+          "width": 1440,
+          "ok": true,
+          "rows": [
+            {
+              "key": "loading",
+              "ok": true
+            },
+            {
+              "key": "empty",
+              "ok": true
+            },
+            {
+              "key": "stale",
+              "ok": true
+            },
+            {
+              "key": "error",
+              "ok": true
+            },
+            {
+              "key": "unknown",
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "shared_chrome_midnight_320",
+        "status": "PASS",
+        "detail": {
+          "theme": "midnight",
+          "width": 320,
+          "regimes": [
+            "buy",
+            "",
+            "sell"
+          ],
+          "samples": 11,
+          "failed": []
+        }
+      },
+      {
+        "id": "synthetic_ui_states_midnight_320",
+        "status": "PASS",
+        "detail": {
+          "theme": "midnight",
+          "width": 320,
+          "ok": true,
+          "rows": [
+            {
+              "key": "loading",
+              "ok": true
+            },
+            {
+              "key": "empty",
+              "ok": true
+            },
+            {
+              "key": "stale",
+              "ok": true
+            },
+            {
+              "key": "error",
+              "ok": true
+            },
+            {
+              "key": "unknown",
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "shared_chrome_midnight_390",
+        "status": "PASS",
+        "detail": {
+          "theme": "midnight",
+          "width": 390,
+          "regimes": [
+            "buy",
+            "",
+            "sell"
+          ],
+          "samples": 11,
+          "failed": []
+        }
+      },
+      {
+        "id": "synthetic_ui_states_midnight_390",
+        "status": "PASS",
+        "detail": {
+          "theme": "midnight",
+          "width": 390,
+          "ok": true,
+          "rows": [
+            {
+              "key": "loading",
+              "ok": true
+            },
+            {
+              "key": "empty",
+              "ok": true
+            },
+            {
+              "key": "stale",
+              "ok": true
+            },
+            {
+              "key": "error",
+              "ok": true
+            },
+            {
+              "key": "unknown",
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "shared_chrome_midnight_820",
+        "status": "PASS",
+        "detail": {
+          "theme": "midnight",
+          "width": 820,
+          "regimes": [
+            "buy",
+            "",
+            "sell"
+          ],
+          "samples": 11,
+          "failed": []
+        }
+      },
+      {
+        "id": "synthetic_ui_states_midnight_820",
+        "status": "PASS",
+        "detail": {
+          "theme": "midnight",
+          "width": 820,
+          "ok": true,
+          "rows": [
+            {
+              "key": "loading",
+              "ok": true
+            },
+            {
+              "key": "empty",
+              "ok": true
+            },
+            {
+              "key": "stale",
+              "ok": true
+            },
+            {
+              "key": "error",
+              "ok": true
+            },
+            {
+              "key": "unknown",
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "shared_chrome_midnight_1440",
+        "status": "PASS",
+        "detail": {
+          "theme": "midnight",
+          "width": 1440,
+          "regimes": [
+            "buy",
+            "",
+            "sell"
+          ],
+          "samples": 12,
+          "failed": []
+        }
+      },
+      {
+        "id": "synthetic_ui_states_midnight_1440",
+        "status": "PASS",
+        "detail": {
+          "theme": "midnight",
+          "width": 1440,
+          "ok": true,
+          "rows": [
+            {
+              "key": "loading",
+              "ok": true
+            },
+            {
+              "key": "empty",
+              "ok": true
+            },
+            {
+              "key": "stale",
+              "ok": true
+            },
+            {
+              "key": "error",
+              "ok": true
+            },
+            {
+              "key": "unknown",
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "shared_chrome_slate_320",
+        "status": "PASS",
+        "detail": {
+          "theme": "slate",
+          "width": 320,
+          "regimes": [
+            "buy",
+            "",
+            "sell"
+          ],
+          "samples": 11,
+          "failed": []
+        }
+      },
+      {
+        "id": "synthetic_ui_states_slate_320",
+        "status": "PASS",
+        "detail": {
+          "theme": "slate",
+          "width": 320,
+          "ok": true,
+          "rows": [
+            {
+              "key": "loading",
+              "ok": true
+            },
+            {
+              "key": "empty",
+              "ok": true
+            },
+            {
+              "key": "stale",
+              "ok": true
+            },
+            {
+              "key": "error",
+              "ok": true
+            },
+            {
+              "key": "unknown",
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "shared_chrome_slate_390",
+        "status": "PASS",
+        "detail": {
+          "theme": "slate",
+          "width": 390,
+          "regimes": [
+            "buy",
+            "",
+            "sell"
+          ],
+          "samples": 11,
+          "failed": []
+        }
+      },
+      {
+        "id": "synthetic_ui_states_slate_390",
+        "status": "PASS",
+        "detail": {
+          "theme": "slate",
+          "width": 390,
+          "ok": true,
+          "rows": [
+            {
+              "key": "loading",
+              "ok": true
+            },
+            {
+              "key": "empty",
+              "ok": true
+            },
+            {
+              "key": "stale",
+              "ok": true
+            },
+            {
+              "key": "error",
+              "ok": true
+            },
+            {
+              "key": "unknown",
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "shared_chrome_slate_820",
+        "status": "PASS",
+        "detail": {
+          "theme": "slate",
+          "width": 820,
+          "regimes": [
+            "buy",
+            "",
+            "sell"
+          ],
+          "samples": 11,
+          "failed": []
+        }
+      },
+      {
+        "id": "synthetic_ui_states_slate_820",
+        "status": "PASS",
+        "detail": {
+          "theme": "slate",
+          "width": 820,
+          "ok": true,
+          "rows": [
+            {
+              "key": "loading",
+              "ok": true
+            },
+            {
+              "key": "empty",
+              "ok": true
+            },
+            {
+              "key": "stale",
+              "ok": true
+            },
+            {
+              "key": "error",
+              "ok": true
+            },
+            {
+              "key": "unknown",
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "shared_chrome_slate_1440",
+        "status": "PASS",
+        "detail": {
+          "theme": "slate",
+          "width": 1440,
+          "regimes": [
+            "buy",
+            "",
+            "sell"
+          ],
+          "samples": 12,
+          "failed": []
+        }
+      },
+      {
+        "id": "synthetic_ui_states_slate_1440",
+        "status": "PASS",
+        "detail": {
+          "theme": "slate",
+          "width": 1440,
+          "ok": true,
+          "rows": [
+            {
+              "key": "loading",
+              "ok": true
+            },
+            {
+              "key": "empty",
+              "ok": true
+            },
+            {
+              "key": "stale",
+              "ok": true
+            },
+            {
+              "key": "error",
+              "ok": true
+            },
+            {
+              "key": "unknown",
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "shared_chrome_ocean_320",
+        "status": "PASS",
+        "detail": {
+          "theme": "ocean",
+          "width": 320,
+          "regimes": [
+            "buy",
+            "",
+            "sell"
+          ],
+          "samples": 11,
+          "failed": []
+        }
+      },
+      {
+        "id": "synthetic_ui_states_ocean_320",
+        "status": "PASS",
+        "detail": {
+          "theme": "ocean",
+          "width": 320,
+          "ok": true,
+          "rows": [
+            {
+              "key": "loading",
+              "ok": true
+            },
+            {
+              "key": "empty",
+              "ok": true
+            },
+            {
+              "key": "stale",
+              "ok": true
+            },
+            {
+              "key": "error",
+              "ok": true
+            },
+            {
+              "key": "unknown",
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "shared_chrome_ocean_390",
+        "status": "PASS",
+        "detail": {
+          "theme": "ocean",
+          "width": 390,
+          "regimes": [
+            "buy",
+            "",
+            "sell"
+          ],
+          "samples": 11,
+          "failed": []
+        }
+      },
+      {
+        "id": "synthetic_ui_states_ocean_390",
+        "status": "PASS",
+        "detail": {
+          "theme": "ocean",
+          "width": 390,
+          "ok": true,
+          "rows": [
+            {
+              "key": "loading",
+              "ok": true
+            },
+            {
+              "key": "empty",
+              "ok": true
+            },
+            {
+              "key": "stale",
+              "ok": true
+            },
+            {
+              "key": "error",
+              "ok": true
+            },
+            {
+              "key": "unknown",
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "shared_chrome_ocean_820",
+        "status": "PASS",
+        "detail": {
+          "theme": "ocean",
+          "width": 820,
+          "regimes": [
+            "buy",
+            "",
+            "sell"
+          ],
+          "samples": 11,
+          "failed": []
+        }
+      },
+      {
+        "id": "synthetic_ui_states_ocean_820",
+        "status": "PASS",
+        "detail": {
+          "theme": "ocean",
+          "width": 820,
+          "ok": true,
+          "rows": [
+            {
+              "key": "loading",
+              "ok": true
+            },
+            {
+              "key": "empty",
+              "ok": true
+            },
+            {
+              "key": "stale",
+              "ok": true
+            },
+            {
+              "key": "error",
+              "ok": true
+            },
+            {
+              "key": "unknown",
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "shared_chrome_ocean_1440",
+        "status": "PASS",
+        "detail": {
+          "theme": "ocean",
+          "width": 1440,
+          "regimes": [
+            "buy",
+            "",
+            "sell"
+          ],
+          "samples": 12,
+          "failed": []
+        }
+      },
+      {
+        "id": "synthetic_ui_states_ocean_1440",
+        "status": "PASS",
+        "detail": {
+          "theme": "ocean",
+          "width": 1440,
+          "ok": true,
+          "rows": [
+            {
+              "key": "loading",
+              "ok": true
+            },
+            {
+              "key": "empty",
+              "ok": true
+            },
+            {
+              "key": "stale",
+              "ok": true
+            },
+            {
+              "key": "error",
+              "ok": true
+            },
+            {
+              "key": "unknown",
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "shared_chrome_light_320",
+        "status": "PASS",
+        "detail": {
+          "theme": "light",
+          "width": 320,
+          "regimes": [
+            "buy",
+            "",
+            "sell"
+          ],
+          "samples": 11,
+          "failed": []
+        }
+      },
+      {
+        "id": "synthetic_ui_states_light_320",
+        "status": "PASS",
+        "detail": {
+          "theme": "light",
+          "width": 320,
+          "ok": true,
+          "rows": [
+            {
+              "key": "loading",
+              "ok": true
+            },
+            {
+              "key": "empty",
+              "ok": true
+            },
+            {
+              "key": "stale",
+              "ok": true
+            },
+            {
+              "key": "error",
+              "ok": true
+            },
+            {
+              "key": "unknown",
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "shared_chrome_light_390",
+        "status": "PASS",
+        "detail": {
+          "theme": "light",
+          "width": 390,
+          "regimes": [
+            "buy",
+            "",
+            "sell"
+          ],
+          "samples": 11,
+          "failed": []
+        }
+      },
+      {
+        "id": "synthetic_ui_states_light_390",
+        "status": "PASS",
+        "detail": {
+          "theme": "light",
+          "width": 390,
+          "ok": true,
+          "rows": [
+            {
+              "key": "loading",
+              "ok": true
+            },
+            {
+              "key": "empty",
+              "ok": true
+            },
+            {
+              "key": "stale",
+              "ok": true
+            },
+            {
+              "key": "error",
+              "ok": true
+            },
+            {
+              "key": "unknown",
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "shared_chrome_light_820",
+        "status": "PASS",
+        "detail": {
+          "theme": "light",
+          "width": 820,
+          "regimes": [
+            "buy",
+            "",
+            "sell"
+          ],
+          "samples": 11,
+          "failed": []
+        }
+      },
+      {
+        "id": "synthetic_ui_states_light_820",
+        "status": "PASS",
+        "detail": {
+          "theme": "light",
+          "width": 820,
+          "ok": true,
+          "rows": [
+            {
+              "key": "loading",
+              "ok": true
+            },
+            {
+              "key": "empty",
+              "ok": true
+            },
+            {
+              "key": "stale",
+              "ok": true
+            },
+            {
+              "key": "error",
+              "ok": true
+            },
+            {
+              "key": "unknown",
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "shared_chrome_light_1440",
+        "status": "PASS",
+        "detail": {
+          "theme": "light",
+          "width": 1440,
+          "regimes": [
+            "buy",
+            "",
+            "sell"
+          ],
+          "samples": 12,
+          "failed": []
+        }
+      },
+      {
+        "id": "synthetic_ui_states_light_1440",
+        "status": "PASS",
+        "detail": {
+          "theme": "light",
+          "width": 1440,
+          "ok": true,
+          "rows": [
+            {
+              "key": "loading",
+              "ok": true
+            },
+            {
+              "key": "empty",
+              "ok": true
+            },
+            {
+              "key": "stale",
+              "ok": true
+            },
+            {
+              "key": "error",
+              "ok": true
+            },
+            {
+              "key": "unknown",
+              "ok": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "modal_focus_trap_restore",
+        "status": "PASS",
+        "detail": {
+          "initial": true,
+          "escapes": 0,
+          "restored": true
+        }
+      },
+      {
+        "id": "drawer_focus_trap_restore",
+        "status": "PASS",
+        "detail": {
+          "initial": true,
+          "escapes": 0,
+          "restored": true
+        }
+      },
+      {
+        "id": "demo_incident_label",
+        "status": "PASS",
+        "detail": {
+          "synthetic": true
+        }
+      },
+      {
+        "id": "reduced_motion",
+        "status": "PASS",
+        "detail": {
+          "match": true,
+          "animated": 0
+        }
+      },
+      {
+        "id": "explicit_empty_filter",
+        "status": "PASS",
+        "detail": {
+          "syntheticFilter": true
+        }
+      },
+      {
+        "id": "synthetic_chart_keyboard_table",
+        "status": "PASS",
+        "detail": {
+          "first": true,
+          "second": true,
+          "last": true,
+          "reset": true,
+          "table": true
+        }
+      }
+    ],
+    "matrix": [
+      {
+        "theme": "original",
+        "width": 320,
+        "views": 26,
+        "samples": 329,
+        "excluded": 2623,
+        "contrastFailures": 0
+      },
+      {
+        "theme": "original",
+        "width": 390,
+        "views": 26,
+        "samples": 329,
+        "excluded": 2623,
+        "contrastFailures": 0
+      },
+      {
+        "theme": "original",
+        "width": 820,
+        "views": 26,
+        "samples": 336,
+        "excluded": 2636,
+        "contrastFailures": 0
+      },
+      {
+        "theme": "original",
+        "width": 1440,
+        "views": 26,
+        "samples": 336,
+        "excluded": 2636,
+        "contrastFailures": 0
+      },
+      {
+        "theme": "midnight",
+        "width": 320,
+        "views": 26,
+        "samples": 329,
+        "excluded": 2623,
+        "contrastFailures": 0
+      },
+      {
+        "theme": "midnight",
+        "width": 390,
+        "views": 26,
+        "samples": 329,
+        "excluded": 2623,
+        "contrastFailures": 0
+      },
+      {
+        "theme": "midnight",
+        "width": 820,
+        "views": 26,
+        "samples": 336,
+        "excluded": 2636,
+        "contrastFailures": 0
+      },
+      {
+        "theme": "midnight",
+        "width": 1440,
+        "views": 26,
+        "samples": 336,
+        "excluded": 2636,
+        "contrastFailures": 0
+      },
+      {
+        "theme": "slate",
+        "width": 320,
+        "views": 26,
+        "samples": 326,
+        "excluded": 2623,
+        "contrastFailures": 0
+      },
+      {
+        "theme": "slate",
+        "width": 390,
+        "views": 26,
+        "samples": 326,
+        "excluded": 2623,
+        "contrastFailures": 0
+      },
+      {
+        "theme": "slate",
+        "width": 820,
+        "views": 26,
+        "samples": 335,
+        "excluded": 2636,
+        "contrastFailures": 0
+      },
+      {
+        "theme": "slate",
+        "width": 1440,
+        "views": 26,
+        "samples": 335,
+        "excluded": 2636,
+        "contrastFailures": 0
+      },
+      {
+        "theme": "ocean",
+        "width": 320,
+        "views": 26,
+        "samples": 329,
+        "excluded": 2623,
+        "contrastFailures": 0
+      },
+      {
+        "theme": "ocean",
+        "width": 390,
+        "views": 26,
+        "samples": 329,
+        "excluded": 2623,
+        "contrastFailures": 0
+      },
+      {
+        "theme": "ocean",
+        "width": 820,
+        "views": 26,
+        "samples": 336,
+        "excluded": 2636,
+        "contrastFailures": 0
+      },
+      {
+        "theme": "ocean",
+        "width": 1440,
+        "views": 26,
+        "samples": 336,
+        "excluded": 2636,
+        "contrastFailures": 0
+      },
+      {
+        "theme": "light",
+        "width": 320,
+        "views": 26,
+        "samples": 531,
+        "excluded": 176,
+        "contrastFailures": 0
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "views": 26,
+        "samples": 531,
+        "excluded": 176,
+        "contrastFailures": 0
+      },
+      {
+        "theme": "light",
+        "width": 820,
+        "views": 26,
+        "samples": 539,
+        "excluded": 176,
+        "contrastFailures": 0
+      },
+      {
+        "theme": "light",
+        "width": 1440,
+        "views": 26,
+        "samples": 541,
+        "excluded": 176,
+        "contrastFailures": 0
+      }
+    ],
+    "screenshots": [
+      {
+        "theme": "original",
+        "width": 320,
+        "screen": "quant_registry",
+        "sha256": "a7e4fe7822ccfa947a8a7177cfbbfc566bc6d8ad8930ae1fca491f3ac9c2e482",
+        "pixels": [
+          320,
+          900
+        ]
+      },
+      {
+        "theme": "original",
+        "width": 320,
+        "screen": "dashboard",
+        "sha256": "0cc18da2c2f5bc388a70f946370811d6e90bc1c62d17ca3a362ae45b8952fbcd",
+        "pixels": [
+          320,
+          900
+        ]
+      },
+      {
+        "theme": "original",
+        "width": 390,
+        "screen": "quant_registry",
+        "sha256": "4aa0aa940b675a48f0b47be7762d2626762ac6c3aa05e639ef14f41e8a6b0f83",
+        "pixels": [
+          390,
+          900
+        ]
+      },
+      {
+        "theme": "original",
+        "width": 390,
+        "screen": "dashboard",
+        "sha256": "5b0cb32ba6bb035c4060233c8645d3ec7421122ce5479a52aa7a90472743ac51",
+        "pixels": [
+          390,
+          900
+        ]
+      },
+      {
+        "theme": "original",
+        "width": 820,
+        "screen": "quant_registry",
+        "sha256": "fc8e0ce1bd94523cb27b97f9107a4867f2fe602100f957d9285120b54be3c9a8",
+        "pixels": [
+          820,
+          900
+        ]
+      },
+      {
+        "theme": "original",
+        "width": 820,
+        "screen": "dashboard",
+        "sha256": "730eaf34ddd13fddf6e6afbb9aae198422fde33b60645adc53963a8a7a2eeb84",
+        "pixels": [
+          820,
+          900
+        ]
+      },
+      {
+        "theme": "original",
+        "width": 1440,
+        "screen": "quant_registry",
+        "sha256": "65952a6bfc035be8ece104531361e24f157b2da42b76abcfa58440208d0e57c8",
+        "pixels": [
+          1440,
+          900
+        ]
+      },
+      {
+        "theme": "original",
+        "width": 1440,
+        "screen": "dashboard",
+        "sha256": "b72e04c7be28f99f03b1602e8cd4541fb73002f14450f35120b80cb53300a12f",
+        "pixels": [
+          1440,
+          900
+        ]
+      },
+      {
+        "theme": "midnight",
+        "width": 320,
+        "screen": "quant_registry",
+        "sha256": "8d085fed1492aa0212d093de177900de674bdf4f2938e376e7d8eb4e8811cb10",
+        "pixels": [
+          320,
+          900
+        ]
+      },
+      {
+        "theme": "midnight",
+        "width": 320,
+        "screen": "dashboard",
+        "sha256": "acd290a31ce4473928e9b9c406ad916d61ae05707b794fba196e2aa3240f54a5",
+        "pixels": [
+          320,
+          900
+        ]
+      },
+      {
+        "theme": "midnight",
+        "width": 390,
+        "screen": "quant_registry",
+        "sha256": "3d4c0fd63b705781fc1a53b88bfb9c8a7910e8c1ca03f4ca82ea1056bad70ec6",
+        "pixels": [
+          390,
+          900
+        ]
+      },
+      {
+        "theme": "midnight",
+        "width": 390,
+        "screen": "dashboard",
+        "sha256": "83afc8439d210c52a9853901a3f6717addc8633731bf8924557fb8c68e29cfa2",
+        "pixels": [
+          390,
+          900
+        ]
+      },
+      {
+        "theme": "midnight",
+        "width": 820,
+        "screen": "quant_registry",
+        "sha256": "c964f98d533ce12c11180070b6e88663eb1be9eb2bf22013b56b823ce7577090",
+        "pixels": [
+          820,
+          900
+        ]
+      },
+      {
+        "theme": "midnight",
+        "width": 820,
+        "screen": "dashboard",
+        "sha256": "f96c8f8652bc7deb78b5c4586de552dc3c1b797b56ec91de2776347d2e2c61cd",
+        "pixels": [
+          820,
+          900
+        ]
+      },
+      {
+        "theme": "midnight",
+        "width": 1440,
+        "screen": "quant_registry",
+        "sha256": "aac7e32d177e46e97ee1b147adaded21a34902ad8d373480e7c57a869fe71d45",
+        "pixels": [
+          1440,
+          900
+        ]
+      },
+      {
+        "theme": "midnight",
+        "width": 1440,
+        "screen": "dashboard",
+        "sha256": "1a603c44c3c1f4bcb8934a05f3383d6124329ee6876c2e244a8fc0fae5507251",
+        "pixels": [
+          1440,
+          900
+        ]
+      },
+      {
+        "theme": "slate",
+        "width": 320,
+        "screen": "quant_registry",
+        "sha256": "996e24b13ee3b64e2cd2dd8f63f9d1f5f8744952632b0a6e4cf26a8f51fd4c3d",
+        "pixels": [
+          320,
+          900
+        ]
+      },
+      {
+        "theme": "slate",
+        "width": 320,
+        "screen": "dashboard",
+        "sha256": "3cf5fbd000ec1e28d982c0eccbdde1e5305770b859aa49355ba77acde34b2459",
+        "pixels": [
+          320,
+          900
+        ]
+      },
+      {
+        "theme": "slate",
+        "width": 390,
+        "screen": "quant_registry",
+        "sha256": "156d7cedc0b7e5ebd0d205d75cefb1da46c7cff469acc0f9a2302727abd1f45e",
+        "pixels": [
+          390,
+          900
+        ]
+      },
+      {
+        "theme": "slate",
+        "width": 390,
+        "screen": "dashboard",
+        "sha256": "d65dafcffe59b3ba1ef7cea2dd27ffa08b7c3dad67aff6ca3ddaf7dd94c04265",
+        "pixels": [
+          390,
+          900
+        ]
+      },
+      {
+        "theme": "slate",
+        "width": 820,
+        "screen": "quant_registry",
+        "sha256": "01d75ccc365f7c0146792a05dc9c113822acd2eecd612b199c30ad27bd526300",
+        "pixels": [
+          820,
+          900
+        ]
+      },
+      {
+        "theme": "slate",
+        "width": 820,
+        "screen": "dashboard",
+        "sha256": "1c6c2c158a3d5d7ca29a0fd2803e24a08fca0eedfdb40debb5e6e6583cd96d1b",
+        "pixels": [
+          820,
+          900
+        ]
+      },
+      {
+        "theme": "slate",
+        "width": 1440,
+        "screen": "quant_registry",
+        "sha256": "5e98e230368a256b20b4beead8427e99917822b68516f9ae7e0f0661e68c02dd",
+        "pixels": [
+          1440,
+          900
+        ]
+      },
+      {
+        "theme": "slate",
+        "width": 1440,
+        "screen": "dashboard",
+        "sha256": "7c8af915abab51467e27b07db2a8ec00edbb732dec8f1ff85541227a21978097",
+        "pixels": [
+          1440,
+          900
+        ]
+      },
+      {
+        "theme": "ocean",
+        "width": 320,
+        "screen": "quant_registry",
+        "sha256": "41f03624ab3117afbc95b4500614888e1149c3db817a059a27e833d94be8224f",
+        "pixels": [
+          320,
+          900
+        ]
+      },
+      {
+        "theme": "ocean",
+        "width": 320,
+        "screen": "dashboard",
+        "sha256": "cbffb1ece64fac8d467f5f76d79f95917ff118400f76b2b8fe728219df6feb22",
+        "pixels": [
+          320,
+          900
+        ]
+      },
+      {
+        "theme": "ocean",
+        "width": 390,
+        "screen": "quant_registry",
+        "sha256": "da2beae025b700c4772e9ac841351fcd3f2ddfaec46c5bbaa357bfa619dd4e58",
+        "pixels": [
+          390,
+          900
+        ]
+      },
+      {
+        "theme": "ocean",
+        "width": 390,
+        "screen": "dashboard",
+        "sha256": "34f2e71cf9c85c41d03c3e3ad16f338850e929443edbfc115e7c0fc6be0083fe",
+        "pixels": [
+          390,
+          900
+        ]
+      },
+      {
+        "theme": "ocean",
+        "width": 820,
+        "screen": "quant_registry",
+        "sha256": "1a261f8c1a71ab4d3560126875569ebf0ed58f158f69f3eb14cf0ebf8850dba2",
+        "pixels": [
+          820,
+          900
+        ]
+      },
+      {
+        "theme": "ocean",
+        "width": 820,
+        "screen": "dashboard",
+        "sha256": "0cc13055c6928f307513f8088300825c37597274df79f72025b639e38e0ac2de",
+        "pixels": [
+          820,
+          900
+        ]
+      },
+      {
+        "theme": "ocean",
+        "width": 1440,
+        "screen": "quant_registry",
+        "sha256": "e2890e8619ce93ae31f636bac641a58160815ffbe0606ef10cbd4409bfaa0b00",
+        "pixels": [
+          1440,
+          900
+        ]
+      },
+      {
+        "theme": "ocean",
+        "width": 1440,
+        "screen": "dashboard",
+        "sha256": "52c8aa5c5b91a956e53794d8796d399fd5672fc9d8484af94d4dbdc2b7000c23",
+        "pixels": [
+          1440,
+          900
+        ]
+      },
+      {
+        "theme": "light",
+        "width": 320,
+        "screen": "quant_registry",
+        "sha256": "5b058613cb5e174a278f4dfa03364ee79e462841fb32947033f28f5f3a99e5eb",
+        "pixels": [
+          320,
+          900
+        ]
+      },
+      {
+        "theme": "light",
+        "width": 320,
+        "screen": "dashboard",
+        "sha256": "fc8b9ad19e656bb69684e37dad482d3c0a7242b9fc836c01af3270fc55a6b8d9",
+        "pixels": [
+          320,
+          900
+        ]
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "screen": "quant_registry",
+        "sha256": "f22a7fb0fc0b73d499e5c4edec96e62fb024ce4ed234947f7edacff45649a5b7",
+        "pixels": [
+          390,
+          900
+        ]
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "screen": "dashboard",
+        "sha256": "c12b69b9c0fa82edb4f8b13fc25cd9c9c9fd070a755f4003010f990bb54d8502",
+        "pixels": [
+          390,
+          900
+        ]
+      },
+      {
+        "theme": "light",
+        "width": 820,
+        "screen": "quant_registry",
+        "sha256": "208a4f97f91941f54377ea598c75aff3a4f6e92353ca8c0b813f413a262866e6",
+        "pixels": [
+          820,
+          900
+        ]
+      },
+      {
+        "theme": "light",
+        "width": 820,
+        "screen": "dashboard",
+        "sha256": "379425e78880de83edb4fc04fe8c54a8e04842472f1b19b9b525eaf27fc95fd3",
+        "pixels": [
+          820,
+          900
+        ]
+      },
+      {
+        "theme": "light",
+        "width": 1440,
+        "screen": "quant_registry",
+        "sha256": "470fc81f26ba14a69082d956a0cc102e888169a69a85f52b670844389e2bf824",
+        "pixels": [
+          1440,
+          900
+        ]
+      },
+      {
+        "theme": "light",
+        "width": 1440,
+        "screen": "dashboard",
+        "sha256": "c0fd346b044dc9b6f9fc658288d0ebe0c8dde97a1ab0677023114f156df37ca4",
+        "pixels": [
+          1440,
+          900
+        ]
+      }
+    ],
+    "findings": [
+      {
+        "id": "actual_loading_stale_error",
+        "detail": "NOT_PROVEN: real integration UIX-007; V0.32 synthetic specimen tested separately"
+      },
+      {
+        "id": "visual_reference",
+        "detail": "Screenshots captured and hashed; synthetic dashboard JPEG review samples logged; no reviewed golden image set or image-diff approval"
+      },
+      {
+        "id": "playwright",
+        "detail": "R43 remains CANDIDATE; native CDP diagnostic, not Playwright acceptance"
+      }
+    ],
+    "reviewFrames": [
+      {
+        "theme": "original",
+        "width": 1440,
+        "screen": "dashboard",
+        "sha256": "0dd865f8c7ac0645303b0e5b4cb51243bc2c7981c2454df06040e5467793a512",
+        "total": 8
+      },
+      {
+        "theme": "midnight",
+        "width": 1440,
+        "screen": "dashboard",
+        "sha256": "b12ea0b756f008eaa0de21c8613bf86c3482e093426032ccf3c212a721a3f314",
+        "total": 8
+      },
+      {
+        "theme": "slate",
+        "width": 390,
+        "screen": "dashboard",
+        "sha256": "a5749dd796cf43cf43f8bbcfb0b37fd7b809fbbc4f2b7e8310d206328bf80025",
+        "total": 4
+      },
+      {
+        "theme": "slate",
+        "width": 1440,
+        "screen": "dashboard",
+        "sha256": "38d0554e5da54179180b1b269d0367b2165ac77fd0b562b0e5f4e9bc6d135aa0",
+        "total": 7
+      },
+      {
+        "theme": "ocean",
+        "width": 1440,
+        "screen": "dashboard",
+        "sha256": "02eea5ace82b60e8e3bf5f0e1443d91e1893ac311ebc8018787454f3663d489e",
+        "total": 8
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "screen": "dashboard",
+        "sha256": "db04978c6ff884681314c16c73bfa2332b6e94556eb27a04cf22c01949ef8793",
+        "total": 4
+      },
+      {
+        "theme": "light",
+        "width": 1440,
+        "screen": "dashboard",
+        "sha256": "c566c49752c754944cea7161565c07f4877958abf156d2012833875b930e957c",
+        "total": 8
+      }
+    ]
+  },
+  "bundledOsv": {
+    "count": 81,
+    "results": 81,
+    "hits": [],
+    "nativeComponents": [
+      {
+        "name": "libwebp",
+        "version": "upstream pinned commit 3757b8afeb54e305eaef18502812a9a88b7ed662; packaged wasm matches tagged Git blob; OSV commit query zero hits",
+        "commit": "3757b8afeb54e305eaef18502812a9a88b7ed662",
+        "license": "BSD-3-Clause + patent grant"
+      },
+      {
+        "name": "Emscripten",
+        "version": "UNKNOWN exact build; upstream tested emcc 6.0.2, build script uses latest",
+        "license": "MIT OR NCSA"
+      }
+    ],
+    "status": "NPM_ONLY_PASS_NATIVE_UNKNOWN",
+    "installed": false,
+    "executed": false
+  },
+  "native": {
+    "wasmEvidence": {
+      "gitBlob": "123677272bfbc4370d80c10e88770d894e346ee8",
+      "bytes": 565369,
+      "compilerStrings": []
+    },
+    "sourceCommit": "3757b8afeb54e305eaef18502812a9a88b7ed662",
+    "libwebpCommitAdvisories": [],
+    "emscriptenExactVersion": "UNKNOWN unless compiler evidence proves it",
+    "installed": false,
+    "executed": false
+  },
+  "acceptance": "NOT_ACCEPTED",
+  "visualReview": {
+    "scope": "Assistant inspected two actual candidate dashboard JPEG frames; not user approval or golden comparison",
+    "frames": [
+      {
+        "theme": "slate",
+        "width": 390,
+        "screen": "dashboard",
+        "sha256": "a5749dd796cf43cf43f8bbcfb0b37fd7b809fbbc4f2b7e8310d206328bf80025",
+        "total": 4
+      },
+      {
+        "theme": "light",
+        "width": 1440,
+        "screen": "dashboard",
+        "sha256": "c566c49752c754944cea7161565c07f4877958abf156d2012833875b930e957c",
+        "total": 8
+      }
+    ],
+    "observations": [
+      "Daylight desktop fixed market buy badge and disconnected warning visibly darker; V0.32 context label present",
+      "Slate mobile market bar and disconnected warning visible; position cards remain arranged"
+    ],
+    "limitations": [
+      "Two candidate dashboard frames only; no full pixel diff or user-approved golden baseline",
+      "Gradient and other excluded samples remain outside computed contrast coverage",
+      "Exact Emscripten build remains UNKNOWN; no Playwright execution",
+      "Real integration and host performance remain UNKNOWN"
+    ]
+  }
+}
