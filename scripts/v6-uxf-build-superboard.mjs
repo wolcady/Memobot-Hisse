@@ -34,6 +34,9 @@ if(process.argv.includes('--check')||process.argv.includes('--write-preview')){
   const original=execFileSync('git',['show','HEAD:design/v6/v0.31/prototype.html'],{cwd:root,maxBuffer:2*1024*1024});
   const output=buildSuperboard(original);
   if(process.argv.includes('--check')){
+    const archived=execFileSync('git',['show','HEAD:'+manifest.archive.path],{cwd:root,maxBuffer:2*1024*1024});
+    need(archived.length===manifest.archive.bytes&&hash(archived)===manifest.archive.sha256&&archived.equals(output),'accepted V0.33 archive mismatch');
+    console.log('V0.33 accepted archive byte equality PASS '+hash(archived));
     const escape=v=>String(v).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
     const ctx={jEsc:escape,nativeCurrency:t=>t.k==='bist'?'₺':'$',num:(n,d)=>Number(n).toFixed(d),stopPrice:t=>t.planStop,targetPrice:t=>t.planTarget,jStrategy:()=> 'Demo Strategy',jdPreview:()=>'<button data-jtab="chart">Chart</button>',journalReview:()=>'<div>LEGACY REVIEW</div>',marketNames:{bist:'BIST',us:'US'},sideLabel:t=>t.side,atSource:()=> 'DEMO'};
     runInNewContext(js,ctx,{timeout:1000});

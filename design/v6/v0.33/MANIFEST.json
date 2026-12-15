@@ -1,6 +1,6 @@
 {
   "version": "0.33",
-  "status": "PROPOSED_NOT_ACCEPTED",
+  "status": "ACCEPTED_VISUAL_DESIGN",
   "base_version": "0.32",
   "base_sha256": "6c688a7f5ceafee4c469f8c7820897fca7319a4172ba0179164028e6cdc509ef",
   "source_components": [
@@ -9,12 +9,23 @@
   ],
   "builder": "scripts/v6-uxf-build-superboard.mjs",
   "scope": "Open recommendation-linked BIST/US stock detail only; existing review functionality preserved; synthetic demonstration",
-  "user_instruction": "15.12.2026 — user requested TradingView-style Superboard instead of notes in recommendation-stock detail reached from open positions. Design revision only; no live V5 or UIX implementation authorization.",
-  "visual_review": "PENDING",
+  "user_instruction": "15.12.2026 — user requested TradingView-style Superboard instead of notes in recommendation-stock detail reached from open positions. Design revision only; no live V5 or UIX implementation authorization.; 15.12.2026 — owner reviewed the Space V0.33 interactive prototype and said: 'çok güzel oldu bunu githuba kesinlikle herşeyi ile kaydet'. Visual design accepted; explicit archive authorization for the reviewed demo in existing GitHub repository. No live runtime, data-provider, order, or release authority.",
+  "visual_review": "OWNER_APPROVED",
   "runtime": "NOT_IMPLEMENTED",
   "dependency_activation": "NONE",
   "target_tasks": [
     "V6-UIX-002",
     "V6-UIX-007"
-  ]
+  ],
+  "archive": {
+    "path": "design/v6/v0.33/prototype.html",
+    "bytes": 716238,
+    "sha256": "6600f0e99a9cbbae7bcf58cee2c128806252fee53e6bc8c5aeab817672d956b6",
+    "source": "Exact reviewed Space preview and matching deterministic CI output",
+    "build_commit": "a04ec686d916b196650a94e70fb9344ad3913fc6",
+    "ci_run_id": 49556691942,
+    "ci_job_id": 152585050553,
+    "ci_conclusion": "success"
+  },
+  "archive_check": "Git blob SHA-256, byte length and byte-for-byte equality against rebuilt V0.33"
 }

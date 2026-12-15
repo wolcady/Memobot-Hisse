@@ -597,13 +597,15 @@
         "Keep review tab only",
         "Superboard with preserved nested review for eligible stocks (selected)"
       ],
-      "consequences": "V0.33 separate design candidate; UIX-002/007 retain PLANNED, no task or phase count change. Real signal linkage and data rights, browser/visual/authority acceptance pending.",
+      "consequences": "V0.33 separate design candidate; UIX-002/007 retain PLANNED, no task or phase count change. Real signal linkage and data rights, browser/visual/authority acceptance pending. Owner approved visual design and exact archive; UIX runtime and integrated acceptance remain pending.",
       "supersedes": null,
-      "approval_ref": "15.12.2026 — user requested TradingView-style Superboard instead of notes in recommendation-stock detail reached from open positions. Design revision only; no live V5 or UIX implementation authorization.",
+      "approval_ref": "15.12.2026 — user requested TradingView-style Superboard instead of notes in recommendation-stock detail reached from open positions. Design revision only; no live V5 or UIX implementation authorization.; 15.12.2026 — owner reviewed the Space V0.33 interactive prototype and said: 'çok güzel oldu bunu githuba kesinlikle herşeyi ile kaydet'. Visual design accepted; explicit archive authorization for the reviewed demo in existing GitHub repository. No live runtime, data-provider, order, or release authority.",
       "evidence": [
         "docs/v6/UIX-002-SUPERBOARD.md",
         "design/v6/v0.33/MANIFEST.json",
-        "scripts/v6-uxf-build-superboard.mjs"
+        "scripts/v6-uxf-build-superboard.mjs",
+        "design/v6/v0.33/prototype.html",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/49556691942"
       ],
       "history": [
         {
@@ -617,6 +619,18 @@
           "approval_ref": "15.12.2026 — user requested TradingView-style Superboard instead of notes in recommendation-stock detail reached from open positions. Design revision only; no live V5 or UIX implementation authorization.",
           "commit_sha": null,
           "ci_run_id": null
+        },
+        {
+          "status": "DONE",
+          "reason": "15.12.2026 — owner reviewed the Space V0.33 interactive prototype and said: 'çok güzel oldu bunu githuba kesinlikle herşeyi ile kaydet'. Visual design accepted; explicit archive authorization for the reviewed demo in existing GitHub repository. No live runtime, data-provider, order, or release authority.",
+          "evidence": [
+            "design/v6/v0.33/prototype.html",
+            "design/v6/v0.33/MANIFEST.json",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/49556691942"
+          ],
+          "approval_ref": "15.12.2026 — owner reviewed the Space V0.33 interactive prototype and said: 'çok güzel oldu bunu githuba kesinlikle herşeyi ile kaydet'. Visual design accepted; explicit archive authorization for the reviewed demo in existing GitHub repository. No live runtime, data-provider, order, or release authority.",
+          "commit_sha": "a04ec686d916b196650a94e70fb9344ad3913fc6",
+          "ci_run_id": 49556691942
         }
       ]
     }
