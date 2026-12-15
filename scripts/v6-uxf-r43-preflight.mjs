@@ -80,3 +80,6 @@ try {
   // Do not confuse a diagnostic CI with package approval; fail closed before any install.
   console.log('R43 SECURITY PREFLIGHT '+JSON.stringify({...identity,status:'NOT_CLEARED',reason:String(error.message).slice(0,250),executed:false,installed:false}));
 }
+
+// Alternate version read-only discovery under the same task/CI scope.
+await import('./v6-uxf-r43-alternative-preflight.mjs');
