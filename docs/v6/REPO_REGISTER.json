@@ -413,7 +413,10 @@
         "CI 49318598145 job 151755292717: 81/81 bundled npm OSV results zero hits. Upstream v1.66.0 codec build source pins libwebp commit 3757b8afeb54e305eaef18502812a9a88b7ed662; verify published wasm git blob 123677272bfbc4370d80c10e88770d894e346ee8 and OSV commit; emcc 6.0.2 tested, build uses latest, exact compiler UNKNOWN. No execution/install.",
         "CI 49322333376 / job 151768786944: actual shipped wasm 565369 bytes, exact upstream Git blob match; libwebp pin commit OSV zero hits; no compiler version strings. Emscripten exact version UNKNOWN. Alternative pre-WebP v1.61.1 (23.06.2026) identified read-only but older, unreviewed, not selected or approved. No installation or execution until scope/security decision.",
         "scripts/v6-uxf-r43-alternative-preflight.mjs",
-        "Read-only alternate 1.61.1 inventory and OSV preflight following user 'devam'; official upstream tests/installation/bundle-licenses.spec.ts and utils/build/bundle_report.js reviewed. Existing 1.66.0 pin retained until explicit new pin decision; no install or execution."
+        "Read-only alternate 1.61.1 inventory and OSV preflight following user 'devam'; official upstream tests/installation/bundle-licenses.spec.ts and utils/build/bundle_report.js reviewed. Existing 1.66.0 pin retained until explicit new pin decision; no install or execution.",
+        "docs/v6/UXF-006-R43-ALTERNATIVE-RESULTS.json",
+        "scripts/v6-uxf-playwright.mjs",
+        "1.61.1 rejected on security evidence. Approved 1.66.0 exact JS-only isolated prototype automation; unknown native codec excluded, full package not cleared; CI acceptance pending."
       ]
     },
     {

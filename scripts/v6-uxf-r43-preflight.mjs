@@ -1,7 +1,10 @@
 // R43 exact test-only package preflight. No package execution or installation.
 import { createHash } from 'node:crypto';
 import { gunzipSync } from 'node:zlib';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { tmpdir } from 'node:os';
+import { execFileSync } from 'node:child_process';
 import { resolve } from 'node:path';
 const root=resolve(import.meta.dirname,'..');
 const task=JSON.parse(readFileSync(resolve(root,'docs/v6/TASK_REGISTER.json'),'utf8')).records.find(x=>x.id==='V6-UXF-006');
@@ -30,6 +33,7 @@ try {
   need('sha512-'+createHash('sha512').update(tarball).digest('base64')===dist.integrity,'tarball SHA-512 mismatch');
   const tar=gunzipSync(tarball,{maxOutputLength:128*1024*1024});
   let pkg,license,notices,files=0;
+  const regularFiles=[],nativeFiles=[];
   let wasmEvidence=null;
   const bundledLicenseFiles=[];
   const seen=new Set();
@@ -43,6 +47,9 @@ try {
     need(['','0','5'].includes(type),'unexpected archive entry type '+type);
     need(!seen.has(path),'duplicate archive path');seen.add(path);files++;
     const content=tar.subarray(pos+512,pos+512+size);
+    need(path.split('/').every(part=>part===''||/^[A-Za-z0-9._@-]+$/.test(part)),'unsafe archive filename');
+    if(type!== '5')regularFiles.push({path,content});
+    if(/\.(wasm|node|dll|exe|so|dylib)$/i.test(path))nativeFiles.push(path);
     if(path==='package/lib/webp_codec.wasm'){
       const gitBlob=createHash('sha1').update(Buffer.from('blob '+content.length+'\0')).update(content).digest('hex');
       // Inspect only static bytes, never instantiate or execute the wasm.
@@ -76,10 +83,33 @@ try {
   const hits=batch.results.flatMap((x,i)=>(x.vulns??[]).map(v=>({name:queries[i].package.name,version:queries[i].version,id:v.id})));
   console.log('R43 BUNDLED OSV '+JSON.stringify({count:queries.length,results:batch.results.length,hits,nativeComponents:inventory.native_components,status:hits.length?'REVIEW_ADVISORIES':'NPM_ONLY_PASS_NATIVE_UNKNOWN',installed:false,executed:false}));
   console.log('R43 SECURITY PREFLIGHT '+JSON.stringify({...identity,status:'PASS_METADATA_BYTES_OSV',integrity:dist.integrity,tarball:dist.tarball,bytes:tarball.length,files,license:pkg.license,noticesPresent:!!notices,bundledLicenseFiles,osvAdvisories:0,dependencies:0,executed:false,installed:false}));
+  // The unknown Emscripten build is NOT cleared or installed. Execute only the
+  // previously approved pinned JS browser-automation scope, with the codec file
+  // physically absent and Node WebAssembly unavailable. Upstream webp.ts proves
+  // the generated module factory is lazy and reads this exact file first.
+  need(hits.length===0&&(nativeAdvisories.vulns??[]).length===0,'advisory present');
+  need(notices&&JSON.stringify(nativeFiles)===JSON.stringify(['package/lib/webp_codec.wasm']),'unreviewed native artifact or notices');
+  const temp=mkdtempSync(resolve(tmpdir(),'memobot-r43-js-'));
+  try{
+    for(const {path,content} of regularFiles){
+      if(path==='package/lib/webp_codec.wasm')continue;
+      const target=resolve(temp,path);
+      need(target.startsWith(temp+'\\')||target.startsWith(temp+'/'),'archive target outside temporary directory');
+      mkdirSync(dirname(target),{recursive:true});
+      writeFileSync(target,content,{flag:'wx'});
+    }
+    const childEnv=Object.fromEntries(Object.entries(process.env).filter(([k])=>/^(PATH|SystemRoot|WINDIR|COMSPEC|PATHEXT|TEMP|TMP|USERPROFILE|LOCALAPPDATA|APPDATA|ProgramFiles(\(x86\))?|ProgramData|SystemDrive|NUMBER_OF_PROCESSORS|PROCESSOR_ARCHITECTURE|GITHUB_ACTIONS)$/i.test(k)));
+    childEnv.GITHUB_ACTIONS='true';
+    childEnv.PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD='1';
+    console.log('R43 SCOPED JS TEST '+JSON.stringify({pin:identity.version,excluded:nativeFiles,fullPackageClearance:false,installed:false,wasmDisabled:true}));
+    const output=execFileSync(process.execPath,['--no-expose-wasm',resolve(root,'scripts/v6-uxf-playwright.mjs'),resolve(temp,'package')],{cwd:root,env:childEnv,timeout:180000,maxBuffer:1024*1024,encoding:'utf8',windowsHide:true});
+    need(output.includes('R43 PLAYWRIGHT ACCEPTANCE '),'Playwright acceptance result missing');
+    console.log(output.trim());
+  }finally{rmSync(temp,{recursive:true,force:true});}
+
 }catch(error){
-  // Do not confuse a diagnostic CI with package approval; fail closed before any install.
-  console.log('R43 SECURITY PREFLIGHT '+JSON.stringify({...identity,status:'NOT_CLEARED',reason:String(error.message).slice(0,250),executed:false,installed:false}));
+  // Do not confuse a diagnostic CI with package approval; fail closed.
+  console.error('R43 TEST GATE '+JSON.stringify({...identity,status:'NOT_CLEARED_OR_TEST_FAILED',reason:String(error.message).slice(0,500),installed:false}));
+  throw error;
 }
 
-// Alternate version read-only discovery under the same task/CI scope.
-await import('./v6-uxf-r43-alternative-preflight.mjs');

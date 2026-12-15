@@ -1,0 +1,647 @@
+{
+  "head_sha": "e35cb6f0d32331acc1c4e5c045a64fe4dbf97053",
+  "run_id": 49482813253,
+  "job_id": 152330238751,
+  "ci": "SUCCESS",
+  "decision": "REJECTED_SECURITY",
+  "evidence": {
+    "name": "playwright-core",
+    "version": "1.61.1",
+    "integrity": "sha512-h7Qlt6m4REp25qvIdvbDtVmD4LqVXfpRxhORv9L0jzETM05p4fuPJ3dKyuSXQxDSbXnmS79HAgi9589lGSpLkg==",
+    "tarball": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.61.1.tgz",
+    "bytes": 2859694,
+    "files": 106,
+    "license": "Apache-2.0",
+    "sidecars": [
+      {
+        "path": "package/lib/serverRegistry.js.LICENSE",
+        "sha256": "5cf540fe55a2ba9bcf0eb76e739b454faa8581e2f1a0f777602ef0855534302e",
+        "bytes": 18617,
+        "count": 14,
+        "missingText": false,
+        "identities": [
+          {
+            "name": "anymatch",
+            "version": "3.1.3"
+          },
+          {
+            "name": "binary-extensions",
+            "version": "2.3.0"
+          },
+          {
+            "name": "braces",
+            "version": "3.0.3"
+          },
+          {
+            "name": "chokidar",
+            "version": "3.6.0"
+          },
+          {
+            "name": "fill-range",
+            "version": "7.1.1"
+          },
+          {
+            "name": "glob-parent",
+            "version": "5.1.2"
+          },
+          {
+            "name": "is-binary-path",
+            "version": "2.1.0"
+          },
+          {
+            "name": "is-extglob",
+            "version": "2.1.1"
+          },
+          {
+            "name": "is-glob",
+            "version": "4.0.3"
+          },
+          {
+            "name": "is-number",
+            "version": "7.0.0"
+          },
+          {
+            "name": "normalize-path",
+            "version": "3.0.0"
+          },
+          {
+            "name": "picomatch",
+            "version": "2.3.2"
+          },
+          {
+            "name": "readdirp",
+            "version": "3.6.0"
+          },
+          {
+            "name": "to-regex-range",
+            "version": "5.0.1"
+          }
+        ]
+      },
+      {
+        "path": "package/lib/utilsBundle.js.LICENSE",
+        "sha256": "e3f91eea8ba98019d8e65ec61756af34a67e170070005a09d1fc6f49a64b544b",
+        "bytes": 110417,
+        "count": 83,
+        "missingText": false,
+        "identities": [
+          {
+            "name": "@hono/node-server",
+            "version": "1.19.11"
+          },
+          {
+            "name": "@modelcontextprotocol/sdk",
+            "version": "1.29.0"
+          },
+          {
+            "name": "agent-base",
+            "version": "7.1.4"
+          },
+          {
+            "name": "ajv-formats",
+            "version": "3.0.1"
+          },
+          {
+            "name": "ajv",
+            "version": "8.18.0"
+          },
+          {
+            "name": "ansi-colors",
+            "version": "4.1.3"
+          },
+          {
+            "name": "anymatch",
+            "version": "3.1.3"
+          },
+          {
+            "name": "balanced-match",
+            "version": "1.0.2"
+          },
+          {
+            "name": "binary-extensions",
+            "version": "2.3.0"
+          },
+          {
+            "name": "brace-expansion",
+            "version": "1.1.12"
+          },
+          {
+            "name": "braces",
+            "version": "3.0.3"
+          },
+          {
+            "name": "buffer-crc32",
+            "version": "0.2.13"
+          },
+          {
+            "name": "buffer-from",
+            "version": "1.1.2"
+          },
+          {
+            "name": "bytes",
+            "version": "3.1.2"
+          },
+          {
+            "name": "chokidar",
+            "version": "3.6.0"
+          },
+          {
+            "name": "colors",
+            "version": "1.4.0"
+          },
+          {
+            "name": "commander",
+            "version": "13.1.0"
+          },
+          {
+            "name": "concat-map",
+            "version": "0.0.1"
+          },
+          {
+            "name": "content-type",
+            "version": "1.0.5"
+          },
+          {
+            "name": "cross-spawn",
+            "version": "7.0.6"
+          },
+          {
+            "name": "debug",
+            "version": "4.4.3"
+          },
+          {
+            "name": "define-lazy-prop",
+            "version": "2.0.0"
+          },
+          {
+            "name": "diff",
+            "version": "8.0.4"
+          },
+          {
+            "name": "dotenv",
+            "version": "16.6.1"
+          },
+          {
+            "name": "end-of-stream",
+            "version": "1.4.5"
+          },
+          {
+            "name": "enquirer",
+            "version": "2.3.6"
+          },
+          {
+            "name": "eventsource-parser",
+            "version": "3.0.6"
+          },
+          {
+            "name": "eventsource",
+            "version": "3.0.7"
+          },
+          {
+            "name": "fast-deep-equal",
+            "version": "3.1.3"
+          },
+          {
+            "name": "fast-uri",
+            "version": "3.1.2"
+          },
+          {
+            "name": "fill-range",
+            "version": "7.1.1"
+          },
+          {
+            "name": "get-east-asian-width",
+            "version": "1.3.0"
+          },
+          {
+            "name": "get-stream",
+            "version": "5.2.0"
+          },
+          {
+            "name": "glob-parent",
+            "version": "5.1.2"
+          },
+          {
+            "name": "graceful-fs",
+            "version": "4.2.10"
+          },
+          {
+            "name": "has-flag",
+            "version": "4.0.0"
+          },
+          {
+            "name": "https-proxy-agent",
+            "version": "7.0.6"
+          },
+          {
+            "name": "ini",
+            "version": "6.0.0"
+          },
+          {
+            "name": "ip-address",
+            "version": "10.2.0"
+          },
+          {
+            "name": "is-binary-path",
+            "version": "2.1.0"
+          },
+          {
+            "name": "is-docker",
+            "version": "2.2.1"
+          },
+          {
+            "name": "is-extglob",
+            "version": "2.1.1"
+          },
+          {
+            "name": "is-glob",
+            "version": "4.0.3"
+          },
+          {
+            "name": "is-number",
+            "version": "7.0.0"
+          },
+          {
+            "name": "is-wsl",
+            "version": "2.2.0"
+          },
+          {
+            "name": "isexe",
+            "version": "2.0.0"
+          },
+          {
+            "name": "jpeg-js",
+            "version": "0.4.4"
+          },
+          {
+            "name": "json-schema-traverse",
+            "version": "1.0.0"
+          },
+          {
+            "name": "json5",
+            "version": "2.2.3"
+          },
+          {
+            "name": "mime",
+            "version": "3.0.0"
+          },
+          {
+            "name": "minimatch",
+            "version": "3.1.5"
+          },
+          {
+            "name": "ms",
+            "version": "2.1.3"
+          },
+          {
+            "name": "normalize-path",
+            "version": "3.0.0"
+          },
+          {
+            "name": "once",
+            "version": "1.4.0"
+          },
+          {
+            "name": "open",
+            "version": "8.4.0"
+          },
+          {
+            "name": "path-key",
+            "version": "3.1.1"
+          },
+          {
+            "name": "pend",
+            "version": "1.2.0"
+          },
+          {
+            "name": "picomatch",
+            "version": "2.3.2"
+          },
+          {
+            "name": "pkce-challenge",
+            "version": "5.0.0"
+          },
+          {
+            "name": "pngjs",
+            "version": "6.0.0"
+          },
+          {
+            "name": "progress",
+            "version": "2.0.3"
+          },
+          {
+            "name": "proxy-from-env",
+            "version": "2.0.0"
+          },
+          {
+            "name": "pump",
+            "version": "3.0.3"
+          },
+          {
+            "name": "readdirp",
+            "version": "3.6.0"
+          },
+          {
+            "name": "retry",
+            "version": "0.12.0"
+          },
+          {
+            "name": "shebang-command",
+            "version": "2.0.0"
+          },
+          {
+            "name": "shebang-regex",
+            "version": "3.0.0"
+          },
+          {
+            "name": "signal-exit",
+            "version": "3.0.7"
+          },
+          {
+            "name": "smart-buffer",
+            "version": "4.2.0"
+          },
+          {
+            "name": "socks-proxy-agent",
+            "version": "8.0.5"
+          },
+          {
+            "name": "socks",
+            "version": "2.8.7"
+          },
+          {
+            "name": "source-map-support",
+            "version": "0.5.21"
+          },
+          {
+            "name": "source-map",
+            "version": "0.6.1"
+          },
+          {
+            "name": "supports-color",
+            "version": "8.1.1"
+          },
+          {
+            "name": "to-regex-range",
+            "version": "5.0.1"
+          },
+          {
+            "name": "which",
+            "version": "2.0.2"
+          },
+          {
+            "name": "wrappy",
+            "version": "1.0.2"
+          },
+          {
+            "name": "ws",
+            "version": "8.17.1"
+          },
+          {
+            "name": "yaml",
+            "version": "2.8.3"
+          },
+          {
+            "name": "yauzl",
+            "version": "3.3.2"
+          },
+          {
+            "name": "yazl",
+            "version": "2.5.1"
+          },
+          {
+            "name": "zod-to-json-schema",
+            "version": "3.25.1"
+          },
+          {
+            "name": "zod",
+            "version": "4.3.6"
+          }
+        ]
+      }
+    ],
+    "native": [],
+    "queries": 84,
+    "results": 84,
+    "hits": [
+      {
+        "name": "@hono/node-server",
+        "version": "1.19.11",
+        "id": "GHSA-92pp-h63x-v22m"
+      },
+      {
+        "name": "@hono/node-server",
+        "version": "1.19.11",
+        "id": "GHSA-frvp-7c67-39w9"
+      },
+      {
+        "name": "@hono/node-server",
+        "version": "1.19.11",
+        "id": "GHSA-jpvv-r467-5p4w"
+      },
+      {
+        "name": "@hono/node-server",
+        "version": "1.19.11",
+        "id": "GHSA-rmxm-3fg6-px4f"
+      },
+      {
+        "name": "@modelcontextprotocol/sdk",
+        "version": "1.29.0",
+        "id": "GHSA-22jm-h49p-29qw"
+      },
+      {
+        "name": "@modelcontextprotocol/sdk",
+        "version": "1.29.0",
+        "id": "GHSA-46jr-4wx8-v453"
+      },
+      {
+        "name": "@modelcontextprotocol/sdk",
+        "version": "1.29.0",
+        "id": "GHSA-6prh-2h8m-c8cw"
+      },
+      {
+        "name": "@modelcontextprotocol/sdk",
+        "version": "1.29.0",
+        "id": "GHSA-6qxp-vccf-f47h"
+      },
+      {
+        "name": "@modelcontextprotocol/sdk",
+        "version": "1.29.0",
+        "id": "GHSA-f897-62hf-6gxq"
+      },
+      {
+        "name": "@modelcontextprotocol/sdk",
+        "version": "1.29.0",
+        "id": "GHSA-rvq5-wwqv-78pq"
+      },
+      {
+        "name": "brace-expansion",
+        "version": "1.1.12",
+        "id": "GHSA-3jxr-9vmj-r5cp"
+      },
+      {
+        "name": "brace-expansion",
+        "version": "1.1.12",
+        "id": "GHSA-6j4f-fj2g-mc7p"
+      },
+      {
+        "name": "brace-expansion",
+        "version": "1.1.12",
+        "id": "GHSA-f886-m6hf-6m8v"
+      },
+      {
+        "name": "brace-expansion",
+        "version": "1.1.12",
+        "id": "GHSA-mh99-v99m-4gvg"
+      },
+      {
+        "name": "brace-expansion",
+        "version": "1.1.12",
+        "id": "GHSA-q2hr-2g5m-vwhr"
+      },
+      {
+        "name": "brace-expansion",
+        "version": "1.1.12",
+        "id": "GHSA-qhr7-859c-m2p7"
+      },
+      {
+        "name": "brace-expansion",
+        "version": "1.1.12",
+        "id": "GHSA-rgw5-rvv9-x895"
+      },
+      {
+        "name": "cross-spawn",
+        "version": "7.0.6",
+        "id": "GHSA-ghv9-86vm-4v8m"
+      },
+      {
+        "name": "cross-spawn",
+        "version": "7.0.6",
+        "id": "GHSA-m6qr-m48x-3xhh"
+      },
+      {
+        "name": "cross-spawn",
+        "version": "7.0.6",
+        "id": "GHSA-w3gc-668g-rf8f"
+      },
+      {
+        "name": "fast-uri",
+        "version": "3.1.2",
+        "id": "GHSA-333x-w4r6-6crp"
+      },
+      {
+        "name": "fast-uri",
+        "version": "3.1.2",
+        "id": "GHSA-4c8g-83qw-93j6"
+      },
+      {
+        "name": "fast-uri",
+        "version": "3.1.2",
+        "id": "GHSA-7p8r-x3mc-p8w7"
+      },
+      {
+        "name": "fast-uri",
+        "version": "3.1.2",
+        "id": "GHSA-f65p-4m7j-42xc"
+      },
+      {
+        "name": "fast-uri",
+        "version": "3.1.2",
+        "id": "GHSA-fph4-wmhf-6fwf"
+      },
+      {
+        "name": "fast-uri",
+        "version": "3.1.2",
+        "id": "GHSA-hrr3-gc8f-f4qj"
+      },
+      {
+        "name": "fast-uri",
+        "version": "3.1.2",
+        "id": "GHSA-jqff-g426-hqxp"
+      },
+      {
+        "name": "fast-uri",
+        "version": "3.1.2",
+        "id": "GHSA-qw65-cvwx-89v3"
+      },
+      {
+        "name": "fast-uri",
+        "version": "3.1.2",
+        "id": "GHSA-v2hh-gcrm-f6hx"
+      },
+      {
+        "name": "fast-uri",
+        "version": "3.1.2",
+        "id": "GHSA-w74x-v6f9-j3xg"
+      },
+      {
+        "name": "fast-uri",
+        "version": "3.1.2",
+        "id": "GHSA-xhq7-xmqj-769h"
+      },
+      {
+        "name": "ip-address",
+        "version": "10.2.0",
+        "id": "GHSA-22jq-vg5j-6vgg"
+      },
+      {
+        "name": "ip-address",
+        "version": "10.2.0",
+        "id": "GHSA-2vr4-cq9g-pvrc"
+      },
+      {
+        "name": "ip-address",
+        "version": "10.2.0",
+        "id": "GHSA-4xrf-jv44-h6hh"
+      },
+      {
+        "name": "ip-address",
+        "version": "10.2.0",
+        "id": "GHSA-h3mg-xc3c-68pw"
+      },
+      {
+        "name": "ip-address",
+        "version": "10.2.0",
+        "id": "GHSA-j6r3-76f7-8jcv"
+      },
+      {
+        "name": "ip-address",
+        "version": "10.2.0",
+        "id": "GHSA-mwp4-54f8-5fhr"
+      },
+      {
+        "name": "ip-address",
+        "version": "10.2.0",
+        "id": "GHSA-rpw4-54j3-4h4q"
+      },
+      {
+        "name": "ip-address",
+        "version": "10.2.0",
+        "id": "GHSA-rxp7-6hxx-x8q5"
+      },
+      {
+        "name": "ws",
+        "version": "8.17.1",
+        "id": "GHSA-37g9-w4hg-h9qr"
+      },
+      {
+        "name": "ws",
+        "version": "8.17.1",
+        "id": "GHSA-58qx-3vcg-4xpx"
+      },
+      {
+        "name": "ws",
+        "version": "8.17.1",
+        "id": "GHSA-96hv-2xvq-fx4p"
+      },
+      {
+        "name": "zod",
+        "version": "4.3.6",
+        "id": "GHSA-mrhx-c7xc-m3w5"
+      }
+    ],
+    "installed": false,
+    "executed": false,
+    "status": "REVIEW_REQUIRED"
+  }
+}
