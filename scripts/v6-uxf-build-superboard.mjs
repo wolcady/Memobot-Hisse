@@ -3,14 +3,17 @@ import { readFileSync,writeFileSync } from 'node:fs';
 import { resolve,join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { runInNewContext } from 'node:vm';
+import { execFileSync } from 'node:child_process';
 import { buildCandidate } from './v6-uxf-build-candidate.mjs';
 const root=resolve(import.meta.dirname,'..'),dir=join(root,'design/v6/v0.33');
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const need=(ok,msg)=>{if(!ok)throw Error(msg)};
 const manifest=JSON.parse(readFileSync(join(dir,'MANIFEST.json'),'utf8'));
-const js=readFileSync(join(dir,'superboard.js'),'utf8'),css=readFileSync(join(dir,'superboard.css'),'utf8');
+// The accepted V0.32 CI source includes Windows CRLF in its overlays.
+const readOverlay=path=>readFileSync(path,'utf8').replace(/\r?\n/g,'\r\n');
+const js=readOverlay(join(dir,'superboard.js')),css=readOverlay(join(dir,'superboard.css'));
 export function buildSuperboard(original){
-  const base=buildCandidate(original);
+  const base=buildCandidate(original,readOverlay);
   need(hash(base)===manifest.base_sha256,'approved V0.32 source mismatch');
   need(!/<\/script/i.test(js)&&!/<\/style/i.test(css),'unsafe closing tag');
   let h=base.toString('utf8');
@@ -27,7 +30,8 @@ export function buildSuperboard(original){
   return Buffer.from(h,'utf8');
 }
 if(process.argv.includes('--check')||process.argv.includes('--write-preview')){
-  const original=readFileSync(join(root,'design/v6/v0.31/prototype.html'));
+  // Read immutable git blob, not the Windows autocrlf checkout.
+  const original=execFileSync('git',['show','HEAD:design/v6/v0.31/prototype.html'],{cwd:root,maxBuffer:2*1024*1024});
   const output=buildSuperboard(original);
   if(process.argv.includes('--check')){
     const escape=v=>String(v).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
