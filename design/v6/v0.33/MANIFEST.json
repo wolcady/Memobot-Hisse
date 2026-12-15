@@ -1,0 +1,20 @@
+{
+  "version": "0.33",
+  "status": "PROPOSED_NOT_ACCEPTED",
+  "base_version": "0.32",
+  "base_sha256": "6c688a7f5ceafee4c469f8c7820897fca7319a4172ba0179164028e6cdc509ef",
+  "source_components": [
+    "superboard.js",
+    "superboard.css"
+  ],
+  "builder": "scripts/v6-uxf-build-superboard.mjs",
+  "scope": "Open recommendation-linked BIST/US stock detail only; existing review functionality preserved; synthetic demonstration",
+  "user_instruction": "15.12.2026 — user requested TradingView-style Superboard instead of notes in recommendation-stock detail reached from open positions. Design revision only; no live V5 or UIX implementation authorization.",
+  "visual_review": "PENDING",
+  "runtime": "NOT_IMPLEMENTED",
+  "dependency_activation": "NONE",
+  "target_tasks": [
+    "V6-UIX-002",
+    "V6-UIX-007"
+  ]
+}

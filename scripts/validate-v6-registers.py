@@ -131,6 +131,8 @@ subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-uxf-manual
 subprocess.run(['node', str(ROOT.parents[1] / 'scripts' / 'v6-uxf-browser.mjs')], check=True)
 subprocess.run(['node', str(ROOT.parents[1] / 'scripts' / 'v6-uxf-browser.mjs'), '--candidate'], check=True)
 subprocess.run(['node', str(ROOT.parents[1] / 'scripts' / 'v6-uxf-r43-preflight.mjs')], check=True)
+# User-requested stock detail design revision: offline build and focused fixtures only.
+subprocess.run(['node', str(ROOT.parents[1] / 'scripts' / 'v6-uxf-build-superboard.mjs'), '--check'], check=True)
 
 # SEC-003: existing local schema reference policy; no external retrieval.
 offline_schema_self_test()

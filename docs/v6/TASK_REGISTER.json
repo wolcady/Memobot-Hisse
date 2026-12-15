@@ -1876,7 +1876,10 @@
       "plan_page": 39,
       "evidence": [
         "docs/v6/UXF-005-CHART-MANUAL.md",
-        "UXF-005 stock/price/model chart fidelity and preserved routes, data rights and missing data."
+        "UXF-005 stock/price/model chart fidelity and preserved routes, data rights and missing data.",
+        "docs/v6/UIX-002-SUPERBOARD.md",
+        "design/v6/v0.33/MANIFEST.json",
+        "Existing UIX-002: stock recommendation-linked open-position detail, Overview/Chart/Superboard (replaces Review & Notes tab label only for eligible BIST/US stocks; preserve review functionality inside). Use immutable V0.32 baseline and V0.33 candidate. Live eligibility must use authoritative recommendation/signal link; no inference from symbol or manual origin. Price/technical/fundamental/analyst targets/news/volume profile/quant/risk and recommendation explanation source-specific, PIT, dated, rights-gated, unknown if absent. Bot plan targets distinct from analyst targets and market structure. UIX-007 retest stock switch, no cross-symbol bleed, closed/manual unlinked/OPT unchanged, keyboard/mobile/five themes, old review behavior and remote read-only. No new task or provider."
       ],
       "acceptance": null,
       "commit_sha": null,
@@ -1962,7 +1965,10 @@
         "V6-XPH-0031",
         "UIX-007 / XPH-0031 mandatory integrated WCAG 2.2 AA conformance evaluation: criterion-by-criterion A/AA coverage, all routes and complete user processes including five themes and responsive/mobile, manual keyboard/focus, screen reader/accessible names/status announcements, zoom/reflow, contrast (including previously excluded rendered samples), non-text controls, alternatives and error/state handling; automated checks plus manual evidence, justified N/A and remediation/retest of failures. Record results and limitations; no formal external certification claim or paid service. Preserve existing UIX-007 parity/remote read-only checks. REL-002 consumes final verification evidence; OPS-001 actual host/resource measurements separate.",
         "15.12.2026 — user: 'tamam bunu ekle uygun göreve sonrasında bu fazı kapatalım bda dan devam edicez biliyorsun oraya da bir devir promptu yaz'. Scoped V0.32 design/task closure authorization following verified technical results; not a statement of personal visual inspection, public release, runtime activation or WCAG conformance.",
-        "UXF-006 performance reference: CI synchronous DOM-switch design budget candidate p95 <=50 ms, end-to-end and target host measurement not claimed; verify actual UI performance against approved resource constraints in UIX-007/OPS-001."
+        "UXF-006 performance reference: CI synchronous DOM-switch design budget candidate p95 <=50 ms, end-to-end and target host measurement not claimed; verify actual UI performance against approved resource constraints in UIX-007/OPS-001.",
+        "docs/v6/UIX-002-SUPERBOARD.md",
+        "design/v6/v0.33/MANIFEST.json",
+        "Existing UIX-002: stock recommendation-linked open-position detail, Overview/Chart/Superboard (replaces Review & Notes tab label only for eligible BIST/US stocks; preserve review functionality inside). Use immutable V0.32 baseline and V0.33 candidate. Live eligibility must use authoritative recommendation/signal link; no inference from symbol or manual origin. Price/technical/fundamental/analyst targets/news/volume profile/quant/risk and recommendation explanation source-specific, PIT, dated, rights-gated, unknown if absent. Bot plan targets distinct from analyst targets and market structure. UIX-007 retest stock switch, no cross-symbol bleed, closed/manual unlinked/OPT unchanged, keyboard/mobile/five themes, old review behavior and remote read-only. No new task or provider."
       ],
       "acceptance": null,
       "commit_sha": null,

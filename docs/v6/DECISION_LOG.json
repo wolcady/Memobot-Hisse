@@ -583,6 +583,42 @@
           "ci_run_id": null
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0016",
+      "title": "Öneri hissesi detayında Superboard",
+      "status": "DONE",
+      "phase_id": "V6-UIX",
+      "owner": "V6-UIX",
+      "source_task_id": "V6-UIX-002",
+      "category": "DESIGN",
+      "rationale": "User explicitly requested TradingView Superboard-style detail in place of Notes for recommended stocks.",
+      "alternatives": [
+        "Keep review tab only",
+        "Superboard with preserved nested review for eligible stocks (selected)"
+      ],
+      "consequences": "V0.33 separate design candidate; UIX-002/007 retain PLANNED, no task or phase count change. Real signal linkage and data rights, browser/visual/authority acceptance pending.",
+      "supersedes": null,
+      "approval_ref": "15.12.2026 — user requested TradingView-style Superboard instead of notes in recommendation-stock detail reached from open positions. Design revision only; no live V5 or UIX implementation authorization.",
+      "evidence": [
+        "docs/v6/UIX-002-SUPERBOARD.md",
+        "design/v6/v0.33/MANIFEST.json",
+        "scripts/v6-uxf-build-superboard.mjs"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "User instruction approves design revision, not runtime or candidate visual acceptance.",
+          "evidence": [
+            "docs/v6/UIX-002-SUPERBOARD.md",
+            "design/v6/v0.33/MANIFEST.json",
+            "scripts/v6-uxf-build-superboard.mjs"
+          ],
+          "approval_ref": "15.12.2026 — user requested TradingView-style Superboard instead of notes in recommendation-stock detail reached from open positions. Design revision only; no live V5 or UIX implementation authorization.",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     }
   ]
 }
