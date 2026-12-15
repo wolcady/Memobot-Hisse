@@ -1,0 +1,707 @@
+{
+  "task_id": "V6-UXF-006",
+  "head_sha": "bfe85f6beeb1ebb812e669da96b2af10e5612dc7",
+  "run_id": 49485887945,
+  "job_id": 152340381481,
+  "required_steps": {
+    "Validate V6 governance registers": "success",
+    "Run npm test": "success",
+    "Run npm run build": "success"
+  },
+  "playwright": {
+    "status": "PASS_SCOPED_PROTOTYPE",
+    "version": "1.66.0",
+    "candidateSha256": "6c688a7f5ceafee4c469f8c7820897fca7319a4172ba0179164028e6cdc509ef",
+    "browser": "158.0.8127.108",
+    "renderCases": 520,
+    "matrix": [
+      {
+        "theme": "original",
+        "width": 320,
+        "views": 26,
+        "measuredContrastPairs": 329,
+        "excluded": 2623,
+        "failures": 0
+      },
+      {
+        "theme": "original",
+        "width": 390,
+        "views": 26,
+        "measuredContrastPairs": 329,
+        "excluded": 2623,
+        "failures": 0
+      },
+      {
+        "theme": "original",
+        "width": 820,
+        "views": 26,
+        "measuredContrastPairs": 336,
+        "excluded": 2636,
+        "failures": 0
+      },
+      {
+        "theme": "original",
+        "width": 1440,
+        "views": 26,
+        "measuredContrastPairs": 336,
+        "excluded": 2636,
+        "failures": 0
+      },
+      {
+        "theme": "midnight",
+        "width": 320,
+        "views": 26,
+        "measuredContrastPairs": 329,
+        "excluded": 2623,
+        "failures": 0
+      },
+      {
+        "theme": "midnight",
+        "width": 390,
+        "views": 26,
+        "measuredContrastPairs": 329,
+        "excluded": 2623,
+        "failures": 0
+      },
+      {
+        "theme": "midnight",
+        "width": 820,
+        "views": 26,
+        "measuredContrastPairs": 336,
+        "excluded": 2636,
+        "failures": 0
+      },
+      {
+        "theme": "midnight",
+        "width": 1440,
+        "views": 26,
+        "measuredContrastPairs": 336,
+        "excluded": 2636,
+        "failures": 0
+      },
+      {
+        "theme": "slate",
+        "width": 320,
+        "views": 26,
+        "measuredContrastPairs": 326,
+        "excluded": 2623,
+        "failures": 0
+      },
+      {
+        "theme": "slate",
+        "width": 390,
+        "views": 26,
+        "measuredContrastPairs": 326,
+        "excluded": 2623,
+        "failures": 0
+      },
+      {
+        "theme": "slate",
+        "width": 820,
+        "views": 26,
+        "measuredContrastPairs": 335,
+        "excluded": 2636,
+        "failures": 0
+      },
+      {
+        "theme": "slate",
+        "width": 1440,
+        "views": 26,
+        "measuredContrastPairs": 335,
+        "excluded": 2636,
+        "failures": 0
+      },
+      {
+        "theme": "ocean",
+        "width": 320,
+        "views": 26,
+        "measuredContrastPairs": 329,
+        "excluded": 2623,
+        "failures": 0
+      },
+      {
+        "theme": "ocean",
+        "width": 390,
+        "views": 26,
+        "measuredContrastPairs": 329,
+        "excluded": 2623,
+        "failures": 0
+      },
+      {
+        "theme": "ocean",
+        "width": 820,
+        "views": 26,
+        "measuredContrastPairs": 336,
+        "excluded": 2636,
+        "failures": 0
+      },
+      {
+        "theme": "ocean",
+        "width": 1440,
+        "views": 26,
+        "measuredContrastPairs": 336,
+        "excluded": 2636,
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 320,
+        "views": 26,
+        "measuredContrastPairs": 531,
+        "excluded": 176,
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "views": 26,
+        "measuredContrastPairs": 531,
+        "excluded": 176,
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 820,
+        "views": 26,
+        "measuredContrastPairs": 539,
+        "excluded": 176,
+        "failures": 0
+      },
+      {
+        "theme": "light",
+        "width": 1440,
+        "views": 26,
+        "measuredContrastPairs": 541,
+        "excluded": 176,
+        "failures": 0
+      }
+    ],
+    "images": [
+      {
+        "theme": "original",
+        "width": 320,
+        "screen": "quant_registry",
+        "sha256": "327bf91401cacab61fa55c2d778ad4e59eff975e233a7d086afe4182d5a2d56d"
+      },
+      {
+        "theme": "original",
+        "width": 320,
+        "screen": "dashboard",
+        "sha256": "17b69e0e1c4f15572e16f1a54a086256043d7d4ee79f103bf1dee396b18c7348"
+      },
+      {
+        "theme": "original",
+        "width": 390,
+        "screen": "quant_registry",
+        "sha256": "b19a69d7ccc7e38c89fd395e96b762ccc9318a14b32682ef535c2fcd0d189771"
+      },
+      {
+        "theme": "original",
+        "width": 390,
+        "screen": "dashboard",
+        "sha256": "08b3a46882202ad628b784ead2bbd083dfb0a368ab8d4717b9065ee2f9dc7e53"
+      },
+      {
+        "theme": "original",
+        "width": 820,
+        "screen": "quant_registry",
+        "sha256": "c1209bb1700ccf937af30da93a1d336b9ae8625ab4fcf1782abd2aaea144a3f8"
+      },
+      {
+        "theme": "original",
+        "width": 820,
+        "screen": "dashboard",
+        "sha256": "6de86634cf0e812ae3b1be447e0153d522f9c629c5f3474c61314d232a1c1f2d"
+      },
+      {
+        "theme": "original",
+        "width": 1440,
+        "screen": "quant_registry",
+        "sha256": "071aabff66709e9b67dca82276a418c6e3bef33b8f1d7c83f93f7133787cf48b"
+      },
+      {
+        "theme": "original",
+        "width": 1440,
+        "screen": "dashboard",
+        "sha256": "0732f9d42d85ea59808a0f7ca1ea6892be712aae62ab8f39a0b31d70c623fa65"
+      },
+      {
+        "theme": "midnight",
+        "width": 320,
+        "screen": "quant_registry",
+        "sha256": "52d9743a50472942dc88ff73735ee5b0eb426ce016e819f3f1cfd922cf3c8a1d"
+      },
+      {
+        "theme": "midnight",
+        "width": 320,
+        "screen": "dashboard",
+        "sha256": "25477a757b2107af4d11310cbd863b0fdca6a23f3695a49566aba5b68b60328f"
+      },
+      {
+        "theme": "midnight",
+        "width": 390,
+        "screen": "quant_registry",
+        "sha256": "9ec1fd884c00db2b1c39daa86ee3c67b78b0ba854d89b809140cbe884f5c2393"
+      },
+      {
+        "theme": "midnight",
+        "width": 390,
+        "screen": "dashboard",
+        "sha256": "2090b86e8f2a042a31c7cfb97ea49f005f2f3dab6a53497320e52e2dbe8b4b1f"
+      },
+      {
+        "theme": "midnight",
+        "width": 820,
+        "screen": "quant_registry",
+        "sha256": "96e37fad6d4ebfa9c80437dc0fd2982bf3d956604aa42d76e96bf4236532a729"
+      },
+      {
+        "theme": "midnight",
+        "width": 820,
+        "screen": "dashboard",
+        "sha256": "499c07ee593b050e1857fe560d40f4acc62359c0b3994b6d2a2eedd7e1d41cf7"
+      },
+      {
+        "theme": "midnight",
+        "width": 1440,
+        "screen": "quant_registry",
+        "sha256": "228aab64a93ce86b945a0480cd446f31e437528f5a62539a2b53f07b07d9cdad"
+      },
+      {
+        "theme": "midnight",
+        "width": 1440,
+        "screen": "dashboard",
+        "sha256": "e8e1847a2f41f10adffc32a57cab09b5c64db95464275a401939fa005811d7e8"
+      },
+      {
+        "theme": "slate",
+        "width": 320,
+        "screen": "quant_registry",
+        "sha256": "aebc1d618ef23fe7e7233eb823e3fd850ce10043948fe8fac74cea42cae95428"
+      },
+      {
+        "theme": "slate",
+        "width": 320,
+        "screen": "dashboard",
+        "sha256": "da9b47024e6c27ec2ea5da875f4237a40b8565fff08001119f97854174c2c262"
+      },
+      {
+        "theme": "slate",
+        "width": 390,
+        "screen": "quant_registry",
+        "sha256": "bf04a97a8492b1337659b9198db6274340b5581b084cefc0ae1781279f38f260"
+      },
+      {
+        "theme": "slate",
+        "width": 390,
+        "screen": "dashboard",
+        "sha256": "b33cf67c018c7d66a8db863537cef489cd5e983118a880beaa51704b8913cd20"
+      },
+      {
+        "theme": "slate",
+        "width": 820,
+        "screen": "quant_registry",
+        "sha256": "7b5ab815a41c55939a0989169b05553833f64a9724a4cfe8e89176303b4d4233"
+      },
+      {
+        "theme": "slate",
+        "width": 820,
+        "screen": "dashboard",
+        "sha256": "974257813ed7c466b6bf08434b2d389f851a7fb1bab8f13d66226d4e3bacfa04"
+      },
+      {
+        "theme": "slate",
+        "width": 1440,
+        "screen": "quant_registry",
+        "sha256": "cd0d62c679cd28c621449e74b5eeac19c0a1bd4e2be3887185612dbdc3b99244"
+      },
+      {
+        "theme": "slate",
+        "width": 1440,
+        "screen": "dashboard",
+        "sha256": "2615b5154b77691c80a8da2aae26c60a770f1aacecb78301dc73bd29cf5e8915"
+      },
+      {
+        "theme": "ocean",
+        "width": 320,
+        "screen": "quant_registry",
+        "sha256": "4f756146d497f97a8a648e368289fe3e36107e9244dccfdca4079888e6120ccc"
+      },
+      {
+        "theme": "ocean",
+        "width": 320,
+        "screen": "dashboard",
+        "sha256": "08eca7b9fea016712499dc51b396f04ad2465c1836596d54962e32828594a5b1"
+      },
+      {
+        "theme": "ocean",
+        "width": 390,
+        "screen": "quant_registry",
+        "sha256": "a9bce076be331b6105cde51cb51d316b8b5b56466b75758ae7ca8d01b0b13723"
+      },
+      {
+        "theme": "ocean",
+        "width": 390,
+        "screen": "dashboard",
+        "sha256": "fce369acd869d3b18e56045d79b5bf8dfcaef42a63052bac0dfde66553199ea0"
+      },
+      {
+        "theme": "ocean",
+        "width": 820,
+        "screen": "quant_registry",
+        "sha256": "547207830535a3d1f9634fe159f5968048b5313f667decec5eb6f58e1d0f7c12"
+      },
+      {
+        "theme": "ocean",
+        "width": 820,
+        "screen": "dashboard",
+        "sha256": "2d7869e6c235052e44ca9503f0da7e0f9f6e736da55cdd5e0eab160bf9e6fa5a"
+      },
+      {
+        "theme": "ocean",
+        "width": 1440,
+        "screen": "quant_registry",
+        "sha256": "58bcc2d5e08df32610d5b8dc4f9704fe4fc7aa4a830e720b296d94c922eabc29"
+      },
+      {
+        "theme": "ocean",
+        "width": 1440,
+        "screen": "dashboard",
+        "sha256": "72e4f726a7f7ca97e688f88d3cdafb9f274b2e714d7a7bea000260ceaf930e4f"
+      },
+      {
+        "theme": "light",
+        "width": 320,
+        "screen": "quant_registry",
+        "sha256": "0d18f11e991d068bef955a0e67db09ed8cdf1a593d02ffd66703ab7408a0e9c3"
+      },
+      {
+        "theme": "light",
+        "width": 320,
+        "screen": "dashboard",
+        "sha256": "28b43696e143bb18200700be65d702a6afe4c2d0a5345014e5d2e5321f9c4ef1"
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "screen": "quant_registry",
+        "sha256": "e00f21626157054d3dbfac39209461852ea6d3cad38c5a0f9e0343a8b7490ae0"
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "screen": "dashboard",
+        "sha256": "84319c8de5102f60a37259ca591bcdec39711e7a2a0271df806fdf2237890211"
+      },
+      {
+        "theme": "light",
+        "width": 820,
+        "screen": "quant_registry",
+        "sha256": "1780e92b8b2de52abf665972a1b223a67bdd7451ed1400cfaff81a9ffea0b7f0"
+      },
+      {
+        "theme": "light",
+        "width": 820,
+        "screen": "dashboard",
+        "sha256": "d4de8e042dd6253d51c88fdf8ed1fcd2bc35d399c269e0f08594cdcb40385273"
+      },
+      {
+        "theme": "light",
+        "width": 1440,
+        "screen": "quant_registry",
+        "sha256": "02fcc569d0a8e81e325345a3551a2b973ada6cea26d7d22d0323a5325ec68507"
+      },
+      {
+        "theme": "light",
+        "width": 1440,
+        "screen": "dashboard",
+        "sha256": "49a83dfc1a87e9ea409a344bafd8ae93f7ab5dfa7ec7d50d0b34e42bd0a42b9a"
+      }
+    ],
+    "states": [
+      {
+        "id": "synthetic_states_original_320",
+        "ok": true
+      },
+      {
+        "id": "synthetic_states_original_390",
+        "ok": true
+      },
+      {
+        "id": "synthetic_states_original_820",
+        "ok": true
+      },
+      {
+        "id": "synthetic_states_original_1440",
+        "ok": true
+      },
+      {
+        "id": "synthetic_states_midnight_320",
+        "ok": true
+      },
+      {
+        "id": "synthetic_states_midnight_390",
+        "ok": true
+      },
+      {
+        "id": "synthetic_states_midnight_820",
+        "ok": true
+      },
+      {
+        "id": "synthetic_states_midnight_1440",
+        "ok": true
+      },
+      {
+        "id": "synthetic_states_slate_320",
+        "ok": true
+      },
+      {
+        "id": "synthetic_states_slate_390",
+        "ok": true
+      },
+      {
+        "id": "synthetic_states_slate_820",
+        "ok": true
+      },
+      {
+        "id": "synthetic_states_slate_1440",
+        "ok": true
+      },
+      {
+        "id": "synthetic_states_ocean_320",
+        "ok": true
+      },
+      {
+        "id": "synthetic_states_ocean_390",
+        "ok": true
+      },
+      {
+        "id": "synthetic_states_ocean_820",
+        "ok": true
+      },
+      {
+        "id": "synthetic_states_ocean_1440",
+        "ok": true
+      },
+      {
+        "id": "synthetic_states_light_320",
+        "ok": true
+      },
+      {
+        "id": "synthetic_states_light_390",
+        "ok": true
+      },
+      {
+        "id": "synthetic_states_light_820",
+        "ok": true
+      },
+      {
+        "id": "synthetic_states_light_1440",
+        "ok": true
+      },
+      {
+        "id": "modal_open",
+        "ok": true
+      },
+      {
+        "id": "modal_keyboard",
+        "ok": true
+      },
+      {
+        "id": "drawer_open",
+        "ok": true
+      },
+      {
+        "id": "drawer_keyboard",
+        "ok": true
+      },
+      {
+        "id": "demo_incident",
+        "ok": true
+      },
+      {
+        "id": "reduced_motion",
+        "ok": true
+      },
+      {
+        "id": "empty",
+        "ok": true
+      },
+      {
+        "id": "chart_keyboard_table",
+        "ok": true
+      }
+    ],
+    "components": [
+      "badge",
+      "card",
+      "chart",
+      "drawer",
+      "empty",
+      "market_summary",
+      "market_switch",
+      "modal",
+      "navigation",
+      "position",
+      "progress",
+      "table",
+      "toast"
+    ],
+    "domSwitchP50Ms": 8.8,
+    "domSwitchP95Ms": 21.1,
+    "nativeCodecExecuted": false,
+    "nodeBuiltinWasmEnabled": true,
+    "codecRead": 0,
+    "fulfilled": 1,
+    "blocked": 0,
+    "host": "UNKNOWN",
+    "ownerVisualApproval": "PENDING",
+    "runtime": "NOT_IMPLEMENTED"
+  },
+  "cdp_candidate": {
+    "version": "0.32",
+    "sourceSha256": "6c688a7f5ceafee4c469f8c7820897fca7319a4172ba0179164028e6cdc509ef",
+    "baseSha256": "285abe95b5dbdd3b4d8e4dac68a34fd2cbf430a8a84202105227896bb07fff76",
+    "browser": "Chrome/158.0.8127.108",
+    "protocol": "1.3",
+    "renderCases": 520,
+    "viewports": [
+      320,
+      390,
+      820,
+      1440
+    ],
+    "themes": [
+      "original",
+      "midnight",
+      "slate",
+      "ocean",
+      "light"
+    ],
+    "screenshots": 40,
+    "domSwitchP50Ms": 9.4,
+    "domSwitchP95Ms": 19.1,
+    "host": "UNKNOWN",
+    "coverage": [
+      "badge",
+      "card",
+      "chart",
+      "drawer",
+      "empty",
+      "market_summary",
+      "market_switch",
+      "modal",
+      "navigation",
+      "position",
+      "progress",
+      "table",
+      "toast"
+    ],
+    "findingCount": 3,
+    "acceptance": "NOT_ACCEPTED"
+  },
+  "cdp_baseline": {
+    "version": "0.31",
+    "sourceSha256": "285abe95b5dbdd3b4d8e4dac68a34fd2cbf430a8a84202105227896bb07fff76",
+    "baseSha256": "285abe95b5dbdd3b4d8e4dac68a34fd2cbf430a8a84202105227896bb07fff76",
+    "browser": "Chrome/158.0.8127.108",
+    "protocol": "1.3",
+    "renderCases": 520,
+    "viewports": [
+      320,
+      390,
+      820,
+      1440
+    ],
+    "themes": [
+      "original",
+      "midnight",
+      "slate",
+      "ocean",
+      "light"
+    ],
+    "screenshots": 40,
+    "domSwitchP50Ms": 7.9,
+    "domSwitchP95Ms": 16.1,
+    "host": "UNKNOWN",
+    "coverage": [
+      "badge",
+      "card",
+      "chart",
+      "drawer",
+      "empty",
+      "market_summary",
+      "market_switch",
+      "modal",
+      "navigation",
+      "position",
+      "progress",
+      "table",
+      "toast"
+    ],
+    "findingCount": 33,
+    "acceptance": "NOT_ACCEPTED"
+  },
+  "golden": {
+    "identity": true,
+    "matched": 40,
+    "total": 40,
+    "mismatches": [],
+    "approved": false,
+    "method": "exact PNG SHA-256",
+    "negativeChecks": 3
+  },
+  "native": {
+    "wasmEvidence": {
+      "gitBlob": "123677272bfbc4370d80c10e88770d894e346ee8",
+      "bytes": 565369,
+      "compilerStrings": []
+    },
+    "sourceCommit": "3757b8afeb54e305eaef18502812a9a88b7ed662",
+    "libwebpCommitAdvisories": [],
+    "emscriptenExactVersion": "UNKNOWN unless compiler evidence proves it",
+    "installed": false,
+    "executed": false
+  },
+  "bundled": {
+    "count": 81,
+    "results": 81,
+    "hits": [],
+    "nativeComponents": [
+      {
+        "name": "libwebp",
+        "version": "upstream pinned commit 3757b8afeb54e305eaef18502812a9a88b7ed662; packaged wasm matches tagged Git blob; OSV commit query zero hits",
+        "commit": "3757b8afeb54e305eaef18502812a9a88b7ed662",
+        "license": "BSD-3-Clause + patent grant"
+      },
+      {
+        "name": "Emscripten",
+        "version": "UNKNOWN exact build; upstream tested emcc 6.0.2, build script uses latest",
+        "license": "MIT OR NCSA"
+      }
+    ],
+    "status": "NPM_ONLY_PASS_NATIVE_UNKNOWN",
+    "installed": false,
+    "executed": false
+  },
+  "tests": {
+    "total": 329,
+    "passed": 323,
+    "skipped": 6,
+    "failed": 0,
+    "dpapi_passed": 3
+  },
+  "approval": "15.12.2026 — user: 'tamam bunu ekle uygun göreve sonrasında bu fazı kapatalım bda dan devam edicez biliyorsun oraya da bir devir promptu yaz'. Scoped V0.32 design/task closure authorization following verified technical results; not a statement of personal visual inspection, public release, runtime activation or WCAG conformance.",
+  "limits": {
+    "actual_host": "UNKNOWN",
+    "runtime": "NOT_IMPLEMENTED",
+    "wcag": "UIX-007_REQUIRED",
+    "full_package_clearance": false,
+    "performance_budget": {
+      "metric": "synchronous DOM switch p95 ms",
+      "target": 50,
+      "status": "PROPOSED_AT_CLOSURE",
+      "actual_host_sla": false
+    }
+  }
+}

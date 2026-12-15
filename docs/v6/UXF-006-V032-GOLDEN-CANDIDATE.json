@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "task_id": "V6-UXF-006",
-  "status": "PROPOSED_NOT_ACCEPTED",
+  "status": "ACCEPTED_SCOPED_PROTOTYPE",
   "source_sha256": "6c688a7f5ceafee4c469f8c7820897fca7319a4172ba0179164028e6cdc509ef",
   "base_sha256": "285abe95b5dbdd3b4d8e4dac68a34fd2cbf430a8a84202105227896bb07fff76",
   "browser": "Chrome/158.0.8127.108",
@@ -430,7 +430,7 @@
     }
   ],
   "visual_review": {
-    "status": "ASSISTANT_SAMPLE_REVIEW_USER_PENDING",
+    "status": "SAMPLE_REVIEW_AND_OWNER_CLOSURE_APPROVAL",
     "frames": [
       {
         "theme": "original",
@@ -491,7 +491,11 @@
     "ci_only": true,
     "dom_switch_p50_ms": 8.6,
     "dom_switch_p95_ms": 17.5,
-    "host": "UNKNOWN"
+    "host": "UNKNOWN",
+    "design_budget_dom_switch_p95_ms": 50,
+    "design_budget_status": "PROPOSED_AT_CLOSURE_NOT_PREREGISTERED",
+    "final_ci_playwright_p50_ms": 8.8,
+    "final_ci_playwright_p95_ms": 21.1
   },
-  "user_approval": "PENDING"
+  "user_approval": "15.12.2026 — user: 'tamam bunu ekle uygun göreve sonrasında bu fazı kapatalım bda dan devam edicez biliyorsun oraya da bir devir promptu yaz'. Scoped V0.32 design/task closure authorization following verified technical results; not a statement of personal visual inspection, public release, runtime activation or WCAG conformance."
 }

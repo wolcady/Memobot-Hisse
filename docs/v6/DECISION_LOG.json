@@ -552,7 +552,7 @@
         "Preserve V0.31 with unresolved issues",
         "Separate V0.32 accessibility proposal plus isolated test tooling (selected)"
       ],
-      "consequences": "Immutable V0.31, scoped prototype proposal, playwright-core@1.66.0 candidate pin for CI-only testing after package security/notice checks; no dependency in production package, no runtime/authority change, no paid services. Public identity-only npm/OSV preflight for this package; no account/runtime data. Final visual review still pending.",
+      "consequences": "Immutable V0.31, scoped prototype proposal, playwright-core@1.66.0 candidate pin for CI-only testing after package security/notice checks; no dependency in production package, no runtime/authority change, no paid services. Public identity-only npm/OSV preflight for this package; no account/runtime data. Final visual review still pending. Final scoped closure approval recorded; UIX-007 / XPH-0031 mandatory integrated WCAG 2.2 AA conformance evaluation: criterion-by-criterion A/AA coverage, all routes and complete user processes including five themes and responsive/mobile, manual keyboard/focus, screen reader/accessible names/status announcements, zoom/reflow, contrast (including previously excluded rendered samples), non-text controls, alternatives and error/state handling; automated checks plus manual evidence, justified N/A and remediation/retest of failures. Record results and limitations; no formal external certification claim or paid service. Preserve existing UIX-007 parity/remote read-only checks. REL-002 consumes final verification evidence; OPS-001 actual host/resource measurements separate.",
       "supersedes": null,
       "approval_ref": "2026-12-14 — user replied 'yap' to proposal: preserve V0.31, prepare V0.32 accessibility corrections and add Playwright v1.66.0 test-only after security checks. Scope isolated CI prototype tests, no production dependency/activation; final visual review still required.",
       "evidence": [
@@ -561,7 +561,10 @@
         "design/v6/v0.32/accessibility.js",
         "scripts/v6-uxf-build-candidate.mjs",
         "scripts/v6-uxf-r43-preflight.mjs",
-        "docs/v6/REPO-REVIEW-UXF.md"
+        "docs/v6/REPO-REVIEW-UXF.md",
+        "docs/v6/PHASE-08-CLOSE.md",
+        "docs/v6/UXF-006-FINAL-RESULTS.json",
+        "15.12.2026 — user: 'tamam bunu ekle uygun göreve sonrasında bu fazı kapatalım bda dan devam edicez biliyorsun oraya da bir devir promptu yaz'. Scoped V0.32 design/task closure authorization following verified technical results; not a statement of personal visual inspection, public release, runtime activation or WCAG conformance."
       ],
       "history": [
         {

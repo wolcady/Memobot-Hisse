@@ -980,7 +980,7 @@
       "id": "V6-UXF-006",
       "phase_id": "V6-UXF",
       "title": "Görsel regresyon",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 27,
       "evidence": [
         "docs/v6/UXF-002-DESIGN-SYSTEM.md",
@@ -1044,11 +1044,15 @@
         "scripts/v6-uxf-clock.mjs",
         "CI 49484114343 / job 152334549297 FAILURE at 874b4b4: unchanged source SHA and Chrome identity, 35/40 PNGs exact; all five 320px dashboard hashes differed, also in immutable V0.31 (35/40 against pass6). Shared scan source byte-equivalent. Failure occurred after 07:00 UTC BIST open, while golden runs were before open; prototype openDashboard invokes nwTick(new Date()) and session status/length may change document height/scrollbar at narrow widths. Clock-dependent capture is the evidenced likely cause, not yet verified. Test-only reference wall-clock fixed to 2026-12-15T06:17:41Z (first reference run), in both existing CDP and Playwright before boot, with Date semantics checks, unchanged real performance.now(), strict 40/40 hash gate and original goldens unchanged. No source/runtime, security or scope change. Playwright not reached in failed CI; single corrected CI pending.",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/49484737158",
-        "CI 49484737158 / job 152336568784 FAILURE at 8af8e96. Previous clock fix VERIFIED: 40/40 exact PNG matches, zero mismatches, identity true. New failure is Node 22.23.5 built-in Undici lazyllhttp at node:internal/deps/undici/undici:6052:9, not Playwright WebP invocation. Official exact Node tag deps/undici/src/lib/dispatcher/client-h1.js confirms built-in parser uses WebAssembly.compile/instantiate. Restore Node's normal built-in WASM runtime only; keep the exact verified package hash, OSV checks, excluded webp_codec.wasm physically absent before/after, read-access guard, PNG-only test, temporary extraction and cleanup. No full package/native provenance clearance; no new dependency or production scope. Actual Playwright acceptance still pending corrected CI. Do not alter golden references or repeat alternative research."
+        "CI 49484737158 / job 152336568784 FAILURE at 8af8e96. Previous clock fix VERIFIED: 40/40 exact PNG matches, zero mismatches, identity true. New failure is Node 22.23.5 built-in Undici lazyllhttp at node:internal/deps/undici/undici:6052:9, not Playwright WebP invocation. Official exact Node tag deps/undici/src/lib/dispatcher/client-h1.js confirms built-in parser uses WebAssembly.compile/instantiate. Restore Node's normal built-in WASM runtime only; keep the exact verified package hash, OSV checks, excluded webp_codec.wasm physically absent before/after, read-access guard, PNG-only test, temporary extraction and cleanup. No full package/native provenance clearance; no new dependency or production scope. Actual Playwright acceptance still pending corrected CI. Do not alter golden references or repeat alternative research.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/49485887945",
+        "docs/v6/UXF-006-FINAL-RESULTS.json",
+        "docs/v6/PHASE-08-CLOSE.md",
+        "15.12.2026 — user: 'tamam bunu ekle uygun göreve sonrasında bu fazı kapatalım bda dan devam edicez biliyorsun oraya da bir devir promptu yaz'. Scoped V0.32 design/task closure authorization following verified technical results; not a statement of personal visual inspection, public release, runtime activation or WCAG conformance."
       ],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "acceptance": "Exact SHA bfe85f6beeb1ebb812e669da96b2af10e5612dc7 / CI 49485887945 / job 152340381481 SUCCESS, all required steps. Playwright-core 1.66.0 isolated JS prototype PASS 520/520 render cases, 20 sampled contrast groups zero failures, 28/28 states, 13 component observations, 40 PNG captures; CDP golden exact 40/40, 3 negative controls. 329 tests, 323 passed, 6 PostgreSQL skipped, 0 fail, isolated DPAPI 3/3. CI DOM-switch baseline CDP p50/p95 7.9/16.1 ms, V0.32 CDP 9.4/19.1 ms, Playwright 8.8/21.1 ms; proposed design budget p95 <=50 ms for synchronous DOM-switch only, chosen at closure (not pre-registered or actual host SLA); future UIX-007/OPS-001 measure end-to-end performance and resource budgets. Native WebP codec excluded, codecRead=0, exact compiler UNKNOWN; full package clearance not asserted. 42776 excluded contrast observations, no full WCAG claim. V0.31 immutable, V0.32 scoped design accepted by user closure instruction. Runtime legacy parity, actual authorization/data, full WCAG and host measurement remain future existing task requirements. No dependency activation, no GPU, no runtime cost/change.",
+      "commit_sha": "bfe85f6beeb1ebb812e669da96b2af10e5612dc7",
+      "ci_run_id": 49485887945,
       "resource_status": "NOT_APPLICABLE"
     },
     {
@@ -1953,7 +1957,12 @@
         "docs/v6/UXF-003-CONTROL-CENTER.md",
         "UXF-003 integrated state, market/ledger separation and read-only; XPH-0030/0031/0032.",
         "docs/v6/UXF-004-QUANT-LAB.md",
-        "UXF-004 six tabs, market filters, demo isolation, details and read-only actual registry; XPH-0033 integration retest."
+        "UXF-004 six tabs, market filters, demo isolation, details and read-only actual registry; XPH-0033 integration retest.",
+        "docs/v6/PHASE-08-CLOSE.md",
+        "V6-XPH-0031",
+        "UIX-007 / XPH-0031 mandatory integrated WCAG 2.2 AA conformance evaluation: criterion-by-criterion A/AA coverage, all routes and complete user processes including five themes and responsive/mobile, manual keyboard/focus, screen reader/accessible names/status announcements, zoom/reflow, contrast (including previously excluded rendered samples), non-text controls, alternatives and error/state handling; automated checks plus manual evidence, justified N/A and remediation/retest of failures. Record results and limitations; no formal external certification claim or paid service. Preserve existing UIX-007 parity/remote read-only checks. REL-002 consumes final verification evidence; OPS-001 actual host/resource measurements separate.",
+        "15.12.2026 — user: 'tamam bunu ekle uygun göreve sonrasında bu fazı kapatalım bda dan devam edicez biliyorsun oraya da bir devir promptu yaz'. Scoped V0.32 design/task closure authorization following verified technical results; not a statement of personal visual inspection, public release, runtime activation or WCAG conformance.",
+        "UXF-006 performance reference: CI synchronous DOM-switch design budget candidate p95 <=50 ms, end-to-end and target host measurement not claimed; verify actual UI performance against approved resource constraints in UIX-007/OPS-001."
       ],
       "acceptance": null,
       "commit_sha": null,

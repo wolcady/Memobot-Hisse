@@ -393,7 +393,7 @@
       "id": "V6-R43",
       "title": "playwright",
       "url": "https://github.com/microsoft/playwright",
-      "status": "REGISTERED",
+      "status": "CI_PASSED",
       "pin": "playwright-core@1.66.0",
       "license": "Apache-2.0",
       "evidence": [
@@ -416,7 +416,10 @@
         "Read-only alternate 1.61.1 inventory and OSV preflight following user 'devam'; official upstream tests/installation/bundle-licenses.spec.ts and utils/build/bundle_report.js reviewed. Existing 1.66.0 pin retained until explicit new pin decision; no install or execution.",
         "docs/v6/UXF-006-R43-ALTERNATIVE-RESULTS.json",
         "scripts/v6-uxf-playwright.mjs",
-        "1.61.1 rejected on security evidence. Approved 1.66.0 exact JS-only isolated prototype automation; unknown native codec excluded, full package not cleared; CI acceptance pending."
+        "1.61.1 rejected on security evidence. Approved 1.66.0 exact JS-only isolated prototype automation; unknown native codec excluded, full package not cleared; CI acceptance pending.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/49485887945",
+        "docs/v6/UXF-006-FINAL-RESULTS.json",
+        "CI_PASSED exclusively for isolated 1.66.0 JS-only prototype test; native codec excluded, no full-package security clearance or installation/activation approval; UIX requires new scope review."
       ]
     },
     {

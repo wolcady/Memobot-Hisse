@@ -1,6 +1,6 @@
 {
   "version": "0.32",
-  "status": "PROPOSED_NOT_ACCEPTED",
+  "status": "ACCEPTED_SCOPED_PROTOTYPE",
   "base_version": "0.31",
   "base_sha256": "285abe95b5dbdd3b4d8e4dac68a34fd2cbf430a8a84202105227896bb07fff76",
   "base_bytes": 691291,
@@ -12,8 +12,8 @@
   ],
   "builder": "scripts/v6-uxf-build-candidate.mjs",
   "scope": "accessibility-only candidate; contrast, responsive weekly report, drawer focus and reduced motion; synthetic prototype only; synthetic chart keyboard cursor and data table; explicit synthetic loading/empty/stale/error/unknown states",
-  "user_instruction": "14.12.2026 — user 'yap' following V0.32 correction and test-only Playwright v1.66.0 proposal; not final visual acceptance",
-  "visual_review": "PENDING",
+  "user_instruction": "14.12.2026 — user 'yap' following V0.32 correction and test-only Playwright v1.66.0 proposal; not final visual acceptance; 15.12.2026 — user: 'tamam bunu ekle uygun göreve sonrasında bu fazı kapatalım bda dan devam edicez biliyorsun oraya da bir devir promptu yaz'. Scoped V0.32 design/task closure authorization following verified technical results; not a statement of personal visual inspection, public release, runtime activation or WCAG conformance.",
+  "visual_review": "OWNER_CLOSURE_APPROVAL_SAMPLE_REVIEW",
   "runtime": "NOT_IMPLEMENTED",
   "dependency_activation": "NONE"
 }
