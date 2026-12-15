@@ -18,6 +18,10 @@ export function buildCandidate(original){
   if(/<\/script/i.test(chart))throw Error('unsafe chart script');
   replace('function bindChart(t){',chart+'\nfunction bindChart(t){');
   replace('ohlc(a.at(-1));svg.addEventListener(\'pointermove\'', 'ohlc(a.at(-1));uxf032ChartAccessibility(svg,a,ohlc,snapY);svg.addEventListener(\'pointermove\'');
+  const state=readFileSync(join(root,'design/v6/v0.32/state-accessibility.js'),'utf8');
+  if(/<\/script/i.test(state))throw Error('unsafe state script');
+  replace('function renderQuantLab(){',state+'\nfunction renderQuantLab(){');
+  replace('+render[qlTab]()}','+render[qlTab]();if(qlTab===\'overview\')uxf032States($(\'quantScreen\'))}');
   replace('</style></head>','</style><style id="uxf032-a11y">'+css+'</style></head>');
   replace('</body></html>','<script id="uxf032-drawer">'+js+'</script></body></html>');
   return Buffer.from(h,'utf8');

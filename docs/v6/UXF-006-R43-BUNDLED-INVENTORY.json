@@ -675,7 +675,7 @@
   "native_components": [
     {
       "name": "libwebp",
-      "version": "upstream build source pin 3757b8afeb54e305eaef18502812a9a88b7ed662 (post-1.6.0); published binary link pending",
+      "version": "upstream pinned commit 3757b8afeb54e305eaef18502812a9a88b7ed662; packaged wasm matches tagged Git blob; OSV commit query zero hits",
       "commit": "3757b8afeb54e305eaef18502812a9a88b7ed662",
       "license": "BSD-3-Clause + patent grant"
     },
@@ -685,7 +685,7 @@
       "license": "MIT OR NCSA"
     }
   ],
-  "status": "NPM_OSV_PASS_NATIVE_PROVENANCE_PENDING",
+  "status": "NPM_AND_LIBWEBP_SCOPED_PASS_EMSCRIPTEN_EXACT_VERSION_UNKNOWN",
   "npm_osv_evidence": {
     "run_id": 49318598145,
     "count": 81,
@@ -700,5 +700,19 @@
     "introduced_commit": "f3114b3e9f1aea9f0c123551ebf67ded08dddca2",
     "emscripten_tested_tag": "6.0.2",
     "emscripten_tested_commit": "7a2d97d627ff4945eae28847ce0387ac52b92c09"
+  },
+  "native_evidence": {
+    "run_id": 49322333376,
+    "job_id": 151768786944,
+    "wasmEvidence": {
+      "gitBlob": "123677272bfbc4370d80c10e88770d894e346ee8",
+      "bytes": 565369,
+      "compilerStrings": []
+    },
+    "sourceCommit": "3757b8afeb54e305eaef18502812a9a88b7ed662",
+    "libwebpCommitAdvisories": [],
+    "emscriptenExactVersion": "UNKNOWN unless compiler evidence proves it",
+    "installed": false,
+    "executed": false
   }
 }

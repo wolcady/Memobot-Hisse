@@ -7,10 +7,11 @@
   "source_components": [
     "accessibility.css",
     "accessibility.js",
-    "chart-accessibility.js"
+    "chart-accessibility.js",
+    "state-accessibility.js"
   ],
   "builder": "scripts/v6-uxf-build-candidate.mjs",
-  "scope": "accessibility-only candidate; contrast, responsive weekly report, drawer focus and reduced motion; synthetic prototype only; synthetic chart keyboard cursor and data table",
+  "scope": "accessibility-only candidate; contrast, responsive weekly report, drawer focus and reduced motion; synthetic prototype only; synthetic chart keyboard cursor and data table; explicit synthetic loading/empty/stale/error/unknown states",
   "user_instruction": "14.12.2026 — user 'yap' following V0.32 correction and test-only Playwright v1.66.0 proposal; not final visual acceptance",
   "visual_review": "PENDING",
   "runtime": "NOT_IMPLEMENTED",

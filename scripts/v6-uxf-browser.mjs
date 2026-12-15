@@ -65,6 +65,16 @@ async function screenshot(theme,width,screen){
   const b=Buffer.from(r.data,'base64');
   if(b.length<100||b.toString('hex',0,8)!=='89504e470d0a1a0a')throw Error('invalid screenshot');
   screenshots.push({theme,width,screen,sha256:hash(b),pixels:[b.readUInt32BE(16),b.readUInt32BE(20)]});
+  // Small actual browser review samples in existing CI logs, not a golden baseline.
+  // Only the approved synthetic prototype, never a live screen, is loaded.
+  if(screen==='dashboard'&&(width===1440||(width===390&&['slate','light'].includes(theme)))){
+    const jpg=await cdp('Page.captureScreenshot',{format:'jpeg',quality:50,captureBeyondViewport:false,fromSurface:true});
+    const raw=Buffer.from(jpg.data,'base64');
+    if(raw.length<100||raw[0]!==255||raw[1]!==216)throw Error('invalid review JPEG');
+    const parts=jpg.data.match(/.{1,12000}/g);
+    parts.forEach((data,index)=>console.log(logPrefix+' REVIEW FRAME '+JSON.stringify({theme,width,screen,sha256:hash(raw),index,total:parts.length,data})));
+  }
+
 }
 const screens=[
  ['Ana Sayfa','dashboardScreen'],['Takvim','calendarScreen'],['Trade Journal','journalScreen'],['Weekly Report','weeklyScreen'],
@@ -227,6 +237,10 @@ try {
       if(r.contrastFailures)finding('rendered_contrast',{theme,width,count:r.contrastFailures,worst:r.worst});
       if(width===1440)contrastTokens.push(...r.tokenResult);
       matrix.push({theme,width,views:r.result.length,domSwitchMs:r.result.map(v=>v.ms),samples:r.samples,excluded:r.excluded,contrastFailures:r.contrastFailures});
+      if(candidateMode){
+        const stateEvidence=await evaluate("(()=>{document.querySelector('button[data-page=\"Genel Bakış\"]').click();const d=document.querySelector('.ux32-state-demo');if(!d)return {ok:false,reason:'missing specimen'};d.open=true;const p=d.querySelector('.ux32-state-panel'),rows=[];for(const key of ['loading','empty','stale','error','unknown']){const b=d.querySelector('[data-ux32state=\"'+key+'\"]');b.click();rows.push({key,ok:p.dataset.state===key&&p.getAttribute('role')==='status'&&p.getAttribute('aria-live')==='polite'&&p.getAttribute('aria-busy')===String(key==='loading')&&b.getAttribute('aria-pressed')==='true'&&d.querySelectorAll('[aria-pressed=true]').length===1&&p.innerText.includes('ÖRNEK:')&&p.scrollWidth<=p.clientWidth+1})}d.open=false;document.querySelector('button[data-page=\"Model Registry\"]').click();return {ok:rows.length===5&&rows.every(x=>x.ok),rows}})()");
+        status('synthetic_ui_states_'+theme+'_'+width,stateEvidence.ok,{theme,width,...stateEvidence});
+      }
       await screenshot(theme,width,'quant_registry');
       await evaluate("document.querySelector('button[data-page=\"Ana Sayfa\"]').click()");
       await screenshot(theme,width,'dashboard');
@@ -284,8 +298,8 @@ try {
   }
   for(const id of selectors.map(x=>x[0]))if(!coverage.has(id))finding('component_not_observed',id);
   // Live loading/stale/error data sources not implemented in V0.31: don't claim integration.
-  finding('actual_loading_stale_error','NOT_PROVEN: prototype offline/demo only; real integration UIX-007');
-  finding('visual_reference','Screenshots captured and hashed in isolated runner; no reviewed golden image set or image-diff approval');
+  finding('actual_loading_stale_error','NOT_PROVEN: real integration UIX-007; V0.32 synthetic specimen tested separately');
+  finding('visual_reference','Screenshots captured and hashed; synthetic dashboard JPEG review samples logged; no reviewed golden image set or image-diff approval');
   finding('playwright','R43 remains CANDIDATE; native CDP diagnostic, not Playwright acceptance');
   if(deliveryError)throw Error('CDP request isolation failed: '+deliveryError);
   if(fulfilled!==1)throw Error('unexpected prototype document delivery count: '+fulfilled);

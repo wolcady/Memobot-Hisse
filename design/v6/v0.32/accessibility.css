@@ -79,3 +79,18 @@
 .preview .ux32-chart-data summary{cursor:pointer}
 .preview .ux32-chart-data table{border-collapse:collapse;width:100%;margin-top:6px}
 .preview .ux32-chart-data th,.preview .ux32-chart-data td{padding:5px;border:1px solid currentColor;text-align:right;white-space:nowrap}
+
+/* Pass 5: Slate's mobile labels and explicit synthetic state specimen. */
+.preview[data-st-theme="slate"]{
+  --stc-8e98a1:#c0ccd7;--stc-929ca6:#c0ccd7;--stc-939da6:#c0ccd7;--stc-8d99a3:#c0ccd7;
+}
+.preview .ux32-state-demo{margin-top:12px;max-width:100%;min-width:0}
+.preview .ux32-state-demo summary{cursor:pointer;overflow-wrap:anywhere}
+.preview .ux32-state-demo .ux32-state-controls{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.preview .ux32-state-demo button{white-space:normal;padding:6px 8px;border:1px solid currentColor}
+.preview .ux32-state-demo button[aria-pressed="true"]{font-weight:700;text-decoration:underline}
+.preview .ux32-state-panel{min-width:0;max-width:100%;padding:10px;border:1px solid currentColor;border-radius:6px;overflow-wrap:anywhere}
+.preview .ux32-state-panel p{margin:5px 0}
+.preview .ux32-state-panel .ux32-state-status{font-weight:700}
+.preview .ux32-state-panel[data-state="stale"] .ux32-state-status{color:var(--ux32-warn)}
+.preview .ux32-state-panel[data-state="error"] .ux32-state-status{color:var(--ux32-bad)}

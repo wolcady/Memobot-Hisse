@@ -410,7 +410,8 @@
         "CI 49314444623 job 151740490754: exact registry tarball SHA-512 sha512-VjAtmvoI0E5oNYeas7l4sVNybr2Q0fW67YLQGdXQgYvG4YV2DivtSDRaKnVuJuRYhqE6lBs/Mbq7B0FELupSjA==, 3274058 bytes, 125 entries, Apache-2.0 package LICENSE, zero OSV advisories for package itself, no declared deps, not installed/executed. Upstream ThirdPartyNotices confirms bundled code sidecars; actual bundled identity/licenses/security need separate review. Pin enforced in subsequent preflight.",
         "docs/v6/UXF-006-R43-BUNDLED-INVENTORY.json",
         "81 unique bundled public npm identities from two exact notices, third native notice libwebp/Emscripten version UNKNOWN; OSV batch pending. No execute/install.",
-        "CI 49318598145 job 151755292717: 81/81 bundled npm OSV results zero hits. Upstream v1.66.0 codec build source pins libwebp commit 3757b8afeb54e305eaef18502812a9a88b7ed662; verify published wasm git blob 123677272bfbc4370d80c10e88770d894e346ee8 and OSV commit; emcc 6.0.2 tested, build uses latest, exact compiler UNKNOWN. No execution/install."
+        "CI 49318598145 job 151755292717: 81/81 bundled npm OSV results zero hits. Upstream v1.66.0 codec build source pins libwebp commit 3757b8afeb54e305eaef18502812a9a88b7ed662; verify published wasm git blob 123677272bfbc4370d80c10e88770d894e346ee8 and OSV commit; emcc 6.0.2 tested, build uses latest, exact compiler UNKNOWN. No execution/install.",
+        "CI 49322333376 / job 151768786944: actual shipped wasm 565369 bytes, exact upstream Git blob match; libwebp pin commit OSV zero hits; no compiler version strings. Emscripten exact version UNKNOWN. Alternative pre-WebP v1.61.1 (23.06.2026) identified read-only but older, unreviewed, not selected or approved. No installation or execution until scope/security decision."
       ]
     },
     {
