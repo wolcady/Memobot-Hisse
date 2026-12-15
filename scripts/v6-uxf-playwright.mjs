@@ -9,6 +9,7 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { buildCandidate } from './v6-uxf-build-candidate.mjs';
 import { screens, scan } from './v6-uxf-scan.mjs';
+import { referenceTime, freezeReferenceClock } from './v6-uxf-clock.mjs';
 
 const need=(v,m)=>{if(!v)throw Error(m)};
 const root=resolve(import.meta.dirname,'..'), pkgRoot=process.argv[2];
@@ -42,6 +43,7 @@ const browser=await chromium.launch({executablePath,headless:true,args:['--disab
 let fulfilled=0,blocked=0;
 try{
   const context=await browser.newContext({viewport:{width:1440,height:900},deviceScaleFactor:1,serviceWorkers:'block'});
+  await context.addInitScript(freezeReferenceClock,referenceTime);
   await context.route('**/*',async route=>{
     const r=route.request();
     if(r.url()===sourceUrl&&r.method()==='GET'&&r.resourceType()==='document'){
@@ -52,6 +54,7 @@ try{
   page.setDefaultTimeout(10000);
   page.on('pageerror',e=>errors.push(e.message.slice(0,180)));
   await page.goto(sourceUrl,{waitUntil:'load'});
+  need(await page.evaluate(()=>new Date().toISOString())===referenceTime,'reference clock not applied');
   await page.waitForFunction(()=>document.querySelectorAll('#nav .navitem').length>0&&document.querySelector('#stLockOverlay')?.hidden===true&&document.querySelector('#stAppShell')?.inert===false&&!!document.querySelector('#preview')&&!document.querySelector('#previewBootError:not([hidden])'));
   need(await page.title()==='MemoBot Design Studio — V0.32'&&fulfilled===1,'verified prototype delivery');
   const pairs=tokens.contrast_pairs.map(p=>({...p,fg:({focus_on_canvas:'--ux32-focus',quant_good_on_panel:'--ux32-good',quant_warn_on_panel:'--ux32-warn',quant_bad_on_panel:'--ux32-bad'})[p.id]??p.fg}));

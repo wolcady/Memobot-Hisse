@@ -9,6 +9,7 @@ import { createHash } from 'node:crypto';
 import { setTimeout as delay } from 'node:timers/promises';
 import { buildCandidate } from './v6-uxf-build-candidate.mjs';
 import { screens, scan } from './v6-uxf-scan.mjs';
+import { referenceTime, freezeReferenceClock } from './v6-uxf-clock.mjs';
 const root=resolve(import.meta.dirname,'..');
 const candidateMode=process.argv.includes('--candidate');
 const logPrefix=candidateMode?'V6 UXF-006 V0.32':'V6 UXF-006';
@@ -125,6 +126,7 @@ try {
     }
   });
   await cdp('Runtime.enable');await cdp('Page.enable');
+  await cdp('Page.addScriptToEvaluateOnNewDocument',{source:'('+freezeReferenceClock.toString()+')('+JSON.stringify(referenceTime)+')'});
   const version=await cdp('Browser.getVersion');
   await viewport(1440);
   await cdp('Fetch.enable',{patterns:[{urlPattern:'*',requestStage:'Request'}]});
@@ -155,7 +157,8 @@ try {
     await delay(100);
   }
   if(!ready)throw Error('prototype did not initialize unlocked: '+JSON.stringify({bootState,lastEvaluationError,runtimeErrors,fulfilled,deliveryError,blockedRequests}));
-  console.log(logPrefix+' verified source delivery '+JSON.stringify({sha256:hash(localBytes),bytes:localBytes.length,fulfilled,bootState}));
+  if(await evaluate('new Date().toISOString()')!==referenceTime)throw Error('reference clock not applied');
+  console.log(logPrefix+' verified source delivery '+JSON.stringify({sha256:hash(localBytes),bytes:localBytes.length,fulfilled,bootState,referenceTime}));
   // Keep the Fetch allowlist active throughout the entire browser diagnostic.
   for(const theme of Object.keys(tokens.theme_names)){
     for(const width of [320,390,820,1440]){
@@ -264,7 +267,10 @@ try {
       g.browser===summary.browser&&g.protocol===summary.protocol&&g.viewport_height===900&&g.device_scale_factor===1;
     const mismatches=compare(g.screenshots,screenshots);
     console.log(logPrefix+' GOLDEN CANDIDATE '+JSON.stringify({identity,matched:40-mismatches.length,total:40,mismatches,approved:false,method:'exact PNG SHA-256',negativeChecks:3}));
-    if(!identity||mismatches.length)throw Error('golden candidate changed; explicit review and controlled rebaseline required');
+    if(!identity||mismatches.length){
+      console.log(logPrefix+' GOLDEN MISMATCH HASHES '+JSON.stringify(screenshots.filter(x=>mismatches.includes(key(x)))));
+      throw Error('golden candidate changed; explicit review and controlled rebaseline required');
+    }
   }
   console.log(logPrefix+' BROWSER SUMMARY '+JSON.stringify(summary));
   console.log(logPrefix+' TOKEN REVIEW '+JSON.stringify(contrastTokens.filter(x=>x.ratio<x.minimum)));
