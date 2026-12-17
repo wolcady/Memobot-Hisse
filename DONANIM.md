@@ -1,6 +1,6 @@
 # DONANIM — MemoBot Hisse V6 kaynak ve dağıtım sözleşmesi
 
-Durum: Zorunlu tasarım girdisi (08.12.2026; nihai donanım kullanıcı tarafından teyit edildi 14.12.2026; siparişler verildi). Ölçüm henüz yapılmadı. Kaynak limitleri hedef masaüstüne aittir; eski laptop için geçerli kapasite varsayılmaz. Önceki V6 planındaki tüm ağır işlerin yalnız bulutta çalışması yaklaşımı, aşağıdaki ölçüm kapılı yerel/bulut ayrımıyla güncellenmiştir.
+Durum: Zorunlu tasarım girdisi (08.12.2026; nihai donanım kullanıcı tarafından teyit edildi 14.12.2026; siparişler verildi). 17–18.12.2026: fiziksel kurulum ve ilk Windows/aygıt kontrolleri tamam; gerçek kaynak/yük kabul ölçümü henüz yapılmadı. Kaynak limitleri hedef masaüstüne aittir; eski laptop için geçerli kapasite varsayılmaz. Önceki V6 planındaki tüm ağır işlerin yalnız bulutta çalışması yaklaşımı, aşağıdaki ölçüm kapılı yerel/bulut ayrımıyla güncellenmiştir.
 
 ## Hedef makine
 - Intel Core i7-14700F, 20 çekirdek / 28 mantıksal iş parçacığı, 5,4 GHz'e kadar, 65 W işlemci temel gücü, 219 W Intel Maximum Turbo Power (gerçek sürdürülebilir tüketim ölçülür). Önceki i5-12400F planı geçersiz.
@@ -8,8 +8,8 @@ Durum: Zorunlu tasarım girdisi (08.12.2026; nihai donanım kullanıcı tarafın
 - Anakart: Gigabyte B760 Gaming X AX, LGA 1700, DDR5, ATX, Wi-Fi 6E, 2,5 GbE.
 - 32 GB (2 × 16 GB) Kingston Fury Beast DDR5 6000 MHz CL40 (KF560C40-16); etkin bellek hızı kurulumda doğrulanır.
 - NVIDIA GeForce RTX 3060 Ti, 8 GB GDDR6, CUDA; GPU zorunlu değildir.
-- 223,0 GB SSD: Windows 11 Pro ve sistem (temiz kurulum planlanıyor).
-- 464,0 GB SATA SSD: iki botun aktif çalışma alanları, sıcak veri, ayrı DuckDB ve diğer veritabanları.
+- Planlanan 223,0 GB SSD: Windows 11 Pro ve sistem; temiz kurulum yapıldı, gözlenen disk rolü farkı aşağıdaki güncel kayıtta.
+- Planlanan 464,0 GB SATA SSD: iki botun aktif çalışma alanları, sıcak veri, ayrı DuckDB ve diğer veritabanları.
 - 1,8 TB HDD: tarihsel veri ve arşiv.
 - 931,0 GB USB 3.0 harici disk: soğuk yedek ve taşınabilirlik.
 - PSU: MSI MAG A750GL PCIE5, 750 W, 80+ Gold, tam modüler, ATX 3.0.
@@ -54,3 +54,12 @@ RAM/VRAM ölçümü GiB (2^30 byte), disk hem GB (10^9) hem GiB; hedef disk kapa
 
 ## 14.12.2026 satın alma teyidi
 V6-ADR-0013 / V6-CHG-0001: Kullanıcı tüm diğer kayıtlı parçaların aynı olduğunu ve siparişlerin verildiğini, yalnız soğutucunun değiştiğini teyit etti. Kurulum ve gerçek host ölçümü henüz yok. Intel Default Settings, güncel uygun BIOS, doğru LGA1700 montajı, önden arkaya fan yönü; OPS-001 CPU package power, sıcaklık, throttling ve canlı latency ölçümü. Kaynak limitleri ve aktivasyon kapıları değişmez. Ürün referansları: https://www.scytheus.com/mugen6dbe ; https://antec.com/product/case/nx416L ; https://www.intel.com/content/www/us/en/products/sku/236854/intel-core-i7-processor-14700f-33m-cache-up-to-5-40-ghz/specifications.html .
+
+## 17–18.12.2026 — Fiziksel kurulum ve temiz Windows kontrol noktası
+- Kullanıcı yeni PC'nin toplandığını, BIOS F18 ile ilk Windows açılışını ve Windows Update'i tamamladığını bildirdi; ekranlarda i7-14700F 20C/28T, 32 GB bellek (A2/B2), RTX 3060 Ti 8 GB ve dört disk algılandı. BIOS mikro kod 0x137. Windows edition/activation, anakart fiziksel REV ve TPM/Secure Boot son doğrulaması açık.
+- XMP Profile 1 DDR5-6000 40-40-40-80 1.35 V seçildi; Windows 6000 MT/s kullanıcı teyidi. Bu çalışma frekansı doğrulamasıdır, RAM kararlılık sonucu değil. Intel Default Settings Performance, Turbo Power Limits Auto; daha önce HWiNFO PL1 65 W / PL2 219 W gösterdi. Above 4G Decoding ve Re-Size BAR BIOS'ta Enabled. Fan eğrileri: CPU Silent, 75°C %100; SYS_FAN3 Normal, 60°C %100; fan-stop kapalı. AC BACK ve fan fail warning son kaydı/restart sonrası doğrulanacak.
+- Ön tanı (HWiNFO, hafif kullanım): CPU package anlık 49°C, ortalama 43°C, çekirdek max 55°C; CPU package power max yaklaşık 55 W, thermal throttling yok. BIOS CPU 34–36°C. GPU 49.3°C, max 52.8°C, hotspot max 68.6°C; WHEA 0. PCIe Recovery Count artışı gözlendi, diğer hata sayaçları 0; yük altında tekrar incelenir. Bunlar OPS kabulü değildir.
+- Sürücüler: Windows Update, GCC, Intel DSA ve NVIDIA güncellemesi kullanıcı teyitli. Eksik 6 I2C + 1 GPIO ve MSFT8000 bağımlılık sorunu, Microsoft Update Catalog Intel Serial I/O 30.100.2531.31 CAB ve PnPUtil ile çözüldü; 4 INF eklendi, 7 eksik aygıta kuruldu, son `pnputil /enum-devices /problem /deviceids`: “No devices were found on the system.” Kullanıcı sarı ünlemlerin hepsinin gittiğini doğruladı. Son restart/driver sürümü, Windows etkinleştirme kontrolü açık.
+- Disk tespiti: C: MLD M300 NVMe (SMART kalan ömür %69); F: Kingston A400 SATA 240 GB (%67); G: 2 TB WD HDD; H: 1 TB harici USB HDD. SMART arıza/uyarı yok. Mevcut planlanan 223 GB sistem / 464 GB aktif SATA rolleriyle gözlenen bağlantı uyuşmuyor; gerçek C/F kapasitesi, boş alan, çalışma alanı ve yedek rolü doğrulanmadan 150 GB sıcak disk veya iki bot kapasitesinin karşılandığı varsayılmayacak. Bütçeler değişmedi; disk rolü değişikliği ayrı kullanıcı onayıyla.
+- Kullanıcı kararı: laptopta toplanan Hisse piyasa verisi yeni PC'nin eğitim veri setine aktarılmayacak; yeni, doğrulanabilir veriden eğitim. Eski veri ve model/Optuna/öğrenme state'i yeni eğitimden ayrı tutulur; eski ham veri silinmez, canlı işlemler/emir/ledger/risk ayrı güvenli mutabakat ister. Kripto için aynı sıfırlama varsayılmaz. Hak/lisans/PIT/lineage kapıları korunur.
+- **Durum:** fiziksel host açıldı ve ilk kurulum/aygıt kontrolü tamam; yük altında CPU/RAM/GPU/VRAM, SMART/boş alan, CUDA ve süreç kaynak/latency ölçümleri henüz yapılmadı. BASE-DESKTOP-001/003 açık, OPS-001 PLANNED, XPH-0001 IN_PROGRESS, RISK-0011 OPEN. Yeni yerel bot/model/emir aktivasyonu yok. Sıradaki adım: kontrollü restart, donanım kararlılık testleri ve yazılım ortamı; ardından BDA-001 lisans/gerçek benchmark kapısı.

@@ -48,3 +48,6 @@ See AUD-004-RESOURCE-AUDIT.md for bottleneck hypotheses, worker/queue inventory,
 
 ## GPU değerlendirme standardı (V6-ADR-0005)
 Her görevde CPU/GPU/bulut uygunluğu gerekçelendirilir; uygun GPU işleri için CPU parite ve uçtan uca süre/throughput, peak VRAM/RAM/CPU, veri transferi, canlı gecikme ve diğer bot/ekran baskısı ölçümü. Gerçek ölçümler UNKNOWN, aktivasyon yok. DONANIM.md bütçeleri, ortak lease ve CPU fallback korunur; ağır GPU adayları değerlendirilir, mevcut çalışma sınıfı dışına geçiş ayrı onay ister.
+
+## 18.12.2026 — İlk açılış tanı kontrolü (OPS-001 kabulü değil)
+PC montajı, BIOS F18, Windows kurulumu ve aygıt sorunlarının çözümü kullanıcı teyitli; 20C/28T, 32 GB DDR5 XMP 6000, RTX 3060 Ti 8 GB algılandı. HWiNFO hafif kullanım CPU package 49°C, ortalama 43°C, max çekirdek 55°C, max package power yaklaşık 55 W, throttling yok; GPU 49.3°C, hotspot max 68.6°C, WHEA 0. Yük altında PCIe sayaçları tekrar izlenecek. Disklerin fiili harfleri C NVMe/F SATA/G HDD/H USB; F 240 GB olduğundan eski 464 GB aktif SATA kapasitesi varsayılmayacak. Gerçek C/F boş alan/kapasite ve kullanım hedefi mutabakatı bekleniyor. DONANIM.md ve PC-SETUP-HANDOFF.md. BASE-DESKTOP-001/003 ölçüm UNKNOWN; PASS veya aktivasyon yok; kaynak bütçeleri değişmedi.

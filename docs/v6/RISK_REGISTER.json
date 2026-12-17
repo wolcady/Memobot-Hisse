@@ -384,14 +384,15 @@
       "id": "V6-RISK-0011",
       "phase_id": "V6-OPS",
       "title": "Teyitli hedef donanımın gerçek performans ölçümü UNKNOWN",
-      "mitigation": "V6-XPH-0001: liste 14.12.2026 kullanıcı teyitli; OPS-001 montaj ve kaynak/termal/latency ölçümü PASS olmadan aktivasyon yok.",
+      "mitigation": "V6-XPH-0001: 18.12.2026 fiziksel host açıldı, ilk aygıt/CPU/GPU/RAM kontrolü yapıldı. OPS-001 yük, termal, kaynak/latency ve disk rolü/kapasite doğrulaması PASS olmadan aktivasyon yok.",
       "status": "OPEN",
       "evidence": [
         "09.12.2026 kullanıcı bildirimi: donanım specs değişti; yeni bileşen listesi erişilen kaynaklarda doğrulanamadı.",
         "DONANIM.md blob a93954beadd17da02e81c8a2f206e182ab6ea52d (son kayıtlı, yeni konfigürasyon değil).",
         "2026-12-14 — kullanıcı açık teyidi: tüm önceki parçalar aynı, siparişler verildi ve geliyor; yalnız soğutucu Scythe Mugen 6 Dual Fan Black Edition olarak değişti; DONANIM.md güncellenebilir.",
         "V6-ADR-0013",
-        "DONANIM.md"
+        "DONANIM.md",
+        "2026-12-18 — initial PC setup and device checks recorded in DONANIM.md and docs/v6/PC-SETUP-HANDOFF.md; actual load/resource acceptance UNKNOWN."
       ],
       "owner": "V6-OPS",
       "source_task_id": "V6-GOV-004",
