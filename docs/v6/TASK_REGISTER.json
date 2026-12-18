@@ -545,9 +545,14 @@
       "id": "V6-BDA-003",
       "phase_id": "V6-BDA",
       "title": "Seans ve fiyat/kur verisi",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 22,
-      "evidence": [],
+      "evidence": [
+        "docs/v6/BDA-003-SESSION-PRICE.md",
+        "server/bist/session-price.ts",
+        "server/bist/session-price.test.ts",
+        "Entry 931f563799dc2276622488f81a4e00483fc8423a / CI 50413526568 job 155545656424 SUCCESS. Offline 12/12 synthetic tests and strict TS PASS; exact CI pending. Provider timestamp meaning and real historic calendar/FX availability UNKNOWN; no runtime activation."
+      ],
       "acceptance": null,
       "commit_sha": null,
       "ci_run_id": null,

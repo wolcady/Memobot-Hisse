@@ -38,7 +38,10 @@
       "status": "CANDIDATE",
       "pin": null,
       "license": null,
-      "evidence": []
+      "evidence": [
+        "docs/v6/BDA-003-SESSION-PRICE.md",
+        "Read-only candidate review; no pin, security clearance, install, integration or activation; scoring UNKNOWN."
+      ]
     },
     {
       "id": "V6-R04",
@@ -47,7 +50,10 @@
       "status": "CANDIDATE",
       "pin": null,
       "license": null,
-      "evidence": []
+      "evidence": [
+        "docs/v6/BDA-003-SESSION-PRICE.md",
+        "Read-only candidate review; no pin, security clearance, install, integration or activation; scoring UNKNOWN."
+      ]
     },
     {
       "id": "V6-R05",
