@@ -154,3 +154,6 @@ subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-bda-provid
 
 # BDA-001: matched synthetic EOD comparison, no live source or provider dependency.
 subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-bda-eod-comparison.py')], check=True)
+
+# BDA-001: derived price wheel transformation; offline synthetic regression only.
+subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-bda-build-borsapy-test.py')], check=True)

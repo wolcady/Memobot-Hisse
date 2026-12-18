@@ -1241,7 +1241,7 @@
   "runtime_declared": [
     {
       "manifest": "requirements-borsapy.txt",
-      "requirement": "borsapy==0.11.0",
+      "requirement": "borsapy==0.11.0+memobot.1",
       "installed_version": null,
       "resolved_license": null,
       "status": "UNKNOWN_RUNTIME"

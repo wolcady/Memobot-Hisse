@@ -14,7 +14,7 @@ Taşınabilir pakette `Baslat.cmd` otomatik tarama ekranını varsayılan taray�
 
 Node.js 22.18 ve üzeriyle çalıştırın.
 
-Kaynak klasöründe borsapy için Python 3.10 veya üzeriyle `python -m venv runtime/borsapy-venv` çalıştırın. Windows’ta `runtime\borsapy-venv\Scripts\python.exe -m pip install borsapy==0.11.0`, Linux ve macOS’ta `runtime/borsapy-venv/bin/python -m pip install borsapy==0.11.0` komutunu kullanın. Kurulu ortamın yorumlayıcısını `BORSAPY_PYTHON` ile de seçebilirsiniz.
+V6, Python 3.12 ile resmî 0.11.0 wheel'inden SHA-256 doğrulamalı yerel `0.11.0+memobot.1` OHLCV paketini hazırlar. Teknik haricî tarama modülü ve bağımlılığı yoktur; yerel MemoBot taramaları korunur. `scripts/v6-bda-build-borsapy.py --wheelhouse runtime/bda-wheelhouse` ile wheel üretin ve ayrı sanal ortamda wheel dosyasıyla `-r requirements-borsapy.txt` birlikte kurun. Bekçi V6 bootstrap aynı hazırlığı kullanır. Gerçek kurulum ve aktivasyon ayrı kabul gerektirir. Kurulu ortamın yorumlayıcısını `BORSAPY_PYTHON` ile seçebilirsiniz. Ayrıntı: [BDA-001 yerel OHLCV build](docs/v6/BDA-001-BORSAPY-PRICE-BUILD.md).
 
 ```sh
 npm ci

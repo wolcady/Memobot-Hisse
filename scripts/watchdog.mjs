@@ -56,7 +56,7 @@ async function health(checkUpdate = false) {
 const pythonConfigPath = join(dir, 'python-environments.json')
 const pythonExecutable = folder => join(folder, 'Scripts', 'python.exe')
 const environments = [
-  { key: 'BORSAPY_PYTHON', manifest: 'requirements-borsapy.txt', legacy: resolve('runtime/borsapy-venv'), imports: 'import borsapy, PIL, openpyxl' },
+  { key: 'BORSAPY_PYTHON', manifest: 'requirements-borsapy.txt', legacy: resolve('runtime/borsapy-venv'), imports: 'import borsapy, PIL, openpyxl, importlib.util; assert importlib.util.find_spec("tradingview_screener") is None; assert importlib.util.find_spec("borsapy.scanner") is None' },
   { key: 'MEMOBOT_US_RESEARCH_PYTHON', manifest: 'requirements-us-research.txt', legacy: resolve('runtime/us-research-venv'), imports: 'import openbb_sec, tradingagents, langchain_openai' },
 ]
 function configuredPython() {
@@ -88,7 +88,10 @@ async function preparePython(source, initial = false) {
   for (const item of environments) {
     const manifest = join(source, item.manifest)
     if (!existsSync(manifest)) throw Error('Python gereksinim dosyası eksik: ' + item.manifest)
-    const hash = createHash('sha256').update('python312-v2\n').update(readFileSync(manifest)).digest('hex').slice(0, 24)
+    const builder = item.key === 'BORSAPY_PYTHON' ? join(source, 'scripts', 'v6-bda-build-borsapy.py') : null
+    const identity = createHash('sha256').update('python312-v2\n').update(readFileSync(manifest))
+    if (builder) identity.update(readFileSync(builder))
+    const hash = identity.digest('hex').slice(0, 24)
     const folder = join(dir, 'python-' + item.key.toLowerCase() + '-' + hash)
     const path = pythonExecutable(folder)
     const marker = join(folder, '.memobot-ready')
@@ -115,7 +118,13 @@ async function preparePython(source, initial = false) {
         const prefix = python === 'py.exe' ? ['-3.12'] : []
         await run(python, [...prefix, '-c', 'import sys; assert sys.version_info[:2] == (3, 12), "Python 3.12 required"'], source, 60000)
         await run(python, [...prefix, '-m', 'venv', folder], source)
-        await run(path, ['-m', 'pip', 'install', '--disable-pip-version-check', '-r', manifest], source)
+        const wheelArgs = []
+        if (builder) {
+          const wheelhouse = join(folder, 'wheelhouse')
+          await run(path, [builder, '--wheelhouse', wheelhouse], source)
+          wheelArgs.push(join(wheelhouse, 'borsapy-0.11.0+memobot.1-py3-none-any.whl'))
+        }
+        await run(path, ['-m', 'pip', 'install', '--disable-pip-version-check', ...wheelArgs, '-r', manifest], source)
         await run(path, ['-m', 'pip', 'check'], source)
         await verifyPython(path, item, manifest, source)
         writeFileSync(marker, hash)

@@ -416,6 +416,62 @@
           "ci_run_id": null
         }
       ]
+    },
+    {
+      "id": "V6-CHG-0005",
+      "title": "BDA-001 harici teknik tarama bağımlılığı kaldırma",
+      "status": "IMPLEMENTED",
+      "phase_id": "V6-BDA",
+      "owner": "V6-BDA",
+      "source_task_id": "V6-BDA-001",
+      "category": "DESIGN",
+      "rationale": "Unnecessary removed transitive dependency prevents V6 price-only installation.",
+      "affected_task_ids": [
+        "V6-BDA-001"
+      ],
+      "before": "Upstream 0.11.0 package eagerly loads external scanner.",
+      "after": "Hash-pinned derived local version omits external scan modules, dependencies and CLI registration; preserved price/financial paths.",
+      "impact": "V6 bootstrap/requirements, no runtime activation, no task count or scope changes, Main protected.",
+      "acceptance": "Offline fixture and CI, then actual Windows build/installation pip check and provider benchmark; blocked status retained.",
+      "decision_id": "V6-ADR-0017",
+      "approval_ref": "18.12.2026 — user: 'Screener çıkart hiç bir yerde olmasın'. Scope: remove external TradingView technical scanner from V6's active package and keep local Quant scanning, Main/V5, rights and resource gates.",
+      "evidence": [
+        "docs/v6/BDA-001-BORSAPY-PRICE-BUILD.md",
+        "scripts/v6-bda-build-borsapy.py",
+        "scripts/v6-bda-build-borsapy-test.py",
+        "requirements-borsapy.txt",
+        "scripts/watchdog.mjs"
+      ],
+      "history": [
+        {
+          "status": "APPROVED",
+          "reason": "Owner instruction.",
+          "evidence": [
+            "docs/v6/BDA-001-BORSAPY-PRICE-BUILD.md",
+            "scripts/v6-bda-build-borsapy.py",
+            "scripts/v6-bda-build-borsapy-test.py",
+            "requirements-borsapy.txt",
+            "scripts/watchdog.mjs"
+          ],
+          "approval_ref": "18.12.2026 — user: 'Screener çıkart hiç bir yerde olmasın'. Scope: remove external TradingView technical scanner from V6's active package and keep local Quant scanning, Main/V5, rights and resource gates.",
+          "commit_sha": null,
+          "ci_run_id": null
+        },
+        {
+          "status": "IMPLEMENTED",
+          "reason": "Scoped repository implementation; CI and target build pending.",
+          "evidence": [
+            "docs/v6/BDA-001-BORSAPY-PRICE-BUILD.md",
+            "scripts/v6-bda-build-borsapy.py",
+            "scripts/v6-bda-build-borsapy-test.py",
+            "requirements-borsapy.txt",
+            "scripts/watchdog.mjs"
+          ],
+          "approval_ref": "18.12.2026 — user: 'Screener çıkart hiç bir yerde olmasın'. Scope: remove external TradingView technical scanner from V6's active package and keep local Quant scanning, Main/V5, rights and resource gates.",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     }
   ]
 }

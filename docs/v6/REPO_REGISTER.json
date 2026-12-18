@@ -17,7 +17,9 @@
         "docs/v6/BDA-001-EOD-OPTIONS.md",
         "2026-12-10 user approved retaining existing baseline and researching free permitted EOD; no integration or provider permission.",
         "docs/v6/BDA-001-SYNTHETIC-BENCHMARK.md",
-        "Official borsapy README personal/educational use and TradingView upstream restrictions rechecked 10.12.2026; no provider rights or installation approval upgrade."
+        "Official borsapy README personal/educational use and TradingView upstream restrictions rechecked 10.12.2026; no provider rights or installation approval upgrade.",
+        "docs/v6/BDA-001-BORSAPY-PRICE-BUILD.md",
+        "18.12.2026: user explicitly excludes external TradingView technical scanner from active V6. Official Borsapy 0.11.0 upstream source retained; local derivative 0.11.0+memobot.1 proposed, hash-pinned wheel transform, isolated offline 5-test regression and exact upstream source fixture pass. Real wheel build, Windows install, provider/host acceptance UNKNOWN. No live activation or status change. See docs/v6/BDA-001-BORSAPY-PRICE-BUILD.md."
       ]
     },
     {

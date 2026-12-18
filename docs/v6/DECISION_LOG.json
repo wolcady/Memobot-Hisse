@@ -633,6 +633,47 @@
           "ci_run_id": 49556691942
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0017",
+      "title": "V6 OHLCV build: harici teknik tarama bağımlılığının kaldırılması",
+      "status": "DONE",
+      "phase_id": "V6-BDA",
+      "owner": "V6-BDA",
+      "source_task_id": "V6-BDA-001",
+      "category": "DESIGN",
+      "rationale": "Removed upstream package blocks installation; external technical scanning is unnecessary for OHLCV and local Quant.",
+      "alternatives": [
+        "Downgrade upstream Borsapy to 0.6.0",
+        "Restore deleted package from mirror (rejected)",
+        "Hash-verified local 0.11.0 derivative excluding external scanner (selected)"
+      ],
+      "consequences": "No upstream price transport change, no source status upgrade, derived wheel code and CI only; Windows build/import/provider acceptance open.",
+      "supersedes": null,
+      "approval_ref": "18.12.2026 — user: 'Screener çıkart hiç bir yerde olmasın'. Scope: remove external TradingView technical scanner from V6's active package and keep local Quant scanning, Main/V5, rights and resource gates.",
+      "evidence": [
+        "docs/v6/BDA-001-BORSAPY-PRICE-BUILD.md",
+        "scripts/v6-bda-build-borsapy.py",
+        "scripts/v6-bda-build-borsapy-test.py",
+        "requirements-borsapy.txt",
+        "scripts/watchdog.mjs"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "User approved exclusion design; actual runtime acceptance separate.",
+          "evidence": [
+            "docs/v6/BDA-001-BORSAPY-PRICE-BUILD.md",
+            "scripts/v6-bda-build-borsapy.py",
+            "scripts/v6-bda-build-borsapy-test.py",
+            "requirements-borsapy.txt",
+            "scripts/watchdog.mjs"
+          ],
+          "approval_ref": "18.12.2026 — user: 'Screener çıkart hiç bir yerde olmasın'. Scope: remove external TradingView technical scanner from V6's active package and keep local Quant scanning, Main/V5, rights and resource gates.",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     }
   ]
 }
