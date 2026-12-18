@@ -520,7 +520,7 @@
       "id": "V6-BDA-002",
       "phase_id": "V6-BDA",
       "title": "PIT evren ve şirket aksiyonları",
-      "status": "VALIDATING",
+      "status": "DONE",
       "plan_page": 22,
       "evidence": [
         "docs/v6/BDA-002-HANDOFF.md",
@@ -531,11 +531,14 @@
         "server/bist/pit-universe.test.ts",
         "Entry exact HEAD 04df491d967d80461fd8f6d79b9e89c4bd6e4620 / CI 50407760598 job 155526195142 required steps PASS. Offline 11/11 synthetic focused tests including 850 synthetic securities; actual historical BIST coverage UNKNOWN, no data acquisition or runtime activation. CI_PENDING.",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/50409958829",
-        "19.12.2026 — exact implementation CI 50409958829/job 155533596218 SUCCESS; 340 tests, 334 pass (DPAPI 3/3), 6 PostgreSQL skips, 0 fail. Official KAP/BIST sample notices confirm listing and index membership must be separate. Scoped read-only inventory of the new PC found only the earlier BIST100 benchmark CSV in the bot runtime and no database/CSV/Parquet candidate in the designated archive/backup Hisse folders; no historical membership/ISIN/action dataset verified. Complete coverage remains UNKNOWN, survivorship risk explicit; no fabricated data. Await owner decision on scoped technical acceptance versus additional historical evidence."
+        "19.12.2026 — exact implementation CI 50409958829/job 155533596218 SUCCESS; 340 tests, 334 pass (DPAPI 3/3), 6 PostgreSQL skips, 0 fail. Official KAP/BIST sample notices confirm listing and index membership must be separate. Scoped read-only inventory of the new PC found only the earlier BIST100 benchmark CSV in the bot runtime and no database/CSV/Parquet candidate in the designated archive/backup Hisse folders; no historical membership/ISIN/action dataset verified. Complete coverage remains UNKNOWN, survivorship risk explicit; no fabricated data. Await owner decision on scoped technical acceptance versus additional historical evidence.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50411648064",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50412934869",
+        "19.12.2026 — verification-record CI 50411648064/job 155539312185 failed because CHECKPOINT.status VALIDATING is not in checkpoint schema (task register VALIDATING is valid); d820263 corrected only checkpoint status to IN_PROGRESS. Exact correction HEAD d820263e6f4d9be1730f6878a7195c4702331b7f, CI 50412934869/job 155543666135 SUCCESS, all three required steps pass, 340 tests/334 pass/6 PostgreSQL skips/0 fail, isolated DPAPI 3/3. User continued after scoped technical acceptance recommendation. Technical contract accepted per Master Plan's explicit missing-history survivorship provision; full actual universe/ISIN/action coverage remains UNKNOWN; RISK-0008 OPEN and XPH-0024 release gate unchanged. No risk waiver, deferral, source safeguard or activation change."
       ],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "acceptance": "Scoped offline PIT identity, listing/index membership, versioned corporate-action and coverage/survivorship contract; 11/11 focused synthetic cases, 850 synthetic instruments, exact implementation CI success and corrected record CI success. Full real current/historic security-level dataset not verified; no fabricated membership, fail closed when incomplete. Actual acquisition/backfill and quality under existing BDA-005 scope; RISK-0008 OPEN, XPH-0024 release gate retained. No live activation.",
+      "commit_sha": "1688bb8ac6d5b919f3b55b239b3caa687132bf77",
+      "ci_run_id": 50409958829,
       "resource_status": "UNKNOWN"
     },
     {
@@ -568,7 +571,10 @@
       "title": "Artımlı çekim ve kalite",
       "status": "PLANNED",
       "plan_page": 22,
-      "evidence": [],
+      "evidence": [
+        "docs/v6/BDA-002-PIT-UNIVERSE.md",
+        "BDA-002 dependency: within existing BDA-005 archive/backfill/quality scope, inventory authorized security/ISIN, universe/membership and corporate-action snapshots/events/revisions (including delisted and symbol changes), preserve effective/available/observed times, explicit completeness and provenance, checksum and quarantine; never fabricate prior history. Verify actual archive/schema/coverage and source entitlement where applicable; missing history remains UNKNOWN, survivorship risk and fail-closed controls retained. V6-RISK-0008 remains OPEN at BDA-002; no severity/status/target changes or formal deferral. No production activation."
+      ],
       "acceptance": null,
       "commit_sha": null,
       "ci_run_id": null,
