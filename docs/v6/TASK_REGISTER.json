@@ -520,12 +520,16 @@
       "id": "V6-BDA-002",
       "phase_id": "V6-BDA",
       "title": "PIT evren ve şirket aksiyonları",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 22,
       "evidence": [
         "docs/v6/BDA-002-HANDOFF.md",
         "Conditional handoff only; PLANNED, no task start.",
-        "19.12.2026: BDA-001 owner technical acceptance recorded; next task eligible after acceptance-record CI. Entire BIST universe; no new runtime activation."
+        "19.12.2026: BDA-001 owner technical acceptance recorded; next task eligible after acceptance-record CI. Entire BIST universe; no new runtime activation.",
+        "docs/v6/BDA-002-PIT-UNIVERSE.md",
+        "server/bist/pit-universe.ts",
+        "server/bist/pit-universe.test.ts",
+        "Entry exact HEAD 04df491d967d80461fd8f6d79b9e89c4bd6e4620 / CI 50407760598 job 155526195142 required steps PASS. Offline 11/11 synthetic focused tests including 850 synthetic securities; actual historical BIST coverage UNKNOWN, no data acquisition or runtime activation. CI_PENDING."
       ],
       "acceptance": null,
       "commit_sha": null,
