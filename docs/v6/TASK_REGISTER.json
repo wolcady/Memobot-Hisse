@@ -520,7 +520,7 @@
       "id": "V6-BDA-002",
       "phase_id": "V6-BDA",
       "title": "PIT evren ve şirket aksiyonları",
-      "status": "CI_PENDING",
+      "status": "VALIDATING",
       "plan_page": 22,
       "evidence": [
         "docs/v6/BDA-002-HANDOFF.md",
@@ -529,7 +529,9 @@
         "docs/v6/BDA-002-PIT-UNIVERSE.md",
         "server/bist/pit-universe.ts",
         "server/bist/pit-universe.test.ts",
-        "Entry exact HEAD 04df491d967d80461fd8f6d79b9e89c4bd6e4620 / CI 50407760598 job 155526195142 required steps PASS. Offline 11/11 synthetic focused tests including 850 synthetic securities; actual historical BIST coverage UNKNOWN, no data acquisition or runtime activation. CI_PENDING."
+        "Entry exact HEAD 04df491d967d80461fd8f6d79b9e89c4bd6e4620 / CI 50407760598 job 155526195142 required steps PASS. Offline 11/11 synthetic focused tests including 850 synthetic securities; actual historical BIST coverage UNKNOWN, no data acquisition or runtime activation. CI_PENDING.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50409958829",
+        "19.12.2026 — exact implementation CI 50409958829/job 155533596218 SUCCESS; 340 tests, 334 pass (DPAPI 3/3), 6 PostgreSQL skips, 0 fail. Official KAP/BIST sample notices confirm listing and index membership must be separate. Scoped read-only inventory of the new PC found only the earlier BIST100 benchmark CSV in the bot runtime and no database/CSV/Parquet candidate in the designated archive/backup Hisse folders; no historical membership/ISIN/action dataset verified. Complete coverage remains UNKNOWN, survivorship risk explicit; no fabricated data. Await owner decision on scoped technical acceptance versus additional historical evidence."
       ],
       "acceptance": null,
       "commit_sha": null,
