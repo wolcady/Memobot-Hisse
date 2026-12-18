@@ -472,6 +472,61 @@
           "ci_run_id": null
         }
       ]
+    },
+    {
+      "id": "V6-CHG-0006",
+      "title": "BDA-001 geliştirme blokajı kaldırma",
+      "status": "IMPLEMENTED",
+      "phase_id": "V6-BDA",
+      "owner": "V6-BDA",
+      "source_task_id": "V6-BDA-001",
+      "category": "RISK",
+      "rationale": "Separate accepted technical benchmark from production entitlement and release acceptance per owner instruction.",
+      "affected_task_ids": [
+        "V6-BDA-001",
+        "V6-BDA-002",
+        "V6-REL-001"
+      ],
+      "before": "XPH-0024 HIGH blocks BDA-001 administrative acceptance.",
+      "after": "BDA-001 technical DONE; XPH-0024 HIGH blocking release-register acceptance at REL-001; source guards unchanged.",
+      "impact": "No new task, no dependency or runtime change. 146 tasks, 24 phases remain. Prior gate target recorded; no false verification.",
+      "acceptance": "Existing exact CI and owner acceptance; new acceptance-record CI required before BDA-002 development.",
+      "decision_id": "V6-ADR-0018",
+      "approval_ref": "2026-12-19 — owner explicitly directs removal of BDA-001 administrative block and continuation to BDA-002; following confirmation: 'tamam diyorum ya kaydet geç'. Scope: technical development acceptance, not third-party rights evidence or live activation.",
+      "evidence": [
+        "docs/v6/BDA-002-HANDOFF.md",
+        "docs/v6/TASK_REGISTER.json",
+        "docs/v6/CROSS_PHASE_REGISTER.json",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50407146059"
+      ],
+      "history": [
+        {
+          "status": "APPROVED",
+          "reason": "Owner decision.",
+          "evidence": [
+            "docs/v6/BDA-002-HANDOFF.md",
+            "docs/v6/TASK_REGISTER.json",
+            "docs/v6/CROSS_PHASE_REGISTER.json",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50407146059"
+          ],
+          "approval_ref": "2026-12-19 — owner explicitly directs removal of BDA-001 administrative block and continuation to BDA-002; following confirmation: 'tamam diyorum ya kaydet geç'. Scope: technical development acceptance, not third-party rights evidence or live activation.",
+          "commit_sha": "a4b0b5c0dcdbb28d0fa30532af9b22f0f648ace6",
+          "ci_run_id": 50407146059
+        },
+        {
+          "status": "IMPLEMENTED",
+          "reason": "Sicil and handoff revision; closure commit CI pending.",
+          "evidence": [
+            "docs/v6/BDA-002-HANDOFF.md",
+            "docs/v6/TASK_REGISTER.json",
+            "docs/v6/CROSS_PHASE_REGISTER.json",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50407146059"
+          ],
+          "approval_ref": "2026-12-19 — owner explicitly directs removal of BDA-001 administrative block and continuation to BDA-002; following confirmation: 'tamam diyorum ya kaydet geç'. Scope: technical development acceptance, not third-party rights evidence or live activation.",
+          "commit_sha": "a4b0b5c0dcdbb28d0fa30532af9b22f0f648ace6",
+          "ci_run_id": 50407146059
+        }
+      ]
     }
   ]
 }

@@ -446,7 +446,7 @@
     {
       "id": "V6-BDA-001",
       "phase_id": "V6-BDA",
-      "scope": "borsapy mevcut sağlayıcılarını benchmark et; İş Yatırım tarihsel ve KAP/izinli kaynak adaylarını şartlara göre karşılaştır; erişim hakkı ve rate-limit doğrula.",
+      "scope": "borsapy mevcut sağlayıcılarını benchmark et; İş Yatırım tarihsel ve KAP/izinli kaynak adaylarını şartlara göre karşılaştır; erişim hakkı ve rate-limit doğrula. [19.12.2026 owner decision V6-ADR-0018/V6-CHG-0006: technical benchmark acceptance separated from release entitlement/quota gate XPH-0024 at REL-001; no change to actual source safeguards.]",
       "issue_number": 10,
       "plan_page": 22
     },

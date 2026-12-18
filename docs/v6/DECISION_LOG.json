@@ -674,6 +674,45 @@
           "ci_run_id": null
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0018",
+      "title": "BDA-001 teknik kabul ve geliştirme geçişi",
+      "status": "DONE",
+      "phase_id": "V6-BDA",
+      "owner": "V6-BDA",
+      "source_task_id": "V6-BDA-001",
+      "category": "RISK",
+      "rationale": "Owner accepts technical benchmark and explicitly directs removal of administrative block. Source-specific permission facts remain unknown; development and release acceptance are separate.",
+      "alternatives": [
+        "Keep BDA-001 development blocked",
+        "Accept technical work and retain source safety as HIGH release gate (selected)",
+        "Disable source guard or assert unknown entitlements (rejected)"
+      ],
+      "consequences": "Allow next offline development task after CI. XPH-0024 retains HIGH blocking scope at REL-001 release register closure, prior target and rationale recorded. Existing source acquisition/retention/training/redistribution controls unchanged; no data acquisition permission or production activation, no new task or phase.",
+      "supersedes": null,
+      "approval_ref": "2026-12-19 — owner explicitly directs removal of BDA-001 administrative block and continuation to BDA-002; following confirmation: 'tamam diyorum ya kaydet geç'. Scope: technical development acceptance, not third-party rights evidence or live activation.",
+      "evidence": [
+        "docs/v6/BDA-002-HANDOFF.md",
+        "docs/v6/TASK_REGISTER.json",
+        "docs/v6/CROSS_PHASE_REGISTER.json",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50407146059"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Owner explicitly approved the scoped development acceptance boundary.",
+          "evidence": [
+            "docs/v6/BDA-002-HANDOFF.md",
+            "docs/v6/TASK_REGISTER.json",
+            "docs/v6/CROSS_PHASE_REGISTER.json",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50407146059"
+          ],
+          "approval_ref": "2026-12-19 — owner explicitly directs removal of BDA-001 administrative block and continuation to BDA-002; following confirmation: 'tamam diyorum ya kaydet geç'. Scope: technical development acceptance, not third-party rights evidence or live activation.",
+          "commit_sha": "a4b0b5c0dcdbb28d0fa30532af9b22f0f648ace6",
+          "ci_run_id": 50407146059
+        }
+      ]
     }
   ]
 }
