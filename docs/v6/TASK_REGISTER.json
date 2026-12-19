@@ -759,9 +759,14 @@
       "id": "V6-UDA-006",
       "phase_id": "V6-UDA",
       "title": "Batch/stream ve lineage",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 23,
-      "evidence": [],
+      "evidence": [
+        "server/us/uda-006-lineage.ts",
+        "server/us/uda-006-lineage.test.ts",
+        "docs/v6/UDA-006-LINEAGE.md",
+        "19.12.2026 — UDA-005 closure HEAD 2c8761d524b941999c4b36ed18f96b1d49eb976d / CI 50537426182 / job 155937366066 SUCCESS (governance/test/build). UDA-006 isolated fixture-only batch/stream contract, exact feed/basis/timeframe/window/as-of cache key, bounded batch/cache, immutable SHA-256 payload lineage, PIT validation, conflicting records quarantined, retry-after/backoff and single-flight circuit, stream gap/conflict veto. 13/13 new synthetic tests and isolated strict TypeScript PASS on Windows Node 22.24.0. OBSERVED path explicitly disabled; provider sequences, batch parity, live quota/capacity and source-rights integration UNKNOWN. Actual host UNKNOWN, GPU NO, CPU-only, no new dependency, provider call, data retention, runtime or Main/V5 change. XPH-0026/0027 HIGH REL-001 gates unchanged; 35/146, UDA 5/6, phases 5/24. CI_PENDING; Notion sync required."
+      ],
       "acceptance": null,
       "commit_sha": null,
       "ci_run_id": null,
