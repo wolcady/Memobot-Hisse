@@ -955,6 +955,47 @@
           "ci_run_id": 50548369936
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0025",
+      "title": "Görev bazlı Luna/Sol/Astra model dağılımı",
+      "status": "DONE",
+      "phase_id": "V6-GOV",
+      "owner": "V6-GOV",
+      "source_task_id": "V6-ODA-004",
+      "category": "DESIGN",
+      "rationale": "Instant execution repeatedly failed to complete tasks; owner approves role-specific allocation to reduce repeated work.",
+      "alternatives": [
+        "Instant for project execution (rejected)",
+        "Luna coordination/Sol Medium coding/Astra critical and Instant chat only (selected)",
+        "Use strongest model for every task (rejected)"
+      ],
+      "consequences": "Supersedes earlier model defaults only; all usage reserve, verification and source/security gates preserved. Availability dependent, no autonomous picker/price promise.",
+      "supersedes": null,
+      "approval_ref": "20.12.2026 — owner: 'tamam bu şekilde güncelle ve son fazı yaz agent mdye de ekle ve bunları oto olarka seçemiyor musun ?' approving Luna for interim work, Sol Medium coding, Astra Light/Medium for critical work; no automatic picker control or quota guarantee.",
+      "evidence": [
+        "AGENTS.md",
+        "docs/v6/MASTER_PLAN.md",
+        "docs/v6/HANDOFF_PROTOCOL.md",
+        "docs/v6/NOTION_TRACKING_PROTOCOL.md",
+        "scripts/v6-handoff.py"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Explicit owner approval; closure record CI pending.",
+          "evidence": [
+            "AGENTS.md",
+            "docs/v6/MASTER_PLAN.md",
+            "docs/v6/HANDOFF_PROTOCOL.md",
+            "docs/v6/NOTION_TRACKING_PROTOCOL.md",
+            "scripts/v6-handoff.py"
+          ],
+          "approval_ref": "20.12.2026 — owner: 'tamam bu şekilde güncelle ve son fazı yaz agent mdye de ekle ve bunları oto olarka seçemiyor musun ?' approving Luna for interim work, Sol Medium coding, Astra Light/Medium for critical work; no automatic picker control or quota guarantee.",
+          "commit_sha": "d98c709b80c31cc721446f10d63cc8421b1e4d0a",
+          "ci_run_id": 50549753705
+        }
+      ]
     }
   ]
 }
