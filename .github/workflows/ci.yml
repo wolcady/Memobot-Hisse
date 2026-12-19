@@ -66,6 +66,8 @@ jobs:
           python scripts/validate-v6-registers.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python scripts/test-v6-cld001.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python scripts/test-v6-cld002.py
       - run: npm ci
       - name: SEC-003 native npm SBOM identity coverage
         if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/v6-foundation' && contains(github.event.head_commit.message, '[sec003-sbom]') }}

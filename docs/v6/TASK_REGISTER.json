@@ -925,10 +925,15 @@
       "id": "V6-CLD-002",
       "phase_id": "V6-CLD",
       "title": "İzinli cloud veri",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 25,
-      "evidence": [],
-      "acceptance": null,
+      "evidence": [
+        "docs/v6/CLD-002-CLOUD-DATA-ADMISSION.md",
+        "scripts/v6-cld002-admission.py",
+        "scripts/test-v6-cld002.py",
+        "20.12.2026 — CLD-001 closure exact HEAD f6f5cdc4e74f327044bf599eddddcd9253ae28c0 / CI 50555620241 / job 155994261114 SUCCESS, required governance/test/build PASS; Main unchanged, queued/in-progress 0. CLD-002 metadata-only public research input classification and dataset/source/engine identity gate, reuses SEC-004/005/006; strict permitted synthetic vs provider-derived aggregate, registration and source-operation authorization, exact approval extension, deny raw/private/secret/location/account/unknown, no actual input/transfer/training authorization. 12/12 focused local Python tests PASS. 19 registered sources currently all blocked for public cloud; dataset registry empty and approved publication list empty. Synthetic reference positive never enables real egress. Actual rights, quota, trusted bytes/manifest, host/runner UNKNOWN; CLD-003/004/005/006/007 gates continue. No provider requests, data, research run, new dependency, runtime, orders, cost or Main/V5 change; CPU-only GPU NO. CLD 1/7, 43/146 (29.45%), 7/24; CLD-002 CI_PENDING, CLD-003 PLANNED. Notion sync required."
+      ],
+      "acceptance": "Scoped offline admission: exact synthetic/derived dataset-source-engine classification, all required source operations and SEC-005/006 exact approval, deny unknown/private/raw/secret/paid, focused negative tests and existing CI. No real egress or source/host acceptance; CLD-003..007 preserved.",
       "commit_sha": null,
       "ci_run_id": null,
       "resource_status": "UNKNOWN"
