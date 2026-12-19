@@ -794,6 +794,48 @@
           "ci_run_id": 50494454262
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0021",
+      "title": "Net manuel model geçiş komutu ve eylem disiplini",
+      "status": "DONE",
+      "phase_id": "V6-GOV",
+      "owner": "V6-GOV",
+      "source_task_id": "V6-UDA-005",
+      "category": "DESIGN",
+      "rationale": "Owner requests concise manual switching instructions and concrete action instead of repetitive status.",
+      "alternatives": [
+        "Repeated status or automatic switching assumption (rejected)",
+        "Explicit manual Medium/Instant commands when needed, action-first continuation (selected)"
+      ],
+      "consequences": "Clarifies ADR-0019 without changing Instant default or acceptance, scope, resources or runtime. Applies to all tasks and handoffs.",
+      "supersedes": null,
+      "approval_ref": "19.12.2026 — owner: 'bu kadar bunu diğer chatlerin okuyacağı şekild githuba da kaydet bana bu komutu ver yeterli şimdi instant de şimdi orta de ben ayarlarım'.",
+      "evidence": [
+        "AGENTS.md",
+        "docs/v6/MASTER_PLAN.md",
+        "docs/v6/HANDOFF_PROTOCOL.md",
+        "docs/v6/NOTION_TRACKING_PROTOCOL.md",
+        "docs/v6/PHASE-04-START.md",
+        "scripts/v6-handoff.py"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Explicit owner instruction to use concise manual switch commands and act rather than repeat status; CI pending.",
+          "evidence": [
+            "AGENTS.md",
+            "docs/v6/MASTER_PLAN.md",
+            "docs/v6/HANDOFF_PROTOCOL.md",
+            "docs/v6/NOTION_TRACKING_PROTOCOL.md",
+            "docs/v6/PHASE-04-START.md",
+            "scripts/v6-handoff.py"
+          ],
+          "approval_ref": "19.12.2026 — owner: 'bu kadar bunu diğer chatlerin okuyacağı şekild githuba da kaydet bana bu komutu ver yeterli şimdi instant de şimdi orta de ben ayarlarım'.",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     }
   ]
 }

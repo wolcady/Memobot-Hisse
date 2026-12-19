@@ -90,7 +90,7 @@ def render(phase_id,tasks,phases,findings,cp):
       "## Operasyon / onay","Rollback referansı: son kabul edilmiş HEAD; gerçek restore/host kanıtı UNKNOWN, ayrıca doğrula. Ücret/entitlement kanıtı ilgili fazda. Main/deploy/public/risk/emir/model aktivasyonu ayrı açık onay.",
       "## Sonraki sohbet promptu",f"Hedef {target}; ilk görev {first}. {'Önce gerçek HEAD/main/CI ve kapanış kanıtını doğrula.' if ready else 'Bu taslakla sonraki fazı başlatma; önce mevcut fazı tamamla ve kabul et.'}",
       "Oku: "+fmt(READ)+"; önceki CLOSE/HANDOFF ve ilgili repo/deney/model/veri sicilleri.",
-      "Model: varsayılan GPT-6.2 Sol Instant; rutin koordinasyon, kod/test, kayıt ve CI için Sol Medium kullanma veya önerme. Yalnız gerçekten gerekli karmaşık/kritik işte Instant yetersizse gerekçeli manuel Sol Medium öner; iş bitince Instant. Otomatik model geçişi varsayılmaz. V6-ADR-0019.",
+      "Model: varsayılan GPT-6.2 Sol Instant; rutin koordinasyon, kod/test, kayıt ve CI için Sol Medium kullanma veya önerme. Yalnız gerçekten gerekli karmaşık/kritik işte Instant yetersizse gerekçeli manuel Sol Medium öner; iş bitince Instant. Otomatik model geçişi varsayılmaz. V6-ADR-0019. Gerekliyse tek net komut: Şimdi GPT-6.2 Sol — Medium. Kritik iş bitince: Şimdi GPT-6.2 Sol — Instant. Kullanıcı manuel değiştirir. Devam = sıradaki somut işlem; aynı durum/özür tekrar edilmez; engel varsa nedeni ve gerekli eylemi bir kez belirt; tamamlanmış işi kanıt/commit/CI ile bildir. V6-ADR-0021.",
       "Notion: görev öncesi mevcut kayıtları oku; her görev/durum/CI değişiminde mevcut görev, faz ve panoyu güncelle. GitHub doğrulanmış sicilleri otorite; erişim/yazma hatasını checkpoint ve devirde açık senkronizasyon olarak kaydet. START/CLOSE/HANDOFF ve yeni sohbet promptunda zorunlu. Hassas veri aktarma.",
       "CLOUD_BACKTEST_PROTOCOL.md: 6 saat hosted job hard limit, 60–120 dk hedef, kapasite, bounded partition/checkpoint/resume, tek-parça parite ve incomplete veto; GPU/CPU/cloud ve mevcut sınırlar; dinamik VRAM ayrı onay.",
       f"Hedef faz açık incoming: {fmt(target_report['incoming']) if target_report else 'Yok'}; ön koşullar: {fmt(target_report['missing_prerequisites']) if target_report else 'Yok'}.",
@@ -123,7 +123,7 @@ def self_test():
     need("DEVIR HAZIR" in text and "V6-AUD-001" in text and hw_text(cp) in text,"handoff content")
     need("REPO_REVIEW_PROTOCOL.md" in text and "REPO_REGISTER.json" in text and "açık kullanıcı onayından önce entegrasyon yok" in text,"repo review handoff missing")
     need("NOTION_TRACKING_PROTOCOL.md" in text and "Notion: görev öncesi" in text and "her görev/durum/CI" in text,"Notion handoff rule missing")
-    need("GPT-6.2 Sol Instant" in text and "Sol Medium kullanma" in text and "V6-ADR-0019" in text,"adaptive model handoff rule missing")
+    need("GPT-6.2 Sol Instant" in text and "Sol Medium kullanma" in text and "V6-ADR-0019" in text and "V6-ADR-0021" in text and "Şimdi GPT-6.2 Sol — Medium" in text and "Şimdi GPT-6.2 Sol — Instant" in text and "Devam = sıradaki somut işlem" in text,"adaptive model handoff rule missing")
     if next(x for x in ps if x["id"]=="V6-BDA")["status"]!="DONE":
         need(phase_report("V6-UXF",ts,ps,findings)["next_phase"]=="V6-BDA","UXF must return to unfinished BDA")
     def reject(v):
