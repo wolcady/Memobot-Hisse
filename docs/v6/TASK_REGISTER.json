@@ -822,9 +822,15 @@
       "id": "V6-ODA-003",
       "phase_id": "V6-ODA",
       "title": "As-of zincir ve sözleşme",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 24,
-      "evidence": [],
+      "evidence": [
+        "docs/v6/ODA-003-PIT-CHAIN.md",
+        "server/us/oda-003-pit-chain.ts",
+        "server/us/oda-003-pit-chain.test.ts",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50547481338",
+        "20.12.2026 — ODA-002 closure exact HEAD 6b84c34adfb030be6dec29fb85bb07bbb74a277a, CI 50547481338/job 155968834397 SUCCESS, required governance/test/build PASS, Main unchanged; queued/in-progress 0. ODA-003 offline synthetic PIT chain implemented: explicit scoped expected roster incl delisted, compact OCC integer strike identity, listing/delisting knowledge, snapshot/quote event/availability/observation clocks, exact bid/ask and sizes, prior confirmed session OI publication lag, explicit option session and known event horizon; incomplete/unknown/conflicting/late active data veto; observed feed paths disabled. 12/12 focused synthetic tests PASS on isolated Node 24.24.0; local tsc unavailable, Windows CI build pending. No actual exchange/option calendars, lifecycle roster, historical quotes/OI/events/coverage or entitlement verified; actual host UNKNOWN. CPU-only, GPU NO, no dependencies, network calls, runtime activation, budget, order or Main/V5 change. R03/R04 phase candidates retained, no package integration; explicit option venue session fixtures not equity-calendar assumption. XPH-0028 HIGH REL-001 gate unchanged, XPH-0010 ODA-004 and RISK-0001/0002 OPEN. 38/146, ODA 2/6, 6/24. ODA-003 CI_PENDING; ODA-004 PLANNED. Notion synchronization required."
+      ],
       "acceptance": null,
       "commit_sha": null,
       "ci_run_id": null,
