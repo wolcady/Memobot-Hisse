@@ -713,6 +713,48 @@
           "ci_run_id": 50407146059
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0019",
+      "title": "Tüm fazlarda Instant varsayılan ve gerekçeli Sol Medium istisnası",
+      "status": "DONE",
+      "phase_id": "V6-GOV",
+      "owner": "V6-GOV",
+      "source_task_id": "V6-UDA-001",
+      "category": "DESIGN",
+      "rationale": "Owner requests efficient model selection and avoidance of unnecessary higher reasoning for routine work.",
+      "alternatives": [
+        "Sol Medium for routine work (rejected)",
+        "Instant default with necessary, justified manual Sol Medium escalation (selected)"
+      ],
+      "consequences": "Applies to all 24 phases and 146 tasks and all future handoff prompts; no automatic model switching, scope, resource, runtime, acceptance or safety change.",
+      "supersedes": null,
+      "approval_ref": "2026-12-19 — explicit owner instruction: do not use Sol Medium unless necessary; save permanently in GitHub for all phases; Instant work stays Instant.",
+      "evidence": [
+        "AGENTS.md",
+        "docs/v6/MASTER_PLAN.md",
+        "docs/v6/HANDOFF_PROTOCOL.md",
+        "scripts/v6-handoff.py",
+        "docs/v6/NOTION_TRACKING_PROTOCOL.md",
+        "docs/v6/PHASE-04-START.md"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Explicit owner workflow preference; records and generated handoff updated; CI pending.",
+          "evidence": [
+            "AGENTS.md",
+            "docs/v6/MASTER_PLAN.md",
+            "docs/v6/HANDOFF_PROTOCOL.md",
+            "scripts/v6-handoff.py",
+            "docs/v6/NOTION_TRACKING_PROTOCOL.md",
+            "docs/v6/PHASE-04-START.md"
+          ],
+          "approval_ref": "2026-12-19 — explicit owner instruction: do not use Sol Medium unless necessary; save permanently in GitHub for all phases; Instant work stays Instant.",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     }
   ]
 }

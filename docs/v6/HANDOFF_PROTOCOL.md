@@ -20,3 +20,8 @@ CLOUD_BACKTEST_PROTOCOL.md ve ilgili XPH'ler her faz promptunda zorunlu okuma. C
 
 ## Notion coordination — V6-ADR-0012 / V6-CHG-0004
 [NOTION_TRACKING_PROTOCOL.md](NOTION_TRACKING_PROTOCOL.md) is mandatory: read existing Notion records before every task; sync existing task/phase/dashboard on every status and CI change; GitHub verified registers prevail. Preserve blocked/unknown status and log failed sync in checkpoint/handoff. Every future START, CLOSE, HANDOFF and generated chat prompt carries this rule. No private trade, credentials, account or licensed raw data transfer.
+
+## 19.12.2026 — Kalıcı adaptif model kullanımı (V6-ADR-0019 / V6-CHG-0007)
+- Tüm 24 faz ve 146 görev, gelecekteki tüm sohbetler ve devirlerde varsayılan GPT-6.2 Sol Instant (Instant). Rutin koordinasyon, kayıt/doküman düzenleme, standart kod ve test, GitHub/Notion eşitleme, CI kontrolü ve basit hata düzeltmelerinde Sol Medium kullanılmaz veya önerilmez.
+- Yalnız gerçekten gerekli karmaşık mimari, kritik güvenlik/PIT/matematiksel doğrulama, belirsiz ve ciddi hata veya kalıcı test başarısızlığı gibi işlerde Instant yeterli değilse kısa gerekçe ile GPT-6.2 Sol Medium öner; kullanıcı gerektiğinde manuel geçiş yapar. Kritik iş bitince Instant'a dön. Otomatik model değiştirme yeteneği varsayılmaz; gereksiz yükseltme yok.
+- Bu çalışma tercihi görev kalitesini, kaynak/CI, güvenlik, veri ve kabul kapılarını değiştirmez. Her yeni START/CLOSE/HANDOFF ve üretilen sohbet promptunda aktar; eski tarihli model önerileri bu açıklamaya tabidir.
