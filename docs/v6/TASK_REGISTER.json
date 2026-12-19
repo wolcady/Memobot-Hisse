@@ -882,9 +882,15 @@
       "id": "V6-ODA-006",
       "phase_id": "V6-ODA",
       "title": "Ayrı kohort ve PAPER kapısı",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 24,
-      "evidence": [],
+      "evidence": [
+        "docs/v6/ODA-006-COHORT-PAPER-GATE.md",
+        "server/us/oda-006-cohort-policy.ts",
+        "server/us/oda-006-cohort-policy.test.ts",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50552571054",
+        "20.12.2026 — ODA-005 closure exact HEAD 9ae41ff6849b3dd3ab5f0e3c4cd50c0a1c037cc2, CI 50552571054/job 155984737117 SUCCESS, governance/test/build PASS; Main unchanged and queued/in-progress 0. ODA-006 isolated metadata-only cohort policy implemented: V5 virtual, indicative learning, OPRA observed and synthetic model each distinct; feed/source/revision/scope separation; unspecified/mismatched/late/unknown quarantined; duplicate cross-cohort record/sample and overflow/raw payload veto. PAPER reference gate remains disabled even with all self-declared requirements; OPRA free entitlement, source rights, PIT coverage, liquidity/risk, host and independent approval required but not independently verified by this module. 12/12 focused synthetic local tests PASS, Node 24.24.0; full Windows build/CI pending. No V5/runtime integration, broker/data calls, training, replay performance, orders, costs or dependencies; CPU-only GPU NO, actual host UNKNOWN. XPH-0010 OPEN, XPH-0028 HIGH REL-001, RISK-0001/0002 OPEN. 41/146 (28.08%), ODA 5/6, 6/24. ODA-006 CI_PENDING, CLD-001 PLANNED. Notion synchronization required."
+      ],
       "acceptance": null,
       "commit_sha": null,
       "ci_run_id": null,
