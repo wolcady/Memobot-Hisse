@@ -125,7 +125,9 @@
         "https://docs.alpaca.markets/us/docs/paper-trading",
         "Personal Trading API explicitly documented; account-specific IEX entitlement, nonprofessional terms, retention/training/cloud and international applicability remain unverified. PAPER-only account docs explicitly mention IEX.",
         "19.12.2026 owner-reported Paper Only authorized single IEX diagnostic: eight current resolutions for AAPL/MSFT/SPY accessible, 9/9 HTTP 200, daily early Jan 2016 empty; rate-limit header 200. Actual access observed for sample only; account contract/region, rights and full historical/market coverage unverified. Candidate only, no activation.",
-        "19.12.2026 owner-reported historical-only AAPL observation: 1609 daily rows 2020-07-27–2026-12-18 within requested 2016–2026 range, 292 1Min rows on first observed day, both HTTP 200 with limit header 200; not global historical coverage or rights proof. Candidate status unchanged."
+        "19.12.2026 owner-reported historical-only AAPL observation: 1609 daily rows 2020-07-27–2026-12-18 within requested 2016–2026 range, 292 1Min rows on first observed day, both HTTP 200 with limit header 200; not global historical coverage or rights proof. Candidate status unchanged.",
+        "19.12.2026 — owner explicitly asserts permissions exist for personal noncommercial use and accepts responsibility, no data sale; requests technical acceptance ('Bu konuda onayı verdim sen de ver'), then confirms CI complete. Owner-reported, not independent provider entitlement evidence. Scoped offline development acceptance only; no live activation or source guard change.",
+        "V6-ADR-0020 / V6-CHG-0008 — scoped technical acceptance only; CANDIDATE and SEC-004 rights policy remain unchanged; actual contractual rights UNKNOWN."
       ]
     },
     {

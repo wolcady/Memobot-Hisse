@@ -635,7 +635,7 @@
       "id": "V6-UDA-001",
       "phase_id": "V6-UDA",
       "title": "Alpaca Basic erişim",
-      "status": "BLOCKED_LICENSE",
+      "status": "DONE",
       "plan_page": 23,
       "evidence": [
         "docs/v6/PHASE-04-START.md",
@@ -650,11 +650,16 @@
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/50493066928",
         "19.12.2026 owner-reported real test: 9/9 HTTP 200, eight current timeframes 24/24 pairs, 1,575 mixed-resolution bars, rate limit header 200, median 163ms; early Jan 2016 AAPL daily empty. Exact implementation CI job 155799814332 PASS. Optional historical-only mode 6/6 synthetic and strict TS PASS; actual lower boundary/rights UNKNOWN. No activation.",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/50493649776",
-        "19.12.2026 owner-reported historical-only probe: 2/2 HTTP 200; AAPL 1609 daily bars earliest returned 2020-07-27 through 2026-12-18, 292 minute bars on first observed session, no pagination; observed rate header 200. Implementation CI job 155801585808 PASS. Technical access and scoped history measurement complete; account-specific rights evidence remains sole acceptance blocker. No repeat API tests."
+        "19.12.2026 owner-reported historical-only probe: 2/2 HTTP 200; AAPL 1609 daily bars earliest returned 2020-07-27 through 2026-12-18, 292 minute bars on first observed session, no pagination; observed rate header 200. Implementation CI job 155801585808 PASS. Technical access and scoped history measurement complete; account-specific rights evidence remains sole acceptance blocker. No repeat API tests.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50494454262",
+        "V6-ADR-0020",
+        "V6-CHG-0008",
+        "19.12.2026 — owner explicitly asserts permissions exist for personal noncommercial use and accepts responsibility, no data sale; requests technical acceptance ('Bu konuda onayı verdim sen de ver'), then confirms CI complete. Owner-reported, not independent provider entitlement evidence. Scoped offline development acceptance only; no live activation or source guard change.",
+        "Exact record HEAD 2e97106fb4f851ce687c630c5a5c7543ab8f5d20, CI 50494454262, job 155804039073, all three required steps PASS."
       ],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "acceptance": "Owner-approved scoped technical development acceptance: 11/11 real HTTP 200, eight current resolutions 24/24 sampled symbol/timeframe pairs, observed quota header 200, AAPL 1609 daily rows earliest returned 2020-07-27 and 292 first-day minute bars; no pagination, 6/6 synthetic, strict TS and exact CI. Paper Only IEX, SIP not tested; no market-wide coverage or complete history claim. Owner reports permissions; independent account agreement/region/retention/ML entitlement UNKNOWN. XPH-0027 HIGH release gate retained under ADR-0020/CHG-0008, unchanged operational rights guard, no runtime activation.",
+      "commit_sha": "2e97106fb4f851ce687c630c5a5c7543ab8f5d20",
+      "ci_run_id": 50494454262,
       "resource_status": "UNKNOWN"
     },
     {

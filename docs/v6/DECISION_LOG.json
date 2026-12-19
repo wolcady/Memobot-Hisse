@@ -755,6 +755,45 @@
           "ci_run_id": null
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0020",
+      "title": "UDA-001 teknik kabul ve geliştirme geçişi",
+      "status": "DONE",
+      "phase_id": "V6-UDA",
+      "owner": "V6-UDA",
+      "source_task_id": "V6-UDA-001",
+      "category": "RISK",
+      "rationale": "Owner explicitly accepts scoped technical work and reports personal-use permissions. Actual sampled IEX access and historical window observed; independent account agreement, retention/ML rights remain unverified. Separate offline development acceptance from operational authority, following ADR-0018 precedent.",
+      "alternatives": [
+        "Keep UDA-001 development blocked",
+        "Accept technical work and preserve HIGH release gate, fail-closed source guard (selected)",
+        "Assert unverified contractual rights or activate runtime (rejected)"
+      ],
+      "consequences": "UDA-001 technical DONE; XPH-0027 remains HIGH blocking pending verification at REL-001 release-register acceptance; previous UDA-001 target and reason recorded. Operation-specific permission remains mandatory before new automated acquisition, retention, training, transfer or activation. UDA-002 offline development only after closure-record CI success; no new task, phase, paid service, runtime or policy change.",
+      "supersedes": null,
+      "approval_ref": "19.12.2026 — owner explicitly asserts permissions exist for personal noncommercial use and accepts responsibility, no data sale; requests technical acceptance ('Bu konuda onayı verdim sen de ver'), then confirms CI complete. Owner-reported, not independent provider entitlement evidence. Scoped offline development acceptance only; no live activation or source guard change.",
+      "evidence": [
+        "docs/v6/UDA-001-ALPACA-BASIC.md",
+        "docs/v6/TASK_REGISTER.json",
+        "docs/v6/CROSS_PHASE_REGISTER.json",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50494454262"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Owner explicit scoped approval; real diagnostics and CI verified; release/operation gates preserved.",
+          "evidence": [
+            "docs/v6/UDA-001-ALPACA-BASIC.md",
+            "docs/v6/TASK_REGISTER.json",
+            "docs/v6/CROSS_PHASE_REGISTER.json",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50494454262"
+          ],
+          "approval_ref": "19.12.2026 — owner explicitly asserts permissions exist for personal noncommercial use and accepts responsibility, no data sale; requests technical acceptance ('Bu konuda onayı verdim sen de ver'), then confirms CI complete. Owner-reported, not independent provider entitlement evidence. Scoped offline development acceptance only; no live activation or source guard change.",
+          "commit_sha": "2e97106fb4f851ce687c630c5a5c7543ab8f5d20",
+          "ci_run_id": 50494454262
+        }
+      ]
     }
   ]
 }
