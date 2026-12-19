@@ -822,18 +822,20 @@
       "id": "V6-ODA-003",
       "phase_id": "V6-ODA",
       "title": "As-of zincir ve sözleşme",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 24,
       "evidence": [
         "docs/v6/ODA-003-PIT-CHAIN.md",
         "server/us/oda-003-pit-chain.ts",
         "server/us/oda-003-pit-chain.test.ts",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/50547481338",
-        "20.12.2026 — ODA-002 closure exact HEAD 6b84c34adfb030be6dec29fb85bb07bbb74a277a, CI 50547481338/job 155968834397 SUCCESS, required governance/test/build PASS, Main unchanged; queued/in-progress 0. ODA-003 offline synthetic PIT chain implemented: explicit scoped expected roster incl delisted, compact OCC integer strike identity, listing/delisting knowledge, snapshot/quote event/availability/observation clocks, exact bid/ask and sizes, prior confirmed session OI publication lag, explicit option session and known event horizon; incomplete/unknown/conflicting/late active data veto; observed feed paths disabled. 12/12 focused synthetic tests PASS on isolated Node 24.24.0; local tsc unavailable, Windows CI build pending. No actual exchange/option calendars, lifecycle roster, historical quotes/OI/events/coverage or entitlement verified; actual host UNKNOWN. CPU-only, GPU NO, no dependencies, network calls, runtime activation, budget, order or Main/V5 change. R03/R04 phase candidates retained, no package integration; explicit option venue session fixtures not equity-calendar assumption. XPH-0028 HIGH REL-001 gate unchanged, XPH-0010 ODA-004 and RISK-0001/0002 OPEN. 38/146, ODA 2/6, 6/24. ODA-003 CI_PENDING; ODA-004 PLANNED. Notion synchronization required."
+        "20.12.2026 — ODA-002 closure exact HEAD 6b84c34adfb030be6dec29fb85bb07bbb74a277a, CI 50547481338/job 155968834397 SUCCESS, required governance/test/build PASS, Main unchanged; queued/in-progress 0. ODA-003 offline synthetic PIT chain implemented: explicit scoped expected roster incl delisted, compact OCC integer strike identity, listing/delisting knowledge, snapshot/quote event/availability/observation clocks, exact bid/ask and sizes, prior confirmed session OI publication lag, explicit option session and known event horizon; incomplete/unknown/conflicting/late active data veto; observed feed paths disabled. 12/12 focused synthetic tests PASS on isolated Node 24.24.0; local tsc unavailable, Windows CI build pending. No actual exchange/option calendars, lifecycle roster, historical quotes/OI/events/coverage or entitlement verified; actual host UNKNOWN. CPU-only, GPU NO, no dependencies, network calls, runtime activation, budget, order or Main/V5 change. R03/R04 phase candidates retained, no package integration; explicit option venue session fixtures not equity-calendar assumption. XPH-0028 HIGH REL-001 gate unchanged, XPH-0010 ODA-004 and RISK-0001/0002 OPEN. 38/146, ODA 2/6, 6/24. ODA-003 CI_PENDING; ODA-004 PLANNED. Notion synchronization required.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50548369936",
+        "20.12.2026 — V6-ODA-003 scoped technical DONE after owner CI confirmation. Exact implementation e2e24bc9019b4746a9877b502e0596f23f97f480, CI 50548369936, job 155971623243 SUCCESS, governance/test/build PASS. 484 tests total, 478 PASS, 6 PostgreSQL SKIP, 0 FAIL (DPAPI 3/3 isolated; regular 481, 475 PASS); 12/12 focused synthetic tests PASS. Explicit scoped roster including delisted, exact compact identity/strike, listing/delisting knowledge, quote bid/ask and sizes, prior-session OI lag, option session/events and missing/late/conflict veto. Fixture-only; actual historical authoritative roster, entitlement, source/option calendar, event and host UNKNOWN; observed disabled. XPH-0028 HIGH REL-001, XPH-0010 ODA-004 and RISK-0001/0002 OPEN. CPU-only GPU NO, no new dependency, calls, runtime, order, Main/V5 or budget change. 39/146 (26.71%), ODA 3/6, phases 6/24. ODA-004 PLANNED until closure-record CI passes."
       ],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "acceptance": "20.12.2026 — V6-ODA-003 scoped technical DONE after owner CI confirmation. Exact implementation e2e24bc9019b4746a9877b502e0596f23f97f480, CI 50548369936, job 155971623243 SUCCESS, governance/test/build PASS. 484 tests total, 478 PASS, 6 PostgreSQL SKIP, 0 FAIL (DPAPI 3/3 isolated; regular 481, 475 PASS); 12/12 focused synthetic tests PASS. Explicit scoped roster including delisted, exact compact identity/strike, listing/delisting knowledge, quote bid/ask and sizes, prior-session OI lag, option session/events and missing/late/conflict veto. Fixture-only; actual historical authoritative roster, entitlement, source/option calendar, event and host UNKNOWN; observed disabled. XPH-0028 HIGH REL-001, XPH-0010 ODA-004 and RISK-0001/0002 OPEN. CPU-only GPU NO, no new dependency, calls, runtime, order, Main/V5 or budget change. 39/146 (26.71%), ODA 3/6, phases 6/24. ODA-004 PLANNED until closure-record CI passes.",
+      "commit_sha": "e2e24bc9019b4746a9877b502e0596f23f97f480",
+      "ci_run_id": 50548369936,
       "resource_status": "UNKNOWN"
     },
     {

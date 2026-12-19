@@ -914,6 +914,47 @@
           "ci_run_id": 50546950873
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0024",
+      "title": "Haftalık kullanım bütçesi ve düşük tüketim",
+      "status": "DONE",
+      "phase_id": "V6-GOV",
+      "owner": "V6-GOV",
+      "source_task_id": "V6-ODA-003",
+      "category": "DESIGN",
+      "rationale": "Owner requests permanent conservation of weekly allowance; avoid duplicate work, context dumps, gratuitous model escalation and redundant tool/CI operations.",
+      "alternatives": [
+        "Continue existing repetitive process (rejected)",
+        "Conserve context, tools and model escalation with verified gates and adjustable reserve (selected)",
+        "Skip verification or purchase credits (rejected)"
+      ],
+      "consequences": "All tasks and handoffs use the conservation protocol; no guaranteed quota savings, no automatic switching or purchases, no acceptance/risk/source waiver.",
+      "supersedes": null,
+      "approval_ref": "20.12.2026 — owner: 'cl tamam ama bir sorunumuz var değişen kullanım hakları yüzünden haftalık limiimiz çok hızlı eriyor şimdiden yüzde 96 kaldı bunla ilgili kalıcı bir önlem almamız lazım' (permanent conservation request; reserve thresholds chosen as adjustable operating defaults, not provider quota claims).",
+      "evidence": [
+        "AGENTS.md",
+        "docs/v6/MASTER_PLAN.md",
+        "docs/v6/HANDOFF_PROTOCOL.md",
+        "docs/v6/NOTION_TRACKING_PROTOCOL.md",
+        "scripts/v6-handoff.py"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Owner requests permanent process change; no scope or runtime change.",
+          "evidence": [
+            "AGENTS.md",
+            "docs/v6/MASTER_PLAN.md",
+            "docs/v6/HANDOFF_PROTOCOL.md",
+            "docs/v6/NOTION_TRACKING_PROTOCOL.md",
+            "scripts/v6-handoff.py"
+          ],
+          "approval_ref": "20.12.2026 — owner: 'cl tamam ama bir sorunumuz var değişen kullanım hakları yüzünden haftalık limiimiz çok hızlı eriyor şimdiden yüzde 96 kaldı bunla ilgili kalıcı bir önlem almamız lazım' (permanent conservation request; reserve thresholds chosen as adjustable operating defaults, not provider quota claims).",
+          "commit_sha": "e2e24bc9019b4746a9877b502e0596f23f97f480",
+          "ci_run_id": 50548369936
+        }
+      ]
     }
   ]
 }
