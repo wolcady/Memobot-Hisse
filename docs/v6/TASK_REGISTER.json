@@ -706,9 +706,15 @@
       "id": "V6-UDA-004",
       "phase_id": "V6-UDA",
       "title": "SEC EDGAR PIT",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 23,
-      "evidence": [],
+      "evidence": [
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50526410551",
+        "server/us/uda-004-sec-pit.ts",
+        "server/us/uda-004-sec-pit.test.ts",
+        "docs/v6/UDA-004-SEC-PIT.md",
+        "19.12.2026 — UDA-003 closure HEAD 0c52b8c86274c831956e2cc62fa6d62e51859bfc / CI 50526410551 / job 155902942562 SUCCESS, governance/test/build PASS. Main unchanged. UDA-004 isolated SEC EDGAR PIT contract: companyfacts and recent submissions parser, CIK and effective/observed issuer snapshot, exact accession/taxonomy/concept/unit/period, separate accepted/available/observed timestamps, immutable comparative/amendment facts, conflicts and absent evidence fail closed. 13/13 synthetic local tests and strict TypeScript PASS on Windows Node 22.24.0, CI_PENDING. Actual complete SEC filing history, archived first observations, distinct dissemination evidence, historical ticker/CIK mapping, non-reliance/withdrawal coverage and host UNKNOWN. No live request, new dependency, source permission, runtime activation or Main/V5 change; CPU-only GPU NO, no budget change. UDA-005 PLANNED, 33/146, UDA 3/6, phases 5/24. UDA-006 must preserve immutable source evidence and archive coverage; XPH-0027 and XPH-0026 unchanged. Notion sync required."
+      ],
       "acceptance": null,
       "commit_sha": null,
       "ci_run_id": null,
