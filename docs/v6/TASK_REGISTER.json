@@ -583,7 +583,7 @@
       "id": "V6-BDA-005",
       "phase_id": "V6-BDA",
       "title": "Artımlı çekim ve kalite",
-      "status": "CI_PENDING",
+      "status": "APPROVAL_PENDING",
       "plan_page": 22,
       "evidence": [
         "docs/v6/BDA-002-PIT-UNIVERSE.md",
@@ -595,7 +595,9 @@
         "docs/v6/BDA-005-ARCHIVE-QUALITY.md",
         "server/bist/pit-archive.ts",
         "server/bist/pit-archive.test.ts",
-        "Entry 6c9650d75134ea1299964f60d54daba17fa70a1e / CI 50417000118 job 155557456007 SUCCESS; 14/14 synthetic persistent SQLite and strict TS PASS; authorized archive, actual adapters/backfill and resource measurement UNKNOWN; CI_PENDING."
+        "Entry 6c9650d75134ea1299964f60d54daba17fa70a1e / CI 50417000118 job 155557456007 SUCCESS; 14/14 synthetic persistent SQLite and strict TS PASS; authorized archive, actual adapters/backfill and resource measurement UNKNOWN; CI_PENDING.",
+        "19.12.2026 — exact implementation SHA 478476797bff312bc91fdd62b0b39f36c7446b94 / CI 50417661670 / job 155559728751 SUCCESS, governance/test/build PASS. 377 regular tests, 371 pass, 6 PostgreSQL skips, 0 failures; isolated DPAPI 3/3 (380 total, 374 pass). BDA-005 14/14. R06 pin proposal DuckDB 2.0.1 already present in global Windows Python 3.12; metadata-only 68/68 installed RECORD hashes match, not original wheel authenticity. No import/install. Scoped isolated synthetic benchmark awaits explicit owner approval; actual corpus, adapter, source rights and host resource acceptance UNKNOWN. No production or risk/status waiver. R05/R55 remain candidates.",
+        "docs/v6/REPO-REVIEW-R06.md"
       ],
       "acceptance": null,
       "commit_sha": null,

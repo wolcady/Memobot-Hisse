@@ -76,7 +76,9 @@
       "license": null,
       "evidence": [
         "docs/v6/BDA-005-ARCHIVE-QUALITY.md",
-        "Read-only candidate comparison; license metadata MIT; pin, transitive security, benchmark and user approval UNKNOWN. No dependency integration; OPS-002 resource measurement retained."
+        "Read-only candidate comparison; license metadata MIT; pin, transitive security, benchmark and user approval UNKNOWN. No dependency integration; OPS-002 resource measurement retained.",
+        "docs/v6/REPO-REVIEW-R06.md",
+        "Candidate pin duckdb==2.0.1, published Win CPython 3.12 x64 wheel hash recorded; installed metadata RECORD 68/68 matches; archive/wheel origin and full advisory scan UNKNOWN. No import, install or integration. Owner approval required for isolated benchmark."
       ]
     },
     {
