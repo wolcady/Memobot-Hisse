@@ -72,13 +72,16 @@
       "title": "duckdb",
       "url": "https://github.com/duckdb/duckdb",
       "status": "CANDIDATE",
-      "pin": null,
-      "license": null,
+      "pin": "duckdb==2.0.1",
+      "license": "MIT",
       "evidence": [
         "docs/v6/BDA-005-ARCHIVE-QUALITY.md",
         "Read-only candidate comparison; license metadata MIT; pin, transitive security, benchmark and user approval UNKNOWN. No dependency integration; OPS-002 resource measurement retained.",
         "docs/v6/REPO-REVIEW-R06.md",
-        "Candidate pin duckdb==2.0.1, published Win CPython 3.12 x64 wheel hash recorded; installed metadata RECORD 68/68 matches; archive/wheel origin and full advisory scan UNKNOWN. No import, install or integration. Owner approval required for isolated benchmark."
+        "Candidate pin duckdb==2.0.1, published Win CPython 3.12 x64 wheel hash recorded; installed metadata RECORD 68/68 matches; archive/wheel origin and full advisory scan UNKNOWN. No import, install or integration. Owner approval required for isolated benchmark.",
+        "Owner approved isolated benchmark only 19.12.2026; existing local install; 100k/1m parity and benchmark PASS. CANDIDATE for research/read-only snapshots; integration approval and full security/OPS remain UNKNOWN.",
+        "scripts/v6-r06-benchmark.py",
+        "docs/v6/BDA-005-R06-BENCHMARK.json"
       ]
     },
     {

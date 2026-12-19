@@ -583,7 +583,7 @@
       "id": "V6-BDA-005",
       "phase_id": "V6-BDA",
       "title": "Artımlı çekim ve kalite",
-      "status": "APPROVAL_PENDING",
+      "status": "DONE",
       "plan_page": 22,
       "evidence": [
         "docs/v6/BDA-002-PIT-UNIVERSE.md",
@@ -597,11 +597,15 @@
         "server/bist/pit-archive.test.ts",
         "Entry 6c9650d75134ea1299964f60d54daba17fa70a1e / CI 50417000118 job 155557456007 SUCCESS; 14/14 synthetic persistent SQLite and strict TS PASS; authorized archive, actual adapters/backfill and resource measurement UNKNOWN; CI_PENDING.",
         "19.12.2026 — exact implementation SHA 478476797bff312bc91fdd62b0b39f36c7446b94 / CI 50417661670 / job 155559728751 SUCCESS, governance/test/build PASS. 377 regular tests, 371 pass, 6 PostgreSQL skips, 0 failures; isolated DPAPI 3/3 (380 total, 374 pass). BDA-005 14/14. R06 pin proposal DuckDB 2.0.1 already present in global Windows Python 3.12; metadata-only 68/68 installed RECORD hashes match, not original wheel authenticity. No import/install. Scoped isolated synthetic benchmark awaits explicit owner approval; actual corpus, adapter, source rights and host resource acceptance UNKNOWN. No production or risk/status waiver. R05/R55 remain candidates.",
-        "docs/v6/REPO-REVIEW-R06.md"
+        "docs/v6/REPO-REVIEW-R06.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50418194164",
+        "scripts/v6-r06-benchmark.py",
+        "docs/v6/BDA-005-R06-BENCHMARK.json",
+        "19.12.2026 — owner replied 'devam' to explicit R06 isolated benchmark approval request; scoped benchmark only, no production integration. Proposal-record HEAD 69622bc38bd8612b72ca3343f092cbaefe200785 / CI 50418194164 job 155561559083 SUCCESS all required steps. Local existing DuckDB 2.0.1 vs Python SQLite 3.49.1, 100k and 1m synthetic exact row/digest and query parity, six domains, PIT revision, nulls, missing/duplicate negative controls and SQLite rollback PASS; path denial and external access lock PASS. 1m sorted Parquet 6,591,330 B vs indexed SQLite 67,940,352 B (90.30% smaller); 0.026515 vs 3.609995 s warm cross-section p50; 0.237792 vs 0.835066 s PIT p50; symbol 0.010089 vs 0.005717 s. Whole benchmark single-process peak 238.37 MiB, 2 threads CPU only, no install, cost, live data or activation. Candidate recommended for research/read-only cold snapshots; SQLite reference ledger retained. Representative scaled integer price/volume plus generic six-domain metadata, not full OHLCV or partitioned dataset, 850 symbol IDs with price-domain cross-section 800; not exact TS ledger or full crash/recovery, no OS cold-cache, five warm samples and no production SLA. Actual authorized corpus, adapter/backfill, source rights, full native security, host resource acceptance UNKNOWN; RISK-0002/0008 and XPH-0024/0025 remain open. Generated fixtures cleaned. BDA-005 scoped technical DONE; BDA-006 PLANNED until record CI passes."
       ],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "acceptance": "Scoped fixture-only SQLite immutable archive and quality contract, 14/14 tests, exact implementation and record CI SUCCESS, isolated R06 100k/1m parity and diagnostic benchmark PASS. Actual authorized backfill/adapter, source rights, real coverage and host acceptance UNKNOWN; no risk waiver, integration or activation. R06 research candidate only.",
+      "commit_sha": "69622bc38bd8612b72ca3343f092cbaefe200785",
+      "ci_run_id": 50418194164,
       "resource_status": "UNKNOWN"
     },
     {
@@ -612,7 +616,9 @@
       "plan_page": 22,
       "evidence": [
         "docs/v6/BDA-003-SESSION-PRICE.md",
-        "BDA-003 dependency: independently verify source-specific delay, finalized native daily/weekly price provenance, FX staleness/availability and fallback veto; unknown source timestamp meaning is not promoted to READY. No runtime activation."
+        "BDA-003 dependency: independently verify source-specific delay, finalized native daily/weekly price provenance, FX staleness/availability and fallback veto; unknown source timestamp meaning is not promoted to READY. No runtime activation.",
+        "docs/v6/BDA-005-ARCHIVE-QUALITY.md",
+        "BDA-005 dependency: actual archive/adapter completeness, provider delay and source rights UNKNOWN; fallback uses committed verified records only, quarantined/stale/unknown data fail closed, no synthetic promotion; preserve XPH-0024/0025 and RISK-0002/0008."
       ],
       "acceptance": null,
       "commit_sha": null,
