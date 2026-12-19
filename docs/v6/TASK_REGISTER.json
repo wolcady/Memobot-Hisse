@@ -612,13 +612,17 @@
       "id": "V6-BDA-006",
       "phase_id": "V6-BDA",
       "title": "EOD fallback ve gecikme",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 22,
       "evidence": [
         "docs/v6/BDA-003-SESSION-PRICE.md",
         "BDA-003 dependency: independently verify source-specific delay, finalized native daily/weekly price provenance, FX staleness/availability and fallback veto; unknown source timestamp meaning is not promoted to READY. No runtime activation.",
         "docs/v6/BDA-005-ARCHIVE-QUALITY.md",
-        "BDA-005 dependency: actual archive/adapter completeness, provider delay and source rights UNKNOWN; fallback uses committed verified records only, quarantined/stale/unknown data fail closed, no synthetic promotion; preserve XPH-0024/0025 and RISK-0002/0008."
+        "BDA-005 dependency: actual archive/adapter completeness, provider delay and source rights UNKNOWN; fallback uses committed verified records only, quarantined/stale/unknown data fail closed, no synthetic promotion; preserve XPH-0024/0025 and RISK-0002/0008.",
+        "docs/v6/BDA-006-EOD-FALLBACK.md",
+        "server/bist/eod-fallback.ts",
+        "server/bist/eod-fallback.test.ts",
+        "19.12.2026 — BDA-005 closure-record exact HEAD d70420a2e6cb678ecd5750de92474d3027febc40 / CI 50419063333 job 155564491020 SUCCESS, required governance/test/build. BDA-006 fixture-only EOD fallback and delayed quality reference using existing BDA-003 session/FX and BDA-005 committed archive. 19/19 local synthetic and strict TypeScript PASS. Actual provider delay, calendar, corporate-action, entitlement, native EOD reconciliation, real archive and host UNKNOWN. No provider call, new package, live strategy, trade, Main/V5 or production activation; CPU-only GPU NO. CI_PENDING, prior accepted SHA/run stay BDA-005. R01/R03/R04/R05/R06/R55 prior candidate decisions retained, no new integration. XPH-0024/0025 and RISK-0002/0008 unchanged."
       ],
       "acceptance": null,
       "commit_sha": null,
