@@ -63,6 +63,6 @@ Her fazda Master Plan repo adaylarının tamamını ve faydalı yeni alternatifl
 - Kabul edilmiş işi başka modelle tekrar yapma. Tek görev/tek gerekli CI; karar, kayıt, test kanıtı ve Notion doğruluğu korunur. Ücretli API/kredi satın alma/yenileme yok. Haftalık kullanım ölçümü kullanıcı bildirimi; tüketim garantisi yok. Faz sonu kullanıcıdan kalan yüzdesini bir kez iste ve fiili görev başarısı/tüketim gözlemine göre öneriyi güncelle.
 
 ## Güncel çalışma konumu — 20.12.2026 (sicil referansı)
-- Son kabul edilen faz: **05 ODA** (6/6); genel **42/146 (%28,77), 7/24 (%29,17)**. ODA-006 implementasyon SHA `8a92bf4a0cb474da4d3fc6a2ef0946d11d09747a`, CI 50553537696/job 155987744291 SUCCESS. Faz kapanış kayıt CI henüz doğrulanmadı.
-- Sonraki faz **06 CLD — GitHub tabanlı araştırma ve bulut veri hattı**, V6-CLD-001 PLANNED; yalnız kapanış HEAD/CI SUCCESS sonrasında başla. XPH-0010 MEDIUM aktif OQT-006 (ADR-0026/CHG-0014), XPH-0028 HIGH REL-001, RISK-0001/0002 OPEN. Gerçek arşiv/izinler ve host UNKNOWN; PAPER opsiyon, observed replay ve öğrenme kapalı.
-- Güncel devir: docs/v6/PHASE-05-CLOSE.md ve PHASE-05-HANDOFF.md; CHECKPOINT/TASK/PHASE sicilleri ve gerçek HEAD/CI otorite. Model dağılımı ve kullanım rezervi üst bölümdeki ADR-0025/0024 uyarınca geçerli. Main/V5, Paper Only, 0 TL ve tek görev/tek CI korunur.
+- Son kabul edilen faz: **05 ODA** (6/6); genel **42/146 (%28,77), 7/24 (%29,17)**. Kapanış HEAD 0681440 / CI 50554682434 / job 155991322842 SUCCESS.
+- Aktif faz **06 CLD — GitHub tabanlı araştırma ve bulut veri hattı**, V6-CLD-001 CI_PENDING; CLD-002 PLANNED. Üç araştırma iş akışının job koşulu hard false; yeni araştırma, veri aktarımı, model/yerel aktivasyon yok. XPH-0015/0016/0020/0021/0029 OPEN; XPH-0010 OQT-006, REL source gates and host UNKNOWN unchanged.
+- Güncel başlangıç: docs/v6/PHASE-06-START.md; CHECKPOINT/TASK/PHASE sicilleri ve gerçek HEAD/CI otorite. ADR-0025/0024, Notion sync, Main/V5, Paper Only, 0 TL ve tek görev/tek CI korunur.
