@@ -836,6 +836,45 @@
           "ci_run_id": null
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0022",
+      "title": "UDA-005 teknik kabul ve REL-001 kaynak kapısı",
+      "status": "DONE",
+      "phase_id": "V6-UDA",
+      "owner": "V6-UDA",
+      "source_task_id": "V6-UDA-005",
+      "category": "RISK",
+      "rationale": "Owner explicitly approves technical closure and gate transfer; bounded provider diagnostics and offline parsing verified, exact rights, quotas and vintage chain unresolved. Follow ADR-0020 scoped development precedent.",
+      "alternatives": [
+        "Keep administrative development blocked",
+        "Accept scoped technical work with HIGH release gate and unchanged operational safeguards (selected)",
+        "Waive rights or activate unverified sources (rejected)"
+      ],
+      "consequences": "UDA-005 technical DONE; XPH-0026 remains HIGH blocking pending verification at REL-001. Operation-specific rights/quotas/vintage proof remain mandatory before relevant acquisition, retention, training, transfer or activation. UDA-006 offline development only after record CI passes; no runtime or scope expansion.",
+      "supersedes": null,
+      "approval_ref": "19.12.2026 — owner: 'RELi onaylıyorum' in response to explicit scoped UDA-005 technical closure and transfer of remaining data-rights/vintage gate to REL-001; no operational permission, activation or independent rights proof.",
+      "evidence": [
+        "docs/v6/UDA-005-MACRO-SOURCES.md",
+        "docs/v6/TASK_REGISTER.json",
+        "docs/v6/CROSS_PHASE_REGISTER.json",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50536600709"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Explicit owner approval and exact technical CI; release and operation gates preserved.",
+          "evidence": [
+            "docs/v6/UDA-005-MACRO-SOURCES.md",
+            "docs/v6/TASK_REGISTER.json",
+            "docs/v6/CROSS_PHASE_REGISTER.json",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50536600709"
+          ],
+          "approval_ref": "19.12.2026 — owner: 'RELi onaylıyorum' in response to explicit scoped UDA-005 technical closure and transfer of remaining data-rights/vintage gate to REL-001; no operational permission, activation or independent rights proof.",
+          "commit_sha": "273f1d3d4c8785ec420678c7fb69ad385a860b50",
+          "ci_run_id": 50536600709
+        }
+      ]
     }
   ]
 }

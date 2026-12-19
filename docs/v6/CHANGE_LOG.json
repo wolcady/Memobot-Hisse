@@ -990,6 +990,61 @@
           "ci_run_id": null
         }
       ]
+    },
+    {
+      "id": "V6-CHG-0010",
+      "title": "UDA-005 geliştirme kabul sınırı",
+      "status": "IMPLEMENTED",
+      "phase_id": "V6-UDA",
+      "owner": "V6-UDA",
+      "source_task_id": "V6-UDA-005",
+      "category": "RISK",
+      "rationale": "Separate verified offline technical development from unresolved provider rights and PIT evidence.",
+      "affected_task_ids": [
+        "V6-UDA-005",
+        "V6-UDA-006",
+        "V6-REL-001"
+      ],
+      "before": "XPH-0026 HIGH blocks UDA-005 administrative acceptance.",
+      "after": "UDA-005 scoped technical DONE; XPH-0026 HIGH blocking release acceptance at REL-001; operational gate unchanged.",
+      "impact": "No new task, phase, source permission, runtime, dependency, cost, deployment or risk waiver.",
+      "acceptance": "Exact CI success and explicit scoped approval; closure-record CI required before UDA-006 starts.",
+      "decision_id": "V6-ADR-0022",
+      "approval_ref": "19.12.2026 — owner: 'RELi onaylıyorum' in response to explicit scoped UDA-005 technical closure and transfer of remaining data-rights/vintage gate to REL-001; no operational permission, activation or independent rights proof.",
+      "evidence": [
+        "docs/v6/UDA-005-MACRO-SOURCES.md",
+        "docs/v6/TASK_REGISTER.json",
+        "docs/v6/CROSS_PHASE_REGISTER.json",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50536600709"
+      ],
+      "history": [
+        {
+          "status": "APPROVED",
+          "reason": "Explicit owner scoped approval.",
+          "evidence": [
+            "docs/v6/UDA-005-MACRO-SOURCES.md",
+            "docs/v6/TASK_REGISTER.json",
+            "docs/v6/CROSS_PHASE_REGISTER.json",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50536600709"
+          ],
+          "approval_ref": "19.12.2026 — owner: 'RELi onaylıyorum' in response to explicit scoped UDA-005 technical closure and transfer of remaining data-rights/vintage gate to REL-001; no operational permission, activation or independent rights proof.",
+          "commit_sha": "273f1d3d4c8785ec420678c7fb69ad385a860b50",
+          "ci_run_id": 50536600709
+        },
+        {
+          "status": "IMPLEMENTED",
+          "reason": "Registers updated; closure-record CI pending.",
+          "evidence": [
+            "docs/v6/UDA-005-MACRO-SOURCES.md",
+            "docs/v6/TASK_REGISTER.json",
+            "docs/v6/CROSS_PHASE_REGISTER.json",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50536600709"
+          ],
+          "approval_ref": "19.12.2026 — owner: 'RELi onaylıyorum' in response to explicit scoped UDA-005 technical closure and transfer of remaining data-rights/vintage gate to REL-001; no operational permission, activation or independent rights proof.",
+          "commit_sha": "273f1d3d4c8785ec420678c7fb69ad385a860b50",
+          "ci_run_id": 50536600709
+        }
+      ]
     }
   ]
 }

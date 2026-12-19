@@ -1194,13 +1194,13 @@
     {
       "id": "V6-XPH-0026",
       "title": "Makro kaynak FRED lisans kapısı ve doğrudan alternatifler",
-      "status": "OPEN",
+      "status": "IN_PROGRESS",
       "source_task_id": "V6-SEC-004",
-      "target_task_id": "V6-UDA-005",
+      "target_task_id": "V6-REL-001",
       "relation": "AFFECTS",
       "severity": "HIGH",
       "blocking": true,
-      "owner": "V6-UDA",
+      "owner": "V6-REL",
       "acceptance": "No FRED archival/ML/software use absent separate written permission; verify direct BLS/BEA/Treasury/EVDS series rights, quotas, PIT and revisions before acquisition/training.",
       "evidence": [
         "docs/v6/SEC-004-SOURCE-RIGHTS.md",
@@ -1211,14 +1211,18 @@
         "docs/v6/UDA-005-MACRO-SOURCES.md",
         "server/us/uda-005-macro.test.ts",
         "Owner local diagnostics BLS/BEA/EVDS3, aggregate result metadata only; 17/17 isolated synthetic tests PASS.",
-        "CI 50535256974: invalid duplicate OPEN lifecycle entry removed; diagnostic evidence retained, OPEN HIGH blocker unchanged."
+        "CI 50535256974: invalid duplicate OPEN lifecycle entry removed; diagnostic evidence retained, OPEN HIGH blocker unchanged.",
+        "V6-ADR-0022",
+        "V6-CHG-0010",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50536600709",
+        "Prior UDA-005 target moved to REL-001 for scoped development acceptance; HIGH blocking and operation-specific gate unchanged."
       ],
       "finding_type": "SOURCE_LICENSE_BOUNDARY",
-      "target_phase_id": "V6-UDA",
+      "target_phase_id": "V6-REL",
       "verification": "PENDING_VERIFICATION",
       "temporary_mitigation": "No new automated acquisition, retention, training or cloud/public transfer without verified source-specific rights; no change to Main/V5.",
       "retest_plan": "Verify official terms/contract and exact entitlement, permitted fallback, fail-closed negative test for unlicensed/unknown source, evidence in source register.",
-      "due_phase_id": "V6-UDA",
+      "due_phase_id": "V6-REL",
       "related_id": null,
       "history": [
         {
@@ -1233,6 +1237,21 @@
           "acceptance_evidence": [],
           "retest_evidence": [],
           "approval_ref": null,
+          "deferred_to_task_id": null
+        },
+        {
+          "status": "IN_PROGRESS",
+          "reason": "Owner-approved scoped technical acceptance; prior target V6-UDA-005, new target V6-REL-001; HIGH blocking and pending verification retained, no operational permission or waiver.",
+          "evidence": [
+            "V6-ADR-0022",
+            "V6-CHG-0010",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50536600709"
+          ],
+          "commit_sha": "273f1d3d4c8785ec420678c7fb69ad385a860b50",
+          "ci_run_id": 50536600709,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": "19.12.2026 — owner: 'RELi onaylıyorum' in response to explicit scoped UDA-005 technical closure and transfer of remaining data-rights/vintage gate to REL-001; no operational permission, activation or independent rights proof.",
           "deferred_to_task_id": null
         }
       ]
