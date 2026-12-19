@@ -726,7 +726,7 @@
       "id": "V6-UDA-005",
       "phase_id": "V6-UDA",
       "title": "Makro kaynaklar",
-      "status": "CI_PENDING",
+      "status": "VALIDATING",
       "plan_page": 23,
       "evidence": [
         "docs/v6/NWS-MAIL-SOURCE-ADDENDUM.md",
@@ -735,7 +735,10 @@
         "docs/v6/UDA-005-MACRO-SOURCES.md",
         "server/us/uda-005-macro.ts",
         "server/us/uda-005-macro.test.ts",
-        "19.12.2026 — UDA-004 closure HEAD cd09671a4b6accc420d30b1861aeba7f757e8ef3 / CI 50529824119 / job 155913596650 SUCCESS, governance/test/build PASS, Main unchanged. UDA-005 official source review updated FRED (excluded), BLS CPI CUUR0000SA0 (unregistered 25 queries/day, 25 series, 10 years; registered 500/50/20), BEA GDP (registration and 100 requests/100 MB/30 errors per minute), Treasury direct yields CSV and TCMB EVDS USD selling rate TP.DK.USD.S.YTL (key header, guide 1000 observations per request, dynamic quotas). Official source register evidence updated; candidate/rights statuses unchanged. Offline exact-series vintage archive and scoped operation checks, immutable versions, missing/conflicting/stale/withdrawn veto, separate data credential references, 14/14 synthetic tests and strict TypeScript PASS. No live API, key, data retention, training or activation; real historical vintages, precise permissions, quota/series coverage, target host UNKNOWN. XPH-0026 HIGH OPEN blocks full acceptance; UDA-006 PLANNED. CI_PENDING, 34/146, UDA 4/6, phases 5/24. GPU NO, CPU-only, no new dependency, cost or Main/V5 change. Notion sync required."
+        "19.12.2026 — UDA-004 closure HEAD cd09671a4b6accc420d30b1861aeba7f757e8ef3 / CI 50529824119 / job 155913596650 SUCCESS, governance/test/build PASS, Main unchanged. UDA-005 official source review updated FRED (excluded), BLS CPI CUUR0000SA0 (unregistered 25 queries/day, 25 series, 10 years; registered 500/50/20), BEA GDP (registration and 100 requests/100 MB/30 errors per minute), Treasury direct yields CSV and TCMB EVDS USD selling rate TP.DK.USD.S.YTL (key header, guide 1000 observations per request, dynamic quotas). Official source register evidence updated; candidate/rights statuses unchanged. Offline exact-series vintage archive and scoped operation checks, immutable versions, missing/conflicting/stale/withdrawn veto, separate data credential references, 14/14 synthetic tests and strict TypeScript PASS. No live API, key, data retention, training or activation; real historical vintages, precise permissions, quota/series coverage, target host UNKNOWN. XPH-0026 HIGH OPEN blocks full acceptance; UDA-006 PLANNED. CI_PENDING, 34/146, UDA 4/6, phases 5/24. GPU NO, CPU-only, no new dependency, cost or Main/V5 change. Notion sync required.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50530520415",
+        "scripts/uda-005-bls-probe.ps1",
+        "19.12.2026 — exact UDA-005 implementation e5772f53ff0c1e3b81026259db79a82b3d5577f4, CI 50530520415/job 155915758958 SUCCESS, governance/test/build PASS. Official Treasury December 2025 public web table returned 22 daily rows with 2y/10y columns (not direct CSV/API access or first-observed vintage proof). BLS official series identity confirmed; direct API GET was not retrievable through research interface, no provider-denial inference. Added opt-in single GET BLS summary diagnostic with offline self-test PASS; no live call from this environment. BEA/EVDS separate keys still unverified; FRED excluded. XPH-0026 HIGH OPEN; source statuses unchanged, actual rights/vintages/quota and host UNKNOWN, no retention/training/activation. UDA-005 VALIDATING, UDA-006 PLANNED; 34/146, UDA 4/6, 5/24. CPU-only, GPU NO, no dependencies, cost or Main/V5 change."
       ],
       "acceptance": null,
       "commit_sha": null,

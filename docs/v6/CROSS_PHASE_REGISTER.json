@@ -1204,7 +1204,9 @@
       "acceptance": "No FRED archival/ML/software use absent separate written permission; verify direct BLS/BEA/Treasury/EVDS series rights, quotas, PIT and revisions before acquisition/training.",
       "evidence": [
         "docs/v6/SEC-004-SOURCE-RIGHTS.md",
-        "docs/v6/SOURCE_REGISTER.json"
+        "docs/v6/SOURCE_REGISTER.json",
+        "docs/v6/UDA-005-MACRO-SOURCES.md",
+        "scripts/uda-005-bls-probe.ps1"
       ],
       "finding_type": "SOURCE_LICENSE_BOUNDARY",
       "target_phase_id": "V6-UDA",
