@@ -996,6 +996,49 @@
           "ci_run_id": 50549753705
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0026",
+      "title": "ODA teknik kapanışı ve OQT-006 gerçek zincir replay doğrulaması",
+      "status": "DONE",
+      "phase_id": "V6-ODA",
+      "owner": "V6-ODA",
+      "source_task_id": "V6-ODA-006",
+      "category": "RISK",
+      "approval_ref": "20.12.2026 — owner: 'onaylıyorum' in response to transfer of unresolved XPH-0010 to V6-OQT-006 (Chain replay), with existing safeguards intact; no real archive verification or source/operational authorization.",
+      "evidence": [
+        "docs/v6/ODA-004-DECISION-ARCHIVE.md",
+        "docs/v6/ODA-005-REPLAY-COVERAGE.md",
+        "docs/v6/ODA-006-COHORT-PAPER-GATE.md",
+        "V6-ADR-0026",
+        "V6-CHG-0014",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50553537696"
+      ],
+      "rationale": "ODA-004/005/006 synthetic reference coverage does not demonstrate actual entitled archive or historical rejected candidate coverage. Existing OQT-006 chain replay is the proper verification target.",
+      "alternatives": [
+        "Keep ODA phase open",
+        "Transfer active finding to OQT-006 with safeguards (selected)",
+        "Close/waive unsupported actual history finding (rejected)"
+      ],
+      "consequences": "ODA scoped technical closure; XPH-0010 remains active MEDIUM nonblocking at OQT-006 with original acceptance and retest criteria. No source/paper/live/learning/observed replay authorization; XPH-0028 HIGH REL-001 unchanged.",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Explicit owner-approved active target transfer; no waiver.",
+          "evidence": [
+            "docs/v6/ODA-004-DECISION-ARCHIVE.md",
+            "docs/v6/ODA-005-REPLAY-COVERAGE.md",
+            "docs/v6/ODA-006-COHORT-PAPER-GATE.md",
+            "V6-ADR-0026",
+            "V6-CHG-0014",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50553537696"
+          ],
+          "approval_ref": "20.12.2026 — owner: 'onaylıyorum' in response to transfer of unresolved XPH-0010 to V6-OQT-006 (Chain replay), with existing safeguards intact; no real archive verification or source/operational authorization.",
+          "commit_sha": "8a92bf4a0cb474da4d3fc6a2ef0946d11d09747a",
+          "ci_run_id": 50553537696
+        }
+      ]
     }
   ]
 }

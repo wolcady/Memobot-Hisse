@@ -467,26 +467,32 @@
     {
       "id": "V6-XPH-0010",
       "title": "Opsiyon replay yalnız geçmişte kabul edilmiş sanal pozisyonları kapsıyor; reddedilen zincir adaylarının tarihsel karar snapshot'ı tam değil",
-      "status": "OPEN",
+      "status": "IN_PROGRESS",
       "source_task_id": "V6-AUD-005",
-      "target_task_id": "V6-ODA-004",
+      "target_task_id": "V6-OQT-006",
       "relation": "AFFECTS",
       "severity": "MEDIUM",
       "blocking": false,
-      "owner": "V6-ODA",
+      "owner": "V6-OQT",
       "acceptance": "İzinli as-of chain/aday/red nedeni, quote/Greeks/IV/dayanak/metadata/coverage hash ve feed saklama; lisans ve erişim bilinmiyorsa bloklu; tüm evren backtest iddiası yok.",
       "evidence": [
         "docs/v6/AUD-005-DATA-LEARNING-AUDIT.md",
         "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us/option-backtest.ts#L95-L134",
         "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us/option-backtest.ts#L26-L39",
-        "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us/options-ledger.ts"
+        "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us/options-ledger.ts",
+        "docs/v6/ODA-004-DECISION-ARCHIVE.md",
+        "docs/v6/ODA-005-REPLAY-COVERAGE.md",
+        "docs/v6/ODA-006-COHORT-PAPER-GATE.md",
+        "V6-ADR-0026",
+        "V6-CHG-0014",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50553537696"
       ],
       "finding_type": "OPTION_CHAIN_ARCHIVE",
-      "target_phase_id": "V6-ODA",
+      "target_phase_id": "V6-OQT",
       "verification": "VERIFIED",
       "temporary_mitigation": "Mevcut observed admission replay ve indicative/OPRA ayrımı korunur. V6-RISK-0001/0002 açık; synthetic pricing gerçek performans değildir.",
       "retest_plan": "ODA-004/005/OQT-006: chain completeness, admission-only scope, missing/rejected/overflow, immutable as-of and separate feed replay.",
-      "due_phase_id": "V6-ODA",
+      "due_phase_id": "V6-OQT",
       "related_id": null,
       "history": [
         {
@@ -503,6 +509,24 @@
           "acceptance_evidence": [],
           "retest_evidence": [],
           "approval_ref": null,
+          "deferred_to_task_id": null
+        },
+        {
+          "status": "IN_PROGRESS",
+          "reason": "Owner-approved transfer of unresolved observed archive/rejected candidate replay verification from ODA-004 to OQT-006; MEDIUM/nonblocking and VERIFIED original scope finding retained. Reference fixtures are not actual archive proof; no waiver or operational permission.",
+          "evidence": [
+            "docs/v6/ODA-004-DECISION-ARCHIVE.md",
+            "docs/v6/ODA-005-REPLAY-COVERAGE.md",
+            "docs/v6/ODA-006-COHORT-PAPER-GATE.md",
+            "V6-ADR-0026",
+            "V6-CHG-0014",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50553537696"
+          ],
+          "commit_sha": "8a92bf4a0cb474da4d3fc6a2ef0946d11d09747a",
+          "ci_run_id": 50553537696,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": "20.12.2026 — owner: 'onaylıyorum' in response to transfer of unresolved XPH-0010 to V6-OQT-006 (Chain replay), with existing safeguards intact; no real archive verification or source/operational authorization.",
           "deferred_to_task_id": null
         }
       ]

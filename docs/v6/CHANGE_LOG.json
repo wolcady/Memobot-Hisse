@@ -1502,6 +1502,68 @@
           "ci_run_id": 50549753705
         }
       ]
+    },
+    {
+      "id": "V6-CHG-0014",
+      "title": "XPH-0010 aktif doğrulama hedefi OQT-006",
+      "status": "IMPLEMENTED",
+      "phase_id": "V6-ODA",
+      "owner": "V6-ODA",
+      "source_task_id": "V6-ODA-006",
+      "category": "RISK",
+      "approval_ref": "20.12.2026 — owner: 'onaylıyorum' in response to transfer of unresolved XPH-0010 to V6-OQT-006 (Chain replay), with existing safeguards intact; no real archive verification or source/operational authorization.",
+      "evidence": [
+        "docs/v6/ODA-004-DECISION-ARCHIVE.md",
+        "docs/v6/ODA-005-REPLAY-COVERAGE.md",
+        "docs/v6/ODA-006-COHORT-PAPER-GATE.md",
+        "V6-ADR-0026",
+        "V6-CHG-0014",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50553537696"
+      ],
+      "rationale": "Preserve actual chain archive validation under existing chain replay task.",
+      "affected_task_ids": [
+        "V6-ODA-004",
+        "V6-ODA-005",
+        "V6-ODA-006",
+        "V6-OQT-006"
+      ],
+      "before": "XPH-0010 OPEN MEDIUM nonblocking at ODA-004.",
+      "after": "XPH-0010 IN_PROGRESS MEDIUM nonblocking at OQT-006; original verified finding and acceptance retained.",
+      "impact": "No plan ID or scope, risk severity, rights, execution, cost or runtime change.",
+      "acceptance": "Owner approval, exact ODA-006 implementation CI and closure-record CI before CLD-001; actual retest evidence remains required at OQT-006.",
+      "decision_id": "V6-ADR-0026",
+      "history": [
+        {
+          "status": "APPROVED",
+          "reason": "Owner explicitly approved transfer.",
+          "evidence": [
+            "docs/v6/ODA-004-DECISION-ARCHIVE.md",
+            "docs/v6/ODA-005-REPLAY-COVERAGE.md",
+            "docs/v6/ODA-006-COHORT-PAPER-GATE.md",
+            "V6-ADR-0026",
+            "V6-CHG-0014",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50553537696"
+          ],
+          "approval_ref": "20.12.2026 — owner: 'onaylıyorum' in response to transfer of unresolved XPH-0010 to V6-OQT-006 (Chain replay), with existing safeguards intact; no real archive verification or source/operational authorization.",
+          "commit_sha": "8a92bf4a0cb474da4d3fc6a2ef0946d11d09747a",
+          "ci_run_id": 50553537696
+        },
+        {
+          "status": "IMPLEMENTED",
+          "reason": "Register target updated; closure-record CI pending.",
+          "evidence": [
+            "docs/v6/ODA-004-DECISION-ARCHIVE.md",
+            "docs/v6/ODA-005-REPLAY-COVERAGE.md",
+            "docs/v6/ODA-006-COHORT-PAPER-GATE.md",
+            "V6-ADR-0026",
+            "V6-CHG-0014",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50553537696"
+          ],
+          "approval_ref": "20.12.2026 — owner: 'onaylıyorum' in response to transfer of unresolved XPH-0010 to V6-OQT-006 (Chain replay), with existing safeguards intact; no real archive verification or source/operational authorization.",
+          "commit_sha": "8a92bf4a0cb474da4d3fc6a2ef0946d11d09747a",
+          "ci_run_id": 50553537696
+        }
+      ]
     }
   ]
 }
