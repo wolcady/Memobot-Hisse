@@ -686,9 +686,15 @@
       "id": "V6-UDA-003",
       "phase_id": "V6-UDA",
       "title": "OHLCV ve aksiyonlar",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 23,
-      "evidence": [],
+      "evidence": [
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50520512859",
+        "docs/v6/UDA-003-OHLCV-ACTIONS.md",
+        "server/us/uda-003-bars.ts",
+        "server/us/uda-003-bars.test.ts",
+        "UDA-002 closure CI 50520512859 / job 155884624382 SUCCESS at f8bf0e08e09d4a24b090b68eadc8ac0961a986dd; governance/test/build PASS. UDA-003 offline OHLCV and corporate-action contract implemented, eight synthetic tests and strict TypeScript PASS, CI_PENDING. Uses the UDA-002 calendar; explicit feed, price basis, native label, core interval, availability and observation. Raw daily pair computes literal price return, split-normalized price return and gross cash-inclusive holding period return only with explicit action coverage. Actual provider action completeness, timestamp semantics, licensed data and host resources UNKNOWN. CPU-only, no new package/provider call/runtime change. UDA-004 PLANNED; 32/146, UDA 2/6, phases 5/24. XPH-0027 REL-001 release gate unchanged."
+      ],
       "acceptance": null,
       "commit_sha": null,
       "ci_run_id": null,
