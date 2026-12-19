@@ -160,7 +160,9 @@
         "https://docs.alpaca.markets/us/docs/about-market-data-api",
         "https://s3.amazonaws.com/files.alpaca.markets/disclosures/library/TermsAndConditions.pdf",
         "https://docs.alpaca.markets/us/docs/paper-trading",
-        "Basic indicative feed is documented; PAPER-only IEX wording requires separate options-account entitlement verification; no OPRA/PAPER activation, retention or ML permission assumed."
+        "Basic indicative feed is documented; PAPER-only IEX wording requires separate options-account entitlement verification; no OPRA/PAPER activation, retention or ML permission assumed.",
+        "docs/v6/ODA-002-OPTION-ACCESS.md",
+        "20.12.2026 official review: user-reported indicative access, scoped single diagnostic authorization, actual account/operation rights and history unknown; latest explicit indicative, historical request feed UNSPECIFIED. No authorization/status change."
       ]
     },
     {
@@ -174,7 +176,9 @@
         "2026-12-10 initial official source review; no new activation. Basic does not provide real-time OPRA; Plus paid. No free verified OPRA entitlement or historical full-chain replay.",
         "Alternative: Indicative separate research/synthetic test; no PAPER activation.",
         "docs/v6/SEC-004-RIGHTS-POLICY.json",
-        "V6-ADR-0011: personal non-commercial purpose only; operation-specific rights unverified unless independently established; no eligibility upgrade."
+        "V6-ADR-0011: personal non-commercial purpose only; operation-specific rights unverified unless independently established; no eligibility upgrade.",
+        "docs/v6/ODA-002-OPTION-ACCESS.md",
+        "20.12.2026 official subscription-only OPRA, no free verified entitlement; no OPRA test or PAPER activation."
       ]
     },
     {

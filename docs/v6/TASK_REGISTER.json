@@ -799,9 +799,16 @@
       "id": "V6-ODA-002",
       "phase_id": "V6-ODA",
       "title": "Indicative/OPRA erişimi",
-      "status": "PLANNED",
+      "status": "BLOCKED_LICENSE",
       "plan_page": 24,
-      "evidence": [],
+      "evidence": [
+        "docs/v6/ODA-002-OPTION-ACCESS.md",
+        "server/us/oda-002-probe.ts",
+        "server/us/oda-002-probe.test.ts",
+        "scripts/oda-002-local-probe.mjs",
+        "scripts/oda-002-local-probe.ps1",
+        "20.12.2026 — ODA-001 closure CI 50539817241/job 155944866845 SUCCESS. Official Basic indicative/OPRA distinction, Feb 2024 nominal doc history, latest chain vs historical bars/trades, unspecified historical feed. User confirms indicative access and free single GET-only technical diagnostic; no operation rights independent verification. Prepared isolated bounded probe, 6/6 synthetic local tests and Node syntax PASS, Windows CI pending; actual provider access not tested. XPH-0028 HIGH OPEN, RISK-0001/0002 OPEN, no OPRA/activation/retention/ML/cloud/public or runtime changes. BLOCKED_LICENSE; ODA-003 PLANNED."
+      ],
       "acceptance": null,
       "commit_sha": null,
       "ci_run_id": null,
