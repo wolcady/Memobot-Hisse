@@ -205,7 +205,11 @@
         "2026-12-10 initial official source review; no new activation. Current legal terms prohibit software/ML development/training use and storage/cache/archive through FRED services/API; series rights also vary. API key and limits not unlimited.",
         "Alternative: Direct BLS, BEA, Treasury, other original agencies; UDA-005.",
         "docs/v6/SEC-004-RIGHTS-POLICY.json",
-        "V6-ADR-0011: personal non-commercial purpose only; operation-specific rights unverified unless independently established; no eligibility upgrade."
+        "V6-ADR-0011: personal non-commercial purpose only; operation-specific rights unverified unless independently established; no eligibility upgrade.",
+        "docs/v6/UDA-005-MACRO-SOURCES.md",
+        "https://fred.stlouisfed.org/legal/terms/",
+        "https://fred.stlouisfed.org/news/2024/06/weve-updated-our-terms-of-use-action-requested",
+        "19.12.2026 — restrictions retained; FRED/ALFRED excluded from software, cache, archive and ML routes absent separate permission."
       ]
     },
     {
@@ -224,7 +228,11 @@
         "https://evds3.tcmb.gov.tr/igmevdsms-dis/documents/showDocument?docId=18",
         "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Bottom+Menu/Diger/Kullanim+Sartlari",
         "https://evds3.tcmb.gov.tr/dokumanlar",
-        "EVDS official terms section 2 allow web service access and attributed reuse; TCMB general terms and third-party series conditions apply. Prioritize TCMB-origin series; exact API quota, retention/ML/cloud scope and series evidence pending UDA-005."
+        "EVDS official terms section 2 allow web service access and attributed reuse; TCMB general terms and third-party series conditions apply. Prioritize TCMB-origin series; exact API quota, retention/ML/cloud scope and series evidence pending UDA-005.",
+        "docs/v6/UDA-005-MACRO-SOURCES.md",
+        "https://evds3.tcmb.gov.tr/igmevdsms-dis/documents/showDocument?docId=21",
+        "https://evds3.tcmb.gov.tr/igmevdsms-dis/documents/showDocument?docId=3",
+        "19.12.2026 — current terms allow attributed use, distinguish external data, reserve dynamic limits. Guide 1000 observations per request, daily update guidance, key header, TP.DK.USD.S.YTL USD selling example. Actual series rights, retention/training, quota and vintage evidence pending."
       ]
     },
     {
@@ -238,7 +246,12 @@
         "2026-12-10 initial official source review; no new activation. Secondary use permitted by BLS terms subject to attribution/retrieval date/disclaimer, no misleading modification; API FAQ 50 requests/10sec, registration/day caps need verify for exact use.",
         "Alternative: Candidate replacement for FRED labor/inflation; UDA-005.",
         "docs/v6/SEC-004-RIGHTS-POLICY.json",
-        "V6-ADR-0011: personal non-commercial purpose only; operation-specific rights unverified unless independently established; no eligibility upgrade."
+        "V6-ADR-0011: personal non-commercial purpose only; operation-specific rights unverified unless independently established; no eligibility upgrade.",
+        "docs/v6/UDA-005-MACRO-SOURCES.md",
+        "https://www.bls.gov/developers/termsOfService.htm",
+        "https://www.bls.gov/developers/api_faqs.htm",
+        "https://www.bls.gov/cpi/factsheets/cpi-series-ids.htm",
+        "19.12.2026 — BLS CUUR0000SA0 CPI-U NSA all items official metadata; secondary use with retrieval attribution and disclaimer; unregistered 25/day, 25 series, 10 years, registered 500/day, 50 series, 20 years, both 50/10s. Actual quota/access and historical vintage coverage untested; no activation."
       ]
     },
     {
@@ -252,7 +265,12 @@
         "2026-12-10 initial official source review; no new activation. Default public domain unless otherwise stated; series exceptions and API key/limits/vintage completeness pending.",
         "Alternative: Candidate replacement for FRED GDP; UDA-005.",
         "docs/v6/SEC-004-RIGHTS-POLICY.json",
-        "V6-ADR-0011: personal non-commercial purpose only; operation-specific rights unverified unless independently established; no eligibility upgrade."
+        "V6-ADR-0011: personal non-commercial purpose only; operation-specific rights unverified unless independently established; no eligibility upgrade.",
+        "docs/v6/UDA-005-MACRO-SOURCES.md",
+        "https://www.bea.gov/help/faq/147",
+        "https://apps.bea.gov/API/_pdf/bea_web_service_api_user_guide.pdf",
+        "https://www.bea.gov/news/gdp-release-additional-information",
+        "19.12.2026 — default reuse subject to exceptions; registration key; 100 requests/100MB/30 errors per minute; GDP advance/second/third and annual revisions. Actual vintage and precise series permission not verified."
       ]
     },
     {
@@ -266,7 +284,11 @@
         "2026-12-10 initial official source review; no new activation. Official historical CSV and XML availability; confirm exact terms/series, retrieval limit and revision timestamps; no FRED access needed.",
         "Alternative: Candidate yield curve/risk-free series; UDA-005.",
         "docs/v6/SEC-004-RIGHTS-POLICY.json",
-        "V6-ADR-0011: personal non-commercial purpose only; operation-specific rights unverified unless independently established; no eligibility upgrade."
+        "V6-ADR-0011: personal non-commercial purpose only; operation-specific rights unverified unless independently established; no eligibility upgrade.",
+        "docs/v6/UDA-005-MACRO-SOURCES.md",
+        "https://home.treasury.gov/interest-rates-data-csv-archive/",
+        "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics",
+        "19.12.2026 — official daily par yield curve CSV archive from 1990, indicative 15:30 ET input timing is not publication time. Exact permissions, quotas, archival completeness and revision timestamps unknown."
       ]
     },
     {
