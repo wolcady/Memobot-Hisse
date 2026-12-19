@@ -759,17 +759,21 @@
       "id": "V6-UDA-006",
       "phase_id": "V6-UDA",
       "title": "Batch/stream ve lineage",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 23,
       "evidence": [
         "server/us/uda-006-lineage.ts",
         "server/us/uda-006-lineage.test.ts",
         "docs/v6/UDA-006-LINEAGE.md",
-        "19.12.2026 — UDA-005 closure HEAD 2c8761d524b941999c4b36ed18f96b1d49eb976d / CI 50537426182 / job 155937366066 SUCCESS (governance/test/build). UDA-006 isolated fixture-only batch/stream contract, exact feed/basis/timeframe/window/as-of cache key, bounded batch/cache, immutable SHA-256 payload lineage, PIT validation, conflicting records quarantined, retry-after/backoff and single-flight circuit, stream gap/conflict veto. 13/13 new synthetic tests and isolated strict TypeScript PASS on Windows Node 22.24.0. OBSERVED path explicitly disabled; provider sequences, batch parity, live quota/capacity and source-rights integration UNKNOWN. Actual host UNKNOWN, GPU NO, CPU-only, no new dependency, provider call, data retention, runtime or Main/V5 change. XPH-0026/0027 HIGH REL-001 gates unchanged; 35/146, UDA 5/6, phases 5/24. CI_PENDING; Notion sync required."
+        "19.12.2026 — UDA-005 closure HEAD 2c8761d524b941999c4b36ed18f96b1d49eb976d / CI 50537426182 / job 155937366066 SUCCESS (governance/test/build). UDA-006 isolated fixture-only batch/stream contract, exact feed/basis/timeframe/window/as-of cache key, bounded batch/cache, immutable SHA-256 payload lineage, PIT validation, conflicting records quarantined, retry-after/backoff and single-flight circuit, stream gap/conflict veto. 13/13 new synthetic tests and isolated strict TypeScript PASS on Windows Node 22.24.0. OBSERVED path explicitly disabled; provider sequences, batch parity, live quota/capacity and source-rights integration UNKNOWN. Actual host UNKNOWN, GPU NO, CPU-only, no new dependency, provider call, data retention, runtime or Main/V5 change. XPH-0026/0027 HIGH REL-001 gates unchanged; 35/146, UDA 5/6, phases 5/24. CI_PENDING; Notion sync required.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50538008861",
+        "19.12.2026 — UDA-006 scoped technical DONE, exact HEAD 565beff2d0ab21f7eea3ac5160e142e185dc2b1c, CI 50538008861, job 155939198189, required governance/test/build SUCCESS; 463 regular tests, 457 pass, 6 PostgreSQL skipped, 0 fail; DPAPI 3/3 (466 total, 460 pass, 6 skip). 13/13 focused local synthetic tests and strict TypeScript PASS. Fixture-only batch/stream segmentation, feed-aware bounded cache, exact cutoff and immutable SHA-256 payload lineage, conflict quarantine, retry-after/backoff/single-flight circuit and gap veto accepted. IEX_ONLY never SIP. No production adapter, persistent archive, stream semantics, source entitlement, real coverage, batch/live parity, quota or actual resource acceptance claimed; OBSERVED disabled. CPU-only GPU NO, no dependency, acquisition, training, cost, runtime, Main/V5 or risk change. XPH-0026/0027 HIGH REL-001 unchanged. Owner continued after success and scoped closure recommendation. UDA 6/6, 36/146 (24.66%), phases 6/24 (25%); closure-record CI pending before ODA-001.",
+        "docs/v6/PHASE-04-CLOSE.md",
+        "docs/v6/PHASE-04-HANDOFF.md"
       ],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "acceptance": "19.12.2026 — UDA-006 scoped technical DONE, exact HEAD 565beff2d0ab21f7eea3ac5160e142e185dc2b1c, CI 50538008861, job 155939198189, required governance/test/build SUCCESS; 463 regular tests, 457 pass, 6 PostgreSQL skipped, 0 fail; DPAPI 3/3 (466 total, 460 pass, 6 skip). 13/13 focused local synthetic tests and strict TypeScript PASS. Fixture-only batch/stream segmentation, feed-aware bounded cache, exact cutoff and immutable SHA-256 payload lineage, conflict quarantine, retry-after/backoff/single-flight circuit and gap veto accepted. IEX_ONLY never SIP. No production adapter, persistent archive, stream semantics, source entitlement, real coverage, batch/live parity, quota or actual resource acceptance claimed; OBSERVED disabled. CPU-only GPU NO, no dependency, acquisition, training, cost, runtime, Main/V5 or risk change. XPH-0026/0027 HIGH REL-001 unchanged. Owner continued after success and scoped closure recommendation. UDA 6/6, 36/146 (24.66%), phases 6/24 (25%); closure-record CI pending before ODA-001.",
+      "commit_sha": "565beff2d0ab21f7eea3ac5160e142e185dc2b1c",
+      "ci_run_id": 50538008861,
       "resource_status": "UNKNOWN"
     },
     {

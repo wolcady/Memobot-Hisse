@@ -12,3 +12,7 @@
 
 ## Acceptance
 13 synthetic cases and strict TypeScript pass locally, full existing CI pending. Real provider stream behavior, authorization, persisted archive, resource acceptance, batch/live parity remain UNKNOWN. No runtime activation or deployment. Next: verify exact implementation CI then scoped acceptance and phase handoff; preserve release gates.
+
+## Scoped acceptance
+
+19.12.2026 — UDA-006 scoped technical DONE, exact HEAD 565beff2d0ab21f7eea3ac5160e142e185dc2b1c, CI 50538008861, job 155939198189, required governance/test/build SUCCESS; 463 regular tests, 457 pass, 6 PostgreSQL skipped, 0 fail; DPAPI 3/3 (466 total, 460 pass, 6 skip). 13/13 focused local synthetic tests and strict TypeScript PASS. Fixture-only batch/stream segmentation, feed-aware bounded cache, exact cutoff and immutable SHA-256 payload lineage, conflict quarantine, retry-after/backoff/single-flight circuit and gap veto accepted. IEX_ONLY never SIP. No production adapter, persistent archive, stream semantics, source entitlement, real coverage, batch/live parity, quota or actual resource acceptance claimed; OBSERVED disabled. CPU-only GPU NO, no dependency, acquisition, training, cost, runtime, Main/V5 or risk change. XPH-0026/0027 HIGH REL-001 unchanged. Owner continued after success and scoped closure recommendation. UDA 6/6, 36/146 (24.66%), phases 6/24 (25%); closure-record CI pending before ODA-001.
