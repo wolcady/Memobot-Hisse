@@ -564,9 +564,14 @@
       "id": "V6-BDA-004",
       "phase_id": "V6-BDA",
       "title": "Finansal tablo PIT",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 22,
-      "evidence": [],
+      "evidence": [
+        "docs/v6/BDA-004-FINANCIAL-PIT.md",
+        "server/fundamental/financial-pit.ts",
+        "server/fundamental/financial-pit.test.ts",
+        "Entry 0e0c0c33208c7b62219f553a18af1b97c447e01c / CI 50415040453 job 155550763046 SUCCESS. 14/14 synthetic tests and strict type-check PASS, true historical financial coverage/rights UNKNOWN; exact CI pending."
+      ],
       "acceptance": null,
       "commit_sha": null,
       "ci_run_id": null,
