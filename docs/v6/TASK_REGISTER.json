@@ -666,18 +666,20 @@
       "id": "V6-UDA-002",
       "phase_id": "V6-UDA",
       "title": "Evren ve takvim",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 23,
       "evidence": [
         "docs/v6/UDA-002-UNIVERSE-CALENDAR.md",
         "server/us/uda-002-universe.ts",
         "server/us/uda-002-universe.test.ts",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/50495166873",
-        "19.12.2026 — Entry exact HEAD 78d54e4b98e859374169563e15b7bf1ddeb4ddd9 / closure CI 50495166873 job 155806230643 SUCCESS, governance/test/build PASS, Main d787b3c9808a5fc55255213a3ca35bc1cecc2cf7 unchanged; no active branch CI. UDA-001 DONE, XPH-0027 HIGH release gate REL-001, 31/146, 5/24. UDA-002 fixture-only PIT US universe and calendar core implemented; 10/10 synthetic including 8500 synthetic assets and strict TS PASS, CI_PENDING. Historical roster, delisted continuity, actual provider calendar, classification and data rights UNKNOWN; no provider requests, dependency/runtime, Main/V5 or activation change. GPU NO (small CPU metadata/Intl), host resource measurement UNKNOWN; zero-cost local isolated tests and free CPU CI, no overlap with production. R03/R04 calendar candidates reviewed, no package/pin/integration; R02/R05/R06/R52/R55 prior candidate scope retained. UDA-003/006 must consume explicit native session/date, provider bin labels, gaps, lineage, and archive actual authorized evidence without silent survivorship claim."
+        "19.12.2026 — Entry exact HEAD 78d54e4b98e859374169563e15b7bf1ddeb4ddd9 / closure CI 50495166873 job 155806230643 SUCCESS, governance/test/build PASS, Main d787b3c9808a5fc55255213a3ca35bc1cecc2cf7 unchanged; no active branch CI. UDA-001 DONE, XPH-0027 HIGH release gate REL-001, 31/146, 5/24. UDA-002 fixture-only PIT US universe and calendar core implemented; 10/10 synthetic including 8500 synthetic assets and strict TS PASS, CI_PENDING. Historical roster, delisted continuity, actual provider calendar, classification and data rights UNKNOWN; no provider requests, dependency/runtime, Main/V5 or activation change. GPU NO (small CPU metadata/Intl), host resource measurement UNKNOWN; zero-cost local isolated tests and free CPU CI, no overlap with production. R03/R04 calendar candidates reviewed, no package/pin/integration; R02/R05/R06/R52/R55 prior candidate scope retained. UDA-003/006 must consume explicit native session/date, provider bin labels, gaps, lineage, and archive actual authorized evidence without silent survivorship claim.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50516169337",
+        "UDA-002 scoped technical acceptance. Exact implementation 92c3ca5be4db2156aee6765b4f51680145f0c060, CI 50516169337, job 155871037347, governance/test/build PASS. Ten offline fixture tests including 8,500 synthetic assets and strict TypeScript passed. Point-in-time universe, delisted identities, explicit ETF proxies, revision visibility, DST, holidays and half sessions covered in fixtures. Real market universe, historical delisted coverage, provider calendar and host resource acceptance remain UNKNOWN. UDA-003 remains PLANNED until this closure record passes CI. No runtime activation. XPH-0027 remains a REL-001 release gate. CPU-only fixtures and CI, GPU not required. 32/146 tasks, UDA 2/6, phases 5/24."
       ],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "acceptance": "UDA-002 scoped technical acceptance. Exact implementation 92c3ca5be4db2156aee6765b4f51680145f0c060, CI 50516169337, job 155871037347, governance/test/build PASS. Ten offline fixture tests including 8,500 synthetic assets and strict TypeScript passed. Point-in-time universe, delisted identities, explicit ETF proxies, revision visibility, DST, holidays and half sessions covered in fixtures. Real market universe, historical delisted coverage, provider calendar and host resource acceptance remain UNKNOWN. UDA-003 remains PLANNED until this closure record passes CI. No runtime activation. XPH-0027 remains a REL-001 release gate. CPU-only fixtures and CI, GPU not required. 32/146 tasks, UDA 2/6, phases 5/24.",
+      "commit_sha": "92c3ca5be4db2156aee6765b4f51680145f0c060",
+      "ci_run_id": 50516169337,
       "resource_status": "UNKNOWN"
     },
     {
