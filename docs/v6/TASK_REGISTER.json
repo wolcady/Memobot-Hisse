@@ -612,7 +612,7 @@
       "id": "V6-BDA-006",
       "phase_id": "V6-BDA",
       "title": "EOD fallback ve gecikme",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 22,
       "evidence": [
         "docs/v6/BDA-003-SESSION-PRICE.md",
@@ -622,11 +622,13 @@
         "docs/v6/BDA-006-EOD-FALLBACK.md",
         "server/bist/eod-fallback.ts",
         "server/bist/eod-fallback.test.ts",
-        "19.12.2026 — BDA-005 closure-record exact HEAD d70420a2e6cb678ecd5750de92474d3027febc40 / CI 50419063333 job 155564491020 SUCCESS, required governance/test/build. BDA-006 fixture-only EOD fallback and delayed quality reference using existing BDA-003 session/FX and BDA-005 committed archive. 19/19 local synthetic and strict TypeScript PASS. Actual provider delay, calendar, corporate-action, entitlement, native EOD reconciliation, real archive and host UNKNOWN. No provider call, new package, live strategy, trade, Main/V5 or production activation; CPU-only GPU NO. CI_PENDING, prior accepted SHA/run stay BDA-005. R01/R03/R04/R05/R06/R55 prior candidate decisions retained, no new integration. XPH-0024/0025 and RISK-0002/0008 unchanged."
+        "19.12.2026 — BDA-005 closure-record exact HEAD d70420a2e6cb678ecd5750de92474d3027febc40 / CI 50419063333 job 155564491020 SUCCESS, required governance/test/build. BDA-006 fixture-only EOD fallback and delayed quality reference using existing BDA-003 session/FX and BDA-005 committed archive. 19/19 local synthetic and strict TypeScript PASS. Actual provider delay, calendar, corporate-action, entitlement, native EOD reconciliation, real archive and host UNKNOWN. No provider call, new package, live strategy, trade, Main/V5 or production activation; CPU-only GPU NO. CI_PENDING, prior accepted SHA/run stay BDA-005. R01/R03/R04/R05/R06/R55 prior candidate decisions retained, no new integration. XPH-0024/0025 and RISK-0002/0008 unchanged.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50419912899",
+        "19.12.2026 — BDA-006 exact implementation HEAD 2491a32fe4581b62252eb0ffa4dd77536f105e1e, CI 50419912899, job 155567342714 SUCCESS; governance/test/build PASS. 19/19 local synthetic and strict TypeScript PASS; CI aggregate counts not independently retrieved (log unavailable); no false count claimed. Owner continued after scoped technical closure recommendation. Offline EOD and delay quality contract accepted: exact due-slot, native EOD/weekly, source-specific delay/freshness, PIT archive, holiday/half-day, corporate action verification flags, optional exact independent EOD reconciliation and FX veto; EOD display only for intraday. Actual authorized source data, coverage, labels, backfill, reconciliation and host UNKNOWN; no runtime, provider, risk, order or deployment change. BDA 6/6 technically DONE, AUD/SEC DONE, zero active incoming/outgoing for BDA in current cross-phase register. XPH-0024 IN_PROGRESS HIGH at REL-001, XPH-0025 OPEN HIGH at NWS-001, RISK-0002/0008/0011 OPEN retained. 30/146 (20.55%), 5/24 (20.83%). Closure-record CI pending; UDA-001 PLANNED; XPH-0027 (Alpaca access) and XPH-0026 (macro sources) HIGH OPEN remain. No new acquisition, repeat benchmark or activation. Notion sync required."
       ],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "acceptance": "Scoped offline EOD fallback and delayed-data quality contract, 19/19 synthetic and strict TS PASS; exact GitHub governance/test/build SUCCESS. Native daily/completed weekly, PIT/FX, delay and calendar veto, no EOD intraday signal. Actual real data/rights/host and runtime integration UNKNOWN; no risk or source waiver.",
+      "commit_sha": "2491a32fe4581b62252eb0ffa4dd77536f105e1e",
+      "ci_run_id": 50419912899,
       "resource_status": "UNKNOWN"
     },
     {
