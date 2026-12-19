@@ -862,18 +862,20 @@
       "id": "V6-ODA-005",
       "phase_id": "V6-ODA",
       "title": "Tarihsel replay kapsamı",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 24,
       "evidence": [
         "docs/v6/ODA-005-REPLAY-COVERAGE.md",
         "server/us/oda-005-replay-coverage.ts",
         "server/us/oda-005-replay-coverage.test.ts",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/50550744091",
-        "20.12.2026 — ODA-004 closure exact HEAD 6f62ae6500836b07c9c4b40520f8a932a14fbb83, CI 50550744091/job 155979094858 SUCCESS, governance/test/build PASS; Main unchanged and queued/in-progress 0. ODA-005 isolated synthetic coverage-gated replay reference implemented: explicit expected decision timestamp/session/scope/contract roster and pinned ODA-004 snapshot hash, per-date/per-contract covered/rejected/uncovered matrix; missing, unexpected, duplicate, wrong-scope, late, incomplete or overflow evidence veto; admission-only subset labelled, no full-universe/performance/observed replay or orders. 12/12 focused local synthetic tests PASS on Node 24.24.0, Windows strict build/CI pending. Actual historical dates/contracts, actual rights/coverage and host UNKNOWN. XPH-0010 OPEN, XPH-0028 HIGH REL-001, RISK-0001/0002 OPEN. CPU-only GPU NO, no dependencies, provider calls, persistence, activation, order, budget, Main/V5 or schedule changes. 40/146 (27.40%), ODA 4/6, 6/24. ODA-005 CI_PENDING, ODA-006 PLANNED. Notion sync required."
+        "20.12.2026 — ODA-004 closure exact HEAD 6f62ae6500836b07c9c4b40520f8a932a14fbb83, CI 50550744091/job 155979094858 SUCCESS, governance/test/build PASS; Main unchanged and queued/in-progress 0. ODA-005 isolated synthetic coverage-gated replay reference implemented: explicit expected decision timestamp/session/scope/contract roster and pinned ODA-004 snapshot hash, per-date/per-contract covered/rejected/uncovered matrix; missing, unexpected, duplicate, wrong-scope, late, incomplete or overflow evidence veto; admission-only subset labelled, no full-universe/performance/observed replay or orders. 12/12 focused local synthetic tests PASS on Node 24.24.0, Windows strict build/CI pending. Actual historical dates/contracts, actual rights/coverage and host UNKNOWN. XPH-0010 OPEN, XPH-0028 HIGH REL-001, RISK-0001/0002 OPEN. CPU-only GPU NO, no dependencies, provider calls, persistence, activation, order, budget, Main/V5 or schedule changes. 40/146 (27.40%), ODA 4/6, 6/24. ODA-005 CI_PENDING, ODA-006 PLANNED. Notion sync required.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50551988344",
+        "20.12.2026 — V6-ODA-005 scoped technical DONE following exact CI success and owner continuation. Implementation a144bcbc52e249f156aadd709c878b2bb62f89a4, CI 50551988344, job 155982929048 SUCCESS, governance/test/build PASS. 507 total tests, 501 PASS, 6 PostgreSQL SKIP, 0 FAIL (DPAPI 3/3; regular 504/498 PASS); 12/12 new focused synthetic tests PASS. Explicit expected decision/session/scope/contract roster and pinned archive hash, missing/duplicate/unexpected/wrong feed/late/incomplete/overflow veto; covered/rejected/uncovered date-contract matrix, admission-only distinct, synthetic model test only. No actual historical entitlement/coverage, observed replay or performance evidence verified; XPH-0010 OPEN, XPH-0028 HIGH REL-001, RISK-0001/0002 OPEN. CPU-only GPU NO, target host UNKNOWN, no provider requests, persistence, new dependency, runtime, orders, budget, Main/V5 or schedule change. 41/146 (28.08%), ODA 5/6, phases 6/24. ODA-006 PLANNED until closure-record CI passes."
       ],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "acceptance": "20.12.2026 — V6-ODA-005 scoped technical DONE following exact CI success and owner continuation. Implementation a144bcbc52e249f156aadd709c878b2bb62f89a4, CI 50551988344, job 155982929048 SUCCESS, governance/test/build PASS. 507 total tests, 501 PASS, 6 PostgreSQL SKIP, 0 FAIL (DPAPI 3/3; regular 504/498 PASS); 12/12 new focused synthetic tests PASS. Explicit expected decision/session/scope/contract roster and pinned archive hash, missing/duplicate/unexpected/wrong feed/late/incomplete/overflow veto; covered/rejected/uncovered date-contract matrix, admission-only distinct, synthetic model test only. No actual historical entitlement/coverage, observed replay or performance evidence verified; XPH-0010 OPEN, XPH-0028 HIGH REL-001, RISK-0001/0002 OPEN. CPU-only GPU NO, target host UNKNOWN, no provider requests, persistence, new dependency, runtime, orders, budget, Main/V5 or schedule change. 41/146 (28.08%), ODA 5/6, phases 6/24. ODA-006 PLANNED until closure-record CI passes.",
+      "commit_sha": "a144bcbc52e249f156aadd709c878b2bb62f89a4",
+      "ci_run_id": 50551988344,
       "resource_status": "UNKNOWN"
     },
     {
