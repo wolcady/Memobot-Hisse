@@ -902,7 +902,7 @@
       "id": "V6-CLD-001",
       "phase_id": "V6-CLD",
       "title": "Üç araştırma workflow",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 25,
       "evidence": [
         "docs/v6/CLD-001-RESEARCH-WORKFLOWS.md",
@@ -912,11 +912,13 @@
         ".github/workflows/v6-research-opt.yml",
         "scripts/v6-cld001-plan.py",
         "scripts/test-v6-cld001.py",
-        "20.12.2026 — CLD entry: exact closure HEAD 0681440423edcb3f0fa99da769416369e9f3210a / CI 50554682434 / job 155991322842 SUCCESS, governance/test/build PASS; main unchanged, queued/in-progress 0. CLD-001 three separately named Linux research workflow definitions, dispatch-only, unconditional job disable; shared research concurrency isolated from development CI, 60-minute timeout, one native thread; daily incremental, weekly Optuna/WF, monthly/threshold ML fixture plan only. 9/9 local focused Python tests PASS; no research workflow run, no real data, artifact, model, runtime, dependency, cost or schedule activation. CPU-only GPU NO; target host/runner actual resources and shared lease UNKNOWN; CLD-002..007 gates retained. 42/146, 7/24, CLD 0/7; CLD-001 CI_PENDING, CLD-002 PLANNED. Notion synchronization required."
+        "20.12.2026 — CLD entry: exact closure HEAD 0681440423edcb3f0fa99da769416369e9f3210a / CI 50554682434 / job 155991322842 SUCCESS, governance/test/build PASS; main unchanged, queued/in-progress 0. CLD-001 three separately named Linux research workflow definitions, dispatch-only, unconditional job disable; shared research concurrency isolated from development CI, 60-minute timeout, one native thread; daily incremental, weekly Optuna/WF, monthly/threshold ML fixture plan only. 9/9 local focused Python tests PASS; no research workflow run, no real data, artifact, model, runtime, dependency, cost or schedule activation. CPU-only GPU NO; target host/runner actual resources and shared lease UNKNOWN; CLD-002..007 gates retained. 42/146, 7/24, CLD 0/7; CLD-001 CI_PENDING, CLD-002 PLANNED. Notion synchronization required.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50555398772",
+        "20.12.2026 — V6-CLD-001 scoped technical DONE following owner continuation. Exact implementation HEAD 512487fe85c71bba7f0d150490ec692e58475b58, CI 50555398772, job 155993578182 SUCCESS, required governance/test/build PASS. 9/9 focused Python tests PASS in CI and locally; existing Node suites 519 total, 513 PASS, 6 PostgreSQL SKIP, 0 FAIL (DPAPI 3/3 isolated, regular 516/510 PASS). Three separate BIST/US/OPT dispatch-only standard Linux workflow definitions with hard-disabled job, shared research concurrency separate from development CI, 60-minute timeout, fixed one worker/thread, bounded synthetic incremental plan and cadence classes; CI-priority/queue fail-closed fixture tests. Actual Linux runner, quota, cross-bot lease, scheduling, checkpoints, source rights, dataset, artifacts, model/training and host UNKNOWN; no new research job executed, provider call, data egress, activation, dependency, order or Main/V5 change. No operational acceptance or public permission; XPH-0015/0016/0020/0021/0029 OPEN. CPU-only, GPU NO, 0 TL. CLD 1/7, overall 43/146 (29.45%), phases 7/24 (29.17%); closure-record CI pending, CLD-002 PLANNED. Notion sync required."
       ],
       "acceptance": "Üç motor artımlı bounded workflow, CI önceliği. Ayrıntı: docs/v6/CLOUD_BACKTEST_PROTOCOL.md; gerçek test kanıtı görevde eklenir.",
-      "commit_sha": null,
-      "ci_run_id": null,
+      "commit_sha": "512487fe85c71bba7f0d150490ec692e58475b58",
+      "ci_run_id": 50555398772,
       "resource_status": "UNKNOWN"
     },
     {
