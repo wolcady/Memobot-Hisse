@@ -842,9 +842,15 @@
       "id": "V6-ODA-004",
       "phase_id": "V6-ODA",
       "title": "Karar snapshot arşivi",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 24,
-      "evidence": [],
+      "evidence": [
+        "docs/v6/ODA-004-DECISION-ARCHIVE.md",
+        "server/us/oda-004-decision-archive.ts",
+        "server/us/oda-004-decision-archive.test.ts",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50549183099",
+        "20.12.2026 — ODA-003 closure exact HEAD de150c0713b6d9d0b630057724a52ff69296ce64, CI 50549183099/job 155974168183 SUCCESS, governance/test/build PASS; Main unchanged and queued/in-progress 0. ODA-004 isolated synthetic decision snapshot reference implemented, preserving expected/received/unexpected/missing/rejected candidate IDs, known-at contract/quote/OI/underlying/IV/five Greeks and source/event lineage, explicit quality reasons and SHA-256 canonical coverage/snapshot hashes; bounded immutable in-memory append, same-ID conflicting revision rejected, copy-on-read, no silent truncation. 11/11 focused synthetic local tests PASS (Node 24.24.0); full Windows build/CI pending. Observed/indicative/OPRA/unspecified and mixed feeds disabled. Actual archive/entitlement/coverage, historical replay and host UNKNOWN. XPH-0010 remains OPEN pending authorized actual history and replay checks; XPH-0028 HIGH REL-001 and RISK-0001/0002 OPEN. CPU-only GPU NO, no new dependency, data calls, disk persistence, runtime, trade, paid resource, Main/V5 or schedule changes. 39/146 (26.71%), ODA 3/6, 6/24; ODA-004 CI_PENDING, ODA-005 PLANNED. Notion sync required."
+      ],
       "acceptance": null,
       "commit_sha": null,
       "ci_run_id": null,
