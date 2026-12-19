@@ -564,17 +564,19 @@
       "id": "V6-BDA-004",
       "phase_id": "V6-BDA",
       "title": "Finansal tablo PIT",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 22,
       "evidence": [
         "docs/v6/BDA-004-FINANCIAL-PIT.md",
         "server/fundamental/financial-pit.ts",
         "server/fundamental/financial-pit.test.ts",
-        "Entry 0e0c0c33208c7b62219f553a18af1b97c447e01c / CI 50415040453 job 155550763046 SUCCESS. 14/14 synthetic tests and strict type-check PASS, true historical financial coverage/rights UNKNOWN; exact CI pending."
+        "Entry 0e0c0c33208c7b62219f553a18af1b97c447e01c / CI 50415040453 job 155550763046 SUCCESS. 14/14 synthetic tests and strict type-check PASS, true historical financial coverage/rights UNKNOWN; exact CI pending.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50416079055",
+        "19.12.2026 — exact BDA-004 implementation CI 50416079055/job 155554324957 SUCCESS, required governance/test/build PASS. 363 regular tests, 357 pass, 6 PostgreSQL skips, zero failures; isolated DPAPI 3/3 (366 total, 360 pass). BDA-004 14/14. Owner continued after scoped closure recommendation. Offline financial PIT contract accepted; actual historic source/filing/revision, data entitlement and observation coverage UNKNOWN. BDA-005 existing archive/backfill/quality scope must persist and verify immutable filing versions, linked KAP disclosure IDs, publication/availability/observation, reporting period/currency/unit/basis/taxonomy, custody/checksum, rights and completeness from authorized evidence; no manufactured vintage or synthetic leak. Risk-0002/0008 OPEN; XPH-0024/0025 unchanged; no activation, main/runtime/dependency or budget change."
       ],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "acceptance": "Scoped offline financial PIT statement and revision/withdrawal contract, as-of publication/availability/observation, TMS29 basis, currency/unit, KAP reference and detached archive roundtrip; 14/14 synthetic and exact CI PASS. Actual historical coverage and data rights UNKNOWN; archive persistence/verifications remain BDA-005; source and production gates remain.",
+      "commit_sha": "6cdd4385ecf39d617eb81a86e0f4fd56079975c6",
+      "ci_run_id": 50416079055,
       "resource_status": "UNKNOWN"
     },
     {
@@ -587,7 +589,9 @@
         "docs/v6/BDA-002-PIT-UNIVERSE.md",
         "BDA-002 dependency: within existing BDA-005 archive/backfill/quality scope, inventory authorized security/ISIN, universe/membership and corporate-action snapshots/events/revisions (including delisted and symbol changes), preserve effective/available/observed times, explicit completeness and provenance, checksum and quarantine; never fabricate prior history. Verify actual archive/schema/coverage and source entitlement where applicable; missing history remains UNKNOWN, survivorship risk and fail-closed controls retained. V6-RISK-0008 remains OPEN at BDA-002; no severity/status/target changes or formal deferral. No production activation.",
         "docs/v6/BDA-003-SESSION-PRICE.md",
-        "BDA-003 dependency: existing archive/backfill quality scope must preserve raw 18:00/09:45 rows, prove provider start/end label and session/auction coverage, versioned per-instrument calendar/halts, publication/observation times and authorized FX revisions/coverage. Unknown remains quarantined; no fabricated history."
+        "BDA-003 dependency: existing archive/backfill quality scope must preserve raw 18:00/09:45 rows, prove provider start/end label and session/auction coverage, versioned per-instrument calendar/halts, publication/observation times and authorized FX revisions/coverage. Unknown remains quarantined; no fabricated history.",
+        "docs/v6/BDA-004-FINANCIAL-PIT.md",
+        "BDA-004 dependency: within existing incremental archive/backfill/quality scope persist immutable original and revised financial filings, linked KAP disclosure, publication/availability/observation, fiscal period, currency/unit/basis/taxonomy, checksums and coverage; current snapshots do not certify past vintages. Authorized evidence only; unknown availability and rights remain fail-closed; no risk waiver or activation."
       ],
       "acceptance": null,
       "commit_sha": null,
