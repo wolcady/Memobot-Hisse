@@ -780,9 +780,14 @@
       "id": "V6-ODA-001",
       "phase_id": "V6-ODA",
       "title": "V5 zincir denetimi",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 24,
-      "evidence": [],
+      "evidence": [
+        "docs/v6/PHASE-05-START.md",
+        "docs/v6/ODA-001-V5-CHAIN-AUDIT.md",
+        "https://github.com/wolcady/Memobot-Hisse/commit/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
+        "19.12.2026 — V5 static read-only audit of pinned chain, bounded pagination/audit, OCC compact symbol, five Greeks/IV, explicit standard size/multiplier/deliverable, metadata/OI/prior-session volume, underlying and feed limitations. Twelve relevant blobs match V6 entry. Existing tests inspected, not rerun separately; actual vendor/OCC data, entitlement, PIT/history and host UNKNOWN. XPH-0028/0010 and RISK-0001/0002 OPEN; ODA-002/003/004/005/006 mapped, no changes to gates. CPU only GPU NO, no provider calls, dependencies, runtime, Main or budget changes; single standard CI_PENDING."
+      ],
       "acceptance": null,
       "commit_sha": null,
       "ci_run_id": null,

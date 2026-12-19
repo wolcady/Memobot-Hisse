@@ -98,7 +98,7 @@
       "id": "V6-ODA",
       "number": 5,
       "title": "ABD opsiyon veri ajanı ve tarihsel zincir",
-      "status": "PLANNED",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "V6-AUD",
         "V6-SEC",

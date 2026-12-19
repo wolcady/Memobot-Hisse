@@ -29,7 +29,9 @@
       "status": "CANDIDATE",
       "pin": null,
       "license": null,
-      "evidence": []
+      "evidence": [
+        "docs/v6/ODA-001-V5-CHAIN-AUDIT.md — static phase candidate comparison; no integration, pin/security/operational clearance or scoring inferred; revisit target task. R06 prior isolated benchmark only."
+      ]
     },
     {
       "id": "V6-R03",
@@ -40,7 +42,8 @@
       "license": null,
       "evidence": [
         "docs/v6/BDA-003-SESSION-PRICE.md",
-        "Read-only candidate review; no pin, security clearance, install, integration or activation; scoring UNKNOWN."
+        "Read-only candidate review; no pin, security clearance, install, integration or activation; scoring UNKNOWN.",
+        "docs/v6/ODA-001-V5-CHAIN-AUDIT.md — static phase candidate comparison; no integration, pin/security/operational clearance or scoring inferred; revisit target task. R06 prior isolated benchmark only."
       ]
     },
     {
@@ -52,7 +55,8 @@
       "license": null,
       "evidence": [
         "docs/v6/BDA-003-SESSION-PRICE.md",
-        "Read-only candidate review; no pin, security clearance, install, integration or activation; scoring UNKNOWN."
+        "Read-only candidate review; no pin, security clearance, install, integration or activation; scoring UNKNOWN.",
+        "docs/v6/ODA-001-V5-CHAIN-AUDIT.md — static phase candidate comparison; no integration, pin/security/operational clearance or scoring inferred; revisit target task. R06 prior isolated benchmark only."
       ]
     },
     {
@@ -64,7 +68,8 @@
       "license": null,
       "evidence": [
         "docs/v6/BDA-005-ARCHIVE-QUALITY.md",
-        "Read-only candidate comparison; license metadata MIT; pin, transitive security, benchmark and user approval UNKNOWN. No dependency integration; OPS-002 resource measurement retained."
+        "Read-only candidate comparison; license metadata MIT; pin, transitive security, benchmark and user approval UNKNOWN. No dependency integration; OPS-002 resource measurement retained.",
+        "docs/v6/ODA-001-V5-CHAIN-AUDIT.md — static phase candidate comparison; no integration, pin/security/operational clearance or scoring inferred; revisit target task. R06 prior isolated benchmark only."
       ]
     },
     {
@@ -81,7 +86,8 @@
         "Candidate pin duckdb==2.0.1, published Win CPython 3.12 x64 wheel hash recorded; installed metadata RECORD 68/68 matches; archive/wheel origin and full advisory scan UNKNOWN. No import, install or integration. Owner approval required for isolated benchmark.",
         "Owner approved isolated benchmark only 19.12.2026; existing local install; 100k/1m parity and benchmark PASS. CANDIDATE for research/read-only snapshots; integration approval and full security/OPS remain UNKNOWN.",
         "scripts/v6-r06-benchmark.py",
-        "docs/v6/BDA-005-R06-BENCHMARK.json"
+        "docs/v6/BDA-005-R06-BENCHMARK.json",
+        "docs/v6/ODA-001-V5-CHAIN-AUDIT.md — static phase candidate comparison; no integration, pin/security/operational clearance or scoring inferred; revisit target task. R06 prior isolated benchmark only."
       ]
     },
     {
@@ -606,7 +612,8 @@
       "license": null,
       "evidence": [
         "docs/v6/BDA-005-ARCHIVE-QUALITY.md",
-        "Read-only candidate comparison; license metadata MIT; pin, transitive security, benchmark and user approval UNKNOWN. No dependency integration; OPS-002 resource measurement retained."
+        "Read-only candidate comparison; license metadata MIT; pin, transitive security, benchmark and user approval UNKNOWN. No dependency integration; OPS-002 resource measurement retained.",
+        "docs/v6/ODA-001-V5-CHAIN-AUDIT.md — static phase candidate comparison; no integration, pin/security/operational clearance or scoring inferred; revisit target task. R06 prior isolated benchmark only."
       ]
     },
     {
