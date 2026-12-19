@@ -123,7 +123,8 @@
         "https://docs.alpaca.markets/us/docs/about-market-data-api",
         "https://s3.amazonaws.com/files.alpaca.markets/disclosures/library/TermsAndConditions.pdf",
         "https://docs.alpaca.markets/us/docs/paper-trading",
-        "Personal Trading API explicitly documented; account-specific IEX entitlement, nonprofessional terms, retention/training/cloud and international applicability remain unverified. PAPER-only account docs explicitly mention IEX."
+        "Personal Trading API explicitly documented; account-specific IEX entitlement, nonprofessional terms, retention/training/cloud and international applicability remain unverified. PAPER-only account docs explicitly mention IEX.",
+        "19.12.2026 owner-reported Paper Only authorized single IEX diagnostic: eight current resolutions for AAPL/MSFT/SPY accessible, 9/9 HTTP 200, daily early Jan 2016 empty; rate-limit header 200. Actual access observed for sample only; account contract/region, rights and full historical/market coverage unverified. Candidate only, no activation."
       ]
     },
     {

@@ -1243,7 +1243,9 @@
       "acceptance": "Verify actual account agreement/region/nonprofessional eligibility, Basic IEX and any delayed SIP scope, storage/ML rights and exact quota; operation-specific gate before new data acquisition; no paid or live order activation.",
       "evidence": [
         "docs/v6/SEC-004-LICENSE-REVIEW.md",
-        "docs/v6/SEC-004-RIGHTS-POLICY.json"
+        "docs/v6/SEC-004-RIGHTS-POLICY.json",
+        "docs/v6/UDA-001-ALPACA-BASIC.md",
+        "19.12.2026 owner-reported sampled IEX access observed; exact account contract/region/retention/ML scope and historical lower boundary unresolved. OPEN HIGH unchanged."
       ],
       "finding_type": "SOURCE_LICENSE_BOUNDARY",
       "target_phase_id": "V6-UDA",

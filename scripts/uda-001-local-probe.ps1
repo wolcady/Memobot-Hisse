@@ -1,4 +1,4 @@
-param([switch]$AuthorizedLocalTest)
+param([switch]$AuthorizedLocalTest,[switch]$HistoryOnly)
 $ErrorActionPreference = 'Stop'
 if (-not $AuthorizedLocalTest) { throw 'Explicit local test authorization required.' }
 $key = Read-Host 'Alpaca PAPER Key ID (masked)' -AsSecureString
@@ -9,7 +9,9 @@ try {
   $kp = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($key)
   $sp = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secret)
   $payload = @{key=[Runtime.InteropServices.Marshal]::PtrToStringBSTR($kp); secret=[Runtime.InteropServices.Marshal]::PtrToStringBSTR($sp)} | ConvertTo-Json -Compress
-  $payload | & node (Join-Path $PSScriptRoot 'uda-001-local-probe.mjs') --authorized-local-test --stdin
+  $probeArgs = @('--authorized-local-test','--stdin')
+  if ($HistoryOnly) { $probeArgs += '--history-only' }
+  $payload | & node (Join-Path $PSScriptRoot 'uda-001-local-probe.mjs') @probeArgs
   $code = $LASTEXITCODE
 } finally {
   $payload = $null

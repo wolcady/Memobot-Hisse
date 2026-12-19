@@ -646,7 +646,9 @@
         "19.12.2026 — exact entry SHA 984d3d95f242dea3d0e153b453f3d5e08c5294c1 / CI 50490525982 job 155791938366 SUCCESS, three steps PASS. Owner confirms Paper Only; future real account not now. IEX only for current diagnostic, no SIP testing; actual access/rights remain UNKNOWN. XPH-0027 HIGH OPEN; V6-ADR-0019 model preference applies all phases.",
         "server/us/uda-001-probe.ts",
         "scripts/uda-001-local-probe.ps1",
-        "19.12.2026 — HEAD 0596162 / CI 50491128883 job 155793792109 SUCCESS. Owner confirms personal noncommercial Paper Only single IEX test, keys can be re-entered; default DPAPI store absent. Four offline tests and isolated strict TS PASS, real access/account contract unknown; no provider call; record CI pending."
+        "19.12.2026 — HEAD 0596162 / CI 50491128883 job 155793792109 SUCCESS. Owner confirms personal noncommercial Paper Only single IEX test, keys can be re-entered; default DPAPI store absent. Four offline tests and isolated strict TS PASS, real access/account contract unknown; no provider call; record CI pending.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50493066928",
+        "19.12.2026 owner-reported real test: 9/9 HTTP 200, eight current timeframes 24/24 pairs, 1,575 mixed-resolution bars, rate limit header 200, median 163ms; early Jan 2016 AAPL daily empty. Exact implementation CI job 155799814332 PASS. Optional historical-only mode 6/6 synthetic and strict TS PASS; actual lower boundary/rights UNKNOWN. No activation."
       ],
       "acceptance": null,
       "commit_sha": null,

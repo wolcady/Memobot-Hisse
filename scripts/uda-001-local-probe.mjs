@@ -1,7 +1,8 @@
 // Explicit local-only invocation after the account-specific acquisition gate.
-import {probeIex} from '../server/us/uda-001-probe.ts'
+import {probeIex,probeIexHistory} from '../server/us/uda-001-probe.ts'
 const args=process.argv.slice(2)
-if (process.platform !== 'win32' || args[0] !== '--authorized-local-test' || (args.length !== 1 && (args.length !== 2 || args[1] !== '--stdin'))) {
+const valid = args.length === 1 || (args.length === 2 && args[1] === '--stdin') || (args.length === 3 && args[1] === '--stdin' && args[2] === '--history-only')
+if (process.platform !== 'win32' || args[0] !== '--authorized-local-test' || !valid) {
   console.log(JSON.stringify({outcome:'LOCAL_WINDOWS_AUTHORIZATION_REQUIRED'}))
   process.exitCode=2
 } else {
@@ -29,7 +30,8 @@ if (process.platform !== 'win32' || args[0] !== '--authorized-local-test' || (ar
       console.log(JSON.stringify({outcome:'PAPER_CREDENTIALS_MISSING'}))
       process.exitCode=2
     } else {
-      const report=await probeIex({key,secret},true)
+      const run=args[2]==='--history-only'?probeIexHistory:probeIex
+      const report=await run({key,secret},true)
       console.log(JSON.stringify(report,null,2))
       if (report.outcome !== 'PROBE_COMPLETE_NOT_ENTITLEMENT_PROOF') process.exitCode=2
     }

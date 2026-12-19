@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {probeIex, windows} from './uda-001-probe.ts'
+import {probeIex, probeIexHistory, windows} from './uda-001-probe.ts'
 const access={key:'synthetic-key',secret:'synthetic-secret'}
 const now=Date.parse('2026-12-20T00:00:00Z')
 test('UDA-001 authorization and closed-window guards make no requests',async()=>{
@@ -40,4 +40,26 @@ test('UDA-001 invalid and missing bars distinguished, no raw data returned',asyn
   const empty: typeof fetch=async()=>Response.json({bars:{},next_page_token:'opaque-private-token'})
   const result=JSON.stringify(await probeIex(access,true,empty,now))
   assert.ok(result.includes('"allPresent":false'));assert.ok(result.includes('"hasMore":true'));assert.ok(!result.includes('opaque-private-token'))
+})
+
+test('UDA-001 historical-only mode checks daily lower bound and first observed day minute data',async()=>{
+  let calls=0
+  const fake: typeof fetch=async(input,init)=>{
+    const u=new URL(String(input))
+    assert.equal(u.searchParams.get('symbols'),'AAPL');assert.equal(u.searchParams.get('feed'),'iex');assert.equal(init?.method,'GET')
+    calls++
+    assert.equal(u.searchParams.get('timeframe'),calls===1?'1Day':'1Min')
+    assert.equal(u.searchParams.get('start'),calls===1?'2016-01-01T00:00:00Z':'2016-10-03T00:00:00Z')
+    return Response.json({bars:{AAPL:[{t:'2016-10-03T14:30:00Z',o:1,h:2,l:1,c:2,v:1}]},next_page_token:null})
+  }
+  const report=await probeIexHistory(access,true,fake,now)
+  assert.equal(calls,2);assert.equal(report.outcome,'PROBE_COMPLETE_NOT_ENTITLEMENT_PROOF')
+})
+test('UDA-001 historical-only mode does not infer boundary from incomplete or empty response',async()=>{
+  for(const body of [{bars:{},next_page_token:null},{bars:{AAPL:[{t:'2016-10-03T14:30:00Z',o:1,h:2,l:1,c:2,v:1}]},next_page_token:'next'}]){
+    let calls=0
+    const fake: typeof fetch=async()=>{calls++;return Response.json(body)}
+    assert.equal((await probeIexHistory(access,true,fake,now)).outcome,'HISTORY_BOUNDARY_UNRESOLVED')
+    assert.equal(calls,1)
+  }
 })

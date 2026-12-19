@@ -14,7 +14,8 @@ function numericHeader(headers: Headers, name: string) {
   const value = headers.get(name)
   return value !== null && /^\d{1,16}$/.test(value) && Number.isSafeInteger(Number(value)) ? Number(value) : null
 }
-function summarize(value: unknown, window: typeof windows[number]) {
+type ProbeWindow = {timeframe: string; start: string; end: string; symbols: readonly string[]}
+function summarize(value: unknown, window: ProbeWindow) {
   if (!value || typeof value !== 'object') return null
   const body = value as {bars?: unknown; next_page_token?: unknown}
   if (!body.bars || typeof body.bars !== 'object' || Array.isArray(body.bars)) return null
@@ -38,11 +39,11 @@ function summarize(value: unknown, window: typeof windows[number]) {
   }
   return {symbols: result, hasMore: Boolean(body.next_page_token), allPresent: result.every(row => row.count > 0)}
 }
-export async function probeIex(access: ProbeCredentials, authorized: boolean, request: typeof fetch = fetch, now = Date.now()) {
+async function probeWindows(access: ProbeCredentials, authorized: boolean, request: typeof fetch, now: number, selected: readonly ProbeWindow[]) {
   if (!authorized || !access.key || !access.secret) return { outcome: 'NOT_AUTHORIZED_OR_MISSING', results: [] }
-  if (windows.some(w => Date.parse(w.end) > now - 20*60_000)) return {outcome: 'WINDOW_NOT_CLOSED', results: []}
+  if (selected.some(w => Date.parse(w.end) > now - 20*60_000)) return {outcome: 'WINDOW_NOT_CLOSED', results: []}
   const results = []
-  for (const window of windows) {
+  for (const window of selected) {
     const url = new URL('https://data.alpaca.markets/v2/stocks/bars')
     url.search = new URLSearchParams({symbols: window.symbols.join(','), timeframe: window.timeframe, start: window.start, end: window.end, feed:'iex', adjustment:'raw', limit:'10000'}).toString()
     const started = performance.now()
@@ -61,4 +62,23 @@ export async function probeIex(access: ProbeCredentials, authorized: boolean, re
     }
   }
   return {outcome:'PROBE_COMPLETE_NOT_ENTITLEMENT_PROOF',results}
+}
+
+// Separate optional historical test; do not repeat the original eight per-period checks.
+export function probeIex(access: ProbeCredentials, authorized: boolean, request: typeof fetch = fetch, now = Date.now()) {
+  return probeWindows(access,authorized,request,now,windows)
+}
+export async function probeIexHistory(access: ProbeCredentials, authorized: boolean, request: typeof fetch = fetch, now = Date.now()) {
+  const daily = await probeWindows(access,authorized,request,now,[
+    {timeframe:'1Day',start:'2016-01-01T00:00:00Z',end:'2026-12-19T00:00:00Z',symbols:['AAPL']},
+  ])
+  if (daily.outcome !== 'PROBE_COMPLETE_NOT_ENTITLEMENT_PROOF') return daily
+  const entry = daily.results[0]
+  const summary = entry && 'summary' in entry ? entry.summary : null
+  const first = summary?.symbols[0]?.firstUtc
+  if (summary?.hasMore || !first) return {outcome:'HISTORY_BOUNDARY_UNRESOLVED',results:daily.results}
+  const start = first.slice(0,10)+'T00:00:00Z'
+  const end = new Date(Date.parse(start)+86_400_000).toISOString()
+  const minute = await probeWindows(access,authorized,request,now,[{timeframe:'1Min',start,end,symbols:['AAPL']}])
+  return {outcome:minute.outcome,results:[...daily.results,...minute.results]}
 }
