@@ -1206,7 +1206,12 @@
         "docs/v6/SEC-004-SOURCE-RIGHTS.md",
         "docs/v6/SOURCE_REGISTER.json",
         "docs/v6/UDA-005-MACRO-SOURCES.md",
-        "scripts/uda-005-bls-probe.ps1"
+        "scripts/uda-005-bls-probe.ps1",
+        "Bounded real provider access and offline parsing verified; actual vintage chain, exact operation rights, quotas, Treasury direct transfer remain unresolved. No gate waiver or target/status change.",
+        "docs/v6/UDA-005-MACRO-SOURCES.md",
+        "server/us/uda-005-macro.test.ts",
+        "Owner local diagnostics BLS/BEA/EVDS3, aggregate result metadata only; 17/17 isolated synthetic tests PASS.",
+        "CI 50535256974: invalid duplicate OPEN lifecycle entry removed; diagnostic evidence retained, OPEN HIGH blocker unchanged."
       ],
       "finding_type": "SOURCE_LICENSE_BOUNDARY",
       "target_phase_id": "V6-UDA",
@@ -1227,22 +1232,6 @@
           "ci_run_id": null,
           "acceptance_evidence": [],
           "retest_evidence": [],
-          "approval_ref": null,
-          "deferred_to_task_id": null
-        },
-        {
-          "status": "OPEN",
-          "reason": "Bounded real provider access and offline parsing verified; actual vintage chain, exact operation rights, quotas, Treasury direct transfer remain unresolved. No gate waiver or target/status change.",
-          "evidence": [
-            "docs/v6/UDA-005-MACRO-SOURCES.md",
-            "server/us/uda-005-macro.test.ts"
-          ],
-          "commit_sha": "ebbfa6ecac89f8c18bcbd6dbacd86831c9b00fe0",
-          "ci_run_id": 50534130001,
-          "acceptance_evidence": [],
-          "retest_evidence": [
-            "Owner local diagnostics BLS/BEA/EVDS3, aggregate result metadata only; 17/17 isolated synthetic tests PASS."
-          ],
           "approval_ref": null,
           "deferred_to_task_id": null
         }
