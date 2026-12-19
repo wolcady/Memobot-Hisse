@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {MacroArchive,permitted,dataCredentialRef} from './uda-005-macro.ts'
+import {MacroArchive,permitted,dataCredentialRef,parseBlsSnapshot,parseBeaRealGdpSnapshot,parseEvdsUsdSellSnapshot} from './uda-005-macro.ts'
 import type {Series,Vintage,Grant} from './uda-005-macro.ts'
 const ts=(d:string,t='12:00:00')=>d+'T'+t+'Z'
 const series:Series={source:'BLS',seriesId:'CUUR0000SA0',frequency:'MONTHLY',unit:'INDEX',basis:'NSA',maxAgeMs:90*86400000}
@@ -86,4 +86,23 @@ test('snapshot copy and roundtrip preserve immutable originals',()=>{
  assert.equal(value(select(ar,ts('2026-02-20'))),100)
  const j=JSON.parse(JSON.stringify(ar.snapshot()))
  assert.equal(value(select(new MacroArchive(j.series,j.rows,j.mode))),101)
+})
+
+test('BLS snapshot missing placeholder distinct from numeric zero and no PIT assertion',()=>{
+ const fixture={status:'REQUEST_SUCCEEDED',Results:{series:[{seriesID:'CUUR0000SA0',data:[{year:'2024',period:'M01',value:'0'},{year:'2024',period:'M02',value:'-',footnotes:[{code:'X'}]},{year:'2024',period:'M13',value:'2'}]}]}}
+ const rows=parseBlsSnapshot(fixture);assert.equal(rows.length,2);assert.equal(rows[0]!.value,0);assert.equal(rows[1]!.value,null);assert.equal(rows[1]!.quality,'MISSING');assert.equal(rows[1]!.nativeNote,'X');assert.equal(rows[1]!.periodEnd,'2024-02-29');assert.equal('publishedAt' in rows[1]!,false)
+ assert.throws(()=>parseBlsSnapshot({...fixture,status:'REQUEST_FAILED'}),/BLS_REQUEST_FAILED/)
+})
+test('BEA exact real GDP identity excludes nominal series and keeps quarter labels',()=>{
+ const row={TableName:'T10101',SeriesCode:'A191RL',LineNumber:'1',TimePeriod:'2024Q2',CL_UNIT:'Percent change, annual rate',UNIT_MULT:'0',METRIC_NAME:'Fisher Quantity Index',DataValue:'-1.25'}
+ const resp=(data:unknown[])=>({BEAAPI:{Results:{Data:data}}})
+ const rows=parseBeaRealGdpSnapshot(resp([row,{...row,SeriesCode:'A191RP',LineNumber:'27'}]));assert.equal(rows.length,1);assert.equal(rows[0]!.periodStart,'2024-04-01');assert.equal(rows[0]!.periodEnd,'2024-06-30');assert.equal(rows[0]!.value,-1.25);assert.equal('publishedAt' in rows[0]!,false)
+ assert.throws(()=>parseBeaRealGdpSnapshot(resp([{...row,CL_UNIT:'Percent'}])),/SERIES_MISMATCH/)
+})
+test('EVDS3 local date and null preserved; inconsistent timestamp and HTML rejected',()=>{
+ const row={Tarih:'06-01-2024',TP_DK_USD_S_YTL:null,UNIXTIME:{$numberLong:String(Date.parse('2024-01-05T21:00:00Z')/1000)}}
+ const rows=parseEvdsUsdSellSnapshot({totalCount:1,items:[row]});assert.equal(rows[0]!.periodStart,'2024-01-06');assert.equal(rows[0]!.quality,'MISSING');assert.equal(rows[0]!.value,null)
+ assert.throws(()=>parseEvdsUsdSellSnapshot({totalCount:2,items:[row]}),/INCOMPLETE_RESPONSE/)
+ assert.throws(()=>parseEvdsUsdSellSnapshot({totalCount:1,items:[{...row,Tarih:'07-01-2024'}]}),/NATIVE_DATE_MISMATCH/)
+ assert.throws(()=>parseEvdsUsdSellSnapshot('<html>'),/INVALID_RESPONSE/)
 })

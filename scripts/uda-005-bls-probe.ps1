@@ -11,12 +11,15 @@ function Get-BlsSummary($Response) {
     if ($periods.Count -eq 0) { throw 'NO_MONTHLY_OBSERVATIONS' }
     $labels = @($periods | ForEach-Object { '{0}-{1}' -f $_.year, $_.period.Substring(1) } | Sort-Object)
     if (@($labels | Sort-Object -Unique).Count -ne $labels.Count) { throw 'DUPLICATE_MONTH' }
-    [ordered]@{ series = 'CUUR0000SA0'; monthlyCount = $labels.Count; firstMonth = $labels[0]; lastMonth = $labels[-1]; vintageVerified = $false; entitlementVerified = $false }
+    $validCount = @($periods | Where-Object { $_.value -match '^-?\d+(\.\d+)?$' }).Count
+    $missingCount = @($periods | Where-Object { $_.value -eq '-' }).Count
+    if ($validCount + $missingCount -ne $labels.Count) { throw 'UNEXPECTED_VALUE' }
+    [ordered]@{ series = 'CUUR0000SA0'; monthlyCount = $labels.Count; numericCount = $validCount; missingCount = $missingCount; firstMonth = $labels[0]; lastMonth = $labels[-1]; vintageVerified = $false; entitlementVerified = $false }
 }
 if (-not $LiveProbe) {
-    $fixture = '{"status":"REQUEST_SUCCEEDED","Results":{"series":[{"seriesID":"CUUR0000SA0","data":[{"year":"2025","period":"M02"},{"year":"2025","period":"M01"},{"year":"2025","period":"M13"}]}]}}' | ConvertFrom-Json
+    $fixture = '{"status":"REQUEST_SUCCEEDED","Results":{"series":[{"seriesID":"CUUR0000SA0","data":[{"year":"2025","period":"M02","value":"-"},{"year":"2025","period":"M01","value":"0"},{"year":"2025","period":"M13","value":"2"}]}]}}' | ConvertFrom-Json
     $result = Get-BlsSummary $fixture
-    if ($result.monthlyCount -ne 2 -or $result.firstMonth -ne '2025-01' -or $result.lastMonth -ne '2025-02') { throw 'SELF_TEST_FAILED' }
+    if ($result.monthlyCount -ne 2 -or $result.numericCount -ne 1 -or $result.missingCount -ne 1 -or $result.firstMonth -ne '2025-01' -or $result.lastMonth -ne '2025-02') { throw 'SELF_TEST_FAILED' }
     'SELF_TEST_PASS'
     return
 }
