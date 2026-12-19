@@ -1320,24 +1320,29 @@
     {
       "id": "V6-XPH-0028",
       "title": "Alpaca indicative opsiyon hesap yetkisi",
-      "status": "OPEN",
+      "status": "IN_PROGRESS",
       "source_task_id": "V6-SEC-004",
-      "target_task_id": "V6-ODA-002",
+      "target_task_id": "V6-REL-001",
       "relation": "AFFECTS",
       "severity": "HIGH",
       "blocking": true,
-      "owner": "V6-ODA",
+      "owner": "V6-REL",
       "acceptance": "Verify actual indicative options entitlement versus Paper-only IEX wording; separate feed, retention/ML rights, exact quota and chain scope; OPRA/PAPER gate stays disabled absent verified free entitlement and separate approval.",
       "evidence": [
         "docs/v6/SEC-004-LICENSE-REVIEW.md",
-        "docs/v6/SEC-004-RIGHTS-POLICY.json"
+        "docs/v6/SEC-004-RIGHTS-POLICY.json",
+        "docs/v6/ODA-002-OPTION-ACCESS.md",
+        "V6-ADR-0023",
+        "V6-CHG-0011",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50546950873",
+        "Owner-approved technical task closure; operational guards and HIGH blocking pending verification preserved."
       ],
       "finding_type": "SOURCE_LICENSE_BOUNDARY",
-      "target_phase_id": "V6-ODA",
+      "target_phase_id": "V6-REL",
       "verification": "PENDING_VERIFICATION",
       "temporary_mitigation": "No new automated acquisition, retention, training or cloud/public transfer without verified source-specific rights; no change to Main/V5.",
       "retest_plan": "Verify official terms/contract and exact entitlement, permitted fallback, fail-closed negative test for unlicensed/unknown source, evidence in source register.",
-      "due_phase_id": "V6-ODA",
+      "due_phase_id": "V6-REL",
       "related_id": null,
       "history": [
         {
@@ -1352,6 +1357,21 @@
           "acceptance_evidence": [],
           "retest_evidence": [],
           "approval_ref": null,
+          "deferred_to_task_id": null
+        },
+        {
+          "status": "IN_PROGRESS",
+          "reason": "Owner-approved scoped technical acceptance; prior target V6-ODA-002, new target V6-REL-001; HIGH blocking and pending verification retained, no operational permission or waiver.",
+          "evidence": [
+            "V6-ADR-0023",
+            "V6-CHG-0011",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50546950873"
+          ],
+          "commit_sha": "a54e3d2d431b6f99c201eaaaec8ee6e878671828",
+          "ci_run_id": 50546950873,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": "20.12.2026 — owner: 'onaylıyorum cl başarılı' in response to scoped ODA-002 technical acceptance and moving XPH-0028 to REL-001 with gates intact; no operational permission or independent entitlement proof.",
           "deferred_to_task_id": null
         }
       ]

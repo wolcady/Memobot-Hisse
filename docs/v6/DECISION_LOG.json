@@ -875,6 +875,45 @@
           "ci_run_id": 50536600709
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0023",
+      "title": "ODA-002 teknik kabul ve REL-001 kaynak kapısı",
+      "status": "DONE",
+      "phase_id": "V6-ODA",
+      "owner": "V6-ODA",
+      "source_task_id": "V6-ODA-002",
+      "category": "RISK",
+      "rationale": "Owner explicitly approved scoped technical closure and release gate transfer; bounded indicative-requested diagnostic succeeded, historical feed and actual operation-specific entitlement remain unverified.",
+      "alternatives": [
+        "Keep administrative development blocked",
+        "Accept scoped technical work with HIGH release gate and unchanged operational safeguards (selected)",
+        "Waive rights or activate unverified sources (rejected)"
+      ],
+      "consequences": "ODA-002 technical DONE; XPH-0028 remains HIGH blocking pending verification at REL-001. No automatic acquisition, retention, training, transfer or activation; OPRA/PAPER disabled. ODA-003 offline development only after closure-record CI passes.",
+      "supersedes": null,
+      "approval_ref": "20.12.2026 — owner: 'onaylıyorum cl başarılı' in response to scoped ODA-002 technical acceptance and moving XPH-0028 to REL-001 with gates intact; no operational permission or independent entitlement proof.",
+      "evidence": [
+        "docs/v6/ODA-002-OPTION-ACCESS.md",
+        "docs/v6/TASK_REGISTER.json",
+        "docs/v6/CROSS_PHASE_REGISTER.json",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50546950873"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Explicit owner approval and exact technical CI; release and operation gates preserved.",
+          "evidence": [
+            "docs/v6/ODA-002-OPTION-ACCESS.md",
+            "docs/v6/TASK_REGISTER.json",
+            "docs/v6/CROSS_PHASE_REGISTER.json",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50546950873"
+          ],
+          "approval_ref": "20.12.2026 — owner: 'onaylıyorum cl başarılı' in response to scoped ODA-002 technical acceptance and moving XPH-0028 to REL-001 with gates intact; no operational permission or independent entitlement proof.",
+          "commit_sha": "a54e3d2d431b6f99c201eaaaec8ee6e878671828",
+          "ci_run_id": 50546950873
+        }
+      ]
     }
   ]
 }

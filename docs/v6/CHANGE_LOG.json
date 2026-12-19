@@ -1045,6 +1045,61 @@
           "ci_run_id": 50536600709
         }
       ]
+    },
+    {
+      "id": "V6-CHG-0011",
+      "title": "ODA-002 geliştirme kabul sınırı",
+      "status": "IMPLEMENTED",
+      "phase_id": "V6-ODA",
+      "owner": "V6-ODA",
+      "source_task_id": "V6-ODA-002",
+      "category": "RISK",
+      "rationale": "Separate verified bounded technical diagnostic from unresolved feed/entitlement and historical point-in-time evidence.",
+      "affected_task_ids": [
+        "V6-ODA-002",
+        "V6-ODA-003",
+        "V6-REL-001"
+      ],
+      "before": "XPH-0028 HIGH blocks ODA-002 administrative acceptance.",
+      "after": "ODA-002 scoped technical DONE; XPH-0028 HIGH blocking release acceptance at REL-001; operational gate unchanged.",
+      "impact": "No new task, phase, source permission, runtime, dependency, cost, deployment or risk waiver.",
+      "acceptance": "Exact CI success and explicit scoped approval; closure-record CI required before ODA-003 starts.",
+      "decision_id": "V6-ADR-0023",
+      "approval_ref": "20.12.2026 — owner: 'onaylıyorum cl başarılı' in response to scoped ODA-002 technical acceptance and moving XPH-0028 to REL-001 with gates intact; no operational permission or independent entitlement proof.",
+      "evidence": [
+        "docs/v6/ODA-002-OPTION-ACCESS.md",
+        "docs/v6/TASK_REGISTER.json",
+        "docs/v6/CROSS_PHASE_REGISTER.json",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50546950873"
+      ],
+      "history": [
+        {
+          "status": "APPROVED",
+          "reason": "Explicit owner scoped approval.",
+          "evidence": [
+            "docs/v6/ODA-002-OPTION-ACCESS.md",
+            "docs/v6/TASK_REGISTER.json",
+            "docs/v6/CROSS_PHASE_REGISTER.json",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50546950873"
+          ],
+          "approval_ref": "20.12.2026 — owner: 'onaylıyorum cl başarılı' in response to scoped ODA-002 technical acceptance and moving XPH-0028 to REL-001 with gates intact; no operational permission or independent entitlement proof.",
+          "commit_sha": "a54e3d2d431b6f99c201eaaaec8ee6e878671828",
+          "ci_run_id": 50546950873
+        },
+        {
+          "status": "IMPLEMENTED",
+          "reason": "Registers updated; closure-record CI pending.",
+          "evidence": [
+            "docs/v6/ODA-002-OPTION-ACCESS.md",
+            "docs/v6/TASK_REGISTER.json",
+            "docs/v6/CROSS_PHASE_REGISTER.json",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50546950873"
+          ],
+          "approval_ref": "20.12.2026 — owner: 'onaylıyorum cl başarılı' in response to scoped ODA-002 technical acceptance and moving XPH-0028 to REL-001 with gates intact; no operational permission or independent entitlement proof.",
+          "commit_sha": "a54e3d2d431b6f99c201eaaaec8ee6e878671828",
+          "ci_run_id": 50546950873
+        }
+      ]
     }
   ]
 }
