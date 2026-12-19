@@ -583,7 +583,7 @@
       "id": "V6-BDA-005",
       "phase_id": "V6-BDA",
       "title": "Artımlı çekim ve kalite",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 22,
       "evidence": [
         "docs/v6/BDA-002-PIT-UNIVERSE.md",
@@ -591,7 +591,11 @@
         "docs/v6/BDA-003-SESSION-PRICE.md",
         "BDA-003 dependency: existing archive/backfill quality scope must preserve raw 18:00/09:45 rows, prove provider start/end label and session/auction coverage, versioned per-instrument calendar/halts, publication/observation times and authorized FX revisions/coverage. Unknown remains quarantined; no fabricated history.",
         "docs/v6/BDA-004-FINANCIAL-PIT.md",
-        "BDA-004 dependency: within existing incremental archive/backfill/quality scope persist immutable original and revised financial filings, linked KAP disclosure, publication/availability/observation, fiscal period, currency/unit/basis/taxonomy, checksums and coverage; current snapshots do not certify past vintages. Authorized evidence only; unknown availability and rights remain fail-closed; no risk waiver or activation."
+        "BDA-004 dependency: within existing incremental archive/backfill/quality scope persist immutable original and revised financial filings, linked KAP disclosure, publication/availability/observation, fiscal period, currency/unit/basis/taxonomy, checksums and coverage; current snapshots do not certify past vintages. Authorized evidence only; unknown availability and rights remain fail-closed; no risk waiver or activation.",
+        "docs/v6/BDA-005-ARCHIVE-QUALITY.md",
+        "server/bist/pit-archive.ts",
+        "server/bist/pit-archive.test.ts",
+        "Entry 6c9650d75134ea1299964f60d54daba17fa70a1e / CI 50417000118 job 155557456007 SUCCESS; 14/14 synthetic persistent SQLite and strict TS PASS; authorized archive, actual adapters/backfill and resource measurement UNKNOWN; CI_PENDING."
       ],
       "acceptance": null,
       "commit_sha": null,

@@ -62,7 +62,10 @@
       "status": "CANDIDATE",
       "pin": null,
       "license": null,
-      "evidence": []
+      "evidence": [
+        "docs/v6/BDA-005-ARCHIVE-QUALITY.md",
+        "Read-only candidate comparison; license metadata MIT; pin, transitive security, benchmark and user approval UNKNOWN. No dependency integration; OPS-002 resource measurement retained."
+      ]
     },
     {
       "id": "V6-R06",
@@ -71,7 +74,10 @@
       "status": "CANDIDATE",
       "pin": null,
       "license": null,
-      "evidence": []
+      "evidence": [
+        "docs/v6/BDA-005-ARCHIVE-QUALITY.md",
+        "Read-only candidate comparison; license metadata MIT; pin, transitive security, benchmark and user approval UNKNOWN. No dependency integration; OPS-002 resource measurement retained."
+      ]
     },
     {
       "id": "V6-R07",
@@ -593,7 +599,10 @@
       "status": "CANDIDATE",
       "pin": null,
       "license": null,
-      "evidence": []
+      "evidence": [
+        "docs/v6/BDA-005-ARCHIVE-QUALITY.md",
+        "Read-only candidate comparison; license metadata MIT; pin, transitive security, benchmark and user approval UNKNOWN. No dependency integration; OPS-002 resource measurement retained."
+      ]
     },
     {
       "id": "V6-R56",
