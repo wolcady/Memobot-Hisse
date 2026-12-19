@@ -706,18 +706,20 @@
       "id": "V6-UDA-004",
       "phase_id": "V6-UDA",
       "title": "SEC EDGAR PIT",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 23,
       "evidence": [
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/50526410551",
         "server/us/uda-004-sec-pit.ts",
         "server/us/uda-004-sec-pit.test.ts",
         "docs/v6/UDA-004-SEC-PIT.md",
-        "19.12.2026 — UDA-003 closure HEAD 0c52b8c86274c831956e2cc62fa6d62e51859bfc / CI 50526410551 / job 155902942562 SUCCESS, governance/test/build PASS. Main unchanged. UDA-004 isolated SEC EDGAR PIT contract: companyfacts and recent submissions parser, CIK and effective/observed issuer snapshot, exact accession/taxonomy/concept/unit/period, separate accepted/available/observed timestamps, immutable comparative/amendment facts, conflicts and absent evidence fail closed. 13/13 synthetic local tests and strict TypeScript PASS on Windows Node 22.24.0, CI_PENDING. Actual complete SEC filing history, archived first observations, distinct dissemination evidence, historical ticker/CIK mapping, non-reliance/withdrawal coverage and host UNKNOWN. No live request, new dependency, source permission, runtime activation or Main/V5 change; CPU-only GPU NO, no budget change. UDA-005 PLANNED, 33/146, UDA 3/6, phases 5/24. UDA-006 must preserve immutable source evidence and archive coverage; XPH-0027 and XPH-0026 unchanged. Notion sync required."
+        "19.12.2026 — UDA-003 closure HEAD 0c52b8c86274c831956e2cc62fa6d62e51859bfc / CI 50526410551 / job 155902942562 SUCCESS, governance/test/build PASS. Main unchanged. UDA-004 isolated SEC EDGAR PIT contract: companyfacts and recent submissions parser, CIK and effective/observed issuer snapshot, exact accession/taxonomy/concept/unit/period, separate accepted/available/observed timestamps, immutable comparative/amendment facts, conflicts and absent evidence fail closed. 13/13 synthetic local tests and strict TypeScript PASS on Windows Node 22.24.0, CI_PENDING. Actual complete SEC filing history, archived first observations, distinct dissemination evidence, historical ticker/CIK mapping, non-reliance/withdrawal coverage and host UNKNOWN. No live request, new dependency, source permission, runtime activation or Main/V5 change; CPU-only GPU NO, no budget change. UDA-005 PLANNED, 33/146, UDA 3/6, phases 5/24. UDA-006 must preserve immutable source evidence and archive coverage; XPH-0027 and XPH-0026 unchanged. Notion sync required.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50529568382",
+        "19.12.2026 — UDA-004 scoped technical DONE. Exact implementation 137509a14084d97f560a01ee2056a040fb521ed6, CI 50529568382, job 155912777678, governance/test/build PASS; 13/13 isolated synthetic tests and strict TypeScript PASS. SEC Companyfacts and submissions mapping with CIK, exact accession, taxonomy, concept, unit and reporting period; acceptance/publication/observation separated; original and amended facts preserved; ambiguous identity and conflicting or unavailable evidence fail closed. Actual historical filings, dissemination and first-observed evidence, historical ticker/CIK mapping, non-reliance/withdrawal and full archive coverage remain UNKNOWN, as does target host resource acceptance. UDA-006 must validate source evidence, immutable archive and coverage before use; XPH-0026 OPEN HIGH for UDA-005 and XPH-0027 HIGH REL-001 release gate unchanged. CPU-only, GPU NO, no real provider call, dependency, runtime activation, Main/V5 or budget change. 34/146 (23.29%), UDA 4/6, phases 5/24. UDA-005 PLANNED until closure-record CI passes. Notion sync required."
       ],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "acceptance": "19.12.2026 — UDA-004 scoped technical DONE. Exact implementation 137509a14084d97f560a01ee2056a040fb521ed6, CI 50529568382, job 155912777678, governance/test/build PASS; 13/13 isolated synthetic tests and strict TypeScript PASS. SEC Companyfacts and submissions mapping with CIK, exact accession, taxonomy, concept, unit and reporting period; acceptance/publication/observation separated; original and amended facts preserved; ambiguous identity and conflicting or unavailable evidence fail closed. Actual historical filings, dissemination and first-observed evidence, historical ticker/CIK mapping, non-reliance/withdrawal and full archive coverage remain UNKNOWN, as does target host resource acceptance. UDA-006 must validate source evidence, immutable archive and coverage before use; XPH-0026 OPEN HIGH for UDA-005 and XPH-0027 HIGH REL-001 release gate unchanged. CPU-only, GPU NO, no real provider call, dependency, runtime activation, Main/V5 or budget change. 34/146 (23.29%), UDA 4/6, phases 5/24. UDA-005 PLANNED until closure-record CI passes. Notion sync required.",
+      "commit_sha": "137509a14084d97f560a01ee2056a040fb521ed6",
+      "ci_run_id": 50529568382,
       "resource_status": "UNKNOWN"
     },
     {
