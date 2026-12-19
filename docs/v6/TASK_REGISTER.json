@@ -635,9 +635,14 @@
       "id": "V6-UDA-001",
       "phase_id": "V6-UDA",
       "title": "Alpaca Basic erişim",
-      "status": "PLANNED",
+      "status": "BLOCKED_LICENSE",
       "plan_page": 23,
-      "evidence": [],
+      "evidence": [
+        "docs/v6/PHASE-04-START.md",
+        "docs/v6/UDA-001-ALPACA-BASIC.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50484372154",
+        "19.12.2026 BDA closure CI verified; official Basic scope and existing TS client inspected. Actual account and permitted operations UNKNOWN; no data calls, no new dependency; R02 CANDIDATE. XPH-0027 HIGH OPEN. Record CI pending; UDA-002 PLANNED."
+      ],
       "acceptance": null,
       "commit_sha": null,
       "ci_run_id": null,

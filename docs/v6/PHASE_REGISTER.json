@@ -79,7 +79,7 @@
       "id": "V6-UDA",
       "number": 4,
       "title": "ABD hisse veri ajanı ve temel veri",
-      "status": "PLANNED",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "V6-AUD",
         "V6-SEC"
