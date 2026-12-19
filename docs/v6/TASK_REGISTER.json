@@ -643,7 +643,10 @@
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/50484372154",
         "19.12.2026 BDA closure CI verified; official Basic scope and existing TS client inspected. Actual account and permitted operations UNKNOWN; no data calls, no new dependency; R02 CANDIDATE. XPH-0027 HIGH OPEN. Record CI pending; UDA-002 PLANNED.",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/50490525982",
-        "19.12.2026 — exact entry SHA 984d3d95f242dea3d0e153b453f3d5e08c5294c1 / CI 50490525982 job 155791938366 SUCCESS, three steps PASS. Owner confirms Paper Only; future real account not now. IEX only for current diagnostic, no SIP testing; actual access/rights remain UNKNOWN. XPH-0027 HIGH OPEN; V6-ADR-0019 model preference applies all phases."
+        "19.12.2026 — exact entry SHA 984d3d95f242dea3d0e153b453f3d5e08c5294c1 / CI 50490525982 job 155791938366 SUCCESS, three steps PASS. Owner confirms Paper Only; future real account not now. IEX only for current diagnostic, no SIP testing; actual access/rights remain UNKNOWN. XPH-0027 HIGH OPEN; V6-ADR-0019 model preference applies all phases.",
+        "server/us/uda-001-probe.ts",
+        "scripts/uda-001-local-probe.ps1",
+        "19.12.2026 — HEAD 0596162 / CI 50491128883 job 155793792109 SUCCESS. Owner confirms personal noncommercial Paper Only single IEX test, keys can be re-entered; default DPAPI store absent. Four offline tests and isolated strict TS PASS, real access/account contract unknown; no provider call; record CI pending."
       ],
       "acceptance": null,
       "commit_sha": null,
