@@ -780,17 +780,19 @@
       "id": "V6-ODA-001",
       "phase_id": "V6-ODA",
       "title": "V5 zincir denetimi",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 24,
       "evidence": [
         "docs/v6/PHASE-05-START.md",
         "docs/v6/ODA-001-V5-CHAIN-AUDIT.md",
         "https://github.com/wolcady/Memobot-Hisse/commit/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
-        "19.12.2026 — V5 static read-only audit of pinned chain, bounded pagination/audit, OCC compact symbol, five Greeks/IV, explicit standard size/multiplier/deliverable, metadata/OI/prior-session volume, underlying and feed limitations. Twelve relevant blobs match V6 entry. Existing tests inspected, not rerun separately; actual vendor/OCC data, entitlement, PIT/history and host UNKNOWN. XPH-0028/0010 and RISK-0001/0002 OPEN; ODA-002/003/004/005/006 mapped, no changes to gates. CPU only GPU NO, no provider calls, dependencies, runtime, Main or budget changes; single standard CI_PENDING."
+        "19.12.2026 — V5 static read-only audit of pinned chain, bounded pagination/audit, OCC compact symbol, five Greeks/IV, explicit standard size/multiplier/deliverable, metadata/OI/prior-session volume, underlying and feed limitations. Twelve relevant blobs match V6 entry. Existing tests inspected, not rerun separately; actual vendor/OCC data, entitlement, PIT/history and host UNKNOWN. XPH-0028/0010 and RISK-0001/0002 OPEN; ODA-002/003/004/005/006 mapped, no changes to gates. CPU only GPU NO, no provider calls, dependencies, runtime, Main or budget changes; single standard CI_PENDING.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50539417754",
+        "20.12.2026 — V6-ODA-001 scoped static V5 chain audit DONE; exact implementation HEAD 6c54738e5a2e0e9580c61710c93154155361ec59, CI 50539417754, job 155943613842 SUCCESS, required governance/test/build PASS. 466 tests total, 460 PASS, 6 PostgreSQL SKIP, 0 FAIL (DPAPI 3/3 isolated; regular 463, 457 PASS). Read-only audit of immutable baseline and 12 matching V6 entry blobs; documented chain/pagination/audit, compact OCC identity, five Greeks and IV, explicit standard multiplier/deliverable, metadata/OI/volume and underlying mapping and gap-to-task evidence. No new test added or separately rerun. Actual OCC/vendor data, entitlement, historical PIT/coverage, publication time, source feed and host UNKNOWN; no operational or authoritative OCC data acceptance. XPH-0028 HIGH ODA-002, XPH-0010 ODA-004 and RISK-0001/0002 OPEN; REL-001 gates unchanged. No API calls, new dependency, paid resource, activation, order, runtime, Main/V5 or risk change. CPU-only GPU NO, host measurement UNKNOWN. Owner continued after scoped audit and CI recommendation. ODA 1/6, 37/146 (25.34%), 6/24 (25%). ODA-002 PLANNED until closure-record CI passes."
       ],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "acceptance": "20.12.2026 — V6-ODA-001 scoped static V5 chain audit DONE; exact implementation HEAD 6c54738e5a2e0e9580c61710c93154155361ec59, CI 50539417754, job 155943613842 SUCCESS, required governance/test/build PASS. 466 tests total, 460 PASS, 6 PostgreSQL SKIP, 0 FAIL (DPAPI 3/3 isolated; regular 463, 457 PASS). Read-only audit of immutable baseline and 12 matching V6 entry blobs; documented chain/pagination/audit, compact OCC identity, five Greeks and IV, explicit standard multiplier/deliverable, metadata/OI/volume and underlying mapping and gap-to-task evidence. No new test added or separately rerun. Actual OCC/vendor data, entitlement, historical PIT/coverage, publication time, source feed and host UNKNOWN; no operational or authoritative OCC data acceptance. XPH-0028 HIGH ODA-002, XPH-0010 ODA-004 and RISK-0001/0002 OPEN; REL-001 gates unchanged. No API calls, new dependency, paid resource, activation, order, runtime, Main/V5 or risk change. CPU-only GPU NO, host measurement UNKNOWN. Owner continued after scoped audit and CI recommendation. ODA 1/6, 37/146 (25.34%), 6/24 (25%). ODA-002 PLANNED until closure-record CI passes.",
+      "commit_sha": "6c54738e5a2e0e9580c61710c93154155361ec59",
+      "ci_run_id": 50539417754,
       "resource_status": "UNKNOWN"
     },
     {
