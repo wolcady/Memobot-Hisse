@@ -58,6 +58,14 @@ def checked(command, cwd, env, timeout, label):
         raise ValueError(label)
     return result
 
+def exact_project_blob(raw, worktree, digest):
+    # Git hashes stored blob bytes, not a platform-normalized checkout file.
+    if P.git_blob(raw) != digest:
+        raise ValueError("source project object hash")
+    if raw.replace(b"\r\n", b"\n") != worktree.replace(b"\r\n", b"\n"):
+        raise ValueError("source project checkout content")
+    return raw
+
 def checkout(root, env):
     source = root / "source"
     source.mkdir()
@@ -66,6 +74,7 @@ def checkout(root, env):
     for cmd in (
         ["init", "--quiet"],
         ["config", "core.autocrlf", "false"],
+        ["config", "core.eol", "lf"],
         ["config", "core.longpaths", "true"],
         ["remote", "add", "origin", "https://github.com/QuantConnect/Lean.git"],
         ["config", "remote.origin.promisor", "true"],
@@ -84,12 +93,18 @@ def checkout(root, env):
         raise ValueError("source bound")
     for name, digest in P.PROJECTS.items():
         target = source / name
-        data = target.read_bytes()
-        if P.git_blob(data) != digest:
-            raise ValueError("source project blob")
+        # Read the commit object in binary mode: text=True would itself normalize CRLF.
+        blob = subprocess.run(["git", "cat-file", "blob", P.PIN + ":" + name],
+                              cwd=source, env=env, capture_output=True, timeout=30)
+        if blob.returncode or len(blob.stdout) > 128 * 1024:
+            raise ValueError("source project object read")
+        worktree = target.read_bytes()
+        data = exact_project_blob(blob.stdout, worktree, digest)
+        print("VAL001_LEAN_PROJECT_BLOB " + json.dumps({"project": name, "sha": digest,
+              "checkoutBytesEqual": worktree == data}))
         if name.startswith("Compression/"):
             data = P.patch_project(data)
-            target.write_bytes(data)
+        target.write_bytes(data)
         for item in ET.fromstring(data).iter("PackageReference"):
             if item.get("Include", "").lower() == "dotnetzip":
                 raise ValueError("unsafe original dependency")
@@ -150,6 +165,20 @@ def run(expected):
         print(marker[0])
         print("VAL001_LEAN_EXECUTION PASS seconds=" + str(round(time.perf_counter() - start, 3)))
 
+def source_self_test():
+    raw = b"<Project>\n</Project>\n"
+    sha = P.git_blob(raw)
+    assert exact_project_blob(raw, raw, sha) == raw
+    assert exact_project_blob(raw, raw.replace(b"\n", b"\r\n"), sha) == raw
+    for blob, checked_out, digest in ((raw+b"x", raw, sha), (raw, raw.replace(b"Project", b"Other"), sha)):
+        try:
+            exact_project_blob(blob, checked_out, digest)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("unexpected source modification accepted")
+    print("VAL001_LEAN_SOURCE self-test 4/4 PASS")
+
 def self_test(manifest):
     expected = reviewed_records(manifest)
     verify_closure(list(reversed(expected)), expected)
@@ -180,6 +209,7 @@ if __name__ == "__main__":
     parser.add_argument("--run", action="store_true")
     args = parser.parse_args()
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    source_self_test()
     self_test(manifest)
     if args.run:
         run(reviewed_records(manifest))
