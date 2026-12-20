@@ -2,16 +2,16 @@
   "schema_version": "1.1.0",
   "plan_version": "1.1",
   "phase_id": "V6-VAL",
-  "task_id": "V6-VAL-001",
+  "task_id": "V6-VAL-002",
   "branch": "v6-foundation",
   "base_sha": "9fe31b4af2c9c0c902b7edc035cf1832442ca05b",
   "main_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
-  "head_sha": "b27d79b2346d5bd06d76bb9c51567c62805c8c18",
-  "ci_run_id": 50670410435,
+  "head_sha": "104a6a4ce5c0102d270b686ce07cdc2d7c6771eb",
+  "ci_run_id": 50671714496,
   "status": "CI_PENDING",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "20.12.2026 — VAL-001 scoped technical DONE. Exact implementation b27d79b2346d5bd06d76bb9c51567c62805c8c18 / CI 50670410435 / job 156352947034 SUCCESS required governance/test/build, Node 525 (519 PASS, 6 SKIP, 0 FAIL). Existing replay 6/6 focused tests incl. all 11 cut points, single-bar partitions, actual disposable checkpoint and fresh child process resume, decision/fill/cash/lot/order/equity/PnL/risk/feature/RNG parity and duplicate/gap/incomplete/corrupt/expired veto. Actual isolated VectorBT 1.2.2 CI 50664609452/job 156334814953: 67/67 hash verified wheels, six fills and 12 cash/equity points PASS, cold import/JIT 15.984s. Actual isolated patched LEAN Common: exact source pin aac96bde548e0a0701dea1303ba5de56ec43834b temporary ProDotNetZip 1.20.0 only; original DotNetZip vulnerable source not executed. All 4 Git blobs exact, restore exit 0 no NU diagnostics, signed exact reviewed 17/17 package content/archive/license records 18736121 bytes, build 39.173s, execution 0.9s; six fills, twelve cash/equity points PASS; max cash/equity error 0 USD, final cash/equity 999.08619880 USD, total fees 0.1046012 USD. Same synthetic signed external orders, actual LEAN portfolio/slippage/fee and VectorBT order-accounting components; no full Launcher, independent signal generation, strategy profitability, live/full-historical, production, host or redistribution clearance. Owner approved scoped technical acceptance and active XPH-0017 retarget to VAL-002 IN_PROGRESS HIGH blocking BLOCKS PENDING_VERIFICATION; original acceptance and retest incl warmup/PIT/OOS preserved; no defer/waiver. V6-ADR-0032/V6-CHG-0020. XPH-0015/0016/0029 and REL gates unchanged. CPU-only hosted fixture, GPU NO; actual target host UNKNOWN and no runtime/measurement/other bot schedule change. No private data/market provider/order/cost/Main/V5 changes. VAL 1/6 scoped, 50/146 (34.25%), 8/24 (33.33%); acceptance-record CI pending, VAL-002 PLANNED until verified.",
+  "note": "20.12.2026 — VAL-001 acceptance-record CI 50671714496/job 156357037929 SUCCESS at 104a6a4ce5c0102d270b686ce07cdc2d7c6771eb (required governance/test/build). Start VAL-002 only: dependency-free synthetic PIT snapshot, anchored/rolling walk-forward, conservative delayed-label purge, CPCV combination/purge/embargo diagnostic, in-process locked OOS gate, feature-only warmup, fold partition/checkpoint deterministic resume and continuous chronological merged metric ledger. 12 new targeted Node tests authored; local execution unavailable after environment disconnect, NOT VERIFIED, normal existing CI pending. No durable/global OOS authorization, CPCV paths/PBO performance, actual strategy/historical/live/host acceptance or production integration. R53 source metadata read-only, not installed/executed; dependency/security/compatibility UNKNOWN. XPH-0017 IN_PROGRESS HIGH blocking and XPH-0008 outstanding unchanged. No data provider, dependency, runtime, cost, main/V5 changes. Paper Only. 50/146 (34.25%), 8/24 (33.33%), VAL 1/6. Notion sync required.",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",
@@ -30,7 +30,7 @@
     "execution": "CI_ONLY",
     "runtime_change": false,
     "measurement": "UNKNOWN",
-    "reason": "Scoped synthetic replay and real isolated comparator success. Target host resources UNKNOWN, no activation.",
+    "reason": "Synthetic CPU-only research fixture, local test execution unavailable; existing hosted CI pending. Target host UNKNOWN.",
     "shared_schedule": "NO_RUNTIME_CHANGE"
   }
 }

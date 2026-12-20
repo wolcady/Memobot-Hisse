@@ -1122,9 +1122,15 @@
       "id": "V6-VAL-002",
       "phase_id": "V6-VAL",
       "title": "PIT ve OOS bölme",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 26,
-      "evidence": [],
+      "evidence": [
+        "docs/v6/VAL-002-PIT-OOS.md",
+        "server/backtest/v6-val002-pit.ts",
+        "server/backtest/v6-val002-pit.test.ts",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50671714496",
+        "20.12.2026 — VAL-001 acceptance-record CI 50671714496/job 156357037929 SUCCESS at 104a6a4ce5c0102d270b686ce07cdc2d7c6771eb (required governance/test/build). Start VAL-002 only: dependency-free synthetic PIT snapshot, anchored/rolling walk-forward, conservative delayed-label purge, CPCV combination/purge/embargo diagnostic, in-process locked OOS gate, feature-only warmup, fold partition/checkpoint deterministic resume and continuous chronological merged metric ledger. 12 new targeted Node tests authored; local execution unavailable after environment disconnect, NOT VERIFIED, normal existing CI pending. No durable/global OOS authorization, CPCV paths/PBO performance, actual strategy/historical/live/host acceptance or production integration. R53 source metadata read-only, not installed/executed; dependency/security/compatibility UNKNOWN. XPH-0017 IN_PROGRESS HIGH blocking and XPH-0008 outstanding unchanged. No data provider, dependency, runtime, cost, main/V5 changes. Paper Only. 50/146 (34.25%), 8/24 (33.33%), VAL 1/6. Notion sync required."
+      ],
       "acceptance": "Partition/fold state, warmup/PIT/OOS ve birleşik metrik kontrolü. Ayrıntı: docs/v6/CLOUD_BACKTEST_PROTOCOL.md; gerçek test kanıtı görevde eklenir.",
       "commit_sha": null,
       "ci_run_id": null,
