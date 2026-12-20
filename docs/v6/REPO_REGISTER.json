@@ -121,7 +121,9 @@
       "license": "Apache-2.0 with Commons Clause",
       "evidence": [
         "docs/v6/VAL-001-REPLAY-BENCHMARK.md",
-        "Source pin version 1.2.2 / owner approved isolated benchmark only; binary download unavailable, actual dependency/license/security and run UNKNOWN."
+        "Source pin version 1.2.2 / owner approved isolated benchmark only; binary download unavailable, actual dependency/license/security and run UNKNOWN.",
+        "https://pypi.org/project/vectorbt/1.2.2/",
+        "Direct wheel SHA256 baa55ade15769e3cac783f9a53924394c34efd2023b6ee9201efd4b0c8f3f794; published provenance metadata links exact source pin. Actual byte/security/lock review pending."
       ]
     },
     {
@@ -133,7 +135,8 @@
       "license": "Apache-2.0",
       "evidence": [
         "docs/v6/VAL-001-REPLAY-BENCHMARK.md",
-        "Source pin net10.0 / owner approved isolated benchmark only; no SDK, actual dependency/security and run UNKNOWN."
+        "Source pin net10.0 / owner approved isolated benchmark only; no SDK, actual dependency/security and run UNKNOWN.",
+        "SDK inventory in existing hosted diagnostic pending; no build, release artifact or transitive security clearance."
       ]
     },
     {
