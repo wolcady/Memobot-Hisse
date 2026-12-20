@@ -1117,6 +1117,45 @@
           "ci_run_id": 50632377331
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0029",
+      "title": "CLD-005 teknik kabulü ve XPH-0016 aktif CLD-007 doğrulaması",
+      "status": "DONE",
+      "phase_id": "V6-CLD",
+      "owner": "V6-CLD",
+      "source_task_id": "V6-CLD-005",
+      "category": "RISK",
+      "approval_ref": "20.12.2026 — owner: 'Devam' in direct response to the proposed CLD-005 scoped technical acceptance and active XPH-0016 retarget to CLD-007 preserving HIGH blocking. Interpreted as authorization to proceed with that stated proposal only; no waiver or operational authorization.",
+      "evidence": [
+        "docs/v6/CLD-005-QUEUE-RESOURCE.md",
+        "V6-ADR-0029",
+        "V6-CHG-0017",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50639483400"
+      ],
+      "rationale": "Offline queue and bounded fixture probe do not demonstrate actual hosted capacity or lease. CLD-007 already requires quota, time and shared reservation validation; original acceptance remains mandatory.",
+      "alternatives": [
+        "Keep CLD-005 open",
+        "Active retarget to CLD-007 with blocker preserved (selected)",
+        "Waive actual capacity or lease validation (rejected)"
+      ],
+      "consequences": "Scoped technical acceptance after owner continuation; XPH-0016 active target moved from CLD-005 to CLD-007 with HIGH blocking, BLOCKS and PENDING_VERIFICATION intact; no waiver, phase closure or operational permission.",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Scoped technical acceptance after owner continuation; XPH-0016 active target moved from CLD-005 to CLD-007 with HIGH blocking, BLOCKS and PENDING_VERIFICATION intact; no waiver, phase closure or operational permission.",
+          "evidence": [
+            "docs/v6/CLD-005-QUEUE-RESOURCE.md",
+            "V6-ADR-0029",
+            "V6-CHG-0017",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50639483400"
+          ],
+          "approval_ref": "20.12.2026 — owner: 'Devam' in direct response to the proposed CLD-005 scoped technical acceptance and active XPH-0016 retarget to CLD-007 preserving HIGH blocking. Interpreted as authorization to proceed with that stated proposal only; no waiver or operational authorization.",
+          "commit_sha": "2b6a7f50bc18a639d14635b289c723ebc6968acb",
+          "ci_run_id": 50639483400
+        }
+      ]
     }
   ]
 }

@@ -63,6 +63,6 @@ Her fazda Master Plan repo adaylarının tamamını ve faydalı yeni alternatifl
 - Kabul edilmiş işi başka modelle tekrar yapma. Tek görev/tek gerekli CI; karar, kayıt, test kanıtı ve Notion doğruluğu korunur. Ücretli API/kredi satın alma/yenileme yok. Haftalık kullanım ölçümü kullanıcı bildirimi; tüketim garantisi yok. Faz sonu kullanıcıdan kalan yüzdesini bir kez iste ve fiili görev başarısı/tüketim gözlemine göre öneriyi güncelle.
 
 ## Güncel çalışma konumu — 20.12.2026 (sicil referansı)
-- Son kabul edilen görev: **V6-CLD-004** (teknik kapsam); CLD 4/7, genel **46/146 (%31,51), 7/24 (%29,17)**. Kapanış SHA f9678aa / CI 50637999566/job 156251496927 SUCCESS.
-- Aktif **V6-CLD-005 — Kuyruk ve kaynak sınırı**, CI_PENDING; CLD-006 PLANNED. Synthetic-only queue, resource/time and cross-bot lease preflight; XPH-0016 HIGH OPEN, actual hosted runner/lease UNKNOWN; XPH-0029 OPEN, XPH-0015 HIGH CLD-006, XPH-0020 HIGH REL-001 unchanged. No real research dispatch or activation.
+- Son kabul edilen görev: **V6-CLD-005** (teknik kapsam); CLD 5/7, genel **47/146 (%32,19), 7/24 (%29,17)**. Uygulama SHA 2b6a7f5 / CI 50639483400/job 156256192456 SUCCESS; kapanış kaydı CI_PENDING.
+- Sıradaki **V6-CLD-006 — Artifact ve güvenli dağıtım**, PLANNED; kapanış CI geçmeden başlatma. XPH-0016 IN_PROGRESS HIGH blocking CLD-007/PENDING_VERIFICATION, V6-ADR-0029/V6-CHG-0017; actual hosted runner/lease UNKNOWN. XPH-0015 HIGH CLD-006, XPH-0021 OPEN, XPH-0029 OPEN CLD-007, XPH-0020 HIGH REL-001 unchanged. No real research dispatch or activation.
 - Güncel başlangıç docs/v6/PHASE-06-START.md ve CLD-005-QUEUE-RESOURCE.md; CHECKPOINT/TASK/PHASE sicilleri ve gerçek HEAD/CI otorite. ADR-0025/0024, Notion sync, Main/V5, Paper Only, 0 TL ve tek görev/tek CI korunur.
