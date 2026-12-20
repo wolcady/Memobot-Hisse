@@ -1178,7 +1178,7 @@
         "Active retarget to CLD-007 and REL-001 with blockers preserved (selected)",
         "Waive actual evidence (rejected)"
       ],
-      "consequences": "Owner-approved scoped technical acceptance; XPH-0015 active target CLD-007, XPH-0021 active target REL-001; HIGH blocking and PENDING_VERIFICATION, original relationships and acceptance retained; no waiver, operational or publication permission.",
+      "consequences": "Owner-approved scoped technical acceptance; XPH-0015 active target CLD-007, XPH-0021 active target REL-001; HIGH blocking and PENDING_VERIFICATION, original relationships and acceptance retained; no waiver, operational or publication permission. XPH-0015 VALIDATING, actual verification pending.",
       "supersedes": null,
       "history": [
         {

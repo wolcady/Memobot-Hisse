@@ -1749,7 +1749,7 @@
         "V6-REL-001"
       ],
       "before": "XPH-0015 IN_PROGRESS, XPH-0021 OPEN; HIGH blocking at CLD-006.",
-      "after": "XPH-0015 IN_PROGRESS HIGH blocking CLD-007; XPH-0021 IN_PROGRESS HIGH blocking REL-001; original acceptance/retest and PENDING_VERIFICATION preserved.",
+      "after": "XPH-0015 VALIDATING HIGH blocking CLD-007; XPH-0021 IN_PROGRESS HIGH blocking REL-001; original acceptance/retest and PENDING_VERIFICATION preserved.",
       "impact": "No plan ID, risk severity, publication or runtime approval, cost, source rights or Main/V5 change.",
       "acceptance": "Explicit owner approval, exact implementation CI; closure-record CI before CLD-007; actual CLD-007/REL-001 evidence mandatory.",
       "decision_id": "V6-ADR-0030",

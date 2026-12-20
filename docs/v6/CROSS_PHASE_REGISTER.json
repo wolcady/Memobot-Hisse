@@ -706,7 +706,7 @@
     {
       "id": "V6-XPH-0015",
       "title": "Kesintide checkpoint ve tam parça bütünlüğü",
-      "status": "IN_PROGRESS",
+      "status": "VALIDATING",
       "source_task_id": "V6-GOV-005",
       "target_task_id": "V6-CLD-007",
       "relation": "BLOCKS",
@@ -727,7 +727,9 @@
         "V6-ADR-0030",
         "V6-CHG-0018",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/50649626135",
-        "Synthetic fixture evidence only; actual verification mandatory."
+        "Synthetic fixture evidence only; actual verification mandatory.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50654650558",
+        "Lifecycle correction only: VALIDATING, PENDING_VERIFICATION."
       ],
       "finding_type": "CHECKPOINT_RESUME",
       "target_phase_id": "V6-CLD",
@@ -768,8 +770,8 @@
           "deferred_to_task_id": null
         },
         {
-          "status": "IN_PROGRESS",
-          "reason": "Owner-approved active retarget from CLD-006 to V6-CLD-007; HIGH blocking and pending verification intact, no waiver.",
+          "status": "VALIDATING",
+          "reason": "Owner-approved active retarget from CLD-006 to V6-CLD-007; HIGH blocking and pending verification intact, no waiver. Actual verification pending; lifecycle corrected after closure-record CI 50654650558 rejected repeated IN_PROGRESS.",
           "evidence": [
             "docs/v6/CLD-006-ARTIFACT-SHADOW.md",
             "V6-ADR-0030",
