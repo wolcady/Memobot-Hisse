@@ -24,6 +24,7 @@ PROJECTS = {
 OLD = '<PackageReference Include="DotNetZip" Version="1.16.0" />'
 NEW = '<PackageReference Include="ProDotNetZip" Version="[1.20.0]" />'
 MAX_PACKAGE_BYTES = 512 * 1024**2
+NUGET_SOURCE = "https://api.nuget.org/v3/index.json"
 
 def git_blob(data):
     return hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
@@ -41,10 +42,22 @@ def path_text(n, tag):
 def package_record(archive, expected_id, version, expected_hash):
     if archive.stat().st_size > MAX_PACKAGE_BYTES:
         raise ValueError("package exceeds byte budget")
-    raw_hash = hashlib.sha512(archive.read_bytes()).digest()
-    if base64.b64encode(raw_hash).decode() != expected_hash:
-        raise ValueError("lock/package SHA512 mismatch")
+    # NuGet lock contentHash excludes signature metadata; .nupkg.sha512 is the raw archive hash.
+    raw_hash = base64.b64encode(hashlib.sha512(archive.read_bytes()).digest()).decode()
+    metadata = json.loads((archive.parent / ".nupkg.metadata").read_text(encoding="utf-8-sig"))
+    if metadata.get("version") != 2 or metadata.get("source") != NUGET_SOURCE:
+        raise ValueError("unexpected NuGet package metadata source")
+    if metadata.get("contentHash") != expected_hash:
+        raise ValueError("lock/content SHA512 mismatch")
+    if archive.with_suffix(".nupkg.sha512").read_text(encoding="utf-8-sig").strip() != raw_hash:
+        raise ValueError("raw archive SHA512 mismatch")
+    # Restore runs with signatureValidationMode=require in a fresh cache.
+    # The signature entry itself is not a cryptographic verification.
+    if len(base64.b64decode(expected_hash, validate=True)) != 64:
+        raise ValueError("invalid lock SHA512")
     with zipfile.ZipFile(archive) as z:
+        if z.namelist().count(".signature.p7s") != 1:
+            raise ValueError("missing package signature entry")
         matches = [i for i in z.infolist() if i.filename.lower().endswith(".nuspec") and "/" not in i.filename]
         if len(matches) != 1 or matches[0].file_size > 1024**2:
             raise ValueError("unexpected nuspec")
@@ -60,7 +73,7 @@ def package_record(archive, expected_id, version, expected_hash):
             if item.file_size > 1024**2:
                 raise ValueError("license file too large")
             license_digest = hashlib.sha256(z.read(item)).hexdigest()
-        return {"id": expected_id, "version": version, "sha512": expected_hash,
+        return {"id": expected_id, "version": version, "contentSha512": expected_hash, "archiveSha512": raw_hash,
                 "size": archive.stat().st_size, "licenseType": license_type,
                 "license": license_value, "licenseFileSha256": license_digest}
 
@@ -83,6 +96,7 @@ def closure(root, packages):
         raise ValueError("forbidden or missing replacement package")
     archives = list(packages.rglob("*.nupkg"))
     size = sum(p.stat().st_size for p in archives)
+    print("VAL001_LEAN_CLOSURE " + json.dumps({"lockIdentities": len(all_packages), "archives": len(archives), "bytes": size}))
     if size > MAX_PACKAGE_BYTES or len(archives) != len(all_packages):
         raise ValueError("archive count/size mismatch")
     records = []
@@ -129,7 +143,7 @@ def discover():
                 if entry.get("Include", "").lower() == "dotnetzip":
                     raise ValueError("unsafe original dependency")
         config = root / "NuGet.Config"
-        config.write_text('<configuration><packageSources><clear/><add key="nuget.org" value="https://api.nuget.org/v3/index.json" /></packageSources><auditSources><clear/><add key="nuget.org" value="https://api.nuget.org/v3/index.json" /></auditSources></configuration>', encoding="utf-8")
+        config.write_text('<configuration><config><add key="signatureValidationMode" value="require" /></config><packageSources><clear/><add key="nuget.org" value="https://api.nuget.org/v3/index.json" /></packageSources><auditSources><clear/><add key="nuget.org" value="https://api.nuget.org/v3/index.json" /></auditSources></configuration>', encoding="utf-8")
         version = subprocess.run(["dotnet", "--version"], cwd=root, env=env, capture_output=True, text=True, timeout=30)
         if version.returncode or version.stdout.strip() != SDK:
             raise ValueError("exact SDK unavailable")
@@ -170,16 +184,43 @@ def self_test():
         p = Path(tmp) / "a.nupkg"
         with zipfile.ZipFile(p, "w") as z:
             z.writestr("a.nuspec", '<package><metadata><id>A</id><version>1.0.0</version><license type="expression">MIT</license></metadata></package>')
-        digest = base64.b64encode(hashlib.sha512(p.read_bytes()).digest()).decode()
-        assert package_record(p, "A", "1.0.0", digest)["license"] == "MIT"
-        for name, version, h in [("B", "1.0.0", digest), ("A", "2.0.0", digest), ("A", "1.0.0", "bad")]:
+            z.writestr(".signature.p7s", b"synthetic placeholder; NOT cryptographic evidence")
+        raw = base64.b64encode(hashlib.sha512(p.read_bytes()).digest()).decode()
+        content = base64.b64encode(hashlib.sha512(b"distinct synthetic unsigned content").digest()).decode()
+        def write_metadata(source=NUGET_SOURCE, content_hash=content):
+            (p.parent / ".nupkg.metadata").write_text(json.dumps({"version": 2, "source": source, "contentHash": content_hash}), encoding="utf-8")
+        write_metadata()
+        p.with_suffix(".nupkg.sha512").write_text(raw, encoding="utf-8")
+        record = package_record(p, "A", "1.0.0", content)
+        assert record["license"] == "MIT" and record["archiveSha512"] == raw and record["contentSha512"] == content and raw != content
+        for name, version, h in [("B", "1.0.0", content), ("A", "2.0.0", content), ("A", "1.0.0", raw)]:
             try:
                 package_record(p, name, version, h)
             except ValueError:
                 pass
             else:
                 raise AssertionError("identity/hash accepted")
-    print("VAL001_LEAN preflight self-test 8/8 PASS")
+        for source, metadata_hash, archive_hash in [("https://invalid.example", content, raw),
+                (NUGET_SOURCE, raw, raw), (NUGET_SOURCE, content, content)]:
+            write_metadata(source, metadata_hash)
+            p.with_suffix(".nupkg.sha512").write_text(archive_hash, encoding="utf-8")
+            try:
+                package_record(p, "A", "1.0.0", content)
+            except ValueError:
+                pass
+            else:
+                raise AssertionError("metadata/source/raw archive mismatch accepted")
+        write_metadata()
+        with zipfile.ZipFile(p, "w") as z:
+            z.writestr("a.nuspec", '<package><metadata><id>A</id><version>1.0.0</version></metadata></package>')
+        p.with_suffix(".nupkg.sha512").write_text(base64.b64encode(hashlib.sha512(p.read_bytes()).digest()).decode(), encoding="utf-8")
+        try:
+            package_record(p, "A", "1.0.0", content)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("unsigned package accepted")
+    print("VAL001_LEAN preflight self-test 12/12 PASS")
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
@@ -190,4 +231,13 @@ if __name__ == "__main__":
         try:
             discover()
         except (OSError, ValueError, KeyError, subprocess.SubprocessError, zipfile.BadZipFile) as exc:
-            print("VAL001_LEAN BLOCKED_DISCOVERY " + type(exc).__name__)
+            # Emit only fixed, code-owned failure labels; never external exception text or paths.
+            safe_reasons = {"unexpected compression source", "package exceeds byte budget",
+                "unexpected NuGet package metadata source", "lock/content SHA512 mismatch",
+                "raw archive SHA512 mismatch", "invalid lock SHA512", "missing package signature entry",
+                "unexpected nuspec", "package identity mismatch", "license file too large",
+                "conflicting lock hashes", "unexpected closure size", "forbidden or missing replacement package",
+                "archive count/size mismatch", "insufficient free disk", "unexpected source redirect",
+                "source blob mismatch", "unsafe original dependency", "exact SDK unavailable"}
+            reason = str(exc) if type(exc) is ValueError and str(exc) in safe_reasons else type(exc).__name__
+            print("VAL001_LEAN BLOCKED_DISCOVERY " + reason)
