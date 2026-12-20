@@ -708,7 +708,7 @@
       "title": "Kesintide checkpoint ve tam parça bütünlüğü",
       "status": "IN_PROGRESS",
       "source_task_id": "V6-GOV-005",
-      "target_task_id": "V6-CLD-006",
+      "target_task_id": "V6-CLD-007",
       "relation": "BLOCKS",
       "severity": "HIGH",
       "blocking": true,
@@ -722,13 +722,18 @@
         "V6-ADR-0028",
         "V6-CHG-0016",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/50632377331",
-        "Scoped offline fixture tests pass; actual persistent storage and recovery not verified."
+        "Scoped offline fixture tests pass; actual persistent storage and recovery not verified.",
+        "docs/v6/CLD-006-ARTIFACT-SHADOW.md",
+        "V6-ADR-0030",
+        "V6-CHG-0018",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50649626135",
+        "Synthetic fixture evidence only; actual verification mandatory."
       ],
       "finding_type": "CHECKPOINT_RESUME",
       "target_phase_id": "V6-CLD",
       "verification": "PENDING_VERIFICATION",
       "temporary_mitigation": "Plan kaydı; çalışma kodu/aktivasyon yok. Mevcut limitler ve güvenlik korunur.",
-      "retest_plan": "Kesinti, expired/corrupt checkpoint, retry, CLD-006 artifact. CLD-006: repeat original integrity and interruption tests on authorized persistent artifact/checkpoint route, retention/expiry and verified restored bytes; VAL-001/002 scientific parity and PIT gates unchanged.",
+      "retest_plan": "Kesinti, expired/corrupt checkpoint, retry, CLD-006 artifact. CLD-006: repeat original integrity and interruption tests on authorized persistent artifact/checkpoint route, retention/expiry and verified restored bytes; VAL-001/002 scientific parity and PIT gates unchanged. CLD-007: verify actual authorized persistent storage/retention and lease, expiry, recovery/retry, original integrity tests and restored bytes; VAL-001/002 parity mandatory.",
       "due_phase_id": "V6-CLD",
       "related_id": null,
       "history": [
@@ -760,6 +765,22 @@
           "acceptance_evidence": [],
           "retest_evidence": [],
           "approval_ref": "20.12.2026 — owner: 'Devam' in direct response to the proposed CLD-004 scoped technical acceptance and active XPH-0015 retarget to CLD-006 preserving HIGH blocking. Interpreted as authorization to proceed with that stated proposal only; no waiver or operational authorization.",
+          "deferred_to_task_id": null
+        },
+        {
+          "status": "IN_PROGRESS",
+          "reason": "Owner-approved active retarget from CLD-006 to V6-CLD-007; HIGH blocking and pending verification intact, no waiver.",
+          "evidence": [
+            "docs/v6/CLD-006-ARTIFACT-SHADOW.md",
+            "V6-ADR-0030",
+            "V6-CHG-0018",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50649626135"
+          ],
+          "commit_sha": "6c1c3019a849676b35130d4b422458e3d5516ce1",
+          "ci_run_id": 50649626135,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": "20.12.2026 — owner: 'Onayliyorum devam' in direct response to CLD-006 scoped technical acceptance and preserving HIGH blocking while actively retargeting XPH-0015 to CLD-007 and XPH-0021 to REL-001. No waiver or operational/publication authorization.",
           "deferred_to_task_id": null
         }
       ]
@@ -1012,13 +1033,13 @@
     {
       "id": "V6-XPH-0021",
       "title": "Bulut artifact ve model adayı yayın sınırı",
-      "status": "OPEN",
+      "status": "IN_PROGRESS",
       "source_task_id": "V6-SEC-002",
-      "target_task_id": "V6-CLD-006",
+      "target_task_id": "V6-REL-001",
       "relation": "AFFECTS",
       "severity": "HIGH",
       "blocking": true,
-      "owner": "V6-CLD",
+      "owner": "V6-REL",
       "acceptance": "Log/cache/checkpoint/artifact dahil her dışa aktarım sınıflandırma ve izin kapısından geçer; özel veya lisans belirsiz içerik yayınlanmaz; yalnız izinli manifest/sonuç; hash ve doğrulama ile yerel model adayı, otomatik aktivasyon yok.",
       "evidence": [
         "docs/v6/SEC-002-PUBLIC-READINESS.md",
@@ -1026,14 +1047,19 @@
         "V6-ADR-0007",
         "docs/v6/SEC-006-PUBLIC-GATE.md",
         "docs/v6/SEC-006-PUBLIC-POLICY.json",
-        "scripts/v6-public-gate.py"
+        "scripts/v6-public-gate.py",
+        "docs/v6/CLD-006-ARTIFACT-SHADOW.md",
+        "V6-ADR-0030",
+        "V6-CHG-0018",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50649626135",
+        "Synthetic fixture evidence only; actual verification mandatory."
       ],
       "finding_type": "PUBLIC_ARTIFACT_BOUNDARY",
-      "target_phase_id": "V6-CLD",
+      "target_phase_id": "V6-REL",
       "verification": "PENDING_VERIFICATION",
       "temporary_mitigation": "Tasarım ve izin matrisi kaydı; yeni repo/yayın/aktarım yok. Gerçek izin veya sınıflandırma eksikse aktarım bloke.",
-      "retest_plan": "CLD-006: sentetik manifest, private payload, unknown license, secret-like output, unsafe checkpoint ve incomplete/invalid hash negatif testleri. Integrate SEC-006 exact publication approval/manifest/payload binding and canonical block reasons with trusted runtime evidence; synthetic positives only until separate owner approval.",
-      "due_phase_id": "V6-CLD",
+      "retest_plan": "CLD-006: sentetik manifest, private payload, unknown license, secret-like output, unsafe checkpoint ve incomplete/invalid hash negatif testleri. Integrate SEC-006 exact publication approval/manifest/payload binding and canonical block reasons with trusted runtime evidence; synthetic positives only until separate owner approval. REL-001: verify actual trusted classification, exact SEC-006 byte/manifest/surface/approval binding, safe target candidate and no automatic activation; REL-003 separate publication/release approval, original negative tests mandatory.",
+      "due_phase_id": "V6-REL",
       "related_id": null,
       "history": [
         {
@@ -1048,6 +1074,22 @@
           "acceptance_evidence": [],
           "retest_evidence": [],
           "approval_ref": null,
+          "deferred_to_task_id": null
+        },
+        {
+          "status": "IN_PROGRESS",
+          "reason": "Owner-approved active retarget from CLD-006 to V6-REL-001; HIGH blocking and pending verification intact, no waiver.",
+          "evidence": [
+            "docs/v6/CLD-006-ARTIFACT-SHADOW.md",
+            "V6-ADR-0030",
+            "V6-CHG-0018",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50649626135"
+          ],
+          "commit_sha": "6c1c3019a849676b35130d4b422458e3d5516ce1",
+          "ci_run_id": 50649626135,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": "20.12.2026 — owner: 'Onayliyorum devam' in direct response to CLD-006 scoped technical acceptance and preserving HIGH blocking while actively retargeting XPH-0015 to CLD-007 and XPH-0021 to REL-001. No waiver or operational/publication authorization.",
           "deferred_to_task_id": null
         }
       ]

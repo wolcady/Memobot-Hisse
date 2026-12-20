@@ -1156,6 +1156,45 @@
           "ci_run_id": 50639483400
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0030",
+      "title": "CLD-006 teknik kabulü ve XPH-0015/0021 aktif doğrulama",
+      "status": "DONE",
+      "phase_id": "V6-CLD",
+      "owner": "V6-CLD",
+      "source_task_id": "V6-CLD-006",
+      "category": "RISK",
+      "approval_ref": "20.12.2026 — owner: 'Onayliyorum devam' in direct response to CLD-006 scoped technical acceptance and preserving HIGH blocking while actively retargeting XPH-0015 to CLD-007 and XPH-0021 to REL-001. No waiver or operational/publication authorization.",
+      "evidence": [
+        "docs/v6/CLD-006-ARTIFACT-SHADOW.md",
+        "V6-ADR-0030",
+        "V6-CHG-0018",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50649626135"
+      ],
+      "rationale": "Offline fixture artifact and shadow verification do not establish actual persistent storage or trusted egress/release enforcement. Existing CLD-007 and REL-001 are mandatory verification targets.",
+      "alternatives": [
+        "Keep CLD-006 open",
+        "Active retarget to CLD-007 and REL-001 with blockers preserved (selected)",
+        "Waive actual evidence (rejected)"
+      ],
+      "consequences": "Owner-approved scoped technical acceptance; XPH-0015 active target CLD-007, XPH-0021 active target REL-001; HIGH blocking and PENDING_VERIFICATION, original relationships and acceptance retained; no waiver, operational or publication permission.",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Owner-approved scoped technical acceptance; XPH-0015 active target CLD-007, XPH-0021 active target REL-001; HIGH blocking and PENDING_VERIFICATION, original relationships and acceptance retained; no waiver, operational or publication permission.",
+          "evidence": [
+            "docs/v6/CLD-006-ARTIFACT-SHADOW.md",
+            "V6-ADR-0030",
+            "V6-CHG-0018",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50649626135"
+          ],
+          "approval_ref": "20.12.2026 — owner: 'Onayliyorum devam' in direct response to CLD-006 scoped technical acceptance and preserving HIGH blocking while actively retargeting XPH-0015 to CLD-007 and XPH-0021 to REL-001. No waiver or operational/publication authorization.",
+          "commit_sha": "6c1c3019a849676b35130d4b422458e3d5516ce1",
+          "ci_run_id": 50649626135
+        }
+      ]
     }
   ]
 }

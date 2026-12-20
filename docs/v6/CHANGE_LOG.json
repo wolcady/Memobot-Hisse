@@ -1726,6 +1726,61 @@
           "ci_run_id": 50639483400
         }
       ]
+    },
+    {
+      "id": "V6-CHG-0018",
+      "title": "XPH-0015 ve XPH-0021 aktif doğrulama hedefleri",
+      "status": "IMPLEMENTED",
+      "phase_id": "V6-CLD",
+      "owner": "V6-CLD",
+      "source_task_id": "V6-CLD-006",
+      "category": "RISK",
+      "approval_ref": "20.12.2026 — owner: 'Onayliyorum devam' in direct response to CLD-006 scoped technical acceptance and preserving HIGH blocking while actively retargeting XPH-0015 to CLD-007 and XPH-0021 to REL-001. No waiver or operational/publication authorization.",
+      "evidence": [
+        "docs/v6/CLD-006-ARTIFACT-SHADOW.md",
+        "V6-ADR-0030",
+        "V6-CHG-0018",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50649626135"
+      ],
+      "rationale": "Preserve actual persistent artifact/recovery and trusted publication/model gate as active blocking requirements.",
+      "affected_task_ids": [
+        "V6-CLD-006",
+        "V6-CLD-007",
+        "V6-REL-001"
+      ],
+      "before": "XPH-0015 IN_PROGRESS, XPH-0021 OPEN; HIGH blocking at CLD-006.",
+      "after": "XPH-0015 IN_PROGRESS HIGH blocking CLD-007; XPH-0021 IN_PROGRESS HIGH blocking REL-001; original acceptance/retest and PENDING_VERIFICATION preserved.",
+      "impact": "No plan ID, risk severity, publication or runtime approval, cost, source rights or Main/V5 change.",
+      "acceptance": "Explicit owner approval, exact implementation CI; closure-record CI before CLD-007; actual CLD-007/REL-001 evidence mandatory.",
+      "decision_id": "V6-ADR-0030",
+      "history": [
+        {
+          "status": "APPROVED",
+          "reason": "Owner explicitly approved both active retargets and scoped technical acceptance.",
+          "evidence": [
+            "docs/v6/CLD-006-ARTIFACT-SHADOW.md",
+            "V6-ADR-0030",
+            "V6-CHG-0018",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50649626135"
+          ],
+          "approval_ref": "20.12.2026 — owner: 'Onayliyorum devam' in direct response to CLD-006 scoped technical acceptance and preserving HIGH blocking while actively retargeting XPH-0015 to CLD-007 and XPH-0021 to REL-001. No waiver or operational/publication authorization.",
+          "commit_sha": "6c1c3019a849676b35130d4b422458e3d5516ce1",
+          "ci_run_id": 50649626135
+        },
+        {
+          "status": "IMPLEMENTED",
+          "reason": "Active targets updated; closure-record CI pending.",
+          "evidence": [
+            "docs/v6/CLD-006-ARTIFACT-SHADOW.md",
+            "V6-ADR-0030",
+            "V6-CHG-0018",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50649626135"
+          ],
+          "approval_ref": "20.12.2026 — owner: 'Onayliyorum devam' in direct response to CLD-006 scoped technical acceptance and preserving HIGH blocking while actively retargeting XPH-0015 to CLD-007 and XPH-0021 to REL-001. No waiver or operational/publication authorization.",
+          "commit_sha": "6c1c3019a849676b35130d4b422458e3d5516ce1",
+          "ci_run_id": 50649626135
+        }
+      ]
     }
   ]
 }

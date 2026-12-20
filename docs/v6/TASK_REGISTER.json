@@ -1014,18 +1014,24 @@
       "id": "V6-CLD-006",
       "phase_id": "V6-CLD",
       "title": "Artifact ve güvenli dağıtım",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 25,
       "evidence": [
         "XPH-0015 active HIGH blocking incoming from CLD-004; original acceptance/retest and actual authorized persistent artifact/checkpoint recovery required; docs/v6/CLD-004-DATASET-MANIFEST.md",
         "docs/v6/CLD-006-ARTIFACT-SHADOW.md",
         "scripts/v6-cld006-artifact.py",
         "scripts/test-v6-cld006.py",
-        "20.12.2026 — CLD-005 closure exact HEAD 515f1ae69b087f9f2fa547ab2f9b7e2213dfc8b8 / CI 50640314686 / job 156258806928 SUCCESS, governance/test/build PASS, Main unchanged, queued/in-progress 0. CLD-006 bounded offline synthetic-only canonical artifact/release envelope, exact dataset/manifest/payload SHA256 and trusted code binding, actual partition/checkpoint bytes verified against CLD-004, strict numeric fixture JSON, no pickle/model execution. Single-writer content-addressed local disposable vault checks digest on stage/pull, atomic write, idempotent partial checkpoint restart and expiry/corruption veto. SEC-006 exact destination/surface/content/source/approval/cost reference composed with actual bundle bytes for LOG/CACHE/CHECKPOINT/ARTIFACT/RELEASE; partial and all model egress denied; actual approvals empty. Synthetic shadow pointer swap binds exact fixture shadow evidence, preserves prior pointer and failed-write safety; no runtime swap. 12/12 focused local Python PASS. XPH-0015 HIGH IN_PROGRESS and XPH-0021 HIGH OPEN, actual authorized persistent storage, retention, real trusted classification/egress enforcement and target PC/shadow model approval UNKNOWN; VAL-001/002 parity, CLD-007 quota/lease, REL release gates retained. XPH-0016/0029 at CLD-007 and XPH-0020 REL-001 unchanged. No upload/download/network, provider call, training, deployment, publication, dependency, cost, runtime, orders, Main/V5 change. CPU-only GPU NO, real host UNKNOWN. 47/146 (32.19%), CLD 5/7, phases 7/24. CLD-006 CI_PENDING, CLD-007 PLANNED. Notion sync required."
+        "20.12.2026 — CLD-005 closure exact HEAD 515f1ae69b087f9f2fa547ab2f9b7e2213dfc8b8 / CI 50640314686 / job 156258806928 SUCCESS, governance/test/build PASS, Main unchanged, queued/in-progress 0. CLD-006 bounded offline synthetic-only canonical artifact/release envelope, exact dataset/manifest/payload SHA256 and trusted code binding, actual partition/checkpoint bytes verified against CLD-004, strict numeric fixture JSON, no pickle/model execution. Single-writer content-addressed local disposable vault checks digest on stage/pull, atomic write, idempotent partial checkpoint restart and expiry/corruption veto. SEC-006 exact destination/surface/content/source/approval/cost reference composed with actual bundle bytes for LOG/CACHE/CHECKPOINT/ARTIFACT/RELEASE; partial and all model egress denied; actual approvals empty. Synthetic shadow pointer swap binds exact fixture shadow evidence, preserves prior pointer and failed-write safety; no runtime swap. 12/12 focused local Python PASS. XPH-0015 HIGH IN_PROGRESS and XPH-0021 HIGH OPEN, actual authorized persistent storage, retention, real trusted classification/egress enforcement and target PC/shadow model approval UNKNOWN; VAL-001/002 parity, CLD-007 quota/lease, REL release gates retained. XPH-0016/0029 at CLD-007 and XPH-0020 REL-001 unchanged. No upload/download/network, provider call, training, deployment, publication, dependency, cost, runtime, orders, Main/V5 change. CPU-only GPU NO, real host UNKNOWN. 47/146 (32.19%), CLD 5/7, phases 7/24. CLD-006 CI_PENDING, CLD-007 PLANNED. Notion sync required.",
+        "docs/v6/CLD-006-ARTIFACT-SHADOW.md",
+        "V6-ADR-0030",
+        "V6-CHG-0018",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50649626135",
+        "20.12.2026 — V6-CLD-006 scoped technical DONE; exact implementation HEAD 6c1c3019a849676b35130d4b422458e3d5516ce1, CI 50649626135, job 156288003822 SUCCESS, governance/test/build PASS; 12/12 focused Python local/CI, Node 519 total, 513 PASS, 6 PostgreSQL SKIP, 0 FAIL incl. DPAPI 3/3. Synthetic-only byte-bound artifact/checkpoint recovery, safe numeric JSON, exact SEC-006 surface/reference approval and inert atomic shadow pointer verified. Owner-approved scoped technical acceptance; XPH-0015 active target CLD-007, XPH-0021 active target REL-001; HIGH blocking and PENDING_VERIFICATION, original relationships and acceptance retained; no waiver, operational or publication permission. Actual authorized persistent storage, retention, recovery and byte integrity with leases mandatory at CLD-007; actual source/training rights, trusted egress enforcement and target model/host approval remain release gates REL-001/003, VAL-001/002 scientific parity retained. Actual approved_publications empty, model/partial egress denied, no upload/download/dispatch/training/activation/runtime/dependency/order/cost or Main/V5 change. XPH-0016/0029 CLD-007, XPH-0020 REL-001 unchanged. CPU-only GPU NO, real host UNKNOWN. V6-ADR-0030/V6-CHG-0018. CLD 6/7, overall 48/146 (32.88%), phases 7/24 (29.17%); closure-record CI pending, CLD-007 PLANNED. Notion sync required.",
+        "20.12.2026 — owner: 'Onayliyorum devam' in direct response to CLD-006 scoped technical acceptance and preserving HIGH blocking while actively retargeting XPH-0015 to CLD-007 and XPH-0021 to REL-001. No waiver or operational/publication authorization."
       ],
       "acceptance": "Kalıcı izinli atomik checksum checkpoint/artifact; tüm parçalar geçerli ise publish. Ayrıntı: docs/v6/CLOUD_BACKTEST_PROTOCOL.md; gerçek test kanıtı görevde eklenir.",
-      "commit_sha": null,
-      "ci_run_id": null,
+      "commit_sha": "6c1c3019a849676b35130d4b422458e3d5516ce1",
+      "ci_run_id": 50649626135,
       "resource_status": "UNKNOWN"
     },
     {
@@ -1035,7 +1041,8 @@
       "status": "PLANNED",
       "plan_page": 25,
       "evidence": [
-        "XPH-0016 active HIGH blocking incoming from CLD-005; original acceptance/retest with real hosted CPU/RAM/disk capacity, throughput, timeout/OOM/disk, lease, quota and soft-stop/upload reserve verification mandatory; docs/v6/CLD-005-QUEUE-RESOURCE.md"
+        "XPH-0016 active HIGH blocking incoming from CLD-005; original acceptance/retest with real hosted CPU/RAM/disk capacity, throughput, timeout/OOM/disk, lease, quota and soft-stop/upload reserve verification mandatory; docs/v6/CLD-005-QUEUE-RESOURCE.md",
+        "XPH-0015 active HIGH blocking incoming: authorized persistent artifact/checkpoint recovery, retention, actual bytes, expiry, missing/duplicate/corrupt partition, atomicity/retry mandatory; docs/v6/CLD-006-ARTIFACT-SHADOW.md"
       ],
       "acceptance": "6 saat hard limit, ücretsiz kota/retention, güvenli erteleme; ücretli/otomatik ağır yerel fallback yok. Ayrıntı: docs/v6/CLOUD_BACKTEST_PROTOCOL.md; gerçek test kanıtı görevde eklenir.",
       "commit_sha": null,
@@ -2372,7 +2379,9 @@
       "title": "Sicil kapanış",
       "status": "PLANNED",
       "plan_page": 42,
-      "evidence": [],
+      "evidence": [
+        "XPH-0021 active HIGH blocking incoming: trusted runtime classification, exact byte/surface/source/approval, actual egress and target model approval before release; docs/v6/CLD-006-ARTIFACT-SHADOW.md"
+      ],
       "acceptance": null,
       "commit_sha": null,
       "ci_run_id": null,
