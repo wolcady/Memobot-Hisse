@@ -140,7 +140,7 @@
       "id": "V6-VAL",
       "number": 7,
       "title": "Ortak backtest ve bilimsel doğrulama",
-      "status": "PLANNED",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "V6-CLD"
       ],

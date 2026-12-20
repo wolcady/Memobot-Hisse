@@ -117,18 +117,24 @@
       "title": "vectorbt",
       "url": "https://github.com/polakowo/vectorbt",
       "status": "CANDIDATE",
-      "pin": null,
-      "license": null,
-      "evidence": []
+      "pin": "16eae937db92ce990db544af5ac9434b1b1f4226",
+      "license": "Apache-2.0 with Commons Clause",
+      "evidence": [
+        "docs/v6/VAL-001-REPLAY-BENCHMARK.md",
+        "Source pin version 1.2.2 / owner approved isolated benchmark only; binary download unavailable, actual dependency/license/security and run UNKNOWN."
+      ]
     },
     {
       "id": "V6-R10",
       "title": "Lean",
       "url": "https://github.com/QuantConnect/Lean",
       "status": "CANDIDATE",
-      "pin": null,
-      "license": null,
-      "evidence": []
+      "pin": "aac96bde548e0a0701dea1303ba5de56ec43834b",
+      "license": "Apache-2.0",
+      "evidence": [
+        "docs/v6/VAL-001-REPLAY-BENCHMARK.md",
+        "Source pin net10.0 / owner approved isolated benchmark only; no SDK, actual dependency/security and run UNKNOWN."
+      ]
     },
     {
       "id": "V6-R11",

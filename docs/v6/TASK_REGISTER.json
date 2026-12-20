@@ -1067,9 +1067,14 @@
       "id": "V6-VAL-001",
       "phase_id": "V6-VAL",
       "title": "Replay benchmark",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 26,
-      "evidence": [],
+      "evidence": [
+        "docs/v6/VAL-001-REPLAY-BENCHMARK.md",
+        "server/backtest/v6-val001-replay.ts",
+        "server/backtest/v6-val001-replay.test.ts",
+        "20.12.2026 — VAL-001 entry: CLD closure daf0e5c6900356c72ecfc076f9dc559052014a1d / CI 50659652051 job 156319352625 SUCCESS required governance/test/build; Main unchanged, no queued/active CI. Owner 'onaylıyorum' approved only isolated VectorBT/LEAN benchmark, zero cost/resource limits. Actual existing replay compared to independent synthetic fixed-point event reference on 3 trades/4 decisions/12 bars, exact decision/fill time/raw price, fee/slippage net return tolerance 1e-10 percentage points; 6/6 focused Node22 local PASS, 11 cut points, single-bar partitions, atomic disposable checkpoint, child exit/new-process resume, cash/lot/order/equity/PnL/risk/feature/RNG parity and duplicate/gap/incomplete/corrupt/expired veto. 100 rounds wall 8.2865ms (fixture, not host/quant throughput). VectorBT and LEAN real comparator tests NOT RUN: VectorBT/Numba absent, scoped binary-only no-deps PyPI download returned no matching distribution, .NET SDK absent. Exact upstream source candidates recorded, package-build/dependency/security/Windows/CPU/RAM metrics UNKNOWN; no runtime, dependency, data, model, orders, publication, cost or Main/V5 changes. XPH-0017 remains OPEN HIGH blocking; XPH-0015/0016/0029 and REL gates unchanged. GPU NO for tiny CPU fixture; actual host UNKNOWN. 49/146, 8/24, VAL 0/6; CI_PENDING only for first implementation, no scientific acceptance. Notion sync required."
+      ],
       "acceptance": "Tek-parça vs bölünmüş+resume aynı veri/seed/maliyet; karar/dolum/sermaye/equity/risk paritesi ve kesinti testi. Ayrıntı: docs/v6/CLOUD_BACKTEST_PROTOCOL.md; gerçek test kanıtı görevde eklenir.",
       "commit_sha": null,
       "ci_run_id": null,
