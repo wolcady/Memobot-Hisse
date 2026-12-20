@@ -1014,10 +1014,14 @@
       "id": "V6-CLD-006",
       "phase_id": "V6-CLD",
       "title": "Artifact ve güvenli dağıtım",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 25,
       "evidence": [
-        "XPH-0015 active HIGH blocking incoming from CLD-004; original acceptance/retest and actual authorized persistent artifact/checkpoint recovery required; docs/v6/CLD-004-DATASET-MANIFEST.md"
+        "XPH-0015 active HIGH blocking incoming from CLD-004; original acceptance/retest and actual authorized persistent artifact/checkpoint recovery required; docs/v6/CLD-004-DATASET-MANIFEST.md",
+        "docs/v6/CLD-006-ARTIFACT-SHADOW.md",
+        "scripts/v6-cld006-artifact.py",
+        "scripts/test-v6-cld006.py",
+        "20.12.2026 — CLD-005 closure exact HEAD 515f1ae69b087f9f2fa547ab2f9b7e2213dfc8b8 / CI 50640314686 / job 156258806928 SUCCESS, governance/test/build PASS, Main unchanged, queued/in-progress 0. CLD-006 bounded offline synthetic-only canonical artifact/release envelope, exact dataset/manifest/payload SHA256 and trusted code binding, actual partition/checkpoint bytes verified against CLD-004, strict numeric fixture JSON, no pickle/model execution. Single-writer content-addressed local disposable vault checks digest on stage/pull, atomic write, idempotent partial checkpoint restart and expiry/corruption veto. SEC-006 exact destination/surface/content/source/approval/cost reference composed with actual bundle bytes for LOG/CACHE/CHECKPOINT/ARTIFACT/RELEASE; partial and all model egress denied; actual approvals empty. Synthetic shadow pointer swap binds exact fixture shadow evidence, preserves prior pointer and failed-write safety; no runtime swap. 12/12 focused local Python PASS. XPH-0015 HIGH IN_PROGRESS and XPH-0021 HIGH OPEN, actual authorized persistent storage, retention, real trusted classification/egress enforcement and target PC/shadow model approval UNKNOWN; VAL-001/002 parity, CLD-007 quota/lease, REL release gates retained. XPH-0016/0029 at CLD-007 and XPH-0020 REL-001 unchanged. No upload/download/network, provider call, training, deployment, publication, dependency, cost, runtime, orders, Main/V5 change. CPU-only GPU NO, real host UNKNOWN. 47/146 (32.19%), CLD 5/7, phases 7/24. CLD-006 CI_PENDING, CLD-007 PLANNED. Notion sync required."
       ],
       "acceptance": "Kalıcı izinli atomik checksum checkpoint/artifact; tüm parçalar geçerli ise publish. Ayrıntı: docs/v6/CLOUD_BACKTEST_PROTOCOL.md; gerçek test kanıtı görevde eklenir.",
       "commit_sha": null,
