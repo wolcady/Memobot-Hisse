@@ -967,18 +967,24 @@
       "id": "V6-CLD-004",
       "phase_id": "V6-CLD",
       "title": "Dataset manifest",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 25,
       "evidence": [
         "docs/v6/CLD-004-DATASET-MANIFEST.md",
         "scripts/v6-cld004-manifest.py",
         "scripts/test-v6-cld004.py",
         "20.12.2026 — CLD-003 closure exact HEAD cda9829acd3d842f703506e395cfaa3b8f947e4b / CI 50599444329 / job 156130778370 SUCCESS; governance/test/build PASS, main unchanged, active/queued 0. CLD-004 offline synthetic-only versioned dataset/partition manifest with source/feed/as-of/range/schema/license/revision/code/config/cost/seed and exact count, missing-range veto; canonical manifest SHA256 and length-framed payload SHA256 over verified bytes, individual size/hash, contiguous nonoverlapping partitions, bounded fixture cache, atomic fsync/replace, checkpoint checksum, idempotent resume and orphan recovery, expiry/corruption/missing/duplicate veto, sequential synthetic state hash chain. 14/14 focused local Python 3.12 tests PASS. Actual trusted proof, source rights, runner, immutable persistent storage/lease/retention, full state semantics and single-vs-resumed scientific parity UNKNOWN; XPH-0015 HIGH blocking OPEN pending evidence, CLD-006 and VAL-001/002 required; XPH-0020 HIGH REL-001 unchanged. No real provider/transfer/research dispatch, training, model, dependency, runtime, costs, order or Main/V5 change. CPU-only GPU NO, actual host UNKNOWN; CLD 3/7, 45/146 (30.82%), phases 7/24. CLD-004 CI_PENDING; CLD-005 PLANNED. Notion sync required.",
-        "20.12.2026 — CLD-004 implementation HEAD f79e06eadff00f435574b196f72785e6857af564, CI 50603443628/job 156143363618 FAILURE in Validate V6 governance registers; npm test/build skipped. GOV-004 checkpoint verifier rejected closure-record SHA/CI as not matching a DONE task evidence pair (checkpoint lacks accepted task evidence). Corrected CHECKPOINT.head_sha/ci_run_id to accepted CLD-003 implementation 6febd835dc492ead379d3cb42ceb8b15f474a284/CI 50589851573; its closure proof cda9829acd3d842f703506e395cfaa3b8f947e4b/50599444329 SUCCESS retained in history. Verified exact DONE and CI_EVIDENCE match deterministically; no validator, manifest code, tests, gate, risk, budget, Main/V5 or runtime changes. CLD-004 CI_PENDING, CLD-005 PLANNED, XPH-0015 HIGH OPEN, 45/146; a single correction CI required."
+        "20.12.2026 — CLD-004 implementation HEAD f79e06eadff00f435574b196f72785e6857af564, CI 50603443628/job 156143363618 FAILURE in Validate V6 governance registers; npm test/build skipped. GOV-004 checkpoint verifier rejected closure-record SHA/CI as not matching a DONE task evidence pair (checkpoint lacks accepted task evidence). Corrected CHECKPOINT.head_sha/ci_run_id to accepted CLD-003 implementation 6febd835dc492ead379d3cb42ceb8b15f474a284/CI 50589851573; its closure proof cda9829acd3d842f703506e395cfaa3b8f947e4b/50599444329 SUCCESS retained in history. Verified exact DONE and CI_EVIDENCE match deterministically; no validator, manifest code, tests, gate, risk, budget, Main/V5 or runtime changes. CLD-004 CI_PENDING, CLD-005 PLANNED, XPH-0015 HIGH OPEN, 45/146; a single correction CI required.",
+        "docs/v6/CLD-004-DATASET-MANIFEST.md",
+        "V6-ADR-0028",
+        "V6-CHG-0016",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50632377331",
+        "20.12.2026 — V6-CLD-004 scoped technical DONE; exact corrected implementation HEAD f9a2210c2d85fa9842d256bd958994375ebaf336, CI 50632377331, job 156233897447 SUCCESS, governance/test/build PASS; 14/14 focused Python tests locally and CI; Node 519 total, 513 PASS, 6 PostgreSQL SKIP, 0 FAIL incl. DPAPI 3/3. Synthetic-only versioned manifest, actual fixture-byte checksum, bounded partitions, atomic local checkpoint, idempotent resume, expiry/corruption/missing/duplicate veto and opaque sequential state chain. Scoped technical acceptance after owner continuation; XPH-0015 active target moved from CLD-004 to CLD-006 with HIGH blocking, BLOCKS and PENDING_VERIFICATION intact; no waiver, phase closure or operational permission. Persistent authorized artifact/runner/lease/retention, real state serialization and single-vs-resumed scientific parity UNKNOWN; CLD-006 and VAL-001/002 remain mandatory. XPH-0020 HIGH REL-001 unchanged. No actual acquisition, transfer, dispatch, training, model, runtime, dependency, order, cost or Main/V5 change. CPU-only GPU NO, actual host UNKNOWN. V6-ADR-0028/V6-CHG-0016. CLD 4/7, overall 46/146 (31.51%), phases 7/24 (29.17%); closure-record CI pending, CLD-005 PLANNED. Notion sync required.",
+        "20.12.2026 — owner: 'Devam' in direct response to the proposed CLD-004 scoped technical acceptance and active XPH-0015 retarget to CLD-006 preserving HIGH blocking. Interpreted as authorization to proceed with that stated proposal only; no waiver or operational authorization."
       ],
       "acceptance": "Versioned partition/checkpoint manifest, idempotent resume, eksik/çift/hash uyumsuz parça reddi. Ayrıntı: docs/v6/CLOUD_BACKTEST_PROTOCOL.md; gerçek test kanıtı görevde eklenir.",
-      "commit_sha": null,
-      "ci_run_id": null,
+      "commit_sha": "f9a2210c2d85fa9842d256bd958994375ebaf336",
+      "ci_run_id": 50632377331,
       "resource_status": "UNKNOWN"
     },
     {
@@ -999,7 +1005,9 @@
       "title": "Artifact ve güvenli dağıtım",
       "status": "PLANNED",
       "plan_page": 25,
-      "evidence": [],
+      "evidence": [
+        "XPH-0015 active HIGH blocking incoming from CLD-004; original acceptance/retest and actual authorized persistent artifact/checkpoint recovery required; docs/v6/CLD-004-DATASET-MANIFEST.md"
+      ],
       "acceptance": "Kalıcı izinli atomik checksum checkpoint/artifact; tüm parçalar geçerli ise publish. Ayrıntı: docs/v6/CLOUD_BACKTEST_PROTOCOL.md; gerçek test kanıtı görevde eklenir.",
       "commit_sha": null,
       "ci_run_id": null,

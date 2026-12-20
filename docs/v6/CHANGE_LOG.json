@@ -1618,6 +1618,60 @@
           "ci_run_id": 50589851573
         }
       ]
+    },
+    {
+      "id": "V6-CHG-0016",
+      "title": "XPH-0015 aktif doğrulama hedefi CLD-006",
+      "status": "IMPLEMENTED",
+      "phase_id": "V6-CLD",
+      "owner": "V6-CLD",
+      "source_task_id": "V6-CLD-004",
+      "category": "RISK",
+      "approval_ref": "20.12.2026 — owner: 'Devam' in direct response to the proposed CLD-004 scoped technical acceptance and active XPH-0015 retarget to CLD-006 preserving HIGH blocking. Interpreted as authorization to proceed with that stated proposal only; no waiver or operational authorization.",
+      "evidence": [
+        "docs/v6/CLD-004-DATASET-MANIFEST.md",
+        "V6-ADR-0028",
+        "V6-CHG-0016",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50632377331"
+      ],
+      "rationale": "Keep unresolved persistent artifact integrity and checkpoint recovery as an active blocking requirement inside CLD.",
+      "affected_task_ids": [
+        "V6-CLD-004",
+        "V6-CLD-006"
+      ],
+      "before": "XPH-0015 OPEN HIGH blocking at CLD-004.",
+      "after": "XPH-0015 IN_PROGRESS HIGH blocking at CLD-006; original acceptance, retest and PENDING_VERIFICATION retained.",
+      "impact": "No plan ID, severity, release/operational gate, runtime, cost or Main/V5 change.",
+      "acceptance": "Owner continuation on stated proposal, exact successful implementation CI; closure-record CI required before CLD-005. Actual CLD-006 verification mandatory.",
+      "decision_id": "V6-ADR-0028",
+      "history": [
+        {
+          "status": "APPROVED",
+          "reason": "Owner continued in direct reply to the stated proposal.",
+          "evidence": [
+            "docs/v6/CLD-004-DATASET-MANIFEST.md",
+            "V6-ADR-0028",
+            "V6-CHG-0016",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50632377331"
+          ],
+          "approval_ref": "20.12.2026 — owner: 'Devam' in direct response to the proposed CLD-004 scoped technical acceptance and active XPH-0015 retarget to CLD-006 preserving HIGH blocking. Interpreted as authorization to proceed with that stated proposal only; no waiver or operational authorization.",
+          "commit_sha": "f9a2210c2d85fa9842d256bd958994375ebaf336",
+          "ci_run_id": 50632377331
+        },
+        {
+          "status": "IMPLEMENTED",
+          "reason": "Active target updated; closure-record CI pending.",
+          "evidence": [
+            "docs/v6/CLD-004-DATASET-MANIFEST.md",
+            "V6-ADR-0028",
+            "V6-CHG-0016",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50632377331"
+          ],
+          "approval_ref": "20.12.2026 — owner: 'Devam' in direct response to the proposed CLD-004 scoped technical acceptance and active XPH-0015 retarget to CLD-006 preserving HIGH blocking. Interpreted as authorization to proceed with that stated proposal only; no waiver or operational authorization.",
+          "commit_sha": "f9a2210c2d85fa9842d256bd958994375ebaf336",
+          "ci_run_id": 50632377331
+        }
+      ]
     }
   ]
 }
