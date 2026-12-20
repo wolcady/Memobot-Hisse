@@ -29,11 +29,28 @@ CLASSIFIERS = {"MIT License": "MIT", "BSD License": "BSD-family (classifier)",
 ALIASES = {"MIT License": "MIT", "BSD 3-Clause License": "BSD-3-Clause",
            "BSD-3-Clause License": "BSD-3-Clause", "Apache License 2.0": "Apache-2.0",
            "Apache License, Version 2.0": "Apache-2.0"}
+# Exact version and discovered wheel SHA256 only; reviewed public release metadata.
+# No broad license whitelist change, waiver, or installation/redistribution authorization.
+REVIEWED_LICENSE_CUES = {
+    "asttokens": ("3.0.2", "9da13157f5b28becde0bd374fc677dcd3c290614264eff096f167c469cd9f933", "Apache-2.0", ["Apache 2.0","Apache-2.0"]),
+    "llvmlite": ("0.50.0", "c20595cc3a76e3c85140fdafbf9246c732ddf8e0e646ba2f4e4881f87567300d", "BSD-2-Clause AND Apache-2.0 WITH LLVM-exception", ["BSD-2-Clause AND Apache-2.0 WITH LLVM-exception"]),
+    "pillow": ("13.0.0", "ff3fe9eb621fbb9db4c4be33ab946f6bac5f98ab50ca8d3260503653656c961b", "MIT-CMU", ["MIT-CMU"]),
+    "regex": ("2026.12.19", "8c4933dc5f379102be00782062219e1a4529577facc34b232f621d7a1536813f", "Apache-2.0 AND CNRI-Python", ["Apache-2.0 AND CNRI-Python"]),
+    "tqdm": ("4.70.2", "5420da0446299e28e4ffacbf567e78f76c304202c830ce2d8333284137ec592e", "MPL-2.0 AND MIT", ["MPL-2.0 AND MIT"]),
+}
 HEX = re.compile(r"[a-f0-9]{64}")
 def norm(name):
     return re.sub(r"[-_.]+", "-", name).lower()
 
-def license_check(name, expression, free, classifiers):
+def license_check(name, expression, free, classifiers, pin=None):
+    if name in REVIEWED_LICENSE_CUES:
+        version, digest, canonical, labels = REVIEWED_LICENSE_CUES[name]
+        if not pin or pin["name"] != name or pin["version"] != version or pin["sha256"] != digest:
+            raise ValueError("reviewed license pin mismatch")
+        actual = " ".join((expression or free or "").split())
+        if actual not in labels:
+            raise ValueError("reviewed license cue mismatch")
+        return canonical
     if name == "vectorbt":
         # Exact wheel hash is independently bound to reviewed Commons Clause source.
         return "Apache-2.0 with Commons Clause (isolated noncommercial only)"
@@ -74,7 +91,7 @@ def verify_registry(pin, data):
         or not isinstance(wheel["size"], int) or not 0 < wheel["size"] <= MAX_BYTES):
         raise ValueError("wheel registry hash/size")
     return wheel["url"], wheel["size"], license_check(pin["name"], meta.get("license_expression"),
-                                                     meta.get("license"), meta.get("classifiers", []))
+                                                     meta.get("license"), meta.get("classifiers", []), pin=pin)
 
 def registry(pin, timeout):
     url = "https://pypi.org/pypi/" + urllib.parse.quote(pin["name"], safe="") + "/" + urllib.parse.quote(pin["version"], safe="") + "/json"
@@ -104,7 +121,7 @@ def wheel_metadata(pin, path, size):
         m = email.message_from_bytes(z.read(names[0]), policy=policy.default)
     if norm(m["Name"]) != pin["name"] or m["Version"] != pin["version"]:
         raise ValueError("wheel METADATA name/version")
-    return license_check(pin["name"], m.get("License-Expression"), m.get("License"), m.get_all("Classifier", [])), total_uncompressed
+    return license_check(pin["name"], m.get("License-Expression"), m.get("License"), m.get_all("Classifier", []), pin=pin), total_uncompressed
 
 def load_manifest():
     m = json.loads(MANIFEST.read_text(encoding="utf8"))
@@ -163,7 +180,19 @@ def self_test():
         except ValueError:
             continue
         raise AssertionError(kind)
-    print("VAL-001 isolated gate self-test 7/7 PASS; 67 exact candidate identities")
+    # Targeted cases: exact five pins/metadata accept; altered digest, version, or cue veto.
+    for name, (version, digest, canonical, labels) in REVIEWED_LICENSE_CUES.items():
+        pin = next(x for x in pins if x["name"] == name)
+        assert license_check(name, labels[0], None, [], pin=pin) == canonical
+        assert license_check(name, None, labels[-1], [], pin=pin) == canonical
+        for bad_pin, cue in [(dict(pin, sha256="0"*64), labels[0]),
+                             (dict(pin, version="0.0.0"), labels[0]), (pin, "UNKNOWN")]:
+            try:
+                license_check(name, cue, None, [], pin=bad_pin)
+            except ValueError:
+                continue
+            raise AssertionError("reviewed cue/pin mismatch accepted")
+    print("VAL-001 isolated gate self-test 32/32 PASS (25 targeted exact license-cue cases; 67 exact candidate identities)")
 
 def run():
     if sys.platform!="win32" or sys.version_info[:2]!=(3,12):

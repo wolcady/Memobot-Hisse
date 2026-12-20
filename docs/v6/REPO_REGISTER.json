@@ -124,7 +124,8 @@
         "Source pin version 1.2.2 / owner approved isolated benchmark only; binary download unavailable, actual dependency/license/security and run UNKNOWN.",
         "https://pypi.org/project/vectorbt/1.2.2/",
         "Direct wheel SHA256 baa55ade15769e3cac783f9a53924394c34efd2023b6ee9201efd4b0c8f3f794; published provenance metadata links exact source pin. Actual byte/security/lock review pending.",
-        "CI 50663357223 actual Windows/Python 3.12 binary-only resolver, 67 exact wheel hashes, candidate manifest docs/v6/VAL-001-VECTORBT-WHEEL-CANDIDATES.json. Scoped wheel/license/PyPI advisory gate and isolated actual adapter pending; no runtime approval."
+        "CI 50663357223 actual Windows/Python 3.12 binary-only resolver, 67 exact wheel hashes, candidate manifest docs/v6/VAL-001-VECTORBT-WHEEL-CANDIDATES.json. Scoped wheel/license/PyPI advisory gate and isolated actual adapter pending; no runtime approval.",
+        "CI 50664109181 / job 156333245779 overall SUCCESS but BLOCKED_REGISTRY_GATE, 62/67 passed. Five exact official license metadata cues reviewed and narrow pin-bound parser corrected; actual comparator not run, no waiver or runtime approval."
       ]
     },
     {
