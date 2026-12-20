@@ -69,7 +69,8 @@
       "evidence": [
         "docs/v6/BDA-005-ARCHIVE-QUALITY.md",
         "Read-only candidate comparison; license metadata MIT; pin, transitive security, benchmark and user approval UNKNOWN. No dependency integration; OPS-002 resource measurement retained.",
-        "docs/v6/ODA-001-V5-CHAIN-AUDIT.md — static phase candidate comparison; no integration, pin/security/operational clearance or scoring inferred; revisit target task. R06 prior isolated benchmark only."
+        "docs/v6/ODA-001-V5-CHAIN-AUDIT.md — static phase candidate comparison; no integration, pin/security/operational clearance or scoring inferred; revisit target task. R06 prior isolated benchmark only.",
+        "docs/v6/PHASE-06-CLOSE.md — Polars: columnar transforms candidate; existing BDA static review reused, not needed for current zero-dep contract; OPS-002 compare real throughput/RAM."
       ]
     },
     {
@@ -87,7 +88,8 @@
         "Owner approved isolated benchmark only 19.12.2026; existing local install; 100k/1m parity and benchmark PASS. CANDIDATE for research/read-only snapshots; integration approval and full security/OPS remain UNKNOWN.",
         "scripts/v6-r06-benchmark.py",
         "docs/v6/BDA-005-R06-BENCHMARK.json",
-        "docs/v6/ODA-001-V5-CHAIN-AUDIT.md — static phase candidate comparison; no integration, pin/security/operational clearance or scoring inferred; revisit target task. R06 prior isolated benchmark only."
+        "docs/v6/ODA-001-V5-CHAIN-AUDIT.md — static phase candidate comparison; no integration, pin/security/operational clearance or scoring inferred; revisit target task. R06 prior isolated benchmark only.",
+        "docs/v6/PHASE-06-CLOSE.md — DuckDB: prior R06 100k/1m benchmark reused, approved isolated pin only, no integration; research read-only snapshots candidate, OPS-002 actual budget/security."
       ]
     },
     {
@@ -97,7 +99,9 @@
       "status": "CANDIDATE",
       "pin": null,
       "license": null,
-      "evidence": []
+      "evidence": [
+        "docs/v6/PHASE-06-CLOSE.md — Arrow: metadata Apache-2.0, columnar interchange/Parquet candidate; no pin, install, benchmark or security acceptance; revisit OPS-002 or VAL archive interchange."
+      ]
     },
     {
       "id": "V6-R08",
@@ -133,7 +137,9 @@
       "status": "CANDIDATE",
       "pin": null,
       "license": null,
-      "evidence": []
+      "evidence": [
+        "docs/v6/PHASE-06-CLOSE.md — Optuna: metadata MIT, optimization candidate for LRN-003/004; no pin, study/coverage/security or activation approval."
+      ]
     },
     {
       "id": "V6-R12",
@@ -412,7 +418,9 @@
       "status": "CANDIDATE",
       "pin": null,
       "license": null,
-      "evidence": []
+      "evidence": [
+        "docs/v6/PHASE-06-CLOSE.md — pytest: metadata MIT, test framework candidate; current standard unittest sufficient; no new dependency; revisit VAL with concrete test need."
+      ]
     },
     {
       "id": "V6-R43",
@@ -543,7 +551,9 @@
       "status": "CANDIDATE",
       "pin": null,
       "license": null,
-      "evidence": []
+      "evidence": [
+        "docs/v6/PHASE-06-CLOSE.md — ONNX Runtime: metadata MIT, model inference candidate; no model activation, pin, operator parity, CPU/VRAM or dependency security approval; LRN/REL review."
+      ]
     },
     {
       "id": "V6-R50",
@@ -638,7 +648,8 @@
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/48409733636",
         "docs/v6/REPO-REVIEW-R56.md",
         "requirements-ci-governance-win-py312.lock.txt",
-        "scripts/v6-sbom-license.py"
+        "scripts/v6-sbom-license.py",
+        "docs/v6/PHASE-06-CLOSE.md — jsonschema: prior pinned CI-only acceptance reused, no CLD/VAL runtime expansion; no repeat SEC-003 work."
       ]
     }
   ]

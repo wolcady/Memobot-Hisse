@@ -706,13 +706,13 @@
     {
       "id": "V6-XPH-0015",
       "title": "Kesintide checkpoint ve tam parça bütünlüğü",
-      "status": "VALIDATING",
+      "status": "IN_PROGRESS",
       "source_task_id": "V6-GOV-005",
-      "target_task_id": "V6-CLD-007",
+      "target_task_id": "V6-OPS-003",
       "relation": "BLOCKS",
       "severity": "HIGH",
       "blocking": true,
-      "owner": "V6-CLD",
+      "owner": "V6-OPS",
       "acceptance": "Manifest, atomik checksum, idempotent resume, eksik/çift/uyumsuz partition reddi.",
       "evidence": [
         "docs/v6/CLOUD_BACKTEST_PROTOCOL.md",
@@ -729,14 +729,19 @@
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/50649626135",
         "Synthetic fixture evidence only; actual verification mandatory.",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/50654650558",
-        "Lifecycle correction only: VALIDATING, PENDING_VERIFICATION."
+        "Lifecycle correction only: VALIDATING, PENDING_VERIFICATION.",
+        "docs/v6/CLD-007-QUOTA-FALLBACK.md",
+        "V6-ADR-0031",
+        "V6-CHG-0019",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50658328050",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50658328050/job/156315639457"
       ],
       "finding_type": "CHECKPOINT_RESUME",
-      "target_phase_id": "V6-CLD",
+      "target_phase_id": "V6-OPS",
       "verification": "PENDING_VERIFICATION",
       "temporary_mitigation": "Plan kaydı; çalışma kodu/aktivasyon yok. Mevcut limitler ve güvenlik korunur.",
-      "retest_plan": "Kesinti, expired/corrupt checkpoint, retry, CLD-006 artifact. CLD-006: repeat original integrity and interruption tests on authorized persistent artifact/checkpoint route, retention/expiry and verified restored bytes; VAL-001/002 scientific parity and PIT gates unchanged. CLD-007: verify actual authorized persistent storage/retention and lease, expiry, recovery/retry, original integrity tests and restored bytes; VAL-001/002 parity mandatory.",
-      "due_phase_id": "V6-CLD",
+      "retest_plan": "Kesinti, expired/corrupt checkpoint, retry, CLD-006 artifact. CLD-006: repeat original integrity and interruption tests on authorized persistent artifact/checkpoint route, retention/expiry and verified restored bytes; VAL-001/002 scientific parity and PIT gates unchanged. CLD-007: verify actual authorized persistent storage/retention and lease, expiry, recovery/retry, original integrity tests and restored bytes; VAL-001/002 parity mandatory. V6-OPS-003: Actual authorized persistent storage/retention, checkpoint recovery, bytes and original integrity/retest mandatory; VAL-001/002 parity retained.",
+      "due_phase_id": "V6-OPS",
       "related_id": null,
       "history": [
         {
@@ -784,19 +789,36 @@
           "retest_evidence": [],
           "approval_ref": "20.12.2026 — owner: 'Onayliyorum devam' in direct response to CLD-006 scoped technical acceptance and preserving HIGH blocking while actively retargeting XPH-0015 to CLD-007 and XPH-0021 to REL-001. No waiver or operational/publication authorization.",
           "deferred_to_task_id": null
+        },
+        {
+          "status": "IN_PROGRESS",
+          "reason": "Owner-approved active retarget from V6-CLD-007 to V6-OPS-003; HIGH blocking and PENDING_VERIFICATION intact. Actual authorized persistent storage/retention, checkpoint recovery, bytes and original integrity/retest mandatory; VAL-001/002 parity retained.",
+          "evidence": [
+            "docs/v6/CLD-007-QUOTA-FALLBACK.md",
+            "V6-ADR-0031",
+            "V6-CHG-0019",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50658328050",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50658328050/job/156315639457"
+          ],
+          "commit_sha": "6d41e5f34c8af6a0bd4d6decc3a1ef1e9afda1c2",
+          "ci_run_id": 50658328050,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": "20.12.2026 — owner: 'onaylıyorum  val fazı için chat promptunu da hazırla' in direct response to scoped CLD-007 technical acceptance and active retarget XPH-0015/0029 to OPS-003, XPH-0016 to OPS-002 preserving HIGH blocking. No waiver, release or operational authorization.",
+          "deferred_to_task_id": null
         }
       ]
     },
     {
       "id": "V6-XPH-0016",
       "title": "Hosted runner kapasitesi ve süre bütçesi",
-      "status": "IN_PROGRESS",
+      "status": "VALIDATING",
       "source_task_id": "V6-GOV-005",
-      "target_task_id": "V6-CLD-007",
+      "target_task_id": "V6-OPS-002",
       "relation": "BLOCKS",
       "severity": "HIGH",
       "blocking": true,
-      "owner": "V6-CLD",
+      "owner": "V6-OPS",
       "acceptance": "Gerçek CPU/RAM/disk preflight, 60–120 dk hedef/6 saat hard limit, soft deadline/upload rezervi.",
       "evidence": [
         "docs/v6/CLOUD_BACKTEST_PROTOCOL.md",
@@ -806,14 +828,19 @@
         "V6-ADR-0029",
         "V6-CHG-0017",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/50639483400",
-        "Synthetic fixture tests PASS; actual hosted Linux capacity, lease and guard enforcement not verified."
+        "Synthetic fixture tests PASS; actual hosted Linux capacity, lease and guard enforcement not verified.",
+        "docs/v6/CLD-007-QUOTA-FALLBACK.md",
+        "V6-ADR-0031",
+        "V6-CHG-0019",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50658328050",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50658328050/job/156315639457"
       ],
       "finding_type": "CLOUD_RESOURCE",
-      "target_phase_id": "V6-CLD",
+      "target_phase_id": "V6-OPS",
       "verification": "PENDING_VERIFICATION",
       "temporary_mitigation": "Plan kaydı; çalışma kodu/aktivasyon yok. Mevcut limitler ve güvenlik korunur.",
-      "retest_plan": "Benchmark, timeout/OOM/disk guard, lease, CLD-007 kota. CLD-007: verify actual authorized hosted capacity/throughput, measured deadline/upload reserve, timeout/OOM/disk guards, atomic shared lease and quota with XPH-0029; retain fail-closed behavior and no paid fallback.",
-      "due_phase_id": "V6-CLD",
+      "retest_plan": "Benchmark, timeout/OOM/disk guard, lease, CLD-007 kota. CLD-007: verify actual authorized hosted capacity/throughput, measured deadline/upload reserve, timeout/OOM/disk guards, atomic shared lease and quota with XPH-0029; retain fail-closed behavior and no paid fallback. V6-OPS-002: Actual hosted capacity/quant throughput, soft deadline/upload reserve, timeout/OOM/disk enforcement and shared atomic lease/quota mandatory; synthetic runner measurement only.",
+      "due_phase_id": "V6-OPS",
       "related_id": null,
       "history": [
         {
@@ -844,6 +871,23 @@
           "acceptance_evidence": [],
           "retest_evidence": [],
           "approval_ref": "20.12.2026 — owner: 'Devam' in direct response to the proposed CLD-005 scoped technical acceptance and active XPH-0016 retarget to CLD-007 preserving HIGH blocking. Interpreted as authorization to proceed with that stated proposal only; no waiver or operational authorization.",
+          "deferred_to_task_id": null
+        },
+        {
+          "status": "VALIDATING",
+          "reason": "Owner-approved active retarget from V6-CLD-007 to V6-OPS-002; HIGH blocking and PENDING_VERIFICATION intact. Actual hosted capacity/quant throughput, soft deadline/upload reserve, timeout/OOM/disk enforcement and shared atomic lease/quota mandatory; synthetic runner measurement only.",
+          "evidence": [
+            "docs/v6/CLD-007-QUOTA-FALLBACK.md",
+            "V6-ADR-0031",
+            "V6-CHG-0019",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50658328050",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50658328050/job/156315639457"
+          ],
+          "commit_sha": "6d41e5f34c8af6a0bd4d6decc3a1ef1e9afda1c2",
+          "ci_run_id": 50658328050,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": "20.12.2026 — owner: 'onaylıyorum  val fazı için chat promptunu da hazırla' in direct response to scoped CLD-007 technical acceptance and active retarget XPH-0015/0029 to OPS-003, XPH-0016 to OPS-002 preserving HIGH blocking. No waiver, release or operational authorization.",
           "deferred_to_task_id": null
         }
       ]
@@ -1510,13 +1554,13 @@
     {
       "id": "V6-XPH-0029",
       "title": "Ücretsiz bulut hesap kotası, bütçe ve ortak rezervasyon kapısı",
-      "status": "OPEN",
+      "status": "IN_PROGRESS",
       "source_task_id": "V6-SEC-005",
-      "target_task_id": "V6-CLD-007",
+      "target_task_id": "V6-OPS-003",
       "relation": "AFFECTS",
       "severity": "HIGH",
       "blocking": true,
-      "owner": "V6-CLD",
+      "owner": "V6-OPS",
       "acceptance": "Verify actual account plan, billing hard stop/alerts and fresh shared compute/storage allowance, terms and approved rights; conservative estimate and atomic cross-bot lease/reservation; monitor/stop safely before charges; unknown or exceeded -> BLOCKED_FREE_DATA; no paid fallback or keepalive.",
       "evidence": [
         "docs/v6/SEC-005-ZERO-COST.md",
@@ -1525,14 +1569,19 @@
         "Owner budget configuration visually verified; fresh authenticated quota/atomic lease and runtime enforcement still pending. See SEC-005 final scoped acceptance.",
         "docs/v6/SEC-006-PUBLIC-GATE.md",
         "docs/v6/SEC-006-PUBLIC-POLICY.json",
-        "scripts/v6-public-gate.py"
+        "scripts/v6-public-gate.py",
+        "docs/v6/CLD-007-QUOTA-FALLBACK.md",
+        "V6-ADR-0031",
+        "V6-CHG-0019",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50658328050",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50658328050/job/156315639457"
       ],
       "finding_type": "ZERO_COST_BOUNDARY",
-      "target_phase_id": "V6-CLD",
+      "target_phase_id": "V6-OPS",
       "verification": "PENDING_VERIFICATION",
       "temporary_mitigation": "Owner screenshot shows zero budgets and usage blocked, included alerts enabled. No new potentially billable research until fresh trusted quota, reservations and workflow enforcement verified. Existing standard CI unchanged.",
-      "retest_plan": "CLD-007 verify real owner/account evidence and quota snapshot, shared reservation race/stale/exhausted/paid negative cases, soft stop and checkpoint, no data egress or paid fallback; retain zero additional cost. Integrate SEC-006 exact publication approval/manifest/payload binding and canonical block reasons with trusted runtime evidence; synthetic positives only until separate owner approval.",
-      "due_phase_id": "V6-CLD",
+      "retest_plan": "CLD-007 verify real owner/account evidence and quota snapshot, shared reservation race/stale/exhausted/paid negative cases, soft stop and checkpoint, no data egress or paid fallback; retain zero additional cost. Integrate SEC-006 exact publication approval/manifest/payload binding and canonical block reasons with trusted runtime evidence; synthetic positives only until separate owner approval. V6-OPS-003: Fresh trusted account budget, quota, storage retention, actual shared reservation/reconciliation/monitor/stop and SEC-006 byte-bound trusted egress mandatory; no real egress authorized.",
+      "due_phase_id": "V6-OPS",
       "related_id": null,
       "history": [
         {
@@ -1548,6 +1597,23 @@
           "acceptance_evidence": [],
           "retest_evidence": [],
           "approval_ref": null,
+          "deferred_to_task_id": null
+        },
+        {
+          "status": "IN_PROGRESS",
+          "reason": "Owner-approved active retarget from V6-CLD-007 to V6-OPS-003; HIGH blocking and PENDING_VERIFICATION intact. Fresh trusted account budget, quota, storage retention, actual shared reservation/reconciliation/monitor/stop and SEC-006 byte-bound trusted egress mandatory; no real egress authorized.",
+          "evidence": [
+            "docs/v6/CLD-007-QUOTA-FALLBACK.md",
+            "V6-ADR-0031",
+            "V6-CHG-0019",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50658328050",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50658328050/job/156315639457"
+          ],
+          "commit_sha": "6d41e5f34c8af6a0bd4d6decc3a1ef1e9afda1c2",
+          "ci_run_id": 50658328050,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": "20.12.2026 — owner: 'onaylıyorum  val fazı için chat promptunu da hazırla' in direct response to scoped CLD-007 technical acceptance and active retarget XPH-0015/0029 to OPS-003, XPH-0016 to OPS-002 preserving HIGH blocking. No waiver, release or operational authorization.",
           "deferred_to_task_id": null
         }
       ]

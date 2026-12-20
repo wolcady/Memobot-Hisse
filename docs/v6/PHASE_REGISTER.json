@@ -118,7 +118,7 @@
       "id": "V6-CLD",
       "number": 6,
       "title": "GitHub tabanlı araştırma ve bulut veri hattı",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "V6-SEC",
         "V6-BDA",

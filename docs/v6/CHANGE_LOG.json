@@ -1781,6 +1781,64 @@
           "ci_run_id": 50649626135
         }
       ]
+    },
+    {
+      "phase_id": "V6-CLD",
+      "owner": "V6-CLD",
+      "source_task_id": "V6-CLD-007",
+      "category": "RISK",
+      "approval_ref": "20.12.2026 — owner: 'onaylıyorum  val fazı için chat promptunu da hazırla' in direct response to scoped CLD-007 technical acceptance and active retarget XPH-0015/0029 to OPS-003, XPH-0016 to OPS-002 preserving HIGH blocking. No waiver, release or operational authorization.",
+      "evidence": [
+        "docs/v6/CLD-007-QUOTA-FALLBACK.md",
+        "V6-ADR-0031",
+        "V6-CHG-0019",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50658328050",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50658328050/job/156315639457"
+      ],
+      "rationale": "Actual ephemeral Linux verification and synthetic guards pass; real operational gates must remain active at existing OPS tasks, with VAL/REL checks preserved.",
+      "id": "V6-CHG-0019",
+      "title": "XPH-0015/0016/0029 aktif doğrulama hedefleri",
+      "status": "IMPLEMENTED",
+      "affected_task_ids": [
+        "V6-CLD-007",
+        "V6-OPS-002",
+        "V6-OPS-003"
+      ],
+      "before": "All three HIGH blocking at CLD-007; 0015 VALIDATING, 0016 IN_PROGRESS, 0029 OPEN.",
+      "after": "XPH-0015 IN_PROGRESS HIGH blocking OPS-003; XPH-0016 VALIDATING HIGH blocking OPS-002; XPH-0029 IN_PROGRESS HIGH blocking OPS-003. Original acceptance/retest, relationships, PENDING_VERIFICATION retained. No waiver or operational authorization.",
+      "impact": "No task/phase ID, severity, source rights, runtime/publication permission, budget, Main/V5 or activation change.",
+      "acceptance": "Owner approval and exact diagnostic CI; closure-record CI success before VAL-001; real OPS/REL evidence mandatory.",
+      "decision_id": "V6-ADR-0031",
+      "history": [
+        {
+          "status": "APPROVED",
+          "reason": "20.12.2026 — owner: 'onaylıyorum  val fazı için chat promptunu da hazırla' in direct response to scoped CLD-007 technical acceptance and active retarget XPH-0015/0029 to OPS-003, XPH-0016 to OPS-002 preserving HIGH blocking. No waiver, release or operational authorization.",
+          "evidence": [
+            "docs/v6/CLD-007-QUOTA-FALLBACK.md",
+            "V6-ADR-0031",
+            "V6-CHG-0019",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50658328050",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50658328050/job/156315639457"
+          ],
+          "approval_ref": "20.12.2026 — owner: 'onaylıyorum  val fazı için chat promptunu da hazırla' in direct response to scoped CLD-007 technical acceptance and active retarget XPH-0015/0029 to OPS-003, XPH-0016 to OPS-002 preserving HIGH blocking. No waiver, release or operational authorization.",
+          "commit_sha": "6d41e5f34c8af6a0bd4d6decc3a1ef1e9afda1c2",
+          "ci_run_id": 50658328050
+        },
+        {
+          "status": "IMPLEMENTED",
+          "reason": "XPH-0015 IN_PROGRESS HIGH blocking OPS-003; XPH-0016 VALIDATING HIGH blocking OPS-002; XPH-0029 IN_PROGRESS HIGH blocking OPS-003. Original acceptance/retest, relationships, PENDING_VERIFICATION retained. No waiver or operational authorization.",
+          "evidence": [
+            "docs/v6/CLD-007-QUOTA-FALLBACK.md",
+            "V6-ADR-0031",
+            "V6-CHG-0019",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50658328050",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50658328050/job/156315639457"
+          ],
+          "approval_ref": "20.12.2026 — owner: 'onaylıyorum  val fazı için chat promptunu da hazırla' in direct response to scoped CLD-007 technical acceptance and active retarget XPH-0015/0029 to OPS-003, XPH-0016 to OPS-002 preserving HIGH blocking. No waiver, release or operational authorization.",
+          "commit_sha": "6d41e5f34c8af6a0bd4d6decc3a1ef1e9afda1c2",
+          "ci_run_id": 50658328050
+        }
+      ]
     }
   ]
 }
