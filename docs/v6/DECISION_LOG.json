@@ -1039,6 +1039,45 @@
           "ci_run_id": 50553537696
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0027",
+      "title": "CLD-003 teknik kabulü ve XPH-0020 aktif REL-001 doğrulaması",
+      "status": "DONE",
+      "phase_id": "V6-CLD",
+      "owner": "V6-CLD",
+      "source_task_id": "V6-CLD-003",
+      "category": "RISK",
+      "approval_ref": "20.12.2026 — owner: 'XPH-0020'nin bloklayıcı statüsü korunarak REL-001'e taşınmasını ve CLD-003 teknik kabulünü onaylıyorum.' Scoped technical acceptance; no operational permission, waiver or independent evidence.",
+      "evidence": [
+        "docs/v6/CLD-003-SOURCE-PRIVATE-ROUTE.md",
+        "V6-ADR-0027",
+        "V6-CHG-0015",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50589851573"
+      ],
+      "rationale": "Synthetic offline route admission does not establish actual source rights, approved private/public destination or trusted runtime enforcement. REL-001 remains the mandatory release gate.",
+      "alternatives": [
+        "Keep CLD-003 open",
+        "Active retarget to REL-001 with all safeguards (selected)",
+        "Waive or close unverified risk (rejected)"
+      ],
+      "consequences": "Owner-approved scoped technical acceptance; XPH-0020 active target moved from CLD-003 to REL-001 with HIGH blocking and PENDING_VERIFICATION intact; no operational permission or waiver. All source and operational safeguards unchanged.",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Owner-approved scoped technical acceptance; XPH-0020 active target moved from CLD-003 to REL-001 with HIGH blocking and PENDING_VERIFICATION intact; no operational permission or waiver.",
+          "evidence": [
+            "docs/v6/CLD-003-SOURCE-PRIVATE-ROUTE.md",
+            "V6-ADR-0027",
+            "V6-CHG-0015",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50589851573"
+          ],
+          "approval_ref": "20.12.2026 — owner: 'XPH-0020'nin bloklayıcı statüsü korunarak REL-001'e taşınmasını ve CLD-003 teknik kabulünü onaylıyorum.' Scoped technical acceptance; no operational permission, waiver or independent evidence.",
+          "commit_sha": "6febd835dc492ead379d3cb42ceb8b15f474a284",
+          "ci_run_id": 50589851573
+        }
+      ]
     }
   ]
 }

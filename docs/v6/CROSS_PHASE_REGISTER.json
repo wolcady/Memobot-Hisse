@@ -906,13 +906,13 @@
     {
       "id": "V6-XPH-0020",
       "title": "Bulut veri aktarımı için sınıflandırma ve izin kapısı",
-      "status": "OPEN",
+      "status": "IN_PROGRESS",
       "source_task_id": "V6-SEC-002",
-      "target_task_id": "V6-CLD-003",
+      "target_task_id": "V6-REL-001",
       "relation": "AFFECTS",
       "severity": "HIGH",
       "blocking": true,
-      "owner": "V6-CLD",
+      "owner": "V6-REL",
       "acceptance": "Public araştırma girdisi yalnız açıkça izinli, kaynak sicilli, sentetik veya yeniden dağıtım/cloud hakkı doğrulanmış içerik; UNKNOWN/özel veri fail-closed, ücretsiz özel yol yoksa BLOCKED_PRIVATE_DATA/BLOCKED_FREE_DATA/BLOCKED_LICENSE.",
       "evidence": [
         "docs/v6/SEC-002-PUBLIC-READINESS.md",
@@ -920,14 +920,19 @@
         "V6-ADR-0007",
         "docs/v6/SEC-006-PUBLIC-GATE.md",
         "docs/v6/SEC-006-PUBLIC-POLICY.json",
-        "scripts/v6-public-gate.py"
+        "scripts/v6-public-gate.py",
+        "docs/v6/CLD-003-SOURCE-PRIVATE-ROUTE.md",
+        "V6-ADR-0027",
+        "V6-CHG-0015",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50589851573",
+        "Owner-approved active retarget; no waiver; operational verification still mandatory."
       ],
       "finding_type": "PUBLIC_DATA_BOUNDARY",
-      "target_phase_id": "V6-CLD",
+      "target_phase_id": "V6-REL",
       "verification": "PENDING_VERIFICATION",
       "temporary_mitigation": "Tasarım ve izin matrisi kaydı; yeni repo/yayın/aktarım yok. Gerçek izin veya sınıflandırma eksikse aktarım bloke.",
-      "retest_plan": "CLD-003: sentetik allow, private/restricted/unknown deny; kaynak ve lisans/entitlement eksikliği, ham veri veya credential sızıntısı negatif testleri. Integrate SEC-006 exact publication approval/manifest/payload binding and canonical block reasons with trusted runtime evidence; synthetic positives only until separate owner approval.",
-      "due_phase_id": "V6-CLD",
+      "retest_plan": "CLD-003: sentetik allow, private/restricted/unknown deny; kaynak ve lisans/entitlement eksikliği, ham veri veya credential sızıntısı negatif testleri. Integrate SEC-006 exact publication approval/manifest/payload binding and canonical block reasons with trusted runtime evidence; synthetic positives only until separate owner approval. REL-001: verify actual trusted source-specific rights, exact route/destination approval and manifest/payload-bound enforcement; repeat applicable negative tests before operational authorization.",
+      "due_phase_id": "V6-REL",
       "related_id": null,
       "history": [
         {
@@ -942,6 +947,22 @@
           "acceptance_evidence": [],
           "retest_evidence": [],
           "approval_ref": null,
+          "deferred_to_task_id": null
+        },
+        {
+          "status": "IN_PROGRESS",
+          "reason": "Owner-approved scoped technical acceptance; XPH-0020 active target moved from CLD-003 to REL-001 with HIGH blocking and PENDING_VERIFICATION intact; no operational permission or waiver.",
+          "evidence": [
+            "docs/v6/CLD-003-SOURCE-PRIVATE-ROUTE.md",
+            "V6-ADR-0027",
+            "V6-CHG-0015",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50589851573"
+          ],
+          "commit_sha": "6febd835dc492ead379d3cb42ceb8b15f474a284",
+          "ci_run_id": 50589851573,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": "20.12.2026 — owner: 'XPH-0020'nin bloklayıcı statüsü korunarak REL-001'e taşınmasını ve CLD-003 teknik kabulünü onaylıyorum.' Scoped technical acceptance; no operational permission, waiver or independent evidence.",
           "deferred_to_task_id": null
         }
       ]

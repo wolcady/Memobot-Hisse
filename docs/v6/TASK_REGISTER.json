@@ -944,18 +944,23 @@
       "id": "V6-CLD-003",
       "phase_id": "V6-CLD",
       "title": "Kaynaktan çekim ve özel yol",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 25,
       "evidence": [
         "docs/v6/CLD-003-SOURCE-PRIVATE-ROUTE.md",
         "docs/v6/CLD-003-ROUTE-POLICY.json",
         "scripts/v6-cld003-route.py",
         "scripts/test-v6-cld003.py",
-        "20.12.2026 — CLD-002 closure exact HEAD b6243a3bdf04974c424584ec904bb20b543688c7 / CI 50588939028 / job 156098327990 SUCCESS, required governance/test/build PASS; Main unchanged, queued/in-progress 0. CLD-003 offline direct-source and private-route reference, exact explicit scoped route approval and expiry, source rights for acquisition/retention/cloud plus redistribution public and training when requested, public CLD-002 exact admission, SEC-005 fresh zero-cost eligibility, no implicit fallback; no credential/endpoint/raw metadata or sensitive content. 12/12 focused local Python tests PASS. All 19 actual source records fail closed, actual approved_routes empty; no provider requests, actual private route/repo, fees, new dependency, data/secret transfer, training, research workflow, runtime/order or Main/V5 change. CPU-only GPU NO, host/runner UNKNOWN. XPH-0020 HIGH blocking OPEN (actual trusted runtime evidence/approval and enforcement not verified); XPH-0015/0016/0021/0029 unchanged. CLD 2/7, overall 44/146 (30.14%), phases 7/24. CLD-003 CI_PENDING; CLD-004 PLANNED. Notion sync required."
+        "20.12.2026 — CLD-002 closure exact HEAD b6243a3bdf04974c424584ec904bb20b543688c7 / CI 50588939028 / job 156098327990 SUCCESS, required governance/test/build PASS; Main unchanged, queued/in-progress 0. CLD-003 offline direct-source and private-route reference, exact explicit scoped route approval and expiry, source rights for acquisition/retention/cloud plus redistribution public and training when requested, public CLD-002 exact admission, SEC-005 fresh zero-cost eligibility, no implicit fallback; no credential/endpoint/raw metadata or sensitive content. 12/12 focused local Python tests PASS. All 19 actual source records fail closed, actual approved_routes empty; no provider requests, actual private route/repo, fees, new dependency, data/secret transfer, training, research workflow, runtime/order or Main/V5 change. CPU-only GPU NO, host/runner UNKNOWN. XPH-0020 HIGH blocking OPEN (actual trusted runtime evidence/approval and enforcement not verified); XPH-0015/0016/0021/0029 unchanged. CLD 2/7, overall 44/146 (30.14%), phases 7/24. CLD-003 CI_PENDING; CLD-004 PLANNED. Notion sync required.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50589851573",
+        "V6-ADR-0027",
+        "V6-CHG-0015",
+        "20.12.2026 — V6-CLD-003 scoped technical DONE. Exact implementation HEAD 6febd835dc492ead379d3cb42ceb8b15f474a284, CI 50589851573, job 156101178581 SUCCESS, governance/test/build PASS. 12/12 focused synthetic tests PASS; Node 519 total, 513 PASS, 6 PostgreSQL SKIP, 0 FAIL incl. isolated DPAPI 3/3. Offline direct-source and private-route reference only; all 19 actual sources fail closed and approved_routes empty. Owner-approved scoped technical acceptance; XPH-0020 active target moved from CLD-003 to REL-001 with HIGH blocking and PENDING_VERIFICATION intact; no operational permission or waiver. Actual trusted source rights, route, classification and byte-bound runtime enforcement remain unverified; original acceptance/retest and gates retained. V6-ADR-0027/V6-CHG-0015. CPU-only GPU NO, actual host/runner UNKNOWN; no provider calls, transfer, repo, dispatch, training, dependency, cost, runtime or Main/V5 change. CLD 3/7, overall 45/146 (30.82%), phases 7/24 (29.17%); closure-record CI pending, CLD-004 PLANNED. Notion sync required.",
+        "20.12.2026 — owner: 'XPH-0020'nin bloklayıcı statüsü korunarak REL-001'e taşınmasını ve CLD-003 teknik kabulünü onaylıyorum.' Scoped technical acceptance; no operational permission, waiver or independent evidence."
       ],
       "acceptance": "Scoped offline direct-source/private-route reference and fail-closed reasons, explicit source-operation and exact route/public approval, no automatic fallback; actual XPH-0020 blocking gate remains open pending trusted operational evidence or separately approved handling. Required CI.",
-      "commit_sha": null,
-      "ci_run_id": null,
+      "commit_sha": "6febd835dc492ead379d3cb42ceb8b15f474a284",
+      "ci_run_id": 50589851573,
       "resource_status": "UNKNOWN"
     },
     {

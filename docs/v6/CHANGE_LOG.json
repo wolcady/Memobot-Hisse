@@ -1564,6 +1564,60 @@
           "ci_run_id": 50553537696
         }
       ]
+    },
+    {
+      "id": "V6-CHG-0015",
+      "title": "XPH-0020 aktif doğrulama hedefi REL-001",
+      "status": "IMPLEMENTED",
+      "phase_id": "V6-CLD",
+      "owner": "V6-CLD",
+      "source_task_id": "V6-CLD-003",
+      "category": "RISK",
+      "approval_ref": "20.12.2026 — owner: 'XPH-0020'nin bloklayıcı statüsü korunarak REL-001'e taşınmasını ve CLD-003 teknik kabulünü onaylıyorum.' Scoped technical acceptance; no operational permission, waiver or independent evidence.",
+      "evidence": [
+        "docs/v6/CLD-003-SOURCE-PRIVATE-ROUTE.md",
+        "V6-ADR-0027",
+        "V6-CHG-0015",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50589851573"
+      ],
+      "rationale": "Preserve unresolved cloud transfer classification and permission gate as active HIGH blocking release requirement.",
+      "affected_task_ids": [
+        "V6-CLD-003",
+        "V6-REL-001"
+      ],
+      "before": "XPH-0020 OPEN HIGH blocking at CLD-003.",
+      "after": "XPH-0020 IN_PROGRESS HIGH blocking at REL-001; PENDING_VERIFICATION and original acceptance retained.",
+      "impact": "No scope, risk severity, source rights, operational approval, runtime, cost or Main/V5 change.",
+      "acceptance": "Explicit owner approval and exact implementation CI; closure-record CI required before CLD-004. Actual operational retest mandatory at REL-001.",
+      "decision_id": "V6-ADR-0027",
+      "history": [
+        {
+          "status": "APPROVED",
+          "reason": "Owner explicitly approved transfer and technical acceptance.",
+          "evidence": [
+            "docs/v6/CLD-003-SOURCE-PRIVATE-ROUTE.md",
+            "V6-ADR-0027",
+            "V6-CHG-0015",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50589851573"
+          ],
+          "approval_ref": "20.12.2026 — owner: 'XPH-0020'nin bloklayıcı statüsü korunarak REL-001'e taşınmasını ve CLD-003 teknik kabulünü onaylıyorum.' Scoped technical acceptance; no operational permission, waiver or independent evidence.",
+          "commit_sha": "6febd835dc492ead379d3cb42ceb8b15f474a284",
+          "ci_run_id": 50589851573
+        },
+        {
+          "status": "IMPLEMENTED",
+          "reason": "Active register target updated; closure-record CI pending.",
+          "evidence": [
+            "docs/v6/CLD-003-SOURCE-PRIVATE-ROUTE.md",
+            "V6-ADR-0027",
+            "V6-CHG-0015",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50589851573"
+          ],
+          "approval_ref": "20.12.2026 — owner: 'XPH-0020'nin bloklayıcı statüsü korunarak REL-001'e taşınmasını ve CLD-003 teknik kabulünü onaylıyorum.' Scoped technical acceptance; no operational permission, waiver or independent evidence.",
+          "commit_sha": "6febd835dc492ead379d3cb42ceb8b15f474a284",
+          "ci_run_id": 50589851573
+        }
+      ]
     }
   ]
 }
