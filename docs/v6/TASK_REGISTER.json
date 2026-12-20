@@ -991,9 +991,14 @@
       "id": "V6-CLD-005",
       "phase_id": "V6-CLD",
       "title": "Kuyruk ve kaynak sınırı",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 25,
-      "evidence": [],
+      "evidence": [
+        "docs/v6/CLD-005-QUEUE-RESOURCE.md",
+        "scripts/v6-cld005-queue.py",
+        "scripts/test-v6-cld005.py",
+        "20.12.2026 — CLD-004 closure exact HEAD f9678aa558c0ab7e1c40dc88cf49cd7f2997d2d7 / CI 50637999566 / job 156251496927 SUCCESS, governance/test/build PASS; Main unchanged, queued/in-progress 0. CLD-005 synthetic-only offline queue/resource preflight: CI priority/separate research stop, bounded backoff/queue, single heavy cloud CPU worker/native thread, current 60-minute timeout (120 policy ceiling; 6h hard limit), conservative time/RAM/disk estimates and checkpoint/upload reserve, bounded slice or defer, source/cost reference gate, fresh measured-capacity input, exact scoped cross-bot lease/expiry and calendar exclusion reference, small local BELOW_NORMAL budget and measured CPU/GPU candidate selection. 14/14 focused local Python PASS. Tiny bounded hash/I/O fixture probe records wall/process CPU time (UNKNOWN if below timer resolution), traced Python memory and temporary disk free; not quant throughput, process-tree RSS, target host or actual Linux runner measurement. Actual lease atomicity, CI/live latency integration, source rights, real runner capacity/throughput, GPU parity and quota UNKNOWN: XPH-0016 HIGH OPEN, XPH-0029 OPEN, XPH-0015 HIGH CLD-006, XPH-0020 HIGH REL-001 unchanged. No actual dispatch, lease, GPU, provider call, training, runtime, dependency, order, data transfer, cost or Main/V5 change. CPU-only GPU NO for fixture; local GPU candidate conditional UNKNOWN. 46/146 (31.51%), CLD 4/7, phases 7/24. CLD-005 CI_PENDING, CLD-006 PLANNED. Notion sync required."
+      ],
       "acceptance": "Runner kapasite/throughput preflight, 60–120 dk hedef, soft deadline/upload rezervi; CPU/GPU/cloud ve mevcut bütçeler. Ayrıntı: docs/v6/CLOUD_BACKTEST_PROTOCOL.md; gerçek test kanıtı görevde eklenir.",
       "commit_sha": null,
       "ci_run_id": null,
