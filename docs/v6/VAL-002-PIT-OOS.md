@@ -16,3 +16,7 @@ R53 purged-cross-validation: exact source pin d96f1de1d5ffa01dab349a674e6795861b
 
 ## Gates
 XPH-0017 remains HIGH blocking IN_PROGRESS, PENDING_VERIFICATION; XPH-0008 remains open per existing register; preserve later multiple-testing/holdout gates. No task acceptance until CI evidence and scope review. Paper Only, 0 TL, no Main/V5, no live/historical provider calls, no runtime or deployment. CPU fixture only; target host resources UNKNOWN. 50/146; 8/24 phases; VAL 1/6.
+
+## Correction — 20.12.2026
+
+20.12.2026 — VAL-002 first implementation 37d40809a23dc982ef6868ad9920f8ef6452d56e / CI 50672857337 / job 156360687269 FAILURE: register validation PASS but GOV-004 handoff self-test rejected checkpoint lacks accepted task evidence. npm test/build skipped. Cause: checkpoint head_sha/ci_run_id must reference DONE task implementation evidence, not acceptance-record commit/run. Restore VAL-001 accepted pair b27d79b2346d5bd06d76bb9c51567c62805c8c18 / 50670410435; closure CI 50671714496 SUCCESS remains documented separately. Exact guard predicate reproduced: rejected old pair, accepted restored pair. New VAL-002 Node v24.24.0 focused tests now executed in isolated Linux workspace: 12/12 PASS, 0 FAIL; no previously accepted test rerun. No validator/source/runtime change. One correction CI pending, task remains CI_PENDING; XPH-0017 HIGH blocking and XPH-0008 unchanged. CPU tiny fixture, GPU NO, actual target host UNKNOWN, Paper Only, 0 TL, Main/V5 protected. Notion sync required.
