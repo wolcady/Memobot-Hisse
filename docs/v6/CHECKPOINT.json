@@ -2,7 +2,7 @@
   "schema_version": "1.1.0",
   "plan_version": "1.1",
   "phase_id": "V6-VAL",
-  "task_id": "V6-VAL-002",
+  "task_id": "V6-VAL-003",
   "branch": "v6-foundation",
   "base_sha": "9fe31b4af2c9c0c902b7edc035cf1832442ca05b",
   "main_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
@@ -11,7 +11,7 @@
   "status": "CI_PENDING",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "20.12.2026 — VAL-002 scoped technical DONE, e56daa92e20c7096823869543e0500b165f539cf / CI 50673145102 / job 156361567555 SUCCESS required governance/test/build; Node 537 (531 PASS, 6 SKIP, 0 FAIL). 12/12 focused local synthetic tests PASS. Prior VAL-001 accepted reference evidence preserved; combined scientific fixture proof satisfies XPH-0017 original CPU reference parity and warmup/PIT/OOS/merged metrics retest. Owner approved XPH-0017 CLOSED VERIFIED; historical HIGH/BLOCKS/blocking and original acceptance/retest retained (not waived). XPH-0008 OPEN unchanged for actual experiment-level durable OOS and multiple testing at VAL-004/006. CPCV suitability diagnostic only, no actual stitched paths/PBO; in-process OOS gate only, no independent persistent authorization or real strategy/historical/model/production/remote/host proof. R53 candidate source-only; no installation or adoption. REL/OPS gates unchanged. CPU tiny fixture, GPU NO, actual target host UNKNOWN; no runtime, provider, order, main/V5 or cost change. Paper Only, 0 TL. 51/146 (34.93%), VAL 2/6, 8/24; acceptance-record CI pending; VAL-003 PLANNED until verified. 20.12.2026 — owner explicitly: 'VAL-002 teknik kabulünü ve XPH-0017 kapanışını onaylıyorum. XPH-0008 açık kalsın. Devam.' Scoped technical acceptance only; no production, model, risk, deployment or data authorization.",
+  "note": "20.12.2026 — VAL-002 acceptance-record CI 50675622551 / job 156369377086 SUCCESS at 9a77c6b9ab8aababe0156bde103a4ec92397b57a, governance/test/build PASS. Main unchanged, no active/queued CI. VAL-003 first increment: dependency-free synthetic per-market conservative quote-based cost/fill reference: bid/ask half-spread, adverse tick-rounded slippage, commission/minimum, explicit exchange and parametric tax/fee bases, as-of FX, lot/participation/partial, cash and long inventory, BIST configurable delay and max age, supplied UTC US/option session windows, contract multiplier, separate linear theta stress (not transaction fee). 11/11 focused Node v24.24.0 local PASS (synthetic Linux fixture; no prior accepted tests manually rerun). No actual exchange/broker fee/tax/calendar/latency/quotation calibration, order-book queue/market impact/assignment, portfolio execution integration, real data or fill probability claim. Prior scoped VectorBT/LEAN comparators not rerun; no new dependency or adoption. Actual target host UNKNOWN, GPU NO tiny CPU fixture, no other bot schedule/runtime, provider, model/order, deployment, paid resource or Main/V5 change. XPH-0017 CLOSED retained, XPH-0008 OPEN and OPS/REL gates unchanged. Paper Only, 0 TL. 51/146 (34.93%), VAL 2/6, 8/24; CI_PENDING.",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",
@@ -30,7 +30,7 @@
     "execution": "CI_ONLY",
     "runtime_change": false,
     "measurement": "UNKNOWN",
-    "reason": "Scoped synthetic CPU-only fold and metric parity. Target host UNKNOWN; no activation.",
+    "reason": "Focused CPU synthetic fill/cost fixture local Node 24.24.0 11/11 PASS, normal hosted CI pending; target host UNKNOWN, no activation.",
     "shared_schedule": "NO_RUNTIME_CHANGE"
   }
 }
