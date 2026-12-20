@@ -94,6 +94,13 @@ jobs:
         run: |
           python scripts/v6-val001-vectorbt-isolated.py --run
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: VAL-001 isolated LEAN derivative NuGet discovery
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/v6-foundation' && contains(github.event.head_commit.message, '[val001-lean-preflight]') }}
+        shell: pwsh
+        timeout-minutes: 6
+        run: |
+          python scripts/v6-val001-lean-preflight.py --discover
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - run: npm ci
       - name: SEC-003 native npm SBOM identity coverage
         if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/v6-foundation' && contains(github.event.head_commit.message, '[sec003-sbom]') }}

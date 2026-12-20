@@ -125,7 +125,8 @@
         "https://pypi.org/project/vectorbt/1.2.2/",
         "Direct wheel SHA256 baa55ade15769e3cac783f9a53924394c34efd2023b6ee9201efd4b0c8f3f794; published provenance metadata links exact source pin. Actual byte/security/lock review pending.",
         "CI 50663357223 actual Windows/Python 3.12 binary-only resolver, 67 exact wheel hashes, candidate manifest docs/v6/VAL-001-VECTORBT-WHEEL-CANDIDATES.json. Scoped wheel/license/PyPI advisory gate and isolated actual adapter pending; no runtime approval.",
-        "CI 50664109181 / job 156333245779 overall SUCCESS but BLOCKED_REGISTRY_GATE, 62/67 passed. Five exact official license metadata cues reviewed and narrow pin-bound parser corrected; actual comparator not run, no waiver or runtime approval."
+        "CI 50664109181 / job 156333245779 overall SUCCESS but BLOCKED_REGISTRY_GATE, 62/67 passed. Five exact official license metadata cues reviewed and narrow pin-bound parser corrected; actual comparator not run, no waiver or runtime approval.",
+        "CI 50664609452/job 156334814953 actual isolated VectorBT 1.2.2 PASS, 67 hash-verified wheel bytes, 160047050 bytes, six fills and 12 cash/equity points matched synthetic external signed orders. Cold import/JIT fixture 15.984s; no production integration or scientific/host acceptance."
       ]
     },
     {
@@ -139,7 +140,8 @@
         "docs/v6/VAL-001-REPLAY-BENCHMARK.md",
         "Source pin net10.0 / owner approved isolated benchmark only; no SDK, actual dependency/security and run UNKNOWN.",
         "SDK inventory in existing hosted diagnostic pending; no build, release artifact or transitive security clearance.",
-        "CI 50663357223/job 156330885379 .NET SDK 10.0.116, 10.0.204, 10.0.303, 10.0.405 available hosted Windows. Actual exact source build/package security and event-engine run UNKNOWN."
+        "CI 50663357223/job 156330885379 .NET SDK 10.0.116, 10.0.204, 10.0.303, 10.0.405 available hosted Windows. Actual exact source build/package security and event-engine run UNKNOWN.",
+        "Original pin blocked by DotNetZip 1.16.0 GHSA-xhg6-9j5j-w4vf / CVE-2024-48510. Owner approved isolated derivative only: ProDotNetZip [1.20.0] source 0c4ac53a75af4fd2409dc7060477c998aff3bef5, official NuGet metadata https://www.nuget.org/packages/ProDotNetZip/1.20.0. Temporary source project patch, NuGet exact closure and all-transitive advisory/byte/license review pending. Actual build/portfolio comparator UNKNOWN; original pin unchanged."
       ]
     },
     {

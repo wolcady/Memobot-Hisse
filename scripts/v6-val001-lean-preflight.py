@@ -1,0 +1,193 @@
+"""VAL-001: isolated, metadata-only LEAN derivative NuGet discovery; never build/run."""
+import argparse
+import base64
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
+import urllib.request
+import xml.etree.ElementTree as ET
+import zipfile
+
+PIN = "aac96bde548e0a0701dea1303ba5de56ec43834b"
+SDK = "10.0.405"
+PROJECTS = {
+    "Configuration/QuantConnect.Configuration.csproj": "e2b797aee2b459bae530f7bcb9ef4f75c9076be0",
+    "Common/QuantConnect.csproj": "0e01933c01af9928fb55b3db22b87e7c07e93241",
+    "Logging/QuantConnect.Logging.csproj": "4040ff227d09053339541b3e2fb8f09e8b896fad",
+    "Compression/QuantConnect.Compression.csproj": "66a19b888f51364414ef26523e57ecff41c1e7c6"
+}
+OLD = '<PackageReference Include="DotNetZip" Version="1.16.0" />'
+NEW = '<PackageReference Include="ProDotNetZip" Version="[1.20.0]" />'
+MAX_PACKAGE_BYTES = 512 * 1024**2
+
+def git_blob(data):
+    return hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
+
+def patch_project(data):
+    text = data.decode("utf-8")
+    if text.count(OLD) != 1:
+        raise ValueError("unexpected compression source")
+    return text.replace(OLD, NEW).encode()
+
+def path_text(n, tag):
+    item = n.find("{*}" + tag)
+    return item.text.strip() if item is not None and item.text else ""
+
+def package_record(archive, expected_id, version, expected_hash):
+    if archive.stat().st_size > MAX_PACKAGE_BYTES:
+        raise ValueError("package exceeds byte budget")
+    raw_hash = hashlib.sha512(archive.read_bytes()).digest()
+    if base64.b64encode(raw_hash).decode() != expected_hash:
+        raise ValueError("lock/package SHA512 mismatch")
+    with zipfile.ZipFile(archive) as z:
+        matches = [i for i in z.infolist() if i.filename.lower().endswith(".nuspec") and "/" not in i.filename]
+        if len(matches) != 1 or matches[0].file_size > 1024**2:
+            raise ValueError("unexpected nuspec")
+        metadata = ET.fromstring(z.read(matches[0])).find("{*}metadata")
+        if metadata is None or path_text(metadata, "id").lower() != expected_id.lower() or path_text(metadata, "version").lower() != version.lower():
+            raise ValueError("package identity mismatch")
+        lic = metadata.find("{*}license")
+        license_type = lic.get("type", "") if lic is not None else "url"
+        license_value = (lic.text or "").strip() if lic is not None else path_text(metadata, "licenseUrl")
+        license_digest = ""
+        if license_type == "file":
+            item = z.getinfo(license_value.replace("\\", "/"))
+            if item.file_size > 1024**2:
+                raise ValueError("license file too large")
+            license_digest = hashlib.sha256(z.read(item)).hexdigest()
+        return {"id": expected_id, "version": version, "sha512": expected_hash,
+                "size": archive.stat().st_size, "licenseType": license_type,
+                "license": license_value, "licenseFileSha256": license_digest}
+
+def closure(root, packages):
+    all_packages = {}
+    for project in PROJECTS:
+        lock = json.loads((root / project).with_name("packages.lock.json").read_text(encoding="utf-8-sig"))
+        for group in lock["dependencies"].values():
+            for name, item in group.items():
+                if item["type"] == "Project":
+                    continue
+                key = (name.lower(), item["resolved"].lower())
+                digest = item["contentHash"]
+                if key in all_packages and all_packages[key][1] != digest:
+                    raise ValueError("conflicting lock hashes")
+                all_packages[key] = (name, digest)
+    if len(all_packages) > 100 or not all_packages:
+        raise ValueError("unexpected closure size")
+    if any(n == "dotnetzip" for n, _ in all_packages) or ("prodotnetzip", "1.20.0") not in all_packages:
+        raise ValueError("forbidden or missing replacement package")
+    archives = list(packages.rglob("*.nupkg"))
+    size = sum(p.stat().st_size for p in archives)
+    if size > MAX_PACKAGE_BYTES or len(archives) != len(all_packages):
+        raise ValueError("archive count/size mismatch")
+    records = []
+    for (name, version), (display, digest) in sorted(all_packages.items()):
+        archive = packages / name / version / f"{name}.{version}.nupkg"
+        records.append(package_record(archive, display, version, digest))
+    return records
+
+def env_for(root):
+    allowed = {"PATH", "PATHEXT", "SYSTEMROOT", "WINDIR", "COMSPEC", "PROGRAMFILES",
+               "PROGRAMFILES(X86)", "PROGRAMDATA", "PROCESSOR_ARCHITECTURE", "SYSTEMDRIVE", "NUMBER_OF_PROCESSORS"}
+    env = {k: v for k, v in os.environ.items() if k.upper() in allowed}
+    home = root / "home"
+    home.mkdir()
+    env.update({"TEMP": str(root), "TMP": str(root), "USERPROFILE": str(home),
+                "HOME": str(home), "APPDATA": str(home), "LOCALAPPDATA": str(home),
+                "DOTNET_CLI_HOME": str(home), "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+                "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1", "DOTNET_NOLOGO": "1",
+                "NUGET_PACKAGES": str(root / "packages"), "NUGET_HTTP_CACHE_PATH": str(root / "http-cache"),
+                "NUGET_CERT_REVOCATION_MODE": "online", "MSBUILDDISABLENODEREUSE": "1"})
+    return env
+
+def discover():
+    with tempfile.TemporaryDirectory(prefix="val001-lean-") as temp:
+        root = Path(temp)
+        if shutil.disk_usage(root).free < 4 * 1024**3:
+            raise ValueError("insufficient free disk")
+        env = env_for(root)
+        (root / "global.json").write_text(json.dumps({"sdk": {"version": SDK, "rollForward": "disable"}}), encoding="utf-8")
+        for name, digest in PROJECTS.items():
+            url = f"https://raw.githubusercontent.com/QuantConnect/Lean/{PIN}/{name}"
+            with urllib.request.urlopen(url, timeout=20) as response:
+                if response.geturl() != url:
+                    raise ValueError("unexpected source redirect")
+                data = response.read(128 * 1024 + 1)
+            if len(data) > 128 * 1024 or git_blob(data) != digest:
+                raise ValueError("source blob mismatch")
+            target = root / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            if name.startswith("Compression/"):
+                data = patch_project(data)
+            target.write_bytes(data)
+            for entry in ET.fromstring(data).iter("PackageReference"):
+                if entry.get("Include", "").lower() == "dotnetzip":
+                    raise ValueError("unsafe original dependency")
+        config = root / "NuGet.Config"
+        config.write_text('<configuration><packageSources><clear/><add key="nuget.org" value="https://api.nuget.org/v3/index.json" /></packageSources><auditSources><clear/><add key="nuget.org" value="https://api.nuget.org/v3/index.json" /></auditSources></configuration>', encoding="utf-8")
+        version = subprocess.run(["dotnet", "--version"], cwd=root, env=env, capture_output=True, text=True, timeout=30)
+        if version.returncode or version.stdout.strip() != SDK:
+            raise ValueError("exact SDK unavailable")
+        packages = root / "packages"
+        result = subprocess.run(["dotnet", "restore", "Common/QuantConnect.csproj",
+            "--use-lock-file", "--configfile", str(config), "--packages", str(packages),
+            "--disable-parallel", "--no-http-cache", "-p:NuGetAudit=true",
+            "-p:NuGetAuditMode=all", "-p:NuGetAuditLevel=low",
+            "-p:ImportDirectoryBuildProps=false", "-p:ImportDirectoryBuildTargets=false",
+            "-p:ImportDirectoryPackagesProps=false", "-p:RestoreIgnoreFailedSources=false",
+            "-p:RestoreFallbackFolders=", "-p:NuGetAuditSuppress="],
+            cwd=root, env=env, capture_output=True, text=True, timeout=210)
+        # Only public NuGet diagnostic codes and official advisory URLs; no environment or raw logs.
+        diagnostics = sorted(set(re.findall(r"\bNU\d{4}\b", result.stdout + result.stderr)))
+        advisories = sorted(set(re.findall(r"https://github\.com/advisories/GHSA-[a-z0-9-]+", result.stdout + result.stderr)))
+        print(json.dumps({"sdk": SDK, "sourcePin": PIN, "sourceBlobs": PROJECTS,
+              "restoreExit": result.returncode, "diagnosticCodes": diagnostics, "advisories": advisories}))
+        if result.returncode:
+            print("VAL001_LEAN BLOCKED_RESTORE")
+            return
+        records = closure(root, packages)
+        for item in records:
+            print("VAL001_NUGET_CANDIDATE " + json.dumps(item, ensure_ascii=True))
+        print("VAL001_LEAN " + json.dumps({"status": "BLOCKED_NUGET_AUDIT" if any(x.startswith("NU19") for x in diagnostics) else "LOCK_DISCOVERED_REVIEW_REQUIRED",
+              "packages": len(records), "bytes": sum(x["size"] for x in records), "compiled": False, "executed": False}))
+
+def self_test():
+    assert git_blob(b"test\n") == "9daeafb9864cf43055ae93beb0afd6c7d144bfa4"
+    assert patch_project(OLD.encode()) == NEW.encode()
+    for data in [b"", (OLD + OLD).encode()]:
+        try:
+            patch_project(data)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("patch must reject unexpected source")
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / "a.nupkg"
+        with zipfile.ZipFile(p, "w") as z:
+            z.writestr("a.nuspec", '<package><metadata><id>A</id><version>1.0.0</version><license type="expression">MIT</license></metadata></package>')
+        digest = base64.b64encode(hashlib.sha512(p.read_bytes()).digest()).decode()
+        assert package_record(p, "A", "1.0.0", digest)["license"] == "MIT"
+        for name, version, h in [("B", "1.0.0", digest), ("A", "2.0.0", digest), ("A", "1.0.0", "bad")]:
+            try:
+                package_record(p, name, version, h)
+            except ValueError:
+                pass
+            else:
+                raise AssertionError("identity/hash accepted")
+    print("VAL001_LEAN preflight self-test 8/8 PASS")
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--discover", action="store_true")
+    args = parser.parse_args()
+    self_test()
+    if args.discover:
+        try:
+            discover()
+        except (OSError, ValueError, KeyError, subprocess.SubprocessError, zipfile.BadZipFile) as exc:
+            print("VAL001_LEAN BLOCKED_DISCOVERY " + type(exc).__name__)
