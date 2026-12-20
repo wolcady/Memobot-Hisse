@@ -1171,9 +1171,15 @@
       "id": "V6-VAL-004",
       "phase_id": "V6-VAL",
       "title": "Sızıntı kontrolleri",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 26,
-      "evidence": [],
+      "evidence": [
+        "docs/v6/VAL-004-LEAKAGE.md",
+        "server/backtest/v6-val004-leakage.ts",
+        "server/backtest/v6-val004-leakage.test.ts",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50677563905",
+        "20.12.2026 — VAL-003 acceptance-record a83b07c9c92fbecd50a9a0d3e727b6b6a77000e3 / CI 50677563905 / job 156375567936 SUCCESS (governance/test/build); Main unchanged, active/queued 0. VAL-004 scoped synthetic bias audit: declared historical membership intervals incl exits, entry/exit known-time, exact engine/date universe coverage, feature availability and train/validation label maturity, exact train-only preprocessing IDs, train-only class weights and validation class-count warning; predeclared trial family including failures, validation-only timestamps, Holm step-down adjusted p-values and deterministic candidate selection; no OOS or activation. 12/12 focused Node 24.24.0 local PASS. Caller-supplied manifest, timestamps, p-values, score and frozen family are not trusted external evidence; durable immutable experiment registry/one-use OOS and complete real data and model calibration remain unverified (VAL-006, XPH-0008 OPEN; XPH-0017 CLOSED). No new dependency, provider, actual data, runtime, paid resource, model/order or Main/V5 change. GPU NO bounded CPU audit, real target host UNKNOWN, no shared schedule change. 52/146 (35.62%), VAL 3/6, 8/24. CI_PENDING; Notion sync required."
+      ],
       "acceptance": null,
       "commit_sha": null,
       "ci_run_id": null,

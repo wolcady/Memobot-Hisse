@@ -2,7 +2,7 @@
   "schema_version": "1.1.0",
   "plan_version": "1.1",
   "phase_id": "V6-VAL",
-  "task_id": "V6-VAL-003",
+  "task_id": "V6-VAL-004",
   "branch": "v6-foundation",
   "base_sha": "9fe31b4af2c9c0c902b7edc035cf1832442ca05b",
   "main_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
@@ -11,7 +11,7 @@
   "status": "CI_PENDING",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "20.12.2026 — VAL-003 scoped technical DONE: 43131f2762a469584b714648056fbce6a46dd702 / CI 50676531941 / job 156372244279 SUCCESS; governance, npm test, build PASS. 11/11 previously recorded focused local synthetic tests PASS. BIST/US/OPT explicit synthetic spread, adverse tick rounding, commissions, parametric taxes/fees, as-of FX, liquidity/lot/partial fill, delayed BIST quotes, supplied UTC sessions, option multiplier and separate theta stress. Real fee/tax/calendar/quote/latency and execution calibration, order-book/portfolio integration, historical/live performance and target host remain UNKNOWN; no scientific or operational acceptance implied. XPH-0008 OPEN, XPH-0017 CLOSED, OPS/REL gates unchanged. GPU NO (bounded scalar CPU fixture); no runtime, model/order, provider, paid resource, Main/V5 or shared schedule change. Paper Only, 0 TL. 52/146 (35.62%), VAL 3/6, 8/24; acceptance-record CI pending, VAL-004 PLANNED until success. Notion synchronization required; retry if unavailable.",
+  "note": "20.12.2026 — VAL-003 acceptance-record a83b07c9c92fbecd50a9a0d3e727b6b6a77000e3 / CI 50677563905 / job 156375567936 SUCCESS (governance/test/build); Main unchanged, active/queued 0. VAL-004 scoped synthetic bias audit: declared historical membership intervals incl exits, entry/exit known-time, exact engine/date universe coverage, feature availability and train/validation label maturity, exact train-only preprocessing IDs, train-only class weights and validation class-count warning; predeclared trial family including failures, validation-only timestamps, Holm step-down adjusted p-values and deterministic candidate selection; no OOS or activation. 12/12 focused Node 24.24.0 local PASS. Caller-supplied manifest, timestamps, p-values, score and frozen family are not trusted external evidence; durable immutable experiment registry/one-use OOS and complete real data and model calibration remain unverified (VAL-006, XPH-0008 OPEN; XPH-0017 CLOSED). No new dependency, provider, actual data, runtime, paid resource, model/order or Main/V5 change. GPU NO bounded CPU audit, real target host UNKNOWN, no shared schedule change. 52/146 (35.62%), VAL 3/6, 8/24. CI_PENDING; Notion sync required.",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",
@@ -30,7 +30,7 @@
     "execution": "CI_ONLY",
     "runtime_change": false,
     "measurement": "UNKNOWN",
-    "reason": "Scoped synthetic CPU-only cost/fill reference; target host UNKNOWN; no activation.",
+    "reason": "12/12 local synthetic CPU audit; normal CI pending. Target host UNKNOWN, no activation.",
     "shared_schedule": "NO_RUNTIME_CHANGE"
   }
 }
