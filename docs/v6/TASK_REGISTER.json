@@ -967,9 +967,14 @@
       "id": "V6-CLD-004",
       "phase_id": "V6-CLD",
       "title": "Dataset manifest",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 25,
-      "evidence": [],
+      "evidence": [
+        "docs/v6/CLD-004-DATASET-MANIFEST.md",
+        "scripts/v6-cld004-manifest.py",
+        "scripts/test-v6-cld004.py",
+        "20.12.2026 — CLD-003 closure exact HEAD cda9829acd3d842f703506e395cfaa3b8f947e4b / CI 50599444329 / job 156130778370 SUCCESS; governance/test/build PASS, main unchanged, active/queued 0. CLD-004 offline synthetic-only versioned dataset/partition manifest with source/feed/as-of/range/schema/license/revision/code/config/cost/seed and exact count, missing-range veto; canonical manifest SHA256 and length-framed payload SHA256 over verified bytes, individual size/hash, contiguous nonoverlapping partitions, bounded fixture cache, atomic fsync/replace, checkpoint checksum, idempotent resume and orphan recovery, expiry/corruption/missing/duplicate veto, sequential synthetic state hash chain. 14/14 focused local Python 3.12 tests PASS. Actual trusted proof, source rights, runner, immutable persistent storage/lease/retention, full state semantics and single-vs-resumed scientific parity UNKNOWN; XPH-0015 HIGH blocking OPEN pending evidence, CLD-006 and VAL-001/002 required; XPH-0020 HIGH REL-001 unchanged. No real provider/transfer/research dispatch, training, model, dependency, runtime, costs, order or Main/V5 change. CPU-only GPU NO, actual host UNKNOWN; CLD 3/7, 45/146 (30.82%), phases 7/24. CLD-004 CI_PENDING; CLD-005 PLANNED. Notion sync required."
+      ],
       "acceptance": "Versioned partition/checkpoint manifest, idempotent resume, eksik/çift/hash uyumsuz parça reddi. Ayrıntı: docs/v6/CLOUD_BACKTEST_PROTOCOL.md; gerçek test kanıtı görevde eklenir.",
       "commit_sha": null,
       "ci_run_id": null,
