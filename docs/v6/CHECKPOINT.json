@@ -2,7 +2,7 @@
   "schema_version": "1.1.0",
   "plan_version": "1.1",
   "phase_id": "V6-VAL",
-  "task_id": "V6-VAL-004",
+  "task_id": "V6-VAL-005",
   "branch": "v6-foundation",
   "base_sha": "9fe31b4af2c9c0c902b7edc035cf1832442ca05b",
   "main_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
@@ -11,7 +11,7 @@
   "status": "CI_PENDING",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "21.12.2026 — VAL-004 scoped technical DONE: 8e79233eca3354cc1baa36bac12d98fb16bf483d / CI 50678027474 / job 156377009342 SUCCESS; required governance/test/build PASS. Previously recorded 12/12 local synthetic tests PASS. Declared historical universe incl exits, PIT availability, strict label boundaries, exact train-only fit IDs, class balance diagnostics, full declared trial family including failed trials, Holm correction and OOS veto. Actual data completeness, externally valid p-values, durable experiment registry and one-use OOS remain UNKNOWN. XPH-0008 OPEN for VAL-006; XPH-0017 CLOSED; OPS/REL gates unchanged. GPU NO bounded CPU fixture, target host UNKNOWN, no shared schedule/runtime/provider/model/order/paid resource/Main/V5 change. Paper Only, 0 TL. 53/146 (36.30%), VAL 4/6, 8/24; acceptance-record CI pending; VAL-005 PLANNED until success. Notion sync required; retry if unavailable.",
+  "note": "21.12.2026 — VAL-004 acceptance-record 01f7ae333d515d20c88dba477ad6411e9bb612bd / CI 50691672080 / job 156420166348 SUCCESS (governance/test/build); Main unchanged, active/queued 0. VAL-005 synthetic reference: chronological net PnL, closed-trade net EV and PF, equity MDD, explicit period annualization/RF Sharpe/Sortino/Calmar, fractional empirical CVaR loss, turnover, Brier/Pearson IC, PSR/DSR approximate normal-model diagnostics, CSCV mean-net-return PBO over complete pre-holdout matrix, conservative autocorrelation ESS and seeded circular block-bootstrap mean interval. 12/12 focused local Node 24.24.0 PASS. Undefined ratios null, malformed/insolvent/incomplete inputs rejected where applicable. Real return frequency, transaction ledger reconciliation, actual score/label evidence, independent-trial count/dispersion, IID assumptions, true PBO and bootstrap coverage UNKNOWN; no model acceptance or locked OOS release. XPH-0008 OPEN (VAL-006), XPH-0017 CLOSED. Existing candidate libraries not adopted; no new dependency/provider/runtime/order/cost/Main/V5. CPU tiny bounded reference (GPU NO); target host UNKNOWN, no other bot schedule change. Paper Only, 0 TL. 53/146 (36.30%), VAL 4/6, 8/24; CI_PENDING. Notion sync required.",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",
@@ -30,7 +30,7 @@
     "execution": "CI_ONLY",
     "runtime_change": false,
     "measurement": "UNKNOWN",
-    "reason": "Scoped synthetic CPU-only leakage/reference audit; target host UNKNOWN; no activation.",
+    "reason": "12/12 focused synthetic CPU tests; normal hosted CI pending. Target host UNKNOWN; no activation.",
     "shared_schedule": "NO_RUNTIME_CHANGE"
   }
 }

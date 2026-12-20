@@ -1192,9 +1192,15 @@
       "id": "V6-VAL-005",
       "phase_id": "V6-VAL",
       "title": "Metrikler ve istatistik",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 26,
-      "evidence": [],
+      "evidence": [
+        "docs/v6/VAL-005-METRICS.md",
+        "server/backtest/v6-val005-metrics.ts",
+        "server/backtest/v6-val005-metrics.test.ts",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50691672080",
+        "21.12.2026 — VAL-004 acceptance-record 01f7ae333d515d20c88dba477ad6411e9bb612bd / CI 50691672080 / job 156420166348 SUCCESS (governance/test/build); Main unchanged, active/queued 0. VAL-005 synthetic reference: chronological net PnL, closed-trade net EV and PF, equity MDD, explicit period annualization/RF Sharpe/Sortino/Calmar, fractional empirical CVaR loss, turnover, Brier/Pearson IC, PSR/DSR approximate normal-model diagnostics, CSCV mean-net-return PBO over complete pre-holdout matrix, conservative autocorrelation ESS and seeded circular block-bootstrap mean interval. 12/12 focused local Node 24.24.0 PASS. Undefined ratios null, malformed/insolvent/incomplete inputs rejected where applicable. Real return frequency, transaction ledger reconciliation, actual score/label evidence, independent-trial count/dispersion, IID assumptions, true PBO and bootstrap coverage UNKNOWN; no model acceptance or locked OOS release. XPH-0008 OPEN (VAL-006), XPH-0017 CLOSED. Existing candidate libraries not adopted; no new dependency/provider/runtime/order/cost/Main/V5. CPU tiny bounded reference (GPU NO); target host UNKNOWN, no other bot schedule change. Paper Only, 0 TL. 53/146 (36.30%), VAL 4/6, 8/24; CI_PENDING. Notion sync required."
+      ],
       "acceptance": null,
       "commit_sha": null,
       "ci_run_id": null,
