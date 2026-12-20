@@ -98,9 +98,9 @@ def package_record(archive, expected_id, version, expected_hash):
                 "size": archive.stat().st_size, "licenseType": license_type,
                 "license": license_value, "licenseFileSha256": license_digest}
 
-def closure(root, packages):
+def closure(root, packages, projects=PROJECTS):
     all_packages = {}
-    for project in PROJECTS:
+    for project in projects:
         lock = json.loads((root / project).with_name("packages.lock.json").read_text(encoding="utf-8-sig"))
         for group in lock["dependencies"].values():
             for name, item in group.items():

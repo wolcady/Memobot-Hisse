@@ -1,0 +1,299 @@
+{
+  "schema": 1,
+  "sourceCI": "50668895966",
+  "sourceJob": "156348180984",
+  "sourcePin": "aac96bde548e0a0701dea1303ba5de56ec43834b",
+  "sdk": "10.0.405",
+  "scope": "isolated noncommercial synthetic Common portfolio component experiment only",
+  "records": [
+    {
+      "archive": {
+        "id": "CloneExtensions",
+        "version": "1.3.0",
+        "contentSha512": "4YL85qfQuWplSQCIML3qAYb4dOHtujD2hCP0JVvai+jQGiM4HLZ8qFipoMwNOA8k16lTX/MaRVULb0kKAbfoOA==",
+        "archiveSha512": "kJYvxMizsF2cAT244fZXJyaoFsHEMsdVxzj1JBRQ6h2HhXpNvTdbl6ooks5cCMJ3DitX6ruUHF0jrqEKLhRvrg==",
+        "size": 1369131,
+        "licenseType": "url",
+        "license": "",
+        "licenseFileSha256": ""
+      },
+      "review": {
+        "license": "Apache-2.0",
+        "source": "https://github.com/MarcinJuraszek/CloneExtensions/blob/3a14000a39880cee62daa06b20dbe38a611b05aa/LICENSE",
+        "basis": "NuGet exact 1.3.0 project website links owner repo; 2017-03-12 commit project Version=1.3.0 and LICENSE Apache-2.0; no package license field, source evidence only, binary provenance not independently established."
+      }
+    },
+    {
+      "archive": {
+        "id": "fasterflect",
+        "version": "3.0.0",
+        "contentSha512": "nXucxx84mYH+fS9U92a4Ak/MfWP0H204c8D2I64zsOQynnihhavO6HOCUcpp8HfKZMn3aNn01iv1bINnxH7Kow==",
+        "archiveSha512": "E33/keeywhsVxoxh3TfniNi9jPvv0fiK4M0L5lhzFkpJkpqWiCOlEyFrHWCCfWWLqujneKt2e2TK6hMj3a7CFA==",
+        "size": 204765,
+        "licenseType": "expression",
+        "license": "Apache-2.0",
+        "licenseFileSha256": ""
+      },
+      "review": {
+        "license": "Apache-2.0",
+        "source": "https://www.nuget.org/packages/fasterflect/3.0.0",
+        "basis": "Exact signed package nuspec SPDX expression reviewed; no redistribution clearance."
+      }
+    },
+    {
+      "archive": {
+        "id": "MathNet.Numerics",
+        "version": "5.0.0",
+        "contentSha512": "pg1W2VwaEQMAiTpGK840hZgzavnqjlCMTVSbtVCXVyT+7AX4mc1o89SPv4TBlAjhgCOo9c1Y+jZ5m3ti2YgGgA==",
+        "archiveSha512": "/Xe2FnBUMd5xpysjipVPBqKyhge2Lu04vTXRvHeRDSW6UKNkzqeVFnC5QUyyteoBGxGLoZIkB+IRE2x/kNEFtQ==",
+        "size": 4174205,
+        "licenseType": "expression",
+        "license": "MIT",
+        "licenseFileSha256": ""
+      },
+      "review": {
+        "license": "MIT",
+        "source": "https://www.nuget.org/packages/MathNet.Numerics/5.0.0",
+        "basis": "Exact signed package nuspec SPDX expression reviewed; no redistribution clearance."
+      }
+    },
+    {
+      "archive": {
+        "id": "McMaster.Extensions.CommandLineUtils",
+        "version": "2.6.0",
+        "contentSha512": "paiRzqvqdSFdcWVTXn6SzphajrpjFM5ERiGlgccL5J2lgHbty068D63Maqmj0VTG0G9ciP2m/NSIgGnNv8WOLw==",
+        "archiveSha512": "n/Ug6QJdap1DUuJiqc5aABI841cXjjlXnPEcYoIK5zAQwHS8nvCqhF/xJ7VndVygEAs6boKRIRPBgpFlbQlc7w==",
+        "size": 301684,
+        "licenseType": "expression",
+        "license": "Apache-2.0",
+        "licenseFileSha256": ""
+      },
+      "review": {
+        "license": "Apache-2.0",
+        "source": "https://www.nuget.org/packages/McMaster.Extensions.CommandLineUtils/2.6.0",
+        "basis": "Exact signed package nuspec SPDX expression reviewed; no redistribution clearance."
+      }
+    },
+    {
+      "archive": {
+        "id": "Microsoft.IO.RecyclableMemoryStream",
+        "version": "3.0.1",
+        "contentSha512": "s/s20YTVY9r9TPfTrN5g8zPF1YhwxyqO6PxUkrYTGI2B+OGPe9AdajWZrLhFqXIvqIW23fnUE4+ztrUWNU1+9g==",
+        "archiveSha512": "xXlOonyQi1+yRC+qRB6fP4H/o9wp1BoxO1QmQ5I65hBwkFscFcLsrZgJLGubKjtCOsqXnnHtl5covVcrafIKRg==",
+        "size": 177094,
+        "licenseType": "expression",
+        "license": "MIT",
+        "licenseFileSha256": ""
+      },
+      "review": {
+        "license": "MIT",
+        "source": "https://www.nuget.org/packages/Microsoft.IO.RecyclableMemoryStream/3.0.1",
+        "basis": "Exact signed package nuspec SPDX expression reviewed; no redistribution clearance."
+      }
+    },
+    {
+      "archive": {
+        "id": "Newtonsoft.Json",
+        "version": "13.0.2",
+        "contentSha512": "R2pZ3B0UjeyHShm9vG+Tu0EBb2lC8b0dFzV9gVn50ofHXh9Smjk6kTn7A/FdAsC8B5cKib1OnGYOXxRBz5XQDg==",
+        "archiveSha512": "10OuZzusF/2/U8BZg9ui/9uZ1+avjPX+AI1XqjC2xsphXWcsQUDuxRblKetq1azynCC1zAWchvmMgIZWUqzd4Q==",
+        "size": 2441714,
+        "licenseType": "expression",
+        "license": "MIT",
+        "licenseFileSha256": ""
+      },
+      "review": {
+        "license": "MIT",
+        "source": "https://www.nuget.org/packages/Newtonsoft.Json/13.0.2",
+        "basis": "Exact signed package nuspec SPDX expression reviewed; no redistribution clearance."
+      }
+    },
+    {
+      "archive": {
+        "id": "NodaTime",
+        "version": "3.0.5",
+        "contentSha512": "ctgx76GTZ3hcE0lV/XepXskkZ2m3F/XSftwb/a3vK+vSorbT3QhGgWp/ZNb13oyKQhBdFIPiISilvx49LQggtw==",
+        "archiveSha512": "aXEx7FIS6CguKrf0gW6EWcVCyNuPsdz/amIk/b8SIKsRJzeoLKBrrN37Di5/c6SdF6RffWHF3ZEP2NtrX/VVjg==",
+        "size": 406571,
+        "licenseType": "expression",
+        "license": "Apache-2.0",
+        "licenseFileSha256": ""
+      },
+      "review": {
+        "license": "Apache-2.0",
+        "source": "https://www.nuget.org/packages/NodaTime/3.0.5",
+        "basis": "Exact signed package nuspec SPDX expression reviewed; no redistribution clearance."
+      }
+    },
+    {
+      "archive": {
+        "id": "ProDotNetZip",
+        "version": "1.20.0",
+        "contentSha512": "3UQ+ZARja9UbUhIi21UmFxcPiSOg12HdfQvWvnyMjSfWTWIuWitH4XXOKgV7wk9wHZj0f0olOJYFAK52encGZg==",
+        "archiveSha512": "tTPSj4E7QBgkG2+EcZ6if1Sc1H+yP80a0jQMF1BQbDqwweIR0ahDa3uiK6+gSHWGHN7xJRobVqZhmx5sO4dhBg==",
+        "size": 429638,
+        "licenseType": "file",
+        "license": "LICENSE.txt",
+        "licenseFileSha256": "767eab1311d896cd51d27489c0a9d56b16c1d680532727b920e75079f0125ba1"
+      },
+      "review": {
+        "license": "Ms-PL AND BSD-3-Clause AND Apache-2.0 AND Zlib",
+        "source": "https://www.nuget.org/packages/ProDotNetZip/1.20.0/License",
+        "basis": "Exact package bundled license reviewed; preserve notices; isolated build/test, not redistribution."
+      }
+    },
+    {
+      "archive": {
+        "id": "protobuf-net",
+        "version": "3.1.33",
+        "contentSha512": "tv6wc8QvCjGOY/grQ/irxUWqRtHpVzOLY87+jvINxYOD5n0o4TX9RukJ/FRkVyMeQtLLhf/0okQFb4rQgoWt8A==",
+        "archiveSha512": "WBXMD80eHByr64L8T5VpiXPFN/t7aj8pdbO2CVUjHf59PmOC5qLnlFvSsC/L3r4i+kahUYtx2Vb18W2gX++cmQ==",
+        "size": 806760,
+        "licenseType": "expression",
+        "license": "Apache-2.0",
+        "licenseFileSha256": ""
+      },
+      "review": {
+        "license": "Apache-2.0",
+        "source": "https://www.nuget.org/packages/protobuf-net/3.1.33",
+        "basis": "Exact signed package nuspec SPDX expression reviewed; no redistribution clearance."
+      }
+    },
+    {
+      "archive": {
+        "id": "protobuf-net.Core",
+        "version": "3.1.33",
+        "contentSha512": "uq+KLED4Mwx1BnTE5TTtawQgaCRpajcbRKaYsEbY5biWWK1O5+rCBTd6+9EpK6CYxd2POUHkpwTslPs4SCoHOw==",
+        "archiveSha512": "tjf8571kZWr6C1GUE/zXu97nFvnP9EJvIQkXheL7Ochg6RusqnlqqTIOkNdSI3909MtdM3ADxyLM/aB8zrZ/yA==",
+        "size": 861273,
+        "licenseType": "expression",
+        "license": "Apache-2.0",
+        "licenseFileSha256": ""
+      },
+      "review": {
+        "license": "Apache-2.0",
+        "source": "https://www.nuget.org/packages/protobuf-net.Core/3.1.33",
+        "basis": "Exact signed package nuspec SPDX expression reviewed; no redistribution clearance."
+      }
+    },
+    {
+      "archive": {
+        "id": "QLNet",
+        "version": "1.13.1",
+        "contentSha512": "lJrP6Dmr8bqeiqbIce/4RQPOAePFCPzOt2+Wmrqbu5q1egotXx80Flv9rCsZfb443Fi8znM65Lay/PfvJuDfRw==",
+        "archiveSha512": "HLwWtRHWSpjJhvIITzyT4qazk62pNZ0yIBShpCWc807PS049k51RQ+Uc6AY1sNIfjqhysAjmdV1X2w95Vq6qLg==",
+        "size": 4484424,
+        "licenseType": "url",
+        "license": "https://github.com/amaggiulli/QLNet/blob/develop/LICENSE",
+        "licenseFileSha256": ""
+      },
+      "review": {
+        "license": "BSD-3-Clause",
+        "source": "https://github.com/amaggiulli/QLNet/blob/83edcb51c895de1ecda1034a5caf836b4e29c442/LICENSE",
+        "basis": "Exact QLNet-v1.13.1 tag resolved commit; package license URL points to develop; reviewed exact release instead."
+      }
+    },
+    {
+      "archive": {
+        "id": "QuantConnect.pythonnet",
+        "version": "2.0.71",
+        "contentSha512": "MSqU+5ovM52pDZEowPHD8c2rpQ+tgKY9S2bo6SixXJaHFcYqUR8w6brmT4Qq/PCfovjPNzheZNXufJnfC/5EKw==",
+        "archiveSha512": "P+M3C/cokVOGlOvdiepXT2h2buZHWQCRQXalAVnFyZ+RFXjoJke1tpwqQTPIT+mwuC4cho++twXEIKAWDLjjgg==",
+        "size": 555636,
+        "licenseType": "file",
+        "license": "LICENSE",
+        "licenseFileSha256": "e1dc3a6ff017a6800dc27a7220500f512b95fbcd996d38ebbbff85c693245369"
+      },
+      "review": {
+        "license": "MIT",
+        "source": "https://www.nuget.org/packages/QuantConnect.pythonnet/2.0.71/License",
+        "basis": "Exact package license file reviewed via NuGet and digest pinned."
+      }
+    },
+    {
+      "archive": {
+        "id": "SharpZipLib",
+        "version": "1.3.3",
+        "contentSha512": "N8+hwhsKZm25tDJfWpBSW7EGhH/R7EMuiX+KJ4C4u+fCWVc1lJ5zg1u3S1RPPVYgTqhx/C3hxrqUpi6RwK5+Tg==",
+        "archiveSha512": "X2mW44oxhhRJpJO5OH6RCXq+BvPKk25hjmuRQJFpm3MZvafjkqUyqWwGKH6bPCh4YYPF+8ISrCu90QgJFR5tuw==",
+        "size": 655974,
+        "licenseType": "expression",
+        "license": "MIT",
+        "licenseFileSha256": ""
+      },
+      "review": {
+        "license": "MIT",
+        "source": "https://www.nuget.org/packages/SharpZipLib/1.3.3",
+        "basis": "Exact signed package nuspec SPDX expression reviewed; no redistribution clearance."
+      }
+    },
+    {
+      "archive": {
+        "id": "System.ComponentModel.Annotations",
+        "version": "4.7.0",
+        "contentSha512": "0YFqjhp/mYkDGpU0Ye1GjE53HMp9UVfGN7seGpAMttAC0C40v5gw598jCgpbBLMmCo0E5YRLBv5Z2doypO49ZQ==",
+        "archiveSha512": "oG58v7FkIMewZU1tNyqKbnilEobW6I4W0xy0Q/hztjVbTVr83oXNPHwrvS24JJKrDylLingIlI/zmCHCZ5vq1A==",
+        "size": 758451,
+        "licenseType": "expression",
+        "license": "MIT",
+        "licenseFileSha256": ""
+      },
+      "review": {
+        "license": "MIT",
+        "source": "https://www.nuget.org/packages/System.ComponentModel.Annotations/4.7.0",
+        "basis": "Exact signed package nuspec SPDX expression reviewed; no redistribution clearance."
+      }
+    },
+    {
+      "archive": {
+        "id": "System.ComponentModel.Composition",
+        "version": "6.0.0",
+        "contentSha512": "60Qv+F7oxomOjJeTDA5Z4iCyFbQ0B/2Mi5HT+13pxxq0lVnu2ipbWMzFB+RWKr3wWKA8BSncXr9PH/fECwMX5Q==",
+        "archiveSha512": "YWQ3ENu0D2st9ZV+Yj4u3IFcas0Pw7S4c7ymDUooPLb1psNJ53YniX2orSiY2OlRWnssaUsTytnVJa/KfCn5aA==",
+        "size": 368738,
+        "licenseType": "expression",
+        "license": "MIT",
+        "licenseFileSha256": ""
+      },
+      "review": {
+        "license": "MIT",
+        "source": "https://www.nuget.org/packages/System.ComponentModel.Composition/6.0.0",
+        "basis": "Exact signed package nuspec SPDX expression reviewed; no redistribution clearance."
+      }
+    },
+    {
+      "archive": {
+        "id": "System.Security.Permissions",
+        "version": "8.0.0",
+        "contentSha512": "v/BBylw7XevuAsHXoX9dDUUfmBIcUf7Lkz8K3ZXIKz3YRKpw8YftpSir4n4e/jDTKFoaK37AsC3xnk+GNFI1Ow==",
+        "archiveSha512": "cxOezj+xI7L9ouVRnnEv40+rJk45sxQ1gltERD2hjXyik0TDpeQE11GjcjwBXUZSQ8WQl4KND6+oKzd9IaNBAQ==",
+        "size": 538298,
+        "licenseType": "expression",
+        "license": "MIT",
+        "licenseFileSha256": ""
+      },
+      "review": {
+        "license": "MIT",
+        "source": "https://www.nuget.org/packages/System.Security.Permissions/8.0.0",
+        "basis": "Exact signed package nuspec SPDX expression reviewed; no redistribution clearance."
+      }
+    },
+    {
+      "archive": {
+        "id": "System.Windows.Extensions",
+        "version": "8.0.0",
+        "contentSha512": "Obg3a90MkOw9mYKxrardLpY2u0axDMrSmy4JCdq2cYbelM2cUwmUir5Bomvd1yxmPL9h5LVHU1tuKBZpUjfASg==",
+        "archiveSha512": "VVl8vxF4ap2vKsZw9kWs2JKUsxHri2v8rQ4lLP2eivDHoXiqYG7AST6We6ZeuVkIgSISKwbEStMt9HWIFvDvxw==",
+        "size": 201765,
+        "licenseType": "expression",
+        "license": "MIT",
+        "licenseFileSha256": ""
+      },
+      "review": {
+        "license": "MIT",
+        "source": "https://www.nuget.org/packages/System.Windows.Extensions/8.0.0",
+        "basis": "Exact signed package nuspec SPDX expression reviewed; no redistribution clearance."
+      }
+    }
+  ]
+}

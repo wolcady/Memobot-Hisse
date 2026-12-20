@@ -143,7 +143,8 @@
         "CI 50663357223/job 156330885379 .NET SDK 10.0.116, 10.0.204, 10.0.303, 10.0.405 available hosted Windows. Actual exact source build/package security and event-engine run UNKNOWN.",
         "Original pin blocked by DotNetZip 1.16.0 GHSA-xhg6-9j5j-w4vf / CVE-2024-48510. Owner approved isolated derivative only: ProDotNetZip [1.20.0] source 0c4ac53a75af4fd2409dc7060477c998aff3bef5, official NuGet metadata https://www.nuget.org/packages/ProDotNetZip/1.20.0. Temporary source project patch, NuGet exact closure and all-transitive advisory/byte/license review pending. Actual build/portfolio comparator UNKNOWN; original pin unchanged.",
         "CI 50665959578 job 156339054145: source blobs and exact SDK verified, official NuGet restore exit 0 no NU19/advisory in output; BLOCKED_DISCOVERY ValueError before closure list. Distinguish signed archive raw hash vs unsigned contentHash per NuGet official implementation; require signed restore, verify both separate hashes/source and review exact closure. Build/run UNKNOWN.",
-        "CI 50666538671 job 156340884623 restore BLOCKED NU3034, missing trusted signer config. Official NuGet.org 2018/2021/2024 repository certificate pins configured only, require and trusted root true requirement retained; build/run UNKNOWN."
+        "CI 50666538671 job 156340884623 restore BLOCKED NU3034, missing trusted signer config. Official NuGet.org 2018/2021/2024 repository certificate pins configured only, require and trusted root true requirement retained; build/run UNKNOWN.",
+        "CI 50668895966 job 156348180984 signature-required restore and 17 exact candidate package hashes, 18736121 bytes, zero NU/advisory diagnostics, actual closure manifest licenses reviewed for isolated noncommercial test only. Patched-source actual Common chronological portfolio comparator pending; unmodified pin not run, no integration clearance."
       ]
     },
     {
