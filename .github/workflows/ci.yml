@@ -87,6 +87,13 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python scripts/v6-val001-comparator-preflight.py --discover
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: VAL-001 isolated hash-locked VectorBT experiment
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/v6-foundation' && contains(github.event.head_commit.message, '[val001-vectorbt-isolated]') }}
+        shell: pwsh
+        timeout-minutes: 12
+        run: |
+          python scripts/v6-val001-vectorbt-isolated.py --run
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - run: npm ci
       - name: SEC-003 native npm SBOM identity coverage
         if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/v6-foundation' && contains(github.event.head_commit.message, '[sec003-sbom]') }}

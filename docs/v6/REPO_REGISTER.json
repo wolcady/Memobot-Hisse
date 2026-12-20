@@ -123,7 +123,8 @@
         "docs/v6/VAL-001-REPLAY-BENCHMARK.md",
         "Source pin version 1.2.2 / owner approved isolated benchmark only; binary download unavailable, actual dependency/license/security and run UNKNOWN.",
         "https://pypi.org/project/vectorbt/1.2.2/",
-        "Direct wheel SHA256 baa55ade15769e3cac783f9a53924394c34efd2023b6ee9201efd4b0c8f3f794; published provenance metadata links exact source pin. Actual byte/security/lock review pending."
+        "Direct wheel SHA256 baa55ade15769e3cac783f9a53924394c34efd2023b6ee9201efd4b0c8f3f794; published provenance metadata links exact source pin. Actual byte/security/lock review pending.",
+        "CI 50663357223 actual Windows/Python 3.12 binary-only resolver, 67 exact wheel hashes, candidate manifest docs/v6/VAL-001-VECTORBT-WHEEL-CANDIDATES.json. Scoped wheel/license/PyPI advisory gate and isolated actual adapter pending; no runtime approval."
       ]
     },
     {
@@ -136,7 +137,8 @@
       "evidence": [
         "docs/v6/VAL-001-REPLAY-BENCHMARK.md",
         "Source pin net10.0 / owner approved isolated benchmark only; no SDK, actual dependency/security and run UNKNOWN.",
-        "SDK inventory in existing hosted diagnostic pending; no build, release artifact or transitive security clearance."
+        "SDK inventory in existing hosted diagnostic pending; no build, release artifact or transitive security clearance.",
+        "CI 50663357223/job 156330885379 .NET SDK 10.0.116, 10.0.204, 10.0.303, 10.0.405 available hosted Windows. Actual exact source build/package security and event-engine run UNKNOWN."
       ]
     },
     {
