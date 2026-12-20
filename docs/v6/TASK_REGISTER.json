@@ -944,10 +944,16 @@
       "id": "V6-CLD-003",
       "phase_id": "V6-CLD",
       "title": "Kaynaktan çekim ve özel yol",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 25,
-      "evidence": [],
-      "acceptance": null,
+      "evidence": [
+        "docs/v6/CLD-003-SOURCE-PRIVATE-ROUTE.md",
+        "docs/v6/CLD-003-ROUTE-POLICY.json",
+        "scripts/v6-cld003-route.py",
+        "scripts/test-v6-cld003.py",
+        "20.12.2026 — CLD-002 closure exact HEAD b6243a3bdf04974c424584ec904bb20b543688c7 / CI 50588939028 / job 156098327990 SUCCESS, required governance/test/build PASS; Main unchanged, queued/in-progress 0. CLD-003 offline direct-source and private-route reference, exact explicit scoped route approval and expiry, source rights for acquisition/retention/cloud plus redistribution public and training when requested, public CLD-002 exact admission, SEC-005 fresh zero-cost eligibility, no implicit fallback; no credential/endpoint/raw metadata or sensitive content. 12/12 focused local Python tests PASS. All 19 actual source records fail closed, actual approved_routes empty; no provider requests, actual private route/repo, fees, new dependency, data/secret transfer, training, research workflow, runtime/order or Main/V5 change. CPU-only GPU NO, host/runner UNKNOWN. XPH-0020 HIGH blocking OPEN (actual trusted runtime evidence/approval and enforcement not verified); XPH-0015/0016/0021/0029 unchanged. CLD 2/7, overall 44/146 (30.14%), phases 7/24. CLD-003 CI_PENDING; CLD-004 PLANNED. Notion sync required."
+      ],
+      "acceptance": "Scoped offline direct-source/private-route reference and fail-closed reasons, explicit source-operation and exact route/public approval, no automatic fallback; actual XPH-0020 blocking gate remains open pending trusted operational evidence or separately approved handling. Required CI.",
       "commit_sha": null,
       "ci_run_id": null,
       "resource_status": "UNKNOWN"

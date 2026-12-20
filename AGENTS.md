@@ -63,6 +63,6 @@ Her fazda Master Plan repo adaylarının tamamını ve faydalı yeni alternatifl
 - Kabul edilmiş işi başka modelle tekrar yapma. Tek görev/tek gerekli CI; karar, kayıt, test kanıtı ve Notion doğruluğu korunur. Ücretli API/kredi satın alma/yenileme yok. Haftalık kullanım ölçümü kullanıcı bildirimi; tüketim garantisi yok. Faz sonu kullanıcıdan kalan yüzdesini bir kez iste ve fiili görev başarısı/tüketim gözlemine göre öneriyi güncelle.
 
 ## Güncel çalışma konumu — 20.12.2026 (sicil referansı)
-- Son kabul edilen görev: **V6-CLD-002** (teknik kapsam); CLD 2/7, genel **44/146 (%30,14), 7/24 (%29,17)**. Implementasyon SHA `daf38a77b44ebee996170cc4dd05840d42ae00f9`, CI 50556152816/job 155995899540 SUCCESS. Kapanış kayıt CI henüz doğrulanmadı.
-- Aktif faz **06 CLD**; CLD-003 PLANNED, yalnız kapanış CI başarıyla doğrulanınca başla. Araştırma job hard-disabled; 19 kaynak için gerçek cloud/redistribution izni yok, dataset/yayın sicili boş. XPH-0015/0016/0020/0021/0029 OPEN; XPH-0010 OQT-006, REL source gates and host UNKNOWN unchanged.
-- Güncel başlangıç docs/v6/PHASE-06-START.md ve CLD-002-CLOUD-DATA-ADMISSION.md; CHECKPOINT/TASK/PHASE sicilleri ve gerçek HEAD/CI otorite. ADR-0025/0024, Notion sync, Main/V5, Paper Only, 0 TL ve tek görev/tek CI korunur.
+- Son kabul edilen görev: **V6-CLD-002** (teknik kapsam); CLD 2/7, genel **44/146 (%30,14), 7/24 (%29,17)**. Kapanış SHA b6243a3 / CI 50588939028/job 156098327990 SUCCESS.
+- Aktif görev **V6-CLD-003 — Kaynaktan çekim ve özel yol**, CI_PENDING; CLD-004 PLANNED. Actual approved_routes empty; no real source/transfer/private repo/research dispatch; XPH-0020 HIGH blocking OPEN, actual trusted permissions/runtime gate unknown. XPH-0015/0016/0021/0029 and REL source/host gates unchanged.
+- Güncel başlangıç docs/v6/PHASE-06-START.md ve CLD-003-SOURCE-PRIVATE-ROUTE.md; CHECKPOINT/TASK/PHASE sicilleri ve gerçek HEAD/CI otorite. ADR-0025/0024, Notion sync, Main/V5, Paper Only, 0 TL ve tek görev/tek CI korunur.

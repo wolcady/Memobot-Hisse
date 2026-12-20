@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0.0",
+  "scope": "NEW_V6_DIRECT_SOURCE_AND_PRIVATE_ROUTE_REFERENCE",
+  "default": "DENY",
+  "approved_routes": [],
+  "actual_acquisition_authorized": false,
+  "private_repo_creation_authorized": false,
+  "public_raw_allowed": false,
+  "paid_fallback": false,
+  "training_activation_authorized": false
+}
