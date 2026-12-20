@@ -1039,11 +1039,15 @@
       "id": "V6-CLD-007",
       "phase_id": "V6-CLD",
       "title": "Kota, süre ve fallback",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 25,
       "evidence": [
         "XPH-0016 active HIGH blocking incoming from CLD-005; original acceptance/retest with real hosted CPU/RAM/disk capacity, throughput, timeout/OOM/disk, lease, quota and soft-stop/upload reserve verification mandatory; docs/v6/CLD-005-QUEUE-RESOURCE.md",
-        "XPH-0015 active HIGH blocking incoming: authorized persistent artifact/checkpoint recovery, retention, actual bytes, expiry, missing/duplicate/corrupt partition, atomicity/retry mandatory; docs/v6/CLD-006-ARTIFACT-SHADOW.md"
+        "XPH-0015 active HIGH blocking incoming: authorized persistent artifact/checkpoint recovery, retention, actual bytes, expiry, missing/duplicate/corrupt partition, atomicity/retry mandatory; docs/v6/CLD-006-ARTIFACT-SHADOW.md",
+        "docs/v6/CLD-007-QUOTA-FALLBACK.md",
+        "scripts/v6-cld007-quota.py",
+        "scripts/test-v6-cld007.py",
+        "20.12.2026 — CLD-006 closure correction exact HEAD 11a61ca823027cbce62a53ae54048fcd522d6fe3 / CI 50655445278 / job 156306214513 SUCCESS, governance/test/build PASS; Main unchanged, active/queued 0. CLD-007 offline fixture-only quota/retention composition of SEC-005 and CLD-005, exact full 60-minute conservative compute and byte-hour retention reservation, 6-hour hard ceiling, missed schedule/CI priority and no paid/heavy-local fallback; disposable SQLite BEGIN IMMEDIATE single-slot reservation race, exact replay, stale/expired restart fail-closed until external reconciliation; soft stop/cancel/OOM/disk/quota and incomplete/checkpoint reference decisions. 12/12 focused Python 3.12 local PASS (initial Windows fixture handle cleanup corrected with explicit connection close). Proposed fixture retention cap 7 days/10 MiB, not actual GitHub entitlement. No actual account quota, billing API, real shared reservation, Linux runner measurement, persistent storage/byte recovery, checkpoint runtime or trusted egress enforcement verified. XPH-0015 VALIDATING, XPH-0016 IN_PROGRESS, XPH-0029 OPEN all HIGH blocking PENDING_VERIFICATION; unchanged. XPH-0020/0021 REL-001 unchanged. No provider call, dispatch, upload, dependency, runtime, cost, order or Main/V5 change. GPU NO (CPU-only fixture); actual host/runner UNKNOWN. CLD 6/7, 48/146 (32.88%), phases 7/24; CLD-007 CI_PENDING. Notion sync required."
       ],
       "acceptance": "6 saat hard limit, ücretsiz kota/retention, güvenli erteleme; ücretli/otomatik ağır yerel fallback yok. Ayrıntı: docs/v6/CLOUD_BACKTEST_PROTOCOL.md; gerçek test kanıtı görevde eklenir.",
       "commit_sha": null,
