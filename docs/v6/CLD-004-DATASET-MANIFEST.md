@@ -10,3 +10,6 @@
 
 ## Tests
 14 focused local cases: exact final result/flags, partial/restart/retry, interruption orphan, atomic failure, corruption, missing part, invalid checkpoint, expiry/future, manifest identity, duplicate/gap/overlap/missing window, final aggregate hash, sequential chain, bounded/no real source/unknown fields, unknown partition. Standard existing CI adds test script; no research workflow or new dependency.
+
+## CI correction
+20.12.2026 — CLD-004 implementation HEAD f79e06eadff00f435574b196f72785e6857af564, CI 50603443628/job 156143363618 FAILURE in Validate V6 governance registers; npm test/build skipped. GOV-004 checkpoint verifier rejected closure-record SHA/CI as not matching a DONE task evidence pair (checkpoint lacks accepted task evidence). Corrected CHECKPOINT.head_sha/ci_run_id to accepted CLD-003 implementation 6febd835dc492ead379d3cb42ceb8b15f474a284/CI 50589851573; its closure proof cda9829acd3d842f703506e395cfaa3b8f947e4b/50599444329 SUCCESS retained in history. Verified exact DONE and CI_EVIDENCE match deterministically; no validator, manifest code, tests, gate, risk, budget, Main/V5 or runtime changes. CLD-004 CI_PENDING, CLD-005 PLANNED, XPH-0015 HIGH OPEN, 45/146; a single correction CI required.
