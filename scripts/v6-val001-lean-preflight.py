@@ -25,6 +25,27 @@ OLD = '<PackageReference Include="DotNetZip" Version="1.16.0" />'
 NEW = '<PackageReference Include="ProDotNetZip" Version="[1.20.0]" />'
 MAX_PACKAGE_BYTES = 512 * 1024**2
 NUGET_SOURCE = "https://api.nuget.org/v3/index.json"
+# Official NuGet repository signing certificate pins; historical signatures retain their timestamps.
+# https://learn.microsoft.com/en-us/nuget/reference/nuget-config-file
+REPOSITORY_CERTIFICATES = (
+    "0E5F38F57DC1BCC806D8494F4F90FBCEDD988B46760709CBEEC6F4219AA6157D",
+    "5A2901D6ADA3D18260B9C6DFE2133C95D74B9EEF6AE0E5DC334C8454D1477DF4",
+    "1F4B311D9ACC115C8DC8018B5A49E00FCE6DA8E2855F9F014CA6F34570BC482D",
+)
+
+def nuget_config():
+    root = ET.Element("configuration")
+    ET.SubElement(ET.SubElement(root, "config"), "add", key="signatureValidationMode", value="require")
+    for tag in ("packageSources", "auditSources"):
+        group = ET.SubElement(root, tag)
+        ET.SubElement(group, "clear")
+        ET.SubElement(group, "add", key="nuget.org", value=NUGET_SOURCE)
+    signers = ET.SubElement(root, "trustedSigners")
+    ET.SubElement(signers, "clear")
+    repository = ET.SubElement(signers, "repository", name="nuget.org", serviceIndex=NUGET_SOURCE)
+    for fingerprint in REPOSITORY_CERTIFICATES:
+        ET.SubElement(repository, "certificate", fingerprint=fingerprint, hashAlgorithm="SHA256", allowUntrustedRoot="false")
+    return ET.tostring(root, encoding="unicode")
 
 def git_blob(data):
     return hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
@@ -143,7 +164,7 @@ def discover():
                 if entry.get("Include", "").lower() == "dotnetzip":
                     raise ValueError("unsafe original dependency")
         config = root / "NuGet.Config"
-        config.write_text('<configuration><config><add key="signatureValidationMode" value="require" /></config><packageSources><clear/><add key="nuget.org" value="https://api.nuget.org/v3/index.json" /></packageSources><auditSources><clear/><add key="nuget.org" value="https://api.nuget.org/v3/index.json" /></auditSources></configuration>', encoding="utf-8")
+        config.write_text(nuget_config(), encoding="utf-8")
         version = subprocess.run(["dotnet", "--version"], cwd=root, env=env, capture_output=True, text=True, timeout=30)
         if version.returncode or version.stdout.strip() != SDK:
             raise ValueError("exact SDK unavailable")
@@ -160,8 +181,8 @@ def discover():
         diagnostics = sorted(set(re.findall(r"\bNU\d{4}\b", result.stdout + result.stderr)))
         advisories = sorted(set(re.findall(r"https://github\.com/advisories/GHSA-[a-z0-9-]+", result.stdout + result.stderr)))
         print(json.dumps({"sdk": SDK, "sourcePin": PIN, "sourceBlobs": PROJECTS,
-              "restoreExit": result.returncode, "diagnosticCodes": diagnostics, "advisories": advisories}))
-        if result.returncode:
+              "restoreExit": result.returncode, "diagnosticCodes": diagnostics, "advisories": advisories, "repositorySignerPins": REPOSITORY_CERTIFICATES}))
+        if result.returncode or any(x.startswith("NU3") for x in diagnostics):
             print("VAL001_LEAN BLOCKED_RESTORE")
             return
         records = closure(root, packages)
@@ -220,7 +241,13 @@ def self_test():
             pass
         else:
             raise AssertionError("unsigned package accepted")
-    print("VAL001_LEAN preflight self-test 12/12 PASS")
+    config = ET.fromstring(nuget_config())
+    assert config.find("./config/add").attrib == {"key": "signatureValidationMode", "value": "require"}
+    assert all(config.find(f"./{tag}/add").attrib == {"key": "nuget.org", "value": NUGET_SOURCE} and config.find(f"./{tag}/clear") is not None for tag in ("packageSources", "auditSources"))
+    repo = config.find("./trustedSigners/repository")
+    assert repo.attrib == {"name": "nuget.org", "serviceIndex": NUGET_SOURCE} and config.find("./trustedSigners/clear") is not None and config.find("./trustedSigners/author") is None
+    assert tuple(c.attrib["fingerprint"] for c in repo.findall("certificate")) == REPOSITORY_CERTIFICATES and all(c.attrib["hashAlgorithm"] == "SHA256" and c.attrib["allowUntrustedRoot"] == "false" and re.fullmatch(r"[0-9A-F]{64}", c.attrib["fingerprint"]) for c in repo.findall("certificate"))
+    print("VAL001_LEAN preflight self-test 16/16 PASS")
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
