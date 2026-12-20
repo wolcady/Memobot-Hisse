@@ -895,7 +895,7 @@
     {
       "id": "V6-XPH-0017",
       "title": "Parçalı ve tek-parça backtest eşdeğerliği",
-      "status": "IN_PROGRESS",
+      "status": "CLOSED",
       "source_task_id": "V6-GOV-005",
       "target_task_id": "V6-VAL-002",
       "relation": "BLOCKS",
@@ -911,11 +911,14 @@
         "V6-ADR-0032",
         "V6-CHG-0020",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/50670410435",
-        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50670410435/job/156352947034"
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50670410435/job/156352947034",
+        "docs/v6/VAL-002-PIT-OOS.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50673145102",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50673145102/job/156361567555"
       ],
       "finding_type": "BACKTEST_PARITY",
       "target_phase_id": "V6-VAL",
-      "verification": "PENDING_VERIFICATION",
+      "verification": "VERIFIED",
       "temporary_mitigation": "Plan kaydı; çalışma kodu/aktivasyon yok. Mevcut limitler ve güvenlik korunur.",
       "retest_plan": "Tek-parça vs parçalı, duplicate/missing/corrupt, warmup ve VAL-002 PIT/OOS. V6-VAL-002: retain original CPU reference parity and incomplete/duplicate/missing/corrupt veto, warmup/PIT/OOS and merged series metrics; no scientific/operational acceptance until verified.",
       "due_phase_id": "V6-VAL",
@@ -950,6 +953,30 @@
           "acceptance_evidence": [],
           "retest_evidence": [],
           "approval_ref": "20.12.2026 — owner: 'devam' in direct response to the proposed VAL-001 scoped technical acceptance and active retarget of XPH-0017 to VAL-002 preserving HIGH blocking. Interpreted as authorization to proceed with that stated proposal only; no waiver, deployment, production or model authorization.",
+          "deferred_to_task_id": null
+        },
+        {
+          "status": "CLOSED",
+          "reason": "Owner-approved scoped technical CPU reference parity and PIT/OOS fold/merged metrics retest verified; no waiver or actual production, host, remote orchestration, durable OOS/model authorization.",
+          "evidence": [
+            "docs/v6/VAL-001-REPLAY-BENCHMARK.md",
+            "docs/v6/VAL-002-PIT-OOS.md",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50670410435",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50673145102",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50673145102/job/156361567555"
+          ],
+          "commit_sha": "e56daa92e20c7096823869543e0500b165f539cf",
+          "ci_run_id": 50673145102,
+          "acceptance_evidence": [
+            "VAL-001 50670410435: synthetic CPU replay one-shot / partition / fresh process resume decision/fill/cash/lot/order/equity/PnL/risk/feature/RNG parity, actual isolated VectorBT and patched LEAN components match external signed-order fixture.",
+            "VAL-002 50673145102: immutable synthetic PIT snapshots, chronological anchored/rolling split and delayed label veto, CPCV combination/purge/embargo diagnostic, in-process OOS candidate selection/reuse veto, feature-only warmup and every fold cut state restore.",
+            "VAL-002 merged chronological equity/PnL/PF/MDD/sample Sharpe computed from complete continuous ledger; single versus split exact; incomplete/reset/corrupt/duplicate/reordered manifest veto."
+          ],
+          "retest_evidence": [
+            "VAL-001 exact accepted reference b27d79b2346d5bd06d76bb9c51567c62805c8c18 / 50670410435 / job 156352947034; six focused cases, all 11 replay cut points and actual fresh process restore.",
+            "VAL-002 12/12 focused local Node 24.24.0 synthetic cases PASS; exact correction SHA e56daa92e20c7096823869543e0500b165f539cf / CI 50673145102 / job 156361567555 required governance/test/build PASS, 537 total (531 PASS, 6 SKIP, 0 FAIL)."
+          ],
+          "approval_ref": "20.12.2026 — owner explicitly: 'VAL-002 teknik kabulünü ve XPH-0017 kapanışını onaylıyorum. XPH-0008 açık kalsın. Devam.' Scoped technical acceptance only; no production, model, risk, deployment or data authorization.",
           "deferred_to_task_id": null
         }
       ]

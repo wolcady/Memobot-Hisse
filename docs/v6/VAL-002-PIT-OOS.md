@@ -1,6 +1,6 @@
 # V6-VAL-002 — PIT / OOS fold contract
 
-Status: CI_PENDING (not accepted). Prior VAL-001 acceptance-record CI [50671714496](https://github.com/wolcady/Memobot-Hisse/actions/runs/50671714496) succeeded. No accepted comparator rerun.
+Status: scoped technical DONE; acceptance-record CI pending. Prior VAL-001 acceptance-record CI [50671714496](https://github.com/wolcady/Memobot-Hisse/actions/runs/50671714496) succeeded. No accepted comparator rerun.
 
 ## Reference scope
 - Independent immutable synthetic BIST/US/OPT snapshot identities. Feature known time <= observation time; label maturity <= snapshot as-of. For validation fold train, label end and known time must precede first validation observation strictly. Selection validation labels must mature strictly before locked final OOS. No actual data access or model fit.
@@ -20,3 +20,11 @@ XPH-0017 remains HIGH blocking IN_PROGRESS, PENDING_VERIFICATION; XPH-0008 remai
 ## Correction — 20.12.2026
 
 20.12.2026 — VAL-002 first implementation 37d40809a23dc982ef6868ad9920f8ef6452d56e / CI 50672857337 / job 156360687269 FAILURE: register validation PASS but GOV-004 handoff self-test rejected checkpoint lacks accepted task evidence. npm test/build skipped. Cause: checkpoint head_sha/ci_run_id must reference DONE task implementation evidence, not acceptance-record commit/run. Restore VAL-001 accepted pair b27d79b2346d5bd06d76bb9c51567c62805c8c18 / 50670410435; closure CI 50671714496 SUCCESS remains documented separately. Exact guard predicate reproduced: rejected old pair, accepted restored pair. New VAL-002 Node v24.24.0 focused tests now executed in isolated Linux workspace: 12/12 PASS, 0 FAIL; no previously accepted test rerun. No validator/source/runtime change. One correction CI pending, task remains CI_PENDING; XPH-0017 HIGH blocking and XPH-0008 unchanged. CPU tiny fixture, GPU NO, actual target host UNKNOWN, Paper Only, 0 TL, Main/V5 protected. Notion sync required.
+
+## Technical acceptance — 20.12.2026
+
+20.12.2026 — VAL-002 scoped technical DONE, e56daa92e20c7096823869543e0500b165f539cf / CI 50673145102 / job 156361567555 SUCCESS required governance/test/build; Node 537 (531 PASS, 6 SKIP, 0 FAIL). 12/12 focused local synthetic tests PASS. Prior VAL-001 accepted reference evidence preserved; combined scientific fixture proof satisfies XPH-0017 original CPU reference parity and warmup/PIT/OOS/merged metrics retest. Owner approved XPH-0017 CLOSED VERIFIED; historical HIGH/BLOCKS/blocking and original acceptance/retest retained (not waived). XPH-0008 OPEN unchanged for actual experiment-level durable OOS and multiple testing at VAL-004/006. CPCV suitability diagnostic only, no actual stitched paths/PBO; in-process OOS gate only, no independent persistent authorization or real strategy/historical/model/production/remote/host proof. R53 candidate source-only; no installation or adoption. REL/OPS gates unchanged. CPU tiny fixture, GPU NO, actual target host UNKNOWN; no runtime, provider, order, main/V5 or cost change. Paper Only, 0 TL. 51/146 (34.93%), VAL 2/6, 8/24; acceptance-record CI pending; VAL-003 PLANNED until verified.
+
+20.12.2026 — owner explicitly: 'VAL-002 teknik kabulünü ve XPH-0017 kapanışını onaylıyorum. XPH-0008 açık kalsın. Devam.' Scoped technical acceptance only; no production, model, risk, deployment or data authorization.
+
+V6-ADR-0033 / V6-CHG-0021

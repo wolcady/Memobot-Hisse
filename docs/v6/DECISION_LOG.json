@@ -1277,6 +1277,51 @@
           "ci_run_id": 50670410435
         }
       ]
+    },
+    {
+      "phase_id": "V6-VAL",
+      "owner": "V6-VAL",
+      "source_task_id": "V6-VAL-002",
+      "category": "RISK",
+      "approval_ref": "20.12.2026 — owner explicitly: 'VAL-002 teknik kabulünü ve XPH-0017 kapanışını onaylıyorum. XPH-0008 açık kalsın. Devam.' Scoped technical acceptance only; no production, model, risk, deployment or data authorization.",
+      "evidence": [
+        "docs/v6/VAL-001-REPLAY-BENCHMARK.md",
+        "docs/v6/VAL-002-PIT-OOS.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50670410435",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50673145102",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50673145102/job/156361567555",
+        "V6-ADR-0033",
+        "V6-CHG-0021"
+      ],
+      "rationale": "VAL-001/002 combined deterministic replay and fold/merged metric parity verified. Actual experiment-level OOS, multiple testing and OPS/REL operational gates remain.",
+      "id": "V6-ADR-0033",
+      "title": "VAL-002 teknik kabulü ve XPH-0017 kapanışı",
+      "status": "DONE",
+      "alternatives": [
+        "Keep technical parity open",
+        "Close verified scoped CPU parity (selected)",
+        "Waive remaining scientific or operational gates (rejected)"
+      ],
+      "consequences": "XPH-0017 CLOSED VERIFIED via accepted scoped technical CPU replay/fold/metric evidence, XPH-0008 OPEN unchanged; original HIGH/BLOCKS/acceptance/retest retained, not waived.",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "XPH-0017 CLOSED VERIFIED via accepted scoped technical CPU replay/fold/metric evidence, XPH-0008 OPEN unchanged; original HIGH/BLOCKS/acceptance/retest retained, not waived.",
+          "evidence": [
+            "docs/v6/VAL-001-REPLAY-BENCHMARK.md",
+            "docs/v6/VAL-002-PIT-OOS.md",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50670410435",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50673145102",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50673145102/job/156361567555",
+            "V6-ADR-0033",
+            "V6-CHG-0021"
+          ],
+          "approval_ref": "20.12.2026 — owner explicitly: 'VAL-002 teknik kabulünü ve XPH-0017 kapanışını onaylıyorum. XPH-0008 açık kalsın. Devam.' Scoped technical acceptance only; no production, model, risk, deployment or data authorization.",
+          "commit_sha": "e56daa92e20c7096823869543e0500b165f539cf",
+          "ci_run_id": 50673145102
+        }
+      ]
     }
   ]
 }
