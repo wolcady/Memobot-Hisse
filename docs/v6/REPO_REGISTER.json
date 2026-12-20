@@ -126,7 +126,8 @@
         "Direct wheel SHA256 baa55ade15769e3cac783f9a53924394c34efd2023b6ee9201efd4b0c8f3f794; published provenance metadata links exact source pin. Actual byte/security/lock review pending.",
         "CI 50663357223 actual Windows/Python 3.12 binary-only resolver, 67 exact wheel hashes, candidate manifest docs/v6/VAL-001-VECTORBT-WHEEL-CANDIDATES.json. Scoped wheel/license/PyPI advisory gate and isolated actual adapter pending; no runtime approval.",
         "CI 50664109181 / job 156333245779 overall SUCCESS but BLOCKED_REGISTRY_GATE, 62/67 passed. Five exact official license metadata cues reviewed and narrow pin-bound parser corrected; actual comparator not run, no waiver or runtime approval.",
-        "CI 50664609452/job 156334814953 actual isolated VectorBT 1.2.2 PASS, 67 hash-verified wheel bytes, 160047050 bytes, six fills and 12 cash/equity points matched synthetic external signed orders. Cold import/JIT fixture 15.984s; no production integration or scientific/host acceptance."
+        "CI 50664609452/job 156334814953 actual isolated VectorBT 1.2.2 PASS, 67 hash-verified wheel bytes, 160047050 bytes, six fills and 12 cash/equity points matched synthetic external signed orders. Cold import/JIT fixture 15.984s; no production integration or scientific/host acceptance.",
+        "Scoped benchmark accepted in VAL-001; candidate status retained, no production integration approval."
       ]
     },
     {
@@ -145,7 +146,8 @@
         "CI 50665959578 job 156339054145: source blobs and exact SDK verified, official NuGet restore exit 0 no NU19/advisory in output; BLOCKED_DISCOVERY ValueError before closure list. Distinguish signed archive raw hash vs unsigned contentHash per NuGet official implementation; require signed restore, verify both separate hashes/source and review exact closure. Build/run UNKNOWN.",
         "CI 50666538671 job 156340884623 restore BLOCKED NU3034, missing trusted signer config. Official NuGet.org 2018/2021/2024 repository certificate pins configured only, require and trusted root true requirement retained; build/run UNKNOWN.",
         "CI 50668895966 job 156348180984 signature-required restore and 17 exact candidate package hashes, 18736121 bytes, zero NU/advisory diagnostics, actual closure manifest licenses reviewed for isolated noncommercial test only. Patched-source actual Common chronological portfolio comparator pending; unmodified pin not run, no integration clearance.",
-        "CI 50670069630 job 156351871213 FAILURE exact source worktree project blob gate before restore/build/run. Binary git commit blob verification plus EOL-only checkout equivalence and writing exact verified bytes correction, no source identity waiver. Actual comparator UNKNOWN."
+        "CI 50670069630 job 156351871213 FAILURE exact source worktree project blob gate before restore/build/run. Binary git commit blob verification plus EOL-only checkout equivalence and writing exact verified bytes correction, no source identity waiver. Actual comparator UNKNOWN.",
+        "CI 50670410435 job 156352947034 actual isolated patched-source LEAN Common PASS: 17/17 signed locked packages, build 39.173s, execution 0.9s, 6 fills/12 cash-equity points zero error. External signed order stream only. Original unmodified source not executed, no production integration or redistribution clearance."
       ]
     },
     {

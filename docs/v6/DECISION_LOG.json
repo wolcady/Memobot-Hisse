@@ -1236,6 +1236,47 @@
           "ci_run_id": 50658328050
         }
       ]
+    },
+    {
+      "phase_id": "V6-VAL",
+      "owner": "V6-VAL",
+      "source_task_id": "V6-VAL-001",
+      "category": "RISK",
+      "approval_ref": "20.12.2026 — owner: 'devam' in direct response to the proposed VAL-001 scoped technical acceptance and active retarget of XPH-0017 to VAL-002 preserving HIGH blocking. Interpreted as authorization to proceed with that stated proposal only; no waiver, deployment, production or model authorization.",
+      "evidence": [
+        "docs/v6/VAL-001-REPLAY-BENCHMARK.md",
+        "V6-ADR-0032",
+        "V6-CHG-0020",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50670410435",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50670410435/job/156352947034"
+      ],
+      "rationale": "Deterministic fixture resume/parity and both actual third-party comparator components pass; remaining original PIT/OOS, fold/warmup and joined metrics acceptance stays active at VAL-002.",
+      "id": "V6-ADR-0032",
+      "title": "VAL-001 teknik kabulü ve XPH-0017 aktif doğrulama",
+      "status": "DONE",
+      "alternatives": [
+        "Keep VAL-001 open",
+        "Active retarget with all blockers retained (selected)",
+        "Waive actual evidence (rejected)"
+      ],
+      "consequences": "XPH-0017 IN_PROGRESS HIGH blocking at VAL-002, BLOCKS and PENDING_VERIFICATION unchanged; original acceptance/retest including warmup/PIT/OOS retained. No waiver or operational authorization.",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "XPH-0017 IN_PROGRESS HIGH blocking at VAL-002, BLOCKS and PENDING_VERIFICATION unchanged; original acceptance/retest including warmup/PIT/OOS retained. No waiver or operational authorization.",
+          "evidence": [
+            "docs/v6/VAL-001-REPLAY-BENCHMARK.md",
+            "V6-ADR-0032",
+            "V6-CHG-0020",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50670410435",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50670410435/job/156352947034"
+          ],
+          "approval_ref": "20.12.2026 — owner: 'devam' in direct response to the proposed VAL-001 scoped technical acceptance and active retarget of XPH-0017 to VAL-002 preserving HIGH blocking. Interpreted as authorization to proceed with that stated proposal only; no waiver, deployment, production or model authorization.",
+          "commit_sha": "b27d79b2346d5bd06d76bb9c51567c62805c8c18",
+          "ci_run_id": 50670410435
+        }
+      ]
     }
   ]
 }

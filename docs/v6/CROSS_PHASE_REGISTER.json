@@ -895,9 +895,9 @@
     {
       "id": "V6-XPH-0017",
       "title": "Parçalı ve tek-parça backtest eşdeğerliği",
-      "status": "OPEN",
+      "status": "IN_PROGRESS",
       "source_task_id": "V6-GOV-005",
-      "target_task_id": "V6-VAL-001",
+      "target_task_id": "V6-VAL-002",
       "relation": "BLOCKS",
       "severity": "HIGH",
       "blocking": true,
@@ -906,13 +906,18 @@
       "evidence": [
         "docs/v6/CLOUD_BACKTEST_PROTOCOL.md",
         "V6-ADR-0006",
-        "V6-CHG-0003"
+        "V6-CHG-0003",
+        "docs/v6/VAL-001-REPLAY-BENCHMARK.md",
+        "V6-ADR-0032",
+        "V6-CHG-0020",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50670410435",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50670410435/job/156352947034"
       ],
       "finding_type": "BACKTEST_PARITY",
       "target_phase_id": "V6-VAL",
       "verification": "PENDING_VERIFICATION",
       "temporary_mitigation": "Plan kaydı; çalışma kodu/aktivasyon yok. Mevcut limitler ve güvenlik korunur.",
-      "retest_plan": "Tek-parça vs parçalı, duplicate/missing/corrupt, warmup ve VAL-002 PIT/OOS.",
+      "retest_plan": "Tek-parça vs parçalı, duplicate/missing/corrupt, warmup ve VAL-002 PIT/OOS. V6-VAL-002: retain original CPU reference parity and incomplete/duplicate/missing/corrupt veto, warmup/PIT/OOS and merged series metrics; no scientific/operational acceptance until verified.",
       "due_phase_id": "V6-VAL",
       "related_id": null,
       "history": [
@@ -928,6 +933,23 @@
           "acceptance_evidence": [],
           "retest_evidence": [],
           "approval_ref": null,
+          "deferred_to_task_id": null
+        },
+        {
+          "status": "IN_PROGRESS",
+          "reason": "XPH-0017 IN_PROGRESS HIGH blocking at VAL-002, BLOCKS and PENDING_VERIFICATION unchanged; original acceptance/retest including warmup/PIT/OOS retained. No waiver or operational authorization.",
+          "evidence": [
+            "docs/v6/VAL-001-REPLAY-BENCHMARK.md",
+            "V6-ADR-0032",
+            "V6-CHG-0020",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50670410435",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50670410435/job/156352947034"
+          ],
+          "commit_sha": "b27d79b2346d5bd06d76bb9c51567c62805c8c18",
+          "ci_run_id": 50670410435,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": "20.12.2026 — owner: 'devam' in direct response to the proposed VAL-001 scoped technical acceptance and active retarget of XPH-0017 to VAL-002 preserving HIGH blocking. Interpreted as authorization to proceed with that stated proposal only; no waiver, deployment, production or model authorization.",
           "deferred_to_task_id": null
         }
       ]

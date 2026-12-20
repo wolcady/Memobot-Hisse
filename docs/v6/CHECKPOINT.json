@@ -6,12 +6,12 @@
   "branch": "v6-foundation",
   "base_sha": "9fe31b4af2c9c0c902b7edc035cf1832442ca05b",
   "main_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
-  "head_sha": "6d41e5f34c8af6a0bd4d6decc3a1ef1e9afda1c2",
-  "ci_run_id": 50658328050,
+  "head_sha": "b27d79b2346d5bd06d76bb9c51567c62805c8c18",
+  "ci_run_id": 50670410435,
   "status": "CI_PENDING",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "20.12.2026 — exact f34f8f5c512469f5d06d4795f2651280b060ec40 / CI 50670069630 job 156351871213 FAILURE in LEAN actual comparator source checkout project blob gate, before NuGet restore/build/run; required governance PASS, Node test/build skipped. New manifest gate self-test 8/8 PASS; source checkout pinned commit completed but worktree project file raw hash mismatched. Exact upstream .gitattributes uses '* text=auto'; Windows checkout end-of-line normalization is likely explanation, prior error omitted actual project/raw hash so exact cause not confirmed. Correction: configure core.eol=lf, use binary git cat-file blob PIN:path, independently check exact previously verified blob SHA1 for each of four projects, reject non-CRLF/LF worktree content differences, write exact raw bytes then apply only approved temporary compression replacement. Safe project/expected SHA/checkout bytes equality diagnostic. Four targeted local source integrity checks PASS incl. exact and EOL-only success, altered blob and non-EOL checkout rejection. Same opt-in single CI; no source identity/hash waiver, package manifest/signature/audit/closure gate retained. No accepted VectorBT test rerun; actual LEAN build/comparison UNKNOWN, XPH-0017 OPEN HIGH blocking, host UNKNOWN. Main/V5 protected, Paper Only, 0 TL; 49/146, 8/24, VAL 0/6; CI_PENDING; Notion sync required.",
+  "note": "20.12.2026 — VAL-001 scoped technical DONE. Exact implementation b27d79b2346d5bd06d76bb9c51567c62805c8c18 / CI 50670410435 / job 156352947034 SUCCESS required governance/test/build, Node 525 (519 PASS, 6 SKIP, 0 FAIL). Existing replay 6/6 focused tests incl. all 11 cut points, single-bar partitions, actual disposable checkpoint and fresh child process resume, decision/fill/cash/lot/order/equity/PnL/risk/feature/RNG parity and duplicate/gap/incomplete/corrupt/expired veto. Actual isolated VectorBT 1.2.2 CI 50664609452/job 156334814953: 67/67 hash verified wheels, six fills and 12 cash/equity points PASS, cold import/JIT 15.984s. Actual isolated patched LEAN Common: exact source pin aac96bde548e0a0701dea1303ba5de56ec43834b temporary ProDotNetZip 1.20.0 only; original DotNetZip vulnerable source not executed. All 4 Git blobs exact, restore exit 0 no NU diagnostics, signed exact reviewed 17/17 package content/archive/license records 18736121 bytes, build 39.173s, execution 0.9s; six fills, twelve cash/equity points PASS; max cash/equity error 0 USD, final cash/equity 999.08619880 USD, total fees 0.1046012 USD. Same synthetic signed external orders, actual LEAN portfolio/slippage/fee and VectorBT order-accounting components; no full Launcher, independent signal generation, strategy profitability, live/full-historical, production, host or redistribution clearance. Owner approved scoped technical acceptance and active XPH-0017 retarget to VAL-002 IN_PROGRESS HIGH blocking BLOCKS PENDING_VERIFICATION; original acceptance and retest incl warmup/PIT/OOS preserved; no defer/waiver. V6-ADR-0032/V6-CHG-0020. XPH-0015/0016/0029 and REL gates unchanged. CPU-only hosted fixture, GPU NO; actual target host UNKNOWN and no runtime/measurement/other bot schedule change. No private data/market provider/order/cost/Main/V5 changes. VAL 1/6 scoped, 50/146 (34.25%), 8/24 (33.33%); acceptance-record CI pending, VAL-002 PLANNED until verified.",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",
@@ -30,7 +30,7 @@
     "execution": "CI_ONLY",
     "runtime_change": false,
     "measurement": "UNKNOWN",
-    "reason": "Fix Windows git worktree vs raw object identity checks for isolated source build; real target host UNKNOWN.",
+    "reason": "Scoped synthetic replay and real isolated comparator success. Target host resources UNKNOWN, no activation.",
     "shared_schedule": "NO_RUNTIME_CHANGE"
   }
 }
