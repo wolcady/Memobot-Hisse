@@ -1150,18 +1150,21 @@
       "id": "V6-VAL-003",
       "phase_id": "V6-VAL",
       "title": "Gerçekçi maliyet ve dolum",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 26,
       "evidence": [
         "docs/v6/VAL-003-COST-FILL.md",
         "server/backtest/v6-val003-fill.ts",
         "server/backtest/v6-val003-fill.test.ts",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/50675622551",
-        "20.12.2026 — VAL-002 acceptance-record CI 50675622551 / job 156369377086 SUCCESS at 9a77c6b9ab8aababe0156bde103a4ec92397b57a, governance/test/build PASS. Main unchanged, no active/queued CI. VAL-003 first increment: dependency-free synthetic per-market conservative quote-based cost/fill reference: bid/ask half-spread, adverse tick-rounded slippage, commission/minimum, explicit exchange and parametric tax/fee bases, as-of FX, lot/participation/partial, cash and long inventory, BIST configurable delay and max age, supplied UTC US/option session windows, contract multiplier, separate linear theta stress (not transaction fee). 11/11 focused Node v24.24.0 local PASS (synthetic Linux fixture; no prior accepted tests manually rerun). No actual exchange/broker fee/tax/calendar/latency/quotation calibration, order-book queue/market impact/assignment, portfolio execution integration, real data or fill probability claim. Prior scoped VectorBT/LEAN comparators not rerun; no new dependency or adoption. Actual target host UNKNOWN, GPU NO tiny CPU fixture, no other bot schedule/runtime, provider, model/order, deployment, paid resource or Main/V5 change. XPH-0017 CLOSED retained, XPH-0008 OPEN and OPS/REL gates unchanged. Paper Only, 0 TL. 51/146 (34.93%), VAL 2/6, 8/24; CI_PENDING."
+        "20.12.2026 — VAL-002 acceptance-record CI 50675622551 / job 156369377086 SUCCESS at 9a77c6b9ab8aababe0156bde103a4ec92397b57a, governance/test/build PASS. Main unchanged, no active/queued CI. VAL-003 first increment: dependency-free synthetic per-market conservative quote-based cost/fill reference: bid/ask half-spread, adverse tick-rounded slippage, commission/minimum, explicit exchange and parametric tax/fee bases, as-of FX, lot/participation/partial, cash and long inventory, BIST configurable delay and max age, supplied UTC US/option session windows, contract multiplier, separate linear theta stress (not transaction fee). 11/11 focused Node v24.24.0 local PASS (synthetic Linux fixture; no prior accepted tests manually rerun). No actual exchange/broker fee/tax/calendar/latency/quotation calibration, order-book queue/market impact/assignment, portfolio execution integration, real data or fill probability claim. Prior scoped VectorBT/LEAN comparators not rerun; no new dependency or adoption. Actual target host UNKNOWN, GPU NO tiny CPU fixture, no other bot schedule/runtime, provider, model/order, deployment, paid resource or Main/V5 change. XPH-0017 CLOSED retained, XPH-0008 OPEN and OPS/REL gates unchanged. Paper Only, 0 TL. 51/146 (34.93%), VAL 2/6, 8/24; CI_PENDING.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50676531941",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50676531941/job/156372244279",
+        "20.12.2026 — VAL-003 scoped technical DONE: 43131f2762a469584b714648056fbce6a46dd702 / CI 50676531941 / job 156372244279 SUCCESS; governance, npm test, build PASS. 11/11 previously recorded focused local synthetic tests PASS. BIST/US/OPT explicit synthetic spread, adverse tick rounding, commissions, parametric taxes/fees, as-of FX, liquidity/lot/partial fill, delayed BIST quotes, supplied UTC sessions, option multiplier and separate theta stress. Real fee/tax/calendar/quote/latency and execution calibration, order-book/portfolio integration, historical/live performance and target host remain UNKNOWN; no scientific or operational acceptance implied. XPH-0008 OPEN, XPH-0017 CLOSED, OPS/REL gates unchanged. GPU NO (bounded scalar CPU fixture); no runtime, model/order, provider, paid resource, Main/V5 or shared schedule change. Paper Only, 0 TL. 52/146 (35.62%), VAL 3/6, 8/24; acceptance-record CI pending, VAL-004 PLANNED until success."
       ],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "acceptance": "Deterministic synthetic per-market cost and quote-based fill reference including delay, sessions, FX, fees, lot, partial liquidity, option multiplier and separate theta stress; real calibration and integration remain separate.",
+      "commit_sha": "43131f2762a469584b714648056fbce6a46dd702",
+      "ci_run_id": 50676531941,
       "resource_status": "UNKNOWN"
     },
     {
