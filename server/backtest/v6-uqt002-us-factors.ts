@@ -22,7 +22,7 @@ function value(r:PitResult|undefined):number|null {
 }
 function sameAccession(a:PitResult|undefined,b:PitResult|undefined):boolean{
  return a?.status==='READY'&&b?.status==='READY'&&a.fact.accession===b.fact.accession&&
-  a.filing.cik===b.filing.cik&&a.filing.reportDate===b.filing.reportDate&&a.fact.unit===b.fact.unit
+  a.filing.cik===b.filing.cik&&a.filing.reportDate===b.filing.reportDate&&a.filing.form===b.filing.form&&a.filing.filed===b.filing.filed
 }
 function put(n:number|null):Value{return n!==null&&Number.isFinite(n)?{value:n,status:'OK'}:missing}
 function barReturn(bars:readonly {at:number;knownAt:number;close:number}[],eventAt:number,asOf:number):number|null{
@@ -42,9 +42,9 @@ export function scoreUsFactors(x:{archive:SecPitArchive;members:readonly UsMembe
   const equity=value(eqR),assets=value(assetR),income=value(incomeR),shares=value(sharesR)
   const bars=s.bars.filter(b=>b.at<=asOf&&b.knownAt<=asOf&&Number.isFinite(b.close)&&b.close>0),last=bars.at(-1)
   const out:Record<UsMetric,Value>={valueBookPrice:missing,qualityEquityAssets:missing,profitabilityROA:missing,momentum20:missing,reversal1:missing,earningsDrift20:missing}
-  if(equity!==null&&assets!==null&&assets>0&&sameAccession(eqR,assetR)){
+  if(equity!==null&&assets!==null&&assets>0&&sameAccession(eqR,assetR)&&eqR?.status==='READY'&&assetR?.status==='READY'&&eqR.fact.unit===assetR.fact.unit){
    out.qualityEquityAssets=put(equity/assets)
-   if(income!==null&&sameAccession(eqR,incomeR))out.profitabilityROA=put(income/assets)
+   if(income!==null&&sameAccession(eqR,incomeR)&&eqR?.status==='READY'&&incomeR?.status==='READY'&&eqR.fact.unit===incomeR.fact.unit)out.profitabilityROA=put(income/assets)
   }
   if(equity!==null&&shares!==null&&shares>0&&last&&s.priceBasis==='RAW'&&sameAccession(eqR,sharesR))out.valueBookPrice=put(equity/shares/last.close)
   if(bars.length>=21){out.momentum20=put(last!.close/bars.at(-21)!.close-1);out.reversal1=put(1-last!.close/bars.at(-2)!.close)}
