@@ -326,3 +326,21 @@ jobs:
               m=item["metadata"]
               print(json.dumps({"name":m["name"],"version":m["version"],"hash":item["download_info"]["archive_info"]["hashes"]["sha256"],"license":m.get("license_expression") or m.get("license"),"classifiers":[c for c in m.get("classifier",[]) if c.startswith("License")]}))
           PY
+      - name: Resolve wheel closure for declared runtime requirements
+        run: |
+          python - <<'PY'
+          import json, pathlib, os, urllib.request
+          with urllib.request.urlopen("https://pypi.org/pypi/pyqlib/0.9.7/json",timeout=30) as response:
+              requirements=json.load(response)["info"]["requires_dist"]
+          direct=[r for r in requirements if ";" not in r and r!="gym"]
+          direct.extend(["numpy>=1.18.0","cloudpickle>=1.2.0","gym_notices>=0.0.4","setuptools","wheel"])
+          (pathlib.Path(os.environ["RUNNER_TEMP"])/"qlib-runtime.in").write_text("\n".join(direct))
+          PY
+          python -m pip --isolated install --dry-run --ignore-installed --only-binary=:all: --index-url https://pypi.org/simple --report "$RUNNER_TEMP/qlib-closure.json" -r "$RUNNER_TEMP/qlib-runtime.in"
+          python - <<'PY'
+          import json, os, pathlib
+          report=json.loads((pathlib.Path(os.environ["RUNNER_TEMP"])/"qlib-closure.json").read_text())
+          for item in report["install"]:
+              m=item["metadata"]
+              print("QLIB_LOCK",m["name"]+"=="+m["version"]+" --hash=sha256:"+item["download_info"]["archive_info"]["hashes"]["sha256"])
+          PY
