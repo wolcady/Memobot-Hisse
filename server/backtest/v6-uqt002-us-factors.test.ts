@@ -13,17 +13,17 @@ function issuer(cik:string,accession:string,values:{equity:number;assets:number;
  const filed='2026-02-01',acceptedAt=t(filed),availableAt=t(filed,'12:01:00'),observedAt=t(filed,'12:02:00')
  const binding:IssuerBinding={instrumentId:'id-'+cik,cik,validFrom:t('2020-01-01'),validUntil:null,observedAt:t('2020-01-01')}
  const filing:Filing={cik,accession,form:'10-K',filed,reportDate:periodEnd,acceptedAt,availableAt,observedAt,publicationEvidence:'fixture-original'}
- const fact=(concept:string,unit:string,start:string|null,value:number,acc=accession,obs=observedAt):Fact=>({cik,accession:acc,form:'10-K',filed,taxonomy:'us-gaap',concept,unit,start,end:periodEnd,value,observedAt:obs})
+ const fact=(concept:string,unit:string,start:string|null,value:number,acc=accession,obs=observedAt,form='10-K',factFiled=filed):Fact=>({cik,accession:acc,form,filed:factFiled,taxonomy:'us-gaap',concept,unit,start,end:periodEnd,value,observedAt:obs})
  const facts=[fact('StockholdersEquity','USD',null,values.equity),fact('Assets','USD',null,values.assets),fact('NetIncomeLoss','USD','2025-01-01',values.income),fact('EntityCommonStockSharesOutstanding','shares',null,values.shares)]
  const filings=[filing]
  if(amendment){
   const fAt=t('2027-02-01'),fObs=t('2027-02-01','12:02:00')
   filings.push({...filing,accession:amendment.accession,form:'10-K/A',filed:'2027-02-01',acceptedAt:fAt,availableAt:t('2027-02-01','12:01:00'),observedAt:fObs,publicationEvidence:'fixture-amendment'})
-  facts.push(fact('StockholdersEquity','USD',null,amendment.equity,amendment.accession,fObs),fact('Assets','USD',null,amendment.assets,amendment.accession,fObs),fact('NetIncomeLoss','USD','2025-01-01',amendment.income,amendment.accession,fObs),fact('EntityCommonStockSharesOutstanding','shares',null,amendment.shares,amendment.accession,fObs))
+  facts.push(fact('StockholdersEquity','USD',null,amendment.equity,amendment.accession,fObs,'10-K/A','2027-02-01'),fact('Assets','USD',null,amendment.assets,amendment.accession,fObs,'10-K/A','2027-02-01'),fact('NetIncomeLoss','USD','2025-01-01',amendment.income,amendment.accession,fObs,'10-K/A','2027-02-01'),fact('EntityCommonStockSharesOutstanding','shares',null,amendment.shares,amendment.accession,fObs,'10-K/A','2027-02-01'))
  }
  return {binding,filings,facts}
 }
-function member(symbol:string,cik:string,seriesMult:number,benchmark=false):any{
+function member(symbol:string,cik:string,seriesMult:number):any{
  const q=(concept:string,unit:string,start:string|null):FactQuery=>({instrumentId:'id-'+cik,taxonomy:'us-gaap',concept,unit,start,end:periodEnd,asOf:t('2027-03-01')})
  return {instrumentId:'id-'+cik,symbol,sector:'Technology',series:series(symbol,seriesMult),benchmark:series('SPY',1),legacyV5Score:70,facts:{equity:q('StockholdersEquity','USD',null),assets:q('Assets','USD',null),netIncome:q('NetIncomeLoss','USD','2025-01-01'),shares:q('EntityCommonStockSharesOutstanding','shares',null)}}
 }
