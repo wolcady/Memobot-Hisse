@@ -1,17 +1,17 @@
 {
   "schema_version": "1.1.0",
   "plan_version": "1.1",
-  "phase_id": "V6-FAC",
-  "task_id": "V6-FAC-006",
+  "phase_id": "V6-BQT",
+  "task_id": "V6-BQT-001",
   "branch": "v6-foundation",
-  "base_sha": "9fe31b4af2c9c0c902b7edc035cf1832442ca05b",
+  "base_sha": "e73a442f3e09bded1eadaea567e0cc9563231c71",
   "main_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
-  "head_sha": "bb6f1ca893cfdac206dd5164b67e90eaf71787ab",
-  "ci_run_id": 50751019382,
+  "head_sha": "1d4cb5844e6010fcb4afb6b2536bc497ceb18b0c",
+  "ci_run_id": 50787388163,
   "status": "DONE",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "21.12.2026 — FAC-001 through FAC-006 scoped technical references accepted. FAC-006 code bb6f1ca893cfdac206dd5164b67e90eaf71787ab / CI 50751019382 / job 156607754363 SUCCESS governance/test/build, 626 total/620 pass/6 skip/0 fail. Predeclared baseline, soft-weight and binary hard-veto policies select only from canonical purged VAL-002 validation folds; final locked segment is report-only, incomplete OOS is not scored, unknown/future regime participation is zero. Deterministic synthetic technical reference only; no empirical benefit or scientific model claim. XPH-0008 remains IN_PROGRESS at LRN-004 for real data, licensed/source-confirmed evidence, locked OOS and multiple-testing validation. Main/V5 unchanged; Paper Only, 0 TL, no dependencies, activation or orders. Progress 61/146 (41.78%), FAC 6/6, 9/24 (37.50%). BQT-001 is now IN_PROGRESS and has a CI_PENDING task record at branch base e73a442f3e09bded1eadaea567e0cc9563231c71; checkpoint remains the last fully accepted FAC-006 pointer until BQT acceptance CI succeeds. New BQT local evidence: 6/6 focused tests and npm run build PASS; no claims/activation.",
+  "note": "21.12.2026 — V6-BQT-001 technical acceptance: implementation 1d4cb5844e6010fcb4afb6b2536bc497ceb18b0c, CI 50787388163/job 156728794835 SUCCESS (governance, full npm test, build). Focused tests 6/6 PASS. Dependency-free bounded BIST market snapshot; no provider, source entitlement, BIST orders or runtime activation. Synthetic engineering evidence only; complete PIT membership, actual rights/data/model performance and host resources UNKNOWN. XPH-0007 remains OPEN at BQT-006; XPH-0008 remains IN_PROGRESS at LRN-004; XPH-0001, OPS and REL gates unchanged. BQT 1/6, overall 62/146 (42.47%), phase 10/24 (41.67% with active phase). Main/V5, Paper Only and 0 TL unchanged.",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",
@@ -30,7 +30,7 @@
     "execution": "CI_ONLY",
     "runtime_change": false,
     "measurement": "UNKNOWN",
-    "reason": "Standalone bounded scalar synthetic factor reference. Actual target host UNKNOWN; no activation.",
+    "reason": "Bounded TypeScript snapshot and synthetic fixtures; actual target-host measurement and activation not performed. GPU NO for this small deterministic calendar/aggregation workload.",
     "shared_schedule": "NO_RUNTIME_CHANGE"
   }
 }

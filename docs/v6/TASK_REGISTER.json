@@ -1526,17 +1526,19 @@
       "id": "V6-BQT-001",
       "phase_id": "V6-BQT",
       "title": "BIST TL/USD rejim",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 29,
       "evidence": [
         "docs/v6/BQT-001-BIST-MARKET.md",
         "server/backtest/v6-bqt001-bist-market.ts",
         "server/backtest/v6-bqt001-bist-market.test.ts",
-        "Focused local: 6/6 new deterministic synthetic tests PASS; npm run build PASS. Candidate decision and limitation details in task document; no candidate package installed."
+        "Focused local: 6/6 new deterministic synthetic tests PASS; npm run build PASS. Candidate decision and limitation details in task document; no candidate package installed.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50787388163",
+        "job 156728794835: governance, npm test and npm run build SUCCESS; single implementation CI. Synthetic BIST technical evidence only; source rights, current-membership history and real market performance UNKNOWN."
       ],
       "acceptance": "BIST-scoped bounded deterministic snapshot with separate BIST100/BIST30 TRY/USD/CPI-adjusted direction, broad and index breadth, sector return/breadth/relative volume, as-of macro vintages and no bridged session gaps. Apply FAC regime only with training-cutoff/hash and complete index OHLC; otherwise UNKNOWN. Synthetic technical evidence only, not real market/scientific acceptance. Paper Only, no orders, Main/V5 unchanged.",
-      "commit_sha": null,
-      "ci_run_id": null,
+      "commit_sha": "1d4cb5844e6010fcb4afb6b2536bc497ceb18b0c",
+      "ci_run_id": 50787388163,
       "resource_status": "UNKNOWN"
     },
     {

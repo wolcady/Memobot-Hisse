@@ -1393,14 +1393,14 @@
       "history": [
         {
           "status": "DONE",
-          "reason": "Scoped technical architecture decision recorded; implementation CI remains pending. No phase/task acceptance or activation implied.",
+          "reason": "BQT-001 native implementation accepted on scoped technical evidence; no activation or empirical claim.",
           "evidence": [
             "docs/v6/BQT-001-BIST-MARKET.md",
             "docs/v6/REPO-INTEGRATION-TRACKING.md"
           ],
           "approval_ref": null,
-          "commit_sha": null,
-          "ci_run_id": null
+          "commit_sha": "1d4cb5844e6010fcb4afb6b2536bc497ceb18b0c",
+          "ci_run_id": 50787388163
         }
       ]
     }
