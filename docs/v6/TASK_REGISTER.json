@@ -1679,12 +1679,17 @@
       "id": "V6-UQT-002",
       "phase_id": "V6-UQT",
       "title": "Qlib ve SEC faktör",
-      "status": "PLANNED",
+      "status": "IN_PROGRESS",
       "plan_page": 30,
-      "evidence": [],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "evidence": [
+        "docs/v6/UQT-002-US-FACTORS.md",
+        "server/backtest/v6-uqt002-us-factors.ts",
+        "server/backtest/v6-uqt002-us-factors.test.ts",
+        "Implementation CI 50890080751/job 157083765160 SUCCESS; test CI 50890500143/job 157085226524 SUCCESS; documentation CI 50891585421/job 157088944966 SUCCESS."
+      ],
+      "acceptance": "Implementation and synthetic guard tests exist; UQT-002 remains IN_PROGRESS. Complete exact SEC ratio/amendment PIT fixtures, review factor semantics and data identity, then record integrated governance and Notion acceptance. No production activation or orders.",
+      "commit_sha": "51a9b5f4a7b9037c697f95e8dc536b95d741d989",
+      "ci_run_id": 50891585421,
       "resource_status": "UNKNOWN"
     },
     {
