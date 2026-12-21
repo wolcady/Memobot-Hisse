@@ -627,3 +627,57 @@ jobs:
           print("QLIB_IMPORT_CONFIG",json.dumps({"seconds":time.perf_counter()-start,"peak_rss_kib":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss}))
           PY
           du -sm "$RUNNER_TEMP/qlib-runtime"
+      - name: Benchmark actual Qlib Alpha158 and Alpha360 on synthetic OHLCV
+        env:
+          OMP_NUM_THREADS: "4"
+          OPENBLAS_NUM_THREADS: "4"
+          MKL_NUM_THREADS: "4"
+        run: |
+          "$RUNNER_TEMP/qlib-runtime/bin/python" - <<'PY'
+          import os, pathlib, time, resource, json, statistics
+          import numpy as np
+          import pandas as pd
+          import qlib
+          from qlib.data import D
+          from qlib.contrib.data.loader import Alpha158DL, Alpha360DL
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])/"qlib-synthetic"
+          dates=pd.bdate_range("2020-01-01",periods=320)
+          symbols=[f"S{i:04d}" for i in range(100)]
+          (root/"calendars").mkdir(parents=True)
+          (root/"instruments").mkdir()
+          (root/"calendars/day.txt").write_text("\n".join(d.strftime("%Y-%m-%d") for d in dates)+"\n")
+          (root/"instruments/all.txt").write_text("".join(f"{s}\t{dates[0]:%Y-%m-%d}\t{dates[-1]:%Y-%m-%d}\n" for s in symbols))
+          raw={}
+          for i,s in enumerate(symbols):
+              t=np.arange(len(dates),dtype=float)
+              close=50+i*.2+t*.03+np.sin(t*.17+i)*2
+              values={"close":close,"open":close*.997,"high":close*1.02,"low":close*.98,"volume":10000+t*11+i*17,"vwap":close*1.001}
+              raw[s]=values
+              folder=root/"features"/s.lower()
+              folder.mkdir(parents=True)
+              for field,v in values.items():
+                  np.concatenate(([0.],v)).astype("<f4").tofile(folder/(field+".day.bin"))
+          qlib.init(provider_uri=str(root),region="cn",kernels=4,expression_cache=None,dataset_cache=None)
+          for cls,count in [(Alpha158DL,158),(Alpha360DL,360)]:
+              fields,names=cls.get_feature_config()
+              durations=[]
+              for _ in range(3):
+                  start=time.perf_counter()
+                  frame=D.features(symbols,fields,start_time=str(dates[60].date()),end_time=str(dates[-1].date()),freq="day")
+                  durations.append(time.perf_counter()-start)
+              assert frame.shape==(26000,count),frame.shape
+              assert np.isfinite(frame.to_numpy()).mean()>.95
+              # Compare overlapping close-lag ratios to independent NumPy reference.
+              checks=0
+              for lag in (0,1,5,20,59):
+                  name=f"CLOSE{lag}"
+                  if name not in names: continue
+                  idx=names.index(name)
+                  for s in symbols[:5]:
+                      actual=frame.loc[s].iloc[:,idx].to_numpy()
+                      c=raw[s]["close"]
+                      expected=c[60-lag:320-lag]/c[60:]
+                      np.testing.assert_allclose(actual,expected,rtol=2e-5,atol=2e-5)
+                      checks+=1
+              print("QLIB_BENCHMARK",json.dumps({"class":cls.__name__,"shape":list(frame.shape),"median_seconds":statistics.median(durations),"max_seconds":max(durations),"peak_rss_kib":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,"close_ratio_checks":checks,"finite_fraction":float(np.isfinite(frame.to_numpy()).mean())}),flush=True)
+          PY
