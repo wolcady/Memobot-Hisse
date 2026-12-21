@@ -689,7 +689,8 @@
         "docs/v6/REPO-REVIEW-R56.md",
         "requirements-ci-governance-win-py312.lock.txt",
         "scripts/v6-sbom-license.py",
-        "docs/v6/PHASE-06-CLOSE.md — jsonschema: prior pinned CI-only acceptance reused, no CLD/VAL runtime expansion; no repeat SEC-003 work."
+        "docs/v6/PHASE-06-CLOSE.md — jsonschema: prior pinned CI-only acceptance reused, no CLD/VAL runtime expansion; no repeat SEC-003 work.",
+        "GOV retrospective 2026-12-21: INTEGRATE_NOW = retain existing CI-only integration, no new installation or approval expansion. GOV-001–006 accepted; closure CI 48301438485 and SEC-003 CI 48417543891 reused. REL-002 final regression only; no repeat benchmark absent material change. Alternative python-fastjsonschema REJECT for GOV (Draft 2020-12 parity unproven, no demonstrated bottleneck). See REPO-INTEGRATION-TRACKING.md GOV reconciliation."
       ]
     }
   ]
