@@ -1,4 +1,4 @@
-import { sectorEtfs } from './market-pulse.ts'
+import { sectorEtfs } from '../us/market-pulse.ts'
 
 export type UsRegimeState = 'RISK_ON' | 'MIXED' | 'RISK_OFF' | 'UNKNOWN'
 export type UsReading = {

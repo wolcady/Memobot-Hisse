@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { evaluateUsQuantContext, type UsQuantContextInput } from './v6-uqt001-us-context.ts'
-import { sectorEtfs } from './market-pulse.ts'
+import { sectorEtfs } from '../us/market-pulse.ts'
 
 const asOf = '2026-12-18T21:00:00.000Z'
 const reading = (value: number, feed = 'IEX') => ({ value, at: asOf, availableAt: asOf, feed })
@@ -37,7 +37,7 @@ test('feed mixing, stale timing, missing macro or VIX fails closed to UNKNOWN', 
   const input = base()
   input.benchmarks = { ...input.benchmarks, QQQ: reading(2, 'SIP') }
   assert.equal(evaluateUsQuantContext(input).regime, 'UNKNOWN')
-  const stale = base(); stale.vix = { ...reading(18), availableAt: '2026-12-18T20:59:59.000Z' }
+  const stale = base(); stale.vix = { ...reading(18), at: '2026-12-18T20:59:59.000Z', availableAt: '2026-12-18T20:59:59.000Z' }
   assert.equal(evaluateUsQuantContext(stale).reason, 'VIX_MISSING_OR_MISALIGNED')
   const noMacro = base(); noMacro.macro = []
   assert.equal(evaluateUsQuantContext(noMacro).reason, 'MACRO_MISSING_OR_MISALIGNED')
