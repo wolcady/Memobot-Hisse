@@ -130,21 +130,100 @@ jobs:
         run: |
           python scripts/v6-sbom-license.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: BQT-002 Alphalens dependency discovery (no installation)
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/v6-foundation' && contains(github.event.head_commit.message, '[bqt002-alphalens-preflight]') }}
+      - name: BQT-002 Alphalens locked wheel and advisory review
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/v6-foundation' && contains(github.event.head_commit.message, '[bqt002-alphalens-audit]') }}
         shell: pwsh
-        timeout-minutes: 5
+        timeout-minutes: 8
         run: |
-          $report = Join-Path $env:RUNNER_TEMP 'alphalens-resolution.json'
-          python -m pip --isolated install --dry-run --ignore-installed --index-url https://pypi.org/simple --no-cache-dir --only-binary=:all: --report $report 'alphalens-reloaded==0.5.1'
+          $lock = Join-Path $env:RUNNER_TEMP 'alphalens.lock'
+          @'
+          alphalens-reloaded==0.5.1 --hash=sha256:1455c630a8a5822bcbc605c08d6ddab37360f27a317c8b64e936be6bc1d50c66
+          pandas==3.1.2 --hash=sha256:32a1b598e148b8c1ea028f3dc1324dd0d8f4d2850e968151638edf6efd31c276
+          empyrical-reloaded==0.5.9 --hash=sha256:d1ffd695f2f4685c385c1c70716adbee56a6283ddd077ba589e01c2f82955ec5
+          Bottleneck==1.6.1 --hash=sha256:af7cea3552f186e12b7ba29431a551e1a00f5bea979d5df132a6e57a29643a8e
+          ipython==9.19.1 --hash=sha256:06158707d8bb83f0bb0f03cc358de185dcf2fe99187bbce03e9971c22616a7c5
+          prompt_toolkit==3.0.53 --hash=sha256:01c0891d7f9237d5e339f7d3e42cdae80b7534abb1c7c0e3352efba6231492f2
+          colorama==0.4.6 --hash=sha256:4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6
+          ipython_pygments_lexers==1.2.0 --hash=sha256:6e3bff09c54a4f39050fcf99b4da5e07442831ba14cd1d1537728adf5222ad1f
+          jedi==0.20.2 --hash=sha256:cd9f187fc3e25f7ebe0f512b436369db1f9d8b7c242a0b23159a7c0fd012fb1b
+          parso==0.8.8 --hash=sha256:240c5454e1bd2bcde472260640c1bd2ca64ca208f9e774296275fe9ee231b98c
+          matplotlib==3.11.2 --hash=sha256:c5c1c68ee401fc98271263410f0e5ce88285abacf7627132914e8adf3d70ff43
+          contourpy==1.4.0 --hash=sha256:6e697d94e69f499ff6bebb899cae97a58d5d14f0e1fe9568b43a0248d2f9af8c
+          cycler==0.12.1 --hash=sha256:85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30
+          fonttools==4.69.1 --hash=sha256:fc373eed76df520e33cdc37709f0e86c2b519a54faa0e84e7d9f772ce88d063a
+          kiwisolver==1.5.1 --hash=sha256:06a6917674de9e0fe3f66f5430787f59a9f2ddb64af9b714eaec547e29ef5c19
+          matplotlib-inline==0.2.2 --hash=sha256:3c821cf1c209f59fb2d2d64abbf5b23b67bcb2210d663f9918dd851c6da1fcf6
+          numpy==2.5.5 --hash=sha256:919eb420662b0b4ba34889df503f3d5329775b0c1d5f7e5f5af4fba8315b1e30
+          packaging==26.4 --hash=sha256:81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2
+          pandas-datareader==0.11.1 --hash=sha256:adec218aa38c0f20606328fcc6517a0d1a735469c7635b91d3e85bb7336f297f
+          pillow==13.0.0 --hash=sha256:ff3fe9eb621fbb9db4c4be33ab946f6bac5f98ab50ca8d3260503653656c961b
+          psutil==7.2.2 --hash=sha256:eb7e81434c8d223ec4a219b5fc1c47d0417b12be7ea866e24fb5ad6e84b3d988
+          Pygments==2.21.0 --hash=sha256:2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9
+          pyparsing==3.3.4 --hash=sha256:908d480b884e4c8418067f47abf4c4a90ac920b2b4e9436d6ca18080337b2dac
+          python-dateutil==4.0.0 --hash=sha256:a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c
+          requests==2.34.2 --hash=sha256:2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0
+          charset-normalizer==3.5.3 --hash=sha256:40b2ba91f0851aa864994b3c7022e4d96d09026717e6a72e44410d6fb3a74a13
+          idna==3.22 --hash=sha256:31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4
+          urllib3==2.8.1 --hash=sha256:12e17a1ecf5a4b92c85b50e43c624b039033bf0ffadb98f77cd8e53fa57b0435
+          certifi==2026.11.20 --hash=sha256:7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f
+          scipy==1.18.1 --hash=sha256:5e4d44984abc0020154ea81b247adeddcc3ac5527b975ff798bd1ba0adc513c2
+          seaborn==0.13.2 --hash=sha256:636f8336facf092165e27924f223d3c62ca560b1f2bb5dff7ab7fad265361987
+          stack-data==0.6.3 --hash=sha256:d5558e0c25a4cb0853cddad3d77da9891a08cb85dd9f9f91b9f8cd66e511e695
+          asttokens==3.0.2 --hash=sha256:9da13157f5b28becde0bd374fc677dcd3c290614264eff096f167c469cd9f933
+          executing==2.3.0 --hash=sha256:736e859c9f8701f11fcf516856f26f562e04776387824b43a35a1dfe21c84122
+          statsmodels==0.15.0 --hash=sha256:ba89eb3ccb1c9c1e400d5081157305495b09350b3a65f2d66d3424ad1d3c4209
+          formulaic==1.2.2 --hash=sha256:0f84ff49e3fc9dc0e68ab08a0a9427874021aa6c558e66b44dc634a35739b09b
+          interface_meta==2.0.1 --hash=sha256:f38016bef9a4429b6d0792d809be7b65e9781820c674bf7f463999086b6e6323
+          narwhals==2.31.0 --hash=sha256:0c24d825592f8dee23e9fc869d7a129456481f6e7708def3091d04f68efafde6
+          patsy==1.0.3 --hash=sha256:d3dbebe8fd5f46e29912d030b63c6268647b59bf788a99e2af28a30234cf357c
+          traitlets==5.16.1 --hash=sha256:f775618166caa0396c8e337099240f2bd3e5e917d203b2e6fbe21a58d3cb1f6b
+          typing_extensions==4.16.0 --hash=sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8
+          wcwidth==0.9.6 --hash=sha256:b5ed974aa361ba250d70d00aa03d6d5ba3badfb3c966c9243cc10c3ef7e0621d
+          wrapt==2.5.2 --hash=sha256:36021ef761856bdbc10d5f3da9a95af93ef60d6acf9c72c8f849937ba2b902aa
+          yfinance==1.9.0 --hash=sha256:2b1e5a18dc5184e149b37045f3f15bf219f6d89e549edf0412a3e29569531b5f
+          beautifulsoup4==4.15.0 --hash=sha256:d6f88de62e1d4e38ecb1077eb9724cd0eff29d2a08ca16a401e9b9e93f117cf9
+          curl_cffi==0.17.1 --hash=sha256:ee47c4c8ae6a5e5893f99008648a6f1cc744ba5d8a42526395597775de589dd6
+          cffi==2.1.1 --hash=sha256:f53e442b08449d42821fa4a4fba000095af9f62742a500f978a9f557ec44339a
+          lxml==6.2.1 --hash=sha256:104de12ae0c6fae326225dd5f4b04e73226378acab0e4656b151515a7ab8fff7
+          peewee==4.5.3 --hash=sha256:4c5db9d2a3c4ae9a5725b229c29af51dbd063193f3a6c03b837974a90e44548c
+          platformdirs==4.16.0 --hash=sha256:b1e850499b77dd0c1d949a34c72f54efa964c59e66eb94bcc9ea05ceeb33dc18
+          protobuf==7.37.1 --hash=sha256:95e9203bdda228df098d4edee78602d00d31939189cddebd488e2c3990834cc8
+          pytz==2026.6 --hash=sha256:7fed3fee8fd6bd4a2b7b75a8d56021d0624127bf69bd5691f115db929ac570b3
+          soupsieve==4.1.6 --hash=sha256:85558f511c7d71e6695637939f3ff5997d54100abeca44df0d02903fe9368808
+          websockets==17.4 --hash=sha256:dde9cd67f18803949ebf96de8aba12b8ec5ee3115e34c75a2db85a3b0a6c20d5
+          pure_eval==0.2.4 --hash=sha256:96cae060a313cfaad51bb761278bfb0e62dc0248d9315a81173752dc546cd37a
+          pycparser==3.12 --hash=sha256:a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e
+          setuptools==84.2.1 --hash=sha256:ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2
+          tzdata==2026.6 --hash=sha256:0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec
+          '@ | Set-Content -Encoding ascii $lock
+          $wheelhouse = Join-Path $env:RUNNER_TEMP 'alphalens-wheels'
+          python -m pip --isolated download --index-url https://pypi.org/simple --no-cache-dir --require-hashes --only-binary=:all: --no-deps -r $lock -d $wheelhouse
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          $resolved = Get-Content $report -Raw | ConvertFrom-Json
-          foreach ($item in $resolved.install) {
-            $hash = $item.download_info.archive_info.hashes.sha256
-            if (-not $hash) { throw 'Missing SHA256' }
-            Write-Output "$($item.metadata.name)==$($item.metadata.version) --hash=sha256:$hash"
-            Write-Output "LICENSE $($item.metadata.name): $($item.metadata.license_expression) $($item.metadata.license)"
-          }
+          @'
+          import email, json, pathlib, urllib.request, zipfile, os
+          root = pathlib.Path(os.environ["RUNNER_TEMP"]) / "alphalens-wheels"
+          packages = []
+          for wheel in sorted(root.glob("*.whl")):
+              with zipfile.ZipFile(wheel) as z:
+                  metadata = [n for n in z.namelist() if n.endswith(".dist-info/METADATA")]
+                  if len(metadata) != 1:
+                      raise RuntimeError("Unexpected wheel metadata")
+                  m = email.message_from_bytes(z.read(metadata[0]))
+                  packages.append({"package":{"name":m["Name"],"ecosystem":"PyPI"},"version":m["Version"]})
+                  print(json.dumps({"name":m["Name"],"version":m["Version"],"license":m["License-Expression"] or m["License"],"classifiers":m.get_all("Classifier",[]),"license_files":[n for n in z.namelist() if ".dist-info/licenses/" in n]},default=str))
+          if len(packages) != 58:
+              raise RuntimeError("Incomplete wheel inventory")
+          req = urllib.request.Request("https://api.osv.dev/v1/querybatch",data=json.dumps({"queries":packages}).encode(),headers={"Content-Type":"application/json"})
+          with urllib.request.urlopen(req,timeout=60) as response:
+              results=json.load(response)["results"]
+          if len(results)!=len(packages):
+              raise RuntimeError("Incomplete OSV response")
+          findings=[{"package":p,"vulns":v.get("vulns",[])} for p,v in zip(packages,results) if v.get("vulns")]
+          print(json.dumps({"kind":"ALPHALENS_OSV","count":len(packages),"findings":findings}))
+          if findings:
+              raise RuntimeError("Advisories require review before installation")
+          '@ | python -
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: BDA-001 synthetic comparator benchmark
         if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/v6-foundation' && contains(github.event.head_commit.message, '[bda001-benchmark]') }}
         shell: pwsh
