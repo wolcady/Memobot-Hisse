@@ -217,7 +217,7 @@
       "id": "V6-UQT",
       "number": 11,
       "title": "ABD hisse bağımsız Quant motoru",
-      "status": "PLANNED",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "V6-FAC",
         "V6-VAL",

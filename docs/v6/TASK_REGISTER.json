@@ -1662,9 +1662,14 @@
       "id": "V6-UQT-001",
       "phase_id": "V6-UQT",
       "title": "ABD evren ve rejim",
-      "status": "PLANNED",
+      "status": "IN_PROGRESS",
       "plan_page": 30,
-      "evidence": [],
+      "evidence": [
+        "docs/v6/UQT-001-US-CONTEXT.md",
+        "server/backtest/v6-uqt001-us-context.ts",
+        "server/backtest/v6-uqt001-us-context.test.ts",
+        "Four focused synthetic Node tests added; standard CI pending."
+      ],
       "acceptance": null,
       "commit_sha": null,
       "ci_run_id": null,
