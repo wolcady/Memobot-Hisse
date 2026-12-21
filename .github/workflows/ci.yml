@@ -228,6 +228,10 @@ jobs:
           print(json.dumps({"kind":"ALPHALENS_OSV","count":len(packages),"findings":findings}))
           if findings:
               raise RuntimeError("Advisories require review before installation")
+          '@ | Set-Content -Encoding utf8 (Join-Path $env:RUNNER_TEMP 'alphalens-audit.py')
+          $env:PYTHONUTF8 = '1'
+          python -u (Join-Path $env:RUNNER_TEMP 'alphalens-audit.py')
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $venv = Join-Path $env:RUNNER_TEMP 'bqt002-alphalens-fac002-venv'
           python -m venv $venv
           $py = Join-Path $venv 'Scripts/python.exe'
@@ -235,10 +239,6 @@ jobs:
           & $py -m pip --isolated install --no-index --no-deps $wheelArgs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           & $py scripts/v6-bqt002-alphalens-fac002.py
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          '@ | Set-Content -Encoding utf8 (Join-Path $env:RUNNER_TEMP 'alphalens-audit.py')
-          $env:PYTHONUTF8 = '1'
-          python -u (Join-Path $env:RUNNER_TEMP 'alphalens-audit.py')
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: BDA-001 synthetic comparator benchmark
         if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/v6-foundation' && contains(github.event.head_commit.message, '[bda001-benchmark]') }}
