@@ -1436,12 +1436,18 @@
       "id": "V6-FAC-002",
       "phase_id": "V6-FAC",
       "title": "PIT standardizasyon",
-      "status": "PLANNED",
+      "status": "DONE",
       "plan_page": 28,
-      "evidence": [],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "evidence": [
+        "docs/v6/FAC-002-ANALYSIS.md",
+        "server/backtest/v6-fac002-analysis.ts",
+        "server/backtest/v6-fac002-analysis.test.ts",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50742520027",
+        "job 156580815581: governance, npm test (604 total, 598 pass, 6 skipped, 0 fail), build SUCCESS. First attempt 50742182364 failed 3 new strict assertions (floating point equality/constant cohort status); corrected and successful rerun commit 36d76b695490f7237b684b4c259ab0b2c788920e."
+      ],
+      "acceptance": "Deterministic PIT snapshot transform; configurable linear-quantile winsorization; market/sector neutralization; z-score; Pearson IC, tie-aware Rank IC, chronological mean IC/ICIR and horizon decay; exact namespace separation; explicit missing/constant/insufficient states; deterministic top-N replacement turnover; focused synthetic and standard governance/test/build CI. No actual data/economic efficacy claim.",
+      "commit_sha": "36d76b695490f7237b684b4c259ab0b2c788920e",
+      "ci_run_id": 50742520027,
       "resource_status": "UNKNOWN"
     },
     {
