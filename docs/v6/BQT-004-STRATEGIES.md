@@ -18,3 +18,8 @@ R09 VectorBT: REJECT for current production strategy route; retain VAL-001 isola
 
 ## Reproduction
 `node --test server/backtest/v6-bqt004-strategies.test.ts` 7/7 local PASS. `node scripts/v6-bqt004-baseline.mts` captures metrics, fixture hash and process resource observations in BQT-004-BASELINE.json. Full experiment family fixed, no actual market validation; XPH-0007 BQT-006, XPH-0008 LRN-004 scientific validation/multiple testing/single-use locked OOS, XPH-0001 OPS and REL gates unmodified. Native synthetic technical scope only.
+
+
+## Technical acceptance
+
+BQT-004 technical DONE: four fixed native long-only strategies, same synthetic 6-security/9-session quote tape; PIT universe/FAC/BQT-002, VAL-003 costs/liquidity/next-session fills and VAL-005 metrics; 7/7 focused local tests, 15 descriptive pair diagnostics only, no formal cointegration or executable short. R09 REJECT current production strategy route; reuse isolated VAL-001 oracle, actual strategy parity/throughput and full license/security clearance unknown, no installation. CI 50873468173/job 157026120098 SUCCESS: Validate V6 governance registers, Run npm test, Run npm run build. Exact implementation 5a880c75f99db1b2ca53c88b805a4aebde559976. Scientific actual PIT data, multiple-testing and locked OOS remain LRN-004/XPH-0008; counterfactual XPH-0007 BQT-006 and host XPH-0001 OPS/REL unchanged. No runtime/production/Main/V5/other bot change; GPU NO, actual host UNKNOWN, Paper Only, 0 TL. BQT 4/6; overall 65/146 (44.52%); BQT-005 PLANNED until closure CI.

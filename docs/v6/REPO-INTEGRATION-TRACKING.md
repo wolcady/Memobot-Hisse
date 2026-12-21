@@ -364,3 +364,8 @@ Owner-directed scoped technical closure: R16 scikit-learn 1.10.0 REJECT producti
 ## BQT-004 strategy benchmark — scoped decision
 
 - V6-R09: 2026-12-21 BQT-004 — REJECT current production strategy route; retain isolated VAL-001 50664609452/job 156334814953 oracle (67 verified wheels, 6 fills/12 equity points, 15.984s cold, Commons Clause). Native VAL-003/005 and BQT/FAC strategy fixture complete. Cross-workload timing not comparable; real BIST strategy parity/benefit and complete security/production license clearance UNKNOWN. Reopen only authorized tape, demonstrable throughput need, approval and exact ledger parity; no install or rerun. docs/v6/BQT-004-STRATEGIES.md
+
+
+## Technical acceptance
+
+BQT-004 technical DONE: four fixed native long-only strategies, same synthetic 6-security/9-session quote tape; PIT universe/FAC/BQT-002, VAL-003 costs/liquidity/next-session fills and VAL-005 metrics; 7/7 focused local tests, 15 descriptive pair diagnostics only, no formal cointegration or executable short. R09 REJECT current production strategy route; reuse isolated VAL-001 oracle, actual strategy parity/throughput and full license/security clearance unknown, no installation. CI 50873468173/job 157026120098 SUCCESS: Validate V6 governance registers, Run npm test, Run npm run build. Exact implementation 5a880c75f99db1b2ca53c88b805a4aebde559976. Scientific actual PIT data, multiple-testing and locked OOS remain LRN-004/XPH-0008; counterfactual XPH-0007 BQT-006 and host XPH-0001 OPS/REL unchanged. No runtime/production/Main/V5/other bot change; GPU NO, actual host UNKNOWN, Paper Only, 0 TL. BQT 4/6; overall 65/146 (44.52%); BQT-005 PLANNED until closure CI.

@@ -1594,7 +1594,7 @@
       "id": "V6-BQT-004",
       "phase_id": "V6-BQT",
       "title": "Momentum/reversal/drift",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 29,
       "evidence": [
         "server/backtest/v6-bqt004-strategies.ts",
@@ -1603,11 +1603,13 @@
         "scripts/v6-bqt004-baseline.mts",
         "docs/v6/BQT-004-BASELINE.json",
         "docs/v6/BQT-004-STRATEGIES.md",
-        "BQT-004 fixed four native strategies with BQT-002/FAC and VAL-003 fill/VAL-005 metrics, next-session quote execution, PIT EPS surprise, liquidity/cash/long-only, descriptive pair research only, 7 local tests PASS; synthetic only. R09 current route REJECT; VAL-001 accepted isolated evidence retained, no install or rerun, actual strategy parity/benefit unproven. XPH-0007/0008/0001, OPS/REL, Main/V5 unchanged; standard CI pending."
+        "BQT-004 fixed four native strategies with BQT-002/FAC and VAL-003 fill/VAL-005 metrics, next-session quote execution, PIT EPS surprise, liquidity/cash/long-only, descriptive pair research only, 7 local tests PASS; synthetic only. R09 current route REJECT; VAL-001 accepted isolated evidence retained, no install or rerun, actual strategy parity/benefit unproven. XPH-0007/0008/0001, OPS/REL, Main/V5 unchanged; standard CI pending.",
+        "BQT-004 technical DONE: four fixed native long-only strategies, same synthetic 6-security/9-session quote tape; PIT universe/FAC/BQT-002, VAL-003 costs/liquidity/next-session fills and VAL-005 metrics; 7/7 focused local tests, 15 descriptive pair diagnostics only, no formal cointegration or executable short. R09 REJECT current production strategy route; reuse isolated VAL-001 oracle, actual strategy parity/throughput and full license/security clearance unknown, no installation. CI 50873468173/job 157026120098 SUCCESS: Validate V6 governance registers, Run npm test, Run npm run build. Exact implementation 5a880c75f99db1b2ca53c88b805a4aebde559976. Scientific actual PIT data, multiple-testing and locked OOS remain LRN-004/XPH-0008; counterfactual XPH-0007 BQT-006 and host XPH-0001 OPS/REL unchanged. No runtime/production/Main/V5/other bot change; GPU NO, actual host UNKNOWN, Paper Only, 0 TL. BQT 4/6; overall 65/146 (44.52%); BQT-005 PLANNED until closure CI.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50873468173"
       ],
       "acceptance": "Fixed native four-strategy same-tape comparison; PIT universe/earnings, next-session cost/liquidity/long-only, chronological pre-holdout, pair research only; scoped repo dispositions and CI PASS; real-data scientific gate remains open.",
-      "commit_sha": null,
-      "ci_run_id": null,
+      "commit_sha": "5a880c75f99db1b2ca53c88b805a4aebde559976",
+      "ci_run_id": 50873468173,
       "resource_status": "UNKNOWN"
     },
     {
