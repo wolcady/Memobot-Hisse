@@ -48,6 +48,9 @@ test('incomplete/mixed US factor cohort fails closed',()=>{
  const member={instrumentId:'x',symbol:'X',sector:null,series:series('X',1),benchmark:series('SPY',1),legacyV5Score:null,facts:{}}
  assert.throws(()=>scoreUsFactors({archive,members:[member],asOf:Date.parse(t('2026-03-01')),asOfIso:t('2026-03-01'),feed:'fixture',sourceHash:'b'.repeat(64)}),/INVALID_UNIVERSE/)
  assert.throws(()=>scoreUsFactors({archive,members:[member,{...member,instrumentId:'y',symbol:'Y',series:{...series('Y',1),feed:'other'}}],asOf:Date.parse(t('2026-03-01')),asOfIso:t('2026-03-01'),feed:'fixture',sourceHash:'b'.repeat(64)}),/COHORT_MISMATCH/)
+ const pair=[member,{...member,instrumentId:'y',symbol:'Y'}]
+ assert.throws(()=>scoreUsFactors({archive,members:pair,asOf:day(20),asOfIso:t('2026-03-01'),feed:'fixture',sourceHash:'b'.repeat(64)}),/CUTOFF_MISMATCH/)
+ assert.throws(()=>scoreUsFactors({archive,members:[pair[0]!,{...pair[1]!,benchmark:series('QQQ',1)}],asOf:Date.parse(t('2026-03-01')),asOfIso:t('2026-03-01'),feed:'fixture',sourceHash:'b'.repeat(64)}),/BENCHMARK_COHORT/)
 })
 test('SEC ratios select a visible amendment only at its observed cutoff',()=>{
  const a=issuer('0000000001','0000000001-26-000001',{equity:100,assets:200,income:20,shares:10},{accession:'0000000001-27-000001',equity:150,assets:200,income:30,shares:10})
