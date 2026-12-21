@@ -1367,6 +1367,42 @@
           "ci_run_id": 50733277442
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0035",
+      "phase_id": "V6-BQT",
+      "source_task_id": "V6-BQT-001",
+      "owner": "V6-BQT",
+      "category": "DESIGN",
+      "title": "BQT-001 dependency-free BIST market snapshot and scoped repo disposition",
+      "status": "DONE",
+      "approval_ref": null,
+      "evidence": [
+        "docs/v6/BQT-001-BIST-MARKET.md",
+        "docs/v6/REPO-INTEGRATION-TRACKING.md",
+        "V6-XPH-0007 retained OPEN at BQT-006",
+        "V6-XPH-0008 retained IN_PROGRESS at LRN-004"
+      ],
+      "rationale": "Use existing TypeScript/PIT/FAC infrastructure as BIST baseline; do not install unapproved external candidates. Apply only provided training-lineage-bound FAC parameters; return UNKNOWN without them. Record R03/R14 benchmark gates and R25/R51 current-scope rejections without changing canonical global candidate status.",
+      "alternatives": [
+        "Add Python calendar/regime/full-library dependencies now (rejected: no approved exact pin, parity, security or resource evidence)",
+        "Use bounded native BIST snapshot and retain named candidates behind task-scoped gates (selected)"
+      ],
+      "consequences": "No dependency, runtime activation, order path, data access, source entitlement or BIST scientific claim. BIST regime remains UNKNOWN without approved training inputs; actual-data, survivorship, multiple-testing and locked OOS gates remain.",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Scoped technical architecture decision recorded; implementation CI remains pending. No phase/task acceptance or activation implied.",
+          "evidence": [
+            "docs/v6/BQT-001-BIST-MARKET.md",
+            "docs/v6/REPO-INTEGRATION-TRACKING.md"
+          ],
+          "approval_ref": null,
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     }
   ]
 }

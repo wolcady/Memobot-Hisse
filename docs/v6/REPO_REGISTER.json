@@ -49,7 +49,8 @@
         "docs/v6/ODA-001-V5-CHAIN-AUDIT.md — static phase candidate comparison; no integration, pin/security/operational clearance or scoring inferred; revisit target task. R06 prior isolated benchmark only.",
         "2026-12-21 BDA retrospective — BENCHMARK_REQUIRED (BDA scope only); target V6-BQT-001. Independent XIST session/calendar oracle for TL/USD regime, no provider schedule/auction inference; cross-market reuse only on independent UQT/ODA evidence. See docs/v6/REPO-INTEGRATION-TRACKING.md for full comparative, benchmark/accept/reject/no-approval criteria; historical phase closure CI 50484372154. Status, pin, license, other phases and existing approvals unchanged.",
         "2026-12-21 UDA retrospective — BENCHMARK_REQUIRED; target V6-UQT-001; Independent XNYS/XNAS calendar oracle versus versioned TS, Apache-2.0 metadata; UDA-002 CI 50516169337 10/10 fixtures, 8500 synthetic assets. Compare dated authoritative US exchange evidence for DST, half days, holidays, exceptional closures and venue distinctions; zero boundary/date mismatch and no future-rule leakage; reject if coverage/independence absent. Do not duplicate BDA XIST benchmark. See REPO-INTEGRATION-TRACKING.md. Historical closure CI 50538520155; status/pin/license/approval unchanged.",
-        "2026-12-21 ODA retrospective — REJECT; target V6-ODA-003; ODA-only reject as standalone option venue calendar. Apache-2.0 historical metadata, pin/security UNKNOWN; US underlying equities session evidence and exchange calendar library do not establish option-product sessions. ODA-003 12/12 fixture baseline CI 50548369936. Reuse UQT-001 underlying calendar if independently approved, but never promote it to option session. Reopen at OQT-006 only if named option venue/product support and independent dated exchange evidence demonstrate incremental zero-mismatch coverage over native TS/R04; avoid second Python dependency. BDA/UDA decisions unchanged. See docs/v6/REPO-INTEGRATION-TRACKING.md. Historical closure CI 50554682434; existing status, pin, license and approvals unchanged."
+        "2026-12-21 ODA retrospective — REJECT; target V6-ODA-003; ODA-only reject as standalone option venue calendar. Apache-2.0 historical metadata, pin/security UNKNOWN; US underlying equities session evidence and exchange calendar library do not establish option-product sessions. ODA-003 12/12 fixture baseline CI 50548369936. Reuse UQT-001 underlying calendar if independently approved, but never promote it to option session. Reopen at OQT-006 only if named option venue/product support and independent dated exchange evidence demonstrate incremental zero-mismatch coverage over native TS/R04; avoid second Python dependency. BDA/UDA decisions unchanged. See docs/v6/REPO-INTEGRATION-TRACKING.md. Historical closure CI 50554682434; existing status, pin, license and approvals unchanged.",
+        "2026-12-21 BQT preflight — BENCHMARK_REQUIRED at V6-BQT-001; use official dated XIST sessions as oracle, exact calendar/boundary parity and no future schedule leakage against existing TypeScript; do not activate/repeat unrelated session evidence."
       ]
     },
     {
@@ -218,7 +219,8 @@
       "license": null,
       "evidence": [
         "21.12.2026 FAC entry: Markov switching and econometric comparator FAC-003/004; upstream metadata license BSD-3-Clause, archived false; not pinned; no adoption/installation; direct/transitive audit, compatibility, mathematical parity and host resource UNKNOWN. docs/v6/PHASE-09-START.md",
-        "2026-12-21 FAC retrospective — BENCHMARK_REQUIRED; target V6-BQT-001; Markov switching filtered probabilities vs native regime; training-only fit, no smoothed future labels; compare calibration and stability. Existing CI 50745123342 is native baseline except scoped VAL VectorBT comparator. Exact pin/license/security and owner approval required; no new integration. See REPO-INTEGRATION-TRACKING.md."
+        "2026-12-21 FAC retrospective — BENCHMARK_REQUIRED; target V6-BQT-001; Markov switching filtered probabilities vs native regime; training-only fit, no smoothed future labels; compare calibration and stability. Existing CI 50745123342 is native baseline except scoped VAL VectorBT comparator. Exact pin/license/security and owner approval required; no new integration. See REPO-INTEGRATION-TRACKING.md.",
+        "2026-12-21 BQT preflight — BENCHMARK_REQUIRED at V6-BQT-001; compare training-only statsmodels filtered Markov output with native FAC regime baseline; past FAC native CI is not package execution. Pin/license/security/resource and specific approval remain prerequisites."
       ]
     },
     {
@@ -331,7 +333,9 @@
       "status": "CANDIDATE",
       "pin": null,
       "license": null,
-      "evidence": []
+      "evidence": [
+        "2026-12-21 BQT retrospective — REJECT for V6-BQT-001 only. Existing FAC causal probabilistic/Markov/ADX regime surface has no established Kalman-specific BIST gap; package adds NumPy/SciPy/Matplotlib. Reopen only named causal estimator plus golden parity and measured incremental benefit. No install; global candidate status and other phases unchanged."
+      ]
     },
     {
       "id": "V6-R26",
@@ -656,7 +660,9 @@
       "status": "CANDIDATE",
       "pin": null,
       "license": null,
-      "evidence": []
+      "evidence": [
+        "2026-12-21 BQT retrospective — REJECT for V6-BQT-001 integration. Retrieved upstream README/pyproject v0.5.0 and Apache-2.0 license metadata: Python >=3.13 conflicts with repository Python 3.12; broad pandas/NumPy/SciPy/PyArrow/httpx/yfinance/borsapy stack; upstream full BIST research/data/backtest overlaps existing implementation. Security/transitives and performance unverified. No install/adoption; global candidate status and other phases unchanged."
+      ]
     },
     {
       "id": "V6-R52",

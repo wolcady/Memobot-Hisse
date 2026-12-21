@@ -348,7 +348,8 @@
         "docs/v6/AUD-005-DATA-LEARNING-AUDIT.md",
         "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/research/experiments.ts#L11-L49",
         "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/research/runtime.ts",
-        "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/backtest/observations.ts"
+        "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/backtest/observations.ts",
+        "docs/v6/BQT-001-BIST-MARKET.md — BQT-001 exposes caller-provided coverage but does not supply selected/rejected/unopened historical candidate outcomes; original BQT-006 acceptance/retest unchanged."
       ],
       "finding_type": "SELECTION_COVERAGE",
       "target_phase_id": "V6-BQT",

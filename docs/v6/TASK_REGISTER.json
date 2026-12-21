@@ -1526,10 +1526,15 @@
       "id": "V6-BQT-001",
       "phase_id": "V6-BQT",
       "title": "BIST TL/USD rejim",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 29,
-      "evidence": [],
-      "acceptance": null,
+      "evidence": [
+        "docs/v6/BQT-001-BIST-MARKET.md",
+        "server/backtest/v6-bqt001-bist-market.ts",
+        "server/backtest/v6-bqt001-bist-market.test.ts",
+        "Focused local: 6/6 new deterministic synthetic tests PASS; npm run build PASS. Candidate decision and limitation details in task document; no candidate package installed."
+      ],
+      "acceptance": "BIST-scoped bounded deterministic snapshot with separate BIST100/BIST30 TRY/USD/CPI-adjusted direction, broad and index breadth, sector return/breadth/relative volume, as-of macro vintages and no bridged session gaps. Apply FAC regime only with training-cutoff/hash and complete index OHLC; otherwise UNKNOWN. Synthetic technical evidence only, not real market/scientific acceptance. Paper Only, no orders, Main/V5 unchanged.",
       "commit_sha": null,
       "ci_run_id": null,
       "resource_status": "UNKNOWN"
