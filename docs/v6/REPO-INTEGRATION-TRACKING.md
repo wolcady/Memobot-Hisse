@@ -25,7 +25,7 @@ Canonical source: REPO_REGISTER.json. Each row inherits its existing evidence, p
 | V6-R17 | scipy | CANDIDATE | V6-OPR-002 | Mevcut kanıtı kullan; eksik benchmark ve karar kaydedilir; additional phase decision (V6-LRN-004): VAL — BENCHMARK_REQUIRED — SciPy BSD-3-Clause metadata; native VAL-005 CI 50692253094 baseline, not SciPy test. Compare distribution tails, bootstrap/PSR/DSR and numerical edge cases with independent analytic goldens, preregister tolerance and assumptions; reject invalid inference or no added coverage. Reuse OPR-002 numerical work, no duplicate tests. |
 | V6-R18 | QuantLib | CANDIDATE | V6-OPR-001 | Mevcut kanıtı kullan; eksik benchmark ve karar kaydedilir |
 | V6-R19 | py_vollib | CANDIDATE | V6-OPR-001 | Mevcut kanıtı kullan; eksik benchmark ve karar kaydedilir |
-| V6-R20 | LightGBM | CANDIDATE | V6-BQT-003 | Mevcut kanıtı kullan; eksik benchmark ve karar kaydedilir |
+| V6-R20 | LightGBM | REJECTED | V6-BQT-003 | REJECT — CVE-2026-92786 affects through 4.7.0, the reviewed current PyPI release; crafted model parsing + SHAP can cause high severity out-of-bounds write. No verified fixed release. No install. Reopen only after fixed, verified Win/Python 3.12 wheel/provenance/hash and material native-model benefit. |
 | V6-R21 | xgboost | CANDIDATE | V6-UQT-003 | Mevcut kanıtı kullan; eksik benchmark ve karar kaydedilir |
 | V6-R22 | catboost | CANDIDATE | V6-UQT-003 | Mevcut kanıtı kullan; eksik benchmark ve karar kaydedilir |
 | V6-R23 | shap | CANDIDATE | V6-PRB-005 | Mevcut kanıtı kullan; eksik benchmark ve karar kaydedilir |

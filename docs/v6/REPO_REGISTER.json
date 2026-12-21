@@ -291,11 +291,12 @@
       "id": "V6-R20",
       "title": "LightGBM",
       "url": "https://github.com/microsoft/LightGBM",
-      "status": "CANDIDATE",
+      "status": "REJECTED",
       "pin": null,
       "license": null,
       "evidence": [
-        "2026-12-21 BQT-003: BENCHMARK_REQUIRED — native TS baseline and comparator contract in docs/v6/BQT-003-RANKING.md; installation, exact pins/hash/security/licensing, Windows parity and measured incremental benefit pending; no production integration."
+        "2026-12-21 BQT-003: BENCHMARK_REQUIRED — native TS baseline and comparator contract in docs/v6/BQT-003-RANKING.md; installation, exact pins/hash/security/licensing, Windows parity and measured incremental benefit pending; no production integration.",
+        "2026-12-21 BQT-003 scoped security disposition: REJECT. OSV CVE-2026-92786 lists LightGBM through 4.7.0 affected by high-severity out-of-bounds write when parsing crafted text models for SHAP; 4.7.0 is current PyPI release in review. No verified fixed upstream release identified. Even though benchmark could avoid SHAP and use self-created models, an unsafe native parser is an unnecessary attack surface for a small research comparator with native/Ridge/ElasticNet references. Do not install. Reopen only after a fixed release with verified Windows CPython 3.12 wheel, provenance/hash, full dependency audit and measurable incremental benefit. Evidence: CVE-2026-92786 OSV; https://osv.dev/vulnerability/CVE-2026-92786; queried 2026-12-21."
       ]
     },
     {
