@@ -1508,10 +1508,10 @@
       "id": "V6-FAC-006",
       "phase_id": "V6-FAC",
       "title": "Rejim ağırlığı ve OOS",
-      "status": "PLANNED",
+      "status": "IN_PROGRESS",
       "plan_page": 28,
       "evidence": [],
-      "acceptance": null,
+      "acceptance": "Deterministic regime-policy selector using only canonical purged validation folds; baseline, soft-weight and binary hard-veto policies; frozen candidate family and thresholds; validation-only selection with stable eligibility and baseline fallback; final locked OOS reported separately with completeness and chronological block stability; unknown/future regime fails closed. Standard governance/test/build CI. Synthetic technical reference only; actual-data and scientific/model validation remains mandatory under XPH-0008 at LRN-004.",
       "commit_sha": null,
       "ci_run_id": null,
       "resource_status": "UNKNOWN"

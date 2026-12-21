@@ -37,3 +37,7 @@ AGENTS, DONANIM, RESOURCE_BASELINE, master plan, registers, CI/REPO/NOTION/CLOUD
 ## V6-FAC-005 in progress — 21.12.2026
 
 Scope: preserve the exact existing strategy identifiers, versions, settings and signal implementations while projecting known-at-snapshot signal side/strength as versioned features. BIST, US equity and OPT have separate ID catalogs and group keys. The conditional matrix will group by engine, market, feed, strategy ID/version, horizon and regime; only labels fully known by as-of contribute. This is an offline deterministic contract and synthetic test only. No empirical edge, strategy parity, model activation, provider or order permission. XPH-0008 remains active for actual-data/scientific validation.
+
+
+## FAC-006 — implementation in progress
+21.12.2026 — Scope uses canonical VAL-002 purged chronological validation folds to compare a pre-frozen baseline/soft-weight/binary hard-veto family. The locked final segment is report-only and cannot affect selection; missing OOS outcomes are INCOMPLETE. Unknown/future regimes receive zero participation. No dependency added. Synthetic test/reference cannot establish empirical benefit. XPH-0008 remains IN_PROGRESS at LRN-004 for real-data, locked OOS, multiple-testing and scientific/model validation. Current progress: 60/146 (41.10%), FAC 5/6, 9/24 (37.50%).
