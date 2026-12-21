@@ -603,3 +603,27 @@ jobs:
           PY
           "$B" -m pip wheel --no-index --no-deps --no-build-isolation --wheel-dir "$RUNNER_TEMP/qlib-built" "$RUNNER_TEMP/gym-0.26.2.tar.gz"
           sha256sum "$RUNNER_TEMP"/qlib-built/*.whl
+      - name: Install audited closure and test Qlib feature definitions
+        env:
+          OMP_NUM_THREADS: "4"
+          OPENBLAS_NUM_THREADS: "4"
+          MKL_NUM_THREADS: "4"
+        run: |
+          python -m venv "$RUNNER_TEMP/qlib-runtime"
+          P="$RUNNER_TEMP/qlib-runtime/bin/python"
+          cp "$RUNNER_TEMP/qlib.lock" "$RUNNER_TEMP/qlib-install.lock"
+          printf 'gym==0.26.2 --hash=sha256:%s\n' "$(sha256sum "$RUNNER_TEMP"/qlib-built/*.whl | cut -d' ' -f1)" >> "$RUNNER_TEMP/qlib-install.lock"
+          "$P" -m pip install --no-index --find-links "$RUNNER_TEMP/qlib-wheels" --find-links "$RUNNER_TEMP/qlib-built" --require-hashes -r "$RUNNER_TEMP/qlib-install.lock"
+          "$P" -m pip check
+          "$P" - <<'PY'
+          import qlib, json, time, resource
+          from qlib.contrib.data.loader import Alpha158DL, Alpha360DL
+          start=time.perf_counter()
+          for cls, count in [(Alpha158DL,158),(Alpha360DL,360)]:
+              fields,names=cls.get_feature_config()
+              assert len(fields)==len(names)==count,(cls.__name__,len(fields))
+              assert len(set(names))==count
+              print("QLIB_FEATURE_CONFIG",json.dumps({"class":cls.__name__,"count":count,"examples":list(zip(names,fields))[:8]}))
+          print("QLIB_IMPORT_CONFIG",json.dumps({"seconds":time.perf_counter()-start,"peak_rss_kib":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss}))
+          PY
+          du -sm "$RUNNER_TEMP/qlib-runtime"
