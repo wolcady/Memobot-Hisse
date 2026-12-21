@@ -288,9 +288,16 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
-      - name: Resolve binary-only dependency closure without installation
+      - name: Inspect Qlib wheel and gym source metadata without execution
         run: |
-          python -m pip --isolated install --dry-run --ignore-installed --only-binary=:all: --index-url https://pypi.org/simple --report "$RUNNER_TEMP/qlib.json" pyqlib==0.9.7
+          python - <<'PY'
+          import json, urllib.request
+          for name, version in [("pyqlib","0.9.7"),("gym","0.26.2")]:
+              with urllib.request.urlopen(f"https://pypi.org/pypi/{name}/{version}/json", timeout=30) as response:
+                  data=json.load(response)
+              print(json.dumps({"name":name,"version":version,"requires_dist":data["info"]["requires_dist"],"license":data["info"]["license"],"artifacts":[{"filename":a["filename"],"sha256":a["digests"]["sha256"],"type":a["packagetype"]} for a in data["urls"]]}))
+          PY
+          python -m pip --isolated install --dry-run --ignore-installed --only-binary=:all: --no-deps --index-url https://pypi.org/simple --report "$RUNNER_TEMP/qlib.json" pyqlib==0.9.7
           python - <<'PY'
           import json, os, pathlib
           report=json.loads((pathlib.Path(os.environ["RUNNER_TEMP"])/"qlib.json").read_text())
