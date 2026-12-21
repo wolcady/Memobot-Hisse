@@ -520,7 +520,8 @@
         "1.61.1 rejected on security evidence. Approved 1.66.0 exact JS-only isolated prototype automation; unknown native codec excluded, full package not cleared; CI acceptance pending.",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/49485887945",
         "docs/v6/UXF-006-FINAL-RESULTS.json",
-        "CI_PASSED exclusively for isolated 1.66.0 JS-only prototype test; native codec excluded, no full-package security clearance or installation/activation approval; UIX requires new scope review."
+        "CI_PASSED exclusively for isolated 1.66.0 JS-only prototype test; native codec excluded, no full-package security clearance or installation/activation approval; UIX requires new scope review.",
+        "2026-12-21 UXF retrospective — INTEGRATE_NOW (retain existing approved isolated JS-only playwright-core@1.66.0 CI test only; no new integration). UXF-006 CI 49485887945/job 152340381481, 520/520 renders, 40/40 CDP golden, 28/28 states, 81 bundled identities zero OSV hits at observation; native codec physically excluded, compiler UNKNOWN; 1.61.1 REJECTED_SECURITY (43 advisory matches, CI 49482813253). UIX-007 requires separately scoped benchmark/approval for actual runtime test coverage, XPH-0030/0031/0034 open. ALT-UXF-01 native CDP protocol retained without external package; external adoption REJECT. ALT-UXF-02 Selenium REJECT. See docs/v6/REPO-INTEGRATION-TRACKING.md for exact target, acceptance/retake and rollback. Existing pin/status/license/approval unchanged."
       ]
     },
     {
@@ -536,7 +537,8 @@
         "docs/v6/REPO-REVIEW-R44.md",
         "https://github.com/recharts/recharts/releases/tag/v3.11.3",
         "https://github.com/recharts/recharts/blob/v3.11.3/package.json",
-        "Read-only seven-criterion review; candidate exact evaluation pin, not approved install. Empirical scores UNKNOWN; isolated UIX-005 benchmark proposal."
+        "Read-only seven-criterion review; candidate exact evaluation pin, not approved install. Empirical scores UNKNOWN; isolated UIX-005 benchmark proposal.",
+        "2026-12-21 UXF retrospective — BENCHMARK_REQUIRED at V6-UIX-005; compare exact candidate recharts@3.11.3 to existing SVG/ResizeObserver for statistical equity, drawdown, calibration, factor/EV charts. UIX-002 native baseline remains; no installation or approval. Read-only REPO-REVIEW-R44.md; candidate empirical scores UNKNOWN, UXF-006 and V0.33 evidence only native/prototype, not Recharts. Detailed criteria and existing gates in docs/v6/REPO-INTEGRATION-TRACKING.md."
       ]
     },
     {
@@ -548,7 +550,8 @@
       "license": null,
       "evidence": [
         "docs/v6/REPO-REVIEW-UXF.md",
-        "docs/v6/UXF-006-BROWSER-ACCEPTANCE.md"
+        "docs/v6/UXF-006-BROWSER-ACCEPTANCE.md",
+        "2026-12-21 UXF retrospective — BENCHMARK_REQUIRED at V6-UIX-002 (stock OHLC/candles, Superboard-linked chart) with V6-UIX-003 option-specific follow-on only if needed. Official repo Apache-2.0 historical metadata, exact pin/license/attribution/security UNKNOWN; native SVG baseline, V0.33 archive 9d66016d3e05439d4c657886b17283de3c40dc34 / CI 49557316078 is only design evidence, not package benchmark. No install/approval. Detailed criteria in docs/v6/REPO-INTEGRATION-TRACKING.md."
       ]
     },
     {
