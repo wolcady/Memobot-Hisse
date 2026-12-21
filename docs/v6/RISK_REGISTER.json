@@ -367,7 +367,8 @@
       "mitigation": "Locked OOS, WF, shadow, rollback",
       "status": "OPEN",
       "evidence": [
-        "docs/v6/BQT-002-BIST-FACTORS.md — BQT-002 preserves existing gate/status; synthetic PIT reference, actual data and source rights remain unverified."
+        "docs/v6/BQT-002-BIST-FACTORS.md — BQT-002 preserves existing gate/status; synthetic PIT reference, actual data and source rights remain unverified.",
+        "docs/v6/BQT-003-RANKING.md — synthetic validation only; original acceptance, target and status unchanged."
       ],
       "owner": "V6-VAL",
       "source_task_id": "V6-GOV-001",
@@ -402,7 +403,8 @@
         "V6-ADR-0013",
         "DONANIM.md",
         "2026-12-18 — initial PC setup and device checks recorded in DONANIM.md and docs/v6/PC-SETUP-HANDOFF.md; actual load/resource acceptance UNKNOWN.",
-        "docs/v6/BQT-002-BIST-FACTORS.md — BQT-002 preserves existing gate/status; synthetic PIT reference, actual data and source rights remain unverified."
+        "docs/v6/BQT-002-BIST-FACTORS.md — BQT-002 preserves existing gate/status; synthetic PIT reference, actual data and source rights remain unverified.",
+        "docs/v6/BQT-003-RANKING.md — synthetic validation only; original acceptance, target and status unchanged."
       ],
       "owner": "V6-OPS",
       "source_task_id": "V6-GOV-004",

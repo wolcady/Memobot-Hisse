@@ -252,7 +252,8 @@
       "license": null,
       "evidence": [
         "21.12.2026 FAC entry: GMM/selection and preprocessing FAC-002/004/006; upstream metadata license BSD-3-Clause, archived false; not pinned; no adoption/installation; direct/transitive audit, compatibility, mathematical parity and host resource UNKNOWN. docs/v6/PHASE-09-START.md",
-        "2026-12-21 FAC retrospective — BENCHMARK_REQUIRED; target V6-BQT-003; Ridge/ElasticNet and preprocessing vs native ranking; fold-local scaling, sector neutrality, rank IC and net OOS benefit. Existing CI 50742520027/50751019382 is native baseline except scoped VAL VectorBT comparator. Exact pin/license/security and owner approval required; no new integration. See REPO-INTEGRATION-TRACKING.md."
+        "2026-12-21 FAC retrospective — BENCHMARK_REQUIRED; target V6-BQT-003; Ridge/ElasticNet and preprocessing vs native ranking; fold-local scaling, sector neutrality, rank IC and net OOS benefit. Existing CI 50742520027/50751019382 is native baseline except scoped VAL VectorBT comparator. Exact pin/license/security and owner approval required; no new integration. See REPO-INTEGRATION-TRACKING.md.",
+        "2026-12-21 BQT-003: BENCHMARK_REQUIRED — native TS baseline and comparator contract in docs/v6/BQT-003-RANKING.md; installation, exact pins/hash/security/licensing, Windows parity and measured incremental benefit pending; no production integration."
       ]
     },
     {
@@ -293,7 +294,9 @@
       "status": "CANDIDATE",
       "pin": null,
       "license": null,
-      "evidence": []
+      "evidence": [
+        "2026-12-21 BQT-003: BENCHMARK_REQUIRED — native TS baseline and comparator contract in docs/v6/BQT-003-RANKING.md; installation, exact pins/hash/security/licensing, Windows parity and measured incremental benefit pending; no production integration."
+      ]
     },
     {
       "id": "V6-R21",

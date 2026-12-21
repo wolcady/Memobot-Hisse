@@ -1567,10 +1567,18 @@
       "id": "V6-BQT-003",
       "phase_id": "V6-BQT",
       "title": "Sıralama benchmark",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 29,
-      "evidence": [],
-      "acceptance": null,
+      "evidence": [
+        "docs/v6/BQT-003-RANKING.md",
+        "server/backtest/v6-bqt003-ranking.ts",
+        "server/backtest/v6-bqt003-ranking.test.ts",
+        "server/backtest/v6-bqt003-fixture.ts",
+        "scripts/v6-bqt003-baseline.mts",
+        "docs/v6/BQT-003-BASELINE.json",
+        "2026-12-21 — BQT-003 native validation increment: BQT-002/FAC factor and VAL-002 walk-forward reuse; equal, IC, Ridge, ElasticNet and 3 unchanged legacy baselines; 6/6 focused Node synthetic tests PASS. No locked OOS evaluation, actual data, scientific or production acceptance. R16/R20 BENCHMARK_REQUIRED, isolated install not approved in this increment. Existing BQT-002 closure correction CI 50855383114/job 156962862740 SUCCESS, Main unchanged. Standard CI pending; 63/146, BQT 2/6, XPH-0007/0008/0001 and OPS/REL unchanged. Notion sync required."
+      ],
+      "acceptance": "Native BQT/FAC/VAL reuse; PIT/purge/embargo, score neutrality, deterministic comparison; R16/R20 isolated mathematical/resource evaluation and owner dispositions before technical closure; real data/scientific acceptance remains gated.",
       "commit_sha": null,
       "ci_run_id": null,
       "resource_status": "UNKNOWN"

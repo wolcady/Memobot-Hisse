@@ -1,0 +1,101 @@
+{
+  "kind": "SYNTHETIC_NATIVE_BASELINE",
+  "node": "v24.24.0",
+  "platform": "linux",
+  "iterations": 5,
+  "dates": 12,
+  "membersPerDate": 12,
+  "medianMs": 46.959986000000015,
+  "maxMs": 76.65412699999999,
+  "cpuMs": 388.475,
+  "peakRssKiB": 90700,
+  "gpu": "NOT_USED",
+  "diskOutputBytes": 0,
+  "hash": "f771ecb6cd228f4ae6db25ec5d8bb6822a5502b3a4ee8d06dd177c7bf02a12a4",
+  "results": [
+    {
+      "model": "equal",
+      "dates": 6,
+      "icDates": 6,
+      "meanRankIc": 0.26609057819508714,
+      "rankIcir": null,
+      "meanGross": 0.003983333333333333,
+      "meanNet": 0.003649999999999999,
+      "meanTurnover": 0.16666666666666666,
+      "meanCoverage": 1,
+      "meanWeightChange": 0
+    },
+    {
+      "model": "ic",
+      "dates": 6,
+      "icDates": 6,
+      "meanRankIc": 0.26609057819508714,
+      "rankIcir": null,
+      "meanGross": 0.003983333333333333,
+      "meanNet": 0.003649999999999999,
+      "meanTurnover": 0.16666666666666666,
+      "meanCoverage": 1,
+      "meanWeightChange": 2.7755575615628914e-17
+    },
+    {
+      "model": "ridge",
+      "dates": 6,
+      "icDates": 6,
+      "meanRankIc": 0.26609057819508714,
+      "rankIcir": null,
+      "meanGross": 0.003983333333333333,
+      "meanNet": 0.003649999999999999,
+      "meanTurnover": 0.16666666666666666,
+      "meanCoverage": 1,
+      "meanWeightChange": 3.4167271601632258e-18
+    },
+    {
+      "model": "elasticNet",
+      "dates": 6,
+      "icDates": 6,
+      "meanRankIc": 0.2956561979945413,
+      "rankIcir": null,
+      "meanGross": 0.003983333333333333,
+      "meanNet": 0.003649999999999999,
+      "meanTurnover": 0.16666666666666666,
+      "meanCoverage": 1,
+      "meanWeightChange": 3.1705654997075404e-18
+    },
+    {
+      "model": "legacyFundamental",
+      "dates": 6,
+      "icDates": 6,
+      "meanRankIc": 0.23652495839563303,
+      "rankIcir": null,
+      "meanGross": 0.0006499999999999999,
+      "meanNet": 0.0003166666666666665,
+      "meanTurnover": 0.16666666666666666,
+      "meanCoverage": 1,
+      "meanWeightChange": null
+    },
+    {
+      "model": "legacyTechnical",
+      "dates": 6,
+      "icDates": 6,
+      "meanRankIc": -0.23652495839563303,
+      "rankIcir": null,
+      "meanGross": 0.0006499999999999999,
+      "meanNet": 0.0003166666666666665,
+      "meanTurnover": 0.16666666666666666,
+      "meanCoverage": 1,
+      "meanWeightChange": null
+    },
+    {
+      "model": "legacyCombined",
+      "dates": 6,
+      "icDates": 0,
+      "meanRankIc": null,
+      "rankIcir": null,
+      "meanGross": null,
+      "meanNet": null,
+      "meanTurnover": null,
+      "meanCoverage": 1,
+      "meanWeightChange": null
+    }
+  ]
+}

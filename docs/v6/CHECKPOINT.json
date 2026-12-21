@@ -2,16 +2,16 @@
   "schema_version": "1.1.0",
   "plan_version": "1.1",
   "phase_id": "V6-BQT",
-  "task_id": "V6-BQT-002",
+  "task_id": "V6-BQT-003",
   "branch": "v6-foundation",
   "base_sha": "e73a442f3e09bded1eadaea567e0cc9563231c71",
   "main_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
   "head_sha": "9d3c3d5feca6c20fcd766ff2d12b752e9f1dbe36",
   "ci_run_id": 50853796403,
-  "status": "DONE",
+  "status": "CI_PENDING",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "Owner-authorized BQT-002 technical closure: native PIT factor implementation and 7/7 focused synthetic tests; all seven scoped candidate dispositions reconciled. Qlib/DuckDB INTEGRATE_LATER; Polars/Pandera/Alphalens/TA-Lib/ta REJECT for scoped production route. CI 50853796403/job 156957380106 SUCCESS at 9d3c3d5feca6c20fcd766ff2d12b752e9f1dbe36; Qlib CI 50851055048 and Alphalens CI 50819450534 retained. No production dependency. Scientific acceptance, direct TS comparator limitations, real data/host and Windows Qlib gates remain as documented. XPH-0007 BQT-006, XPH-0008 LRN-004, XPH-0001 OPS/REL unchanged. BQT 2/6; overall 63/146 (43.15%).",
+  "note": "2026-12-21 — BQT-003 native validation increment: BQT-002/FAC factor and VAL-002 walk-forward reuse; equal, IC, Ridge, ElasticNet and 3 unchanged legacy baselines; 6/6 focused Node synthetic tests PASS. No locked OOS evaluation, actual data, scientific or production acceptance. R16/R20 BENCHMARK_REQUIRED, isolated install not approved in this increment. Existing BQT-002 closure correction CI 50855383114/job 156962862740 SUCCESS, Main unchanged. Standard CI pending; 63/146, BQT 2/6, XPH-0007/0008/0001 and OPS/REL unchanged. Notion sync required.",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",
@@ -30,7 +30,7 @@
     "execution": "CI_ONLY",
     "runtime_change": false,
     "measurement": "UNKNOWN",
-    "reason": "Bounded TypeScript snapshot and synthetic fixtures; actual target-host measurement and activation not performed. GPU NO for this small deterministic calendar/aggregation workload.",
+    "reason": "Linux synthetic CPU diagnostic only; target host UNKNOWN, GPU not used; standard CI pending.",
     "shared_schedule": "NO_RUNTIME_CHANGE"
   }
 }
