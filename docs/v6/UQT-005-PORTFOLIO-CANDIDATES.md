@@ -14,6 +14,6 @@ MFE/MAE use only post-entry daily bars and remain null where no outcome bars exi
 
 ## Evidence and limits
 
-Seven deterministic synthetic tests cover reproducibility, caps/liquidity veto, long/short envelopes, ambiguous barrier ordering, PIT and input rejection, options-context independence, and missing post-entry bars. CI result is recorded in the task and CI registers after completion.
+Seven deterministic synthetic tests cover reproducibility, caps/liquidity veto, long/short envelopes, ambiguous barrier ordering, PIT and input rejection, options-context independence, and missing post-entry bars. Full CI 50917477270 / job 157177486685 passed: governance, 695 npm tests (689 passed, 6 skipped, 0 failed), and build. Initial run 50917150080 had two strict floating-point equality failures; tolerance assertions corrected and rerun passed.
 
 No external package, broker, quote feed, real market data, actual account limits, borrow data, or locked OOS is used. Synthetic acceptance establishes implementation behavior only; it does not validate actual market performance, liquidity, fill quality, slippage, or economic value. UQT-006 retains paper archive/order integration.

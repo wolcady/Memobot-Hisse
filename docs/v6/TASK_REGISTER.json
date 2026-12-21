@@ -1734,15 +1734,19 @@
       "id": "V6-UQT-005",
       "phase_id": "V6-UQT",
       "title": "Portföy adayları",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "plan_page": 30,
       "evidence": [
         "docs/v6/UQT-005-PORTFOLIO-CANDIDATES.md",
-        "docs/v6/MASTER_PLAN.md — V6-UQT-005 scope: portfolio candidates, stop/TP, MFE/MAE, limit/slippage; options direction context remains independent."
+        "server/backtest/v6-uqt005-portfolio.ts",
+        "server/backtest/v6-uqt005-portfolio.test.ts",
+        "CI 50917150080 failed in two strict floating-point equality assertions (110.00000000000001 vs 110; 14.999999999999991 vs 15); implementation behavior otherwise test assertions; corrected comparisons to tolerance.",
+        "https://github.com/wolcady/Memobot-Hisse/commit/06b9a78ff5f946fbb17a88503474f1032742f62f",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50917477270"
       ],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "acceptance": "Synthetic technical acceptance only: exact US_DAILY/USD/1d/SPY and price-basis/universe/source-hash contract; decision-date PIT validation; deterministic score-ranked candidates; explicit min ADV20, gross-notional, per-name and stop-risk caps with veto reason codes; whole-share sizing; directional stop/target envelopes; limit/slippage arithmetic proxies; post-entry-only MFE/MAE, with same-bar stop/target overlap marked BOTH_SAME_BAR_AMBIGUOUS and no fill order inferred; options direction/horizon/event context carried without option selection or authority. Seven focused synthetic tests PASS; full CI 695 total, 689 pass, 6 skipped, 0 fail; governance/build PASS. No broker call, orders, activation or locked-OOS consumption. Real liquidity, quotes, fills, slippage, fees, borrow, data rights, predictive/economic value and target-host resources remain UNKNOWN; UQT-006 retains PAPER/archive integration; UQT phase remains IN_PROGRESS.",
+      "commit_sha": "06b9a78ff5f946fbb17a88503474f1032742f62f",
+      "ci_run_id": 50917477270,
       "resource_status": "UNKNOWN"
     },
     {
