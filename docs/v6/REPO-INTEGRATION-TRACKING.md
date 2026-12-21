@@ -7,7 +7,7 @@ Canonical source: REPO_REGISTER.json. Each row inherits its existing evidence, p
 | ID | Repo | Existing status | Proposed benchmark/decision task | Action |
 |---|---|---|---|---|
 | V6-R01 | borsapy | CANDIDATE | V6-OPS-003 | BDA: INTEGRATE_LATER — Retain existing borsapy adapter architecture; exact permitted source and scanner-free wheel, no new activation. NWS-001 separately evaluates website KAP (not REST) only. |
-| V6-R02 | alpaca-py | CANDIDATE | V6-UQT-001 | Mevcut kanıtı kullan; eksik benchmark ve karar kaydedilir |
+| V6-R02 | alpaca-py | CANDIDATE | V6-UQT-001 | UDA: BENCHMARK_REQUIRED — native TS vs SDK, authorized feed and stream parity |
 | V6-R03 | exchange_calendars | CANDIDATE | V6-BQT-001 | BDA: BENCHMARK_REQUIRED — Independent XIST session/calendar oracle for TL/USD regime, no provider schedule/auction inference; cross-market reuse only on independent UQT/ODA evidence. |
 | V6-R04 | pandas_market_calendars | CANDIDATE | V6-BDA-003 (historical BDA decision) | BDA: REJECT — Do not add a second Python calendar dependency for BIST; XIST R03 is better evidenced. Reopen only if R03/native calendar misses verified sessions; other phases retain independent choice. |
 | V6-R05 | polars | CANDIDATE | V6-BQT-002 | BDA: BENCHMARK_REQUIRED — Optional batch/lazy factor transforms versus internal TS and DuckDB SQL; choose only incremental throughput/RAM benefit at full parity. |
@@ -57,7 +57,7 @@ Canonical source: REPO_REGISTER.json. Each row inherits its existing evidence, p
 | V6-R49 | onnxruntime | CANDIDATE | V6-OPS-002 | Mevcut kanıtı kullan; eksik benchmark ve karar kaydedilir |
 | V6-R50 | MAPIE | CANDIDATE | V6-PRB-002 | Mevcut kanıtı kullan; eksik benchmark ve karar kaydedilir |
 | V6-R51 | bist-quant | CANDIDATE | V6-BQT-001 | Mevcut kanıtı kullan; eksik benchmark ve karar kaydedilir |
-| V6-R52 | OpenBB | CANDIDATE | V6-UQT-001 | Mevcut kanıtı kullan; eksik benchmark ve karar kaydedilir |
+| V6-R52 | OpenBB | CANDIDATE | V6-UDA-005 (historical UDA decision) | UDA: REJECT — retain direct providers; NWS scope independent |
 | V6-R53 | purged-cross-validation | CANDIDATE | V6-LRN-004 | Mevcut kanıtı kullan; eksik benchmark ve karar kaydedilir |
 | V6-R54 | psutil | REGISTERED | V6-OPS-001 | Mevcut kanıtı kullan; eksik benchmark ve karar kaydedilir |
 | V6-R55 | pandera | CANDIDATE | V6-BQT-002 | BDA: BENCHMARK_REQUIRED — Conditional batch schema validation on actual tabular factor pipeline; existing TS contracts authoritative; adopt only demonstrated incremental coverage or maintenance benefit. |
@@ -121,3 +121,32 @@ https://github.com/unionai-oss/pandera ; MIT metadata, pin/backend/transitives U
 - EODHD free sandbox: REJECT as complete daily BIST feed (historical 20 calls/day, one per symbol; BIST access/rights UNKNOWN); DataCedar: BENCHMARK_REQUIRED OPS-003 only if materially new official free entitlement/aggregate quota/BIST batch and rights evidence; exact coverage/lineage and same EOD comparison, reject missing terms/coverage or quota. Twelve Data REJECT paid tier; KAP free sandbox REJECT current production (freshness failure), paid production excluded, BorsaDirekt expired REJECT. BDA-001-EOD-OPTIONS.md, BDA-001-DELAYED-DATA-BASELINE.md, BDA-001-DATA-ARCHITECTURE.md; no new provider IDs or rights, no new calls. Underlying source entitlement separate from repo approval.
 
 Future BQT-001/002/OPS-003 owners must apply this scope and prior evidence rather than retest historical fixtures. SCI validation LRN-004 only with authorized real data, OPS-001/002 host and OPS-005 security, REL-001/002 final reconciliation; no gate changes. Notion existing phase and central decision/tracking pages mirror this record.
+
+## UDA retrospective — 2026-12-21
+Base HEAD 33e6a69fcd39820f4d57ca23e9784f6ed8f214c0; preflight CI 50760165388 SUCCESS; historical UDA closure 7f1e06f / CI 50538520155 SUCCESS. UDA 6/6 unchanged. Seven canonical repos plus one historical SDK alternative: 0 NOW, 1 LATER, 4 BENCHMARK_REQUIRED, 3 REJECT. No tests repeated, no integration approval or dependency change. All target assignments and criteria prospective; existing BDA/ODA/CLD records remain independent.
+
+### V6-R02 — BENCHMARK_REQUIRED, V6-UQT-001
+https://github.com/alpacahq/alpaca-py. Official Python SDK vs native TS REST/stream; Apache-2.0 upstream metadata, additional pandas/pydantic/websocket dependencies. UDA-001 CI 50494454262: 11/11 sampled HTTP 200, not SDK evidence; UDA-006 CI 50538008861 fixture gap/cache controls. Compare only missing SDK pagination, retry/429, feed identity, reconnect/resync and timestamp semantics using same authorized IEX window or captured permitted fixtures. Accept zero feed/PIT/coverage mismatch, no quota increase, demonstrable maintenance or reliability benefit and bounded p95/RSS; otherwise retain TS. No SIP inference.
+
+### V6-R03 — BENCHMARK_REQUIRED, V6-UQT-001
+https://github.com/gerrymanoim/exchange_calendars. Independent XNYS/XNAS calendar oracle versus versioned TS, Apache-2.0 metadata; UDA-002 CI 50516169337 10/10 fixtures, 8500 synthetic assets. Compare dated authoritative US exchange evidence for DST, half days, holidays, exceptional closures and venue distinctions; zero boundary/date mismatch and no future-rule leakage; reject if coverage/independence absent. Do not duplicate BDA XIST benchmark.
+
+### V6-R04 — REJECT, V6-UDA-002
+https://github.com/rsheftel/pandas_market_calendars. Second Python calendar dependency adds maintenance and overlaps R03 including XNYS mirror, not independent validation. UDA-002 CI 50516169337 native fixture baseline. Reopen at UQT-001 only if R03/native misses independently verified US sessions and R04 demonstrates incremental coverage, parity and safe pin. BDA decision unchanged.
+
+### V6-R05 — BENCHMARK_REQUIRED, V6-UQT-002
+https://github.com/pola-rs/polars. Polars lazy columnar factor/SEC PIT joins versus TS and DuckDB SQL; BDA MIT metadata, UDA-004 CI 50529568382 13/13 fixtures, UDA-006 CI 50538008861 13/13. Use authorized representative US partition and identical cutoff, null/revision/units; accept exact identities and numerical parity (predeclared tolerance), measurable throughput or peak RAM improvement without extra copies; reject leakage or no incremental benefit. Reuse BQT benchmark where applicable, only US-specific gaps.
+
+### V6-R06 — INTEGRATE_LATER, V6-UQT-002
+https://github.com/duckdb/duckdb. DuckDB read-only research snapshots, not SQLite transaction ledger. Prior approved isolated 2.0.1 MIT 100k/1m synthetic benchmark: 90.30% smaller Parquet, warm cross-section 0.026515 vs 3.609995s, PIT 0.237792 vs 0.835066s, symbol lookup slower; peak 238.37 MiB, two threads. REPO-REVIEW-R06.md / BDA-005-R06-BENCHMARK.json. Reuse evidence, test only actual authorized US OHLCV/SEC partition, immutable as-of joins, null/revision/lineage, cold/warm query and rollback; accept full parity, measurable storage/query benefit and no ledger migration; reject security/provenance failure, leakage or resource breach. Prior benchmark approval only.
+
+### V6-R52 — REJECT, V6-UDA-005
+https://github.com/OpenBB-finance/OpenBB. OpenBB broad provider abstraction duplicates direct TS SEC/BLS/BEA/EVDS adapters, adds provider/dependency and rights complexity; UDA-004/005 CI 50529568382/50536600709, direct sampled macro access and 17/17 synthetic parser tests. No measured incremental benefit or exact pin/license/security. Reopen at NWS-001 or UQT-001 only for a named missing authorized source with PIT/coverage/zero-cost parity and maintenance benefit; no FRED substitution.
+
+### V6-R55 — BENCHMARK_REQUIRED, V6-UQT-002
+https://github.com/unionai-oss/pandera. Pandera optional Python tabular schema checks vs TS validators, MIT metadata from BDA; UDA-004/005/006 CI 50529568382/50536600709/50538008861. Test only missing cross-column PIT, units, duplicate, null and revision negative cases on actual research pipeline; accept zero false negatives on critical invariants and incremental coverage/maintenance benefit within RAM/p95; reject duplicate validation or weaker semantics. Reuse BQT evidence.
+
+### ALT-UDA-01 — official Alpaca Node SDK — REJECT, V6-UDA-001 (historical)
+https://github.com/alpacahq/alpaca-trade-api-js — UDA-001-ALPACA-BASIC.md records official Node SDK alternative (official API docs); exact historical release identity/pin/license/security not verified. Duplicates native TS transport; no incremental evidence, no install. Reopen at UQT-001 only if documented streaming/reliability gap and same R02 parity/security criteria. Historical native CI 50494454262, not SDK test.
+
+Common prerequisites: exact immutable pin/hash, license and dependency/advisory review, explicit scoped approval before install/integration, operation-specific source rights, no raw public/cloud transfer; XPH-0008/0026/0027 and all other gates unchanged. CPU/I/O for SDK/calendar/archive/validation, GPU NO expected; CPU-only benchmark, 4 workers, 12 GiB total RAM, 3 GiB VRAM, 150 GB hot disk, 0 TL, host measurements UNKNOWN. Record wall p50/p95, CPU, peak RSS, disk and live latency impact; rollback to native TS/SQLite, no activation before OPS gates. US equities scope; BIST/US options require separate evidence. No scientific performance claim. Direct BLS/BEA/Treasury/EVDS and excluded FRED are source decisions, not repo additions. 56 canonical IDs retained.
