@@ -19,7 +19,8 @@
         "docs/v6/BDA-001-SYNTHETIC-BENCHMARK.md",
         "Official borsapy README personal/educational use and TradingView upstream restrictions rechecked 10.12.2026; no provider rights or installation approval upgrade.",
         "docs/v6/BDA-001-BORSAPY-PRICE-BUILD.md",
-        "18.12.2026: user explicitly excludes external TradingView technical scanner from active V6. Official Borsapy 0.11.0 upstream source retained; local derivative 0.11.0+memobot.1 proposed, hash-pinned wheel transform, isolated offline 5-test regression and exact upstream source fixture pass. Real wheel build, Windows install, provider/host acceptance UNKNOWN. No live activation or status change. See docs/v6/BDA-001-BORSAPY-PRICE-BUILD.md."
+        "18.12.2026: user explicitly excludes external TradingView technical scanner from active V6. Official Borsapy 0.11.0 upstream source retained; local derivative 0.11.0+memobot.1 proposed, hash-pinned wheel transform, isolated offline 5-test regression and exact upstream source fixture pass. Real wheel build, Windows install, provider/host acceptance UNKNOWN. No live activation or status change. See docs/v6/BDA-001-BORSAPY-PRICE-BUILD.md.",
+        "2026-12-21 BDA retrospective — INTEGRATE_LATER (BDA scope only); target V6-OPS-003. Retain existing borsapy adapter architecture; exact permitted source and scanner-free wheel, no new activation. NWS-001 separately evaluates website KAP (not REST) only. See docs/v6/REPO-INTEGRATION-TRACKING.md for full comparative, benchmark/accept/reject/no-approval criteria; historical phase closure CI 50484372154. Status, pin, license, other phases and existing approvals unchanged."
       ]
     },
     {
@@ -43,7 +44,8 @@
       "evidence": [
         "docs/v6/BDA-003-SESSION-PRICE.md",
         "Read-only candidate review; no pin, security clearance, install, integration or activation; scoring UNKNOWN.",
-        "docs/v6/ODA-001-V5-CHAIN-AUDIT.md — static phase candidate comparison; no integration, pin/security/operational clearance or scoring inferred; revisit target task. R06 prior isolated benchmark only."
+        "docs/v6/ODA-001-V5-CHAIN-AUDIT.md — static phase candidate comparison; no integration, pin/security/operational clearance or scoring inferred; revisit target task. R06 prior isolated benchmark only.",
+        "2026-12-21 BDA retrospective — BENCHMARK_REQUIRED (BDA scope only); target V6-BQT-001. Independent XIST session/calendar oracle for TL/USD regime, no provider schedule/auction inference; cross-market reuse only on independent UQT/ODA evidence. See docs/v6/REPO-INTEGRATION-TRACKING.md for full comparative, benchmark/accept/reject/no-approval criteria; historical phase closure CI 50484372154. Status, pin, license, other phases and existing approvals unchanged."
       ]
     },
     {
@@ -56,7 +58,8 @@
       "evidence": [
         "docs/v6/BDA-003-SESSION-PRICE.md",
         "Read-only candidate review; no pin, security clearance, install, integration or activation; scoring UNKNOWN.",
-        "docs/v6/ODA-001-V5-CHAIN-AUDIT.md — static phase candidate comparison; no integration, pin/security/operational clearance or scoring inferred; revisit target task. R06 prior isolated benchmark only."
+        "docs/v6/ODA-001-V5-CHAIN-AUDIT.md — static phase candidate comparison; no integration, pin/security/operational clearance or scoring inferred; revisit target task. R06 prior isolated benchmark only.",
+        "2026-12-21 BDA retrospective — REJECT (BDA scope only); target V6-BDA-003 (historical BDA decision). Do not add a second Python calendar dependency for BIST; XIST R03 is better evidenced. Reopen only if R03/native calendar misses verified sessions; other phases retain independent choice. See docs/v6/REPO-INTEGRATION-TRACKING.md for full comparative, benchmark/accept/reject/no-approval criteria; historical phase closure CI 50484372154. Status, pin, license, other phases and existing approvals unchanged."
       ]
     },
     {
@@ -70,7 +73,8 @@
         "docs/v6/BDA-005-ARCHIVE-QUALITY.md",
         "Read-only candidate comparison; license metadata MIT; pin, transitive security, benchmark and user approval UNKNOWN. No dependency integration; OPS-002 resource measurement retained.",
         "docs/v6/ODA-001-V5-CHAIN-AUDIT.md — static phase candidate comparison; no integration, pin/security/operational clearance or scoring inferred; revisit target task. R06 prior isolated benchmark only.",
-        "docs/v6/PHASE-06-CLOSE.md — Polars: columnar transforms candidate; existing BDA static review reused, not needed for current zero-dep contract; OPS-002 compare real throughput/RAM."
+        "docs/v6/PHASE-06-CLOSE.md — Polars: columnar transforms candidate; existing BDA static review reused, not needed for current zero-dep contract; OPS-002 compare real throughput/RAM.",
+        "2026-12-21 BDA retrospective — BENCHMARK_REQUIRED (BDA scope only); target V6-BQT-002. Optional batch/lazy factor transforms versus internal TS and DuckDB SQL; choose only incremental throughput/RAM benefit at full parity. See docs/v6/REPO-INTEGRATION-TRACKING.md for full comparative, benchmark/accept/reject/no-approval criteria; historical phase closure CI 50484372154. Status, pin, license, other phases and existing approvals unchanged."
       ]
     },
     {
@@ -89,7 +93,8 @@
         "scripts/v6-r06-benchmark.py",
         "docs/v6/BDA-005-R06-BENCHMARK.json",
         "docs/v6/ODA-001-V5-CHAIN-AUDIT.md — static phase candidate comparison; no integration, pin/security/operational clearance or scoring inferred; revisit target task. R06 prior isolated benchmark only.",
-        "docs/v6/PHASE-06-CLOSE.md — DuckDB: prior R06 100k/1m benchmark reused, approved isolated pin only, no integration; research read-only snapshots candidate, OPS-002 actual budget/security."
+        "docs/v6/PHASE-06-CLOSE.md — DuckDB: prior R06 100k/1m benchmark reused, approved isolated pin only, no integration; research read-only snapshots candidate, OPS-002 actual budget/security.",
+        "2026-12-21 BDA retrospective — INTEGRATE_LATER (BDA scope only); target V6-BQT-002. Preferred read-only research/cold snapshot query engine; keep SQLite durable transaction ledger. Reuse 100k/1m evidence; exact real authorized OHLCV/partition and OPS gates before activation. See docs/v6/REPO-INTEGRATION-TRACKING.md for full comparative, benchmark/accept/reject/no-approval criteria; historical phase closure CI 50484372154. Status, pin, license, other phases and existing approvals unchanged."
       ]
     },
     {
@@ -666,7 +671,8 @@
       "evidence": [
         "docs/v6/BDA-005-ARCHIVE-QUALITY.md",
         "Read-only candidate comparison; license metadata MIT; pin, transitive security, benchmark and user approval UNKNOWN. No dependency integration; OPS-002 resource measurement retained.",
-        "docs/v6/ODA-001-V5-CHAIN-AUDIT.md — static phase candidate comparison; no integration, pin/security/operational clearance or scoring inferred; revisit target task. R06 prior isolated benchmark only."
+        "docs/v6/ODA-001-V5-CHAIN-AUDIT.md — static phase candidate comparison; no integration, pin/security/operational clearance or scoring inferred; revisit target task. R06 prior isolated benchmark only.",
+        "2026-12-21 BDA retrospective — BENCHMARK_REQUIRED (BDA scope only); target V6-BQT-002. Conditional batch schema validation on actual tabular factor pipeline; existing TS contracts authoritative; adopt only demonstrated incremental coverage or maintenance benefit. See docs/v6/REPO-INTEGRATION-TRACKING.md for full comparative, benchmark/accept/reject/no-approval criteria; historical phase closure CI 50484372154. Status, pin, license, other phases and existing approvals unchanged."
       ]
     },
     {
