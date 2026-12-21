@@ -1441,7 +1441,7 @@
       "phase_id": "V6-BQT",
       "source_task_id": "V6-BQT-002",
       "owner": "V6-BQT",
-      "category": "REPO_INTEGRATION",
+      "category": "DESIGN",
       "title": "Alphalens-reloaded BQT-002 disposition",
       "status": "DONE",
       "approval_ref": null,
