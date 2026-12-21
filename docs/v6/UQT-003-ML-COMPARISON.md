@@ -1,23 +1,20 @@
 # UQT-003 — US ML comparison
 
-Status: IN_PROGRESS. Paper Only; 0 TL; Main/V5 unchanged. No model activation, recommendation or orders.
+Status: DONE — synthetic technical acceptance only. Paper Only; 0 TL; Main/V5 unchanged. No model activation, recommendation or orders.
 
-## Master Plan scope
+## Scope and implementation
 
-Compare Ridge and ElasticNet, assess LightGBM/XGBoost, and a simple ensemble across explicit forecast horizons. Report liquidity controls, IC/Rank IC, turnover and cost. The US cohort must remain separate from BIST and OPT. UQT-002 factor outputs and UDA point-in-time records are the feature baseline; VAL-002 chronological split and label maturity rules are mandatory.
+- Separate US-only inputs: US_DAILY, USD, 1d, SPY benchmark identity, a single price basis and universe manifest hash. Exact as-of and SHA-256 source identity are validated. Duplicate symbol/date, mixed cohorts, malformed label windows, non-finite features and incompatible labels fail closed.
+- Forecast horizons 1, 5 and 20 sessions are run as distinct experiments and require matching horizon labels. Labels not yet mature at the as-of time remain explicit null; they cannot enter a fit until known before that validation decision date.
+- Native fold-local Ridge and ElasticNet coordinate descent are compared with an equal prediction ensemble (arithmetic mean of those two models) and the unchanged V5 score baseline. No validation row or locked OOS row is used to fit weights.
+- ADV20 USD minimum liquidity is an explicit candidate gate; per-date eligible coverage is reported. Reports include tie-aware Spearman Rank IC, ICIR, top-K turnover, gross target return and net proxy return. The first selected basket is charged a full entry proxy; later turnover uses top-K replacements.
+- Net proxy uses the supplied fixed synthetic one-way bps assumption and 2 × turnover. It is not VAL-003 order-book, fill, capacity or slippage simulation.
+- Six focused synthetic tests cover deterministic repeated output, separate 1/5/20 horizons, US/SPY cohort checks, cutoff/maturity, explicit missing labels, liquidity exclusion, duplicate rejection and fail-closed behavior. CI 50912465419/job 157160370758 passed governance validation, the complete 681-test suite (675 pass, 6 skipped, 0 fail) and build.
 
-## Existing implementation to reuse carefully
+## Candidate and safety decisions
 
-BQT-003 already has a native TypeScript Ridge/ElasticNet comparator with fold-local fitting, rank metrics, turnover and a proxy cost model. Reuse its implementation/testing patterns where they are market-neutral, while building US-specific feed, symbol universe, SPY benchmark and SEC PIT tests. BIST performance or predictive outcomes do not transfer to US.
+V6-R16 scikit-learn is not used; native TypeScript math is the comparator. V6-R20 LightGBM remains REJECTED due to CVE-2026-92786. V6-R21 XGBoost remains an uncleared CANDIDATE; it was not installed or executed. No external model package was added. Locked OOS was not read or consumed, and model activation/orders remain disabled.
 
-V6-R16 scikit-learn 1.10.0 was rejected as a BQT-003 production route; its isolated oracle evidence is scoped to that comparison. UQT-003 will not install it. V6-R20 LightGBM remains REJECTED due to CVE-2026-92786; no execution until a separately reviewed fixed release exists. V6-R21 XGBoost is only a CANDIDATE and has no approved pin, security, license, compatibility or benchmark evidence. Do not install or treat candidate status as clearance. Any package integration needs a separate reviewed decision.
+## Limits and gates remaining
 
-## Proposed acceptance matrix
-
-- Define feature/label snapshots by exact source hash, feed, currency, price basis, symbol membership, cutoff and known-at time. Missing labels remain present in the manifest and are not silently dropped from candidate selection.
-- Fit each native model inside each eligible chronological training fold only; prohibit future features, labels, preprocessing, tuning or ranking from validation and locked OOS.
-- Compare Ridge, ElasticNet, equal-weight simple ensemble, and a clearly labelled V5 baseline. Report per-horizon mean IC and Rank IC, ICIR, top-K turnover, gross/net proxy return, liquidity cohort and missing coverage. Use explicit cost assumptions from VAL-003; do not call a proxy a fill simulation.
-- Keep the locked OOS unused and preserve XPH-0008 real-data/scientific validation gates. Synthetic CI can establish deterministic math, PIT boundaries and parity only, never US predictive merit.
-- Keep activation and orders disabled.
-
-The final comparison design, model-specific alternatives and evidence remain to be completed in this task. No external dependency is approved here.
+This acceptance establishes deterministic synthetic technical behavior only. It does not establish actual SPY-relative label construction, real US data eligibility or rights, predictive merit, scientific locked-OOS performance, target-host resource use, or PAPER readiness. These remain UNKNOWN; XPH-0008 and XPH-0009 remain open. UQT-003 is DONE, while the UQT phase remains IN_PROGRESS (3/6).

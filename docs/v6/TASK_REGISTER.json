@@ -1700,16 +1700,17 @@
       "id": "V6-UQT-003",
       "phase_id": "V6-UQT",
       "title": "ML karşılaştırma",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "plan_page": 30,
       "evidence": [
-        "docs/v6/MASTER_PLAN.md — V6-UQT-003 scope: Ridge/ElasticNet, LightGBM/XGBoost and simple ensemble; horizon, liquidity, IC, turnover, cost.",
-        "docs/v6/BQT-003-RANKING.md and server/backtest/v6-bqt003-ranking.ts — native ridge/ElasticNet, VAL walk-forward, IC, turnover and cost design reference; BIST results will not be transferred as US performance evidence.",
-        "V6-R16 scikit-learn production route was REJECTED for BQT-003; reuse native TypeScript math only. V6-R20 LightGBM is REJECTED for CVE-2026-92786. V6-R21 XGBoost remains CANDIDATE with no pin/security/compatibility clearance. No new package approval or install."
+        "docs/v6/UQT-003-ML-COMPARISON.md",
+        "server/backtest/v6-uqt003-ml.ts",
+        "server/backtest/v6-uqt003-ml.test.ts",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50912465419"
       ],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "acceptance": "Synthetic technical acceptance only: separate US_DAILY/USD/SPY/price-basis/universe cohort; exact as-of, source-hash, label-maturity and 1/5/20-session horizon checks; immature outcomes retained as explicit null and excluded from fold-local fits; native Ridge and ElasticNet, arithmetic mean prediction ensemble, unchanged V5 baseline; chronological walk-forward validation; ADV20 USD minimum-liquidity cohort and coverage; per-date tie-aware Spearman Rank IC, ICIR, top-K turnover, gross return and fixed one-way-bps net proxy including initial entry. Fixed bps are synthetic and not fill simulation. Locked OOS not read or consumed; activation/orders disabled. LightGBM V6-R20 remains REJECTED; XGBoost V6-R21 remains an uncleared CANDIDATE and was not installed or executed. Real-data eligibility/rights, actual SPY-relative label production, predictive merit, scientific locked OOS, target-host resources and PAPER readiness remain UNKNOWN; XPH-0008/XPH-0009 remain open.",
+      "commit_sha": "68d8b6c51db6189b02f273058151a703162224dc",
+      "ci_run_id": 50912465419,
       "resource_status": "UNKNOWN"
     },
     {
