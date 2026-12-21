@@ -63,7 +63,8 @@ def main():
              "sector": pa.Column(str, nullable=False), "value": pa.Column(float, checks=pa.Check.ge(0)),
              "quality": pa.Column(float), "momentum": pa.Column(float), "liquidity": pa.Column(float, checks=pa.Check.gt(0))},
              strict=True, coerce=False)
-        frame = pl.DataFrame(rows).to_pandas()
+        import pandas as pd
+        frame = pd.DataFrame(rows)
         _, pm = measure(lambda: schema.validate(frame))
         broken = frame.copy()
         broken.loc[0, "liquidity"] = -1
