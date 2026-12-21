@@ -368,7 +368,8 @@
       "status": "OPEN",
       "evidence": [
         "docs/v6/BQT-002-BIST-FACTORS.md — BQT-002 preserves existing gate/status; synthetic PIT reference, actual data and source rights remain unverified.",
-        "docs/v6/BQT-003-RANKING.md — synthetic validation only; original acceptance, target and status unchanged."
+        "docs/v6/BQT-003-RANKING.md — synthetic validation only; original acceptance, target and status unchanged.",
+        "docs/v6/BQT-003-RANKING.md — technical closure synthetic only; original acceptance, target, verification and status unchanged. CI 50870975362"
       ],
       "owner": "V6-VAL",
       "source_task_id": "V6-GOV-001",
@@ -404,7 +405,8 @@
         "DONANIM.md",
         "2026-12-18 — initial PC setup and device checks recorded in DONANIM.md and docs/v6/PC-SETUP-HANDOFF.md; actual load/resource acceptance UNKNOWN.",
         "docs/v6/BQT-002-BIST-FACTORS.md — BQT-002 preserves existing gate/status; synthetic PIT reference, actual data and source rights remain unverified.",
-        "docs/v6/BQT-003-RANKING.md — synthetic validation only; original acceptance, target and status unchanged."
+        "docs/v6/BQT-003-RANKING.md — synthetic validation only; original acceptance, target and status unchanged.",
+        "docs/v6/BQT-003-RANKING.md — technical closure synthetic only; original acceptance, target, verification and status unchanged. CI 50870975362"
       ],
       "owner": "V6-OPS",
       "source_task_id": "V6-GOV-004",

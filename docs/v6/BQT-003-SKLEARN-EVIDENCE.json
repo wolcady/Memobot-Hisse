@@ -1,0 +1,439 @@
+{
+  "commit": "9d14ad65581e51b6e55586198443f1d5bfd7546b",
+  "run": 50870975362,
+  "job": 157017409327,
+  "kind": "SYNTHETIC_VALIDATION_ONLY",
+  "evidence": [
+    {
+      "kind": "WHEEL_REVIEW",
+      "name": "cloudpickle",
+      "version": "3.1.3",
+      "file": "cloudpickle-3.1.3-py3-none-any.whl",
+      "sha256": "1654f4f18e416447210a63c5c25a135d65a292156aa5fa519dfa4baf7726dddb",
+      "bytes": 22399,
+      "license_expression": "BSD-3-Clause",
+      "license_classifiers": [],
+      "requires_dist": [],
+      "notices": [
+        {
+          "path": "cloudpickle-3.1.3.dist-info/licenses/LICENSE",
+          "sha256": "3029ea34173e9fdc233ad315dc6b100bd1ea71f529b1c1af97664a272fdc55f5",
+          "excerpt": "This module was extracted from the `cloud` package, developed by\nPiCloud, Inc.\n\nCopyright (c) 2015, Cloudpickle contributors.\nCopyright (c) 2012, Regents of the University of California.\nCopyright (c) 2009 PiCloud, Inc. http://www.picloud.com.\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions\nare met:\n    * Redistributions of source code must retain the above copyright\n      notice, this lis"
+        }
+      ]
+    },
+    {
+      "kind": "WHEEL_REVIEW",
+      "name": "joblib",
+      "version": "1.6.0",
+      "file": "joblib-1.6.0-py3-none-any.whl",
+      "sha256": "3dbbf9f6e4b592a2357b854608e980fe6390d131d7a82f011a377ef2ebef7aba",
+      "bytes": 306115,
+      "license_expression": "BSD-3-Clause",
+      "license_classifiers": [],
+      "requires_dist": [
+        "cloudpickle>=3.0",
+        "distributed; extra == \"test\"",
+        "lz4; extra == \"test\"",
+        "numpy; extra == \"test\"",
+        "memory_profiler; extra == \"test\"",
+        "pytest; extra == \"test\"",
+        "pytest-asyncio; extra == \"test\"",
+        "pytest-cov; extra == \"test\"",
+        "pytest-run-parallel; extra == \"test\"",
+        "pytest-timeout; extra == \"test\"",
+        "threadpoolctl; extra == \"test\"",
+        "distributed; extra == \"docs\"",
+        "lz4; extra == \"docs\"",
+        "numpy; extra == \"docs\"",
+        "numpydoc; extra == \"docs\"",
+        "matplotlib; extra == \"docs\"",
+        "pandas; extra == \"docs\"",
+        "psutil; extra == \"docs\"",
+        "sphinx; extra == \"docs\"",
+        "pydata-sphinx-theme; extra == \"docs\"",
+        "sphinx-gallery; extra == \"docs\"",
+        "sphinx-copybutton; extra == \"docs\"",
+        "sphinx-design; extra == \"docs\"",
+        "tqdm; extra == \"docs\""
+      ],
+      "notices": [
+        {
+          "path": "joblib-1.6.0.dist-info/licenses/LICENSE.txt",
+          "sha256": "42612911c1872c5e4b43f6ae0e8ee59467cd350332241cf72ce90640264fae6a",
+          "excerpt": "BSD 3-Clause License\n\nCopyright (c) 2008-2021, The joblib developers.\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are met:\n\n* Redistributions of source code must retain the above copyright notice, this\n  list of conditions and the following disclaimer.\n\n* Redistributions in binary form must reproduce the above copyright notice,\n  this list of conditions and the following disclaimer in "
+        }
+      ]
+    },
+    {
+      "kind": "WHEEL_REVIEW",
+      "name": "narwhals",
+      "version": "2.31.0",
+      "file": "narwhals-2.31.0-py3-none-any.whl",
+      "sha256": "0c24d825592f8dee23e9fc869d7a129456481f6e7708def3091d04f68efafde6",
+      "bytes": 510583,
+      "license_expression": "MIT",
+      "license_classifiers": [],
+      "requires_dist": [
+        "cudf-cu12>=24.10.0 ; sys_platform == 'linux' and extra == 'cudf'",
+        "dask[dataframe]>=2024.8 ; extra == 'dask'",
+        "narwhals-dask>=0.1.0 ; extra == 'dask'",
+        "duckdb>=1.1 ; extra == 'duckdb'",
+        "ibis-framework>=6.0.0 ; extra == 'ibis'",
+        "packaging>=21.3 ; extra == 'ibis'",
+        "pyarrow-hotfix>=0.7 ; extra == 'ibis'",
+        "modin>=0.22.0 ; extra == 'modin'",
+        "pandas>=1.5.0 ; extra == 'pandas'",
+        "polars>=0.20.4 ; extra == 'polars'",
+        "pyarrow>=13.0.0 ; extra == 'pyarrow'",
+        "pyspark>=3.5.0 ; extra == 'pyspark'",
+        "pyspark[connect]>=3.5.0 ; extra == 'pyspark-connect'",
+        "narwhals[duckdb] ; extra == 'sql'",
+        "sqlparse>=0.5.5 ; extra == 'sql'",
+        "sqlframe>=3.22.0,!=3.39.3 ; extra == 'sqlframe'"
+      ],
+      "notices": [
+        {
+          "path": "narwhals-2.31.0.dist-info/licenses/LICENSE.md",
+          "sha256": "811445f30147b8f0c9d444c9025fd528f9532c54b7b83f6e2368473dc91cfdf0",
+          "excerpt": "MIT License\n\nCopyright (c) 2024 to present, Marco Gorelli\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe abo"
+        }
+      ]
+    },
+    {
+      "kind": "WHEEL_REVIEW",
+      "name": "numpy",
+      "version": "2.5.5",
+      "file": "numpy-2.5.5-cp312-cp312-win_amd64.whl",
+      "sha256": "919eb420662b0b4ba34889df503f3d5329775b0c1d5f7e5f5af4fba8315b1e30",
+      "bytes": 12580189,
+      "license_expression": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "license_classifiers": [],
+      "requires_dist": [],
+      "notices": [
+        {
+          "path": "numpy/ma/LICENSE",
+          "sha256": "d78dbb208b80d92b4d333e41a4baae50d12444f46e53199fa7726a91de6e2da7",
+          "excerpt": "* Copyright (c) 2006, University of Georgia and Pierre G.F. Gerard-Marchant\r\n* All rights reserved.\r\n* Redistribution and use in source and binary forms, with or without\r\n* modification, are permitted provided that the following conditions are met:\r\n*\r\n*     * Redistributions of source code must retain the above copyright\r\n*       notice, this list of conditions and the following disclaimer.\r\n*     * Redistributions in binary form must reproduce the above copyright\r\n*       notice, this list of "
+        },
+        {
+          "path": "numpy/random/LICENSE.md",
+          "sha256": "b4bc2f4fa1c95778f1ed3dd8f14706bece399475b978f9f34b5d3cd72521b48a",
+          "excerpt": "**This software is dual-licensed under the The University of Illinois/NCSA\r\nOpen Source License (NCSA) and The 3-Clause BSD License**\r\n\r\n# NCSA Open Source License\r\n**Copyright (c) 2019 Kevin Sheppard. All rights reserved.**\r\n\r\nDeveloped by: Kevin Sheppard (<kevin.sheppard@economics.ox.ac.uk>,\r\n<kevin.k.sheppard@gmail.com>)\r\n[http://www.kevinsheppard.com](http://www.kevinsheppard.com)\r\n\r\nPermission is hereby granted, free of charge, to any person obtaining a copy of\r\nthis software and associated"
+        },
+        {
+          "path": "numpy/_core/include/numpy/random/LICENSE.txt",
+          "sha256": "d544761558b510866c21f7e8a2d5716fca76e0b98117e3b6b86314db7244d150",
+          "excerpt": "  zlib License\r\n  ------------\r\n\r\n  Copyright (C) 2010 - 2019 ridiculous_fish, <libdivide@ridiculousfish.com>\r\n  Copyright (C) 2016 - 2019 Kim Walisch, <kim.walisch@gmail.com>\r\n\r\n  This software is provided 'as-is', without any express or implied\r\n  warranty.  In no event will the authors be held liable for any damages\r\n  arising from the use of this software.\r\n\r\n  Permission is granted to anyone to use this software for any purpose,\r\n  including commercial applications, and to alter it and redi"
+        },
+        {
+          "path": "numpy-2.5.5.dist-info/licenses/LICENSE.txt",
+          "sha256": "a804dff0ead9fadc5293456410bcbfc32bf024be9c4513459663fb7b442d2341",
+          "excerpt": "Copyright (c) 2005-2025, NumPy Developers.\r\nAll rights reserved.\r\n\r\nRedistribution and use in source and binary forms, with or without\r\nmodification, are permitted provided that the following conditions are\r\nmet:\r\n\r\n    * Redistributions of source code must retain the above copyright\r\n       notice, this list of conditions and the following disclaimer.\r\n\r\n    * Redistributions in binary form must reproduce the above\r\n       copyright notice, this list of conditions and the following\r\n       disc"
+        },
+        {
+          "path": "numpy-2.5.5.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md",
+          "sha256": "8db000e158c162e7249787852d8c69764706502ccee725c06641b31c1e95c8af",
+          "excerpt": "Copyright (C) 2010-2018 Max-Planck-Society\r\nAll rights reserved.\r\n\r\nRedistribution and use in source and binary forms, with or without modification,\r\nare permitted provided that the following conditions are met:\r\n\r\n* Redistributions of source code must retain the above copyright notice, this\r\n  list of conditions and the following disclaimer.\r\n* Redistributions in binary form must reproduce the above copyright notice, this\r\n  list of conditions and the following disclaimer in the documentation a"
+        },
+        {
+          "path": "numpy-2.5.5.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt",
+          "sha256": "19060ef465e1797d682ee0fc3081bd25ab1395e995e43d25c9d13c95d9a3cd6b",
+          "excerpt": "Copyright (c) 1992-2013 The University of Tennessee and The University\r\n                        of Tennessee Research Foundation.  All rights\r\n                        reserved.\r\nCopyright (c) 2000-2013 The University of California Berkeley. All\r\n                        rights reserved.\r\nCopyright (c) 2006-2013 The University of Colorado Denver.  All rights\r\n                        reserved.\r\n\r\n$COPYRIGHT$\r\n\r\nAdditional copyrights may follow\r\n\r\n$HEADER$\r\n\r\nRedistribution and use in source and bin"
+        },
+        {
+          "path": "numpy-2.5.5.dist-info/licenses/numpy/ma/LICENSE",
+          "sha256": "d78dbb208b80d92b4d333e41a4baae50d12444f46e53199fa7726a91de6e2da7",
+          "excerpt": "* Copyright (c) 2006, University of Georgia and Pierre G.F. Gerard-Marchant\r\n* All rights reserved.\r\n* Redistribution and use in source and binary forms, with or without\r\n* modification, are permitted provided that the following conditions are met:\r\n*\r\n*     * Redistributions of source code must retain the above copyright\r\n*       notice, this list of conditions and the following disclaimer.\r\n*     * Redistributions in binary form must reproduce the above copyright\r\n*       notice, this list of "
+        },
+        {
+          "path": "numpy-2.5.5.dist-info/licenses/numpy/random/LICENSE.md",
+          "sha256": "b4bc2f4fa1c95778f1ed3dd8f14706bece399475b978f9f34b5d3cd72521b48a",
+          "excerpt": "**This software is dual-licensed under the The University of Illinois/NCSA\r\nOpen Source License (NCSA) and The 3-Clause BSD License**\r\n\r\n# NCSA Open Source License\r\n**Copyright (c) 2019 Kevin Sheppard. All rights reserved.**\r\n\r\nDeveloped by: Kevin Sheppard (<kevin.sheppard@economics.ox.ac.uk>,\r\n<kevin.k.sheppard@gmail.com>)\r\n[http://www.kevinsheppard.com](http://www.kevinsheppard.com)\r\n\r\nPermission is hereby granted, free of charge, to any person obtaining a copy of\r\nthis software and associated"
+        },
+        {
+          "path": "numpy-2.5.5.dist-info/licenses/numpy/random/src/distributions/LICENSE.md",
+          "sha256": "cf5619f25b112d5ce7c896efffc8e610bcb345dfadcc19f2c1460aa48fff2c9e",
+          "excerpt": "## NumPy\r\n\r\nCopyright (c) 2005-2017, NumPy Developers.\r\nAll rights reserved.\r\n\r\nRedistribution and use in source and binary forms, with or without\r\nmodification, are permitted provided that the following conditions are\r\nmet:\r\n\r\n* Redistributions of source code must retain the above copyright\r\n   notice, this list of conditions and the following disclaimer.\r\n\r\n* Redistributions in binary form must reproduce the above\r\n   copyright notice, this list of conditions and the following\r\n   disclaimer i"
+        },
+        {
+          "path": "numpy-2.5.5.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md",
+          "sha256": "92c10699884321f1c2947fe2a70ab23b0fbf1507f756d89dd08f38c61fc3d4fa",
+          "excerpt": "# MT19937\r\n\r\nCopyright (c) 2003-2005, Jean-Sebastien Roy (js@jeannot.org)\r\n\r\nThe rk_random and rk_seed functions algorithms and the original design of\r\nthe Mersenne Twister RNG:\r\n\r\n  Copyright (C) 1997 - 2002, Makoto Matsumoto and Takuji Nishimura,\r\n  All rights reserved.\r\n\r\n  Redistribution and use in source and binary forms, with or without\r\n  modification, are permitted provided that the following conditions\r\n  are met:\r\n\r\n  1. Redistributions of source code must retain the above copyright\r\n "
+        },
+        {
+          "path": "numpy-2.5.5.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md",
+          "sha256": "41190663b77bee5302386495a07b7eabfbfa571aa0ae2f11da6764162062fc4f",
+          "excerpt": "# PCG64\r\n\r\n## The MIT License\r\n\r\nPCG Random Number Generation for C.\r\n\r\nCopyright 2014 Melissa O'Neill <oneill@pcg-random.org>\r\n\r\nPermission is hereby granted, free of charge, to any person obtaining \r\na copy of this software and associated documentation files (the \"Software\"), \r\nto deal in the Software without restriction, including without limitation \r\nthe rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the "
+        },
+        {
+          "path": "numpy-2.5.5.dist-info/licenses/numpy/random/src/philox/LICENSE.md",
+          "sha256": "322ac46d870c8aeead6c53adcccc839296fb3c8e456eae155081297daf7f8013",
+          "excerpt": "# PHILOX\r\n\r\nCopyright 2010-2012, D. E. Shaw Research.\r\nAll rights reserved.\r\n\r\nRedistribution and use in source and binary forms, with or without\r\nmodification, are permitted provided that the following conditions are\r\nmet:\r\n\r\n* Redistributions of source code must retain the above copyright\r\n  notice, this list of conditions, and the following disclaimer.\r\n\r\n* Redistributions in binary form must reproduce the above copyright\r\n  notice, this list of conditions, and the following disclaimer in the"
+        },
+        {
+          "path": "numpy-2.5.5.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md",
+          "sha256": "28cad82ce1379dc529df30da78ec012d7d0d1d576b03ddcb93388aee53659f59",
+          "excerpt": "# SFC64\r\n\r\n## The MIT License\r\n\r\nAdapted from a C++ implementation of Chris Doty-Humphrey's SFC PRNG.\r\n\r\nhttps://gist.github.com/imneme/f1f7821f07cf76504a97f6537c818083\r\n\r\nCopyright (c) 2018 Melissa E. O'Neill\r\n\r\nPermission is hereby granted, free of charge, to any person obtaining a\r\ncopy of this software and associated documentation files (the \"Software\"),\r\nto deal in the Software without restriction, including without limitation\r\nthe rights to use, copy, modify, merge, publish, distribute, su"
+        },
+        {
+          "path": "numpy-2.5.5.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md",
+          "sha256": "454ec7350e478e037061850b67395753b425b1cb0a34bbc26290b020bf89d763",
+          "excerpt": "# SPLITMIX64\r\n\r\nWritten in 2015 by Sebastiano Vigna (vigna@acm.org)\r\n\r\nTo the extent possible under law, the author has dedicated all copyright\r\nand related and neighboring rights to this software to the public domain\r\nworldwide. This software is distributed without any warranty.\r\n\r\nSee <http://creativecommons.org/publicdomain/zero/1.0/>."
+        },
+        {
+          "path": "numpy-2.5.5.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt",
+          "sha256": "d544761558b510866c21f7e8a2d5716fca76e0b98117e3b6b86314db7244d150",
+          "excerpt": "  zlib License\r\n  ------------\r\n\r\n  Copyright (C) 2010 - 2019 ridiculous_fish, <libdivide@ridiculousfish.com>\r\n  Copyright (C) 2016 - 2019 Kim Walisch, <kim.walisch@gmail.com>\r\n\r\n  This software is provided 'as-is', without any express or implied\r\n  warranty.  In no event will the authors be held liable for any damages\r\n  arising from the use of this software.\r\n\r\n  Permission is granted to anyone to use this software for any purpose,\r\n  including commercial applications, and to alter it and redi"
+        },
+        {
+          "path": "numpy-2.5.5.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING",
+          "sha256": "aea41976c720f91bd19725c16916a1ace40eb1ea42620d340e587a5de4bbcea0",
+          "excerpt": "BSD Zero Clause License\r\n\r\nCopyright Contributors to the pythoncapi_compat project.\r\n\r\nPermission to use, copy, modify, and/or distribute this software for any\r\npurpose with or without fee is hereby granted.\r\n\r\nTHE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH\r\nREGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY\r\nAND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,\r\nINDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATS"
+        },
+        {
+          "path": "numpy-2.5.5.dist-info/licenses/numpy/_core/src/highway/LICENSE",
+          "sha256": "d208152e2777ffd0126eacc1bd21c0320d69e4e6b622d21a2a12a47e8ef73763",
+          "excerpt": "This project is primarily dual-licensed under your choice of either the Apache\r\nLicense 2.0 or the BSD 3-Clause License.\r\n\r\nThe following files are licensed under different terms:\r\n*   hwy/contrib/random/random-inl.h: CC0 1.0 Universal\r\n\r\nThe full texts of all applicable licenses are included below, separated by\r\n'---'.\r\n\r\n--------------------------------------------------------------------------------\r\nApache License 2.0\r\n-------------------------------------------------------------------------"
+        },
+        {
+          "path": "numpy-2.5.5.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt",
+          "sha256": "b0fd592d4ead563148e3977e7b589169d46a5ef2ff133c755a81af880a3fc919",
+          "excerpt": "Copyright (c) 2014 Ryan Juckett\r\n\r\nPermission is hereby granted, free of charge, to any person obtaining a copy\r\nof this software and associated documentation files (the \"Software\"), to\r\ndeal in the Software without restriction, including without limitation the\r\nrights to use, copy, modify, merge, publish, distribute, sublicense, and/or\r\nsell copies of the Software, and to permit persons to whom the Software is\r\nfurnished to do so, subject to the following conditions:\r\n\r\nThe above copyright noti"
+        },
+        {
+          "path": "numpy-2.5.5.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+          "sha256": "a732977853530066790c42817087f4829b518dd98d340c916acbfd227e39d3cb",
+          "excerpt": "BSD 3-Clause License\r\n\r\nCopyright (c) 2022, Intel. All rights reserved.\r\n\r\nRedistribution and use in source and binary forms, with or without\r\nmodification, are permitted provided that the following conditions are met:\r\n\r\n1. Redistributions of source code must retain the above copyright notice, this\r\n   list of conditions and the following disclaimer.\r\n\r\n2. Redistributions in binary form must reproduce the above copyright notice,\r\n   this list of conditions and the following disclaimer in the do"
+        },
+        {
+          "path": "numpy-2.5.5.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE",
+          "sha256": "585483905b13d4b42f800c55ba99e89d6e2e33ccd5f503e201c07531d148ff41",
+          "excerpt": "Copyright (c) 2005-2021, NumPy Developers.\r\nAll rights reserved.\r\n\r\nRedistribution and use in source and binary forms, with or without\r\nmodification, are permitted provided that the following conditions are\r\nmet:\r\n\r\n    * Redistributions of source code must retain the above copyright\r\n       notice, this list of conditions and the following disclaimer.\r\n\r\n    * Redistributions in binary form must reproduce the above\r\n       copyright notice, this list of conditions and the following\r\n       disc"
+        }
+      ]
+    },
+    {
+      "kind": "WHEEL_REVIEW",
+      "name": "scikit-learn",
+      "version": "1.10.0",
+      "file": "scikit_learn-1.10.0-cp312-cp312-win_amd64.whl",
+      "sha256": "3b5d917bf6bb63e5734b090b9a6b24ff686d04a220888c8de9e0dcf4c9af956e",
+      "bytes": 8599815,
+      "license_expression": "BSD-3-Clause",
+      "license_classifiers": [],
+      "requires_dist": [
+        "numpy>=1.26.3",
+        "scipy>=1.12.0",
+        "joblib>=1.4.0",
+        "narwhals>=2.0.1",
+        "threadpoolctl>=3.5.0"
+      ],
+      "notices": [
+        {
+          "path": "scikit_learn-1.10.0.dist-info/licenses/COPYING",
+          "sha256": "014b1b1ad74cf00997f7081a1635c3c203cd70c08f39c13d9a39347fcd464979",
+          "excerpt": "BSD 3-Clause License\r\n\r\nCopyright (c) 2007-2026 The scikit-learn developers.\r\nAll rights reserved.\r\n\r\nRedistribution and use in source and binary forms, with or without\r\nmodification, are permitted provided that the following conditions are met:\r\n\r\n* Redistributions of source code must retain the above copyright notice, this\r\n  list of conditions and the following disclaimer.\r\n\r\n* Redistributions in binary form must reproduce the above copyright notice,\r\n  this list of conditions and the followi"
+        },
+        {
+          "path": "sklearn/externals/array_api_compat/LICENSE",
+          "sha256": "464569596b7e6162762669e4e4d1fe8d2618c03901ca7ba36e2603415fb6865d",
+          "excerpt": "MIT License\r\n\r\nCopyright (c) 2022 Consortium for Python Data API Standards\r\n\r\nPermission is hereby granted, free of charge, to any person obtaining a copy\r\nof this software and associated documentation files (the \"Software\"), to deal\r\nin the Software without restriction, including without limitation the rights\r\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\r\ncopies of the Software, and to permit persons to whom the Software is\r\nfurnished to do so, subject to the follow"
+        },
+        {
+          "path": "sklearn/externals/array_api_extra/LICENSE",
+          "sha256": "8b2e8a4aa8a98ed811f17be2807b1eb90dcb021c1e5a0304d784d0a24f4ee907",
+          "excerpt": "MIT License\r\n\r\nCopyright (c) 2024 Consortium for Python Data API Standards\r\n\r\nPermission is hereby granted, free of charge, to any person obtaining a copy\r\nof this software and associated documentation files (the \"Software\"), to deal\r\nin the Software without restriction, including without limitation the rights\r\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\r\ncopies of the Software, and to permit persons to whom the Software is\r\nfurnished to do so, subject to the follow"
+        }
+      ]
+    },
+    {
+      "kind": "WHEEL_REVIEW",
+      "name": "scipy",
+      "version": "1.18.1",
+      "file": "scipy-1.18.1-cp312-cp312-win_amd64.whl",
+      "sha256": "5e4d44984abc0020154ea81b247adeddcc3ac5527b975ff798bd1ba0adc513c2",
+      "bytes": 36658278,
+      "license_expression": "",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "requires_dist": [
+        "numpy<2.8,>=2.0.0",
+        "pytest>=8.0.0; extra == \"test\"",
+        "pytest-cov; extra == \"test\"",
+        "pytest-timeout; extra == \"test\"",
+        "pytest-xdist; extra == \"test\"",
+        "asv; extra == \"test\"",
+        "mpmath; extra == \"test\"",
+        "gmpy2; extra == \"test\"",
+        "threadpoolctl; extra == \"test\"",
+        "scikit-umfpack; extra == \"test\"",
+        "pooch; extra == \"test\"",
+        "hypothesis>=6.30; extra == \"test\"",
+        "array-api-strict>=2.3.1; extra == \"test\"",
+        "Cython; extra == \"test\"",
+        "meson; extra == \"test\"",
+        "ninja; sys_platform != \"emscripten\" and extra == \"test\"",
+        "scipy-doctest>=2.0.0; extra == \"test\"",
+        "sphinx<8.2.0,>=5.0.0; extra == \"doc\"",
+        "intersphinx_registry; extra == \"doc\"",
+        "pydata-sphinx-theme>=0.15.2; extra == \"doc\"",
+        "sphinx-copybutton; extra == \"doc\"",
+        "sphinx-design>=0.4.0; extra == \"doc\"",
+        "matplotlib>=3.5; extra == \"doc\"",
+        "numpydoc; extra == \"doc\"",
+        "jupytext; extra == \"doc\"",
+        "myst-nb>=1.2.0; extra == \"doc\"",
+        "pooch; extra == \"doc\"",
+        "jupyterlite-sphinx>=0.19.1; extra == \"doc\"",
+        "jupyterlite-pyodide-kernel; extra == \"doc\"",
+        "linkify-it-py; extra == \"doc\"",
+        "tabulate; extra == \"doc\"",
+        "click<8.3.0; extra == \"dev\"",
+        "spin; extra == \"dev\"",
+        "mypy==1.19.1; extra == \"dev\"",
+        "pyrefly==0.63.0; extra == \"dev\"",
+        "typing_extensions; extra == \"dev\"",
+        "types-psutil; extra == \"dev\"",
+        "pycodestyle; extra == \"dev\"",
+        "ruff>=0.12.0; extra == \"dev\"",
+        "cython-lint>=0.12.2; extra == \"dev\""
+      ],
+      "notices": [
+        {
+          "path": "scipy/fft/_duccfft/LICENSE.md",
+          "sha256": "c04661685cff9d8035fe1c4c3ab357e7f7633cafc06a73e9d90c3c5fede8a86a",
+          "excerpt": "Copyright (C) 2010-2019 Max-Planck-Society\r\nAll rights reserved.\r\n\r\nRedistribution and use in source and binary forms, with or without modification,\r\nare permitted provided that the following conditions are met:\r\n\r\n* Redistributions of source code must retain the above copyright notice, this\r\n  list of conditions and the following disclaimer.\r\n* Redistributions in binary form must reproduce the above copyright notice, this\r\n  list of conditions and the following disclaimer in the documentation a"
+        },
+        {
+          "path": "scipy/integrate/LICENSE_DOP",
+          "sha256": "6cc2ed6e35b8f376ff3d8f86aeef4e0c34c2309bd6f4a0565936d577839ba023",
+          "excerpt": "Copyright (C) 2025 SciPy developers\r\n\r\nRedistribution and use in source and binary forms, with or without\r\nmodification, are permitted provided that the following conditions are met:\r\n\r\n    a. Redistributions of source code must retain the above copyright notice,\r\n       this list of conditions and the following disclaimer.\r\n    b. Redistributions in binary form must reproduce the above copyright\r\n       notice, this list of conditions and the following disclaimer in the\r\n       documentation an"
+        },
+        {
+          "path": "scipy/spatial/qhull_src/COPYING_QHULL.txt",
+          "sha256": "2a6ebb495e26dd5f88cbc40c593733da6edb27b64936f70409cd5a1acafb1c32",
+          "excerpt": "                    Qhull, Copyright (c) 1993-2020\r\n                    \r\n                            C.B. Barber\r\n                           Arlington, MA \r\n                          \r\n                               and\r\n\r\n       The National Science and Technology Research Center for\r\n        Computation and Visualization of Geometric Structures\r\n                        (The Geometry Center)\r\n                       University of Minnesota\r\n\r\n                       email: qhull@qhull.org\r\n\r\nThi"
+        },
+        {
+          "path": "scipy/_lib/_uarray/LICENSE",
+          "sha256": "e4c4acc31e8287066d7c995d26e3ef902ca1977ee187b260b11c278366503811",
+          "excerpt": "BSD 3-Clause License\r\n\r\nCopyright (c) 2018, Quansight-Labs\r\nAll rights reserved.\r\n\r\nRedistribution and use in source and binary forms, with or without\r\nmodification, are permitted provided that the following conditions are met:\r\n\r\n* Redistributions of source code must retain the above copyright notice, this\r\n  list of conditions and the following disclaimer.\r\n\r\n* Redistributions in binary form must reproduce the above copyright notice,\r\n  this list of conditions and the following disclaimer in t"
+        },
+        {
+          "path": "scipy-1.18.1.dist-info/LICENSE.txt",
+          "sha256": "f0f5c56b298ec9795df1199edc328a987242716d14a1bde6813112e22dc15f99",
+          "excerpt": "Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers.\r\nAll rights reserved.\r\n\r\nRedistribution and use in source and binary forms, with or without\r\nmodification, are permitted provided that the following conditions\r\nare met:\r\n\r\n1. Redistributions of source code must retain the above copyright\r\n   notice, this list of conditions and the following disclaimer.\r\n\r\n2. Redistributions in binary form must reproduce the above\r\n   copyright notice, this list of conditions and the following\r\n   d"
+        }
+      ]
+    },
+    {
+      "kind": "WHEEL_REVIEW",
+      "name": "threadpoolctl",
+      "version": "3.8.0",
+      "file": "threadpoolctl-3.8.0-py3-none-any.whl",
+      "sha256": "f1b49c82704d50f13ffae019c727b0fa4f6791a58f48f06a09c45face1be66da",
+      "bytes": 32091,
+      "license_expression": "BSD-3-Clause",
+      "license_classifiers": [],
+      "requires_dist": [],
+      "notices": [
+        {
+          "path": "threadpoolctl-3.8.0.dist-info/licenses/LICENSE",
+          "sha256": "ecd5f3320c3064582c4ebd53e413d8cd3ee5bb85f039e4137a3e9d3497a43cd4",
+          "excerpt": "Copyright (c) 2019, threadpoolctl contributors\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are met:\n\n    * Redistributions of source code must retain the above copyright notice,\n      this list of conditions and the following disclaimer.\n    * Redistributions in binary form must reproduce the above copyright\n      notice, this list of conditions and the following disclaimer in the\n      documentation and/o"
+        }
+      ]
+    },
+    {
+      "kind": "LOCK_AND_OSV",
+      "lock": [
+        "cloudpickle==3.1.3 --hash=sha256:1654f4f18e416447210a63c5c25a135d65a292156aa5fa519dfa4baf7726dddb",
+        "joblib==1.6.0 --hash=sha256:3dbbf9f6e4b592a2357b854608e980fe6390d131d7a82f011a377ef2ebef7aba",
+        "narwhals==2.31.0 --hash=sha256:0c24d825592f8dee23e9fc869d7a129456481f6e7708def3091d04f68efafde6",
+        "numpy==2.5.5 --hash=sha256:919eb420662b0b4ba34889df503f3d5329775b0c1d5f7e5f5af4fba8315b1e30",
+        "scikit-learn==1.10.0 --hash=sha256:3b5d917bf6bb63e5734b090b9a6b24ff686d04a220888c8de9e0dcf4c9af956e",
+        "scipy==1.18.1 --hash=sha256:5e4d44984abc0020154ea81b247adeddcc3ac5527b975ff798bd1ba0adc513c2",
+        "threadpoolctl==3.8.0 --hash=sha256:f1b49c82704d50f13ffae019c727b0fa4f6791a58f48f06a09c45face1be66da"
+      ],
+      "findings": [],
+      "wheel_bytes": 58709470
+    },
+    {
+      "kind": "INSTALL_FOOTPRINT",
+      "bytes": 252898749
+    },
+    {
+      "kind": "SKLEARN_PARITY",
+      "version": "1.10.0",
+      "fixture_hash": "dd7782075abbc3c543d89cb33b876f12f25677048934e5559b5fbb3e7800d1a4",
+      "samples": [
+        {
+          "model": "ridge",
+          "fold": "anchored-4",
+          "train_rows": 48,
+          "coef_max_abs": 5.275493953358149e-10,
+          "intercept_abs": 1.3552527156068805e-19,
+          "pred_max_abs": 1.3697664053360925e-10,
+          "p50_fit_ms": 0.8629000000155429,
+          "cpu_ms": 0
+        },
+        {
+          "model": "elasticNet",
+          "fold": "anchored-4",
+          "train_rows": 48,
+          "coef_max_abs": 4.784947876834179e-10,
+          "intercept_abs": 1.0842021724855044e-19,
+          "pred_max_abs": 8.417288047124494e-11,
+          "p50_fit_ms": 0.6628000000148404,
+          "cpu_ms": 15.625
+        },
+        {
+          "model": "ridge",
+          "fold": "anchored-6",
+          "train_rows": 72,
+          "coef_max_abs": 5.275493998352539e-10,
+          "intercept_abs": 5.421010862427522e-20,
+          "pred_max_abs": 1.3697664660514142e-10,
+          "p50_fit_ms": 0.6952000000239877,
+          "cpu_ms": 0
+        },
+        {
+          "model": "elasticNet",
+          "fold": "anchored-6",
+          "train_rows": 72,
+          "coef_max_abs": 4.784947859486945e-10,
+          "intercept_abs": 5.421010862427522e-20,
+          "pred_max_abs": 8.417287548391494e-11,
+          "p50_fit_ms": 0.6262999999933072,
+          "cpu_ms": 0
+        },
+        {
+          "model": "ridge",
+          "fold": "anchored-8",
+          "train_rows": 96,
+          "coef_max_abs": 5.27549400377355e-10,
+          "intercept_abs": 2.710505431213761e-19,
+          "pred_max_abs": 1.3697664487041794e-10,
+          "p50_fit_ms": 0.6927000000018779,
+          "cpu_ms": 0
+        },
+        {
+          "model": "elasticNet",
+          "fold": "anchored-8",
+          "train_rows": 96,
+          "coef_max_abs": 4.784947883339392e-10,
+          "intercept_abs": 2.710505431213761e-19,
+          "pred_max_abs": 8.417288459121319e-11,
+          "p50_fit_ms": 0.6418000000110169,
+          "cpu_ms": 0
+        }
+      ],
+      "peak_rss_bytes": 115007488,
+      "threads": 1,
+      "gpu": "NOT_USED",
+      "scientific": "SYNTHETIC_ONLY"
+    }
+  ]
+}

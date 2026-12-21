@@ -1620,6 +1620,80 @@
           "ci_run_id": 50810402855
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0042",
+      "phase_id": "V6-BQT",
+      "source_task_id": "V6-BQT-003",
+      "owner": "V6-BQT",
+      "category": "DESIGN",
+      "title": "R16 scikit-learn BQT-003 production REJECT",
+      "status": "DONE",
+      "approval_ref": null,
+      "evidence": [
+        "docs/v6/BQT-003-RANKING.md",
+        "docs/v6/BQT-003-SKLEARN-EVIDENCE.json",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50870975362"
+      ],
+      "rationale": "Owner-directed scoped technical closure: R16 scikit-learn 1.10.0 REJECT production BQT-003 route; independent Ridge and ElasticNet oracle retained in opt-in CI only. Windows CPython 3.12.10, 7 SHA-256 verified wheels (58709470 bytes), OSV exact-version query zero findings, license metadata and notice hashes recorded; offline hash-locked install/pip check PASS, isolated venv 252898749 bytes; 3 anchored folds (48/72/96 training rows), six fits parity max absolute coefficient 5.276e-10, prediction 1.370e-10; fit medians 0.626–0.863 ms, peak process RSS 115007488 bytes, CPU one thread, GPU none. Native historical full-pipeline timing and isolated fit timing not directly comparable; incremental resource/market benefit not demonstrated. Native ranking retained, external predictions independently checked on the identical validation matrix; full external rank tie and economic metric parity not asserted. R20 LightGBM REJECT security CVE-2026-92786; no install. CI 50870975362/job 157017409327 SUCCESS, governance, comparator, test and build. Real PIT scientific validation and one-use locked OOS remain LRN-004/XPH-0008; XPH-0007 BQT-006 and XPH-0001 OPS/REL open. No runtime or production dependency, Main/V5 unchanged; Paper Only, 0 TL. BQT 3/6, overall 64/146 (43.84%), BQT-004 PLANNED until closure CI.",
+      "alternatives": [
+        "INTEGRATE_NOW",
+        "INTEGRATE_LATER",
+        "REJECT (selected scoped production route)"
+      ],
+      "consequences": "Native ranking retained; no new production dependency; scientific and host gates unchanged.",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "R16 scikit-learn BQT-003 production REJECT",
+          "evidence": [
+            "docs/v6/BQT-003-RANKING.md",
+            "docs/v6/BQT-003-SKLEARN-EVIDENCE.json",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50870975362"
+          ],
+          "approval_ref": null,
+          "commit_sha": "9d14ad65581e51b6e55586198443f1d5bfd7546b",
+          "ci_run_id": 50870975362
+        }
+      ]
+    },
+    {
+      "id": "V6-ADR-0043",
+      "phase_id": "V6-BQT",
+      "source_task_id": "V6-BQT-003",
+      "owner": "V6-BQT",
+      "category": "DESIGN",
+      "title": "R20 LightGBM BQT-003 security REJECT",
+      "status": "DONE",
+      "approval_ref": null,
+      "evidence": [
+        "docs/v6/BQT-003-RANKING.md",
+        "docs/v6/BQT-003-SKLEARN-EVIDENCE.json",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50870975362"
+      ],
+      "rationale": "CVE-2026-92786 affects through 4.7.0. No verified fixed release; no install. Reopen only verified patched release and evidence of incremental benefit. Owner-directed scoped technical closure: R16 scikit-learn 1.10.0 REJECT production BQT-003 route; independent Ridge and ElasticNet oracle retained in opt-in CI only. Windows CPython 3.12.10, 7 SHA-256 verified wheels (58709470 bytes), OSV exact-version query zero findings, license metadata and notice hashes recorded; offline hash-locked install/pip check PASS, isolated venv 252898749 bytes; 3 anchored folds (48/72/96 training rows), six fits parity max absolute coefficient 5.276e-10, prediction 1.370e-10; fit medians 0.626–0.863 ms, peak process RSS 115007488 bytes, CPU one thread, GPU none. Native historical full-pipeline timing and isolated fit timing not directly comparable; incremental resource/market benefit not demonstrated. Native ranking retained, external predictions independently checked on the identical validation matrix; full external rank tie and economic metric parity not asserted. R20 LightGBM REJECT security CVE-2026-92786; no install. CI 50870975362/job 157017409327 SUCCESS, governance, comparator, test and build. Real PIT scientific validation and one-use locked OOS remain LRN-004/XPH-0008; XPH-0007 BQT-006 and XPH-0001 OPS/REL open. No runtime or production dependency, Main/V5 unchanged; Paper Only, 0 TL. BQT 3/6, overall 64/146 (43.84%), BQT-004 PLANNED until closure CI.",
+      "alternatives": [
+        "INTEGRATE_NOW",
+        "INTEGRATE_LATER",
+        "REJECT (selected scoped production route)"
+      ],
+      "consequences": "Native ranking retained; no new production dependency; scientific and host gates unchanged.",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "R20 LightGBM BQT-003 security REJECT",
+          "evidence": [
+            "docs/v6/BQT-003-RANKING.md",
+            "docs/v6/BQT-003-SKLEARN-EVIDENCE.json",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50870975362"
+          ],
+          "approval_ref": null,
+          "commit_sha": "9d14ad65581e51b6e55586198443f1d5bfd7546b",
+          "ci_run_id": 50870975362
+        }
+      ]
     }
   ]
 }

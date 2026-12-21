@@ -1567,7 +1567,7 @@
       "id": "V6-BQT-003",
       "phase_id": "V6-BQT",
       "title": "Sıralama benchmark",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 29,
       "evidence": [
         "docs/v6/BQT-003-RANKING.md",
@@ -1579,11 +1579,15 @@
         "2026-12-21 — BQT-003 native validation increment: BQT-002/FAC factor and VAL-002 walk-forward reuse; equal, IC, Ridge, ElasticNet and 3 unchanged legacy baselines; 6/6 focused Node synthetic tests PASS. No locked OOS evaluation, actual data, scientific or production acceptance. R16/R20 BENCHMARK_REQUIRED, isolated install not approved in this increment. Existing BQT-002 closure correction CI 50855383114/job 156962862740 SUCCESS, Main unchanged. Standard CI pending; 63/146, BQT 2/6, XPH-0007/0008/0001 and OPS/REL unchanged. Notion sync required.",
         "2026-12-21 R20 LightGBM: REJECTED before install; CVE-2026-92786 affects through 4.7.0; no verified fixed release. R16 scikit-learn remains BENCHMARK_REQUIRED pending isolated lock/security review and explicit install approval.",
         "R20 stale candidate wording reconciled in docs/v6/BQT-003-RANKING.md; R20 rejected, R16 benchmark required.",
-        "Owner authorized isolated benchmark 21.12.2026; R16 opt-in Windows CPython 3.12 binary-only wheel closure, PyPI byte hash verification, package/license notices and OSV exact-version gate before disposable offline hash-locked install; native TS frozen folds, Ridge/ElasticNet coefficient/prediction comparison."
+        "Owner authorized isolated benchmark 21.12.2026; R16 opt-in Windows CPython 3.12 binary-only wheel closure, PyPI byte hash verification, package/license notices and OSV exact-version gate before disposable offline hash-locked install; native TS frozen folds, Ridge/ElasticNet coefficient/prediction comparison.",
+        "Owner-directed scoped technical closure: R16 scikit-learn 1.10.0 REJECT production BQT-003 route; independent Ridge and ElasticNet oracle retained in opt-in CI only. Windows CPython 3.12.10, 7 SHA-256 verified wheels (58709470 bytes), OSV exact-version query zero findings, license metadata and notice hashes recorded; offline hash-locked install/pip check PASS, isolated venv 252898749 bytes; 3 anchored folds (48/72/96 training rows), six fits parity max absolute coefficient 5.276e-10, prediction 1.370e-10; fit medians 0.626–0.863 ms, peak process RSS 115007488 bytes, CPU one thread, GPU none. Native historical full-pipeline timing and isolated fit timing not directly comparable; incremental resource/market benefit not demonstrated. Native ranking retained, external predictions independently checked on the identical validation matrix; full external rank tie and economic metric parity not asserted. R20 LightGBM REJECT security CVE-2026-92786; no install. CI 50870975362/job 157017409327 SUCCESS, governance, comparator, test and build. Real PIT scientific validation and one-use locked OOS remain LRN-004/XPH-0008; XPH-0007 BQT-006 and XPH-0001 OPS/REL open. No runtime or production dependency, Main/V5 unchanged; Paper Only, 0 TL. BQT 3/6, overall 64/146 (43.84%), BQT-004 PLANNED until closure CI.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50870975362",
+        "docs/v6/BQT-003-SKLEARN-EVIDENCE.json",
+        "docs/v6/BQT-003-SKLEARN-WIN-PY312.lock.txt"
       ],
       "acceptance": "Native BQT/FAC/VAL reuse; PIT/purge/embargo, score neutrality, deterministic comparison; R16/R20 isolated mathematical/resource evaluation and owner dispositions before technical closure; real data/scientific acceptance remains gated.",
-      "commit_sha": null,
-      "ci_run_id": null,
+      "commit_sha": "9d14ad65581e51b6e55586198443f1d5bfd7546b",
+      "ci_run_id": 50870975362,
       "resource_status": "UNKNOWN"
     },
     {

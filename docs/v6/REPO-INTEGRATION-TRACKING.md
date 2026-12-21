@@ -21,7 +21,7 @@ Canonical source: REPO_REGISTER.json. Each row inherits its existing evidence, p
 | V6-R13 | arch | CANDIDATE | V6-OPR-004 | Mevcut kanıtı kullan; eksik benchmark ve karar kaydedilir; FAC: BENCHMARK_REQUIRED at V6-OPR-004 |
 | V6-R14 | statsmodels | CANDIDATE | V6-BQT-001 | Mevcut kanıtı kullan; eksik benchmark ve karar kaydedilir; FAC: BENCHMARK_REQUIRED at V6-BQT-001 |
 | V6-R15 | hmmlearn | CANDIDATE | V6-LRN-004 | Mevcut kanıtı kullan; eksik benchmark ve karar kaydedilir; FAC: BENCHMARK_REQUIRED at V6-LRN-004 |
-| V6-R16 | scikit-learn | CANDIDATE | V6-BQT-003 | Mevcut kanıtı kullan; eksik benchmark ve karar kaydedilir; FAC: BENCHMARK_REQUIRED at V6-BQT-003 |
+| V6-R16 | scikit-learn | CANDIDATE | V6-BQT-003 | REJECT (BQT-003 production route) — isolated scikit-learn 1.10.0 oracle parity passed, no incremental benefit demonstrated; retain opt-in reference, reopen for named workload. Other scopes independent. |
 | V6-R17 | scipy | CANDIDATE | V6-OPR-002 | Mevcut kanıtı kullan; eksik benchmark ve karar kaydedilir; additional phase decision (V6-LRN-004): VAL — BENCHMARK_REQUIRED — SciPy BSD-3-Clause metadata; native VAL-005 CI 50692253094 baseline, not SciPy test. Compare distribution tails, bootstrap/PSR/DSR and numerical edge cases with independent analytic goldens, preregister tolerance and assumptions; reject invalid inference or no added coverage. Reuse OPR-002 numerical work, no duplicate tests. |
 | V6-R18 | QuantLib | CANDIDATE | V6-OPR-001 | Mevcut kanıtı kullan; eksik benchmark ve karar kaydedilir |
 | V6-R19 | py_vollib | CANDIDATE | V6-OPR-001 | Mevcut kanıtı kullan; eksik benchmark ve karar kaydedilir |
@@ -355,3 +355,7 @@ V6-R55 Pandera: REJECT for BQT-002 production validation route. Same CI: six syn
 
 ## BQT-003 native ranking increment — 2026-12-21
 R16 and R20 BENCHMARK_REQUIRED, native reference and exact comparative criteria in docs/v6/BQT-003-RANKING.md. No installation, new dependency, scientific acceptance or integration. Prior scoped BQT-002 dispositions unchanged.
+
+
+## BQT-003 closure — 21.12.2026
+Owner-directed scoped technical closure: R16 scikit-learn 1.10.0 REJECT production BQT-003 route; independent Ridge and ElasticNet oracle retained in opt-in CI only. Windows CPython 3.12.10, 7 SHA-256 verified wheels (58709470 bytes), OSV exact-version query zero findings, license metadata and notice hashes recorded; offline hash-locked install/pip check PASS, isolated venv 252898749 bytes; 3 anchored folds (48/72/96 training rows), six fits parity max absolute coefficient 5.276e-10, prediction 1.370e-10; fit medians 0.626–0.863 ms, peak process RSS 115007488 bytes, CPU one thread, GPU none. Native historical full-pipeline timing and isolated fit timing not directly comparable; incremental resource/market benefit not demonstrated. Native ranking retained, external predictions independently checked on the identical validation matrix; full external rank tie and economic metric parity not asserted. R20 LightGBM REJECT security CVE-2026-92786; no install. CI 50870975362/job 157017409327 SUCCESS, governance, comparator, test and build. Real PIT scientific validation and one-use locked OOS remain LRN-004/XPH-0008; XPH-0007 BQT-006 and XPH-0001 OPS/REL open. No runtime or production dependency, Main/V5 unchanged; Paper Only, 0 TL. BQT 3/6, overall 64/146 (43.84%), BQT-004 PLANNED until closure CI.
