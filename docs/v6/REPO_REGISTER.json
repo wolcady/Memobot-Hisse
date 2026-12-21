@@ -324,14 +324,15 @@
       "id": "V6-R24",
       "title": "alphalens-reloaded",
       "url": "https://github.com/stefan-jansen/alphalens-reloaded",
-      "status": "CANDIDATE",
-      "pin": null,
-      "license": null,
+      "status": "REJECTED",
+      "pin": "0.5.1",
+      "license": "Apache-2.0",
       "evidence": [
         "21.12.2026 FAC entry: IC/Rank IC/turnover factor-analysis comparator FAC-002; upstream metadata license Apache-2.0, archived false; not pinned; no adoption/installation; direct/transitive audit, compatibility, mathematical parity and host resource UNKNOWN. docs/v6/PHASE-09-START.md",
         "2026-12-21 FAC retrospective — BENCHMARK_REQUIRED; target V6-BQT-002; IC/Rank IC/decay/turnover vs native; exact tie, missing, horizon and cohort conventions. Existing CI 50742520027 is native baseline except scoped VAL VectorBT comparator. Exact pin/license/security and owner approval required; no new integration. See REPO-INTEGRATION-TRACKING.md.",
         "2026-12-21 BQT-002 native reference and scoped comparison proposal: docs/v6/BQT-002-BIST-FACTORS.md; no new candidate execution, pin approval or integration. Historical evidence retained. BQT-002 benchmark decisions remain open.",
-        "2026-12-21 BQT-002 extended isolated CI 50810402855/job 156806763457 SUCCESS; commit e1e10271b95d71b76147e30cda4d93e304023cc5. BENCHMARK_REQUIRED; synthetic 1D/2D Spearman rank IC, rank autocorrelation and fixed-membership quantile turnover parity passed; p50/p95 40.278/41.578 ms, tracked Python peak 197,061 bytes. No FAC-002 direct parity, nontrivial turnover/decay or incremental benefit established. See docs/v6/BQT-002-BIST-FACTORS.md. Candidate-wide status/pin/license unchanged."
+        "2026-12-21 BQT-002 extended isolated CI 50810402855/job 156806763457 SUCCESS; commit e1e10271b95d71b76147e30cda4d93e304023cc5. BENCHMARK_REQUIRED; synthetic 1D/2D Spearman rank IC, rank autocorrelation and fixed-membership quantile turnover parity passed; p50/p95 40.278/41.578 ms, tracked Python peak 197,061 bytes. No FAC-002 direct parity, nontrivial turnover/decay or incremental benefit established. See docs/v6/BQT-002-BIST-FACTORS.md. Candidate-wide status/pin/license unchanged.",
+        "2026-12-21 BQT-002 direct FAC-002 comparison: REJECT for production integration. Isolated exact-wheel closure (58 packages) license inspection and OSV passed (0 findings). CI 50819450534, commit 63c224e7daf7b33306b98036b7da9f90fc2bfb7a: 40-row/8-date synthetic Windows Python 3.12 fixture; exact per-date 1D/2D Rank IC, mean Rank IC 0.125, Rank ICIR 0.1680053763 and 7/7 top-2 turnover parity versus actual FAC-002 TypeScript. No incremental output; direct CPU/RAM/disk advantage UNKNOWN. The 58-package Python closure and bridge are not justified. Isolated CI only, no production dependency. See docs/v6/REPO-INTEGRATION-TRACKING.md."
       ]
     },
     {

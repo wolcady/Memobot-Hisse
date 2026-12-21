@@ -1435,6 +1435,43 @@
           "ci_run_id": null
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0037",
+      "phase_id": "V6-BQT",
+      "source_task_id": "V6-BQT-002",
+      "owner": "V6-BQT",
+      "category": "REPO_INTEGRATION",
+      "title": "Alphalens-reloaded BQT-002 disposition",
+      "status": "DONE",
+      "approval_ref": null,
+      "evidence": [
+        "docs/v6/REPO-INTEGRATION-TRACKING.md",
+        "docs/v6/REPO_REGISTER.json",
+        "scripts/v6-bqt002-alphalens-fac002.py",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50819450534"
+      ],
+      "rationale": "Alphalens-reloaded 0.5.1 exact-wheel isolated run matched actual FAC-002 TypeScript on a synthetic 40-row fixture: 1D/2D Rank IC, mean Rank IC/ICIR and 7/7 top-2 turnover pairs. No incremental metric/coverage benefit over native FAC-002 was shown; direct resource advantage remains UNKNOWN and the 58-package Python closure adds avoidable maintenance and runtime cost.",
+      "alternatives": [
+        "INTEGRATE_NOW (rejected: no incremental benefit; 58-package bridge cost)",
+        "INTEGRATE_LATER (not selected: no named unmet capability)",
+        "REJECT (selected for BQT-002 production integration)"
+      ],
+      "consequences": "Alphalens remains absent from production. FAC-002 remains authoritative. Synthetic parity is not market-performance evidence. BQT-002 remains open for other candidate comparisons.",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Scoped BQT-002 REJECT decision after successful exact-wheel isolated direct comparison; no production package installation.",
+          "evidence": [
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50819450534",
+            "docs/v6/REPO-INTEGRATION-TRACKING.md"
+          ],
+          "approval_ref": null,
+          "commit_sha": "63c224e7daf7b33306b98036b7da9f90fc2bfb7a",
+          "ci_run_id": 50819450534
+        }
+      ]
     }
   ]
 }
