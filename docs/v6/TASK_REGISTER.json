@@ -1616,10 +1616,20 @@
       "id": "V6-BQT-005",
       "phase_id": "V6-BQT",
       "title": "Getiri ve horizon",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 29,
-      "evidence": [],
-      "acceptance": null,
+      "evidence": [
+        "server/backtest/v6-bqt003-ranking.ts",
+        "server/backtest/v6-val003-fill.ts",
+        "server/backtest/v6-bqt005-signals.ts",
+        "server/backtest/v6-bqt005-fixture.ts",
+        "server/backtest/v6-bqt005-signals.test.ts",
+        "scripts/v6-bqt005-baseline.mts",
+        "docs/v6/BQT-005-BASELINE.json",
+        "docs/v6/BQT-005-SIGNALS.md",
+        "BQT-005 native fixed 1/5-session per-strategy cohort expected gross/net return, approximate bootstrap mean CI and empirical outcome interval; BQT/FAC/VAL reuse, PIT labels/chronology/embargo/nonoverlap, known quote costs/latency/validity/stop/target, 96 candidate and reject records, no orders. 8/8 new local tests and 6/6 affected BQT-003 regression PASS. No new repo dependency or candidate benchmark, prior decisions retained; R14 separate regime gap remains. Scientific/host/OOS gates unchanged. CI pending."
+      ],
+      "acceptance": "Fixed 1/5-session native cohort expected return, uncertainty, PIT horizon/label chronology/embargo, next-session validity/latency, VAL-003 static costs, illustrative entry/stop/TP, rejected IDs preserved, no order path, CI PASS; real data/OOS still LRN-004.",
       "commit_sha": null,
       "ci_run_id": null,
       "resource_status": "UNKNOWN"

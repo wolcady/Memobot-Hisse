@@ -1,0 +1,507 @@
+{
+  "environment": {
+    "node": "v24.24.0",
+    "platform": "linux",
+    "arch": "x64",
+    "medianMs": 203.534083,
+    "peakRssKiB": 109508,
+    "cpuUserMicros": 2032040
+  },
+  "fixture": {
+    "members": 12,
+    "decisionDates": 55,
+    "horizons": [
+      1,
+      5
+    ],
+    "strategies": 4
+  },
+  "hash": "3aac8449cbf7ce410443a05b2c3b73ab28f5b31f1f89b077c7aeee1357c8a3f9",
+  "candidates": 16,
+  "rejected": 80,
+  "models": [
+    {
+      "strategy": "momentum",
+      "horizon": 1,
+      "coverage": {
+        "dates": 54,
+        "observations": 162,
+        "missing": 0,
+        "notMature": 1,
+        "overlap": 0
+      },
+      "estimate": {
+        "gross": 0.003244677721429581,
+        "meanConfidence95": {
+          "low": 0.002989466722623157,
+          "high": 0.003536792563880561,
+          "method": "circular-block-bootstrap-approximate"
+        },
+        "empiricalOutcomeInterval90": {
+          "low": 0.0021791259659710406,
+          "high": 0.004669667082992434,
+          "method": "empirical-descriptive-not-calibrated"
+        },
+        "trainingDates": [
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73
+        ],
+        "trainingHash": "859156717e3591e6559558af38aad8c4c67fdb2636f68f03772d9f0c070cf7a2",
+        "scientific": "NOT_ESTABLISHED"
+      }
+    },
+    {
+      "strategy": "momentum",
+      "horizon": 5,
+      "coverage": {
+        "dates": 10,
+        "observations": 30,
+        "missing": 0,
+        "notMature": 5,
+        "overlap": 40
+      },
+      "estimate": {
+        "gross": 0.0694503562463132,
+        "meanConfidence95": {
+          "low": 0.057905200540085786,
+          "high": 0.08179883250053081,
+          "method": "circular-block-bootstrap-approximate"
+        },
+        "empiricalOutcomeInterval90": {
+          "low": 0.041336894636957854,
+          "high": 0.10205226106669846,
+          "method": "empirical-descriptive-not-calibrated"
+        },
+        "trainingDates": [
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65
+        ],
+        "trainingHash": "933236365587c9dac89470a4fbdb1be79620bbbcea3eaac8730434842839391a",
+        "scientific": "NOT_ESTABLISHED"
+      }
+    },
+    {
+      "strategy": "meanReversion",
+      "horizon": 1,
+      "coverage": {
+        "dates": 54,
+        "observations": 92,
+        "missing": 0,
+        "notMature": 1,
+        "overlap": 0
+      },
+      "estimate": {
+        "gross": 0.004797401933101437,
+        "meanConfidence95": {
+          "low": 0.004423722897963958,
+          "high": 0.0051996326058702915,
+          "method": "circular-block-bootstrap-approximate"
+        },
+        "empiricalOutcomeInterval90": {
+          "low": 0.0024738103096312637,
+          "high": 0.007157910969466475,
+          "method": "empirical-descriptive-not-calibrated"
+        },
+        "trainingDates": [
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73
+        ],
+        "trainingHash": "552d7df8470de6fe81130e85bbe16e41f261e1a3ae469b214fbb5dfe0071756c",
+        "scientific": "NOT_ESTABLISHED"
+      }
+    },
+    {
+      "strategy": "meanReversion",
+      "horizon": 5,
+      "coverage": {
+        "dates": 10,
+        "observations": 17,
+        "missing": 0,
+        "notMature": 5,
+        "overlap": 40
+      },
+      "estimate": {
+        "gross": 0.048043109536669834,
+        "meanConfidence95": {
+          "low": 0.04155823692795902,
+          "high": 0.05690101647554255,
+          "method": "circular-block-bootstrap-approximate"
+        },
+        "empiricalOutcomeInterval90": {
+          "low": 0.031060606060606056,
+          "high": 0.07813099097214957,
+          "method": "empirical-descriptive-not-calibrated"
+        },
+        "trainingDates": [
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65
+        ],
+        "trainingHash": "e97e7370523229153a3489d35e34a505e1a6d6430c14bddee6b9b6a0db85c685",
+        "scientific": "NOT_ESTABLISHED"
+      }
+    },
+    {
+      "strategy": "breakout",
+      "horizon": 1,
+      "coverage": {
+        "dates": 54,
+        "observations": 162,
+        "missing": 0,
+        "notMature": 1,
+        "overlap": 0
+      },
+      "estimate": {
+        "gross": 0.0035286747084269424,
+        "meanConfidence95": {
+          "low": 0.0032546421274784547,
+          "high": 0.0038235233588325536,
+          "method": "circular-block-bootstrap-approximate"
+        },
+        "empiricalOutcomeInterval90": {
+          "low": 0.0021893940860943538,
+          "high": 0.005399685399685349,
+          "method": "empirical-descriptive-not-calibrated"
+        },
+        "trainingDates": [
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73
+        ],
+        "trainingHash": "76a17b7ed7fdc59bb252dd72a3cb0e811107eaaf9e15dae1ff0f8783e92c1635",
+        "scientific": "NOT_ESTABLISHED"
+      }
+    },
+    {
+      "strategy": "breakout",
+      "horizon": 5,
+      "coverage": {
+        "dates": 10,
+        "observations": 30,
+        "missing": 0,
+        "notMature": 5,
+        "overlap": 40
+      },
+      "estimate": {
+        "gross": 0.06087970369340347,
+        "meanConfidence95": {
+          "low": 0.05117389241350503,
+          "high": 0.0708502441414598,
+          "method": "circular-block-bootstrap-approximate"
+        },
+        "empiricalOutcomeInterval90": {
+          "low": 0.03673830769764939,
+          "high": 0.09704869964303924,
+          "method": "empirical-descriptive-not-calibrated"
+        },
+        "trainingDates": [
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65
+        ],
+        "trainingHash": "5523b294a4dbaa7b9b8a69f1e6d2c93ec1fdf8d2271efa699dbe055f05db369e",
+        "scientific": "NOT_ESTABLISHED"
+      }
+    },
+    {
+      "strategy": "earningsDrift",
+      "horizon": 1,
+      "coverage": {
+        "dates": 54,
+        "observations": 162,
+        "missing": 0,
+        "notMature": 1,
+        "overlap": 0
+      },
+      "estimate": {
+        "gross": 0.004613446770147575,
+        "meanConfidence95": {
+          "low": 0.004375532415777627,
+          "high": 0.004876727464997402,
+          "method": "circular-block-bootstrap-approximate"
+        },
+        "empiricalOutcomeInterval90": {
+          "low": 0.0022384018140038987,
+          "high": 0.006800422871851452,
+          "method": "empirical-descriptive-not-calibrated"
+        },
+        "trainingDates": [
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73
+        ],
+        "trainingHash": "167db0c7bb3db277bb01447a339f06486457c9f377b71f3a8296f6ddf31f627b",
+        "scientific": "NOT_ESTABLISHED"
+      }
+    },
+    {
+      "strategy": "earningsDrift",
+      "horizon": 5,
+      "coverage": {
+        "dates": 10,
+        "observations": 30,
+        "missing": 0,
+        "notMature": 5,
+        "overlap": 40
+      },
+      "estimate": {
+        "gross": 0.04778160095410703,
+        "meanConfidence95": {
+          "low": 0.04271722801665141,
+          "high": 0.05459158003105798,
+          "method": "circular-block-bootstrap-approximate"
+        },
+        "empiricalOutcomeInterval90": {
+          "low": 0.004864530554960944,
+          "high": 0.09475734858946534,
+          "method": "empirical-descriptive-not-calibrated"
+        },
+        "trainingDates": [
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65
+        ],
+        "trainingHash": "08390757a704c6bdc6712615657424f34e5a6853259fad2baa19275a3d25fb59",
+        "scientific": "NOT_ESTABLISHED"
+      }
+    }
+  ],
+  "lockedOos": "NOT_READ_NOT_CONSUMED",
+  "scientific": "NOT_ESTABLISHED",
+  "execution": "PAPER_ONLY_NO_ORDERS"
+}

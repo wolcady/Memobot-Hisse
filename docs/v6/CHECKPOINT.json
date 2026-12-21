@@ -2,16 +2,16 @@
   "schema_version": "1.1.0",
   "plan_version": "1.1",
   "phase_id": "V6-BQT",
-  "task_id": "V6-BQT-004",
+  "task_id": "V6-BQT-005",
   "branch": "v6-foundation",
   "base_sha": "e73a442f3e09bded1eadaea567e0cc9563231c71",
   "main_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
   "head_sha": "5a880c75f99db1b2ca53c88b805a4aebde559976",
   "ci_run_id": 50873468173,
-  "status": "DONE",
+  "status": "CI_PENDING",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "BQT-004 technical DONE: four fixed native long-only strategies, same synthetic 6-security/9-session quote tape; PIT universe/FAC/BQT-002, VAL-003 costs/liquidity/next-session fills and VAL-005 metrics; 7/7 focused local tests, 15 descriptive pair diagnostics only, no formal cointegration or executable short. R09 REJECT current production strategy route; reuse isolated VAL-001 oracle, actual strategy parity/throughput and full license/security clearance unknown, no installation. CI 50873468173/job 157026120098 SUCCESS: Validate V6 governance registers, Run npm test, Run npm run build. Exact implementation 5a880c75f99db1b2ca53c88b805a4aebde559976. Scientific actual PIT data, multiple-testing and locked OOS remain LRN-004/XPH-0008; counterfactual XPH-0007 BQT-006 and host XPH-0001 OPS/REL unchanged. No runtime/production/Main/V5/other bot change; GPU NO, actual host UNKNOWN, Paper Only, 0 TL. BQT 4/6; overall 65/146 (44.52%); BQT-005 PLANNED until closure CI.",
+  "note": "BQT-005 native fixed 1/5-session per-strategy cohort expected gross/net return, approximate bootstrap mean CI and empirical outcome interval; BQT/FAC/VAL reuse, PIT labels/chronology/embargo/nonoverlap, known quote costs/latency/validity/stop/target, 96 candidate and reject records, no orders. 8/8 new local tests and 6/6 affected BQT-003 regression PASS. No new repo dependency or candidate benchmark, prior decisions retained; R14 separate regime gap remains. Scientific/host/OOS gates unchanged. CI pending.",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",
@@ -30,7 +30,7 @@
     "execution": "CI_ONLY",
     "runtime_change": false,
     "measurement": "UNKNOWN",
-    "reason": "Local scratch synthetic CPU benchmark; actual target host UNKNOWN; GPU NO",
+    "reason": "Synthetic scratch CPU measurement, actual target host UNKNOWN; GPU NO",
     "shared_schedule": "NO_RUNTIME_CHANGE"
   }
 }

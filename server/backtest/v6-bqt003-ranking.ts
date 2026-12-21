@@ -31,6 +31,31 @@ export function neutralize(values:readonly number[],rows:readonly {sector:string
  const ss=l.reduce((s,x)=>s+x*x,0), slope=ss>1e-20?l.reduce((s,x,i)=>s+x*v[i]!,0)/ss:0
  return v.map((x,i)=>x-slope*l[i]!)
 }
+function featureRows(f:ReturnType<typeof buildBistFactors>,requireCohort=true){
+ // Liquidity is exposure, never a rewarded feature; missing factor values are neutral zero.
+ const candidates=f.rows.filter(r=>r.sector&&r.raw.liquidity!==null&&r.raw.liquidity>0&&keys.filter(k=>r.standardized[k]!==null).length>=2)
+ const rows:Row[]=candidates.map(r=>({id:r.instrumentId,sector:r.sector!,logLiquidity:Math.log(r.raw.liquidity!),x:keys.map(k=>r.standardized[k]??0),mask:keys.map(k=>r.standardized[k]!==null),legacy:[r.legacy?.fundamental??null,r.legacy?.technical??null,r.legacy?.combined??null],y:null}))
+ if(rows.length<3){need(!requireCohort,'insufficient factor cohort');return rows}
+ for(let j=0;j<keys.length;j++){
+  // Fit exposures only on observed values; neutral-impute missing inputs afterward.
+  const observed=rows.filter(r=>r.mask[j])
+  if(observed.length<3){rows.forEach(r=>r.x[j]=0);continue}
+  const residual=neutralize(observed.map(r=>r.x[j]!),observed)
+  const scale=Math.sqrt(mean(residual.map(x=>x*x)))
+  observed.forEach((r,i)=>r.x[j]=scale>1e-12?residual[i]!/scale:0)
+ }
+ return rows
+}
+/** Same BQT-003 equal-weight neutralized score, without any label input or model selection. */
+export function rankBistEqual(input:BistFactorInput){
+ const f=buildBistFactors(input)
+ need(f.universe.coverage==='COMPLETE'&&!f.universe.survivorshipRisk&&f.universe.unresolved.length===0,'incomplete PIT universe')
+ const rows=featureRows(f,false)
+ if(rows.length<3)return {asOf:f.asOf,sourceHash:f.hash,rows:rows.map(r=>({id:r.id,score:null}))}
+ const values=neutralize(rows.map(r=>r.x.reduce((a,v)=>a+v/keys.length,0)),rows)
+ const flat=Math.max(...values)-Math.min(...values)<=1e-12
+ return {asOf:f.asOf,sourceHash:f.hash,rows:rows.map((r,i)=>({id:r.id,score:flat?null:values[i]!}))}
+}
 function prepare(d:RankingDate,asOf:number):DateRows{
  const f=buildBistFactors(d.input)
  need(d.labels.length===f.rows.length,'complete label manifest (explicit missing allowed)')
@@ -42,18 +67,7 @@ function prepare(d:RankingDate,asOf:number):DateRows{
  }
  need(new Set(d.labels.map(l=>l.end)).size===1,'mixed label horizon')
  const end=Math.max(...d.labels.map(l=>l.end)),knownAt=Math.max(...d.labels.map(l=>l.knownAt))
- // Liquidity is exposure, never a rewarded feature; missing factor values are neutral zero.
- const candidates=f.rows.filter(r=>r.sector&&r.raw.liquidity!==null&&r.raw.liquidity>0&&keys.filter(k=>r.standardized[k]!==null).length>=2)
- const rows:Row[]=candidates.map(r=>({id:r.instrumentId,sector:r.sector!,logLiquidity:Math.log(r.raw.liquidity!),x:keys.map(k=>r.standardized[k]??0),mask:keys.map(k=>r.standardized[k]!==null),legacy:[r.legacy?.fundamental??null,r.legacy?.technical??null,r.legacy?.combined??null],y:labels.get(r.instrumentId)!.value}))
- need(rows.length>=3,'insufficient factor cohort')
- for(let j=0;j<keys.length;j++){
-  // Fit exposures only on observed values; neutral-impute missing inputs afterward.
-  const observed=rows.filter(r=>r.mask[j])
-  if(observed.length<3){rows.forEach(r=>r.x[j]=0);continue}
-  const residual=neutralize(observed.map(r=>r.x[j]!),observed)
-  const scale=Math.sqrt(mean(residual.map(x=>x*x)))
-  observed.forEach((r,i)=>r.x[j]=scale>1e-12?residual[i]!/scale:0)
- }
+ const rows=featureRows(f);rows.forEach(r=>{r.y=labels.get(r.id)!.value})
  return {at:f.asOf,end,knownAt,hash:sha([f.hash,d.labels]),regime:f.regimeDirection,rows,universeSize:f.rows.length}
 }
 function rankIc(rows:readonly Row[],values:readonly number[],date:DateRows,sourceHash:string){
@@ -158,3 +172,4 @@ export function rankingComparatorFixture(dates:readonly RankingDate[],c:RankingC
   return {id:f.id,x:train.map(r=>r.x),y:train.map(r=>r.y),validation:f.validation.map(i=>({at:data[i]!.at,rows:data[i]!.rows})),models:(['ridge','elasticNet'] as const).map(model=>({model,...fit(model,f.train.map(i=>data[i]!),c)}))}
  })}
 }
+

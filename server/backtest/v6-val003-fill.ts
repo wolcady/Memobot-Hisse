@@ -33,7 +33,7 @@ function checkQuote(p:Policy,q:Quote){
   ok(int(q.fx.observedAt)&&int(q.fx.knownAt)&&q.fx.observedAt<=q.fx.knownAt&&int(q.fx.basePerQuotePpm,1),'FX shape')
   ok(p.quoteCurrency!==p.baseCurrency||q.fx.basePerQuotePpm===1000000,'same currency FX')
 }
-function price(p:Policy,o:Order,q:Quote){
+function price(p:Policy,o:Pick<Order,'side'>,q:Quote){
   const touch=b(o.side==='BUY'?q.askMinor:q.bidMinor),tick=b(p.tickMinor)
   const raw=touch*b(o.side==='BUY'?10000+p.slippageBps:10000-p.slippageBps)
   return safe((o.side==='BUY'?ceilDiv(raw,10000n*tick):raw/(10000n*tick))*tick)
@@ -56,6 +56,19 @@ function cost(p:Policy,side:Side,quantity:number,fillMinor:number,q:Quote){
   return {notionalQuoteMinor:safe(notional),commissionQuoteMinor:safe(commission),exchangeFeeQuoteMinor:safe(exchangeFee),
     commissionTaxQuoteMinor:safe(commissionTax),notionalTaxQuoteMinor:safe(notionalTax),totalFeesQuoteMinor:safe(fees),
     slippageQuoteMinor:safe(slip),halfSpreadTwiceQuoteMinor:safe(spreadTwice),cashDeltaBaseMinor:safe(cashDelta)}
+}
+ /** Static two-leg cost stress at a known quote. No fill, order, or future price assumed. */
+export function estimateBistRoundTrip(p:Policy,q:Quote,quantity:number,asOf:number){
+ checkPolicy(p);checkQuote(p,q)
+ ok(p.market==='BIST'&&p.baseCurrency==='TRY'&&p.quoteCurrency==='TRY'&&int(quantity,1)&&quantity%p.lot===0&&int(asOf),'BIST cost scenario')
+ if(q.availableAt>asOf||asOf-q.observedAt>p.maxQuoteAgeMs||q.fx.knownAt>asOf||asOf-q.fx.observedAt>p.maxFxAgeMs||!p.sessions.some(s=>s.open<=q.observedAt&&q.availableAt<s.close))return null
+ const maxQty=safe((b(Math.min(q.bidSize,q.askSize))*b(p.participationBps)/(10000n*b(p.lot)))*b(p.lot))
+ if(quantity>maxQty)return null
+ const buy=price(p,{side:'BUY'},q),sell=price(p,{side:'SELL'},q)
+ if(sell<=0)return null
+ const debit=-cost(p,'BUY',quantity,buy,q).cashDeltaBaseMinor,credit=cost(p,'SELL',quantity,sell,q).cashDeltaBaseMinor
+ const mid=q.bidMinor+(q.askMinor-q.bidMinor)/2
+ return {entryMinor:buy,exitStressMinor:sell,costReturn:safe(b(debit)-b(credit))/(mid*quantity),debitMinor:debit,creditMinor:credit,referenceMidMinor:mid,quantity,scenarioOnly:true as const}
 }
 /** Replays ONE paper order against ordered executable quote opportunities. Each quote's displayed
  * side size is a separate fixture liquidity budget, not inferred from OHLCV or guaranteed real fill.
@@ -109,3 +122,4 @@ export function thetaScenario(p:Policy,premiumMinor:number,thetaPerUnitMinorPerD
   const old=b(premiumMinor),raw=old+b(thetaPerUnitMinorPerDay)*b(days),mark=raw>0n?raw:0n
   return {scenarioMarkMinor:safe(mark),scenarioPnlQuoteMinor:safe((mark-old)*b(p.multiplier)*b(contracts)),transactionFee:false as const}
 }
+
