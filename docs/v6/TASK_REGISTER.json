@@ -1454,24 +1454,34 @@
       "id": "V6-FAC-003",
       "phase_id": "V6-FAC",
       "title": "Volatilite benchmark",
-      "status": "PLANNED",
+      "status": "DONE",
       "plan_page": 28,
-      "evidence": [],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "evidence": [
+        "docs/v6/FAC-003-VOLATILITY.md",
+        "server/backtest/v6-fac003-volatility.ts",
+        "server/backtest/v6-fac003-volatility.test.ts",
+        "21.12.2026 — CI 50743819527 / job 156584908971 SUCCESS: governance, npm test (615 total, 609 passed, 6 skipped, 0 failed), build. Fixed parameter rolling/EWMA/GARCH-family/HAR-RV and ATR reference; no fit or empirical claim. Acceptance record plus required CI 50744164151 SUCCESS. Synthetic only; actual source/model validation remains mandatory."
+      ],
+      "acceptance": "Deterministic fixed-parameter rolling/EWMA/GARCH-family/HAR-RV and ATR percent reference; explicit return/variance units and unavailable history. Standard governance/test/build CI. No parameter fitting, forecast skill, or economic efficacy claim.",
+      "commit_sha": "89683ceaa0bf4a4891e905e0cef02bca7a591930",
+      "ci_run_id": 50744164151,
       "resource_status": "UNKNOWN"
     },
     {
       "id": "V6-FAC-004",
       "phase_id": "V6-FAC",
       "title": "Rejim modelleri",
-      "status": "PLANNED",
+      "status": "DONE",
       "plan_page": 28,
-      "evidence": [],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "evidence": [
+        "docs/v6/FAC-004-REGIMES.md",
+        "server/backtest/v6-fac004-regimes.ts",
+        "server/backtest/v6-fac004-regimes.test.ts",
+        "21.12.2026 — code commit 77147ad8359135094dfa6aa9d8383882bed8a624; canonical CI 50745123342 / job 156589052821 SUCCESS (governance, npm test 615 total / 609 pass / 6 skip / 0 fail, build). CI 50744822093 was blocked by duplicate historical V6-FAC-002 failed CI proof; corrected canonical CI_EVIDENCE.json and confirmed validator success. Synthetic deterministic regime references only; no fitted model or empirical value claim. XPH-0008 actual-data and model validation remains mandatory."
+      ],
+      "acceptance": "Filtered causal fixed-parameter Gaussian mixture/HMM/Markov probabilities; Wilder ADX directional state and trailing-only realized-volatility quantile state; PIT/identity/gap/short-history/confidence gates return UNKNOWN. Standard governance/test/build CI. No smoothing or fitted-model/economic efficacy claim.",
+      "commit_sha": "77147ad8359135094dfa6aa9d8383882bed8a624",
+      "ci_run_id": 50745123342,
       "resource_status": "UNKNOWN"
     },
     {
