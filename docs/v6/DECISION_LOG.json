@@ -1472,6 +1472,80 @@
           "ci_run_id": 50819450534
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0038",
+      "phase_id": "V6-BQT",
+      "source_task_id": "V6-BQT-002",
+      "owner": "V6-BQT",
+      "category": "DESIGN",
+      "title": "Qlib selective feature evaluation — INTEGRATE_LATER",
+      "status": "DONE",
+      "approval_ref": "Owner approval in BQT-002 conversation 2026-12-21",
+      "evidence": [
+        "docs/v6/BQT-002-BIST-FACTORS.md",
+        "docs/v6/REPO-INTEGRATION-TRACKING.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50851055048"
+      ],
+      "rationale": "## Owner-approved BQT-002 dispositions — 2026-12-21\n\nQlib (V6-R08, pyqlib 0.9.7): INTEGRATE_LATER, selective feature evaluation only; no full production integration. Linux CI 50851055048/job 156949364600/step 10, commit bf68fcd9168fe1e0dc05c26c94021d09938f493a: 100 synthetic symbols, 320 sessions, 26,000 evaluated rows; Alpha158 median/max 2.356/2.491 s, process peak RSS 404804 KiB, finite 96.835%; Alpha360 6.118/6.136 s, 511520 KiB, finite 100%, 25 close-ratio checks passed. Alpha158 independent parity absent. 188 resolved packages including build tools, 187 verified wheels 342722958 bytes, installed 1415 MiB, pip check PASS, OSV zero known findings at scan. Process RSS excludes aggregate worker memory. Before any integration: selected feature parity against native TS, direct resource comparison, Windows compatibility, actual host OPS and real PIT scientific validation LRN-004/XPH-0008; separate owner integration approval and REL gates. No production dependency.\n\nTA-Lib (ALT-FAC-01): REJECT production integration, owner approved. CI 50810402855 independent Python ATR/ADX/EMA/ROC parity passed; actual TS parity, resource advantage and full security closure UNKNOWN. Existing indicator coverage makes new dependency unjustified. Alphalens REJECT unchanged. BQT-002 remains CI_PASSED pending remaining reconciliation and closure. Paper Only, zero budget, Main/V5 unchanged.",
+      "alternatives": [
+        "INTEGRATE_NOW",
+        "INTEGRATE_LATER",
+        "REJECT"
+      ],
+      "consequences": "No production dependency; remaining gates retained.",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "## Owner-approved BQT-002 dispositions — 2026-12-21\n\nQlib (V6-R08, pyqlib 0.9.7): INTEGRATE_LATER, selective feature evaluation only; no full production integration. Linux CI 50851055048/job 156949364600/step 10, commit bf68fcd9168fe1e0dc05c26c94021d09938f493a: 100 synthetic symbols, 320 sessions, 26,000 evaluated rows; Alpha158 median/max 2.356/2.491 s, process peak RSS 404804 KiB, finite 96.835%; Alpha360 6.118/6.136 s, 511520 KiB, finite 100%, 25 close-ratio checks passed. Alpha158 independent parity absent. 188 resolved packages including build tools, 187 verified wheels 342722958 bytes, installed 1415 MiB, pip check PASS, OSV zero known findings at scan. Process RSS excludes aggregate worker memory. Before any integration: selected feature parity against native TS, direct resource comparison, Windows compatibility, actual host OPS and real PIT scientific validation LRN-004/XPH-0008; separate owner integration approval and REL gates. No production dependency.\n\nTA-Lib (ALT-FAC-01): REJECT production integration, owner approved. CI 50810402855 independent Python ATR/ADX/EMA/ROC parity passed; actual TS parity, resource advantage and full security closure UNKNOWN. Existing indicator coverage makes new dependency unjustified. Alphalens REJECT unchanged. BQT-002 remains CI_PASSED pending remaining reconciliation and closure. Paper Only, zero budget, Main/V5 unchanged.",
+          "evidence": [
+            "docs/v6/BQT-002-BIST-FACTORS.md",
+            "docs/v6/REPO-INTEGRATION-TRACKING.md",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50851055048"
+          ],
+          "approval_ref": "Owner approval in BQT-002 conversation 2026-12-21",
+          "commit_sha": "bf68fcd9168fe1e0dc05c26c94021d09938f493a",
+          "ci_run_id": 50851055048
+        }
+      ]
+    },
+    {
+      "id": "V6-ADR-0039",
+      "phase_id": "V6-BQT",
+      "source_task_id": "V6-BQT-002",
+      "owner": "V6-BQT",
+      "category": "DESIGN",
+      "title": "TA-Lib production integration — REJECT",
+      "status": "DONE",
+      "approval_ref": "Owner approval in BQT-002 conversation 2026-12-21",
+      "evidence": [
+        "docs/v6/BQT-002-BIST-FACTORS.md",
+        "docs/v6/REPO-INTEGRATION-TRACKING.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50810402855"
+      ],
+      "rationale": "Owner approved rejection; native coverage duplicates candidate. Independent Python parity passed; direct TS parity and resource/security advantage unknown.",
+      "alternatives": [
+        "INTEGRATE_NOW",
+        "INTEGRATE_LATER",
+        "REJECT"
+      ],
+      "consequences": "No production dependency; remaining gates retained.",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Owner approved rejection; native coverage duplicates candidate. Independent Python parity passed; direct TS parity and resource/security advantage unknown.",
+          "evidence": [
+            "docs/v6/BQT-002-BIST-FACTORS.md",
+            "docs/v6/REPO-INTEGRATION-TRACKING.md",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50810402855"
+          ],
+          "approval_ref": "Owner approval in BQT-002 conversation 2026-12-21",
+          "commit_sha": "e1e10271b95d71b76147e30cda4d93e304023cc5",
+          "ci_run_id": 50810402855
+        }
+      ]
     }
   ]
 }
