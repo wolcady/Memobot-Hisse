@@ -1679,20 +1679,20 @@
       "id": "V6-UQT-002",
       "phase_id": "V6-UQT",
       "title": "Qlib ve SEC faktör",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "plan_page": 30,
       "evidence": [
         "docs/v6/UQT-002-US-FACTORS.md",
         "server/backtest/v6-uqt002-us-factors.ts",
         "server/backtest/v6-uqt002-us-factors.test.ts",
-        "Engine commit e04d8b33f089327057418e8eb77c8f5b2858bf1a — CI 50890080751 SUCCESS.",
-        "SEC filing-parity corrections c49b1dcbae5a35c2313dbcccacabb99fa6350fee and 6a669acb3b0d53dbbfe6d5228d89859953ffb162 — CI 50893371694 and 50894291075 SUCCESS.",
-        "SEC amendment/vintage and earnings-drift tests 51a531b9a69d73ec3624c63aecbad03ff35a5bb9 — CI 50895722935 SUCCESS.",
-        "Updated scope documentation 810e9b1793e2e1436ade3028d2e7ceee83d00288 — CI 50896152878 SUCCESS."
+        "US engine baseline commit e04d8b33f089327057418e8eb77c8f5b2858bf1a — CI 50890080751 SUCCESS.",
+        "SEC filing parity corrections c49b1dcbae5a35c2313dbcccacabb99fa6350fee and 6a669acb3b0d53dbbfe6d5228d89859953ffb162 — CI 50893371694 and 50894291075 SUCCESS.",
+        "SEC vintage/event/cutoff/cohort tests 21e363d6568a1e83f6faa37f850c03eb6ca75db1 and V5 rank comparison 61d2ddaf3ee7c6a4cf0116f47bb1e723a1c3a3a8 — CI 50899309044 and 50900948062 SUCCESS.",
+        "Acceptance documentation 4cd03a6e91fe1049d162252f4ca94f25e66419c9 — CI 50901421863 SUCCESS."
       ],
-      "acceptance": "Synthetic technical coverage now verifies exact SEC filing visibility, amendment cutoff, no mixed-vintage ratios, aligned earnings-drift surprise, V5 score preservation, and disabled activation/orders. UQT-002 remains IN_PROGRESS pending final factor semantics review, current-task acceptance record, and Notion/GitHub status sync. Real-data eligibility, source rights, scientific locked OOS, and host resources remain UNKNOWN.",
-      "commit_sha": "51a531b9a69d73ec3624c63aecbad03ff35a5bb9",
-      "ci_run_id": 50895722935,
+      "acceptance": "Synthetic technical acceptance: exact numeric/ISO cutoff; consistent US feed, daily USD, price basis and benchmark cohort; SEC values selected by exact PIT query; same-accession/unit-consistent ratios and no mixed filing vintages; value/book-price, equity/assets, ROA, 20-session momentum, 1-session reversal, and consensus-weighted aligned 20-session earnings drift; descriptive per-factor Spearman rank comparison with preserved V5 baseline; activation/orders disabled. Real-data eligibility, rights, predictive value, scientific locked OOS, and target-host resources are UNKNOWN and remain outside this task's synthetic technical acceptance. XPH-0008/XPH-0009 remain open; UQT phase remains IN_PROGRESS.",
+      "commit_sha": "61d2ddaf3ee7c6a4cf0116f47bb1e723a1c3a3a8",
+      "ci_run_id": 50900948062,
       "resource_status": "UNKNOWN"
     },
     {
