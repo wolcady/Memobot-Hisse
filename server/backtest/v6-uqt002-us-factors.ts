@@ -25,19 +25,26 @@ function sameAccession(a:PitResult|undefined,b:PitResult|undefined):boolean{
   a.filing.cik===b.filing.cik&&a.filing.reportDate===b.filing.reportDate&&a.filing.form===b.filing.form&&a.filing.filed===b.filing.filed
 }
 function put(n:number|null):Value{return n!==null&&Number.isFinite(n)?{value:n,status:'OK'}:missing}
-function barReturn(bars:readonly {at:number;knownAt:number;close:number}[],eventAt:number,asOf:number):number|null{
- const eligible=bars.filter(b=>b.at>=eventAt&&b.at<=asOf&&b.knownAt<=asOf&&Number.isFinite(b.close)&&b.close>0)
- if(eligible.length<21)return null
- const w=eligible.slice(-21)
- return w.at(-1)!.close/w[0]!.close-1
+type EventBar={at:number;knownAt:number;close:number}
+function eventWindow(bars:readonly EventBar[],eventAt:number,asOf:number):EventBar[]|null{
+ if(bars.length>10000)return null
+ let previous=-1
+ for(const b of bars){
+  if(!Number.isSafeInteger(b.at)||!Number.isSafeInteger(b.knownAt)||b.knownAt<b.at||b.at<=previous||!Number.isFinite(b.close)||b.close<=0)return null
+  previous=b.at
+ }
+ const eligible=bars.filter(b=>b.at>=eventAt&&b.at<=asOf&&b.knownAt<=asOf)
+ return eligible.length>=21?eligible.slice(-21):null
 }
 export function scoreUsFactors(x:{archive:SecPitArchive;members:readonly UsMember[];asOf:number;asOfIso:string;feed:string;sourceHash:string}){
  const {archive,members,asOf,asOfIso,feed,sourceHash}=x
- if(!Number.isSafeInteger(asOf)||members.length<2||new Set(members.map(m=>m.instrumentId)).size!==members.length||new Set(members.map(m=>m.symbol)).size!==members.length)throw new Error('UQT002_INVALID_UNIVERSE')
+ if(!Number.isSafeInteger(asOf)||Date.parse(asOfIso)!==asOf)throw new Error('UQT002_CUTOFF_MISMATCH')
+ if(members.length<2||new Set(members.map(m=>m.instrumentId)).size!==members.length||new Set(members.map(m=>m.symbol)).size!==members.length)throw new Error('UQT002_INVALID_UNIVERSE')
+ if(new Set(members.map(m=>m.series.priceBasis)).size!==1||new Set(members.map(m=>m.benchmark.symbol)).size!==1)throw new Error('UQT002_BENCHMARK_COHORT')
  const rows:FactorRow[]=[],legacy:Record<string,number|null>={}
  for(const m of members){
   const s=m.series,bm=m.benchmark
-  if(s.engine!=='US'||s.feed!==feed||s.interval!=='1d'||s.currency!=='USD'||bm.engine!=='US'||bm.feed!==feed||bm.interval!=='1d'||bm.currency!=='USD'||bm.symbol===s.symbol)throw new Error('UQT002_COHORT_MISMATCH')
+  if(s.engine!=='US'||s.feed!==feed||s.interval!=='1d'||s.currency!=='USD'||bm.engine!=='US'||bm.feed!==feed||bm.interval!=='1d'||bm.currency!=='USD'||bm.symbol===s.symbol||bm.priceBasis!==s.priceBasis)throw new Error('UQT002_COHORT_MISMATCH')
   const eqR=select(archive,m.facts.equity,asOfIso),assetR=select(archive,m.facts.assets,asOfIso),incomeR=select(archive,m.facts.netIncome,asOfIso),sharesR=select(archive,m.facts.shares,asOfIso)
   const equity=value(eqR),assets=value(assetR),income=value(incomeR),shares=value(sharesR)
   const bars=s.bars.filter(b=>b.at<=asOf&&b.knownAt<=asOf&&Number.isFinite(b.close)&&b.close>0),last=bars.at(-1)
@@ -50,11 +57,11 @@ export function scoreUsFactors(x:{archive:SecPitArchive;members:readonly UsMembe
   if(bars.length>=21){out.momentum20=put(last!.close/bars.at(-21)!.close-1);out.reversal1=put(1-last!.close/bars.at(-2)!.close)}
   const e=m.earnings
   if(e&&e.announcedAt<=asOf&&e.knownAt<=asOf&&e.consensusKnownAt<e.announcedAt&&Number.isFinite(e.consensusSurprise)){
-   const r=barReturn(e.bars,e.announcedAt,asOf),br=barReturn(e.benchmarkBars,e.announcedAt,asOf)
-   const a=e.bars.filter(q=>q.at>=e.announcedAt&&q.at<=asOf&&q.knownAt<=asOf&&Number.isFinite(q.close)&&q.close>0)
-   const z=e.benchmarkBars.filter(q=>q.at>=e.announcedAt&&q.at<=asOf&&q.knownAt<=asOf&&Number.isFinite(q.close)&&q.close>0)
-   if(r!==null&&br!==null&&a.length>=21&&z.length>=21&&a.slice(-21).every((q,i)=>q.at===z.slice(-21)[i]!.at))
+   const a=eventWindow(e.bars,e.announcedAt,asOf),z=eventWindow(e.benchmarkBars,e.announcedAt,asOf)
+   if(a&&z&&a.every((q,i)=>q.at===z[i]!.at)){
+    const r=a.at(-1)!.close/a[0]!.close-1,br=z.at(-1)!.close/z[0]!.close-1
     out.earningsDrift20=put(e.consensusSurprise*(r-br))
+   }
   }
   legacy[m.symbol]=m.legacyV5Score
   for(const k of Object.keys(out) as UsMetric[])rows.push({engine:'US',market:'US',feed,interval:'1d',currency:'USD',priceBasis:s.priceBasis,symbol:m.symbol,sector:m.sector,factorId:k,asOf,knownAt:asOf,value:out[k].value,forward:{}})
