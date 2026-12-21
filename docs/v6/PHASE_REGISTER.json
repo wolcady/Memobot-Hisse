@@ -177,7 +177,7 @@
       "id": "V6-FAC",
       "number": 9,
       "title": "Ortak faktör kütüphanesi, rejim ve volatilite",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "V6-VAL",
         "V6-BDA",
