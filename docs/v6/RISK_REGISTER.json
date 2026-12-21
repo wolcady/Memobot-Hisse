@@ -36,7 +36,9 @@
       "title": "Tarihsel zincir/PIT evren eksik olabilir",
       "mitigation": "Kapsama ve ileri arşiv",
       "status": "OPEN",
-      "evidence": [],
+      "evidence": [
+        "docs/v6/BQT-002-BIST-FACTORS.md — BQT-002 preserves existing gate/status; synthetic PIT reference, actual data and source rights remain unverified."
+      ],
       "owner": "V6-ODA",
       "source_task_id": "V6-GOV-001",
       "target_task_id": "V6-ODA-005",
@@ -308,7 +310,8 @@
         "docs/v6/BDA-002-PIT-UNIVERSE.md",
         "Offline fail-closed coverage and survivorship controls implemented; real entire BIST historical member/action coverage and rights remain UNKNOWN, risk OPEN.",
         "19.12.2026: scoped technical acceptance only under original plan; complete real history, identity/action coverage/rights remain UNKNOWN; RISK-0008 OPEN with unchanged target/severity/likelihood/blocking. BDA-005 existing archive/backfill quality work consumes PIT contract, not a formal risk deferral or closure.",
-        "docs/v6/BQT-001-BIST-MARKET.md — synthetic snapshot only; BIST membership PIT, source rights and real source completeness remain UNKNOWN, no activation."
+        "docs/v6/BQT-001-BIST-MARKET.md — synthetic snapshot only; BIST membership PIT, source rights and real source completeness remain UNKNOWN, no activation.",
+        "docs/v6/BQT-002-BIST-FACTORS.md — BQT-002 preserves existing gate/status; synthetic PIT reference, actual data and source rights remain unverified."
       ],
       "owner": "V6-BDA",
       "source_task_id": "V6-GOV-001",
@@ -363,7 +366,9 @@
       "title": "Overfit/leakage/drift",
       "mitigation": "Locked OOS, WF, shadow, rollback",
       "status": "OPEN",
-      "evidence": [],
+      "evidence": [
+        "docs/v6/BQT-002-BIST-FACTORS.md — BQT-002 preserves existing gate/status; synthetic PIT reference, actual data and source rights remain unverified."
+      ],
       "owner": "V6-VAL",
       "source_task_id": "V6-GOV-001",
       "target_task_id": "V6-VAL-004",
@@ -396,7 +401,8 @@
         "2026-12-14 — kullanıcı açık teyidi: tüm önceki parçalar aynı, siparişler verildi ve geliyor; yalnız soğutucu Scythe Mugen 6 Dual Fan Black Edition olarak değişti; DONANIM.md güncellenebilir.",
         "V6-ADR-0013",
         "DONANIM.md",
-        "2026-12-18 — initial PC setup and device checks recorded in DONANIM.md and docs/v6/PC-SETUP-HANDOFF.md; actual load/resource acceptance UNKNOWN."
+        "2026-12-18 — initial PC setup and device checks recorded in DONANIM.md and docs/v6/PC-SETUP-HANDOFF.md; actual load/resource acceptance UNKNOWN.",
+        "docs/v6/BQT-002-BIST-FACTORS.md — BQT-002 preserves existing gate/status; synthetic PIT reference, actual data and source rights remain unverified."
       ],
       "owner": "V6-OPS",
       "source_task_id": "V6-GOV-004",

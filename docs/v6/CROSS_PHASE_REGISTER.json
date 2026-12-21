@@ -20,7 +20,8 @@
         "2026-12-14 — kullanıcı açık teyidi: tüm önceki parçalar aynı, siparişler verildi ve geliyor; yalnız soğutucu Scythe Mugen 6 Dual Fan Black Edition olarak değişti; DONANIM.md güncellenebilir.",
         "V6-ADR-0013",
         "DONANIM.md",
-        "2026-12-18 — user-confirmed assembled PC, first Windows boot, F18, XMP 6000, device issue list zero after Intel Serial I/O CAB install; preliminary sensors only. docs/v6/PC-SETUP-HANDOFF.md; DONANIM.md."
+        "2026-12-18 — user-confirmed assembled PC, first Windows boot, F18, XMP 6000, device issue list zero after Intel Serial I/O CAB install; preliminary sensors only. docs/v6/PC-SETUP-HANDOFF.md; DONANIM.md.",
+        "docs/v6/BQT-002-BIST-FACTORS.md — BQT-002 preserves existing gate/status; synthetic PIT reference, actual data and source rights remain unverified."
       ],
       "finding_type": "HARDWARE_REVISION",
       "target_phase_id": "V6-OPS",
@@ -349,7 +350,8 @@
         "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/research/experiments.ts#L11-L49",
         "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/research/runtime.ts",
         "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/backtest/observations.ts",
-        "docs/v6/BQT-001-BIST-MARKET.md — BQT-001 exposes caller-provided coverage but does not supply selected/rejected/unopened historical candidate outcomes; original BQT-006 acceptance/retest unchanged."
+        "docs/v6/BQT-001-BIST-MARKET.md — BQT-001 exposes caller-provided coverage but does not supply selected/rejected/unopened historical candidate outcomes; original BQT-006 acceptance/retest unchanged.",
+        "docs/v6/BQT-002-BIST-FACTORS.md — BQT-002 preserves existing gate/status; synthetic PIT reference, actual data and source rights remain unverified."
       ],
       "finding_type": "SELECTION_COVERAGE",
       "target_phase_id": "V6-BQT",
@@ -400,7 +402,8 @@
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/50733277442",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/50733277442/job/156551861636",
         "V6-ADR-0034",
-        "V6-CHG-0022"
+        "V6-CHG-0022",
+        "docs/v6/BQT-002-BIST-FACTORS.md — BQT-002 preserves existing gate/status; synthetic PIT reference, actual data and source rights remain unverified."
       ],
       "finding_type": "VALIDATION_SCOPE",
       "target_phase_id": "V6-LRN",
@@ -1346,7 +1349,8 @@
         "2026-12-10 user approved the BIST/US target data architecture and explicitly clarified Bürküt is a secondary validation/fallback source, not primary. User reports existing Bürküt API working and retention permitted; record as user-reported, not independently verified provider contract or benchmark. Main planned BIST routes are borsapy delayed price and Is Yatirim fundamentals; US Alpaca Basic IEX and SEC EDGAR. No repeat broad search, no mandatory Bürküt-only benchmark. BDA-001 still BLOCKED_LICENSE: exact permitted upstream feed scope and genuine matched comparison not evidenced. Architecture approval is not authorization to activate an unverified source.",
         "V6-ADR-0018",
         "V6-CHG-0006",
-        "19.12.2026 owner-approved acceptance-boundary revision: prior target BDA-001; high blocking release gate now targets REL-001; active source gate unchanged, verification pending."
+        "19.12.2026 owner-approved acceptance-boundary revision: prior target BDA-001; high blocking release gate now targets REL-001; active source gate unchanged, verification pending.",
+        "docs/v6/BQT-002-BIST-FACTORS.md — BQT-002 preserves existing gate/status; synthetic PIT reference, actual data and source rights remain unverified."
       ],
       "finding_type": "SOURCE_LICENSE_BOUNDARY",
       "target_phase_id": "V6-REL",

@@ -1,0 +1,16 @@
+{
+  "kind": "SYNTHETIC_NATIVE_BASELINE",
+  "node": "v24.24.0",
+  "platform": "linux",
+  "arch": "x64",
+  "rows": 500,
+  "bars": 21000,
+  "iterations": 10,
+  "p50Ms": 332.768047,
+  "p95Ms": 1033.044505,
+  "cpuMs": 4848.792,
+  "processPeakRssKiB": 125160,
+  "diskOutputBytes": 0,
+  "gpu": "NOT_USED",
+  "hash": "9df8886e1265d8dc65d04ceef0ebf80c6726ac91f52b5549c34f269b9b089f09"
+}

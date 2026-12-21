@@ -1403,6 +1403,38 @@
           "ci_run_id": 50787388163
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0036",
+      "phase_id": "V6-BQT",
+      "source_task_id": "V6-BQT-002",
+      "owner": "V6-BQT",
+      "category": "DESIGN",
+      "title": "BIST PIT native factor reference and isolated benchmark gates",
+      "status": "DONE",
+      "approval_ref": null,
+      "evidence": [
+        "docs/v6/BQT-002-BIST-FACTORS.md"
+      ],
+      "rationale": "Reuse BDA/FAC/BQT references and preserve V5 baseline. External candidate package execution and integration require approved exact scope and verified evidence.",
+      "alternatives": [
+        "New package integration without benchmark (rejected)",
+        "Existing native reference plus isolated comparisons (selected)"
+      ],
+      "consequences": "No package, live activation or orders; BQT-002 remains pending benchmark decisions; XPH-0008 retained.",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Architecture decision only; task CI and external comparisons pending.",
+          "evidence": [
+            "docs/v6/BQT-002-BIST-FACTORS.md"
+          ],
+          "approval_ref": null,
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     }
   ]
 }
