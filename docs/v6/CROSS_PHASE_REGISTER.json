@@ -26,7 +26,8 @@
         "docs/v6/BQT-004-STRATEGIES.md — CI 50873468173/job 157026120098 SUCCESS: Validate V6 governance registers, Run npm test, Run npm run build. Exact implementation 5a880c75f99db1b2ca53c88b805a4aebde559976. Technical only, gate/status unchanged.",
         "docs/v6/BQT-005-SIGNALS.md — native synthetic signal contract only; prior gate, status, target and acceptance unchanged.",
         "docs/v6/BQT-005-SIGNALS.md — CI 50875734277/job 157033999226 SUCCESS; required governance, npm test and build PASS; exact SHA 046fa81288802dd818448cd1713fb58c3c96c7e7. Synthetic technical only, original gate/status unchanged.",
-        "docs/v6/BQT-006-MONITOR.md — synthetic technical implementation; existing gate/status preserved until verified CI."
+        "docs/v6/BQT-006-MONITOR.md — synthetic technical implementation; existing gate/status preserved until verified CI.",
+        "docs/v6/BQT-006-MONITOR.md — CI 50878314928/job 157042979789 SUCCESS: governance, npm test and build; exact implementation 23f4d060b9b2a1ed4937ae35f8f2822b573e00fc. Original gate unchanged."
       ],
       "finding_type": "HARDWARE_REVISION",
       "target_phase_id": "V6-OPS",
@@ -342,7 +343,7 @@
     {
       "id": "V6-XPH-0007",
       "title": "BIST seçilen/kapanan tahmin örneklemi tüm aday evreninin karşı-olgusal sonucunu temsil etmiyor",
-      "status": "OPEN",
+      "status": "CLOSED",
       "source_task_id": "V6-AUD-005",
       "target_task_id": "V6-BQT-006",
       "relation": "AFFECTS",
@@ -363,7 +364,12 @@
         "docs/v6/BQT-004-STRATEGIES.md — CI 50873468173/job 157026120098 SUCCESS: Validate V6 governance registers, Run npm test, Run npm run build. Exact implementation 5a880c75f99db1b2ca53c88b805a4aebde559976. Technical only, gate/status unchanged.",
         "docs/v6/BQT-005-SIGNALS.md — native synthetic signal contract only; prior gate, status, target and acceptance unchanged.",
         "docs/v6/BQT-005-SIGNALS.md — CI 50875734277/job 157033999226 SUCCESS; required governance, npm test and build PASS; exact SHA 046fa81288802dd818448cd1713fb58c3c96c7e7. Synthetic technical only, original gate/status unchanged.",
-        "docs/v6/BQT-006-MONITOR.md — synthetic technical implementation; existing gate/status preserved until verified CI."
+        "docs/v6/BQT-006-MONITOR.md — synthetic technical implementation; existing gate/status preserved until verified CI.",
+        "docs/v6/BQT-006-MONITOR.md",
+        "docs/v6/BQT-006-BASELINE.json",
+        "server/backtest/v6-bqt006-monitor.test.ts",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50878314928",
+        "BQT-006 technical DONE: 96/96 PIT candidates retained incl 16 paper candidates/80 rejected; 64 closed, 8 known no-entry, 24 unknown, no actual orders. Six focused tests PASS: independent cash/cost/partial, no-entry/unknown, future/locked/feed isolation, overlapping decisions, hash-chain JSON restore and sealed-outcome veto. Separate shared-cash BIST_MODEL and eight BIST_RULE books, BIST-only learning namespace, no auto-training. CI 50878314928/job 157042979789 SUCCESS: governance, npm test and build; exact implementation 23f4d060b9b2a1ed4937ae35f8f2822b573e00fc. XPH-0007 BQT target technical CLOSED, original PRB-006 retest preserved as related XPH-0035 OPEN, XPH-0008 LRN-004 and XPH-0001 OPS/REL unchanged. R14/R03 conditional INTEGRATE_LATER, actual parity/pin/security/resource gap explicitly unknown; no fresh install or production dependency. Actual market/OOS/host acceptance not established. Main/V5, Paper Only, 0 TL, GPU NO target host UNKNOWN. BQT 6/6, 67/146 (45.89%), 11/24 phases (45.83%); UQT-001 PLANNED until closure CI."
       ],
       "finding_type": "SELECTION_COVERAGE",
       "target_phase_id": "V6-BQT",
@@ -386,6 +392,28 @@
           "ci_run_id": null,
           "acceptance_evidence": [],
           "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        },
+        {
+          "status": "CLOSED",
+          "reason": "BQT target only: complete synthetic selected/rejected/no-entry/unknown snapshots and outcomes, PIT/locked/feed parity, separate shadow books and no BIST orders. PRB-006 downstream retest in related XPH-0035; actual data, rights and scientific/host acceptance unclaimed.",
+          "evidence": [
+            "docs/v6/BQT-006-MONITOR.md",
+            "docs/v6/BQT-006-BASELINE.json",
+            "server/backtest/v6-bqt006-monitor.test.ts",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50878314928"
+          ],
+          "commit_sha": "23f4d060b9b2a1ed4937ae35f8f2822b573e00fc",
+          "ci_run_id": 50878314928,
+          "acceptance_evidence": [
+            "96/96 decision IDs + veto; 16 paper candidates, 80 rejected; 64 closed/8 no-entry/24 unknown; partial/missing liquidity and non-trading status explicit.",
+            "BIST separate model/rule cash books, learning namespace, no auto-training or real orders."
+          ],
+          "retest_evidence": [
+            "6/6 focused test; pending/censored/future perturbation/locked boundary/JSON restore/sealed outcome parity.",
+            "CI 50878314928/job 157042979789 SUCCESS: governance, npm test and build; exact implementation 23f4d060b9b2a1ed4937ae35f8f2822b573e00fc."
+          ],
           "approval_ref": null,
           "deferred_to_task_id": null
         }
@@ -422,7 +450,8 @@
         "docs/v6/BQT-004-STRATEGIES.md — CI 50873468173/job 157026120098 SUCCESS: Validate V6 governance registers, Run npm test, Run npm run build. Exact implementation 5a880c75f99db1b2ca53c88b805a4aebde559976. Technical only, gate/status unchanged.",
         "docs/v6/BQT-005-SIGNALS.md — native synthetic signal contract only; prior gate, status, target and acceptance unchanged.",
         "docs/v6/BQT-005-SIGNALS.md — CI 50875734277/job 157033999226 SUCCESS; required governance, npm test and build PASS; exact SHA 046fa81288802dd818448cd1713fb58c3c96c7e7. Synthetic technical only, original gate/status unchanged.",
-        "docs/v6/BQT-006-MONITOR.md — synthetic technical implementation; existing gate/status preserved until verified CI."
+        "docs/v6/BQT-006-MONITOR.md — synthetic technical implementation; existing gate/status preserved until verified CI.",
+        "docs/v6/BQT-006-MONITOR.md — CI 50878314928/job 157042979789 SUCCESS: governance, npm test and build; exact implementation 23f4d060b9b2a1ed4937ae35f8f2822b573e00fc. Original gate unchanged."
       ],
       "finding_type": "VALIDATION_SCOPE",
       "target_phase_id": "V6-LRN",
@@ -1920,6 +1949,50 @@
           ],
           "commit_sha": null,
           "ci_run_id": null,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        }
+      ]
+    },
+    {
+      "id": "V6-XPH-0035",
+      "title": "PRB counterfactual retest — BQT shadow selected/rejected/no-entry/censored parity",
+      "status": "OPEN",
+      "source_task_id": "V6-BQT-006",
+      "target_task_id": "V6-PRB-006",
+      "relation": "REQUIRES_RETEST",
+      "severity": "MEDIUM",
+      "blocking": false,
+      "owner": "V6-PRB",
+      "acceptance": "PRB-006 consumes immutable BIST decision and observation evidence without dropping selected/rejected/no-entry/censored/unknown; parity with BQT-006 as-of, coverage denominator, costs, ID and veto; independent BIST learning, no orders or automatic training.",
+      "evidence": [
+        "docs/v6/BQT-006-MONITOR.md",
+        "docs/v6/BQT-006-BASELINE.json",
+        "server/backtest/v6-bqt006-monitor.test.ts",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50878314928",
+        "V6-XPH-0007"
+      ],
+      "finding_type": "SELECTION_COVERAGE",
+      "target_phase_id": "V6-PRB",
+      "verification": "PENDING_VERIFICATION",
+      "temporary_mitigation": "BQT-006 isolated technical contract verified; PRB-006 integration/retest not performed. Preserve UNKNOWN coverage, XPH-0008 real-data scientific gate.",
+      "retest_plan": "At PRB-006 run selected/rejected/no-entry/censored and as-of parity with BQT-006 frozen fixture; do not consume locked OOS; verify CI and target acceptance.",
+      "due_phase_id": "V6-PRB",
+      "related_id": "V6-XPH-0007",
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Original XPH-0007 retest_plan names BQT-006 and PRB-006; separate target record per GOV-003 preserves remaining mandatory downstream retest, not deferral or waiver.",
+          "evidence": [
+            "docs/v6/BQT-006-MONITOR.md",
+            "docs/v6/BQT-006-BASELINE.json",
+            "server/backtest/v6-bqt006-monitor.test.ts",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50878314928"
+          ],
+          "commit_sha": "23f4d060b9b2a1ed4937ae35f8f2822b573e00fc",
+          "ci_run_id": 50878314928,
           "acceptance_evidence": [],
           "retest_evidence": [],
           "approval_ref": null,

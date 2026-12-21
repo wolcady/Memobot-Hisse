@@ -197,7 +197,7 @@
       "id": "V6-BQT",
       "number": 10,
       "title": "BIST bağımsız Quant motoru",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "V6-FAC",
         "V6-VAL",

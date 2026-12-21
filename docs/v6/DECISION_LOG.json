@@ -1770,6 +1770,45 @@
           "ci_run_id": 50875734277
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0046",
+      "phase_id": "V6-BQT",
+      "source_task_id": "V6-BQT-006",
+      "owner": "V6-BQT",
+      "category": "DESIGN",
+      "title": "BQT shadow monitoring closure and downstream counterfactual retest separation",
+      "status": "DONE",
+      "approval_ref": null,
+      "evidence": [
+        "docs/v6/BQT-006-MONITOR.md",
+        "docs/v6/BQT-006-BASELINE.json",
+        "server/backtest/v6-bqt006-monitor.test.ts",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50878314928"
+      ],
+      "rationale": "BQT-006 technical DONE: 96/96 PIT candidates retained incl 16 paper candidates/80 rejected; 64 closed, 8 known no-entry, 24 unknown, no actual orders. Six focused tests PASS: independent cash/cost/partial, no-entry/unknown, future/locked/feed isolation, overlapping decisions, hash-chain JSON restore and sealed-outcome veto. Separate shared-cash BIST_MODEL and eight BIST_RULE books, BIST-only learning namespace, no auto-training. CI 50878314928/job 157042979789 SUCCESS: governance, npm test and build; exact implementation 23f4d060b9b2a1ed4937ae35f8f2822b573e00fc. XPH-0007 BQT target technical CLOSED, original PRB-006 retest preserved as related XPH-0035 OPEN, XPH-0008 LRN-004 and XPH-0001 OPS/REL unchanged. R14/R03 conditional INTEGRATE_LATER, actual parity/pin/security/resource gap explicitly unknown; no fresh install or production dependency. Actual market/OOS/host acceptance not established. Main/V5, Paper Only, 0 TL, GPU NO target host UNKNOWN. BQT 6/6, 67/146 (45.89%), 11/24 phases (45.83%); UQT-001 PLANNED until closure CI.",
+      "alternatives": [
+        "Separate append-only BIST counterfactual model/rule books (selected)",
+        "Treat selected closed samples as full population (rejected)",
+        "Share cross-engine learning or real orders (out of scope)"
+      ],
+      "consequences": "BQT technical scope closed, future PRB-006 retest mandatory via XPH-0035, no scientific/host/activation waiver; R03/R14 conditional oracle research only.",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Verified scoped technical acceptance and remaining downstream retest recorded.",
+          "evidence": [
+            "docs/v6/BQT-006-MONITOR.md",
+            "docs/v6/BQT-006-BASELINE.json",
+            "server/backtest/v6-bqt006-monitor.test.ts",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50878314928"
+          ],
+          "approval_ref": null,
+          "commit_sha": "23f4d060b9b2a1ed4937ae35f8f2822b573e00fc",
+          "ci_run_id": 50878314928
+        }
+      ]
     }
   ]
 }
