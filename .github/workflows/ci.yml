@@ -583,3 +583,23 @@ jobs:
           assert actual==expected,(len(actual),len(expected))
           print("WHEEL_HASH_PASS",len(actual),"download_bytes",total)
           PY
+      - name: Build reviewed Gym source offline in disposable environment
+        env:
+          PIP_NO_INDEX: "1"
+          PIP_DISABLE_PIP_VERSION_CHECK: "1"
+        run: |
+          python -m venv "$RUNNER_TEMP/qlib-build"
+          B="$RUNNER_TEMP/qlib-build/bin/python"
+          grep -Ei '^(setuptools|wheel|packaging)==' "$RUNNER_TEMP/qlib.lock" > "$RUNNER_TEMP/qlib-build.lock"
+          "$B" -m pip install --no-index --find-links "$RUNNER_TEMP/qlib-wheels" --require-hashes --no-deps -r "$RUNNER_TEMP/qlib-build.lock"
+          python - <<'PY'
+          import hashlib, json, os, pathlib, urllib.request
+          with urllib.request.urlopen("https://pypi.org/pypi/gym/0.26.2/json",timeout=30) as response:
+              artifact=json.load(response)["urls"][0]
+          with urllib.request.urlopen(artifact["url"],timeout=30) as response:
+              data=response.read(10*1024*1024)
+          assert hashlib.sha256(data).hexdigest()=="e0d882f4b54f0c65f203104c24ab8a38b039f1289986803c7d02cdbe214fbcc4"
+          (pathlib.Path(os.environ["RUNNER_TEMP"])/"gym-0.26.2.tar.gz").write_bytes(data)
+          PY
+          "$B" -m pip wheel --no-index --no-deps --no-build-isolation --wheel-dir "$RUNNER_TEMP/qlib-built" "$RUNNER_TEMP/gym-0.26.2.tar.gz"
+          sha256sum "$RUNNER_TEMP"/qlib-built/*.whl
