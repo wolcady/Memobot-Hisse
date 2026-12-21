@@ -117,7 +117,7 @@ def extended():
         try:
             schema.validate(f)
             return True
-        except pa.errors.SchemaError:
+        except (pa.errors.SchemaError, pa.errors.SchemaErrors):
             return False
     fixtures=[frame,frame.assign(symbol=["A","A","C"]),frame.assign(liquidity=[0.,2.,3.]),frame.assign(liquidity=[np.nan,2.,3.]),frame.assign(symbol=["A",None,"C"]),frame.assign(extra=1)]
     expected=[True,False,False,False,False,False]
