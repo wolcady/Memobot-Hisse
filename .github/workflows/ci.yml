@@ -205,9 +205,9 @@ jobs:
           packages = []
           for wheel in sorted(root.glob("*.whl")):
               with zipfile.ZipFile(wheel) as z:
-                  metadata = [n for n in z.namelist() if n.endswith(".dist-info/METADATA")]
+                  metadata = [n for n in z.namelist() if n.count("/") == 1 and n.endswith(".dist-info/METADATA")]
                   if len(metadata) != 1:
-                      raise RuntimeError("Unexpected wheel metadata")
+                      raise RuntimeError(f"Unexpected wheel metadata: {wheel.name}: {metadata!r}")
                   m = email.message_from_bytes(z.read(metadata[0]))
                   packages.append({"package":{"name":str(m["Name"]),"ecosystem":"PyPI"},"version":str(m["Version"])})
                   print(json.dumps({"name":str(m["Name"]),"version":str(m["Version"]),"license":str(m["License-Expression"] or m["License"] or "")[:300],"classifiers":[str(v) for v in m.get_all("Classifier",[])],"license_files":[n for n in z.namelist() if ".dist-info/licenses/" in n]},default=str))
