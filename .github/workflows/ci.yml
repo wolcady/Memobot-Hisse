@@ -228,6 +228,14 @@ jobs:
           print(json.dumps({"kind":"ALPHALENS_OSV","count":len(packages),"findings":findings}))
           if findings:
               raise RuntimeError("Advisories require review before installation")
+          $venv = Join-Path $env:RUNNER_TEMP 'bqt002-alphalens-fac002-venv'
+          python -m venv $venv
+          $py = Join-Path $venv 'Scripts/python.exe'
+          $wheelArgs = (Get-ChildItem (Join-Path $env:RUNNER_TEMP 'alphalens-wheels') -Filter '*.whl' | ForEach-Object { $_.FullName })
+          & $py -m pip --isolated install --no-index --no-deps $wheelArgs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $py scripts/v6-bqt002-alphalens-fac002.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           '@ | Set-Content -Encoding utf8 (Join-Path $env:RUNNER_TEMP 'alphalens-audit.py')
           $env:PYTHONUTF8 = '1'
           python -u (Join-Path $env:RUNNER_TEMP 'alphalens-audit.py')
