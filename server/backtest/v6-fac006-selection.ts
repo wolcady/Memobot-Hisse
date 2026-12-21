@@ -81,6 +81,7 @@ export function evaluateRegimePolicies(snapshot:Snapshot,plan:Plan,spec:Selectio
   need(finite(o.forwardReturnPct)&&finite(o.costPct)&&o.costPct>=0,'return or cost')
   const sample=snapshot.rows.find(x=>x.id===o.sampleId)!
   need(sample.labelEnd>sample.at&&sample.labelKnownAt>=sample.labelEnd,'invalid outcome label chronology')
+  obsById.set(o.sampleId,o)
  }
  const validationRowsByFold=plan.folds.map(f=>{
   const rows=f.validation.map(i=>{const sample=snapshot.rows[i]!;const o=obsById.get(sample.id);need(o,'incomplete validation fold');return {sample,o}})
