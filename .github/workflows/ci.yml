@@ -274,3 +274,27 @@ jobs:
       - name: Bounded synthetic process recovery and capacity
         timeout-minutes: 2
         run: python scripts/v6-cld007-linux-diagnostic.py
+
+  bqt002-qlib-preflight:
+    name: BQT-002 Qlib Linux dependency preflight
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/v6-foundation' && contains(github.event.head_commit.message, '[bqt002-qlib-preflight]') }}
+    needs: windows-validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Resolve binary-only dependency closure without installation
+        run: |
+          python -m pip --isolated install --dry-run --ignore-installed --only-binary=:all: --index-url https://pypi.org/simple --report "$RUNNER_TEMP/qlib.json" pyqlib==0.9.7
+          python - <<'PY'
+          import json, os, pathlib
+          report=json.loads((pathlib.Path(os.environ["RUNNER_TEMP"])/"qlib.json").read_text())
+          for item in report["install"]:
+              m=item["metadata"]
+              print(json.dumps({"name":m["name"],"version":m["version"],"hash":item["download_info"]["archive_info"]["hashes"]["sha256"],"license":m.get("license_expression") or m.get("license"),"classifiers":[c for c in m.get("classifier",[]) if c.startswith("License")]}))
+          PY
