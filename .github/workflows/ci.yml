@@ -211,6 +211,12 @@ jobs:
                   m = email.message_from_bytes(z.read(metadata[0]))
                   packages.append({"package":{"name":str(m["Name"]),"ecosystem":"PyPI"},"version":str(m["Version"])})
                   print(json.dumps({"name":str(m["Name"]),"version":str(m["Version"]),"license":str(m["License-Expression"] or m["License"] or "")[:300],"classifiers":[str(v) for v in m.get_all("Classifier",[])],"license_files":[n for n in z.namelist() if ".dist-info/licenses/" in n]},default=str))
+          for wheel in sorted(root.glob("*.whl")):
+              with zipfile.ZipFile(wheel) as z:
+                  names=[n for n in z.namelist() if n.count("/") == 1 and n.endswith(".dist-info/METADATA")]
+                  m=email.message_from_bytes(z.read(names[0]))
+                  license_names=[n for n in z.namelist() if not n.endswith("/") and any(t in n.rsplit("/",1)[-1].lower() for t in ("license","licence","copying","notice"))]
+                  print(json.dumps({"kind":"LICENSE_REVIEW","name":str(m["Name"]),"expression":str(m["License-Expression"] or ""),"classifiers":[str(v) for v in m.get_all("Classifier",[]) if str(v).startswith("License")],"files":[{"path":n,"sha256":__import__("hashlib").sha256(z.read(n)).hexdigest(),"excerpt":z.read(n).decode("utf-8",errors="replace")[:700]} for n in license_names if ".dist-info/" in n][:20]}))
           if len(packages) != 58:
               raise RuntimeError("Incomplete wheel inventory")
           req = urllib.request.Request("https://api.osv.dev/v1/querybatch",data=json.dumps({"queries":packages}).encode(),headers={"Content-Type":"application/json"})
