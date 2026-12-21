@@ -1,6 +1,6 @@
 # UQT-002 — US factor research engine
 
-Status: implementation in progress. Branch: v6-foundation. Paper Only; no orders or model activation.
+Status: technical acceptance recorded (synthetic-only). Branch: v6-foundation. Paper Only; no orders or model activation.
 
 ## Scope and boundary
 
@@ -24,4 +24,4 @@ No new dependency, pin, license clearance, or integration approval is requested 
 
 Initial implementation commit e04d8b33f089327057418e8eb77c8f5b2858bf1a passed CI 50890080751. PIT and filing-parity corrections c49b1dcbae5a35c2313dbcccacabb99fa6350fee and 6a669acb3b0d53dbbfe6d5228d89859953ffb162 passed CI 50893371694 and 50894291075. Final focused tests at 51a531b9a69d73ec3624c63aecbad03ff35a5bb9 passed CI 50895722935, including governance, npm test, and build.
 
-Synthetic fixtures verify V5 baseline preservation, disabled activation/orders, cohort rejection, exact SEC original/amendment visibility, filing-vintage mismatch rejection, and earnings drift using pre-announcement consensus with aligned returns. They do not establish real-data eligibility, predictive value, scientific/locked out-of-sample acceptance, Windows target-host resource use, or source rights. Those remain UNKNOWN. XPH-0008 and XPH-0009 remain open. UQT-002 remains IN_PROGRESS pending exact SEC ratio/amendment fixtures, full factor semantics review, and integrated governance/Notion acceptance records.
+Latest implementation/test commit 61d2ddaf3ee7c6a4cf0116f47bb1e723a1c3a3a8 passed CI 50900948062, including governance validation, npm test, and build. Synthetic fixtures verify V5 score preservation and per-factor Spearman rank comparison, disabled activation/orders, exact numeric/ISO cutoff identity, single benchmark/feed/price-basis cohort, exact SEC original/amendment visibility, filing-vintage mismatch rejection, and earnings drift using pre-announcement consensus with aligned returns. This is a technical task acceptance only. It does not establish real-data eligibility, predictive value, scientific/locked out-of-sample acceptance, Windows target-host resource use, or source rights. Those remain UNKNOWN. XPH-0008 and XPH-0009 remain open; the UQT phase remains IN_PROGRESS.
