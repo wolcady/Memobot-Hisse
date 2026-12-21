@@ -36,9 +36,12 @@ function run(archives:ReturnType<typeof issuer>[],date:string){
 }
 test('US factor research preserves V5 baseline and blocks activation',()=>{
  const archive=new SecPitArchive([],[],[],'SYNTHETIC')
- const members=['AAA','BBB'].map((symbol,i)=>({instrumentId:'id-'+symbol,symbol,sector:'Technology',series:series(symbol,i+1),benchmark:series('SPY',1),legacyV5Score:70+i,facts:{}}))
+ const members=['AAA','BBB','CCC'].map((symbol,i)=>({instrumentId:'id-'+symbol,symbol,sector:'Technology',series:series(symbol,i+1),benchmark:series('SPY',1),legacyV5Score:70+i,facts:{}}))
  const result=scoreUsFactors({archive,members,asOf:Date.parse(t('2026-03-01')),asOfIso:t('2026-03-01'),feed:'fixture',sourceHash:'a'.repeat(64)})
- assert.deepEqual(result.legacyV5Baseline,{AAA:70,BBB:71})
+ assert.deepEqual(result.legacyV5Baseline,{AAA:70,BBB:71,CCC:72})
+ assert.equal(result.v5BaselineRankAgreement.momentum20.status,'OK')
+ assert.equal(result.v5BaselineRankAgreement.momentum20.n,3)
+ assert.ok(Math.abs(result.v5BaselineRankAgreement.momentum20.spearman!-1)<1e-12)
  assert.equal(result.activation,'DISABLED')
  assert.equal(result.orders,'DISABLED')
  assert.ok(result.analyses.momentum20)
