@@ -6,7 +6,7 @@
   "branch": "v6-foundation",
   "base_sha": "9fe31b4af2c9c0c902b7edc035cf1832442ca05b",
   "main_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
-  "head_sha": "77147ad8359135094dfa6aa9d8383882bed8a624",
+  "head_sha": "ca598a433b79bae363b90a5d32e6c04eec01fbe4",
   "ci_run_id": 50745123342,
   "status": "DONE",
   "deployed_sha": null,
