@@ -11,7 +11,7 @@
   "status": "DONE",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "Latest accepted task remains UQT-001 at cc04920e8f1b0c24d00d3bdc9114273ca37ed1fc; CI 50887137457 SUCCESS. UQT-002 is IN_PROGRESS in TASK_REGISTER. Its engine, tests, and scope doc passed CI 50890080751, 50890500143, and 50891585421; task-register update  CI 50891949401 SUCCESS. A checkpoint attempt pointing to an unaccepted IN_PROGRESS task correctly failed governance CI 50892372149; checkpoint restored to the last accepted task. UQT-002 needs exact SEC PIT ratio/amendment fixtures and final acceptance record. XPH-0008/XPH-0009 remain open; synthetic-only evidence, actual data/rights/OOS/host use UNKNOWN.",
+  "note": "Last accepted task remains UQT-001 at cc04920e8f1b0c24d00d3bdc9114273ca37ed1fc; acceptance CI 50887137457 SUCCESS. UQT-002 remains IN_PROGRESS in TASK_REGISTER: US factor engine, SEC original/amendment cutoff, mismatch rejection, aligned earnings-drift surprise, V5 preservation and disabled activation/order tests. Latest test commit 51a531b9a69d73ec3624c63aecbad03ff35a5bb9 CI 50895722935 SUCCESS; scope doc 810e9b1793e2e1436ade3028d2e7ceee83d00288 CI 50896152878 SUCCESS; task evidence register 20e984f34b5af798d4a76b39caa17e7039e08141 CI 50896610657 SUCCESS. An earlier attempt to point checkpoint at an unaccepted in-progress task failed governance CI 50892372149 and was restored; corrected checkpoint CI 50892725354 SUCCESS. Final semantic review and task acceptance remain open. Synthetic only; real data/rights/predictive merit/locked OOS/host resources UNKNOWN. XPH-0008/XPH-0009 open; UQT phase IN_PROGRESS.",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",
