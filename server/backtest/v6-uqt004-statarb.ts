@@ -27,7 +27,7 @@ export function engleGrangerResidualAdf(residuals:readonly number[]){
  req(m>2&&xx>1e-12,'ADF degeneracy')
  const se=Math.sqrt((sse/(m-2))/xx)
  req(se>0&&finite(se),'ADF standard error')
- return {gamma:fit.beta,tStatistic:fit.beta/se,lagOrder:0,deterministic:'constant',pValue:null,criticalValue:null}
+ return {gamma:fit.beta,tStatistic:fit.beta/se,halfLifeBars:fit.beta<0?-Math.LN2/fit.beta:null,lagOrder:0,deterministic:'constant',pValue:null,criticalValue:null}
 }
 /** Two-variable, no-lag Johansen trace statistic. Critical values/p-values are intentionally absent. */
 export function johansenTrace(logLeft:readonly number[],logRight:readonly number[]){
@@ -89,7 +89,8 @@ export function runStatArb(input:PairInput,c:StatArbConfig){
   const y=train.map(b=>Math.log(b.leftClose)),x=train.map(b=>Math.log(b.rightClose)),ols=fitOls(y,x)
   const kalman=kalmanHedgeRatio(y,x,c.kalmanQ,c.kalmanR),eg=engleGrangerResidualAdf(ols.residuals)
   const jt=johansenTrace(y,x),pca=pcaResidual(y,x)
-  folds.push({trainStart:train[0]!.date,trainEnd:train.at(-1)!.date,validationStart:validation[0]!.date,validationEnd:validation.at(-1)!.date,ols:{intercept:ols.intercept,beta:ols.beta,r2:ols.r2},kalman:{lastIntercept:kalman.intercept.at(-1)!,lastBeta:kalman.beta.at(-1)!},engleGranger:eg,johansen:jt,pca:{pc1:pca.pc1,pc1VarianceShare:pca.pc1VarianceShare},validationResiduals:validation.map(b=>Math.log(b.leftClose)-ols.intercept-ols.beta*Math.log(b.rightClose))})
+  const validationResiduals=validation.map(b=>Math.log(b.leftClose)-ols.intercept-ols.beta*Math.log(b.rightClose)),residualMean=mean(ols.residuals),residualStd=Math.sqrt(mean(ols.residuals.map(v=>(v-residualMean)**2)))
+  folds.push({trainStart:train[0]!.date,trainEnd:train.at(-1)!.date,validationStart:validation[0]!.date,validationEnd:validation.at(-1)!.date,ols:{intercept:ols.intercept,beta:ols.beta,r2:ols.r2,residualStd},kalman:{lastIntercept:kalman.intercept.at(-1)!,lastBeta:kalman.beta.at(-1)!},engleGranger:eg,johansen:jt,pca:{pc1:pca.pc1,pc1VarianceShare:pca.pc1VarianceShare},validationResiduals,validationSpreadZ:residualStd>1e-12?validationResiduals.map(v=>(v-residualMean)/residualStd):null})
  }
  req(folds.length>0,'no chronological fold')
  return {hash:hash({input,c}),folds,lockedOos:'NOT_READ_NOT_CONSUMED' as const,borrow:'NOT_EVALUATED_RESEARCH_ONLY' as const,ordersEnabled:false,activated:false}
