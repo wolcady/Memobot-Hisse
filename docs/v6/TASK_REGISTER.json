@@ -1490,14 +1490,18 @@
       "id": "V6-FAC-005",
       "phase_id": "V6-FAC",
       "title": "V5 strateji feature",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "plan_page": 28,
       "evidence": [
-        "FAC-005 implementation in progress: existing strategy signal adapter and separate BIST/US/OPT conditional matrix; current strategy IDs preserved. No runtime activation or dependency."
+        "docs/v6/FAC-005-STRATEGY-FEATURES.md",
+        "server/backtest/v6-fac005-strategy-features.ts",
+        "server/backtest/v6-fac005-strategy-features.test.ts",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50747090376",
+        "job 156595270047: governance, npm test (620 total, 614 pass, 6 skipped, 0 fail), build SUCCESS. First fixture run 50746602010 failed because one test outcome lacked return input; corrected fixture run 50746856145 exposed exact floating-point equality; tolerance correction verified in successful CI 50747090376. No assertion/acceptance weakening."
       ],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "acceptance": "Dependency-free versioned bridge preserves BIST/US/OPT protected strategy IDs and versions, carries signal identity and PIT status, suppresses future/upstream-unknown values, and groups matured directional gross/net performance by engine/market/feed/strategy/version/horizon/regime. Deterministic test and standard governance/test/build CI. No empirical efficacy, selection, training, activation, order or strategy implementation change.",
+      "commit_sha": "e03ee80c0f5b7750278b383f9beae8d15e2df2bc",
+      "ci_run_id": 50747090376,
       "resource_status": "UNKNOWN"
     },
     {
