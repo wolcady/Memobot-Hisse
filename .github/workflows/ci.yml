@@ -297,6 +297,27 @@ jobs:
                   data=json.load(response)
               print(json.dumps({"name":name,"version":version,"requires_dist":data["info"]["requires_dist"],"license":data["info"]["license"],"artifacts":[{"filename":a["filename"],"sha256":a["digests"]["sha256"],"type":a["packagetype"]} for a in data["urls"]]}))
           PY
+          python - <<'PY'
+          import hashlib, io, json, tarfile, urllib.request
+          with urllib.request.urlopen("https://pypi.org/pypi/gym/0.26.2/json", timeout=30) as response:
+              artifact=json.load(response)["urls"][0]
+          with urllib.request.urlopen(artifact["url"], timeout=30) as response:
+              data=response.read(10*1024*1024)
+          assert hashlib.sha256(data).hexdigest()=="e0d882f4b54f0c65f203104c24ab8a38b039f1289986803c7d02cdbe214fbcc4"
+          with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as archive:
+              for name in ("setup.py","pyproject.toml","setup.cfg","LICENSE"):
+                  member=next((m for m in archive.getmembers() if m.name=="gym-0.26.2/"+name and m.isfile()),None)
+                  if member:
+                      assert member.size<100000
+                      print(name,archive.extractfile(member).read().decode("utf-8"))
+          payload={"queries":[{"package":{"name":n,"ecosystem":"PyPI"},"version":v} for n,v in [("gym","0.26.2"),("pyqlib","0.9.7")]]}
+          request=urllib.request.Request("https://api.osv.dev/v1/querybatch",data=json.dumps(payload).encode(),headers={"Content-Type":"application/json"})
+          with urllib.request.urlopen(request,timeout=30) as response:
+              results=json.load(response)["results"]
+          assert len(results)==2
+          print("OSV_DIRECT",json.dumps(results))
+          assert not any(r.get("vulns") for r in results)
+          PY
           python -m pip --isolated install --dry-run --ignore-installed --only-binary=:all: --no-deps --index-url https://pypi.org/simple --report "$RUNNER_TEMP/qlib.json" pyqlib==0.9.7
           python - <<'PY'
           import json, os, pathlib
