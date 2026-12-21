@@ -11,8 +11,9 @@ def emit(kind, **data):
 def preflight(root):
     # Download only, no source code builds or package execution. Resolve a complete binary closure.
     wheels=root/"wheels"; wheels.mkdir()
-    call(sys.executable,"-m","pip","--isolated","download","--index-url","https://pypi.org/simple","--no-cache-dir","--only-binary=:all:","--dest",str(wheels),"scikit-learn==1.10.0")
-    allowed={"scikit-learn","numpy","scipy","joblib","narwhals","threadpoolctl"}
+    pins={"scikit-learn":"1.10.0","numpy":"2.5.5","scipy":"1.18.1","joblib":"1.6.0","narwhals":"2.31.0","threadpoolctl":"3.8.0","cloudpickle":"3.1.3"}
+    allowed=set(pins)
+    call(sys.executable,"-m","pip","--isolated","download","--index-url","https://pypi.org/simple","--no-cache-dir","--only-binary=:all:","--dest",str(wheels),*[n+"=="+v for n,v in pins.items()])
     packages=[]; lines=[]; inventory=[]
     for w in sorted(wheels.glob("*.whl")):
         with zipfile.ZipFile(w) as z:
@@ -20,7 +21,7 @@ def preflight(root):
             if len(meta)!=1: raise RuntimeError("wheel metadata")
             m=email.message_from_bytes(z.read(meta[0]))
             name=m["Name"].lower().replace("_","-"); version=m["Version"]
-            if name not in allowed or any(p["package"]["name"]==name for p in packages): raise RuntimeError("unexpected dependency "+name)
+            if name not in allowed or version!=pins[name] or any(p["package"]["name"]==name for p in packages): raise RuntimeError("unexpected dependency "+name)
             metadata=get("https://pypi.org/pypi/"+name+"/"+version+"/json")
             matches=[a for a in metadata["urls"] if a["filename"]==w.name and not a.get("yanked") and a["packagetype"]=="bdist_wheel"]
             digest=hashlib.sha256(w.read_bytes()).hexdigest()
@@ -50,11 +51,13 @@ def bench(fixture):
     import sklearn
     from sklearn.linear_model import Ridge, ElasticNet
     from threadpoolctl import threadpool_limits
-    from ctypes import Structure, c_ulong, c_size_t, byref, sizeof, windll
+    from ctypes import Structure, c_ulong, c_size_t, c_void_p, POINTER, byref, sizeof, windll
     class Counters(Structure):
         _fields_=[("cb",c_ulong),("faults",c_ulong)]+[(n,c_size_t) for n in ("peak","working","quota_peak_paged","quota_paged","quota_peak_nonpaged","quota_nonpaged","pagefile","peak_pagefile")]
     def rss():
         c=Counters(); c.cb=sizeof(c)
+        windll.kernel32.GetCurrentProcess.restype=c_void_p
+        windll.psapi.GetProcessMemoryInfo.argtypes=[c_void_p,POINTER(Counters),c_ulong]
         if not windll.psapi.GetProcessMemoryInfo(windll.kernel32.GetCurrentProcess(),byref(c),sizeof(c)): raise RuntimeError("RSS")
         return c.peak
     f=json.loads(pathlib.Path(fixture).read_text(encoding="utf-8-sig"))
