@@ -3,7 +3,7 @@ import {createHash} from 'node:crypto'
 export type USObservation={
   date:string; symbol:string; feed:'US_DAILY'; currency:'USD'; interval:'1d'; benchmark:'SPY';
   priceBasis:string; universeHash:string; features:readonly number[]; v5Score:number|null;
-  label:number|null; labelStart:string; labelEnd:string; knownAt:string; sourceHash:string;
+  label:number|null; labelHorizonSessions:1|5|20; labelStart:string; labelEnd:string; knownAt:string; sourceHash:string;
 }
 export type USConfig={asOf:string;featureCount:number;horizonSessions:1|5|20;trainWindow:number;validationWindow:number;topK:number;costBps:number;ridgeLambda:number;elasticL1:number;elasticL2:number}
 export type USModel='ridge'|'elasticNet'|'equalEnsemble'|'v5Baseline'
@@ -24,12 +24,12 @@ function prep(data:readonly USObservation[],c:USConfig){
   req(r.date<=c.asOf&&r.labelEnd>r.date&&r.knownAt>=r.labelEnd&&r.knownAt<=c.asOf,'PIT cutoff or label maturity')
   req(r.feed==='US_DAILY'&&r.currency==='USD'&&r.interval==='1d'&&r.benchmark==='SPY'&&r.priceBasis===first.priceBasis&&r.universeHash===first.universeHash,'mixed US cohort')
   req(/^[a-f0-9]{64}$/.test(r.sourceHash)&&r.features.length===c.featureCount&&r.features.every(finite),'feature/source identity')
+  req(r.labelHorizonSessions===c.horizonSessions,'label horizon mismatch')
   req(r.label===null||finite(r.label)&&r.label>=-1,'label')
   req(r.v5Score===null||finite(r.v5Score),'V5 score')
   const key=r.date+'|'+r.symbol
   req(!ids.has(key),'duplicate US symbol/date');ids.add(key)
  }
- req(new Set(data.map(x=>x.date)).size===data.length/(data.length/[...new Set(data.map(x=>x.date))].length),'date cohort')
  return [...data].sort((a,b)=>a.date.localeCompare(b.date)||a.symbol.localeCompare(b.symbol))
 }
 function fit(x:readonly (readonly number[])[],y:readonly number[],l1:number,l2:number){
