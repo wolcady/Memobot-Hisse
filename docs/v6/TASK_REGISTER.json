@@ -1545,18 +1545,19 @@
       "id": "V6-BQT-002",
       "phase_id": "V6-BQT",
       "title": "Temel ve teknik faktör",
-      "status": "CI_PENDING",
+      "status": "CI_PASSED",
       "plan_page": 29,
       "evidence": [
         "docs/v6/BQT-002-BIST-FACTORS.md",
         "server/backtest/v6-bqt002-bist-factors.ts",
         "server/backtest/v6-bqt002-bist-factors.test.ts",
         "scripts/v6-bqt002-baseline.mts",
-        "Focused synthetic tests 7/7 PASS; native technical implementation only. External candidate benchmark and approvals outstanding."
+        "scripts/v6-bqt002-isolated-benchmark.py",
+        "Focused tests 7/7 PASS; CI 50796744754 PASS (governance, npm test, build, isolated comparator). Polars exact synthetic parity but slower/higher tracked allocation than native Python; Pandera one negative-liquidity injection detected; Alphalens/TA-Lib import-only; Qlib wheel downloaded, dependency closure not imported. Candidate acceptance and scientific/host gates remain open."
       ],
       "acceptance": "BIST PIT universe/financial vintages, legacy baseline, value/quality/momentum/liquidity/revision/regime features; market-adjusted momentum and sector neutralization; explicit missing coverage and lineage. Candidate benchmarks and scoped decisions required before DONE; scientific and host gates remain.",
-      "commit_sha": null,
-      "ci_run_id": null,
+      "commit_sha": "720f67481c2530beffb57486eb1e3db02402117f",
+      "ci_run_id": 50796744754,
       "resource_status": "UNKNOWN"
     },
     {
