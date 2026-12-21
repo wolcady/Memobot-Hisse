@@ -130,27 +130,21 @@ jobs:
         run: |
           python scripts/v6-sbom-license.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: BQT-002 isolated candidate benchmark
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/v6-foundation' && contains(github.event.head_commit.message, '[bqt002-isolated-benchmark]') }}
+      - name: BQT-002 Alphalens dependency discovery (no installation)
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/v6-foundation' && contains(github.event.head_commit.message, '[bqt002-alphalens-preflight]') }}
         shell: pwsh
-        timeout-minutes: 22
+        timeout-minutes: 5
         run: |
-          $venv = Join-Path $env:RUNNER_TEMP 'bqt002-venv'
-          python -m venv $venv
-          $py = Join-Path $venv 'Scripts/python.exe'
-          $report = Join-Path $env:RUNNER_TEMP 'bqt002-pip-report.json'
-          & $py -m pip --isolated install --index-url https://pypi.org/simple --no-cache-dir --only-binary=:all: --report $report 'polars==2.2.0' 'pandera[pandas]==0.37.1' 'alphalens-reloaded==0.5.1' 'TA-Lib==0.8.4'
+          $report = Join-Path $env:RUNNER_TEMP 'alphalens-resolution.json'
+          python -m pip --isolated install --dry-run --ignore-installed --index-url https://pypi.org/simple --no-cache-dir --only-binary=:all: --report $report 'alphalens-reloaded==0.5.1'
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          $wheelhouse = Join-Path $env:RUNNER_TEMP 'bqt002-wheelhouse'
-          New-Item -ItemType Directory -Path $wheelhouse | Out-Null
-          & $py -m pip --isolated download --index-url https://pypi.org/simple --no-deps --only-binary=:all: --dest $wheelhouse 'pyqlib==0.9.7'
-          if ($LASTEXITCODE -ne 0) { Write-Output 'Qlib wheel unavailable; recorded as discovery limitation.' }
-          & $py -m pip check
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          & $py -m pip freeze --all
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          & $py scripts/v6-bqt002-isolated-benchmark.py
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $resolved = Get-Content $report -Raw | ConvertFrom-Json
+          foreach ($item in $resolved.install) {
+            $hash = $item.download_info.archive_info.hashes.sha256
+            if (-not $hash) { throw 'Missing SHA256' }
+            Write-Output "$($item.metadata.name)==$($item.metadata.version) --hash=sha256:$hash"
+            Write-Output "LICENSE $($item.metadata.name): $($item.metadata.license_expression) $($item.metadata.license)"
+          }
       - name: BDA-001 synthetic comparator benchmark
         if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/v6-foundation' && contains(github.event.head_commit.message, '[bda001-benchmark]') }}
         shell: pwsh
