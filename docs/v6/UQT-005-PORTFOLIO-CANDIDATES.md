@@ -1,20 +1,19 @@
 # UQT-005 — US portfolio candidates and trade envelopes
 
-Status: IN_PROGRESS. Paper Only; 0 TL; Main/V5 unchanged. Candidate diagnostics only; no recommendation, broker call, PAPER order or activation.
+Status: technical implementation submitted for CI. Paper Only; 0 TL; Main/V5 unchanged. Synthetic research diagnostics only; no recommendation, broker call, PAPER order or activation.
 
-## Master Plan scope
+## Scope and implementation
 
-Build US portfolio candidates, stop/TP and MFE/MAE diagnostics, limit and slippage estimates. Hisse direction/horizon/event context may be shared with options; the option engine retains independent contract selection, risk and veto.
+`server/backtest/v6-uqt005-portfolio.ts` and its tests implement deterministic candidate ranking and bounded synthetic allocation, directional stop/target envelopes, estimated limit/slippage proxies, and post-entry MFE/MAE summaries.
 
-## Technical plan
+Decision inputs are constrained to US daily USD, SPY benchmark, one declared price basis, universe/source SHA-256, and a decision date. Candidate data must be known no later than that date. Duplicate symbol/date, malformed prices, feed mismatch, stale/future knowledge time, or invalid caps fail closed.
 
-- Use exact US daily USD data, feed, benchmark, price basis, PIT membership, source hash and decision timestamp. Candidate features and signal inputs must be known by entry time; historical outcome labels are evaluation-only.
-- Bound candidate exposures using explicit synthetic risk budget, max notional, per-name cap, liquidity threshold and concentration controls. Missing/stale inputs veto the candidate and produce a reason code.
-- Generate hypothetical stop/target envelopes from declared synthetic volatility/range parameters. Report estimated limits and slippage as proxies, separately from realized fill or broker quotes.
-- Calculate MFE/MAE only from post-entry bars and preserve the decision-time candidate set. If daily bars touch stop and target within the same bar, mark path ordering ambiguous and do not infer which filled first.
-- Keep any short/borrow treatment research-only. Passing stock direction and horizon to an options context cannot authorize or choose an option; independent option data/risk gates remain mandatory.
-- Keep PAPER and virtual archive integration for UQT-006. UQT-005 is research-only, with no order generation or broker calls. Synthetic acceptance cannot establish actual liquidity, fill, slippage, risk or predictive benefit.
+Synthetic allocation is ranked by score and bounded by total gross notional, per-name notional, 1% ADV20 participation proxy and a configured stop-risk budget. Liquidity failures are returned as veto reason codes. Sizing uses whole shares. Stops and targets are price envelopes based on fixed configured percentages. Limit and slippage are arithmetic proxies from half-spread, a declared base bps value and square-root notional/ADV impact coefficient. They are not quotes or fills.
 
-## Candidate boundaries
+MFE/MAE use only post-entry daily bars and remain null where no outcome bars exist. The first bar touching both stop and target is marked `BOTH_SAME_BAR_AMBIGUOUS`; no intrabar fill order is inferred. A barrier touched on an earlier bar is not reclassified by a later barrier. A provided options context carries direction, horizon and event text only; it cannot choose a contract, set option risk or authorize an option decision.
 
-No paid data or package install. V5/Main remain unchanged. Real quote availability, market calendars, fees, slippage, account/portfolio limits, data rights, locked OOS and target-host resource measures remain UNKNOWN until separately evidenced.
+## Evidence and limits
+
+Seven deterministic synthetic tests cover reproducibility, caps/liquidity veto, long/short envelopes, ambiguous barrier ordering, PIT and input rejection, options-context independence, and missing post-entry bars. CI result is recorded in the task and CI registers after completion.
+
+No external package, broker, quote feed, real market data, actual account limits, borrow data, or locked OOS is used. Synthetic acceptance establishes implementation behavior only; it does not validate actual market performance, liquidity, fill quality, slippage, or economic value. UQT-006 retains paper archive/order integration.
