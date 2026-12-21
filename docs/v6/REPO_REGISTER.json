@@ -148,7 +148,8 @@
         "CI 50664109181 / job 156333245779 overall SUCCESS but BLOCKED_REGISTRY_GATE, 62/67 passed. Five exact official license metadata cues reviewed and narrow pin-bound parser corrected; actual comparator not run, no waiver or runtime approval.",
         "CI 50664609452/job 156334814953 actual isolated VectorBT 1.2.2 PASS, 67 hash-verified wheel bytes, 160047050 bytes, six fills and 12 cash/equity points matched synthetic external signed orders. Cold import/JIT fixture 15.984s; no production integration or scientific/host acceptance.",
         "Scoped benchmark accepted in VAL-001; candidate status retained, no production integration approval.",
-        "21.12.2026 FAC entry: Vectorized benchmark; VAL-001 scoped comparator retained, no rerun; FAC-006; upstream metadata license NOASSERTION, archived false; prior accepted pin preserved; no adoption/installation; direct/transitive audit, compatibility, mathematical parity and host resource UNKNOWN. docs/v6/PHASE-09-START.md"
+        "21.12.2026 FAC entry: Vectorized benchmark; VAL-001 scoped comparator retained, no rerun; FAC-006; upstream metadata license NOASSERTION, archived false; prior accepted pin preserved; no adoption/installation; direct/transitive audit, compatibility, mathematical parity and host resource UNKNOWN. docs/v6/PHASE-09-START.md",
+        "2026-12-21 VAL retrospective — BENCHMARK_REQUIRED, V6-BQT-004. VectorBT 1.2.2 isolated 67 hash-verified wheels, 6 fills/12 equity points parity, cold import/JIT 15.984s, CI 50664609452. Apache-2.0 with Commons Clause; exact pin retained. Reuse fixture, compare actual authorized BIST momentum/reversal orders with native TS, exact fill/cash/cost/PIT parity and measurable batch throughput/RSS benefit; UQT/OQT only market-specific gaps. No runtime approval. See docs/v6/REPO-INTEGRATION-TRACKING.md; existing status/pin/license/approval unchanged."
       ]
     },
     {
@@ -168,7 +169,8 @@
         "CI 50666538671 job 156340884623 restore BLOCKED NU3034, missing trusted signer config. Official NuGet.org 2018/2021/2024 repository certificate pins configured only, require and trusted root true requirement retained; build/run UNKNOWN.",
         "CI 50668895966 job 156348180984 signature-required restore and 17 exact candidate package hashes, 18736121 bytes, zero NU/advisory diagnostics, actual closure manifest licenses reviewed for isolated noncommercial test only. Patched-source actual Common chronological portfolio comparator pending; unmodified pin not run, no integration clearance.",
         "CI 50670069630 job 156351871213 FAILURE exact source worktree project blob gate before restore/build/run. Binary git commit blob verification plus EOL-only checkout equivalence and writing exact verified bytes correction, no source identity waiver. Actual comparator UNKNOWN.",
-        "CI 50670410435 job 156352947034 actual isolated patched-source LEAN Common PASS: 17/17 signed locked packages, build 39.173s, execution 0.9s, 6 fills/12 cash-equity points zero error. External signed order stream only. Original unmodified source not executed, no production integration or redistribution clearance."
+        "CI 50670410435 job 156352947034 actual isolated patched-source LEAN Common PASS: 17/17 signed locked packages, build 39.173s, execution 0.9s, 6 fills/12 cash-equity points zero error. External signed order stream only. Original unmodified source not executed, no production integration or redistribution clearance.",
+        "2026-12-21 VAL retrospective — BENCHMARK_REQUIRED, V6-REL-002. LEAN patched Common comparator CI 50670410435: 17 signed locked packages, 39.173s build, 0.9s execution, 6 fills/12 points zero error. Original pin DotNetZip CVE-2024-48510 remains blocked; only approved isolated ProDotNetZip derivative tested. Apache-2.0. Compare independent chronological actual authorized replay with native TS, partial fills/cost/session/corporate actions and exact ledger parity; reject original vulnerable pin or full-engine migration without incremental benefit. See docs/v6/REPO-INTEGRATION-TRACKING.md; existing status/pin/license/approval unchanged."
       ]
     },
     {
@@ -243,7 +245,9 @@
       "status": "CANDIDATE",
       "pin": null,
       "license": null,
-      "evidence": []
+      "evidence": [
+        "2026-12-21 VAL retrospective — BENCHMARK_REQUIRED, V6-LRN-004. SciPy BSD-3-Clause metadata; native VAL-005 CI 50692253094 baseline, not SciPy test. Compare distribution tails, bootstrap/PSR/DSR and numerical edge cases with independent analytic goldens, preregister tolerance and assumptions; reject invalid inference or no added coverage. Reuse OPR-002 numerical work, no duplicate tests. See docs/v6/REPO-INTEGRATION-TRACKING.md; existing status/pin/license/approval unchanged."
+      ]
     },
     {
       "id": "V6-R18",
@@ -447,7 +451,9 @@
       "status": "CANDIDATE",
       "pin": null,
       "license": null,
-      "evidence": []
+      "evidence": [
+        "2026-12-21 VAL retrospective — BENCHMARK_REQUIRED, V6-REP-002. QuantStats Apache-2.0 metadata; VAL-005 native metrics baseline CI 50692253094. Compare net return, drawdown, annualization, Sharpe/Sortino and missing/zero variance on identical authorized ledger; exact convention alignment and predeclared tolerance, report usefulness and bounded resources. Reject misleading defaults; native metrics authoritative. See docs/v6/REPO-INTEGRATION-TRACKING.md; existing status/pin/license/approval unchanged."
+      ]
     },
     {
       "id": "V6-R40",
@@ -467,7 +473,9 @@
       "status": "CANDIDATE",
       "pin": null,
       "license": null,
-      "evidence": []
+      "evidence": [
+        "2026-12-21 VAL retrospective — BENCHMARK_REQUIRED, V6-OPS-002. Numba BSD-2-Clause metadata; prior VectorBT cold import/JIT timing is not standalone acceleration evidence. Profile actual approved CPU hotspot; compare warm/cold including compilation, exact numerical/decision parity, measurable throughput or RSS gain, no live latency regression; GPU only separate justified lease/CPU fallback. Reject unnecessary JIT or unsafe wheel. See docs/v6/REPO-INTEGRATION-TRACKING.md; existing status/pin/license/approval unchanged."
+      ]
     },
     {
       "id": "V6-R42",
@@ -478,7 +486,8 @@
       "license": null,
       "evidence": [
         "docs/v6/PHASE-06-CLOSE.md — pytest: metadata MIT, test framework candidate; current standard unittest sufficient; no new dependency; revisit VAL with concrete test need.",
-        "2026-12-21 CLD retrospective — REJECT; target CLD historical; REL-002 only on new need. pytest MIT historical metadata; unittest and existing CI sufficient; reopen only demonstrated fixture/coverage gap, no duplicate framework without benefit. Historical CLD closure evidence docs/v6/PHASE-06-CLOSE.md; CI 50658328050 (Windows and Ubuntu synthetic diagnostic), not candidate benchmark. Exact pin/license/security and owner approval required for new adoption; existing status/pin/license unchanged. 0 TL, CPU-first, 4 workers, 12 GiB RAM, 3 GiB VRAM, 150 GB hot disk; actual workload/host UNKNOWN. XPH-0015/0016/0029 remain blocking OPS; no remote transfer or activation. See docs/v6/REPO-INTEGRATION-TRACKING.md."
+        "2026-12-21 CLD retrospective — REJECT; target CLD historical; REL-002 only on new need. pytest MIT historical metadata; unittest and existing CI sufficient; reopen only demonstrated fixture/coverage gap, no duplicate framework without benefit. Historical CLD closure evidence docs/v6/PHASE-06-CLOSE.md; CI 50658328050 (Windows and Ubuntu synthetic diagnostic), not candidate benchmark. Exact pin/license/security and owner approval required for new adoption; existing status/pin/license unchanged. 0 TL, CPU-first, 4 workers, 12 GiB RAM, 3 GiB VRAM, 150 GB hot disk; actual workload/host UNKNOWN. XPH-0015/0016/0029 remain blocking OPS; no remote transfer or activation. See docs/v6/REPO-INTEGRATION-TRACKING.md.",
+        "2026-12-21 VAL retrospective — REJECT, V6-REL-002. pytest MIT metadata; existing Node test and Python unittest sufficient, VAL-006 11/11 and CI 50733277442. Reopen only concrete missing fixture/coverage with measurable maintenance benefit; no duplicate framework. See docs/v6/REPO-INTEGRATION-TRACKING.md; existing status/pin/license/approval unchanged."
       ]
     },
     {
@@ -656,7 +665,8 @@
       "license": "MIT",
       "evidence": [
         "https://github.com/eslazarev/purged-cross-validation/tree/d96f1de1d5ffa01dab349a674e6795861b8a5e36",
-        "20.12.2026 — source-only pyproject and LICENSE reviewed: purgedcv 1.0.7, Python >=3.11, NumPy >=1.24, pandas >=2.0, scikit-learn >=1.3, SciPy >=1.10; README not retrieved. No package installation, execution, compatibility, security or full license audit. CANDIDATE only; internal bounded dependency-free CPCV diagnostic chosen for this increment."
+        "20.12.2026 — source-only pyproject and LICENSE reviewed: purgedcv 1.0.7, Python >=3.11, NumPy >=1.24, pandas >=2.0, scikit-learn >=1.3, SciPy >=1.10; README not retrieved. No package installation, execution, compatibility, security or full license audit. CANDIDATE only; internal bounded dependency-free CPCV diagnostic chosen for this increment.",
+        "2026-12-21 VAL retrospective — BENCHMARK_REQUIRED, V6-LRN-004. purgedcv 1.0.7 MIT source-only pin d96f1de1d5ffa01dab349a674e6795861b8a5e36; NumPy/pandas/sklearn/SciPy dependencies; VAL-002 CI 50673145102 native reference. Compare purge/embargo, CPCV path stitching and PBO with exact fold/label identities, zero leakage, independent golden and actual authorized data; diagnostic not causal deployment evidence. Preserve one-use OOS and XPH-0008. See docs/v6/REPO-INTEGRATION-TRACKING.md; existing status/pin/license/approval unchanged."
       ]
     },
     {
@@ -694,7 +704,8 @@
         "docs/v6/ODA-001-V5-CHAIN-AUDIT.md — static phase candidate comparison; no integration, pin/security/operational clearance or scoring inferred; revisit target task. R06 prior isolated benchmark only.",
         "2026-12-21 BDA retrospective — BENCHMARK_REQUIRED (BDA scope only); target V6-BQT-002. Conditional batch schema validation on actual tabular factor pipeline; existing TS contracts authoritative; adopt only demonstrated incremental coverage or maintenance benefit. See docs/v6/REPO-INTEGRATION-TRACKING.md for full comparative, benchmark/accept/reject/no-approval criteria; historical phase closure CI 50484372154. Status, pin, license, other phases and existing approvals unchanged.",
         "2026-12-21 UDA retrospective — BENCHMARK_REQUIRED; target V6-UQT-002; Pandera optional Python tabular schema checks vs TS validators, MIT metadata from BDA; UDA-004/005/006 CI 50529568382/50536600709/50538008861. Test only missing cross-column PIT, units, duplicate, null and revision negative cases on actual research pipeline; accept zero false negatives on critical invariants and incremental coverage/maintenance benefit within RAM/p95; reject duplicate validation or weaker semantics. Reuse BQT evidence. See REPO-INTEGRATION-TRACKING.md. Historical closure CI 50538520155; status/pin/license/approval unchanged.",
-        "2026-12-21 ODA retrospective — BENCHMARK_REQUIRED; target V6-OQT-001; MIT historical metadata, exact backend/pin/security UNKNOWN. Optional batch schema validation on independent option decision input, not substitute for native TS guard. ODA-003/004/006 CI 50548369936/50549753705/50553537696 (12/11/12 focused synthetic). Reuse BQT/UQT tabular results; only check incremental options-specific cross-column contract identity/multiplier, DTE, bid/ask/size, Greeks/IV null/units, OI lag, event/available/observed, duplicates and cohort/source provenance. Test injected faults and permitted valid golden rows, exact native veto and no future leakage. Accept zero critical false negatives and no false rejects in defined fixtures, incremental coverage or maintainability, <=10% p95/RSS overhead (prospective); reject schema-only duplicate validation or lost semantics. No dependency unless approved. See docs/v6/REPO-INTEGRATION-TRACKING.md. Historical closure CI 50554682434; existing status, pin, license and approvals unchanged."
+        "2026-12-21 ODA retrospective — BENCHMARK_REQUIRED; target V6-OQT-001; MIT historical metadata, exact backend/pin/security UNKNOWN. Optional batch schema validation on independent option decision input, not substitute for native TS guard. ODA-003/004/006 CI 50548369936/50549753705/50553537696 (12/11/12 focused synthetic). Reuse BQT/UQT tabular results; only check incremental options-specific cross-column contract identity/multiplier, DTE, bid/ask/size, Greeks/IV null/units, OI lag, event/available/observed, duplicates and cohort/source provenance. Test injected faults and permitted valid golden rows, exact native veto and no future leakage. Accept zero critical false negatives and no false rejects in defined fixtures, incremental coverage or maintainability, <=10% p95/RSS overhead (prospective); reject schema-only duplicate validation or lost semantics. No dependency unless approved. See docs/v6/REPO-INTEGRATION-TRACKING.md. Historical closure CI 50554682434; existing status, pin, license and approvals unchanged.",
+        "2026-12-21 VAL retrospective — BENCHMARK_REQUIRED, V6-LRN-004. Pandera MIT metadata; reuse BQT/UQT/OQT schema evidence, only novel experiment/fold/label/lineage invariants; zero critical false negatives and no valid golden false rejects, bounded p95/RSS, incremental benefit over TS. VAL-004 CI 50678027474 and VAL-006 CI 50733277442 native baseline. See docs/v6/REPO-INTEGRATION-TRACKING.md; existing status/pin/license/approval unchanged."
       ]
     },
     {
