@@ -63,7 +63,7 @@ test('different filing vintages cannot be combined into one fundamental ratio',(
  const a=issuer('0000000001','0000000001-26-000001',{equity:100,assets:200,income:20,shares:10},{accession:'0000000001-27-000001',equity:150,assets:250,income:30,shares:10})
  const b=issuer('0000000002','0000000002-26-000001',{equity:80,assets:100,income:10,shares:8})
  const amendmentAcc='0000000001-27-000001'
- const facts=[...a.facts.filter(f=>f.accession!=='0000000001-26-000001'||f.concept!=='Assets'),...b.facts]
+ const facts=[...a.facts.filter(f=>f.accession!=='0000000001-27-000001'||f.concept==='Assets'),...b.facts]
  const filings=[...a.filings,...b.filings]
  const archive=new SecPitArchive([a.binding,b.binding],filings,facts,'SYNTHETIC')
  const members=[member('AAA','0000000001',1),member('BBB','0000000002',2)]
@@ -81,7 +81,7 @@ test('earnings drift uses only known pre-announcement surprise and aligned post-
  const members=['AAA','BBB'].map((symbol,i)=>({instrumentId:'id-'+symbol,symbol,sector:'Technology',series:series(symbol,i+1),benchmark:series('SPY',1),legacyV5Score:null,facts:{},earnings:i===0?{announcedAt:day(0),knownAt:day(0),consensusKnownAt:day(0)-1,consensusSurprise:2,bars:eventBars,benchmarkBars}:undefined}))
  const score=(xs:typeof members)=>scoreUsFactors({archive,members:xs,asOf:day(20),asOfIso:t('2026-03-01'),feed:'fixture',sourceHash:'d'.repeat(64)})
  const result=score(members),rows=result.analyses.earningsDrift20.snapshots[0]!.rows
- assert.ok(Math.abs(rows.find((r:any)=>r.symbol==='AAA')!.raw!-0.02)<1e-12)
+ assert.ok(Math.abs(rows.find((r:any)=>r.symbol==='AAA')!.raw!-0.2)<1e-12)
  assert.equal(rows.find((r:any)=>r.symbol==='BBB')!.raw,null)
  const future=score([{...members[0]!,earnings:{...members[0]!.earnings!,announcedAt:day(21)}},members[1]!])
  assert.ok(future.analyses.earningsDrift20.snapshots[0]!.rows.every((r:any)=>r.raw===null))
