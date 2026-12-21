@@ -1685,11 +1685,14 @@
         "docs/v6/UQT-002-US-FACTORS.md",
         "server/backtest/v6-uqt002-us-factors.ts",
         "server/backtest/v6-uqt002-us-factors.test.ts",
-        "Implementation CI 50890080751/job 157083765160 SUCCESS; test CI 50890500143/job 157085226524 SUCCESS; documentation CI 50891585421/job 157088944966 SUCCESS."
+        "Engine commit e04d8b33f089327057418e8eb77c8f5b2858bf1a — CI 50890080751 SUCCESS.",
+        "SEC filing-parity corrections c49b1dcbae5a35c2313dbcccacabb99fa6350fee and 6a669acb3b0d53dbbfe6d5228d89859953ffb162 — CI 50893371694 and 50894291075 SUCCESS.",
+        "SEC amendment/vintage and earnings-drift tests 51a531b9a69d73ec3624c63aecbad03ff35a5bb9 — CI 50895722935 SUCCESS.",
+        "Updated scope documentation 810e9b1793e2e1436ade3028d2e7ceee83d00288 — CI 50896152878 SUCCESS."
       ],
-      "acceptance": "Implementation and synthetic guard tests exist; UQT-002 remains IN_PROGRESS. Complete exact SEC ratio/amendment PIT fixtures, review factor semantics and data identity, then record integrated governance and Notion acceptance. No production activation or orders.",
-      "commit_sha": "51a9b5f4a7b9037c697f95e8dc536b95d741d989",
-      "ci_run_id": 50891585421,
+      "acceptance": "Synthetic technical coverage now verifies exact SEC filing visibility, amendment cutoff, no mixed-vintage ratios, aligned earnings-drift surprise, V5 score preservation, and disabled activation/orders. UQT-002 remains IN_PROGRESS pending final factor semantics review, current-task acceptance record, and Notion/GitHub status sync. Real-data eligibility, source rights, scientific locked OOS, and host resources remain UNKNOWN.",
+      "commit_sha": "51a531b9a69d73ec3624c63aecbad03ff35a5bb9",
+      "ci_run_id": 50895722935,
       "resource_status": "UNKNOWN"
     },
     {
