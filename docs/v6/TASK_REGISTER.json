@@ -1213,9 +1213,15 @@
       "id": "V6-VAL-006",
       "phase_id": "V6-VAL",
       "title": "Deney protokolü",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 26,
-      "evidence": [],
+      "evidence": [
+        "docs/v6/VAL-006-EXPERIMENT.md",
+        "server/backtest/v6-val006-experiment.ts",
+        "server/backtest/v6-val006-experiment.test.ts",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50694713314",
+        "21.12.2026 — VAL-005 acceptance-record ea1675318d85019ee33316164294607fc983543d / CI 50694713314 / job 156429759267 SUCCESS (governance/test/build); Main unchanged, active/queued 0. VAL-006 synthetic-only trusted local journal: immutable per-model baseline/candidate config/seed/code SHA/snapshot/fold/diagnostic hashes, declared cost scenarios, exclusive append hash chain, all validation results incl failures, Holm full declared family and all-cost baseline hurdle, one-use OOS reservation before evaluation, durable same-root alias/overlap and spent-OOS tuning veto; prospective OOS previously used in recorded research also vetoed. 11/11 focused local Node 24.24.0 PASS incl two independent process race, fresh process restart, tamper/orphan lock, failure no-refund. Real source identity/complete market data, external p validity, root ACL/storage/power-failure/tail rollback and actual production data access isolation UNKNOWN; no provider/model/runtime/order activation; no actual OOS release or claim of scientific success. XPH-0008 OPEN pending scoped technical review/owner decision; XPH-0017 CLOSED. No new dependency or repo adoption, GPU NO bounded CPU/file I/O, target host UNKNOWN; no shared schedule, paid resource or Main/V5 change. Paper Only, 0 TL. 54/146 (36.99%), VAL 5/6, 8/24; CI_PENDING. Notion sync required."
+      ],
       "acceptance": null,
       "commit_sha": null,
       "ci_run_id": null,

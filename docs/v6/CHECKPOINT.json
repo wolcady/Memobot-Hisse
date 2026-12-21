@@ -2,7 +2,7 @@
   "schema_version": "1.1.0",
   "plan_version": "1.1",
   "phase_id": "V6-VAL",
-  "task_id": "V6-VAL-005",
+  "task_id": "V6-VAL-006",
   "branch": "v6-foundation",
   "base_sha": "9fe31b4af2c9c0c902b7edc035cf1832442ca05b",
   "main_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
@@ -11,7 +11,7 @@
   "status": "CI_PENDING",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "21.12.2026 — VAL-005 scoped technical DONE: 7080485a0aff49f44be35784475001c42b8d126d / CI 50692253094 / job 156421966593 SUCCESS; required governance/test/build PASS. Previously recorded 12/12 focused local synthetic tests PASS. Net EV/PnL/PF, Sharpe/Sortino/Calmar, MDD/CVaR/turnover, Brier/IC, approximate PSR/DSR, CSCV-PBO, ESS and seeded block bootstrap reference conventions verified on synthetic fixtures. Actual ledger reconciliation, frequency, IID/independence, model/label data, trial multiplicity and bootstrap coverage remain UNKNOWN; no scientific model or final OOS acceptance. XPH-0008 OPEN for VAL-006; XPH-0017 CLOSED, OPS/REL gates unchanged. GPU NO bounded CPU reference, target host UNKNOWN; no new dependency, provider, runtime, model/order, paid resource, shared schedule or Main/V5 change. Paper Only, 0 TL. 54/146 (36.99%), VAL 5/6, 8/24; acceptance-record CI pending, VAL-006 PLANNED until success. Notion sync required; retry if unavailable.",
+  "note": "21.12.2026 — VAL-005 acceptance-record ea1675318d85019ee33316164294607fc983543d / CI 50694713314 / job 156429759267 SUCCESS (governance/test/build); Main unchanged, active/queued 0. VAL-006 synthetic-only trusted local journal: immutable per-model baseline/candidate config/seed/code SHA/snapshot/fold/diagnostic hashes, declared cost scenarios, exclusive append hash chain, all validation results incl failures, Holm full declared family and all-cost baseline hurdle, one-use OOS reservation before evaluation, durable same-root alias/overlap and spent-OOS tuning veto; prospective OOS previously used in recorded research also vetoed. 11/11 focused local Node 24.24.0 PASS incl two independent process race, fresh process restart, tamper/orphan lock, failure no-refund. Real source identity/complete market data, external p validity, root ACL/storage/power-failure/tail rollback and actual production data access isolation UNKNOWN; no provider/model/runtime/order activation; no actual OOS release or claim of scientific success. XPH-0008 OPEN pending scoped technical review/owner decision; XPH-0017 CLOSED. No new dependency or repo adoption, GPU NO bounded CPU/file I/O, target host UNKNOWN; no shared schedule, paid resource or Main/V5 change. Paper Only, 0 TL. 54/146 (36.99%), VAL 5/6, 8/24; CI_PENDING. Notion sync required.",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",
@@ -30,7 +30,7 @@
     "execution": "CI_ONLY",
     "runtime_change": false,
     "measurement": "UNKNOWN",
-    "reason": "Scoped synthetic CPU performance/statistics reference; target host UNKNOWN; no activation.",
+    "reason": "11/11 synthetic CPU/local ephemeral file tests incl independent process race; normal hosted CI pending; target host UNKNOWN, no activation.",
     "shared_schedule": "NO_RUNTIME_CHANGE"
   }
 }
