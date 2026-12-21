@@ -49,7 +49,7 @@ function validate(data: readonly USObservation[], c: USConfig) {
   const first = data[0]!
   for (const r of data) {
     req(isDate(r.date) && isDate(r.labelStart) && isDate(r.labelEnd) && isDate(r.knownAt), 'ISO dates')
-    req(r.date <= c.asOf && r.labelStart > r.date && r.labelEnd >= r.labelStart && r.knownAt >= r.labelEnd && r.knownAt <= c.asOf, 'PIT cutoff or label maturity')
+    req(r.date <= c.asOf && r.labelStart > r.date && r.labelEnd >= r.labelStart && r.knownAt >= r.labelEnd && (r.knownAt <= c.asOf || r.label === null), 'PIT cutoff or label maturity')
     req(r.feed === 'US_DAILY' && r.currency === 'USD' && r.interval === '1d' && r.benchmark === 'SPY' && r.priceBasis === first.priceBasis && r.universeHash === first.universeHash, 'mixed US cohort')
     req(/^[a-f0-9]{64}$/.test(r.sourceHash) && r.features.length === c.featureCount && r.features.every(finite), 'feature/source identity')
     req(r.labelHorizonSessions === c.horizonSessions, 'label horizon mismatch')
