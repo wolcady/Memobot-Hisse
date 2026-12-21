@@ -1546,6 +1546,80 @@
           "ci_run_id": 50810402855
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0040",
+      "phase_id": "V6-BQT",
+      "source_task_id": "V6-BQT-002",
+      "owner": "V6-BQT",
+      "category": "DESIGN",
+      "title": "Polars scoped BQT-002 REJECT",
+      "status": "DONE",
+      "approval_ref": null,
+      "evidence": [
+        "docs/v6/BQT-002-BIST-FACTORS.md",
+        "docs/v6/REPO-INTEGRATION-TRACKING.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50810402855"
+      ],
+      "rationale": "## BQT-002 final scoped Polars/Pandera reconciliation — 2026-12-21\n\nV6-R05 Polars: REJECT for BQT-002 production row conversion. CI 50810402855/job 156806763457, commit e1e10271b95d71b76147e30cda4d93e304023cc5: 100k synthetic parity PASS; native Python median 89.850 ms vs Polars 275.071 ms (3.06x slower); tracked Python allocations 17,602,016 vs 23,987,897 bytes. No demonstrated incremental benefit. Not a global rejection: reopen BENCHMARK_REQUIRED only for a named authorized lazy PIT partition workload, compare native TS and DuckDB, require prior BDA >=20% measured advantage and parity, security/license and owner approval.\n\nV6-R55 Pandera: REJECT for BQT-002 production validation route. Same CI: six synthetic cases parity PASS; native Python median 0.608 ms vs Pandera 1.986 ms (3.27x slower), tracked allocations 13,925 vs 26,649 bytes. Native checks sufficient for measured cases. Reopen only if a tabular backend is selected and mixed-basis/vintage/schema fault coverage shows incremental value against actual TS. Both comparisons are scoped Python diagnostics, not direct TS or aggregate RSS or target-host measurements. No new dependency. DuckDB INTEGRATE_LATER, Qlib INTEGRATE_LATER, Alphalens/TA-Lib/ta REJECT unchanged. BQT-002 remains CI_PASSED pending formal closure; XPH-0008, OPS/REL unchanged.",
+      "alternatives": [
+        "INTEGRATE_NOW",
+        "INTEGRATE_LATER",
+        "REJECT (selected for measured BQT-002 route)"
+      ],
+      "consequences": "No production dependency; conditional future benchmark retained.",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Polars scoped BQT-002 REJECT",
+          "evidence": [
+            "docs/v6/BQT-002-BIST-FACTORS.md",
+            "docs/v6/REPO-INTEGRATION-TRACKING.md",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50810402855"
+          ],
+          "approval_ref": null,
+          "commit_sha": "e1e10271b95d71b76147e30cda4d93e304023cc5",
+          "ci_run_id": 50810402855
+        }
+      ]
+    },
+    {
+      "id": "V6-ADR-0041",
+      "phase_id": "V6-BQT",
+      "source_task_id": "V6-BQT-002",
+      "owner": "V6-BQT",
+      "category": "DESIGN",
+      "title": "Pandera scoped BQT-002 REJECT",
+      "status": "DONE",
+      "approval_ref": null,
+      "evidence": [
+        "docs/v6/BQT-002-BIST-FACTORS.md",
+        "docs/v6/REPO-INTEGRATION-TRACKING.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50810402855"
+      ],
+      "rationale": "## BQT-002 final scoped Polars/Pandera reconciliation — 2026-12-21\n\nV6-R05 Polars: REJECT for BQT-002 production row conversion. CI 50810402855/job 156806763457, commit e1e10271b95d71b76147e30cda4d93e304023cc5: 100k synthetic parity PASS; native Python median 89.850 ms vs Polars 275.071 ms (3.06x slower); tracked Python allocations 17,602,016 vs 23,987,897 bytes. No demonstrated incremental benefit. Not a global rejection: reopen BENCHMARK_REQUIRED only for a named authorized lazy PIT partition workload, compare native TS and DuckDB, require prior BDA >=20% measured advantage and parity, security/license and owner approval.\n\nV6-R55 Pandera: REJECT for BQT-002 production validation route. Same CI: six synthetic cases parity PASS; native Python median 0.608 ms vs Pandera 1.986 ms (3.27x slower), tracked allocations 13,925 vs 26,649 bytes. Native checks sufficient for measured cases. Reopen only if a tabular backend is selected and mixed-basis/vintage/schema fault coverage shows incremental value against actual TS. Both comparisons are scoped Python diagnostics, not direct TS or aggregate RSS or target-host measurements. No new dependency. DuckDB INTEGRATE_LATER, Qlib INTEGRATE_LATER, Alphalens/TA-Lib/ta REJECT unchanged. BQT-002 remains CI_PASSED pending formal closure; XPH-0008, OPS/REL unchanged.",
+      "alternatives": [
+        "INTEGRATE_NOW",
+        "INTEGRATE_LATER",
+        "REJECT (selected for measured BQT-002 route)"
+      ],
+      "consequences": "No production dependency; conditional future benchmark retained.",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Pandera scoped BQT-002 REJECT",
+          "evidence": [
+            "docs/v6/BQT-002-BIST-FACTORS.md",
+            "docs/v6/REPO-INTEGRATION-TRACKING.md",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50810402855"
+          ],
+          "approval_ref": null,
+          "commit_sha": "e1e10271b95d71b76147e30cda4d93e304023cc5",
+          "ci_run_id": 50810402855
+        }
+      ]
     }
   ]
 }
