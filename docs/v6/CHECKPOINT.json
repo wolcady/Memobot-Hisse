@@ -11,7 +11,7 @@
   "status": "CI_PENDING",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "R20 LightGBM scoped REJECTED before installation due to CVE-2026-92786 (affected through 4.7.0; reviewed current release), no fixed release verified. R16 scikit-learn remains BENCHMARK_REQUIRED; no package install. BQT-003 native CI 50857590438/job 156970536442 SUCCESS. Main unchanged. Correction: the checkpoint's accepted evidence anchor remains BQT-002 DONE (9d3c3d5feca6c20fcd766ff2d12b752e9f1dbe36 / 50853796403); BQT-003 is CI_PENDING and must not be used as the handoff accepted-task anchor. BQT-003 R20 documentation reconciliation in progress; last accepted task anchor BQT-002 retained.",
+  "note": "BQT-003 native and R20 rejection CI 50865966864/job 156999995663 SUCCESS; last accepted task anchor BQT-002 unchanged. Owner authorized R16 isolated Windows comparator, audit/hash lock before installation, no production integration. CI_PENDING.",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",

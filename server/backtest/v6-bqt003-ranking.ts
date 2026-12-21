@@ -145,6 +145,16 @@ export function benchmarkRanking(dates:readonly RankingDate[],c:RankingConfig){
   })
   return {model,...summary(scores),meanWeightChange:stability.length?mean(stability):null,regimes:[-1,0,1,null].map(regime=>({regime,...summary(scores.filter(s=>s.regime===regime))})),scores}
  })
- const body={version:'bqt003.v1',kind:'RESEARCH_VALIDATION_ONLY',config:c,features:keys,folds,sourceDates:data.map(d=>d.hash),lockedAt,lockedOos:'NOT_READ_NOT_CONSUMED',results,lightGBM:'BENCHMARK_REQUIRED',execution:'PAPER_ONLY_NO_ORDERS',scientific:'NOT_ESTABLISHED'}
+ const body={version:'bqt003.v1',kind:'RESEARCH_VALIDATION_ONLY',config:c,features:keys,folds,sourceDates:data.map(d=>d.hash),lockedAt,lockedOos:'NOT_READ_NOT_CONSUMED',results,lightGBM:'REJECTED_SECURITY_CVE_2026_92786',execution:'PAPER_ONLY_NO_ORDERS',scientific:'NOT_ESTABLISHED'}
  return {...body,hash:sha(body)}
+}
+
+/** Export only permitted synthetic validation folds for the isolated mathematical comparator. */
+export function rankingComparatorFixture(dates:readonly RankingDate[],c:RankingConfig){
+ const result=benchmarkRanking(dates,c)
+ const data=dates.slice(0,c.lockedStart).map(d=>prepare(d,c.asOf))
+ return {config:c,hash:result.hash,folds:result.folds.map(f=>{
+  const train=f.train.flatMap(i=>data[i]!.rows.filter(r=>r.y!==null))
+  return {id:f.id,x:train.map(r=>r.x),y:train.map(r=>r.y),validation:f.validation.map(i=>({at:data[i]!.at,rows:data[i]!.rows})),models:(['ridge','elasticNet'] as const).map(model=>({model,...fit(model,f.train.map(i=>data[i]!),c)}))}
+ })}
 }

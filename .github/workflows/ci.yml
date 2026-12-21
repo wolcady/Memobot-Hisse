@@ -240,6 +240,16 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           & $py scripts/v6-bqt002-alphalens-fac002.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: BQT-003 isolated scikit-learn parity and audit
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/v6-foundation' && contains(github.event.head_commit.message, '[bqt003-sklearn]') }}
+        shell: pwsh
+        timeout-minutes: 8
+        run: |
+          $fixture = Join-Path $env:RUNNER_TEMP 'bqt003-ranking.json'
+          node --experimental-strip-types scripts/v6-bqt003-export.mts | Set-Content -Encoding utf8 $fixture
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python scripts/v6-bqt003-sklearn.py $fixture
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: BDA-001 synthetic comparator benchmark
         if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/v6-foundation' && contains(github.event.head_commit.message, '[bda001-benchmark]') }}
         shell: pwsh
