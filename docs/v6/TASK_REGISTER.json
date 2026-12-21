@@ -1490,9 +1490,11 @@
       "id": "V6-FAC-005",
       "phase_id": "V6-FAC",
       "title": "V5 strateji feature",
-      "status": "PLANNED",
+      "status": "IN_PROGRESS",
       "plan_page": 28,
-      "evidence": [],
+      "evidence": [
+        "FAC-005 implementation in progress: existing strategy signal adapter and separate BIST/US/OPT conditional matrix; current strategy IDs preserved. No runtime activation or dependency."
+      ],
       "acceptance": null,
       "commit_sha": null,
       "ci_run_id": null,

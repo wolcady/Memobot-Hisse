@@ -33,3 +33,7 @@ AGENTS, DONANIM, RESOURCE_BASELINE, master plan, registers, CI/REPO/NOTION/CLOUD
 
 ## FAC-004 in progress
 21.12.2026 — Implementing causal fixed-parameter GMM/HMM/Markov forward filters, Wilder ADX trend classification and trailing-only realized-volatility regimes. Past labels will not be smoothed or rewritten from future observations. Candidate packages V6-R14/R15/R16 remain read-only CANDIDATE; no install or adoption. HMM/GMM/Markov parameter fitting and real rolling OOS comparison remain FAC-006/LRN-004 work; XPH-0008 stays active. FAC-001..003 scoped technical DONE; FAC-004 active; global 58/146, FAC 3/6.
+
+## V6-FAC-005 in progress — 21.12.2026
+
+Scope: preserve the exact existing strategy identifiers, versions, settings and signal implementations while projecting known-at-snapshot signal side/strength as versioned features. BIST, US equity and OPT have separate ID catalogs and group keys. The conditional matrix will group by engine, market, feed, strategy ID/version, horizon and regime; only labels fully known by as-of contribute. This is an offline deterministic contract and synthetic test only. No empirical edge, strategy parity, model activation, provider or order permission. XPH-0008 remains active for actual-data/scientific validation.
