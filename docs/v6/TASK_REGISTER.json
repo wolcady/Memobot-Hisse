@@ -1454,12 +1454,18 @@
       "id": "V6-FAC-003",
       "phase_id": "V6-FAC",
       "title": "Volatilite benchmark",
-      "status": "PLANNED",
+      "status": "DONE",
       "plan_page": 28,
-      "evidence": [],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "evidence": [
+        "docs/v6/FAC-003-VOLATILITY.md",
+        "server/backtest/v6-fac003-volatility.ts",
+        "server/backtest/v6-fac003-volatility.test.ts",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50743819527",
+        "job 156584908971: governance, npm test (615 total, 609 pass, 6 skipped, 0 fail), build SUCCESS. Fixed parameter estimators/calculators only; no fitting or empirical superiority claim; real-data/model validation mandatory."
+      ],
+      "acceptance": "Causal signal-time bounded rolling standard deviation, EWMA, GARCH(1,1), EGARCH, GJR-GARCH, HAR-RV and ATR references; explicit per-bar units, parameter/stationarity guards, separate namespace, gap/missing and invalid states; no annualization; deterministic synthetic formula tests and standard governance/test/build CI. Fixed parameters only; no training or predictive/economic claim.",
+      "commit_sha": "c0fc9022585ae51e949a1d43c58fdb08fed43a6f",
+      "ci_run_id": 50743819527,
       "resource_status": "UNKNOWN"
     },
     {
