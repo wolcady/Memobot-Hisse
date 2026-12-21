@@ -210,7 +210,7 @@ jobs:
                       raise RuntimeError("Unexpected wheel metadata")
                   m = email.message_from_bytes(z.read(metadata[0]))
                   packages.append({"package":{"name":m["Name"],"ecosystem":"PyPI"},"version":m["Version"]})
-                  print(json.dumps({"name":m["Name"],"version":m["Version"],"license":m["License-Expression"] or m["License"],"classifiers":m.get_all("Classifier",[]),"license_files":[n for n in z.namelist() if ".dist-info/licenses/" in n]},default=str))
+                  print(json.dumps({"name":m["Name"],"version":m["Version"],"license":(m["License-Expression"] or m["License"] or "")[:300],"classifiers":m.get_all("Classifier",[]),"license_files":[n for n in z.namelist() if ".dist-info/licenses/" in n]},default=str))
           if len(packages) != 58:
               raise RuntimeError("Incomplete wheel inventory")
           req = urllib.request.Request("https://api.osv.dev/v1/querybatch",data=json.dumps({"queries":packages}).encode(),headers={"Content-Type":"application/json"})
@@ -222,7 +222,9 @@ jobs:
           print(json.dumps({"kind":"ALPHALENS_OSV","count":len(packages),"findings":findings}))
           if findings:
               raise RuntimeError("Advisories require review before installation")
-          '@ | python -
+          '@ | Set-Content -Encoding utf8 (Join-Path $env:RUNNER_TEMP 'alphalens-audit.py')
+          $env:PYTHONUTF8 = '1'
+          python -u (Join-Path $env:RUNNER_TEMP 'alphalens-audit.py')
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: BDA-001 synthetic comparator benchmark
         if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/v6-foundation' && contains(github.event.head_commit.message, '[bda001-benchmark]') }}
