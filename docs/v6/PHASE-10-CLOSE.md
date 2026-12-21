@@ -35,3 +35,8 @@ R03/R14 scopes retain explicit unperformed benchmark gaps and exact future appro
 
 ## Progress and next
 67/146 (45.89%), phases 11/24 (45.83%), BQT 6/6. UQT-001 PLANNED; verify this record commit CI, Notion task/phase/dashboard and cross-phase reconciliation before UQT. UQT incoming XPH-0009 target UQT-006 remains OPEN. No automatic phase entry or model change. Default Instant; only Luna Medium for genuinely complex work, user switches manually; no Sol Medium/Astra. Prior closure evidence retained. 
+
+
+## Closure record correction
+
+Closure record CI 50879058506/job 157045582367 FAILURE at governance: related cross-phase target must share original root source task (V6-AUD-005). Corrected XPH-0035 source to V6-AUD-005, keeping BQT-006 technical evidence and PRB-006 mandatory retest. Implementation acceptance CI 50878314928 remains SUCCESS; no code/validator change. Corrective closure CI pending.

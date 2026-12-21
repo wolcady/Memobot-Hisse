@@ -18,3 +18,8 @@ BQT'nin BQT-001/002 faktör ve piyasa modelini olduğu gibi ABD'ye kopyalama, or
 BQT-006 96 sentetik decision IDs, 64 closed/8 no entry/24 unknown, immutable hash journals, separate BIST virtual model/rule books and no auto learning; ABD feed/sim/PAPER/broker fill ayrı, BIST öğrenme namespace karıştırma. XPH-0007 BQT target CLOSED; PRB-006 XPH-0035 mandatory downstream retest OPEN; XPH-0009 UQT-006 incoming OPEN; XPH-0008 LRN-004 actual-data scientific validation, full trial family, multiple testing and single-use locked OOS açık; XPH-0001 OPS/REL actual host gates açık. Gerçek feed/source rights, completeness and operational measurements not assumed. Local activation only after real host measurement; existing worker/VRAM budgets and other bots unchanged. CPU/GPU suitability and cloud durability gates maintained.
 
 Çalışma modeli: Instant varsayılan ve aktif yürütücü; yalnız gerçekten karmaşık işte Luna Medium, model geçişini Mehmet yapar. Sol Medium/Astra isteme. Kullanıcı devam dediğinde sıradaki somut işi gerçekleştir, aynı plan/özet tekrarı yok. Görevler sırayla; tek normal fast-forward commit/CI, aktif CI sırasında push yok, acceptance ve closure CI gerçek job/steps kanıtıyla doğrula. Her görevde GitHub/Notion mutabakatı, merkezi repo/risks/decisions/checkpoint/cross-phase/CI kayıtları, sonuç ve ilerleme. UQT 0/6 PLANNED; ilk UQT-001.
+
+
+## Closure record correction
+
+Closure record CI 50879058506/job 157045582367 FAILURE at governance: related cross-phase target must share original root source task (V6-AUD-005). Corrected XPH-0035 source to V6-AUD-005, keeping BQT-006 technical evidence and PRB-006 mandatory retest. Implementation acceptance CI 50878314928 remains SUCCESS; no code/validator change. Corrective closure CI pending.

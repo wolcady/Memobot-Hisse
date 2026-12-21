@@ -1960,7 +1960,7 @@
       "id": "V6-XPH-0035",
       "title": "PRB counterfactual retest — BQT shadow selected/rejected/no-entry/censored parity",
       "status": "OPEN",
-      "source_task_id": "V6-BQT-006",
+      "source_task_id": "V6-AUD-005",
       "target_task_id": "V6-PRB-006",
       "relation": "REQUIRES_RETEST",
       "severity": "MEDIUM",
@@ -1972,7 +1972,8 @@
         "docs/v6/BQT-006-BASELINE.json",
         "server/backtest/v6-bqt006-monitor.test.ts",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/50878314928",
-        "V6-XPH-0007"
+        "V6-XPH-0007",
+        "Closure CI 50879058506/job 157045582367 failed only governance: related target must share root source V6-AUD-005. Corrected source identity, BQT-006 evidence/target/retetst unchanged; no validator bypass."
       ],
       "finding_type": "SELECTION_COVERAGE",
       "target_phase_id": "V6-PRB",
