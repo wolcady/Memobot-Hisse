@@ -2,16 +2,16 @@
   "schema_version": "1.1.0",
   "plan_version": "1.1",
   "phase_id": "V6-BQT",
-  "task_id": "V6-BQT-005",
+  "task_id": "V6-BQT-006",
   "branch": "v6-foundation",
   "base_sha": "e73a442f3e09bded1eadaea567e0cc9563231c71",
   "main_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
   "head_sha": "046fa81288802dd818448cd1713fb58c3c96c7e7",
   "ci_run_id": 50875734277,
-  "status": "DONE",
+  "status": "CI_PENDING",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "BQT-005 technical DONE: native fixed 1/5-session cohort gross/net return and approximate block-bootstrap mean CI, empirical outcome interval, PIT mature/nonoverlapping label dates with embargo; quote cost stress via VAL003, validity/latency, illustrative stop/TP, all 96 candidate/rejected records (16 paper candidates, 80 rejected, synthetic only). 8/8 new focused and 6/6 affected ranking tests PASS. CI 50875734277/job 157033999226 SUCCESS; required governance, npm test and build PASS; exact SHA 046fa81288802dd818448cd1713fb58c3c96c7e7. No new dependency or production model/order activation, prior scoped repo decisions maintained, R14 BQT-001 regime gap remains. Actual real PIT data, scientific confidence calibration, entire experiment family/multiple testing and single-use locked OOS remain LRN-004/XPH-0008; XPH-0007 BQT-006, XPH-0001 OPS/REL host gates OPEN. Main/V5 protected, 0 TL, no other bot change, GPU NO host UNKNOWN. BQT 5/6, 66/146 (45.21%); BQT-006 PLANNED until closure CI.",
+  "note": "BQT-006 synthetic native decision and observation hash-chain, 96/96 records (16 candidates/80 rejected; matured 64 closed, 8 no entry, 24 unknown), explicit missing/partial/known-zero distinction, separate shared-cash BIST model and eight rule books, BIST-only isolated non-training learning ledger, 6/6 focused tests PASS. XPH-0007 BQT target proof pending standard CI; PRB-006 separate downstream retest retained. R14/R03 conditional INTEGRATE_LATER as prior unperformed benchmark gaps, no new dependency or benchmark installation; previous dispositions retained. Scientific XPH-0008, host XPH-0001 and OPS/REL unchanged; Main/V5 no change.",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",
@@ -30,7 +30,7 @@
     "execution": "CI_ONLY",
     "runtime_change": false,
     "measurement": "UNKNOWN",
-    "reason": "Synthetic scratch CPU measurement, actual target host UNKNOWN; GPU NO",
+    "reason": "Synthetic scratch CPU; actual target Windows host UNKNOWN; GPU NO",
     "shared_schedule": "NO_RUNTIME_CHANGE"
   }
 }

@@ -41,7 +41,8 @@
         "docs/v6/BQT-004-STRATEGIES.md — synthetic strategy comparison; original statuses, verification, target and acceptance gates unchanged.",
         "docs/v6/BQT-004-STRATEGIES.md — CI 50873468173/job 157026120098 SUCCESS: Validate V6 governance registers, Run npm test, Run npm run build. Exact implementation 5a880c75f99db1b2ca53c88b805a4aebde559976. Technical only, gate/status unchanged.",
         "docs/v6/BQT-005-SIGNALS.md — native synthetic signal contract only; prior gate, status, target and acceptance unchanged.",
-        "docs/v6/BQT-005-SIGNALS.md — CI 50875734277/job 157033999226 SUCCESS; required governance, npm test and build PASS; exact SHA 046fa81288802dd818448cd1713fb58c3c96c7e7. Synthetic technical only, original gate/status unchanged."
+        "docs/v6/BQT-005-SIGNALS.md — CI 50875734277/job 157033999226 SUCCESS; required governance, npm test and build PASS; exact SHA 046fa81288802dd818448cd1713fb58c3c96c7e7. Synthetic technical only, original gate/status unchanged.",
+        "docs/v6/BQT-006-MONITOR.md — synthetic technical implementation; existing gate/status preserved until verified CI."
       ],
       "owner": "V6-ODA",
       "source_task_id": "V6-GOV-001",
@@ -319,7 +320,8 @@
         "docs/v6/BQT-004-STRATEGIES.md — synthetic strategy comparison; original statuses, verification, target and acceptance gates unchanged.",
         "docs/v6/BQT-004-STRATEGIES.md — CI 50873468173/job 157026120098 SUCCESS: Validate V6 governance registers, Run npm test, Run npm run build. Exact implementation 5a880c75f99db1b2ca53c88b805a4aebde559976. Technical only, gate/status unchanged.",
         "docs/v6/BQT-005-SIGNALS.md — native synthetic signal contract only; prior gate, status, target and acceptance unchanged.",
-        "docs/v6/BQT-005-SIGNALS.md — CI 50875734277/job 157033999226 SUCCESS; required governance, npm test and build PASS; exact SHA 046fa81288802dd818448cd1713fb58c3c96c7e7. Synthetic technical only, original gate/status unchanged."
+        "docs/v6/BQT-005-SIGNALS.md — CI 50875734277/job 157033999226 SUCCESS; required governance, npm test and build PASS; exact SHA 046fa81288802dd818448cd1713fb58c3c96c7e7. Synthetic technical only, original gate/status unchanged.",
+        "docs/v6/BQT-006-MONITOR.md — synthetic technical implementation; existing gate/status preserved until verified CI."
       ],
       "owner": "V6-BDA",
       "source_task_id": "V6-GOV-001",
@@ -381,7 +383,8 @@
         "docs/v6/BQT-004-STRATEGIES.md — synthetic strategy comparison; original statuses, verification, target and acceptance gates unchanged.",
         "docs/v6/BQT-004-STRATEGIES.md — CI 50873468173/job 157026120098 SUCCESS: Validate V6 governance registers, Run npm test, Run npm run build. Exact implementation 5a880c75f99db1b2ca53c88b805a4aebde559976. Technical only, gate/status unchanged.",
         "docs/v6/BQT-005-SIGNALS.md — native synthetic signal contract only; prior gate, status, target and acceptance unchanged.",
-        "docs/v6/BQT-005-SIGNALS.md — CI 50875734277/job 157033999226 SUCCESS; required governance, npm test and build PASS; exact SHA 046fa81288802dd818448cd1713fb58c3c96c7e7. Synthetic technical only, original gate/status unchanged."
+        "docs/v6/BQT-005-SIGNALS.md — CI 50875734277/job 157033999226 SUCCESS; required governance, npm test and build PASS; exact SHA 046fa81288802dd818448cd1713fb58c3c96c7e7. Synthetic technical only, original gate/status unchanged.",
+        "docs/v6/BQT-006-MONITOR.md — synthetic technical implementation; existing gate/status preserved until verified CI."
       ],
       "owner": "V6-VAL",
       "source_task_id": "V6-GOV-001",
@@ -422,7 +425,8 @@
         "docs/v6/BQT-004-STRATEGIES.md — synthetic strategy comparison; original statuses, verification, target and acceptance gates unchanged.",
         "docs/v6/BQT-004-STRATEGIES.md — CI 50873468173/job 157026120098 SUCCESS: Validate V6 governance registers, Run npm test, Run npm run build. Exact implementation 5a880c75f99db1b2ca53c88b805a4aebde559976. Technical only, gate/status unchanged.",
         "docs/v6/BQT-005-SIGNALS.md — native synthetic signal contract only; prior gate, status, target and acceptance unchanged.",
-        "docs/v6/BQT-005-SIGNALS.md — CI 50875734277/job 157033999226 SUCCESS; required governance, npm test and build PASS; exact SHA 046fa81288802dd818448cd1713fb58c3c96c7e7. Synthetic technical only, original gate/status unchanged."
+        "docs/v6/BQT-005-SIGNALS.md — CI 50875734277/job 157033999226 SUCCESS; required governance, npm test and build PASS; exact SHA 046fa81288802dd818448cd1713fb58c3c96c7e7. Synthetic technical only, original gate/status unchanged.",
+        "docs/v6/BQT-006-MONITOR.md — synthetic technical implementation; existing gate/status preserved until verified CI."
       ],
       "owner": "V6-OPS",
       "source_task_id": "V6-GOV-004",

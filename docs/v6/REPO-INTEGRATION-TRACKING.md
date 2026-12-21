@@ -379,3 +379,12 @@ BQT-005 native fixed 1/5-session per-strategy cohort expected gross/net return, 
 ## Technical acceptance
 
 BQT-005 technical DONE: native fixed 1/5-session cohort gross/net return and approximate block-bootstrap mean CI, empirical outcome interval, PIT mature/nonoverlapping label dates with embargo; quote cost stress via VAL003, validity/latency, illustrative stop/TP, all 96 candidate/rejected records (16 paper candidates, 80 rejected, synthetic only). 8/8 new focused and 6/6 affected ranking tests PASS. CI 50875734277/job 157033999226 SUCCESS; required governance, npm test and build PASS; exact SHA 046fa81288802dd818448cd1713fb58c3c96c7e7. No new dependency or production model/order activation, prior scoped repo decisions maintained, R14 BQT-001 regime gap remains. Actual real PIT data, scientific confidence calibration, entire experiment family/multiple testing and single-use locked OOS remain LRN-004/XPH-0008; XPH-0007 BQT-006, XPH-0001 OPS/REL host gates OPEN. Main/V5 protected, 0 TL, no other bot change, GPU NO host UNKNOWN. BQT 5/6, 66/146 (45.21%); BQT-006 PLANNED until closure CI.
+
+
+## BQT phase candidate reconciliation
+
+2026-12-21 BQT scope INTEGRATE_LATER conditional oracle (R14 statsmodels): prior FAC-004 native filtered regime and BQT-001 already cover technical path; no direct package parity/benefit, exact pin/security/Windows/CPU/RAM/disk unknown; BSD-3-Clause metadata only; no approval/install; UQT-004 independent scope. docs/v6/BQT-006-MONITOR.md
+
+2026-12-21 BQT scope INTEGRATE_LATER conditional XIST calendar oracle (R03 exchange_calendars): native BDA/BQT session path retained; prior Apache-2.0 metadata; no approved install, dated official XIST parity or exact pin/security/Windows/resource advantage; UQT-001 market-specific comparison separate. docs/v6/BQT-006-MONITOR.md
+
+BQT-006 synthetic native decision and observation hash-chain, 96/96 records (16 candidates/80 rejected; matured 64 closed, 8 no entry, 24 unknown), explicit missing/partial/known-zero distinction, separate shared-cash BIST model and eight rule books, BIST-only isolated non-training learning ledger, 6/6 focused tests PASS. XPH-0007 BQT target proof pending standard CI; PRB-006 separate downstream retest retained. R14/R03 conditional INTEGRATE_LATER as prior unperformed benchmark gaps, no new dependency or benchmark installation; previous dispositions retained. Scientific XPH-0008, host XPH-0001 and OPS/REL unchanged; Main/V5 no change.

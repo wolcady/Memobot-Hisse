@@ -1,0 +1,448 @@
+{
+  "environment": {
+    "node": "v24.24.0",
+    "platform": "linux",
+    "arch": "x64",
+    "medianMonitorMs": 7.936122999999952,
+    "peakRssKiB": 101056,
+    "cpuUserMicros": 886917
+  },
+  "fixture": {
+    "decisionBatches": 1,
+    "candidates": 96,
+    "paperCandidates": 16,
+    "rejected": 80
+  },
+  "early": {
+    "PENDING": 96,
+    "CLOSED": 0,
+    "NO_ENTRY": 0,
+    "UNKNOWN": 0,
+    "LOCKED_EXCLUDED": 0
+  },
+  "first": {
+    "PENDING": 48,
+    "CLOSED": 32,
+    "NO_ENTRY": 4,
+    "UNKNOWN": 12,
+    "LOCKED_EXCLUDED": 0
+  },
+  "final": {
+    "PENDING": 0,
+    "CLOSED": 64,
+    "NO_ENTRY": 8,
+    "UNKNOWN": 24,
+    "LOCKED_EXCLUDED": 0
+  },
+  "modelBook": {
+    "id": "BIST_MODEL",
+    "freeCashMinor": 750037,
+    "reservedCashMinor": 252424,
+    "realizedNetPnlMinor": 2461,
+    "markedEquityMinor": null,
+    "unresolved": 1,
+    "allocations": 16
+  },
+  "strategyBooks": [
+    {
+      "id": "BIST_RULE_momentum_1",
+      "freeCashMinor": 516845,
+      "reservedCashMinor": 483792,
+      "realizedNetPnlMinor": 637,
+      "markedEquityMinor": null,
+      "unresolved": 1,
+      "allocations": 3
+    },
+    {
+      "id": "BIST_RULE_momentum_5",
+      "freeCashMinor": 520832,
+      "reservedCashMinor": 483792,
+      "realizedNetPnlMinor": 4624,
+      "markedEquityMinor": null,
+      "unresolved": 1,
+      "allocations": 3
+    },
+    {
+      "id": "BIST_RULE_meanReversion_1",
+      "freeCashMinor": 1001720,
+      "reservedCashMinor": 0,
+      "realizedNetPnlMinor": 1720,
+      "markedEquityMinor": 1001720,
+      "unresolved": 0,
+      "allocations": 2
+    },
+    {
+      "id": "BIST_RULE_meanReversion_5",
+      "freeCashMinor": 1007700,
+      "reservedCashMinor": 0,
+      "realizedNetPnlMinor": 7700,
+      "markedEquityMinor": 1007700,
+      "unresolved": 0,
+      "allocations": 2
+    },
+    {
+      "id": "BIST_RULE_breakout_1",
+      "freeCashMinor": 263784,
+      "reservedCashMinor": 736216,
+      "realizedNetPnlMinor": 0,
+      "markedEquityMinor": null,
+      "unresolved": 2,
+      "allocations": 3
+    },
+    {
+      "id": "BIST_RULE_breakout_5",
+      "freeCashMinor": 263784,
+      "reservedCashMinor": 736216,
+      "realizedNetPnlMinor": 0,
+      "markedEquityMinor": null,
+      "unresolved": 2,
+      "allocations": 3
+    },
+    {
+      "id": "BIST_RULE_earningsDrift_1",
+      "freeCashMinor": 1002845,
+      "reservedCashMinor": 0,
+      "realizedNetPnlMinor": 2845,
+      "markedEquityMinor": 1002845,
+      "unresolved": 0,
+      "allocations": 3
+    },
+    {
+      "id": "BIST_RULE_earningsDrift_5",
+      "freeCashMinor": 1014828,
+      "reservedCashMinor": 0,
+      "realizedNetPnlMinor": 14828,
+      "markedEquityMinor": 1014828,
+      "unresolved": 0,
+      "allocations": 3
+    }
+  ],
+  "cohorts": [
+    {
+      "strategy": "momentum",
+      "horizon": 1,
+      "modelSelected": {
+        "candidates": 0,
+        "closed": 0,
+        "noEntry": 0,
+        "unknown": 0,
+        "pending": 0,
+        "lockedExcluded": 0,
+        "meanNetReturn": null
+      },
+      "modelRejected": {
+        "candidates": 12,
+        "closed": 8,
+        "noEntry": 1,
+        "unknown": 3,
+        "pending": 0,
+        "lockedExcluded": 0,
+        "meanNetReturn": 0.003726108920191247
+      },
+      "ruleSelected": {
+        "candidates": 3,
+        "closed": 2,
+        "noEntry": 0,
+        "unknown": 1,
+        "pending": 0,
+        "lockedExcluded": 0,
+        "meanNetReturn": 0.0011558166172830674
+      },
+      "ruleUnselected": {
+        "candidates": 9,
+        "closed": 6,
+        "noEntry": 1,
+        "unknown": 2,
+        "pending": 0,
+        "lockedExcluded": 0,
+        "meanNetReturn": 0.00458287302116064
+      }
+    },
+    {
+      "strategy": "momentum",
+      "horizon": 5,
+      "modelSelected": {
+        "candidates": 3,
+        "closed": 2,
+        "noEntry": 0,
+        "unknown": 1,
+        "pending": 0,
+        "lockedExcluded": 0,
+        "meanNetReturn": 0.010007907919096594
+      },
+      "modelRejected": {
+        "candidates": 9,
+        "closed": 6,
+        "noEntry": 1,
+        "unknown": 2,
+        "pending": 0,
+        "lockedExcluded": 0,
+        "meanNetReturn": 0.020401440785262636
+      },
+      "ruleSelected": {
+        "candidates": 3,
+        "closed": 2,
+        "noEntry": 0,
+        "unknown": 1,
+        "pending": 0,
+        "lockedExcluded": 0,
+        "meanNetReturn": 0.010007907919096594
+      },
+      "ruleUnselected": {
+        "candidates": 9,
+        "closed": 6,
+        "noEntry": 1,
+        "unknown": 2,
+        "pending": 0,
+        "lockedExcluded": 0,
+        "meanNetReturn": 0.020401440785262636
+      }
+    },
+    {
+      "strategy": "meanReversion",
+      "horizon": 1,
+      "modelSelected": {
+        "candidates": 2,
+        "closed": 2,
+        "noEntry": 0,
+        "unknown": 0,
+        "pending": 0,
+        "lockedExcluded": 0,
+        "meanNetReturn": 0.004557093321886553
+      },
+      "modelRejected": {
+        "candidates": 10,
+        "closed": 6,
+        "noEntry": 1,
+        "unknown": 3,
+        "pending": 0,
+        "lockedExcluded": 0,
+        "meanNetReturn": 0.003449114119626145
+      },
+      "ruleSelected": {
+        "candidates": 2,
+        "closed": 2,
+        "noEntry": 0,
+        "unknown": 0,
+        "pending": 0,
+        "lockedExcluded": 0,
+        "meanNetReturn": 0.004557093321886553
+      },
+      "ruleUnselected": {
+        "candidates": 10,
+        "closed": 6,
+        "noEntry": 1,
+        "unknown": 3,
+        "pending": 0,
+        "lockedExcluded": 0,
+        "meanNetReturn": 0.003449114119626145
+      }
+    },
+    {
+      "strategy": "meanReversion",
+      "horizon": 5,
+      "modelSelected": {
+        "candidates": 2,
+        "closed": 2,
+        "noEntry": 0,
+        "unknown": 0,
+        "pending": 0,
+        "lockedExcluded": 0,
+        "meanNetReturn": 0.020268692328577097
+      },
+      "modelRejected": {
+        "candidates": 10,
+        "closed": 6,
+        "noEntry": 1,
+        "unknown": 3,
+        "pending": 0,
+        "lockedExcluded": 0,
+        "meanNetReturn": 0.016981179315435805
+      },
+      "ruleSelected": {
+        "candidates": 2,
+        "closed": 2,
+        "noEntry": 0,
+        "unknown": 0,
+        "pending": 0,
+        "lockedExcluded": 0,
+        "meanNetReturn": 0.020268692328577097
+      },
+      "ruleUnselected": {
+        "candidates": 10,
+        "closed": 6,
+        "noEntry": 1,
+        "unknown": 3,
+        "pending": 0,
+        "lockedExcluded": 0,
+        "meanNetReturn": 0.016981179315435805
+      }
+    },
+    {
+      "strategy": "breakout",
+      "horizon": 1,
+      "modelSelected": {
+        "candidates": 0,
+        "closed": 0,
+        "noEntry": 0,
+        "unknown": 0,
+        "pending": 0,
+        "lockedExcluded": 0,
+        "meanNetReturn": null
+      },
+      "modelRejected": {
+        "candidates": 12,
+        "closed": 8,
+        "noEntry": 1,
+        "unknown": 3,
+        "pending": 0,
+        "lockedExcluded": 0,
+        "meanNetReturn": 0.003726108920191247
+      },
+      "ruleSelected": {
+        "candidates": 3,
+        "closed": 1,
+        "noEntry": 0,
+        "unknown": 2,
+        "pending": 0,
+        "lockedExcluded": 0,
+        "meanNetReturn": 0.0015324251048279812
+      },
+      "ruleUnselected": {
+        "candidates": 9,
+        "closed": 7,
+        "noEntry": 1,
+        "unknown": 1,
+        "pending": 0,
+        "lockedExcluded": 0,
+        "meanNetReturn": 0.004039492322385999
+      }
+    },
+    {
+      "strategy": "breakout",
+      "horizon": 5,
+      "modelSelected": {
+        "candidates": 3,
+        "closed": 1,
+        "noEntry": 0,
+        "unknown": 2,
+        "pending": 0,
+        "lockedExcluded": 0,
+        "meanNetReturn": 0.011123914732691656
+      },
+      "modelRejected": {
+        "candidates": 9,
+        "closed": 7,
+        "noEntry": 1,
+        "unknown": 1,
+        "pending": 0,
+        "lockedExcluded": 0,
+        "meanNetReturn": 0.01875722083101105
+      },
+      "ruleSelected": {
+        "candidates": 3,
+        "closed": 1,
+        "noEntry": 0,
+        "unknown": 2,
+        "pending": 0,
+        "lockedExcluded": 0,
+        "meanNetReturn": 0.011123914732691656
+      },
+      "ruleUnselected": {
+        "candidates": 9,
+        "closed": 7,
+        "noEntry": 1,
+        "unknown": 1,
+        "pending": 0,
+        "lockedExcluded": 0,
+        "meanNetReturn": 0.01875722083101105
+      }
+    },
+    {
+      "strategy": "earningsDrift",
+      "horizon": 1,
+      "modelSelected": {
+        "candidates": 3,
+        "closed": 3,
+        "noEntry": 0,
+        "unknown": 0,
+        "pending": 0,
+        "lockedExcluded": 0,
+        "meanNetReturn": 0.004051611771109379
+      },
+      "modelRejected": {
+        "candidates": 9,
+        "closed": 5,
+        "noEntry": 1,
+        "unknown": 3,
+        "pending": 0,
+        "lockedExcluded": 0,
+        "meanNetReturn": 0.003530807209640368
+      },
+      "ruleSelected": {
+        "candidates": 3,
+        "closed": 3,
+        "noEntry": 0,
+        "unknown": 0,
+        "pending": 0,
+        "lockedExcluded": 0,
+        "meanNetReturn": 0.004051611771109379
+      },
+      "ruleUnselected": {
+        "candidates": 9,
+        "closed": 5,
+        "noEntry": 1,
+        "unknown": 3,
+        "pending": 0,
+        "lockedExcluded": 0,
+        "meanNetReturn": 0.003530807209640368
+      }
+    },
+    {
+      "strategy": "earningsDrift",
+      "horizon": 5,
+      "modelSelected": {
+        "candidates": 3,
+        "closed": 3,
+        "noEntry": 0,
+        "unknown": 0,
+        "pending": 0,
+        "lockedExcluded": 0,
+        "meanNetReturn": 0.01879830866675597
+      },
+      "modelRejected": {
+        "candidates": 9,
+        "closed": 5,
+        "noEntry": 1,
+        "unknown": 3,
+        "pending": 0,
+        "lockedExcluded": 0,
+        "meanNetReturn": 0.017205906909900218
+      },
+      "ruleSelected": {
+        "candidates": 3,
+        "closed": 3,
+        "noEntry": 0,
+        "unknown": 0,
+        "pending": 0,
+        "lockedExcluded": 0,
+        "meanNetReturn": 0.01879830866675597
+      },
+      "ruleUnselected": {
+        "candidates": 9,
+        "closed": 5,
+        "noEntry": 1,
+        "unknown": 3,
+        "pending": 0,
+        "lockedExcluded": 0,
+        "meanNetReturn": 0.017205906909900218
+      }
+    }
+  ],
+  "reportHash": "e2d504f6e9663b122e0ed3e18ccdc0094714623359d96ab0d9f58bb038864dfe",
+  "journalHash": "8099f13b778562f10efed727956d6986c4d1b39ea8af6a4a9d7d68dab388f878",
+  "serializedJournalBytes": 361616,
+  "scientific": "NOT_ESTABLISHED",
+  "execution": "NO_ORDERS",
+  "lockedOos": "NOT_READ_NOT_CONSUMED"
+}

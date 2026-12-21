@@ -1640,10 +1640,18 @@
       "id": "V6-BQT-006",
       "phase_id": "V6-BQT",
       "title": "İleri izleme",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 29,
-      "evidence": [],
-      "acceptance": null,
+      "evidence": [
+        "server/backtest/v6-bqt006-monitor.ts",
+        "server/backtest/v6-bqt006-fixture.ts",
+        "server/backtest/v6-bqt006-monitor.test.ts",
+        "scripts/v6-bqt006-baseline.mts",
+        "docs/v6/BQT-006-BASELINE.json",
+        "docs/v6/BQT-006-MONITOR.md",
+        "BQT-006 synthetic native decision and observation hash-chain, 96/96 records (16 candidates/80 rejected; matured 64 closed, 8 no entry, 24 unknown), explicit missing/partial/known-zero distinction, separate shared-cash BIST model and eight rule books, BIST-only isolated non-training learning ledger, 6/6 focused tests PASS. XPH-0007 BQT target proof pending standard CI; PRB-006 separate downstream retest retained. R14/R03 conditional INTEGRATE_LATER as prior unperformed benchmark gaps, no new dependency or benchmark installation; previous dispositions retained. Scientific XPH-0008, host XPH-0001 and OPS/REL unchanged; Main/V5 no change."
+      ],
+      "acceptance": "Complete PIT selected/rejected/unopened manifest, outcome coverage and unknown/censored treatment, next-session VAL-003 shadow counterfactual, separate cash-aware model/rule portfolios, immutable BIST learning/observation journals, no auto-training/orders, CI PASS; XPH-0007 technical target evidence and PRB retest inherited.",
       "commit_sha": null,
       "ci_run_id": null,
       "resource_status": "UNKNOWN"
