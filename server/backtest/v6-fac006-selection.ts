@@ -62,7 +62,6 @@ export function evaluateRegimePolicies(snapshot:Snapshot,plan:Plan,spec:Selectio
  }
  need(baselineCount===1,'exactly one baseline required')
  const baseline=policies.find(x=>x.mode==='BASELINE')!
- const firstLockedAt=snapshot.rows[plan.lockedStart]!.at
  need(plan.folds.length>=2,'insufficient validation folds')
  const validationIndex=new Map<number,string[]>()
  for(const f of plan.folds)for(const i of f.validation){const a=validationIndex.get(i)??[];a.push(f.id);validationIndex.set(i,a)}
