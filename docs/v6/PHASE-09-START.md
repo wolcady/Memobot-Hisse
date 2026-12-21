@@ -30,3 +30,6 @@ AGENTS, DONANIM, RESOURCE_BASELINE, master plan, registers, CI/REPO/NOTION/CLOUD
 
 ## FAC-003 — scoped technical acceptance
 21.12.2026 — Volatility reference [c0fc902](https://github.com/wolcady/Memobot-Hisse/commit/c0fc9022585ae51e949a1d43c58fdb08fed43a6f); [CI 50743819527 SUCCESS](https://github.com/wolcady/Memobot-Hisse/actions/runs/50743819527), job 156584908971. Governance/test/build PASS; Node 615 total, 609 passed, 6 skipped, zero failed. Rolling 5/22 sample std, EWMA, fixed-parameter GARCH/EGARCH/GJR and HAR-RV variance, ATR range ratio, PIT and contiguous window guards, explicit units, no annualization. No parameter fitting, real data, empirical comparison or economic superiority claim. XPH-0008 actual data/model verification still required at LRN-004. FAC-004 next. 58/146, FAC 3/6, 9/24.
+
+## FAC-004 in progress
+21.12.2026 — Implementing causal fixed-parameter GMM/HMM/Markov forward filters, Wilder ADX trend classification and trailing-only realized-volatility regimes. Past labels will not be smoothed or rewritten from future observations. Candidate packages V6-R14/R15/R16 remain read-only CANDIDATE; no install or adoption. HMM/GMM/Markov parameter fitting and real rolling OOS comparison remain FAC-006/LRN-004 work; XPH-0008 stays active. FAC-001..003 scoped technical DONE; FAC-004 active; global 58/146, FAC 3/6.
