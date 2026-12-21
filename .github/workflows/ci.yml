@@ -209,8 +209,8 @@ jobs:
                   if len(metadata) != 1:
                       raise RuntimeError("Unexpected wheel metadata")
                   m = email.message_from_bytes(z.read(metadata[0]))
-                  packages.append({"package":{"name":m["Name"],"ecosystem":"PyPI"},"version":m["Version"]})
-                  print(json.dumps({"name":m["Name"],"version":m["Version"],"license":(m["License-Expression"] or m["License"] or "")[:300],"classifiers":m.get_all("Classifier",[]),"license_files":[n for n in z.namelist() if ".dist-info/licenses/" in n]},default=str))
+                  packages.append({"package":{"name":str(m["Name"]),"ecosystem":"PyPI"},"version":str(m["Version"])})
+                  print(json.dumps({"name":str(m["Name"]),"version":str(m["Version"]),"license":str(m["License-Expression"] or m["License"] or "")[:300],"classifiers":[str(v) for v in m.get_all("Classifier",[])],"license_files":[n for n in z.namelist() if ".dist-info/licenses/" in n]},default=str))
           if len(packages) != 58:
               raise RuntimeError("Incomplete wheel inventory")
           req = urllib.request.Request("https://api.osv.dev/v1/querybatch",data=json.dumps({"queries":packages}).encode(),headers={"Content-Type":"application/json"})
