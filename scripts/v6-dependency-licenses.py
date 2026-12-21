@@ -3,6 +3,8 @@ import copy
 import importlib.metadata as md
 import json
 import re
+import platform
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,6 +36,11 @@ def verify(inv, npm, locks, runtime):
         require(all(row[k]==v for k,v in locks[row["name"]].items()),"Python lock drift")
         require(row["license"] in {"MIT","MIT-CMU","PSF-2.0"} and row["metadata_field"] in {"License","License-Expression"},"unreviewed Python metadata")
     require(inv["runtime_declared"]==runtime and len(runtime)==5,"runtime declaration drift")
+def windows_ci_environment(platform_name=None, version_info=None, machine=None):
+    platform_name = sys.platform if platform_name is None else platform_name
+    version_info = sys.version_info if version_info is None else version_info
+    machine = platform.machine() if machine is None else machine
+    return platform_name == "win32" and tuple(version_info[:2]) == (3, 12) and machine.lower() in {"amd64", "x86_64"}
 def verify_installed(rows):
     for row in rows:
         dist=md.distribution(row["name"])
@@ -43,7 +50,15 @@ def main():
     inv=json.loads(read("docs/v6/SEC-004-DEPENDENCY-LICENSES.json"))
     npm,locks,runtime=actual()
     verify(inv,npm,locks,runtime)
-    verify_installed(inv["python_ci"])
+    require(windows_ci_environment("win32", (3, 12, 0), "AMD64"), "Windows CI scope self-test")
+    require(not windows_ci_environment("linux", (3, 12, 0), "x86_64"), "non-Windows scope self-test")
+    require(not windows_ci_environment("win32", (3, 11, 0), "AMD64"), "Python version scope self-test")
+    require(not windows_ci_environment("win32", (3, 12, 0), "ARM64"), "architecture scope self-test")
+    if windows_ci_environment():
+        verify_installed(inv["python_ci"])
+        installed_note = "Windows x64/Python 3.12 installed versions and license metadata verified"
+    else:
+        installed_note = f"installed-package check NOT_APPLICABLE ({sys.platform}, Python {sys.version_info.major}.{sys.version_info.minor}); Windows-only lock retained and statically verified"
     for field in ("npm","python_ci","runtime_declared","distribution_authorized","runtime_activation_authorized"):
         bad=copy.deepcopy(inv)
         if field=="npm":
@@ -60,6 +75,6 @@ def main():
             pass
         else:
             raise AssertionError("invalid inventory accepted")
-    print("SEC-004 dependency inventory PASS: 191 npm, 9 CI Python, 5 unresolved runtime declarations, five negative checks; no distribution authorization.")
+    print(f"SEC-004 dependency inventory PASS: 191 npm, 9 CI Python, 5 unresolved runtime declarations; {installed_note}; no distribution authorization.")
 if __name__=="__main__":
     main()
