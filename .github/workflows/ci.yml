@@ -280,7 +280,7 @@ jobs:
     if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/v6-foundation' && contains(github.event.head_commit.message, '[bqt002-qlib-preflight]') }}
     needs: windows-validation
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -555,4 +555,31 @@ jobs:
           findings=[{"package":q,"vulns":v.get("vulns")} for q,v in zip(queries,results) if v.get("vulns")]
           print("OSV_CLOSURE",json.dumps(findings),flush=True)
           assert not findings
+          PY
+      - name: Verify locked wheels and inspect license notices
+        run: |
+          python -m pip --isolated download --require-hashes --only-binary=:all: --no-deps --index-url https://pypi.org/simple -r "$RUNNER_TEMP/qlib.lock" -d "$RUNNER_TEMP/qlib-wheels"
+          python - <<'PY'
+          import hashlib, pathlib, os, zipfile, email, json
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])
+          expected={line.split("sha256:")[1] for line in (root/"qlib.lock").read_text().splitlines() if line.strip()}
+          actual=set()
+          total=0
+          for wheel in sorted((root/"qlib-wheels").glob("*.whl")):
+              with wheel.open("rb") as stream:
+                  digest=hashlib.file_digest(stream,"sha256").hexdigest()
+              assert digest in expected,wheel.name
+              actual.add(digest)
+              total+=wheel.stat().st_size
+              with zipfile.ZipFile(wheel) as z:
+                  metadata=[n for n in z.namelist() if n.count("/")==1 and n.endswith(".dist-info/METADATA")]
+                  assert len(metadata)==1,wheel.name
+                  m=email.message_from_bytes(z.read(metadata[0]))
+                  notices=[n for n in z.namelist() if ".dist-info/" in n and ("license" in n.lower() or "notice" in n.lower()) and not n.endswith("/")]
+                  print("WHEEL_LICENSE",m["Name"],m["Version"],str(m.get("License-Expression") or m.get("License") or "")[:150],json.dumps(notices),flush=True)
+                  if str(m["Name"]).lower() in ("huey","lightgbm"):
+                      for n in notices:
+                          print("MISSING_METADATA_NOTICE",m["Name"],n,z.read(n)[:3500].decode("utf-8","replace"),flush=True)
+          assert actual==expected,(len(actual),len(expected))
+          print("WHEEL_HASH_PASS",len(actual),"download_bytes",total)
           PY
