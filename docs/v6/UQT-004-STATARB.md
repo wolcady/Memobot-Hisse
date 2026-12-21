@@ -1,20 +1,18 @@
 # UQT-004 — US statistical arbitrage
 
-Status: IN_PROGRESS. Paper Only; 0 TL; Main/V5 unchanged. Research diagnostics only; no short/borrow execution or model activation.
+Status: DONE — synthetic technical acceptance only. Paper Only; 0 TL; Main/V5 unchanged. Diagnostics only; no short/borrow execution, broker calls, PAPER, orders, recommendation or model activation.
 
-## Master Plan scope
+## Implementation
 
-Explore Engle–Granger/Johansen cointegration, OLS/Kalman hedge ratios and PCA residual candidates on a US-only daily USD universe. Short and borrow constraints are research inputs and remain a hard no-trade boundary. Do not transfer BIST signals or results.
+- Validates a US_DAILY, USD, 1d pair with SPY benchmark identity, common price basis, universe manifest hash, exact as-of cutoff and source hashes. Input dates must be unique, ordered, and known by their own session; prices must be positive.
+- Runs chronological folds. Log-price OLS, Kalman hedge ratio, Engle–Granger residual ADF, Johansen trace and pair-return PCA diagnostics are fitted on the training slice only. OLS validation residuals and spread z-scores use the fixed training fit/distribution.
+- OLS reports hedge ratio/intercept/R² and residual standard deviation. The bounded two-state Kalman filter reports its terminal hedge ratio/intercept.
+- Engle–Granger uses a no-lag residual ADF with constant; it reports gamma, t-statistic and conditional AR half-life only when gamma is negative. It emits no p-value or critical-value claim.
+- Johansen uses a two-variable, no-lag, no-deterministic-term trace calculation. P-values, critical values and rank inference deliberately remain UNKNOWN.
+- PCA calculates the first principal component and residual candidate on training-window pair returns; no signal or position is generated. All degeneracy, singular matrix, invalid cohort, duplicate date and future-known bars fail closed.
+- Seven focused synthetic tests cover OLS recovery/degeneracy, ADF output limits, Johansen finite output without rank claims, Kalman tracking, PCA residual diagnostics, deterministic chronological folds/no trades and invalid-input rejection.
+- CI 50915038120/job 157169208133 passed governance validation, full npm test (688 total, 682 pass, 6 skipped, 0 fail), and build.
 
-## Technical plan
+## Limits and safety
 
-- Define aligned US instrument pairs/baskets with one exact daily feed, USD currency, price basis, point-in-time membership, timestamp, as-of cutoff and source hashes. Missing/non-overlapping bars, corporate-action basis mismatch, stale borrow inputs and duplicate sessions fail closed.
-- Compute log-price OLS hedge ratios within training windows only; retain fit window, residual, condition/degeneracy diagnostics, and avoid use of future validation/OOS values.
-- Implement an Engle–Granger residual stationarity diagnostic with explicit deterministic term and lag convention. Johansen rank/trace calculations need deterministic small-matrix golden cases and must report insufficient sample/near-singular cases as UNKNOWN.
-- Compare rolling OLS and bounded Kalman hedge ratios, plus PCA residual candidates, using chronological VAL-002 folds. Record residual half-life, spread z-score and turnover only when their assumptions and sample are adequate.
-- Keep statistical diagnostics distinct from a tradable pair. If a hypothetical short leg is represented, require explicit locate/borrow availability, fee, expiry and two-leg exposure as research metadata; unavailable or stale fields veto the candidate. No broker calls, shorts, PAPER, or orders in this task.
-- Synthetic acceptance can establish numerical consistency, PIT boundaries and fail-closed behavior only. Actual US pair stability, borrow availability/fees, costs, real data rights, predictive merit and locked OOS remain UNKNOWN and stay behind XPH-0008.
-
-## Candidate handling
-
-Use dependency-free native TypeScript first. Do not install statsmodels, arch, filterpy, sklearn or other packages. External implementations require a separate candidate review and measurable incremental benefit. Main/V5 remain unchanged.
+This proves only synthetic numerical and input-contract behavior. Actual US pair stability, historical membership/price-basis completeness, borrow/locate availability and fees, spread execution cost, data rights, predictive merit, scientific locked OOS and target-host resources remain UNKNOWN. Borrow was not evaluated. Locked OOS was not read or consumed. XPH-0008 remains open. UQT-004 is DONE; UQT phase remains IN_PROGRESS (4/6).

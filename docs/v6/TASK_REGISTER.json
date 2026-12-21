@@ -1717,15 +1717,17 @@
       "id": "V6-UQT-004",
       "phase_id": "V6-UQT",
       "title": "StatArb",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "plan_page": 30,
       "evidence": [
         "docs/v6/UQT-004-STATARB.md",
-        "docs/v6/MASTER_PLAN.md — V6-UQT-004 scope: Engle–Granger/Johansen, Kalman/OLS hedge ratio, PCA residual; short/borrow only research."
+        "server/backtest/v6-uqt004-statarb.ts",
+        "server/backtest/v6-uqt004-statarb.test.ts",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50915038120"
       ],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "acceptance": "Synthetic technical acceptance only: validated US_DAILY/USD/SPY identity, same price basis and point-in-time known-at bars; chronological train/validation folds; train-only log-price OLS, bounded scalar two-state Kalman hedge ratio, Engle–Granger residual ADF t-stat with half-life only when gamma<0, two-variable no-lag Johansen trace with p-value/critical values/rank inference UNKNOWN, and training-window PCA residual diagnostic. OLS residual standard deviation and validation spread z-scores are diagnostics, not trade signals. Degenerate/singular/invalid inputs fail closed. No borrow evaluation, short execution, broker/PAPER/orders, locked-OOS consumption or activation. Real pair stability, actual borrow/costs, rights, scientific OOS and target-host resources remain UNKNOWN; XPH-0008 remains open.",
+      "commit_sha": "66c4d984aa7b157d10afa91ac178b3257e74833d",
+      "ci_run_id": 50915038120,
       "resource_status": "UNKNOWN"
     },
     {
