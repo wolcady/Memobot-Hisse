@@ -1734,9 +1734,12 @@
       "id": "V6-UQT-005",
       "phase_id": "V6-UQT",
       "title": "Portföy adayları",
-      "status": "PLANNED",
+      "status": "IN_PROGRESS",
       "plan_page": 30,
-      "evidence": [],
+      "evidence": [
+        "docs/v6/UQT-005-PORTFOLIO-CANDIDATES.md",
+        "docs/v6/MASTER_PLAN.md — V6-UQT-005 scope: portfolio candidates, stop/TP, MFE/MAE, limit/slippage; options direction context remains independent."
+      ],
       "acceptance": null,
       "commit_sha": null,
       "ci_run_id": null,
