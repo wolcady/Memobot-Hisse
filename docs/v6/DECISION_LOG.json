@@ -1733,6 +1733,43 @@
           "ci_run_id": 50873468173
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0045",
+      "phase_id": "V6-BQT",
+      "source_task_id": "V6-BQT-005",
+      "owner": "V6-BQT",
+      "category": "DESIGN",
+      "title": "BQT-005 fixed native paper expected return and signal contract",
+      "status": "DONE",
+      "approval_ref": null,
+      "evidence": [
+        "docs/v6/BQT-005-SIGNALS.md",
+        "docs/v6/BQT-005-BASELINE.json",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50875734277"
+      ],
+      "rationale": "BQT-005 technical DONE: native fixed 1/5-session cohort gross/net return and approximate block-bootstrap mean CI, empirical outcome interval, PIT mature/nonoverlapping label dates with embargo; quote cost stress via VAL003, validity/latency, illustrative stop/TP, all 96 candidate/rejected records (16 paper candidates, 80 rejected, synthetic only). 8/8 new focused and 6/6 affected ranking tests PASS. CI 50875734277/job 157033999226 SUCCESS; required governance, npm test and build PASS; exact SHA 046fa81288802dd818448cd1713fb58c3c96c7e7. No new dependency or production model/order activation, prior scoped repo decisions maintained, R14 BQT-001 regime gap remains. Actual real PIT data, scientific confidence calibration, entire experiment family/multiple testing and single-use locked OOS remain LRN-004/XPH-0008; XPH-0007 BQT-006, XPH-0001 OPS/REL host gates OPEN. Main/V5 protected, 0 TL, no other bot change, GPU NO host UNKNOWN. BQT 5/6, 66/146 (45.21%); BQT-006 PLANNED until closure CI.",
+      "alternatives": [
+        "Native cohort calibration and VAL cost stress (selected)",
+        "Treat rank score as return (rejected units mismatch)",
+        "Automated model/order activation (out of scope)"
+      ],
+      "consequences": "No risk-policy change, external package, real orders or scientific acceptance; XPH gates preserved.",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Technical evidence verified; no real-data/model/order authorization.",
+          "evidence": [
+            "docs/v6/BQT-005-SIGNALS.md",
+            "docs/v6/BQT-005-BASELINE.json",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50875734277"
+          ],
+          "approval_ref": null,
+          "commit_sha": "046fa81288802dd818448cd1713fb58c3c96c7e7",
+          "ci_run_id": 50875734277
+        }
+      ]
     }
   ]
 }

@@ -24,7 +24,8 @@
         "docs/v6/BQT-002-BIST-FACTORS.md — BQT-002 preserves existing gate/status; synthetic PIT reference, actual data and source rights remain unverified.",
         "docs/v6/BQT-004-STRATEGIES.md — synthetic strategy comparison; original statuses, verification, target and acceptance gates unchanged.",
         "docs/v6/BQT-004-STRATEGIES.md — CI 50873468173/job 157026120098 SUCCESS: Validate V6 governance registers, Run npm test, Run npm run build. Exact implementation 5a880c75f99db1b2ca53c88b805a4aebde559976. Technical only, gate/status unchanged.",
-        "docs/v6/BQT-005-SIGNALS.md — native synthetic signal contract only; prior gate, status, target and acceptance unchanged."
+        "docs/v6/BQT-005-SIGNALS.md — native synthetic signal contract only; prior gate, status, target and acceptance unchanged.",
+        "docs/v6/BQT-005-SIGNALS.md — CI 50875734277/job 157033999226 SUCCESS; required governance, npm test and build PASS; exact SHA 046fa81288802dd818448cd1713fb58c3c96c7e7. Synthetic technical only, original gate/status unchanged."
       ],
       "finding_type": "HARDWARE_REVISION",
       "target_phase_id": "V6-OPS",
@@ -359,7 +360,8 @@
         "docs/v6/BQT-003-RANKING.md — technical closure synthetic only; original acceptance, target, verification and status unchanged. CI 50870975362",
         "docs/v6/BQT-004-STRATEGIES.md — synthetic strategy comparison; original statuses, verification, target and acceptance gates unchanged.",
         "docs/v6/BQT-004-STRATEGIES.md — CI 50873468173/job 157026120098 SUCCESS: Validate V6 governance registers, Run npm test, Run npm run build. Exact implementation 5a880c75f99db1b2ca53c88b805a4aebde559976. Technical only, gate/status unchanged.",
-        "docs/v6/BQT-005-SIGNALS.md — native synthetic signal contract only; prior gate, status, target and acceptance unchanged."
+        "docs/v6/BQT-005-SIGNALS.md — native synthetic signal contract only; prior gate, status, target and acceptance unchanged.",
+        "docs/v6/BQT-005-SIGNALS.md — CI 50875734277/job 157033999226 SUCCESS; required governance, npm test and build PASS; exact SHA 046fa81288802dd818448cd1713fb58c3c96c7e7. Synthetic technical only, original gate/status unchanged."
       ],
       "finding_type": "SELECTION_COVERAGE",
       "target_phase_id": "V6-BQT",
@@ -416,7 +418,8 @@
         "docs/v6/BQT-003-RANKING.md — technical closure synthetic only; original acceptance, target, verification and status unchanged. CI 50870975362",
         "docs/v6/BQT-004-STRATEGIES.md — synthetic strategy comparison; original statuses, verification, target and acceptance gates unchanged.",
         "docs/v6/BQT-004-STRATEGIES.md — CI 50873468173/job 157026120098 SUCCESS: Validate V6 governance registers, Run npm test, Run npm run build. Exact implementation 5a880c75f99db1b2ca53c88b805a4aebde559976. Technical only, gate/status unchanged.",
-        "docs/v6/BQT-005-SIGNALS.md — native synthetic signal contract only; prior gate, status, target and acceptance unchanged."
+        "docs/v6/BQT-005-SIGNALS.md — native synthetic signal contract only; prior gate, status, target and acceptance unchanged.",
+        "docs/v6/BQT-005-SIGNALS.md — CI 50875734277/job 157033999226 SUCCESS; required governance, npm test and build PASS; exact SHA 046fa81288802dd818448cd1713fb58c3c96c7e7. Synthetic technical only, original gate/status unchanged."
       ],
       "finding_type": "VALIDATION_SCOPE",
       "target_phase_id": "V6-LRN",

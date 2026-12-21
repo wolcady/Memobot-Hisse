@@ -200,7 +200,8 @@
       "dataset_id": null,
       "model_id": null,
       "evidence": [
-        "docs/v6/BQT-004-BASELINE.json — fixed synthetic technical family includes momentum, mean reversion, breakout and earnings drift; scientific experiment remains PLANNED, no locked OOS accessed."
+        "docs/v6/BQT-004-BASELINE.json — fixed synthetic technical family includes momentum, mean reversion, breakout and earnings drift; scientific experiment remains PLANNED, no locked OOS accessed.",
+        "docs/v6/BQT-005-BASELINE.json — all eight fixed synthetic strategy/horizon combinations (incl breakout) recorded together; actual scientific experiment still PLANNED, locked OOS not consumed."
       ]
     },
     {
@@ -211,7 +212,8 @@
       "dataset_id": null,
       "model_id": null,
       "evidence": [
-        "docs/v6/BQT-004-BASELINE.json — fixed synthetic technical family includes momentum, mean reversion, breakout and earnings drift; scientific experiment remains PLANNED, no locked OOS accessed."
+        "docs/v6/BQT-004-BASELINE.json — fixed synthetic technical family includes momentum, mean reversion, breakout and earnings drift; scientific experiment remains PLANNED, no locked OOS accessed.",
+        "docs/v6/BQT-005-BASELINE.json — all eight fixed synthetic strategy/horizon combinations (incl breakout) recorded together; actual scientific experiment still PLANNED, locked OOS not consumed."
       ]
     },
     {
@@ -222,7 +224,8 @@
       "dataset_id": null,
       "model_id": null,
       "evidence": [
-        "docs/v6/BQT-004-BASELINE.json — fixed synthetic technical family includes momentum, mean reversion, breakout and earnings drift; scientific experiment remains PLANNED, no locked OOS accessed."
+        "docs/v6/BQT-004-BASELINE.json — fixed synthetic technical family includes momentum, mean reversion, breakout and earnings drift; scientific experiment remains PLANNED, no locked OOS accessed.",
+        "docs/v6/BQT-005-BASELINE.json — all eight fixed synthetic strategy/horizon combinations (incl breakout) recorded together; actual scientific experiment still PLANNED, locked OOS not consumed."
       ]
     },
     {

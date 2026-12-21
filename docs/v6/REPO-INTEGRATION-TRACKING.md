@@ -374,3 +374,8 @@ BQT-004 technical DONE: four fixed native long-only strategies, same synthetic 6
 ## BQT-005 signal contract — repo disposition
 
 BQT-005 native fixed 1/5-session per-strategy cohort expected gross/net return, approximate bootstrap mean CI and empirical outcome interval; BQT/FAC/VAL reuse, PIT labels/chronology/embargo/nonoverlap, known quote costs/latency/validity/stop/target, 96 candidate and reject records, no orders. 8/8 new local tests and 6/6 affected BQT-003 regression PASS. No new repo dependency or candidate benchmark, prior decisions retained; R14 separate regime gap remains. Scientific/host/OOS gates unchanged. CI pending. docs/v6/BQT-005-SIGNALS.md
+
+
+## Technical acceptance
+
+BQT-005 technical DONE: native fixed 1/5-session cohort gross/net return and approximate block-bootstrap mean CI, empirical outcome interval, PIT mature/nonoverlapping label dates with embargo; quote cost stress via VAL003, validity/latency, illustrative stop/TP, all 96 candidate/rejected records (16 paper candidates, 80 rejected, synthetic only). 8/8 new focused and 6/6 affected ranking tests PASS. CI 50875734277/job 157033999226 SUCCESS; required governance, npm test and build PASS; exact SHA 046fa81288802dd818448cd1713fb58c3c96c7e7. No new dependency or production model/order activation, prior scoped repo decisions maintained, R14 BQT-001 regime gap remains. Actual real PIT data, scientific confidence calibration, entire experiment family/multiple testing and single-use locked OOS remain LRN-004/XPH-0008; XPH-0007 BQT-006, XPH-0001 OPS/REL host gates OPEN. Main/V5 protected, 0 TL, no other bot change, GPU NO host UNKNOWN. BQT 5/6, 66/146 (45.21%); BQT-006 PLANNED until closure CI.
