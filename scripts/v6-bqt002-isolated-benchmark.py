@@ -1,4 +1,5 @@
 """Opt-in BQT-002 synthetic candidate probe. Runs only in a disposable GitHub job."""
+# Qlib is wheel-probed separately because its gym extra is unavailable in Windows binary-only CI.
 import importlib
 import json
 import platform
