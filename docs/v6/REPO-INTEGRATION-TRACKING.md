@@ -317,3 +317,18 @@ For BQT-001 specifically, XPH-0007 remains OPEN for complete selected/rejected/u
 ## BQT-002 — native implementation and candidate gates (2026-12-21)
 
 See [BQT-002 BIST factor reference](BQT-002-BIST-FACTORS.md) for the seven scoped decisions, candidate release metadata, native baseline, parity/resource criteria and outstanding approval. R06 INTEGRATE_LATER (existing evidence reused, authorized new partition only); R05/R08/R24/R55/ALT-FAC-01 BENCHMARK_REQUIRED; ALT-FAC-02 REJECT. No candidate package installed or integrated. BQT-002 not DONE pending comparison decisions; no prior phase reopened.
+
+## BQT-002 — extended isolated comparator (2026-12-21)
+
+2026-12-21 BQT-002 extended isolated CI 50810402855/job 156806763457 SUCCESS; commit e1e10271b95d71b76147e30cda4d93e304023cc5. 
+
+| Candidate | Scoped finding |
+|---|---|
+| V6-R05 | REJECT for measured row conversion route: 100k parity passed, native Python p50/p95 89.850/92.286 ms vs Polars 275.071/292.352 ms; tracked Python peak 17,602,016 vs 23,987,897 bytes. Lazy authorized PIT partition/native TS comparison remains BENCHMARK_REQUIRED; not a general rejection. |
+| V6-R06 | INTEGRATE_LATER; prior 100k/1m evidence reused; no new authorized partition available, no integration. |
+| V6-R08 | BENCHMARK_REQUIRED; Windows binary-only gym closure unavailable, wheel download only; no formula execution. No integration; compatible isolation or explicit scoped disposition needed. |
+| V6-R24 | BENCHMARK_REQUIRED; synthetic 1D/2D Spearman rank IC, rank autocorrelation and fixed-membership quantile turnover parity passed; p50/p95 40.278/41.578 ms, tracked Python peak 197,061 bytes. No FAC-002 direct parity, nontrivial turnover/decay or incremental benefit established. |
+| V6-R55 | REJECT for measured validation route: six cases (one valid, five invalid) matched native Python checks; p50/p95 native 0.608/0.729 ms vs Pandera 1.986/2.149 ms; tracked peaks 13,925 vs 26,649 bytes. Full mixed basis/vintage/native TS parity remains BENCHMARK_REQUIRED if tabular backend selected. |
+| ALT-FAC-01 / ALT-FAC-02 | ALT-FAC-01 TA-Lib: clean-series ATR/ADX/EMA/ROC parity vs independent Python formulas PASS; existing FAC/strategy initialization/missing-data conventions and resource benefit remain unverified; BENCHMARK_REQUIRED. ALT-FAC-02 ta REJECT unchanged. |
+
+See [technical evidence](BQT-002-BIST-FACTORS.md). Current task CI_PASSED, not DONE. No approval to integrate, native TS comparisons and actual host/source gates remain open.
