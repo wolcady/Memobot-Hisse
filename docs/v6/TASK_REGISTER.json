@@ -1717,9 +1717,12 @@
       "id": "V6-UQT-004",
       "phase_id": "V6-UQT",
       "title": "StatArb",
-      "status": "PLANNED",
+      "status": "IN_PROGRESS",
       "plan_page": 30,
-      "evidence": [],
+      "evidence": [
+        "docs/v6/UQT-004-STATARB.md",
+        "docs/v6/MASTER_PLAN.md — V6-UQT-004 scope: Engle–Granger/Johansen, Kalman/OLS hedge ratio, PCA residual; short/borrow only research."
+      ],
       "acceptance": null,
       "commit_sha": null,
       "ci_run_id": null,
