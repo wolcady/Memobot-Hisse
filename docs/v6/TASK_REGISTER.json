@@ -1416,10 +1416,16 @@
       "id": "V6-FAC-001",
       "phase_id": "V6-FAC",
       "title": "Faktörler",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 28,
-      "evidence": [],
-      "acceptance": null,
+      "evidence": [
+        "docs/v6/PHASE-09-START.md",
+        "docs/v6/FAC-001-FACTORS.md",
+        "server/backtest/v6-fac001-factors.ts",
+        "server/backtest/v6-fac001-factors.test.ts",
+        "21.12.2026 — VAL closure exact 181f259f773bdb3fb290b4778996b75dc3a970df / CI 50734833872 / job 156556702405 SUCCESS governance/test/build, Main unchanged, zero queued/active. FAC-001 standalone dependency-free versioned 11-factor synthetic reference, PIT availability/contiguous warmup, separate BIST/US/OPT namespaced coverage and explicit unavailable values; 13/13 focused Node local PASS, full tsc/npm standard CI pending. All nine FAC candidates and two alternatives read-only screened; no new dependency or approval. Actual source/manifest, rights, data performance, target host UNKNOWN; XPH-0008 LRN-004 active and OPS/REL gates retained; GPU NO tiny CPU reference, no runtime/model/order/cost/Main/V5/shared schedule change. Notion entry sync succeeded; post-push CI_PENDING sync required. 55/146 (37.67%), 9/24 (37.50%), FAC 0/6."
+      ],
+      "acceptance": "Deterministic synthetic 11-factor family, point-in-time availability and contiguous warmup, missing/N/A coverage, benchmark and independent engine/feed namespace; real source/model validation separate.",
       "commit_sha": null,
       "ci_run_id": null,
       "resource_status": "UNKNOWN"

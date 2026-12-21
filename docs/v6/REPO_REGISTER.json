@@ -110,7 +110,9 @@
       "status": "CANDIDATE",
       "pin": null,
       "license": null,
-      "evidence": []
+      "evidence": [
+        "21.12.2026 FAC entry: Alpha158/360 candidate; inspect source-only historical OHLCV/VWAP normalization, no full feature parity; FAC-001/002; upstream metadata license MIT, archived false; not pinned; no adoption/installation; direct/transitive audit, compatibility, mathematical parity and host resource UNKNOWN. docs/v6/PHASE-09-START.md"
+      ]
     },
     {
       "id": "V6-R09",
@@ -127,7 +129,8 @@
         "CI 50663357223 actual Windows/Python 3.12 binary-only resolver, 67 exact wheel hashes, candidate manifest docs/v6/VAL-001-VECTORBT-WHEEL-CANDIDATES.json. Scoped wheel/license/PyPI advisory gate and isolated actual adapter pending; no runtime approval.",
         "CI 50664109181 / job 156333245779 overall SUCCESS but BLOCKED_REGISTRY_GATE, 62/67 passed. Five exact official license metadata cues reviewed and narrow pin-bound parser corrected; actual comparator not run, no waiver or runtime approval.",
         "CI 50664609452/job 156334814953 actual isolated VectorBT 1.2.2 PASS, 67 hash-verified wheel bytes, 160047050 bytes, six fills and 12 cash/equity points matched synthetic external signed orders. Cold import/JIT fixture 15.984s; no production integration or scientific/host acceptance.",
-        "Scoped benchmark accepted in VAL-001; candidate status retained, no production integration approval."
+        "Scoped benchmark accepted in VAL-001; candidate status retained, no production integration approval.",
+        "21.12.2026 FAC entry: Vectorized benchmark; VAL-001 scoped comparator retained, no rerun; FAC-006; upstream metadata license NOASSERTION, archived false; prior accepted pin preserved; no adoption/installation; direct/transitive audit, compatibility, mathematical parity and host resource UNKNOWN. docs/v6/PHASE-09-START.md"
       ]
     },
     {
@@ -177,7 +180,9 @@
       "status": "CANDIDATE",
       "pin": null,
       "license": null,
-      "evidence": []
+      "evidence": [
+        "21.12.2026 FAC entry: GARCH/EGARCH/GJR volatility comparator FAC-003; upstream metadata license NOASSERTION, archived false; not pinned; no adoption/installation; direct/transitive audit, compatibility, mathematical parity and host resource UNKNOWN. docs/v6/PHASE-09-START.md"
+      ]
     },
     {
       "id": "V6-R14",
@@ -186,7 +191,9 @@
       "status": "CANDIDATE",
       "pin": null,
       "license": null,
-      "evidence": []
+      "evidence": [
+        "21.12.2026 FAC entry: Markov switching and econometric comparator FAC-003/004; upstream metadata license BSD-3-Clause, archived false; not pinned; no adoption/installation; direct/transitive audit, compatibility, mathematical parity and host resource UNKNOWN. docs/v6/PHASE-09-START.md"
+      ]
     },
     {
       "id": "V6-R15",
@@ -195,7 +202,9 @@
       "status": "CANDIDATE",
       "pin": null,
       "license": null,
-      "evidence": []
+      "evidence": [
+        "21.12.2026 FAC entry: HMM regime challenger FAC-004; upstream metadata license BSD-3-Clause, archived false; not pinned; no adoption/installation; direct/transitive audit, compatibility, mathematical parity and host resource UNKNOWN. docs/v6/PHASE-09-START.md"
+      ]
     },
     {
       "id": "V6-R16",
@@ -204,7 +213,9 @@
       "status": "CANDIDATE",
       "pin": null,
       "license": null,
-      "evidence": []
+      "evidence": [
+        "21.12.2026 FAC entry: GMM/selection and preprocessing FAC-002/004/006; upstream metadata license BSD-3-Clause, archived false; not pinned; no adoption/installation; direct/transitive audit, compatibility, mathematical parity and host resource UNKNOWN. docs/v6/PHASE-09-START.md"
+      ]
     },
     {
       "id": "V6-R17",
@@ -276,7 +287,9 @@
       "status": "CANDIDATE",
       "pin": null,
       "license": null,
-      "evidence": []
+      "evidence": [
+        "21.12.2026 FAC entry: IC/Rank IC/turnover factor-analysis comparator FAC-002; upstream metadata license Apache-2.0, archived false; not pinned; no adoption/installation; direct/transitive audit, compatibility, mathematical parity and host resource UNKNOWN. docs/v6/PHASE-09-START.md"
+      ]
     },
     {
       "id": "V6-R25",
@@ -339,7 +352,9 @@
       "status": "CANDIDATE",
       "pin": null,
       "license": null,
-      "evidence": []
+      "evidence": [
+        "21.12.2026 FAC entry: Change-point benchmark, detection must be causal rather than retrospective FAC-004; upstream metadata license BSD-2-Clause, archived false; not pinned; no adoption/installation; direct/transitive audit, compatibility, mathematical parity and host resource UNKNOWN. docs/v6/PHASE-09-START.md"
+      ]
     },
     {
       "id": "V6-R32",
@@ -420,7 +435,9 @@
       "status": "CANDIDATE",
       "pin": null,
       "license": null,
-      "evidence": []
+      "evidence": [
+        "21.12.2026 FAC entry: Vectorized CPU numerical comparator FAC-001/003; large batches may be suitable for measured GPU alternative at OPS-002; no install; upstream metadata license NOASSERTION, archived false; not pinned; no adoption/installation; direct/transitive audit, compatibility, mathematical parity and host resource UNKNOWN. docs/v6/PHASE-09-START.md"
+      ]
     },
     {
       "id": "V6-R41",

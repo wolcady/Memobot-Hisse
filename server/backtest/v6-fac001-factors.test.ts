@@ -1,0 +1,22 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {factors} from './v6-fac001-factors.ts'
+import type {Input, Series, Financial} from './v6-fac001-factors.ts'
+const bars=Array.from({length:21},(_,i)=>({seq:i,at:i+1,knownAt:i+1,open:100+i,high:101+i,low:99+i,close:100+i,volume:10+i}))
+const series:Series={engine:'US',symbol:'FIX',feed:'synthetic',currency:'USD',interval:'1d',priceBasis:'RAW',bars}
+const f:Financial={periodEnd:1,knownAt:3,currency:'USD',equity:100,assets:200,debt:50,netIncome:20,revenue:120,priorComparableRevenue:100,shares:2}
+const input:Input={series,asOf:21,expectedSeq:20,sourceHash:'a'.repeat(64),financials:[f]}
+const near=(a:number|null,b:number)=>assert.ok(a!==null&&Math.abs(a-b)<1e-12)
+test('golden momentum reversal volume and structure',()=>{const v=factors(input).values;near(v.momentum20.value,.2);near(v.reversal1.value,1-120/119);near(v.volumeRelative20.value,30/19.5);near(v.technicalSma20Gap.value,120/110.5-1)})
+test('golden fundamentals and dollar liquidity',()=>{const v=factors(input).values;near(v.qualityEquityAssets.value,.5);near(v.valueBookPrice.value,50/120);near(v.profitabilityROA.value,.1);near(v.growthRevenue.value,.2);near(v.liquidityNotional20.value,bars.slice(1).reduce((s,b)=>s+b.close*b.volume,0)/20)})
+test('beta identical returns',()=>near(factors({...input,benchmark:{...series,symbol:'BM'}}).values.beta20.value,1))
+test('sample volatility individual return reference',()=>{const r=bars.slice(1).map((b,i)=>b.close/bars[i]!.close-1); const m=r.reduce((s,x)=>s+x)/20;near(factors(input).values.volatility20.value,Math.sqrt(r.reduce((s,x)=>s+(x-m)**2,0)/19))})
+test('unpublished revision and future bar cannot alter snapshot',()=>{const result=factors(input);assert.deepEqual(factors({...input,series:{...series,bars:[...bars,{...bars[20]!,seq:21,at:22,knownAt:22,close:999}]},financials:[f,{...f,knownAt:22,equity:999}]}),result)})
+test('latest available revision used independent of input order',()=>{const revised={...f,knownAt:20,equity:80};assert.deepEqual(factors({...input,financials:[revised,f]}),factors({...input,financials:[f,revised]}));near(factors({...input,financials:[f,revised]}).values.qualityEquityAssets.value,.4)})
+test('missing or late session does not bridge',()=>{let b=bars.filter(x=>x.seq!==19);assert.equal(factors({...input,series:{...series,bars:b}}).values.reversal1.status,'MISSING');b=bars.map(x=>x.seq===20?{...x,knownAt:22}:x);assert.equal(factors({...input,series:{...series,bars:b}}).values.momentum20.status,'MISSING')})
+test('option fundamentals and notional unavailable; engine isolated',()=>{const o=factors({...input,series:{...series,engine:'OPT'}});assert.equal(o.coverage.notApplicable,5);assert.notEqual(o.modelNamespace,factors(input).modelNamespace);assert.equal(o.values.valueBookPrice.status,'NOT_APPLICABLE')})
+test('mixed benchmark cohort and duplicate bars rejected',()=>{assert.throws(()=>factors({...input,benchmark:{...series,symbol:'BM',engine:'BIST'}}),/cohort/);assert.throws(()=>factors({...input,series:{...series,bars:[...bars,bars[20]!]}}),/chronology/)})
+test('currency mismatch and adjusted prices no fundamental price or notional',()=>{assert.equal(factors({...input,financials:[{...f,currency:'TRY'}]}).values.qualityEquityAssets.status,'MISSING');const v=factors({...input,series:{...series,priceBasis:'PIT_ADJUSTED'}}).values;assert.equal(v.valueBookPrice.status,'MISSING');assert.equal(v.liquidityNotional20.status,'MISSING')})
+test('zero variance benchmark and zero denominator explicit missing',()=>{const v=factors({...input,benchmark:{...series,symbol:'BM',bars:bars.map(b=>({...b,close:100,open:100,high:101,low:99}))},financials:[{...f,assets:0,shares:0,priorComparableRevenue:0}]}).values;assert.equal(v.beta20.status,'MISSING');assert.equal(v.profitabilityROA.status,'MISSING');assert.equal(v.growthRevenue.status,'MISSING')})
+test('coverage is complete, deterministic and immutable',()=>{const r=factors(input);assert.deepEqual(r,factors(input));assert.equal(r.coverage.ok+r.coverage.missing+r.coverage.notApplicable,11);assert.ok(Object.isFrozen(r.values)&&Object.isFrozen(r.values.beta20))})
+test('BIST and US rows cannot share namespace even on same feed',()=>{const r=factors({...input,series:{...series,engine:'BIST',currency:'TRY'},financials:[{...f,currency:'TRY'}]});assert.equal(r.engine,'BIST');assert.notEqual(r.modelNamespace,factors(input).modelNamespace);near(r.values.qualityEquityAssets.value,.5)})
