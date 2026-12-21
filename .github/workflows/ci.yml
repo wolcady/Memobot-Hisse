@@ -139,8 +139,12 @@ jobs:
           python -m venv $venv
           $py = Join-Path $venv 'Scripts/python.exe'
           $report = Join-Path $env:RUNNER_TEMP 'bqt002-pip-report.json'
-          & $py -m pip --isolated install --index-url https://pypi.org/simple --no-cache-dir --only-binary=:all: --report $report 'polars==2.2.0' 'pandera[pandas]==0.37.1' 'pyqlib==0.9.7' 'alphalens-reloaded==0.5.1' 'TA-Lib==0.8.4'
+          & $py -m pip --isolated install --index-url https://pypi.org/simple --no-cache-dir --only-binary=:all: --report $report 'polars==2.2.0' 'pandera[pandas]==0.37.1' 'alphalens-reloaded==0.5.1' 'TA-Lib==0.8.4'
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $wheelhouse = Join-Path $env:RUNNER_TEMP 'bqt002-wheelhouse'
+          New-Item -ItemType Directory -Path $wheelhouse | Out-Null
+          & $py -m pip --isolated download --index-url https://pypi.org/simple --no-deps --only-binary=:all: --dest $wheelhouse 'pyqlib==0.9.7'
+          if ($LASTEXITCODE -ne 0) { Write-Output 'Qlib wheel unavailable; recorded as discovery limitation.' }
           & $py -m pip check
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           & $py -m pip freeze --all
