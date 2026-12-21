@@ -847,21 +847,6 @@
     },
     {
       "task_id": "V6-FAC-002",
-      "head_sha": "38a761ac9dda6ad94325cbe2026042d657cf2ffd",
-      "branch": "v6-foundation",
-      "run_id": 50742182364,
-      "job_id": 156579726755,
-      "status": "completed",
-      "conclusion": "failure",
-      "required_steps": {
-        "Validate V6 governance registers": "success",
-        "Run npm test": "failure",
-        "Run npm run build": "skipped"
-      },
-      "url": "https://github.com/wolcady/Memobot-Hisse/actions/runs/50742182364"
-    },
-    {
-      "task_id": "V6-FAC-002",
       "head_sha": "36d76b695490f7237b684b4c259ab0b2c788920e",
       "branch": "v6-foundation",
       "run_id": 50742520027,
