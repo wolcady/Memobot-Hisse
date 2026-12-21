@@ -30,14 +30,14 @@ function member(symbol:string,cik:string,seriesMult:number):any{
 function run(archives:ReturnType<typeof issuer>[],date:string){
  const a=new SecPitArchive(archives.map(x=>x.binding),archives.flatMap(x=>x.filings),archives.flatMap(x=>x.facts),'SYNTHETIC')
  const ms=[member('AAA','0000000001',1),member('BBB','0000000002',2)]
- const time=Date.parse(t(date))
- const result=scoreUsFactors({archive:a,members:ms,asOf:time,asOfIso:t(date,'23:00:00'),feed:'fixture',sourceHash:'a'.repeat(64)})
+ const cutoffIso=t(date,'23:00:00'),time=Date.parse(cutoffIso)
+ const result=scoreUsFactors({archive:a,members:ms,asOf:time,asOfIso:cutoffIso,feed:'fixture',sourceHash:'a'.repeat(64)})
  return result.analyses.qualityEquityAssets.snapshots[0]!.rows
 }
 test('US factor research preserves V5 baseline and blocks activation',()=>{
  const archive=new SecPitArchive([],[],[],'SYNTHETIC')
  const members=['AAA','BBB'].map((symbol,i)=>({instrumentId:'id-'+symbol,symbol,sector:'Technology',series:series(symbol,i+1),benchmark:series('SPY',1),legacyV5Score:70+i,facts:{}}))
- const result=scoreUsFactors({archive,members,asOf:day(20),asOfIso:t('2026-03-01'),feed:'fixture',sourceHash:'a'.repeat(64)})
+ const result=scoreUsFactors({archive,members,asOf:Date.parse(t('2026-03-01')),asOfIso:t('2026-03-01'),feed:'fixture',sourceHash:'a'.repeat(64)})
  assert.deepEqual(result.legacyV5Baseline,{AAA:70,BBB:71})
  assert.equal(result.activation,'DISABLED')
  assert.equal(result.orders,'DISABLED')
@@ -67,7 +67,7 @@ test('different filing vintages cannot be combined into one fundamental ratio',(
  const filings=[...a.filings,...b.filings]
  const archive=new SecPitArchive([a.binding,b.binding],filings,facts,'SYNTHETIC')
  const members=[member('AAA','0000000001',1),member('BBB','0000000002',2)]
- const result=scoreUsFactors({archive,members,asOf:Date.parse(t('2027-03-01')),asOfIso:t('2027-03-01','23:00:00'),feed:'fixture',sourceHash:'c'.repeat(64)})
+ const result=scoreUsFactors({archive,members,asOf:Date.parse(t('2027-03-01','23:00:00')),asOfIso:t('2027-03-01','23:00:00'),feed:'fixture',sourceHash:'c'.repeat(64)})
  const rows=result.analyses.qualityEquityAssets.snapshots[0]!.rows
  const raw=(symbol:string)=>rows.find((r:any)=>r.symbol===symbol)?.raw
  assert.equal(facts.some(f=>f.accession===amendmentAcc&&f.concept==='Assets'),true)
@@ -79,7 +79,8 @@ test('earnings drift uses only known pre-announcement surprise and aligned post-
  const eventBars=Array.from({length:21},(_,i)=>({at:day(i),knownAt:day(i),close:100+i}))
  const benchmarkBars=Array.from({length:21},(_,i)=>({at:day(i),knownAt:day(i),close:100+i/2}))
  const members=['AAA','BBB'].map((symbol,i)=>({instrumentId:'id-'+symbol,symbol,sector:'Technology',series:series(symbol,i+1),benchmark:series('SPY',1),legacyV5Score:null,facts:{},earnings:i===0?{announcedAt:day(0),knownAt:day(0),consensusKnownAt:day(0)-1,consensusSurprise:2,bars:eventBars,benchmarkBars}:undefined}))
- const score=(xs:typeof members)=>scoreUsFactors({archive,members:xs,asOf:day(20),asOfIso:t('2026-03-01'),feed:'fixture',sourceHash:'d'.repeat(64)})
+ const eventCutoff=new Date(day(20)).toISOString()
+ const score=(xs:typeof members)=>scoreUsFactors({archive,members:xs,asOf:day(20),asOfIso:eventCutoff,feed:'fixture',sourceHash:'d'.repeat(64)})
  const result=score(members),rows=result.analyses.earningsDrift20.snapshots[0]!.rows
  assert.ok(Math.abs(rows.find((r:any)=>r.symbol==='AAA')!.raw!-0.2)<1e-12)
  assert.equal(rows.find((r:any)=>r.symbol==='BBB')!.raw,null)
