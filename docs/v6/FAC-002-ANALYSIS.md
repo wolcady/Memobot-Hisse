@@ -1,0 +1,15 @@
+# V6-FAC-002 — PIT factor analysis reference v1
+
+21.12.2026 — deterministic synthetic/offline analysis only. No new dependency, data acquisition, production feature store, strategy/model activation, or orders. BIST, US and OPT namespaces are isolated by engine, market, feed, interval, currency, price basis, and factor ID. Existing AlphaTrend, SuperTrend, EMA, SMC and V5 strategies remain unchanged.
+
+## Contract
+
+Each call accepts one factor and one namespace across one or more as-of snapshots. Factor availability time must be at or before the signal snapshot. Forward labels must identify a strictly later horizon and are used only for analysis, never for clipping, neutralization, or scaling. Each snapshot is transformed independently to avoid cross-time statistics leakage. Future label rows are not present in signal-time transforms; factor/label association is exact symbol, snapshot and horizon.
+
+Default winsorization uses deterministic linear-interpolated 1st/99th percentiles within each snapshot; configurable tails are bounded. Standardization uses sample-standard-deviation z-scores. Market neutralization demeans the cross-section. Sector neutralization demeans each sector; sector-less observations remain visible as MISSING_SECTOR. Missing factor, constant cohort, insufficient sample, missing labels and future feature availability do not become zero. Inputs must not mix engine, market, feed, currency, interval, price basis or factor identity.
+
+Pearson IC is the cross-sectional linear correlation of transformed factor and forward return. Rank IC is Pearson correlation of average-tie ranks (Spearman). ICIR is chronological mean daily snapshot IC divided by sample standard deviation, without annualization; fewer than two valid dates or zero dispersion is explicit. Decay reports horizon-specific mean IC/Rank IC and ICIR per snapshot (not pooled observations). Turnover is deterministic top-N membership replacement: 1 - intersection / max(previous selected count, current selected count); symbols sort lexically for score ties. It is a research membership proxy, not transaction cost or executable portfolio turnover.
+
+## Evidence and limits
+
+Synthetic focused test file uses existing Node test glob; no package or lockfile change. Tests exercise PIT fences, namespace separation, exact snapshots, winsorization, neutralization, IC/Rank IC, chronological ICIR/decay, turnover, missing/constant/undersized data and deterministic hashes. Actual market observations, sector histories, survivorship, corporate actions, forward-return construction, source rights, real-data robustness, statistical inference/multiple-testing, and target-host resources remain UNKNOWN. No claim of empirical efficacy. XPH-0008 remains open for mandatory actual data/model validation at LRN-004. Paper Only, 0 TL, Main/V5 protected. Existing Repo candidates V6-R08, R16 and R24 stay candidates; no installation/adoption. Qlib, scikit-learn and AlphaLens comparisons already recorded; reuse their screened status and do not repeat accepted VAL-001 work.
