@@ -141,6 +141,47 @@ def extended():
     sets=[set(g.index.get_level_values("asset")[g==1]) for _,g in fd.factor_quantile.groupby(level="date")]
     assert np.allclose(turnover.dropna(),[len(b-a)/len(b) for a,b in zip(sets,sets[1:])])
     out["alphalens"]={"rank_ic_horizons":2,"rank_autocorrelation":True,"turnover":True,"pearson_ic_native_only":True,"metrics":measure(lambda:factor_information_coefficient(fd))[1]}
+    # Directly invoke the authoritative FAC-002 TypeScript implementation with the same fixture.
+    import subprocess
+    fac_rows=[]
+    for i,date in enumerate(dates):
+        as_of=int(date.timestamp()*1000)
+        day_rows=[]
+        for j,symbol in enumerate(assets):
+            day_rows.append({
+                "engine":"BIST","market":"BIST","feed":"alphalens-fixture","interval":"1d","currency":"TRY",
+                "priceBasis":"RAW","symbol":symbol,"sector":None,"factorId":"alpha-fixture",
+                "asOf":as_of,"knownAt":as_of,"value":float(factors[i*len(assets)+j]),
+                "forward":{"1":{"value":float(returns[i*len(assets)+j]),"knownAt":as_of+86400000},
+                           "2":{"value":float(np.array([((k+l*3)%11)/100 for k in range(8) for l in range(5)])[i*len(assets)+j]),"knownAt":as_of+2*86400000}}
+            })
+        fac_rows.extend(day_rows)
+    fac_options={"lowerQuantile":0,"upperQuantile":1,"neutralizeMarket":False,"neutralizeSector":False,
+                 "topN":2,"sourceHash":"a"*64}
+    node_code=("import {analyzeFactor} from './server/backtest/v6-fac002-analysis.ts';"
+               "let s='';for await(const c of process.stdin)s+=c;"
+               "const x=JSON.parse(s);console.log(JSON.stringify(analyzeFactor(x.rows,x.options)))")
+    proc=subprocess.run(["node","--input-type=module","-e",node_code],input=json.dumps({"rows":fac_rows,"options":fac_options}),
+                        text=True,capture_output=True,check=True)
+    native=json.loads(proc.stdout)
+    al_ic=factor_information_coefficient(fd)
+    for h,column in [(1,"1D"),(2,"2D")]:
+        native_series=[m["rankIc"]["value"] for snap in native["snapshots"] for m in snap["metrics"] if m["horizon"]==h]
+        candidate=list(al_ic[column].dropna().astype(float))
+        assert len(native_series)==len(candidate)==len(dates)
+        assert np.allclose(native_series,candidate,rtol=0,atol=1e-10)
+        decay=next(x for x in native["decay"] if x["horizon"]==h)
+        assert abs(decay["meanRankIc"]-float(al_ic[column].mean()))<=1e-10
+        assert abs(decay["rankIcir"]["value"]-float(al_ic[column].mean()/al_ic[column].std(ddof=1)))<=1e-10
+    turnover=quantile_turnover(fd.factor_quantile,3,period=1).dropna().astype(float)
+    native_turn=[x["replacementRate"] for x in native["turnover"] if x["status"]=="OK"]
+    assert len(native_turn)==len(turnover)
+    assert np.allclose(native_turn,list(turnover),rtol=0,atol=1e-12)
+    out["alphalens_fac002_parity"]={"rank_ic_horizons":2,"dates_per_horizon":len(dates),
+       "mean_rank_ic":True,"rank_icir":True,"top2_turnover_pairs":len(native_turn),
+       "all_parity":"PASS","native":"FAC-002 TypeScript","candidate":"Alphalens-reloaded 0.5.1"}
+    out["alphalens"]={"rank_ic_horizons":2,"rank_autocorrelation":True,"turnover":True,
+       "direct_fac002_parity":"PASS","metrics":measure(lambda:factor_information_coefficient(fd))[1]}
     close=np.array([100+i*.2+np.sin(i*.7)*2 for i in range(200)])
     high=close+1.2; low=close-.8; p=14
     def wilder(x):
