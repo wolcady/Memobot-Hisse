@@ -129,7 +129,9 @@
       "pin": null,
       "license": null,
       "evidence": [
-        "21.12.2026 FAC entry: Alpha158/360 candidate; inspect source-only historical OHLCV/VWAP normalization, no full feature parity; FAC-001/002; upstream metadata license MIT, archived false; not pinned; no adoption/installation; direct/transitive audit, compatibility, mathematical parity and host resource UNKNOWN. docs/v6/PHASE-09-START.md"
+        "21.12.2026 FAC entry: Alpha158/360 candidate; inspect source-only historical OHLCV/VWAP normalization, no full feature parity; FAC-001/002; upstream metadata license MIT, archived false; not pinned; no adoption/installation; direct/transitive audit, compatibility, mathematical parity and host resource UNKNOWN. docs/v6/PHASE-09-START.md",
+        "2026-12-21 FAC retrospective — BENCHMARK_REQUIRED; target V6-BQT-002; Qlib Alpha158/360 vs native PIT factors; compare shared formula/window/units and missing masks; no full-library migration. Existing CI 50735844723/50742520027 is native baseline except scoped VAL VectorBT comparator. Exact pin/license/security and owner approval required; no new integration. See REPO-INTEGRATION-TRACKING.md.",
+        "FAC alternatives: TA-Lib Python BSD-2-Clause metadata, BENCHMARK_REQUIRED BQT-002; bukosabino/ta MIT metadata, REJECT duplicate indicator dependency. PHASE-09-START.md and central tracking; no install."
       ]
     },
     {
@@ -149,7 +151,8 @@
         "CI 50664609452/job 156334814953 actual isolated VectorBT 1.2.2 PASS, 67 hash-verified wheel bytes, 160047050 bytes, six fills and 12 cash/equity points matched synthetic external signed orders. Cold import/JIT fixture 15.984s; no production integration or scientific/host acceptance.",
         "Scoped benchmark accepted in VAL-001; candidate status retained, no production integration approval.",
         "21.12.2026 FAC entry: Vectorized benchmark; VAL-001 scoped comparator retained, no rerun; FAC-006; upstream metadata license NOASSERTION, archived false; prior accepted pin preserved; no adoption/installation; direct/transitive audit, compatibility, mathematical parity and host resource UNKNOWN. docs/v6/PHASE-09-START.md",
-        "2026-12-21 VAL retrospective — BENCHMARK_REQUIRED, V6-BQT-004. VectorBT 1.2.2 isolated 67 hash-verified wheels, 6 fills/12 equity points parity, cold import/JIT 15.984s, CI 50664609452. Apache-2.0 with Commons Clause; exact pin retained. Reuse fixture, compare actual authorized BIST momentum/reversal orders with native TS, exact fill/cash/cost/PIT parity and measurable batch throughput/RSS benefit; UQT/OQT only market-specific gaps. No runtime approval. See docs/v6/REPO-INTEGRATION-TRACKING.md; existing status/pin/license/approval unchanged."
+        "2026-12-21 VAL retrospective — BENCHMARK_REQUIRED, V6-BQT-004. VectorBT 1.2.2 isolated 67 hash-verified wheels, 6 fills/12 equity points parity, cold import/JIT 15.984s, CI 50664609452. Apache-2.0 with Commons Clause; exact pin retained. Reuse fixture, compare actual authorized BIST momentum/reversal orders with native TS, exact fill/cash/cost/PIT parity and measurable batch throughput/RSS benefit; UQT/OQT only market-specific gaps. No runtime approval. See docs/v6/REPO-INTEGRATION-TRACKING.md; existing status/pin/license/approval unchanged.",
+        "2026-12-21 FAC retrospective — BENCHMARK_REQUIRED; target V6-BQT-004; Reuse VAL 50664609452; only actual authorized strategy replay and batch throughput/RSS gap; exact ledger parity. Existing CI 50664609452/50751019382 is native baseline except scoped VAL VectorBT comparator. Exact pin/license/security and owner approval required; no new integration. See REPO-INTEGRATION-TRACKING.md."
       ]
     },
     {
@@ -202,7 +205,8 @@
       "pin": null,
       "license": null,
       "evidence": [
-        "21.12.2026 FAC entry: GARCH/EGARCH/GJR volatility comparator FAC-003; upstream metadata license NOASSERTION, archived false; not pinned; no adoption/installation; direct/transitive audit, compatibility, mathematical parity and host resource UNKNOWN. docs/v6/PHASE-09-START.md"
+        "21.12.2026 FAC entry: GARCH/EGARCH/GJR volatility comparator FAC-003; upstream metadata license NOASSERTION, archived false; not pinned; no adoption/installation; direct/transitive audit, compatibility, mathematical parity and host resource UNKNOWN. docs/v6/PHASE-09-START.md",
+        "2026-12-21 FAC retrospective — BENCHMARK_REQUIRED; target V6-OPR-004; Fit GARCH/EGARCH/GJR on training only; compare variance/forecast units and rolling OOS loss vs native EWMA/GARCH; no leakage. Existing CI 50744164151 is native baseline except scoped VAL VectorBT comparator. Exact pin/license/security and owner approval required; no new integration. See REPO-INTEGRATION-TRACKING.md."
       ]
     },
     {
@@ -213,7 +217,8 @@
       "pin": null,
       "license": null,
       "evidence": [
-        "21.12.2026 FAC entry: Markov switching and econometric comparator FAC-003/004; upstream metadata license BSD-3-Clause, archived false; not pinned; no adoption/installation; direct/transitive audit, compatibility, mathematical parity and host resource UNKNOWN. docs/v6/PHASE-09-START.md"
+        "21.12.2026 FAC entry: Markov switching and econometric comparator FAC-003/004; upstream metadata license BSD-3-Clause, archived false; not pinned; no adoption/installation; direct/transitive audit, compatibility, mathematical parity and host resource UNKNOWN. docs/v6/PHASE-09-START.md",
+        "2026-12-21 FAC retrospective — BENCHMARK_REQUIRED; target V6-BQT-001; Markov switching filtered probabilities vs native regime; training-only fit, no smoothed future labels; compare calibration and stability. Existing CI 50745123342 is native baseline except scoped VAL VectorBT comparator. Exact pin/license/security and owner approval required; no new integration. See REPO-INTEGRATION-TRACKING.md."
       ]
     },
     {
@@ -224,7 +229,8 @@
       "pin": null,
       "license": null,
       "evidence": [
-        "21.12.2026 FAC entry: HMM regime challenger FAC-004; upstream metadata license BSD-3-Clause, archived false; not pinned; no adoption/installation; direct/transitive audit, compatibility, mathematical parity and host resource UNKNOWN. docs/v6/PHASE-09-START.md"
+        "21.12.2026 FAC entry: HMM regime challenger FAC-004; upstream metadata license BSD-3-Clause, archived false; not pinned; no adoption/installation; direct/transitive audit, compatibility, mathematical parity and host resource UNKNOWN. docs/v6/PHASE-09-START.md",
+        "2026-12-21 FAC retrospective — BENCHMARK_REQUIRED; target V6-LRN-004; HMM challenger fitted only on training folds; filtered probabilities, label alignment, stability and locked OOS benefit. Existing CI 50745123342 is native baseline except scoped VAL VectorBT comparator. Exact pin/license/security and owner approval required; no new integration. See REPO-INTEGRATION-TRACKING.md."
       ]
     },
     {
@@ -235,7 +241,8 @@
       "pin": null,
       "license": null,
       "evidence": [
-        "21.12.2026 FAC entry: GMM/selection and preprocessing FAC-002/004/006; upstream metadata license BSD-3-Clause, archived false; not pinned; no adoption/installation; direct/transitive audit, compatibility, mathematical parity and host resource UNKNOWN. docs/v6/PHASE-09-START.md"
+        "21.12.2026 FAC entry: GMM/selection and preprocessing FAC-002/004/006; upstream metadata license BSD-3-Clause, archived false; not pinned; no adoption/installation; direct/transitive audit, compatibility, mathematical parity and host resource UNKNOWN. docs/v6/PHASE-09-START.md",
+        "2026-12-21 FAC retrospective — BENCHMARK_REQUIRED; target V6-BQT-003; Ridge/ElasticNet and preprocessing vs native ranking; fold-local scaling, sector neutrality, rank IC and net OOS benefit. Existing CI 50742520027/50751019382 is native baseline except scoped VAL VectorBT comparator. Exact pin/license/security and owner approval required; no new integration. See REPO-INTEGRATION-TRACKING.md."
       ]
     },
     {
@@ -313,7 +320,8 @@
       "pin": null,
       "license": null,
       "evidence": [
-        "21.12.2026 FAC entry: IC/Rank IC/turnover factor-analysis comparator FAC-002; upstream metadata license Apache-2.0, archived false; not pinned; no adoption/installation; direct/transitive audit, compatibility, mathematical parity and host resource UNKNOWN. docs/v6/PHASE-09-START.md"
+        "21.12.2026 FAC entry: IC/Rank IC/turnover factor-analysis comparator FAC-002; upstream metadata license Apache-2.0, archived false; not pinned; no adoption/installation; direct/transitive audit, compatibility, mathematical parity and host resource UNKNOWN. docs/v6/PHASE-09-START.md",
+        "2026-12-21 FAC retrospective — BENCHMARK_REQUIRED; target V6-BQT-002; IC/Rank IC/decay/turnover vs native; exact tie, missing, horizon and cohort conventions. Existing CI 50742520027 is native baseline except scoped VAL VectorBT comparator. Exact pin/license/security and owner approval required; no new integration. See REPO-INTEGRATION-TRACKING.md."
       ]
     },
     {
@@ -378,7 +386,8 @@
       "pin": null,
       "license": null,
       "evidence": [
-        "21.12.2026 FAC entry: Change-point benchmark, detection must be causal rather than retrospective FAC-004; upstream metadata license BSD-2-Clause, archived false; not pinned; no adoption/installation; direct/transitive audit, compatibility, mathematical parity and host resource UNKNOWN. docs/v6/PHASE-09-START.md"
+        "21.12.2026 FAC entry: Change-point benchmark, detection must be causal rather than retrospective FAC-004; upstream metadata license BSD-2-Clause, archived false; not pinned; no adoption/installation; direct/transitive audit, compatibility, mathematical parity and host resource UNKNOWN. docs/v6/PHASE-09-START.md",
+        "2026-12-21 FAC retrospective — BENCHMARK_REQUIRED; target V6-LRN-004; Causal online change-point challenger vs native regime; forbid retrospective segmentation leakage; compare delay/false alarms and OOS benefit. Existing CI 50745123342 is native baseline except scoped VAL VectorBT comparator. Exact pin/license/security and owner approval required; no new integration. See REPO-INTEGRATION-TRACKING.md."
       ]
     },
     {
@@ -463,7 +472,8 @@
       "pin": null,
       "license": null,
       "evidence": [
-        "21.12.2026 FAC entry: Vectorized CPU numerical comparator FAC-001/003; large batches may be suitable for measured GPU alternative at OPS-002; no install; upstream metadata license NOASSERTION, archived false; not pinned; no adoption/installation; direct/transitive audit, compatibility, mathematical parity and host resource UNKNOWN. docs/v6/PHASE-09-START.md"
+        "21.12.2026 FAC entry: Vectorized CPU numerical comparator FAC-001/003; large batches may be suitable for measured GPU alternative at OPS-002; no install; upstream metadata license NOASSERTION, archived false; not pinned; no adoption/installation; direct/transitive audit, compatibility, mathematical parity and host resource UNKNOWN. docs/v6/PHASE-09-START.md",
+        "2026-12-21 FAC retrospective — BENCHMARK_REQUIRED; target V6-OPS-002; Profile actual factor/volatility CPU hotspots; vectorized parity and measured throughput/RSS including IPC; GPU only if justified. Existing CI 50735844723/50744164151 is native baseline except scoped VAL VectorBT comparator. Exact pin/license/security and owner approval required; no new integration. See REPO-INTEGRATION-TRACKING.md."
       ]
     },
     {
