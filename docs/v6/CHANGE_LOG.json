@@ -1959,6 +1959,71 @@
           "ci_run_id": 50673145102
         }
       ]
+    },
+    {
+      "phase_id": "V6-VAL",
+      "owner": "V6-VAL",
+      "source_task_id": "V6-VAL-006",
+      "category": "RISK",
+      "approval_ref": "21.12.2026 — owner: 'onaylıyorum' in direct response to explicit proposal: accept VAL-006 technically, retain XPH-0008 open and move to LRN-004 for actual data OOS/model comparison, close VAL technically and proceed FAC after closure CI. No waiver, actual data permission, production/model/order authorization.",
+      "evidence": [
+        "docs/v6/VAL-002-PIT-OOS.md",
+        "docs/v6/VAL-004-LEAKAGE.md",
+        "docs/v6/VAL-006-EXPERIMENT.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50733277442",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50733277442/job/156551861636",
+        "V6-ADR-0034",
+        "V6-CHG-0022"
+      ],
+      "rationale": "VAL-002/004/006 synthetic PIT, fold, label, multiple-testing and durable same-root one-use OOS reference evidence passes; actual historical market source/completeness, p validity, trusted persistent registry and model performance remain UNKNOWN.",
+      "id": "V6-CHG-0022",
+      "title": "XPH-0008 aktif doğrulama hedefi",
+      "status": "IMPLEMENTED",
+      "affected_task_ids": [
+        "V6-VAL-002",
+        "V6-VAL-004",
+        "V6-VAL-006",
+        "V6-LRN-004"
+      ],
+      "before": "XPH-0008 OPEN MEDIUM nonblocking AFFECTS at V6-VAL-002; actual validation unresolved.",
+      "after": "XPH-0008 IN_PROGRESS MEDIUM nonblocking AFFECTS at V6-LRN-004, PENDING_VERIFICATION; original acceptance and retest retained, not CLOSED/DEFERRED/waived. Actual data and model validation mandatory.",
+      "impact": "No original scope, severity, blocking, acceptance, retest, runtime, production, data-rights, Main/V5, cost, model or activation changes; RISK-0010 and REL/OPS gates remain.",
+      "acceptance": "Explicit owner approval and exact successful VAL-006 CI; closure-record CI success required before FAC-001.",
+      "decision_id": "V6-ADR-0034",
+      "history": [
+        {
+          "status": "APPROVED",
+          "reason": "21.12.2026 — owner: 'onaylıyorum' in direct response to explicit proposal: accept VAL-006 technically, retain XPH-0008 open and move to LRN-004 for actual data OOS/model comparison, close VAL technically and proceed FAC after closure CI. No waiver, actual data permission, production/model/order authorization.",
+          "evidence": [
+            "docs/v6/VAL-002-PIT-OOS.md",
+            "docs/v6/VAL-004-LEAKAGE.md",
+            "docs/v6/VAL-006-EXPERIMENT.md",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50733277442",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50733277442/job/156551861636",
+            "V6-ADR-0034",
+            "V6-CHG-0022"
+          ],
+          "approval_ref": "21.12.2026 — owner: 'onaylıyorum' in direct response to explicit proposal: accept VAL-006 technically, retain XPH-0008 open and move to LRN-004 for actual data OOS/model comparison, close VAL technically and proceed FAC after closure CI. No waiver, actual data permission, production/model/order authorization.",
+          "commit_sha": "9e668f3a03f582a79585ac3b283dacf4b58ff9a5",
+          "ci_run_id": 50733277442
+        },
+        {
+          "status": "IMPLEMENTED",
+          "reason": "XPH-0008 IN_PROGRESS MEDIUM nonblocking AFFECTS at V6-LRN-004, PENDING_VERIFICATION; original acceptance and retest retained, not CLOSED/DEFERRED/waived. Actual data and model validation mandatory.",
+          "evidence": [
+            "docs/v6/VAL-002-PIT-OOS.md",
+            "docs/v6/VAL-004-LEAKAGE.md",
+            "docs/v6/VAL-006-EXPERIMENT.md",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50733277442",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50733277442/job/156551861636",
+            "V6-ADR-0034",
+            "V6-CHG-0022"
+          ],
+          "approval_ref": "21.12.2026 — owner: 'onaylıyorum' in direct response to explicit proposal: accept VAL-006 technically, retain XPH-0008 open and move to LRN-004 for actual data OOS/model comparison, close VAL technically and proceed FAC after closure CI. No waiver, actual data permission, production/model/order authorization.",
+          "commit_sha": "9e668f3a03f582a79585ac3b283dacf4b58ff9a5",
+          "ci_run_id": 50733277442
+        }
+      ]
     }
   ]
 }

@@ -379,27 +379,34 @@
     {
       "id": "V6-XPH-0008",
       "title": "V5 replay/araştırma kıyaslarında kilitli final OOS ve deney düzeyi çoklu test kontrolü henüz kanıtlanmadı",
-      "status": "OPEN",
+      "status": "IN_PROGRESS",
       "source_task_id": "V6-AUD-005",
-      "target_task_id": "V6-VAL-002",
+      "target_task_id": "V6-LRN-004",
       "relation": "AFFECTS",
       "severity": "MEDIUM",
       "blocking": false,
-      "owner": "V6-VAL",
+      "owner": "V6-LRN",
       "acceptance": "Üç motor için ayrı immutable snapshot, kronolojik train/validation/locked OOS, purge/embargo ve deney/fold manifest; label availability, overlap, multiple testing değerlendirmesi. OOS tekrar tuning girdisi olmaz.",
       "evidence": [
         "docs/v6/AUD-005-DATA-LEARNING-AUDIT.md",
         "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/research/experiments.ts#L11-L49",
         "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/backtest/strategy-replay-runtime.ts",
         "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us/forward-models.ts",
-        "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us/option-learning.ts"
+        "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us/option-learning.ts",
+        "docs/v6/VAL-002-PIT-OOS.md",
+        "docs/v6/VAL-004-LEAKAGE.md",
+        "docs/v6/VAL-006-EXPERIMENT.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50733277442",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50733277442/job/156551861636",
+        "V6-ADR-0034",
+        "V6-CHG-0022"
       ],
       "finding_type": "VALIDATION_SCOPE",
-      "target_phase_id": "V6-VAL",
-      "verification": "VERIFIED",
+      "target_phase_id": "V6-LRN",
+      "verification": "PENDING_VERIFICATION",
       "temporary_mitigation": "V5 shadow/frozen evidence korunur, CI veya mevcut holdout başarıları model aktivasyonuna çevrilmez.",
-      "retest_plan": "VAL-002/004/006: sentetik delayed labels, overlapping horizons, repeated selection, train/test boundaries; gerçek veri kanıtı ayrı.",
-      "due_phase_id": "V6-VAL",
+      "retest_plan": "VAL-002/004/006: sentetik delayed labels, overlapping horizons, repeated selection, train/test boundaries; gerçek veri kanıtı ayrı. V6-LRN-004: actual authorized immutable per-engine snapshots, complete experiment and fold family (including failures), valid trial evidence, persistent trusted registry and single-use locked OOS with overlap/tuning veto, model comparison/stress and original PIT/label/embargo retest; REL-005 model gate remains separate.",
+      "due_phase_id": "V6-LRN",
       "related_id": null,
       "history": [
         {
@@ -417,6 +424,25 @@
           "acceptance_evidence": [],
           "retest_evidence": [],
           "approval_ref": null,
+          "deferred_to_task_id": null
+        },
+        {
+          "status": "IN_PROGRESS",
+          "reason": "VAL-002/004/006 synthetic PIT, fold, label, multiple-testing and durable same-root one-use OOS reference evidence passes; actual historical market source/completeness, p validity, trusted persistent registry and model performance remain UNKNOWN. XPH-0008 IN_PROGRESS MEDIUM nonblocking AFFECTS at V6-LRN-004, PENDING_VERIFICATION; original acceptance and retest retained, not CLOSED/DEFERRED/waived. Actual data and model validation mandatory.",
+          "evidence": [
+            "docs/v6/VAL-002-PIT-OOS.md",
+            "docs/v6/VAL-004-LEAKAGE.md",
+            "docs/v6/VAL-006-EXPERIMENT.md",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50733277442",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50733277442/job/156551861636",
+            "V6-ADR-0034",
+            "V6-CHG-0022"
+          ],
+          "commit_sha": "9e668f3a03f582a79585ac3b283dacf4b58ff9a5",
+          "ci_run_id": 50733277442,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": "21.12.2026 — owner: 'onaylıyorum' in direct response to explicit proposal: accept VAL-006 technically, retain XPH-0008 open and move to LRN-004 for actual data OOS/model comparison, close VAL technically and proceed FAC after closure CI. No waiver, actual data permission, production/model/order authorization.",
           "deferred_to_task_id": null
         }
       ]
