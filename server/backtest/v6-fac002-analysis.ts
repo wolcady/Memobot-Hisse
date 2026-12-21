@@ -5,7 +5,7 @@ export const ANALYSIS_VERSION='fac002.v1'
 export type HorizonLabel={value:number|null;knownAt:number}
 export type FactorRow={engine:Engine;market:string;feed:string;interval:'1d'|'1w'|'15m';currency:string;priceBasis:'RAW'|'PIT_ADJUSTED';symbol:string;sector:string|null;factorId:string;asOf:number;knownAt:number;value:number|null;forward:Readonly<Record<number,HorizonLabel>>}
 export type AnalysisOptions={lowerQuantile?:number;upperQuantile?:number;neutralizeMarket?:boolean;neutralizeSector?:boolean;topN?:number;sourceHash:string}
-type Transformed={symbol:string;sector:string|null;raw:number|null;winsorized:number|null;standardized:number|null;status:'OK'|'MISSING'|'MISSING_SECTOR'}
+type Transformed={symbol:string;sector:string|null;raw:number|null;winsorized:number|null;standardized:number|null;status:'OK'|'MISSING'|'MISSING_SECTOR'|'CONSTANT'}
 type Metric={value:number|null;status:'OK'|'INSUFFICIENT'|'CONSTANT'}
 const finite=(x:number)=>Number.isFinite(x)
 const safeTime=(x:number)=>Number.isSafeInteger(x)&&x>=0
@@ -85,7 +85,7 @@ function transform(rows:readonly FactorRow[], options:Required<Omit<AnalysisOpti
     if(r.value===null)return {symbol:r.symbol,sector:r.sector,raw:null,winsorized:null,standardized:null,status:'MISSING'}
     if(options.neutralizeSector&&(!r.sector||r.sector.trim()===''))return {symbol:r.symbol,sector:r.sector,raw:r.value,winsorized:clipped.get(r.symbol)!,standardized:null,status:'MISSING_SECTOR'}
     const w=clipped.get(r.symbol)!,v=residual.get(r.symbol)
-    return {symbol:r.symbol,sector:r.sector,raw:r.value,winsorized:w,standardized:spread===0||v===undefined?null:(v-center)/spread,status:spread===0||v===undefined?'MISSING':'OK'}
+    return {symbol:r.symbol,sector:r.sector,raw:r.value,winsorized:w,standardized:v===undefined?null:spread===0?0:(v-center)/spread,status:v===undefined?'MISSING':spread===0?'CONSTANT':'OK'}
   })
 }
 
@@ -110,7 +110,7 @@ export function analyzeFactor(rows:readonly FactorRow[],options:AnalysisOptions)
       })
       return {horizon:h,n:pairs.length,ic:pearson(pairs.map(p=>p.x),pairs.map(p=>p.y)),rankIc:pearson(ranks(pairs.map(p=>p.x)),ranks(pairs.map(p=>p.y)))}
     })
-    return {asOf,n:cross.length,coverage:{ok:transformed.filter(t=>t.status==='OK').length,missing:transformed.filter(t=>t.status==='MISSING').length,missingSector:transformed.filter(t=>t.status==='MISSING_SECTOR').length},rows:transformed,metrics}
+    return {asOf,n:cross.length,coverage:{ok:transformed.filter(t=>t.status==='OK').length,missing:transformed.filter(t=>t.status==='MISSING').length,missingSector:transformed.filter(t=>t.status==='MISSING_SECTOR').length,constant:transformed.filter(t=>t.status==='CONSTANT').length},rows:transformed,metrics}
   })
   const horizons=[...new Set(snapshots.flatMap(s=>s.metrics.map(m=>m.horizon)))].sort((a,b)=>a-b)
   const decay=horizons.map(h=>{
@@ -120,7 +120,7 @@ export function analyzeFactor(rows:readonly FactorRow[],options:AnalysisOptions)
   })
   const turnover=snapshots.slice(1).map((current,i)=>{
     const prev=snapshots[i]!
-    const select=(s:typeof current)=>new Set(s.rows.filter(r=>r.standardized!==null).sort((a,b)=>b.standardized!-a.standardized!||a.symbol.localeCompare(b.symbol)).slice(0,config.topN).map(r=>r.symbol))
+    const select=(s:typeof current)=>new Set(s.rows.filter(r=>r.status==='OK'&&r.standardized!==null).sort((a,b)=>b.standardized!-a.standardized!||a.symbol.localeCompare(b.symbol)).slice(0,config.topN).map(r=>r.symbol))
     const a=select(prev),b=select(current),overlap=[...a].filter(x=>b.has(x)).length,denom=Math.max(a.size,b.size)
     return {from:prev.asOf,to:current.asOf,topN:config.topN,previous:a.size,current:b.size,overlap,replacementRate:denom?1-overlap/denom:null,status:denom?'OK':'INSUFFICIENT'}
   })
