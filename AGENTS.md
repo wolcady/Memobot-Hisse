@@ -83,3 +83,6 @@ Her fazda Master Plan repo adaylarının tamamını ve faydalı yeni alternatifl
 - Önceki model seçim kurallarının yerine: Instant varsayılan ve aktif geliştirme modelidir. GitHub/Notion okuma-yazma, rutin kodlama, test, CI, commit ve sicil işlemlerini doğrudan yap; aynı işi tekrar etme.
 - Instant gerçekten yetersiz kaldığında kalan tüm karmaşık işler için yalnız Luna Medium iste; kritik iş bitince Instant'a dön. Sol Medium ve Astra tercihleri yürürlükten kalkmıştır. Model geçişi kullanıcı tarafından yapılır; otomatik geçiş varsayılmaz.
 - Bu kural tüm fazlar, görevler, START/CLOSE/HANDOFF ve yeni sohbet promptları için geçerlidir. Mevcut güvenlik, kabul, tek görev/CI ve kaynak kapıları değişmez.
+
+## Repo integration tracking — all phases (21.12.2026)
+Read docs/v6/REPO-INTEGRATION-TRACKING.md in every phase START/HANDOFF. Maintain candidate-specific benchmark, decision, rationale and evidence; reconcile historical alternatives and all canonical repo IDs. Preserve accepted tests and existing approval/security gates. REL-001 reconciles all decisions; no silent unresolved candidate or unauthorized dependency.
