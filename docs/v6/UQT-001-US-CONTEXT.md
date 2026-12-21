@@ -24,3 +24,10 @@ Four focused Node tests cover complete-context calculations, partial/survivorshi
 - V6-XPH-0008 stays OPEN/IN_PROGRESS for actual data, scientific validation and locked OOS in LRN-004. These synthetic tests are contract checks only.
 - V6-XPH-0009 remains OPEN for UQT-006 forward-event and PAPER/simulation coverage.
 - Point-in-time dataset completeness and source rights remain UNKNOWN. This task does not authorize a live provider or PAPER orders.
+
+
+## Accepted technical evidence
+
+Implementation: `cc04920e8f1b0c24d00d3bdc9114273ca37ed1fc`. CI 50887137457, job 157073605397: governance, `npm test` (667 total; 660 pass, 6 skipped, no failures) and `npm run build` all SUCCESS. The first run 50886663029 failed solely because of an incorrect relative test import; this was corrected before acceptance. Four focused UQT synthetic context tests passed in the successful run.
+
+Technical acceptance does not establish real market coverage, feed rights, predictive value, scientific/locked OOS performance or host resource acceptance. XPH-0008 and XPH-0009 remain open.

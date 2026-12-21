@@ -1662,17 +1662,17 @@
       "id": "V6-UQT-001",
       "phase_id": "V6-UQT",
       "title": "ABD evren ve rejim",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "plan_page": 30,
       "evidence": [
         "docs/v6/UQT-001-US-CONTEXT.md",
-        "server/backtest/v6-uqt001-us-context.ts",
-        "server/backtest/v6-uqt001-us-context.test.ts",
-        "Four focused synthetic Node tests added; standard CI pending."
+        "https://github.com/wolcady/Memobot-Hisse/commit/cc04920e8f1b0c24d00d3bdc9114273ca37ed1fc",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50887137457",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50886663029 (initial test import failure; corrected before acceptance)"
       ],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "acceptance": "Offline feed-aware US context computes SPY/QQQ/IWM, stock breadth, sector leaders/laggards, VIX and macro state. Complete PIT universe and aligned feed/time inputs are required; incomplete, stale, mixed-feed or insufficient-coverage inputs fail closed to UNKNOWN. Synthetic technical acceptance only.",
+      "commit_sha": "cc04920e8f1b0c24d00d3bdc9114273ca37ed1fc",
+      "ci_run_id": 50887137457,
       "resource_status": "UNKNOWN"
     },
     {
