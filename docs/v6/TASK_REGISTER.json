@@ -1594,10 +1594,18 @@
       "id": "V6-BQT-004",
       "phase_id": "V6-BQT",
       "title": "Momentum/reversal/drift",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 29,
-      "evidence": [],
-      "acceptance": null,
+      "evidence": [
+        "server/backtest/v6-bqt004-strategies.ts",
+        "server/backtest/v6-bqt004-strategies.test.ts",
+        "server/backtest/v6-bqt004-fixture.ts",
+        "scripts/v6-bqt004-baseline.mts",
+        "docs/v6/BQT-004-BASELINE.json",
+        "docs/v6/BQT-004-STRATEGIES.md",
+        "BQT-004 fixed four native strategies with BQT-002/FAC and VAL-003 fill/VAL-005 metrics, next-session quote execution, PIT EPS surprise, liquidity/cash/long-only, descriptive pair research only, 7 local tests PASS; synthetic only. R09 current route REJECT; VAL-001 accepted isolated evidence retained, no install or rerun, actual strategy parity/benefit unproven. XPH-0007/0008/0001, OPS/REL, Main/V5 unchanged; standard CI pending."
+      ],
+      "acceptance": "Fixed native four-strategy same-tape comparison; PIT universe/earnings, next-session cost/liquidity/long-only, chronological pre-holdout, pair research only; scoped repo dispositions and CI PASS; real-data scientific gate remains open.",
       "commit_sha": null,
       "ci_run_id": null,
       "resource_status": "UNKNOWN"

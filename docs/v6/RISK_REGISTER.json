@@ -37,7 +37,8 @@
       "mitigation": "Kapsama ve ileri arşiv",
       "status": "OPEN",
       "evidence": [
-        "docs/v6/BQT-002-BIST-FACTORS.md — BQT-002 preserves existing gate/status; synthetic PIT reference, actual data and source rights remain unverified."
+        "docs/v6/BQT-002-BIST-FACTORS.md — BQT-002 preserves existing gate/status; synthetic PIT reference, actual data and source rights remain unverified.",
+        "docs/v6/BQT-004-STRATEGIES.md — synthetic strategy comparison; original statuses, verification, target and acceptance gates unchanged."
       ],
       "owner": "V6-ODA",
       "source_task_id": "V6-GOV-001",
@@ -311,7 +312,8 @@
         "Offline fail-closed coverage and survivorship controls implemented; real entire BIST historical member/action coverage and rights remain UNKNOWN, risk OPEN.",
         "19.12.2026: scoped technical acceptance only under original plan; complete real history, identity/action coverage/rights remain UNKNOWN; RISK-0008 OPEN with unchanged target/severity/likelihood/blocking. BDA-005 existing archive/backfill quality work consumes PIT contract, not a formal risk deferral or closure.",
         "docs/v6/BQT-001-BIST-MARKET.md — synthetic snapshot only; BIST membership PIT, source rights and real source completeness remain UNKNOWN, no activation.",
-        "docs/v6/BQT-002-BIST-FACTORS.md — BQT-002 preserves existing gate/status; synthetic PIT reference, actual data and source rights remain unverified."
+        "docs/v6/BQT-002-BIST-FACTORS.md — BQT-002 preserves existing gate/status; synthetic PIT reference, actual data and source rights remain unverified.",
+        "docs/v6/BQT-004-STRATEGIES.md — synthetic strategy comparison; original statuses, verification, target and acceptance gates unchanged."
       ],
       "owner": "V6-BDA",
       "source_task_id": "V6-GOV-001",
@@ -369,7 +371,8 @@
       "evidence": [
         "docs/v6/BQT-002-BIST-FACTORS.md — BQT-002 preserves existing gate/status; synthetic PIT reference, actual data and source rights remain unverified.",
         "docs/v6/BQT-003-RANKING.md — synthetic validation only; original acceptance, target and status unchanged.",
-        "docs/v6/BQT-003-RANKING.md — technical closure synthetic only; original acceptance, target, verification and status unchanged. CI 50870975362"
+        "docs/v6/BQT-003-RANKING.md — technical closure synthetic only; original acceptance, target, verification and status unchanged. CI 50870975362",
+        "docs/v6/BQT-004-STRATEGIES.md — synthetic strategy comparison; original statuses, verification, target and acceptance gates unchanged."
       ],
       "owner": "V6-VAL",
       "source_task_id": "V6-GOV-001",
@@ -406,7 +409,8 @@
         "2026-12-18 — initial PC setup and device checks recorded in DONANIM.md and docs/v6/PC-SETUP-HANDOFF.md; actual load/resource acceptance UNKNOWN.",
         "docs/v6/BQT-002-BIST-FACTORS.md — BQT-002 preserves existing gate/status; synthetic PIT reference, actual data and source rights remain unverified.",
         "docs/v6/BQT-003-RANKING.md — synthetic validation only; original acceptance, target and status unchanged.",
-        "docs/v6/BQT-003-RANKING.md — technical closure synthetic only; original acceptance, target, verification and status unchanged. CI 50870975362"
+        "docs/v6/BQT-003-RANKING.md — technical closure synthetic only; original acceptance, target, verification and status unchanged. CI 50870975362",
+        "docs/v6/BQT-004-STRATEGIES.md — synthetic strategy comparison; original statuses, verification, target and acceptance gates unchanged."
       ],
       "owner": "V6-OPS",
       "source_task_id": "V6-GOV-004",

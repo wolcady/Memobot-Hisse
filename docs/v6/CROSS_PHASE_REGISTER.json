@@ -21,7 +21,8 @@
         "V6-ADR-0013",
         "DONANIM.md",
         "2026-12-18 — user-confirmed assembled PC, first Windows boot, F18, XMP 6000, device issue list zero after Intel Serial I/O CAB install; preliminary sensors only. docs/v6/PC-SETUP-HANDOFF.md; DONANIM.md.",
-        "docs/v6/BQT-002-BIST-FACTORS.md — BQT-002 preserves existing gate/status; synthetic PIT reference, actual data and source rights remain unverified."
+        "docs/v6/BQT-002-BIST-FACTORS.md — BQT-002 preserves existing gate/status; synthetic PIT reference, actual data and source rights remain unverified.",
+        "docs/v6/BQT-004-STRATEGIES.md — synthetic strategy comparison; original statuses, verification, target and acceptance gates unchanged."
       ],
       "finding_type": "HARDWARE_REVISION",
       "target_phase_id": "V6-OPS",
@@ -353,7 +354,8 @@
         "docs/v6/BQT-001-BIST-MARKET.md — BQT-001 exposes caller-provided coverage but does not supply selected/rejected/unopened historical candidate outcomes; original BQT-006 acceptance/retest unchanged.",
         "docs/v6/BQT-002-BIST-FACTORS.md — BQT-002 preserves existing gate/status; synthetic PIT reference, actual data and source rights remain unverified.",
         "docs/v6/BQT-003-RANKING.md — synthetic validation only; original acceptance, target and status unchanged.",
-        "docs/v6/BQT-003-RANKING.md — technical closure synthetic only; original acceptance, target, verification and status unchanged. CI 50870975362"
+        "docs/v6/BQT-003-RANKING.md — technical closure synthetic only; original acceptance, target, verification and status unchanged. CI 50870975362",
+        "docs/v6/BQT-004-STRATEGIES.md — synthetic strategy comparison; original statuses, verification, target and acceptance gates unchanged."
       ],
       "finding_type": "SELECTION_COVERAGE",
       "target_phase_id": "V6-BQT",
@@ -407,7 +409,8 @@
         "V6-CHG-0022",
         "docs/v6/BQT-002-BIST-FACTORS.md — BQT-002 preserves existing gate/status; synthetic PIT reference, actual data and source rights remain unverified.",
         "docs/v6/BQT-003-RANKING.md — synthetic validation only; original acceptance, target and status unchanged.",
-        "docs/v6/BQT-003-RANKING.md — technical closure synthetic only; original acceptance, target, verification and status unchanged. CI 50870975362"
+        "docs/v6/BQT-003-RANKING.md — technical closure synthetic only; original acceptance, target, verification and status unchanged. CI 50870975362",
+        "docs/v6/BQT-004-STRATEGIES.md — synthetic strategy comparison; original statuses, verification, target and acceptance gates unchanged."
       ],
       "finding_type": "VALIDATION_SCOPE",
       "target_phase_id": "V6-LRN",

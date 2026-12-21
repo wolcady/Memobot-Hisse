@@ -199,7 +199,9 @@
       "status": "PLANNED",
       "dataset_id": null,
       "model_id": null,
-      "evidence": []
+      "evidence": [
+        "docs/v6/BQT-004-BASELINE.json — fixed synthetic technical family includes momentum, mean reversion, breakout and earnings drift; scientific experiment remains PLANNED, no locked OOS accessed."
+      ]
     },
     {
       "id": "V6-E-BQT-007",
@@ -208,7 +210,9 @@
       "status": "PLANNED",
       "dataset_id": null,
       "model_id": null,
-      "evidence": []
+      "evidence": [
+        "docs/v6/BQT-004-BASELINE.json — fixed synthetic technical family includes momentum, mean reversion, breakout and earnings drift; scientific experiment remains PLANNED, no locked OOS accessed."
+      ]
     },
     {
       "id": "V6-E-BQT-008",
@@ -217,7 +221,9 @@
       "status": "PLANNED",
       "dataset_id": null,
       "model_id": null,
-      "evidence": []
+      "evidence": [
+        "docs/v6/BQT-004-BASELINE.json — fixed synthetic technical family includes momentum, mean reversion, breakout and earnings drift; scientific experiment remains PLANNED, no locked OOS accessed."
+      ]
     },
     {
       "id": "V6-E-BQT-009",

@@ -1,0 +1,114 @@
+{
+  "environment": {
+    "node": "v24.24.0",
+    "platform": "linux",
+    "arch": "x64",
+    "peakRssKiB": 88064,
+    "cpuUserMicros": 548526,
+    "medianMs": 14.71638299999995
+  },
+  "fixture": {
+    "members": 6,
+    "sessions": 9,
+    "executionSessions": 8,
+    "lockedAt": 1738195200000
+  },
+  "hash": "af014b88e1d0263141055754aa81fbd56e254a72a01f8f4d266cd96c3e47939b",
+  "results": [
+    {
+      "strategy": "momentum",
+      "netPnlMinor": 1672094,
+      "maxDrawdown": 0.0007136,
+      "turnover": 0.9995225778078026,
+      "feesMinor": 6036,
+      "slippageMinor": 10408,
+      "spreadTwiceMinor": 924,
+      "requested": 815,
+      "filled": 462,
+      "relaxedCostNetPnlMinor": 1691133,
+      "regimes": {
+        "RANGE": {
+          "periods": 5,
+          "meanNetReturn": 0.023265858742825468
+        },
+        "TREND": {
+          "periods": 3,
+          "meanNetReturn": 0.013638456978676909
+        }
+      }
+    },
+    {
+      "strategy": "meanReversion",
+      "netPnlMinor": 36446,
+      "maxDrawdown": 0.0004790237396596601,
+      "turnover": 1.370250305970236,
+      "feesMinor": 8254,
+      "slippageMinor": 14300,
+      "spreadTwiceMinor": 2000,
+      "requested": 2713,
+      "filled": 1000,
+      "relaxedCostNetPnlMinor": 59000,
+      "regimes": {
+        "RANGE": {
+          "periods": 5,
+          "meanNetReturn": 0.0003130651424329083
+        },
+        "TREND": {
+          "periods": 3,
+          "meanNetReturn": 0.0006931229031733738
+        }
+      }
+    },
+    {
+      "strategy": "breakout",
+      "netPnlMinor": 1176392,
+      "maxDrawdown": 0.0007383642407294976,
+      "turnover": 3.242406723256336,
+      "feesMinor": 20065,
+      "slippageMinor": 34002,
+      "spreadTwiceMinor": 2882,
+      "requested": 2517,
+      "filled": 1441,
+      "relaxedCostNetPnlMinor": 1231458,
+      "regimes": {
+        "RANGE": {
+          "periods": 5,
+          "meanNetReturn": 0.018861768135125887
+        },
+        "TREND": {
+          "periods": 3,
+          "meanNetReturn": 0.006275702301479898
+        }
+      }
+    },
+    {
+      "strategy": "earningsDrift",
+      "netPnlMinor": 332509,
+      "maxDrawdown": 0.015821715864743346,
+      "turnover": 1.3215762741011337,
+      "feesMinor": 8039,
+      "slippageMinor": 13834,
+      "spreadTwiceMinor": 2036,
+      "requested": 2751,
+      "filled": 1018,
+      "relaxedCostNetPnlMinor": 354382,
+      "regimes": {
+        "RANGE": {
+          "periods": 5,
+          "meanNetReturn": 0.005239996954373249
+        },
+        "TREND": {
+          "periods": 3,
+          "meanNetReturn": 0.002454578424048333
+        }
+      }
+    }
+  ],
+  "scientific": "NOT_ESTABLISHED",
+  "pairs": {
+    "status": "RESEARCH_ONLY",
+    "executable": false,
+    "reason": "No verified borrow/short eligibility or formal cointegration validation",
+    "diagnostics": 15
+  }
+}
