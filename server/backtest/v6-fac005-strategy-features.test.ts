@@ -21,7 +21,7 @@ test('FAC-005 withholds future and upstream-unknown signals as UNKNOWN',()=>{
 })
 test('FAC-005 conditional matrix uses only matured PIT outcomes and groups by engine/feed/strategy/horizon/regime',()=>{
  const mk=(id:string,s:StrategySignal,ret:number,feed=s.feed):ConditionalOutcome=>({id,signal:{...s,feed},horizonBars:5,regime:'HIGH_VOL',labelEnd:20,labelKnownAt:21,forwardReturnPct:ret,costPct:0.2})
- const rows=[mk('1',signal('BIST','S01'),2),mk('2',signal('BIST','S01','SHORT'),1),mk('3',signal('US','ALPHA_V2'),2),mk('4',signal('OPT','OPT_TREND'),2),mk('5',signal('BIST','S01','LONG','other-feed'))]
+ const rows=[mk('1',signal('BIST','S01'),2),mk('2',signal('BIST','S01','SHORT'),1),mk('3',signal('US','ALPHA_V2'),2),mk('4',signal('OPT','OPT_TREND'),2),mk('5',signal('BIST','S01','LONG','other-feed'),2)]
  const matrix=conditionalPerformanceMatrix(rows,21)
  assert.equal(matrix.groups.length,4)
  const bist=matrix.groups.find(x=>x.engine==='BIST'&&x.feed==='synthetic')!
