@@ -25,7 +25,7 @@ test('FAC-005 conditional matrix uses only matured PIT outcomes and groups by en
  const matrix=conditionalPerformanceMatrix(rows,21)
  assert.equal(matrix.groups.length,4)
  const bist=matrix.groups.find(x=>x.engine==='BIST'&&x.feed==='synthetic')!
- assert.equal(bist.observations,2);assert.equal(bist.wins,1);assert.equal(bist.meanGrossReturnPct,0.5);assert.equal(bist.meanNetReturnPct,0.3)
+ assert.equal(bist.observations,2);assert.equal(bist.wins,1);assert.equal(bist.meanGrossReturnPct,0.5);assert.ok(Math.abs(bist.meanNetReturnPct-0.3)<1e-12)
  assert.ok(matrix.groups.some(x=>x.engine==='US'));assert.ok(matrix.groups.some(x=>x.engine==='OPT'))
 })
 test('FAC-005 excludes unknown, immature, and flat signals and rejects lookahead chronology',()=>{
