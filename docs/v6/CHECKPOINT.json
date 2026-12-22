@@ -2,16 +2,16 @@
   "schema_version": "1.1.0",
   "plan_version": "1.1",
   "phase_id": "V6-NWS",
-  "task_id": "V6-NWS-004",
+  "task_id": "V6-NWS-005",
   "branch": "v6-foundation",
-  "base_sha": "c4e79187998a5cc2416feaf885c39b9c8dc40cc2",
+  "base_sha": "5ef295aa3ac15c4bf14332af814e47dc6f73eb8f",
   "main_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
-  "head_sha": "16ffbdd6edbe016c197322bce0df6d14e194a212",
-  "ci_run_id": 51164571648,
+  "head_sha": "e669c4f24512fd729f9944cf016c64dd9f7da7ad",
+  "ci_run_id": 51167264104,
   "status": "DONE",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "NWS-004 accepted at 16ffbdd6edbe016c197322bce0df6d14e194a212 / CI 51164571648 job 158018344544 SUCCESS. Reuses option-events freshness/event gate and option-volatility ATM30/IV rank/HV stress; new event/expiry risk annotation returns RISK_PRESENT for earnings through expiry/elevated IV, UNKNOWN when calendar does not cover expiry or IV evidence is insufficient, and never grants clearance. Four new synthetic tests pass with full npm test/build. No paid calendar source, historical options data, OOS event effect, premium P&L or runtime/order change. V6-RISK-0009 remains OPEN because provider completeness/long-expiry coverage is unverified. NWS phase IN_PROGRESS, 4/6 tasks done; next NWS-005. Hardware baseline unchanged.",
+  "note": "NWS-005 accepted at e669c4f24512fd729f9944cf016c64dd9f7da7ad / CI 51167264104 job 158027689797 SUCCESS. Raw source body is processed transiently by deterministic normalization and excluded from stored NewsEvent payload and fixed-key model features. Model feature projection allows only validated enums and issuer symbols; source prose, URL and company names are excluded. Source title remains untrusted display metadata; no LLM API call exists in news/decision runtime. Two synthetic attack-string tests and full npm test/build pass. No public raw body, model integration, runtime or order change; target-PC resource measurement UNKNOWN. NWS phase IN_PROGRESS, 5/6 tasks done; next NWS-006. Hardware baseline unchanged.",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",
@@ -30,7 +30,7 @@
     "execution": "CI_ONLY",
     "runtime_change": false,
     "measurement": "UNKNOWN",
-    "reason": "Pure TypeScript event/expiry metadata classification and synthetic fixtures. No provider request, long-running computation, or runtime wiring; target-PC resource performance remains UNKNOWN.",
+    "reason": "Small synchronous projection of fixed enums and validated issuer symbols; no LLM inference, provider call, persistent raw-body field or runtime caller. Target-PC resource performance remains UNKNOWN.",
     "shared_schedule": "NO_RUNTIME_CHANGE"
   }
 }

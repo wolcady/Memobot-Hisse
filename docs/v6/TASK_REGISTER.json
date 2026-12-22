@@ -2140,7 +2140,7 @@
       "id": "V6-NWS-005",
       "phase_id": "V6-NWS",
       "title": "Untrusted haber",
-      "status": "IMPLEMENTED",
+      "status": "DONE",
       "plan_page": 33,
       "evidence": [
         "docs/v6/NWS-005-UNTRUSTED-NEWS.md",
@@ -2149,11 +2149,14 @@
         "server/news/normalize.ts — bounded, allowlisted source URL/entity and deterministic fact parsing; raw body transient and omitted from NewsEvent",
         "server/news/store.ts — persists normalized NewsEvent payload, not source body",
         "src/components/BistNews.tsx — source title rendered as React text node",
-        "Two deterministic synthetic prompt-injection boundary tests pass locally; full CI pending. No LLM call or new external model path."
+        "Two deterministic synthetic prompt-injection boundary tests pass locally; full CI pending. No LLM call or new external model path.",
+        "Implementation and accepted task state: e669c4f24512fd729f9944cf016c64dd9f7da7ad.",
+        "CI 51167264104/job 158027689797 SUCCESS: Validate V6 governance registers, Run npm test, Run npm run build; the two untrusted-news projection tests are included. No LLM API or public raw-body transfer.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51167264104"
       ],
-      "acceptance": "Raw body is not retained in normalized event/storage and is not included in the versioned fixed-key model feature projection; projection excludes all free text/URL/company names, validates enums, and rejects invalid normalized features. Source title remains untrusted display metadata and renders as React text. Current news/decision path has no LLM API call. Two synthetic attack-string tests pass; full CI pending. No public raw content, new dependency, training, runtime or order change.",
-      "commit_sha": null,
-      "ci_run_id": null,
+      "acceptance": "Raw source body is transient in normalization, omitted from NewsEvent/storage and absent from the versioned fixed-key model feature projection. Projection accepts only validated enums and issuer symbols and rejects invalid values; it excludes source title/prose, URL, summary, rationale, company names and body. Source headline remains untrusted display metadata rendered as React text. Current news/decision path has no LLM API call. Two synthetic security tests and full Windows CI pass. No public raw-body upload, new dependency, model call, runtime/order change or claim of complete injection detection.",
+      "commit_sha": "e669c4f24512fd729f9944cf016c64dd9f7da7ad",
+      "ci_run_id": 51167264104,
       "resource_status": "UNKNOWN"
     },
     {
