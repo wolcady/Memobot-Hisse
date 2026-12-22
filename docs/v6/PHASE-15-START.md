@@ -19,3 +19,8 @@ Six deterministic synthetic tests cover barrier touches/gaps, dual-touch ambigui
 ## Boundaries and operating rules
 
 CPU-only; GPU is not useful. Target-PC measurement UNKNOWN. No new dependency/repository integration, provider collection, runtime, model, portfolio or order changes. Main/V5 protected, Paper Only, 0 TL. Read and sync existing Notion task/phase/dashboard pages on status and CI changes. One task/one CI; no push while CI is active. The applicable model policy is GPT-6.2 Sol Medium for code, Luna for routine coordination if available, Astra Light only for genuinely critical quant/security analysis; no automatic model switching.
+
+
+## V6-PRB-001 acceptance
+
+Accepted at a47ef619fd650624d3b1c9eebc5413442731071f; CI #568 / 51181917750, job 158078345127, governance/test/build SUCCESS. Six focused deterministic tests and local build passed. Triple barrier, first-touch/gap exit, dual-touch ambiguity, time exit, OPEN/CENSORED and isolated BIST/US/OPT identity are recorded in `docs/v6/PRB-001-OUTCOME-LABELING.md`. Synthetic only; no scientific market-effect claim, runtime/model/order activation or Main/V5 change. Next task: V6-PRB-002 after closure-record CI succeeds.

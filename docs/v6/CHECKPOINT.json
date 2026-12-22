@@ -1,17 +1,17 @@
 {
   "schema_version": "1.1.0",
   "plan_version": "1.1",
-  "phase_id": "V6-NWS",
-  "task_id": "V6-NWS-006",
+  "phase_id": "V6-PRB",
+  "task_id": "V6-PRB-001",
   "branch": "v6-foundation",
-  "base_sha": "73554bd113010ff7309c8b5e0c7349f0342fa819",
+  "base_sha": "9d58412f6a2ee172b01283dde5976c74ca4c31ac",
   "main_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
-  "head_sha": "2b0a63e754c23a3a79f31a8b354906e1379fa1a9",
-  "ci_run_id": 51171597877,
+  "head_sha": "a47ef619fd650624d3b1c9eebc5413442731071f",
+  "ci_run_id": 51181917750,
   "status": "DONE",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "NWS-006 scoped evaluator accepted at 2b0a63e754c23a3a79f31a8b354906e1379fa1a9 / CI 51171597877 job 158042606983 SUCCESS, governance/test/build PASS. Three deterministic synthetic tests pass. User direction 2026-12-23: bot currently offline; actual point-in-time news/no-news locked-OOS comparison, false-veto and missed-opportunity results move to V6-LRN-004 under existing V6-XPH-0008. XPH-0008 stays IN_PROGRESS, MEDIUM, nonblocking and not waived. No real market effect claim, raw news collection, runtime/model/order change or activation. NWS phase technical completion 6/6; empirical retest remains open for LRN-004. Target-PC measurement UNKNOWN.",
+  "note": "V6-PRB-001 accepted: a47ef619fd650624d3b1c9eebc5413442731071f / CI #568 51181917750, job 158078345127; required governance, npm test and build PASS. Six focused deterministic synthetic tests pass. PIT plan/entry/bar times, barrier gap exits, same-bar dual-touch ambiguity, full-horizon time exit, OPEN and CENSORED paths, and separate BIST/US/OPT identity are covered. No real-market performance claim; no provider, runtime, model, portfolio, order or Main/V5 change. CPU-only, GPU NO; target-PC measurement UNKNOWN. XPH-0008 remains at LRN-004; XPH-0035 remains open at PRB-006.",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",
@@ -30,7 +30,7 @@
     "execution": "CI_ONLY",
     "runtime_change": false,
     "measurement": "UNKNOWN",
-    "reason": "Pure bounded evaluator, no provider call or runtime caller. Actual point-in-time data/OOS inputs unavailable while bot is offline; target-PC resource measurement UNKNOWN.",
+    "reason": "Bounded pure labeling contract; no runtime caller or provider. Target-PC resource measurement remains UNKNOWN.",
     "shared_schedule": "NO_RUNTIME_CHANGE"
   }
 }
