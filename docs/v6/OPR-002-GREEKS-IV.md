@@ -34,3 +34,5 @@ Use only the already audited, previously authorized isolated Windows CI package 
 
 ## First measurement attempt
 CI 51015621503 on this measurement commit completed with failure. Package resolution, pre-install OSV scan (11 resolved packages, no findings), hash-locked wheel installation and pip check passed. The measurement subprocess failed its technical gate, but the parent wrapper initially captured the child JSON and omitted it from the job log. This is a diagnostic/logging defect; no technical candidate decision is made from this run. The next run preserves and prints the complete measurement result before returning failure.
+
+Diagnostic logging fix passed required CI 51016199326. Re-run the exact preregistered measurement once with visible child output; this is a confirmatory attempt after a logging-only correction.
