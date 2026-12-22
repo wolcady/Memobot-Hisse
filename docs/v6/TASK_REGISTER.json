@@ -2170,11 +2170,12 @@
         "server/news/no-news-oos.ts",
         "server/news/no-news-oos.test.ts",
         "Three focused deterministic synthetic tests passed locally. Full local npm test could not start because the workspace lacks the declared mailparser dependency; authoritative full Windows CI is required.",
-        "No real point-in-time news, complete coverage, and matched cost-adjusted OOS price dataset was present; no empirical effect claim. No source content was collected or persisted."
+        "No real point-in-time news, complete coverage, and matched cost-adjusted OOS price dataset was present; no empirical effect claim. No source content was collected or persisted.",
+        "Implementation CI 51171597877/job 158042606983 SUCCESS: Validate V6 governance registers, Run npm test, Run npm run build; https://github.com/wolcady/Memobot-Hisse/actions/runs/51171597877"
       ],
       "acceptance": "Paired locked-OOS no-news vs news-veto evaluator implemented. It enforces complete coverage, decision-time availability, unique candidates, outcome-after-decision and locked-OOS partition; reports false vetoes, missed-opportunity rate, veto precision and incremental net return. Three synthetic tests pass. Real historical OOS effect remains unverified and is required before NWS phase acceptance.",
-      "commit_sha": null,
-      "ci_run_id": null,
+      "commit_sha": "2b0a63e754c23a3a79f31a8b354906e1379fa1a9",
+      "ci_run_id": 51171597877,
       "resource_status": "UNKNOWN"
     },
     {
