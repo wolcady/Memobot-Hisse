@@ -87,3 +87,6 @@ CI 50994128310 again passed the 11-identity OSV gate, hash-verified wheel downlo
 
 
 CI 50994454756 again passed the 11-package OSV query, hash-pinned wheel download/install and `pip check`. QuantLib and Vollib imports and the warm-up pricing call succeeded. The timing summary was evaluated after the first iteration rather than after five repeats, so the script failed before recording any comparison. Summary emission is moved after the five-run loop; there is no accepted price/runtime result from this run.
+
+
+CI 50994844835 again passed the 11-package OSV and hash-locked isolated installation gates. The five European repetitions and American comparison reached report serialization; Vollib returned NumPy scalar values that the standard JSON encoder rejected. The candidate values are normalized to standard floats and the report encoder now handles NumPy scalars. The failed run did not publish a usable result.

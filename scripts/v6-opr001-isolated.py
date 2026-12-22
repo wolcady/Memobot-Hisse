@@ -172,7 +172,7 @@ def prices():
         return opt.NPV()
     def vollib_price(x):
         flag,s,k,t,r,v,q=x
-        return black_scholes_merton(flag,s,k,t,r,v,q)
+        return float(black_scholes_merton(flag,s,k,t,r,v,q))
     ql_price(rows[100]); vollib_price(rows[100])
     output={}
     for name,fn in (("QuantLib",ql_price),("vollib",vollib_price)):
@@ -225,7 +225,7 @@ def prices():
             "values":vals,"deltas":[abs(vals[i]-vals[i-1]) for i in range(1,len(vals))]})
     result={"european":output,"american":{"cases":len(acases),"unsupported":unsupported,
         "steps":1024,"max_abs_quantlib_vs_independent_crr":worst,"convergence_subset":convergence}}
-    print(json.dumps(result,sort_keys=True))
+    print(json.dumps(result,sort_keys=True,default=lambda x:x.item() if hasattr(x,"item") else str(x)))
 
 def main():
     if sys.platform!="win32" or sys.version_info[:2]!=(3,12):
