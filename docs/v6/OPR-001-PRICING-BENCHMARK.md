@@ -102,7 +102,7 @@ CI 50995204266 SUCCESS: isolated install/advisory gate and execution completed, 
 - Exact OPR-001 environment: GitHub Actions Windows 2025 runner, CPython 3.12.10 x64, 4 reported logical CPUs. CPU only; peak working set could not be sampled (UNKNOWN).
 - Before the first candidate install, pip resolved the two direct pins and their Windows closure. OSV `querybatch` returned a complete response for all 11 resolved PyPI identities with 0 known findings. This is a point-in-time known-advisory result, not proof of absence of vulnerabilities or malware.
 - The temporary `RUNNER_TEMP` venv installed only after the OSV pass. All downloaded wheels used SHA-256 hashes from pip's resolution report and a hash-required wheelhouse; offline install and `pip check` passed. No package entered project requirements/lockfiles.
-- Direct: QuantLib 1.44.1 (BSD-3-Clause, wheel SHA-256 `6d69b2da9420d1473233c1c6fa5b1e3b3ad1b6dc035f1c166b18f31ec1fcb`); Vollib 1.0.11 (MIT, wheel SHA-256 `ff165f17e8d26d1e2df402a8d2745424af7f4dee496f1a9b93a1fbffe0db9460`). Vollib's PyPI files have no provenance metadata.
+- Direct: QuantLib 1.44.1 (BSD-3-Clause, wheel SHA-256 `6d69b2da9420d1473233c1c6fa5b1e3b3ad1b6dc035f1c166b18f31e53ec1fcb`); Vollib 1.0.11 (MIT, wheel SHA-256 `ff165f17e8d26d1e2df402a8d2745424af7f4dee496f1a9b93a1fbffe0db9460`). Vollib's PyPI files have no provenance metadata.
 - Resolved closure (11 scanned): cody-special 1.0.0, lets-be-rational 1.1.2, numpy 2.5.5, pandas 3.1.2, piecewise-rational 1.0.0, python-dateutil 4.0.0, QuantLib 1.44.1, scipy 1.18.1, simplejson 3.20.2, tzdata 2026.6, vollib 1.0.11. The runner's pre-existing pip is not part of the candidate closure.
 
 ### European BSM

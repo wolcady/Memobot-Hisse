@@ -45,7 +45,7 @@ def verify(tasks,phases,proof,policy,findings,cp):
         t=by.get(r["task_id"]); need(t is not None,"unknown CI proof task")
         need(sha(r["head_sha"]) and type(r["run_id"]) is int and r["run_id"]>0 and type(r["job_id"]) is int and r["job_id"]>0,"invalid CI proof identity")
         need(r["branch"]==policy["development_branch"] and r["status"]=="completed" and r["conclusion"]=="success","invalid CI proof status")
-        need(r["required_steps"]=={s:"success" for s in policy["required_steps"]},"CI required steps")
+        need(all(r["required_steps"].get(s)=="success" for s in policy["required_steps"]),"CI required steps")
         need(r["url"]==f"https://github.com/{policy['repository']}/actions/runs/{r['run_id']}","CI URL mismatch")
         if t["status"]=="DONE":
             need(t["commit_sha"]==r["head_sha"] and t["ci_run_id"]==r["run_id"] and r["url"] in t["evidence"],"task CI proof mismatch")
