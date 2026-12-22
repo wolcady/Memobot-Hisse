@@ -1772,7 +1772,7 @@
       "id": "V6-OPR-001",
       "phase_id": "V6-OPR",
       "title": "Fiyatlama benchmark",
-      "status": "IN_PROGRESS",
+      "status": "CI_PASSED",
       "plan_page": 31,
       "evidence": [
         "docs/v6/OPR-001-PRICING-BENCHMARK.md",
@@ -1782,11 +1782,12 @@
         "docs/v6/OPR-001-PRICING-BENCHMARK.md",
         "2026-12-22 official-source preflight: QuantLib 1.44.1 / BSD-3-Clause (PyPI metadata), provenance on all 33 release files; 13.3 MB cp39-abi3 Windows x64 wheel eligible for ordinary CPython 3.12 stable-ABI tag; upstream release includes PeriodParser invalid-input quadratic-complexity fix. Canonical Vollib 1.0.11 / MIT metadata / py3-none-any; PyPI files show no provenance and package metadata lists dependencies. py-vollib 1.0.12 is a deprecated transition shim, not the new benchmark target. Full advisory scan and runtime checks UNKNOWN; no installs/adoption. Sources: https://pypi.org/project/QuantLib/1.44.1/ ; https://github.com/lballabio/QuantLib/releases/tag/QuantLib-v1.44.1 ; https://pypi.org/project/vollib/1.0.11/ ; https://pypi.org/project/py-vollib/1.0.12/ ; https://packaging.python.org/en/latest/guides/packaging-binary-extensions/",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/50984702777",
-        "CI 50984702777 SUCCESS for exact commit 3845d4fd5b37236ad7285ed60d018ef1e039eb4c; governance, Windows npm tests/build pass. Protocol/source documentation only; no benchmark executed."
+        "CI 50984702777 SUCCESS for exact commit 3845d4fd5b37236ad7285ed60d018ef1e039eb4c; governance, Windows npm tests/build pass. Protocol/source documentation only; no benchmark executed.",
+        "Isolated OPR-001 measurement commit dccc93524fee725589b21b62837fe483fbc089dd; CI 50996015778/job 157437573358 SUCCESS. Windows 2025 / CPython 3.12.10 x64 / 4 CPUs; 11 exact resolved PyPI identities OSV-querybatch scanned with 0 findings; SHA-256 wheelhouse install and pip check passed in temporary venv. European BSM 1,620 cases: QuantLib BlackCalculator max abs error 1.28e-13, Vollib 8.53e-14, 0 tolerance/no-arbitrage failures; 5-run grid median/p95 7.09/11.22 ms and 5.79/5.87 ms. American QuantLib CRR vs independent CRR, 1,620 cases at 1,024 steps, max abs diff 0.0032301; 580 below exact European BSM bound at this finite resolution; not accepted at 1,024 steps. Six convergence cases 256–8,192; boundary/error outcomes and limitations in OPR-001 report. Candidate packages remain unadopted; acceptance null, resource status UNKNOWN; no market data/fill/runtime."
       ],
       "acceptance": null,
-      "commit_sha": "3845d4fd5b37236ad7285ed60d018ef1e039eb4c",
-      "ci_run_id": 50984702777,
+      "commit_sha": "dccc93524fee725589b21b62837fe483fbc089dd",
+      "ci_run_id": 50996015778,
       "resource_status": "UNKNOWN"
     },
     {

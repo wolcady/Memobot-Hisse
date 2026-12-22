@@ -93,3 +93,39 @@ CI 50994844835 again passed the 11-package OSV and hash-locked isolated installa
 
 
 CI 50995204266 SUCCESS: isolated install/advisory gate and execution completed, but the output revealed a real harness convention mismatch in the date-based QuantLib European adapter for requested (T=0.5) years: whole-day Actual/365 mapped it to 182/365, while the independent BSM reference used exactly 0.5. That run is diagnostic, not accepted parity evidence. The corrected European comparison uses QuantLib's lower-level BlackCalculator with exact floating-point (T); the date-based American comparison will explicitly map and report effective (T) using the same Actual/365 whole-day convention in both QuantLib and CRR. American coverage is expanded to the full registered 1,620-cell grid, and zero-expiry/zero-volatility/invalid-input outcomes are recorded. No runtime, price-source or fill inference is made.
+
+
+## Isolated Windows synthetic measurements — 2026-12-22
+
+### Security and install gate
+
+- Exact OPR-001 environment: GitHub Actions Windows 2025 runner, CPython 3.12.10 x64, 4 reported logical CPUs. CPU only; peak working set could not be sampled (UNKNOWN).
+- Before the first candidate install, pip resolved the two direct pins and their Windows closure. OSV `querybatch` returned a complete response for all 11 resolved PyPI identities with 0 known findings. This is a point-in-time known-advisory result, not proof of absence of vulnerabilities or malware.
+- The temporary `RUNNER_TEMP` venv installed only after the OSV pass. All downloaded wheels used SHA-256 hashes from pip's resolution report and a hash-required wheelhouse; offline install and `pip check` passed. No package entered project requirements/lockfiles.
+- Direct: QuantLib 1.44.1 (BSD-3-Clause, wheel SHA-256 `6d69b2da9420d1473233c1c6fa5b1e3b3ad1b6dc035f1c166b18f31ec1fcb`); Vollib 1.0.11 (MIT, wheel SHA-256 `ff165f17e8d26d1e2df402a8d2745424af7f4dee496f1a9b93a1fbffe0db9460`). Vollib's PyPI files have no provenance metadata.
+- Resolved closure (11 scanned): cody-special 1.0.0, lets-be-rational 1.1.2, numpy 2.5.5, pandas 3.1.2, piecewise-rational 1.0.0, python-dateutil 4.0.0, QuantLib 1.44.1, scipy 1.18.1, simplejson 3.20.2, tzdata 2026.6, vollib 1.0.11. The runner's pre-existing pip is not part of the candidate closure.
+
+### European BSM
+
+1,620 deterministic call/put cases. The independent reference uses continuous (r)/(q), exact floating-point (T), and standard-library normal CDF. QuantLib used its `BlackCalculator` with the same exact (T), forward, standard deviation and discount factor; Vollib used `black_scholes_merton`. Five timed repetitions per library, warm-up excluded.
+
+| Candidate | Maximum absolute error (USD/share) | Cases over tolerance | No-arbitrage violations | Grid median | Grid p95 |
+|---|---:|---:|---:|---:|---:|
+| QuantLib 1.44.1 | 1.28e-13 | 0/1,620 | 0 | 7.09 ms | 11.22 ms |
+| Vollib 1.0.11 | 8.53e-14 | 0/1,620 | 0 | 5.79 ms | 5.87 ms |
+
+Both meet the preregistered European absolute/relative tolerance. QuantLib's reported maximum relative error (about 0.020) is driven by near-zero reference values; the maximum absolute error and the explicit absolute tolerance gate are also reported. These are small synthetic CPU batch timings on a hosted runner, not target-PC latency or production performance.
+
+### American exercise and boundaries
+
+QuantLib CRR at 1,024 steps was compared against independent Cox-Ross-Rubinstein backward induction across the full 1,620-cell grid. For QuantLib's date-based American interface, the harness maps requested (T) to nearest whole days under Actual/365 and passes that same explicit effective (T) to the independent tree; for requested 0.5 years the effective value is 182/365 = 0.4986301369863014. All cells returned; maximum QuantLib-vs-independent-tree absolute difference was 0.0032301 USD/share. Six ATM cases (calls/puts, three volatilities) were also evaluated at 256, 512, 1,024, 2,048, 4,096 and 8,192 tree steps; the deltas shrink as steps rise.
+
+At 1,024 steps, 580/1,620 American results were below the corresponding exact European BSM value, so the preregistered American lower-bound condition is not met at this resolution. This is a finite-tree resolution finding; it is not waived based on CI success. The tested QuantLib American output is not accepted at 1,024 steps. A follow-up must establish a resolution/tolerance that satisfies intrinsic and European lower bounds over the grid, or compare a finite-difference route. No finite-difference candidate was executed.
+
+Expiry-zero and volatility-zero cases returned the expected limit for the tested synthetic inputs. QuantLib's invalid-input outcomes came from the benchmark adapter's explicit prevalidation, not from a claim that every underlying QuantLib API validates identically. Vollib rejected negative spot, nonpositive strike and negative maturity in sampled cases, but accepted a negative-volatility sample; callers must validate that input before using Vollib.
+
+The model is per share. A synthetic 100-share contract value is only (100\times) that theoretical per-share output; it is not an exchange-specific contract multiplier or broker premium. No market quote, actual IV, market chain, fill, order, production runtime or dependency activation was involved.
+
+### Evidence and decision state
+
+Measurement implementation commit `dccc93524fee725589b21b62837fe483fbc089dd`; CI `50996015778` / job `157437573358` **SUCCESS**. Governance, OPR isolated benchmark, npm tests and build passed. QuantLib/Vollib remain repository candidates; no production adoption decision is made. European synthetic parity is recorded as measured; the American 1,024-step lower-bound failure leaves V6-OPR-001 **CI_PASSED, not DONE**, and the OPR phase remains 0/6 accepted tasks.
