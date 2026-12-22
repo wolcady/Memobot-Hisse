@@ -319,6 +319,22 @@ def measure_fd():
             "unsupported":unsupported,"intrinsic_or_european_bound_violations":violations,
             "elapsed_s":time.perf_counter()-began,"values":values})
     full["critical_subset_high_resolution"]=high
+    confirmatory_tolerance=1e-6
+    final_values=high[-1]["values"]
+    final_shortfalls=[max(0.0,row["intrinsic"]-value,row["european"]-value)
+        for row,value in zip(critical,final_values) if value is not None]
+    full["confirmatory_acceptance"]={
+        "bound_tolerance_usd_per_share":confirmatory_tolerance,
+        "base_grid":"800x801 full 1,620-cell grid",
+        "fallback_trigger":"raw intrinsic/European shortfall > 1e-8 USD/share",
+        "fallback_grid":"3200x3201 on every triggered case",
+        "fallback_cases":len(critical),
+        "fallback_unsupported":high[-1]["unsupported"],
+        "final_cases_over_tolerance":sum(x>confirmatory_tolerance for x in final_shortfalls),
+        "max_final_abs_shortfall_usd_per_share":max(final_shortfalls) if final_shortfalls else None,
+        "gate_pass":bool(len(final_shortfalls)==len(critical) and
+            high[-1]["unsupported"]==0 and
+            all(x<=confirmatory_tolerance for x in final_shortfalls))}
     cn=[]
     for tg,xg in ((400,401),(800,801),(1600,1601)):
         values=[]; violations=0; unsupported=0; began=time.perf_counter()

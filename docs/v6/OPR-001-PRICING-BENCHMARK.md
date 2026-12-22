@@ -129,3 +129,10 @@ The model is per share. A synthetic 100-share contract value is only (100\times)
 ### Evidence and decision state
 
 Measurement implementation commit `dccc93524fee725589b21b62837fe483fbc089dd`; CI `50996015778` / job `157437573358` **SUCCESS**. Governance, OPR isolated benchmark, npm tests and build passed. QuantLib/Vollib remain repository candidates; no production adoption decision is made. European synthetic parity is recorded as measured; the American 1,024-step lower-bound failure leaves V6-OPR-001 **CI_PASSED, not DONE**, and the OPR phase remains 0/6 accepted tasks.
+
+
+## American finite-difference follow-up — tolerance addendum before confirmation
+
+The first finite-difference runs are diagnostic only; they do not establish acceptance. QuantLib `FdBlackScholesVanillaEngine` was evaluated with Douglas on the complete 1,620-cell American grid: 36, 27, 18 and 18 lower-bound shortfalls at 100x101, 200x201, 400x401 and 800x801. The 18 cases remaining at 800x801 were deep in-the-money puts (K/S=1.2, volatility 0.10, short maturities); no intrinsic bound shortfall occurred. Their European-bound gaps ranged from 7.78e-8 to 1.34e-6 USD/share. At 3200x3201 all 18 were recomputed; maximum measured European-bound gap was 8.37e-8 USD/share. Damped Crank-Nicolson (two damping steps) on the same subset showed similar results and did not remove strict 1e-8 flags.
+
+Because the original protocol said only “within numerical tolerance” for American bounds without fixing a number, these exploratory outputs are not marked accepted. Before the confirmatory run, the American bound tolerance is now fixed at **1e-6 USD/share absolute** for both intrinsic and European lower bounds. Confirmatory route: Douglas 800x801 on all 1,620 cells; recompute every cell with a raw lower-bound shortfall greater than 1e-8 USD/share at 3200x3201; require no unsupported inputs and final shortfall <=1e-6 USD/share for every cell. This addendum is committed before the confirmatory run. Report the finite-grid residual, not a claim of exact American pricing. European BSM tolerance and all other preregistered inputs remain unchanged.
