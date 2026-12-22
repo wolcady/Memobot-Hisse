@@ -265,6 +265,7 @@ def measure_fd():
     dc=ql.Actual365Fixed(); cal=ql.NullCalendar()
     cases=list(grid())
     full={}; full_values={}
+    critical=[]
     for tg,xg,label in ((100,101,"100x101"),(200,201,"200x201"),(400,401,"400x401"),(800,801,"800x801")):
         began=time.perf_counter(); values=[]; violations=0; unsupported=0
         for x in cases:
@@ -281,13 +282,43 @@ def measure_fd():
                 value=float(option.NPV()); values.append(value)
                 intrinsic=max((spot-strike) if flag=="c" else (strike-spot),0.0)
                 european=bsm(flag,spot,strike,effective_t,r,v,q)
-                if value<intrinsic-1e-8 or value<european-1e-8: violations+=1
+                if value<intrinsic-1e-8 or value<european-1e-8:
+                    violations+=1
+                    if label=="800x801":
+                        critical.append({"case":list(x),"value":value,"intrinsic":intrinsic,
+                            "european":european,"intrinsic_shortfall":max(0.0,intrinsic-value),
+                            "european_shortfall":max(0.0,european-value)})
             except Exception as exc:
                 unsupported+=1; values.append(None)
         full_values[label]=values
         full[label]={"time_grid":tg,"space_grid":xg,"cases":len(cases),
                      "unsupported":unsupported,"intrinsic_or_european_bound_violations":violations,
                      "elapsed_s":time.perf_counter()-began}
+    full["critical_800x801_cases"]=critical
+    high=[]
+    for tg,xg in ((1600,1601),(3200,3201)):
+        began=time.perf_counter(); values=[]; violations=0; unsupported=0
+        for row in critical:
+            flag,spot,strike,t,r,v,q=row["case"]; days=round(t*365)
+            try:
+                process=ql.BlackScholesMertonProcess(ql.QuoteHandle(ql.SimpleQuote(spot)),
+                    ql.YieldTermStructureHandle(ql.FlatForward(today,q,dc)),
+                    ql.YieldTermStructureHandle(ql.FlatForward(today,r,dc)),
+                    ql.BlackVolTermStructureHandle(ql.BlackConstantVol(today,cal,v,dc)))
+                option=ql.VanillaOption(
+                    ql.PlainVanillaPayoff(ql.Option.Call if flag=="c" else ql.Option.Put,strike),
+                    ql.AmericanExercise(today,today+days))
+                option.setPricingEngine(ql.FdBlackScholesVanillaEngine(process,tg,xg))
+                value=float(option.NPV()); values.append(value)
+                intrinsic=max((spot-strike) if flag=="c" else (strike-spot),0.0)
+                european=bsm(flag,spot,strike,days/365,r,v,q)
+                if value<intrinsic-1e-8 or value<european-1e-8: violations+=1
+            except Exception:
+                unsupported+=1; values.append(None)
+        high.append({"time_grid":tg,"space_grid":xg,"cases":len(critical),
+            "unsupported":unsupported,"intrinsic_or_european_bound_violations":violations,
+            "elapsed_s":time.perf_counter()-began,"values":values})
+    full["critical_subset_high_resolution"]=high
     for left,right in (("100x101","200x201"),("200x201","400x401"),("400x401","800x801")):
         paired=[abs(a-b) for a,b in zip(full_values[left],full_values[right])
                 if a is not None and b is not None]
