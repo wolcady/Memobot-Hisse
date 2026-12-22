@@ -90,3 +90,6 @@ CI 50994454756 again passed the 11-package OSV query, hash-pinned wheel download
 
 
 CI 50994844835 again passed the 11-package OSV and hash-locked isolated installation gates. The five European repetitions and American comparison reached report serialization; Vollib returned NumPy scalar values that the standard JSON encoder rejected. The candidate values are normalized to standard floats and the report encoder now handles NumPy scalars. The failed run did not publish a usable result.
+
+
+CI 50995204266 SUCCESS: isolated install/advisory gate and execution completed, but the output revealed a real harness convention mismatch in the date-based QuantLib European adapter for requested (T=0.5) years: whole-day Actual/365 mapped it to 182/365, while the independent BSM reference used exactly 0.5. That run is diagnostic, not accepted parity evidence. The corrected European comparison uses QuantLib's lower-level BlackCalculator with exact floating-point (T); the date-based American comparison will explicitly map and report effective (T) using the same Actual/365 whole-day convention in both QuantLib and CRR. American coverage is expanded to the full registered 1,620-cell grid, and zero-expiry/zero-volatility/invalid-input outcomes are recorded. No runtime, price-source or fill inference is made.

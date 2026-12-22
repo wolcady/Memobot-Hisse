@@ -161,15 +161,12 @@ def prices():
     # QuantLib and vollib independent implementations over identical input values.
     def ql_price(x):
         flag,s,k,t,r,v,q=x
-        expiry=today+int(round(t*365))
-        proc=ql.BlackScholesMertonProcess(ql.QuoteHandle(ql.SimpleQuote(s)),
-            ql.YieldTermStructureHandle(ql.FlatForward(today,q,dc)),
-            ql.YieldTermStructureHandle(ql.FlatForward(today,r,dc)),
-            ql.BlackVolTermStructureHandle(ql.BlackConstantVol(today,cal,v,dc)))
-        opt=ql.VanillaOption(ql.PlainVanillaPayoff(ql.Option.Call if flag=="c" else ql.Option.Put,k),
-                             ql.EuropeanExercise(expiry))
-        opt.setPricingEngine(ql.AnalyticEuropeanEngine(proc))
-        return opt.NPV()
+        if s<=0 or k<=0 or t<0 or v<0:
+            raise ValueError("invalid pricing input")
+        payoff=ql.PlainVanillaPayoff(ql.Option.Call if flag=="c" else ql.Option.Put,k)
+        forward=s*math.exp((r-q)*t)
+        calc=ql.BlackCalculator(payoff,forward,v*math.sqrt(t),math.exp(-r*t))
+        return float(calc.value())
     def vollib_price(x):
         flag,s,k,t,r,v,q=x
         return float(black_scholes_merton(flag,s,k,t,r,v,q))
@@ -180,51 +177,84 @@ def prices():
         for rep in range(5):
             begin=time.perf_counter()
             got=[fn(x) for x in rows]
-            elapsed=time.perf_counter()-begin
-            times.append(elapsed)
+            times.append(time.perf_counter()-begin)
             if rep==0:
-                errors=[abs(a-b) for a,b in zip(got,ref)]
+                errors=[abs(float(z)-y) for z,y in zip(got,ref)]
                 violations=0
                 for x,p in zip(rows,got):
-                    flag,s,k,t,r,v,q=x
-                    disc_s=s*math.exp(-q*t); disc_k=k*math.exp(-r*t)
-                    lo=max(0.,disc_s-disc_k) if flag=="c" else max(0.,disc_k-disc_s)
-                    hi=disc_s if flag=="c" else disc_k
+                    flag,spot,strike,t,r,v,q=x
+                    ds=spot*math.exp(-q*t); dk=strike*math.exp(-r*t)
+                    lo=max(0.,ds-dk) if flag=="c" else max(0.,dk-ds)
+                    hi=ds if flag=="c" else dk
                     if p < lo-1e-8 or p > hi+1e-8: violations+=1
         output[name]={"cases":len(rows),"repeats":5,"median_s":sorted(times)[2],
-            "p95_s":sorted(times)[-1],"max_abs_error":max(errors),
-            "max_rel_error":max(e/max(abs(y),1e-12) for e,y in zip(errors,ref)),
-            "over_tolerance":sum(e > 1e-8+1e-9*abs(y) for e,y in zip(errors,ref)),
-            "no_arbitrage_violations":violations}
-    # American direct comparison: 36 representative deterministic cells, all tree step levels
-    # on a smaller 6-cell convergence subset to bound CPU time.
+            "p95_s":sorted(times)[-1],"max_abs_error":float(max(errors)),
+            "max_rel_error":float(max(e/max(abs(y),1e-12) for e,y in zip(errors,ref))),
+            "over_tolerance":int(sum(e > 1e-8+1e-9*abs(y) for e,y in zip(errors,ref))),
+            "no_arbitrage_violations":int(violations)}
+    boundaries={}
+    for name,fn in (("QuantLib",ql_price),("vollib",vollib_price)):
+        cases=[]
+        for x in (("c",100.,100.,0.,.02,.25,.04),("p",100.,100.,0.,.02,.25,.04),
+                  ("c",100.,100.,1.,.02,0.,.04),("p",100.,100.,1.,.02,0.,.04)):
+            try:
+                value=float(fn(x))
+                cases.append({"input":list(x),"result":"VALUE","value":value,
+                              "reference_limit":bsm(*x)})
+            except Exception as exc:
+                cases.append({"input":list(x),"result":"ERROR","type":type(exc).__name__})
+        invalid=[]
+        for x in (("c",-1.,100.,1.,.02,.25,0.),("c",100.,0.,1.,.02,.25,0.),
+                  ("p",100.,-1.,1.,.02,.25,0.),("c",100.,100.,-1.,.02,.25,0.),
+                  ("p",100.,100.,1.,.02,-.1,0.)):
+            try:
+                fn(x); invalid.append({"input":list(x),"outcome":"ACCEPTED"})
+            except Exception as exc:
+                invalid.append({"input":list(x),"outcome":"REJECTED","type":type(exc).__name__})
+        boundaries[name]={"zero_expiry_and_volatility":cases,"invalid_inputs":invalid}
+    # American comparison covers the registered 1,620-cell grid. QuantLib's
+    # date/day-count adapter uses nearest whole calendar day under Actual/365;
+    # the independent CRR input uses the same explicit effective T.
     import QuantLib as ql
     amer=[]; unsupported=0; worst=0.; convergence=[]
-    acases=[(flag,s,s*ratio,t,r,v,q) for flag in ("c","p") for s in (50.,100.,200.)
-        for ratio in (.8,1.,1.2) for t in (.5,1.) for v in (.1,.25,.6)
-        for r,q in ((.02,.04),)]
-    # 108 cases; compare 1024-step QuantLib CRR and independent CRR.
+    acases=list(grid())
+    american_violations=0
     for x in acases:
-        flag,s,k,t,r,v,q=x
+        flag,spot,strike,t,r,v,q=x
+        effective_t=round(t*365)/365
         try:
-            tree=cr_tree(flag,s,k,t,r,v,q,1024)
-            proc=ql.BlackScholesMertonProcess(ql.QuoteHandle(ql.SimpleQuote(s)),
+            tree=cr_tree(flag,spot,strike,effective_t,r,v,q,1024)
+            proc=ql.BlackScholesMertonProcess(ql.QuoteHandle(ql.SimpleQuote(spot)),
                 ql.YieldTermStructureHandle(ql.FlatForward(today,q,dc)),
                 ql.YieldTermStructureHandle(ql.FlatForward(today,r,dc)),
                 ql.BlackVolTermStructureHandle(ql.BlackConstantVol(today,cal,v,dc)))
-            opt=ql.VanillaOption(ql.PlainVanillaPayoff(ql.Option.Call if flag=="c" else ql.Option.Put,k),
-                ql.AmericanExercise(today,today+int(round(t*365))))
+            opt=ql.VanillaOption(ql.PlainVanillaPayoff(ql.Option.Call if flag=="c" else ql.Option.Put,strike),
+                ql.AmericanExercise(today,today+round(t*365)))
             opt.setPricingEngine(ql.BinomialVanillaEngine(proc,"crr",1024))
-            err=abs(opt.NPV()-tree); worst=max(worst,err)
-            amer.append({"case":list(x),"tree":tree,"quantlib":opt.NPV(),"abs_error":err})
-        except Exception as e:
+            qp=float(opt.NPV()); err=abs(qp-tree); worst=max(worst,err)
+            intrinsic=max((spot-strike) if flag=="c" else (strike-spot),0.)
+            european=bsm(flag,spot,strike,effective_t,r,v,q)
+            if qp < intrinsic-1e-8 or qp < european-1e-8: american_violations+=1
+            amer.append({"case":list(x),"effective_actual365_t":effective_t,
+                         "tree":tree,"quantlib":qp,"abs_error":err})
+        except Exception:
             unsupported+=1
-    for x in acases[:6]:
-        vals=[cr_tree(*x,n) for n in (256,512,1024,2048)]
-        convergence.append({"case":list(x),"steps":[256,512,1024,2048],
-            "values":vals,"deltas":[abs(vals[i]-vals[i-1]) for i in range(1,len(vals))]})
-    result={"european":output,"american":{"cases":len(acases),"unsupported":unsupported,
-        "steps":1024,"max_abs_quantlib_vs_independent_crr":worst,"convergence_subset":convergence}}
+    conv_cases=[("c",100.,100.,.5,.02,.1,.04),("c",100.,100.,.5,.02,.25,.04),
+                ("c",100.,100.,.5,.02,.6,.04),("p",100.,100.,.5,.02,.1,.04),
+                ("p",100.,100.,.5,.02,.25,.04),("p",100.,100.,.5,.02,.6,.04)]
+    for x in conv_cases:
+        flag,spot,strike,t,r,v,q=x
+        effective_t=round(t*365)/365
+        ns=(256,512,1024,2048,4096,8192)
+        vals=[cr_tree(flag,spot,strike,effective_t,r,v,q,n) for n in ns]
+        convergence.append({"case":list(x),"effective_actual365_t":effective_t,
+            "steps":list(ns),"values":vals,
+            "deltas":[abs(vals[i]-vals[i-1]) for i in range(1,len(vals))]})
+    result={"european":output,"boundary_and_validation":boundaries,
+        "american":{"cases":len(acases),"unsupported":unsupported,"steps":1024,
+        "max_abs_quantlib_vs_independent_crr":worst,"intrinsic_or_european_bound_violations":american_violations,
+        "effective_actual365_calendar_mapping":"round(T*365) whole days; each effective T recorded",
+        "convergence_subset":convergence}}
     print(json.dumps(result,sort_keys=True,default=lambda x:x.item() if hasattr(x,"item") else str(x)))
 
 def main():
