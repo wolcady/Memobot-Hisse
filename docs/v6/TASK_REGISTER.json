@@ -2105,7 +2105,8 @@
         "Synthetic-only market-model OLS; pre-event estimation window; abnormal returns and CAR; timestamp-gated earnings surprise. 3 focused deterministic tests pass locally. No real dataset or OOS claim; runtime not wired.",
         "Implementation: ff640f01aa35772aeea3698829c116211ac41c1f; closure/complete-register state: 5b017ed998cd09803fcd13bab448fadea1d68bb9.",
         "CI 51160828999/job 158005420584 SUCCESS: Validate V6 governance registers, Run npm test, Run npm run build. Three event-study regression tests included in npm test.",
-        "Initial CI 51160315386 was stopped at governance validation because the connector response truncated large register text during transfer; full task and integration tracking files restored before passing CI."
+        "Initial CI 51160315386 was stopped at governance validation because the connector response truncated large register text during transfer; full task and integration tracking files restored before passing CI.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51160828999"
       ],
       "acceptance": "Market-model OLS abnormal returns and CAR use a strictly pre-event estimation window; inputs require ordered UTC timestamps and sufficient finite returns; zero benchmark variance fails closed. Earnings surprise requires a timestamped consensus no later than the event timestamp. Three deterministic synthetic unit tests and full Windows CI pass. No real market dataset/OOS effect claim; empirical 15-minute/daily/weekly impacts, dividend-adjusted returns, event overlap/confounder handling, and benchmark suitability remain open. No runtime/data provider integration or portfolio/order effect.",
       "commit_sha": "5b017ed998cd09803fcd13bab448fadea1d68bb9",
