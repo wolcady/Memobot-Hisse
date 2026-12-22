@@ -2024,6 +2024,61 @@
           "ci_run_id": 50733277442
         }
       ]
+    },
+    {
+      "id": "V6-CHG-0023",
+      "title": "Split XPH-0009: close UQT contract and retarget real fills to EXE-002",
+      "status": "IMPLEMENTED",
+      "phase_id": "V6-UQT",
+      "source_task_id": "V6-UQT-006",
+      "owner": "V6-UQT",
+      "category": "SCOPE",
+      "rationale": "Separate verified event/archive contract from the remaining actual broker PAPER fill provenance and lifecycle evidence.",
+      "before": "V6-XPH-0009 OPEN, MEDIUM, nonblocking, target V6-UQT-006; acceptance combined event cohorts and broker-fill/synthetic separation.",
+      "after": "V6-XPH-0009 CLOSED/VERIFIED for UQT event/archive contract with exact synthetic CI evidence. Related V6-XPH-0036 OPEN, MEDIUM, nonblocking at V6-EXE-002 for actual PAPER fill source/provenance and lifecycle validation.",
+      "impact": "Original event/coverage acceptance preserved and evidenced; no claim of real broker fills. Remaining real-fill requirement is explicit and mandatory. No waiver, order, provider, data-rights, budget, runtime, risk, Main or V5 change.",
+      "acceptance": "Owner approval recorded; XPH-0009 closure requires UQT implementation CI 50976855851/job 157375330688 and cross-phase acceptance/retest evidence; closure-register CI must pass. XPH-0036 remains pending at EXE-002.",
+      "decision_id": "V6-ADR-0047",
+      "affected_task_ids": [
+        "V6-UQT-006",
+        "V6-EXE-002"
+      ],
+      "evidence": [
+        "docs/v6/UQT-006-PAPER-ARCHIVE.md",
+        "server/backtest/v6-uqt006-paper-archive.test.ts",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50976855851",
+        "V6-XPH-0009",
+        "V6-XPH-0036",
+        "22.12.2026 — owner explicitly approved the proposed split: close the UQT-006 event/archive contract at its verified synthetic acceptance, and keep real broker PAPER fill provenance as an open follow-up at EXE-002. No broker access, order, data entitlement, activation or production authorization."
+      ],
+      "approval_ref": "22.12.2026 — owner explicitly approved the proposed split: close the UQT-006 event/archive contract at its verified synthetic acceptance, and keep real broker PAPER fill provenance as an open follow-up at EXE-002. No broker access, order, data entitlement, activation or production authorization.",
+      "history": [
+        {
+          "status": "APPROVED",
+          "reason": "Owner explicitly approved the split and EXE-002 retarget.",
+          "evidence": [
+            "22.12.2026 — owner explicitly approved the proposed split: close the UQT-006 event/archive contract at its verified synthetic acceptance, and keep real broker PAPER fill provenance as an open follow-up at EXE-002. No broker access, order, data entitlement, activation or production authorization.",
+            "V6-ADR-0047"
+          ],
+          "approval_ref": "22.12.2026 — owner explicitly approved the proposed split: close the UQT-006 event/archive contract at its verified synthetic acceptance, and keep real broker PAPER fill provenance as an open follow-up at EXE-002. No broker access, order, data entitlement, activation or production authorization.",
+          "commit_sha": "84a23599abb80849d2de39bc569193e8746f3948",
+          "ci_run_id": 50976855851
+        },
+        {
+          "status": "IMPLEMENTED",
+          "reason": "XPH-0009 technical contract closed with verified evidence; related XPH-0036 tracks actual PAPER fill verification at EXE-002.",
+          "evidence": [
+            "docs/v6/UQT-006-PAPER-ARCHIVE.md",
+            "server/backtest/v6-uqt006-paper-archive.test.ts",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50976855851",
+            "V6-XPH-0009",
+            "V6-XPH-0036"
+          ],
+          "approval_ref": "22.12.2026 — owner explicitly approved the proposed split: close the UQT-006 event/archive contract at its verified synthetic acceptance, and keep real broker PAPER fill provenance as an open follow-up at EXE-002. No broker access, order, data entitlement, activation or production authorization.",
+          "commit_sha": "84a23599abb80849d2de39bc569193e8746f3948",
+          "ci_run_id": 50976855851
+        }
+      ]
     }
   ]
 }

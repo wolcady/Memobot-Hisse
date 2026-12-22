@@ -502,7 +502,7 @@
     {
       "id": "V6-XPH-0009",
       "title": "ABD forward kalibrasyonu zamanında ölçülen seçili örneklere bağlı; tüm reddedilen aday ve PAPER/sim ayrımı V6 olay sözleşmesinde eksik",
-      "status": "OPEN",
+      "status": "CLOSED",
       "source_task_id": "V6-AUD-005",
       "target_task_id": "V6-UQT-006",
       "relation": "AFFECTS",
@@ -538,6 +538,28 @@
           "acceptance_evidence": [],
           "retest_evidence": [],
           "approval_ref": null,
+          "deferred_to_task_id": null
+        },
+        {
+          "status": "CLOSED",
+          "reason": "UQT-006 implements and verifies the US feed/strategy/policy/decision-versioned event contract, rejected/no-trigger/late/missing coverage denominator, and separate VIRTUAL/BROKER_PAPER source cohorts. Actual broker integration/fill provenance is explicitly separated into related V6-XPH-0036 at V6-EXE-002; no real fill is claimed.",
+          "evidence": [
+            "docs/v6/UQT-006-PAPER-ARCHIVE.md",
+            "server/backtest/v6-uqt006-paper-archive.test.ts",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50976855851",
+            "22.12.2026 — owner explicitly approved the proposed split: close the UQT-006 event/archive contract at its verified synthetic acceptance, and keep real broker PAPER fill provenance as an open follow-up at EXE-002. No broker access, order, data entitlement, activation or production authorization."
+          ],
+          "commit_sha": "84a23599abb80849d2de39bc569193e8746f3948",
+          "ci_run_id": 50976855851,
+          "acceptance_evidence": [
+            "docs/v6/UQT-006-PAPER-ARCHIVE.md",
+            "Versioned decision and outcome schema; hash-chained archive; status/coverage denominators; mode/source boundary assertions."
+          ],
+          "retest_evidence": [
+            "server/backtest/v6-uqt006-paper-archive.test.ts",
+            "Seven deterministic synthetic UQT-006 tests; CI 50976855851/job 157375330688 SUCCESS; no broker calls."
+          ],
+          "approval_ref": "22.12.2026 — owner explicitly approved the proposed split: close the UQT-006 event/archive contract at its verified synthetic acceptance, and keep real broker PAPER fill provenance as an open follow-up at EXE-002. No broker access, order, data entitlement, activation or production authorization.",
           "deferred_to_task_id": null
         }
       ]
@@ -1997,6 +2019,50 @@
           "acceptance_evidence": [],
           "retest_evidence": [],
           "approval_ref": null,
+          "deferred_to_task_id": null
+        }
+      ]
+    },
+    {
+      "id": "V6-XPH-0036",
+      "title": "US PAPER gerçek fill kaynağı ve sanal sonuç ayrımı",
+      "status": "OPEN",
+      "source_task_id": "V6-AUD-005",
+      "target_task_id": "V6-EXE-002",
+      "relation": "AFFECTS",
+      "severity": "MEDIUM",
+      "blocking": false,
+      "owner": "V6-EXE",
+      "acceptance": "Gerçek broker PAPER fill olayları yalnız doğrulanabilir broker kaynağı/provenance ile kaydedilir; VIRTUAL/SYNTHETIC_REPLAY ile karışmaz. Idempotency, partial fill, timeout, restart ve orphan-position vakaları ayrı doğrulanır. Gerçek fill kanıtı yoksa UNKNOWN kalır; hiçbir sentetik kayıt gerçek fill sayılmaz.",
+      "evidence": [
+        "docs/v6/UQT-006-PAPER-ARCHIVE.md",
+        "V6-XPH-0009",
+        "server/backtest/v6-uqt006-paper-archive.test.ts",
+        "Master Plan V1.1 V6-EXE-002: ABD hisse PAPER bracket/OCO, idempotency, partial fill, timeout, restart, orphan position."
+      ],
+      "finding_type": "PAPER_FILL_PROVENANCE",
+      "target_phase_id": "V6-EXE",
+      "verification": "PENDING_VERIFICATION",
+      "temporary_mitigation": "Broker endpoint/client ve emir gönderimi kapalı; UQT yalnız sentetik kaynak-kohort sözleşmesini doğruladı. Gerçek fill, kaynak, hesap ve host UNKNOWN.",
+      "retest_plan": "At V6-EXE-002, prove provenance from an authorized PAPER observation path and preserve mode separation under idempotent/duplicate, partial-fill, timeout, restart and orphan-position cases; include exact event, source, test and CI evidence. No live order or permission expansion.",
+      "due_phase_id": "V6-EXE",
+      "related_id": "V6-XPH-0009",
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Owner-approved split: UQT event/archive contract is technically accepted; actual broker PAPER fill provenance and lifecycle belong to EXE-002 and remain unverified.",
+          "evidence": [
+            "docs/v6/UQT-006-PAPER-ARCHIVE.md",
+            "server/backtest/v6-uqt006-paper-archive.test.ts",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50976855851",
+            "22.12.2026 — owner explicitly approved the proposed split: close the UQT-006 event/archive contract at its verified synthetic acceptance, and keep real broker PAPER fill provenance as an open follow-up at EXE-002. No broker access, order, data entitlement, activation or production authorization.",
+            "V6-XPH-0009"
+          ],
+          "commit_sha": "84a23599abb80849d2de39bc569193e8746f3948",
+          "ci_run_id": 50976855851,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": "22.12.2026 — owner explicitly approved the proposed split: close the UQT-006 event/archive contract at its verified synthetic acceptance, and keep real broker PAPER fill provenance as an open follow-up at EXE-002. No broker access, order, data entitlement, activation or production authorization.",
           "deferred_to_task_id": null
         }
       ]

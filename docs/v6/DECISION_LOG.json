@@ -1809,6 +1809,47 @@
           "ci_run_id": 50878314928
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0047",
+      "title": "UQT-006 event contract closure and EXE-002 PAPER fill follow-up",
+      "status": "DONE",
+      "phase_id": "V6-UQT",
+      "source_task_id": "V6-UQT-006",
+      "owner": "V6-UQT",
+      "category": "SCOPE",
+      "rationale": "The original XPH-0009 acceptance is met at the UQT event/archive contract level by verified deterministic tests. Real broker integration and PAPER fill provenance have not been measured and must not be inferred from synthetic events. The user's approved split closes the UQT-targeted technical finding and tracks the remaining real-fill lifecycle at EXE-002.",
+      "evidence": [
+        "docs/v6/UQT-006-PAPER-ARCHIVE.md",
+        "server/backtest/v6-uqt006-paper-archive.test.ts",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50976855851",
+        "V6-XPH-0009",
+        "V6-XPH-0036",
+        "Master Plan V1.1 V6-EXE-002"
+      ],
+      "alternatives": [
+        "Keep the entire finding open in UQT, blocking phase closure after its six tasks are technically accepted.",
+        "Close all of XPH-0009, overstating actual broker-fill verification.",
+        "Close the verified UQT contract portion and create a related EXE-002 follow-up for actual PAPER fills (selected)."
+      ],
+      "consequences": "UQT phase may close after its closure CI; XPH-0036 remains OPEN, MEDIUM, nonblocking, and preserves actual PAPER provenance/lifecycle verification at EXE-002. No waiver, real data access, broker connection, order, runtime activation, risk change, cost, or Main/V5 change.",
+      "approval_ref": "22.12.2026 — owner explicitly approved the proposed split: close the UQT-006 event/archive contract at its verified synthetic acceptance, and keep real broker PAPER fill provenance as an open follow-up at EXE-002. No broker access, order, data entitlement, activation or production authorization.",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Owner approved the split and retarget on 22.12.2026.",
+          "evidence": [
+            "docs/v6/UQT-006-PAPER-ARCHIVE.md",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50976855851",
+            "V6-XPH-0009",
+            "V6-XPH-0036"
+          ],
+          "approval_ref": "22.12.2026 — owner explicitly approved the proposed split: close the UQT-006 event/archive contract at its verified synthetic acceptance, and keep real broker PAPER fill provenance as an open follow-up at EXE-002. No broker access, order, data entitlement, activation or production authorization.",
+          "commit_sha": "84a23599abb80849d2de39bc569193e8746f3948",
+          "ci_run_id": 50976855851
+        }
+      ]
     }
   ]
 }
