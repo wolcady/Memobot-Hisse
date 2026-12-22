@@ -14,6 +14,10 @@ evaluateOqt006 classifies whether a request has one exact registered historical 
 
 Even when the structural coverage gate passes, the result permits only covered-contract replay; it does not certify source rights, market completeness, profitability, calibration or live execution. All outputs keep performance evidence, orders and PAPER disabled.
 
+## Scoped acceptance — 22.12.2026
+
+OQT-006 accepted as a bounded replay-scope and evidence gate at 3a9e16ef142ad89b741a0a2669fab6d93871e28f / CI 51121030138, job 157866392703 SUCCESS. Seven focused synthetic tests PASS; governance, full npm test and build PASS (748 total, 742 pass, 6 skipped, 0 fail). Current data register is empty; actual historical chain coverage and entitlement remain UNKNOWN. No historical real-chain scan or performance claim is made. Native TypeScript replay scope retained and LEAN not integrated. Orders and PAPER remain disabled; XPH-0010 stays OPEN.
+
 ## Limits and evidence
 
 Seven deterministic synthetic tests cover empty-catalog fallback, cohort separation, exact registered coverage, unknown entitlement, mixed feed, missing contracts/window, snapshot pin and ambiguity. Actual historical data/entitlement remain UNKNOWN. No provider, LEAN, new dependency, persistence, database, broker route, runtime activation or paid resource was added.

@@ -2020,16 +2020,23 @@
       "id": "V6-OQT-006",
       "phase_id": "V6-OQT",
       "title": "Chain replay",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "plan_page": 32,
       "evidence": [
         "docs/v6/OQT-006-START.md",
         "Entry preflight 2026-12-22: branch v6-foundation HEAD ed0cd4b068acafcae38dd2f6cc0c00f2d6ea2770; latest CI 51115903538 SUCCESS; no active/queued CI; Main d787b3c9808a5fc55255213a3ca35bc1cecc2cf7; OQT-001–005 DONE at their recorded synthetic/contract scopes. Checkpoint stays at OQT-005 until OQT-006 acceptance.",
-        "Master Plan V1.1 p.32 exact scope: LEAN or existing event replay; if historical real option chains exist, scan options; otherwise only forward monitoring and covered-contract replay, synthetic data distinctly labeled. No assumption that complete historical chains exist."
+        "Master Plan V1.1 p.32 exact scope: LEAN or existing event replay; if historical real option chains exist, scan options; otherwise only forward monitoring and covered-contract replay, synthetic data distinctly labeled. No assumption that complete historical chains exist.",
+        "server/backtest/v6-oqt006-replay-scope.ts",
+        "server/backtest/v6-oqt006-replay-scope.test.ts",
+        "docs/v6/OQT-006-CHAIN-REPLAY.md",
+        "Inventory: docs/v6/DATASET_REGISTER.json has no records; docs/v6/ODA-005-REPLAY-COVERAGE.md explicitly reports actual historical chain coverage and entitlement UNKNOWN; its replay only MODEL_TEST_ONLY synthetic fixtures.",
+        "Existing server/us/option-backtest.ts is OBSERVED_ADMISSION_REPLAY for previously admitted virtual-position traces; it does not reconstruct full historical chains or rejected opportunities. Native TS scope retained; LEAN not added because no registered history/rights evidence.",
+        "OQT-006 CI 51119846766 and 51120423936 failed only during build on implicit-any callbacks; fixed in 3a9e16ef142ad89b741a0a2669fab6d93871e28f. Final CI 51121030138 attempt 1/job 157866392703 SUCCESS.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51121030138"
       ],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "acceptance": "Bounded native TypeScript replay scope/evidence gate accepted. Seven focused synthetic cases PASS in CI 51121030138/job 157866392703; governance, full npm test and build PASS (748 total, 742 passed, 6 skipped, 0 failed). Current V6 dataset register is empty and ODA-005 has no verified actual historical chain/entitlement; therefore no historical real-chain scan or market performance claim. Existing native option backtest is admission-trace replay only; LEAN not integrated. Unknown/mixed/insufficient evidence fails closed; synthetic cohort separate. Orders/PAPER/performance evidence remain disabled; XPH-0010 stays open.",
+      "commit_sha": "3a9e16ef142ad89b741a0a2669fab6d93871e28f",
+      "ci_run_id": 51121030138,
       "resource_status": "UNKNOWN"
     },
     {
