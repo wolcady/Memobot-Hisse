@@ -2195,7 +2195,8 @@
         "Local focused node --test: 6/6 deterministic cases PASS.",
         "Local npm run build: TypeScript and Vite build PASS; bundle-size warning is existing build output, not a failure.",
         "CPU-only pure function; GPU NO; target-PC resource measurement UNKNOWN; no runtime, data provider, model or order path.",
-        "CI #568 / 51181917750 job 158078345127 SUCCESS: governance, npm test and build; exact implementation a47ef619fd650624d3b1c9eebc5413442731071f; https://github.com/wolcady/Memobot-Hisse/actions/runs/51181917750"
+        "CI #568 / 51181917750 job 158078345127 SUCCESS: governance, npm test and build; exact implementation a47ef619fd650624d3b1c9eebc5413442731071f; https://github.com/wolcady/Memobot-Hisse/actions/runs/51181917750",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51181917750"
       ],
       "acceptance": "Deterministic research-only label contract: plan known at decision time; later entry and point-in-time OHLC bars; first take-profit/stop-loss touch; dual touch in one bar is AMBIGUOUS with no training label; complete-horizon TIME_EXIT; explicit OPEN and CENSORED without label; separate BIST/US/OPT namespace and instrument/feed identity. Synthetic acceptance only; no runtime or scientific performance claim.",
       "commit_sha": "a47ef619fd650624d3b1c9eebc5413442731071f",
