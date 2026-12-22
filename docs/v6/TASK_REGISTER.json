@@ -2020,9 +2020,13 @@
       "id": "V6-OQT-006",
       "phase_id": "V6-OQT",
       "title": "Chain replay",
-      "status": "PLANNED",
+      "status": "IN_PROGRESS",
       "plan_page": 32,
-      "evidence": [],
+      "evidence": [
+        "docs/v6/OQT-006-START.md",
+        "Entry preflight 2026-12-22: branch v6-foundation HEAD ed0cd4b068acafcae38dd2f6cc0c00f2d6ea2770; latest CI 51115903538 SUCCESS; no active/queued CI; Main d787b3c9808a5fc55255213a3ca35bc1cecc2cf7; OQT-001–005 DONE at their recorded synthetic/contract scopes. Checkpoint stays at OQT-005 until OQT-006 acceptance.",
+        "Master Plan V1.1 p.32 exact scope: LEAN or existing event replay; if historical real option chains exist, scan options; otherwise only forward monitoring and covered-contract replay, synthetic data distinctly labeled. No assumption that complete historical chains exist."
+      ],
       "acceptance": null,
       "commit_sha": null,
       "ci_run_id": null,
