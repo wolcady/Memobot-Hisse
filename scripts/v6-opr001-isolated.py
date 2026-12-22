@@ -191,11 +191,11 @@ def prices():
                     lo=max(0.,disc_s-disc_k) if flag=="c" else max(0.,disc_k-disc_s)
                     hi=disc_s if flag=="c" else disc_k
                     if p < lo-1e-8 or p > hi+1e-8: violations+=1
-            output[name]={"cases":len(rows),"repeats":5,"median_s":sorted(times)[2],
-                "p95_s":sorted(times)[-1],"max_abs_error":max(errors),
-                "max_rel_error":max(e/max(abs(y),1e-12) for e,y in zip(errors,ref)),
-                "over_tolerance":sum(e > 1e-8+1e-9*abs(y) for e,y in zip(errors,ref)),
-                "no_arbitrage_violations":violations}
+        output[name]={"cases":len(rows),"repeats":5,"median_s":sorted(times)[2],
+            "p95_s":sorted(times)[-1],"max_abs_error":max(errors),
+            "max_rel_error":max(e/max(abs(y),1e-12) for e,y in zip(errors,ref)),
+            "over_tolerance":sum(e > 1e-8+1e-9*abs(y) for e,y in zip(errors,ref)),
+            "no_arbitrage_violations":violations}
     # American direct comparison: 36 representative deterministic cells, all tree step levels
     # on a smaller 6-cell convergence subset to bound CPU time.
     import QuantLib as ql

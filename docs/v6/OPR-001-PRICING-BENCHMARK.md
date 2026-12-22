@@ -84,3 +84,6 @@ CI 50993733865 repeated the successful zero-finding 11-package OSV scan and inst
 
 
 CI 50994128310 again passed the 11-identity OSV gate, hash-verified wheel download/install and `pip check`. The venv import passed, but the first price call exposed that QuantLib's `PlainVanillaPayoff` binding requires both option type and strike. The adapter now passes the strike; the run produced no pricing measurement.
+
+
+CI 50994454756 again passed the 11-package OSV query, hash-pinned wheel download/install and `pip check`. QuantLib and Vollib imports and the warm-up pricing call succeeded. The timing summary was evaluated after the first iteration rather than after five repeats, so the script failed before recording any comparison. Summary emission is moved after the five-run loop; there is no accepted price/runtime result from this run.
