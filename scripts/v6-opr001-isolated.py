@@ -14,6 +14,7 @@ import sys
 import tempfile
 import time
 import urllib.request
+import urllib.parse
 import zipfile
 from importlib import metadata
 
@@ -41,9 +42,17 @@ def resolved_report(py, path):
         key = name.lower().replace("_", "-").replace(".", "-")
         if key in rows:
             raise RuntimeError("duplicate_resolved_identity")
-        rows[key] = {"name": name, "version": version,
-                     "download": item.get("download_info", {}).get("url", ""),
-                     "archive": item.get("download_info", {}).get("archive_info", {})}
+        info = item.get("download_info", {})
+        archive = info.get("archive_info", {})
+        hashes = archive.get("hashes", {})
+        url = info.get("url", "")
+        parsed = urllib.parse.urlparse(url)
+        if not isinstance(hashes.get("sha256"), str) or len(hashes["sha256"]) != 64:
+            raise RuntimeError("resolved_artifact_missing_sha256")
+        if parsed.scheme != "https" or parsed.netloc != "files.pythonhosted.org":
+            raise RuntimeError("resolved_artifact_host_mismatch")
+        rows[key] = {"name": name, "version": version, "download": url,
+                     "sha256": hashes["sha256"], "archive": archive}
     for n, v in DIRECT.items():
         if rows.get(n.lower(), {}).get("version") != v:
             raise RuntimeError("direct_pin_resolution_mismatch")
@@ -110,9 +119,8 @@ def cr_tree(flag,s,k,t,r,sigma,q,n):
     p=(math.exp((r-q)*dt)-d)/(u-d)
     if not 0<=p<=1: raise ValueError("risk_neutral_probability_outside_0_1")
     disc=math.exp(-r*dt)
-    vals=[max((s*u**j*d**(n-j)-k) if flag=="c" else (k-s*u**j*d**(n-j),),0) for j in range(n+1)]
-    # correct tuple guard is intentionally expanded below
-    vals=[max((s*u**j*d**(n-j)-k) if flag=="c" else (k-s*u**j*d**(n-j)),0.0) for j in range(n+1)]
+    vals=[max((s*u**j*d**(n-j)-k) if flag=="c" else (k-s*u**j*d**(n-j)),0.0)
+          for j in range(n+1)]
     for i in range(n-1,-1,-1):
         for j in range(i+1):
             spot=s*u**j*d**(i-j)
@@ -232,11 +240,15 @@ def main():
         venv=pathlib.Path(d)/"venv"
         run([sys.executable,"-m","venv",str(venv)],120)
         py=str(venv/"Scripts"/"python.exe")
-        constraints=pathlib.Path(d)/"constraints.txt"
-        constraints.write_text("".join(f'{x["name"]}=={x["version"]}\n' for x in rows.values()),encoding="ascii")
-        run([py,"-m","pip","--isolated","install","--index-url","https://pypi.org/simple",
-             "--no-cache-dir","--only-binary=:all:","--constraint",str(constraints),
-             "QuantLib==1.44.1","vollib==1.0.11"],300)
+        lock=pathlib.Path(d)/"resolved.lock"
+        lock.write_text("".join(f'{x["name"]}=={x["version"]} --hash=sha256:{x["sha256"]}\\n'
+                                for x in rows.values()),encoding="ascii")
+        wheels=pathlib.Path(d)/"wheels"; wheels.mkdir()
+        run([sys.executable,"-m","pip","--isolated","download","--index-url","https://pypi.org/simple",
+             "--no-cache-dir","--only-binary=:all:","--no-deps","--require-hashes",
+             "--dest",str(wheels),"-r",str(lock)],300)
+        run([py,"-m","pip","--isolated","install","--no-index","--find-links",str(wheels),
+             "--no-cache-dir","--only-binary=:all:","--no-deps","--require-hashes","-r",str(lock)],300)
         run([py,"-m","pip","check"],60)
         freeze=run([py,"-m","pip","freeze","--all"],60).splitlines()
         print(json.dumps({"stage":"INSTALL","result":"PASS","pip_check":"PASS",
@@ -250,16 +262,24 @@ def main():
             if norm in rows:
                 print(json.dumps({"stage":"INSTALLED_METADATA","name":name,"version":dist.version,
                     "license_expression":dist.metadata.get("License-Expression"),
-                    "license":dist.metadata.get("License"),
+                    "license":(dist.metadata.get("License") or "")[:120],
                     "requires_python":dist.metadata.get("Requires-Python"),
                     "requires_dist":dist.metadata.get_all("Requires-Dist",[]) or []},sort_keys=True))
-        from vollib.black_scholes_merton import black_scholes_merton
-        print(json.dumps({"stage":"ENV","python":sys.version,"os":platform.platform(),
-            "cpu_count":os.cpu_count(),"peak_working_set_bytes":peak_ws(),
-            "cpu_only":True,"market_data":"NONE","paper_order":"NONE","runtime_integration":"NONE"}))
-        prices()
-        print(json.dumps({"stage":"COMPLETE","peak_working_set_bytes":peak_ws(),"scope":"synthetic mathematical reference only",
-          "model_price_is_market_price":False,"paper_fill_claim":False,"production_adoption":False}))
+        out=run([py,str(pathlib.Path(__file__).resolve()),"--measure"],600)
+        print(out.strip())
+
+def measure():
+    if sys.platform!="win32" or sys.version_info[:2]!=(3,12):
+        raise RuntimeError("Windows CPython 3.12 required for measurement")
+    print(json.dumps({"stage":"ENV","python":sys.version,"os":platform.platform(),
+        "cpu_count":os.cpu_count(),"peak_working_set_bytes":peak_ws(),
+        "cpu_only":True,"market_data":"NONE","paper_order":"NONE","runtime_integration":"NONE"}))
+    prices()
+    print(json.dumps({"stage":"COMPLETE","peak_working_set_bytes":peak_ws(),"scope":"synthetic mathematical reference only",
+      "model_price_is_market_price":False,"paper_fill_claim":False,"production_adoption":False}))
 
 if __name__=="__main__":
-    main()
+    if "--measure" in sys.argv:
+        measure()
+    else:
+        main()
