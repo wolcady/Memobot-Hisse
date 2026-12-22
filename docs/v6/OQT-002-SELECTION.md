@@ -1,6 +1,9 @@
 # V6-OQT-002 — Long CALL/PUT candidate selection
 
-Status: DONE — synthetic technical selection contract only.\nImplementation commit: `9bd1c5bf88140cb20cfa3c00dfc2ea1209d310c4`. CI: [51071616199](https://github.com/wolcady/Memobot-Hisse/actions/runs/51071616199), job `157693367832`, SUCCESS; governance, `npm test`, and `npm run build` PASS. Full test summary: 715 tests, 709 passed, 6 skipped, 0 failed. Seven focused OQT-002 tests pass.\n\nTwo earlier runs failed and were corrected: `51070724192` (test source line-break escaping) and `51071159501` (empty candidate set was returned with the wrong status). Neither is acceptance evidence.
+Status: DONE — synthetic technical selection contract only.
+Implementation commit: `9bd1c5bf88140cb20cfa3c00dfc2ea1209d310c4`. CI: [51071616199](https://github.com/wolcady/Memobot-Hisse/actions/runs/51071616199), job `157693367832`, SUCCESS; governance, `npm test`, and `npm run build` PASS. Full test summary: 715 tests, 709 passed, 6 skipped, 0 failed. Seven focused OQT-002 tests pass.
+
+Two earlier runs failed and were corrected: `51070724192` (test source line-break escaping) and `51071159501` (empty candidate set was returned with the wrong status). Neither is acceptance evidence.
 Repository: wolcady/Memobot-Hisse · branch: v6-foundation · Paper Only · 0 TL.
 
 ## Exact scope
