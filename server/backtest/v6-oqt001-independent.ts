@@ -19,7 +19,7 @@ export function evaluateOqt001(input:Oqt001Input){
  const asOf=utc(input.asOf)?input.asOf:'1970-01-01T00:00:00.000Z'
  if(!signal||signal.sourceTask!=='V6-UQT-005'||!id(signal.sourceId)||!sha(signal.sourceHash)||!signal.feed)r.add('UQT_SOURCE_INVALID')
  if(!signal||!['LONG','SHORT'].includes(signal.direction)||!Number.isSafeInteger(signal.horizonSessions)||signal.horizonSessions<=0||!(signal.eventContext===null||id(signal.eventContext)))r.add('UQT_CONTEXT_INVALID')
- if(signal&&(!stamped(signal,asOf)||Date.parse(asOf)-Date.parse(signal.observedAt)>p.maxQuoteAgeMs))r.add('UQT_CONTEXT_STALE_OR_FUTURE')
+ if(signal&&(!(utc(signal.asOf)&&utc(signal.availableAt)&&utc(signal.observedAt)&&signal.asOf<=signal.availableAt&&signal.availableAt<=signal.observedAt&&signal.observedAt<=asOf)||Date.parse(asOf)-Date.parse(signal.observedAt)>p.maxQuoteAgeMs))r.add('UQT_CONTEXT_STALE_OR_FUTURE')
  if(signal?.eventContext!==null&&signal?.eventContext!==undefined&&!signal.event)r.add('EVENT_CONTEXT_UNTIMESTAMPED')
  if(signal?.event&&(!id(signal.event.id)||!id(signal.event.sourceId)||!stamped(signal.event,asOf)))r.add('EVENT_CONTEXT_INVALID')
  if(!option||!id(option.contractId)||!id(option.sourceId)||!id(option.revision)||!date(option.expiryDate)||!['CALL','PUT'].includes(option.side)||!finite(option.strike)||option.strike<=0||!finite(option.underlyingPrice)||option.underlyingPrice<=0)r.add('OPTION_IDENTITY_INVALID')
