@@ -1753,15 +1753,19 @@
       "id": "V6-UQT-006",
       "phase_id": "V6-UQT",
       "title": "PAPER ve sanal arşiv",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "plan_page": 30,
       "evidence": [
         "docs/v6/UQT-006-PAPER-ARCHIVE.md",
-        "Master Plan scope: US PAPER and virtual archive; rejected signals and forward monitoring separate; current risk/automation defaults preserved."
+        "https://github.com/wolcady/Memobot-Hisse/commit/78225b1060b4f0cef43f42a2fa8770e30be61247",
+        "https://github.com/wolcady/Memobot-Hisse/commit/15092eb653707b8e492baef2ba6612b3d9a04dd5",
+        "https://github.com/wolcady/Memobot-Hisse/commit/84a23599abb80849d2de39bc569193e8746f3948",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50976855851",
+        "CI 50976855851/job 157375100354 SUCCESS: UQT-006 seven deterministic synthetic tests included; npm test and build passed. Earlier failures: malformed newline fixed in eb4c489; outcome validator record-unwrapping fixed in 15092eb; build literal type fixed in 84a2359."
       ],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "acceptance": "US karar/outcome olayları için append-only hash zincirli sanal arşiv; rejected/no-trigger/data-missing paydası ve ileri izleme; VIRTUAL/BROKER_PAPER kaynak ayrımı; PAPER risk ön kontrolü default-off ve dispatch/automation kapalı. CI test/build başarılı. Sentetik doğrulama; gerçek broker fill, veri hakkı, hedef host ve ekonomik performans UNKNOWN. XPH-0009 OPEN.",
+      "commit_sha": "84a23599abb80849d2de39bc569193e8746f3948",
+      "ci_run_id": 50976855851,
       "resource_status": "UNKNOWN"
     },
     {

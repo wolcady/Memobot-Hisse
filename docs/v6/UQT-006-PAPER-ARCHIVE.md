@@ -1,6 +1,6 @@
 # UQT-006 — US PAPER and virtual archive
 
-Status: technical implementation submitted for CI. Paper Only; 0 TL; Main/V5 unchanged. Deterministic offline research/archive contract. No broker calls or submitted PAPER orders.
+Status: DONE — technical acceptance at 84a23599abb80849d2de39bc569193e8746f3948; CI 50976855851/job 157375100354 SUCCESS (npm test and build). Paper Only; 0 TL; Main/V5 unchanged. Deterministic offline research/archive contract. No broker calls or submitted PAPER orders.
 
 ## Implemented contract
 
@@ -12,6 +12,6 @@ Status: technical implementation submitted for CI. Paper Only; 0 TL; Main/V5 unc
 
 ## Evidence and limits
 
-Seven deterministic synthetic tests cover PIT/version/feed contracts, append-only/idempotent integrity, denominator retention, mode separation, default-off preflight and risk vetoes, sealed-result protection, and timely/late/missing coverage. Tests do not send messages or connect to a broker. GPU is not appropriate for schema, hash-chain and event-aggregation work; CI runs on CPU. Target-host resource use and durable local archive behavior remain UNKNOWN.
+Seven deterministic synthetic tests cover PIT/version/feed contracts, append-only/idempotent integrity, denominator retention, mode separation, default-off preflight and risk vetoes, sealed-result protection, and timely/late/missing coverage. CI history: 50975897968 failed on a literal newline insertion; corrected at eb4c489. CI 50976188386 exposed an archived-decision unwrapping defect in outcome validation; corrected at 15092eb. CI 50976550358 passed tests but caught a TypeScript widened status type; corrected at 84a2359. Final CI 50976855851 passed. Tests do not send messages or connect to a broker. GPU is not appropriate for schema, hash-chain and event-aggregation work; CI runs on CPU. Target-host resource use and durable local archive behavior remain UNKNOWN.
 
 Actual paper fills, broker endpoint integration, account-specific limits, source/data rights, economic value and target-host measurement remain UNKNOWN. No order, live model activation, new dependency, workflow or runtime change. V6-XPH-0009 remains OPEN pending broader real-event/source verification; its synthetic event/cohort assertions are covered here.
