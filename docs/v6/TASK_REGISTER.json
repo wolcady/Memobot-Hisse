@@ -1961,9 +1961,11 @@
       "id": "V6-OQT-003",
       "phase_id": "V6-OQT",
       "title": "Net EV",
-      "status": "PLANNED",
+      "status": "IN_PROGRESS",
       "plan_page": 32,
-      "evidence": [],
+      "evidence": [
+        "docs/v6/OQT-003-START.md"
+      ],
       "acceptance": null,
       "commit_sha": null,
       "ci_run_id": null,
