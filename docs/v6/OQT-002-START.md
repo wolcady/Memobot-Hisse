@@ -35,4 +35,4 @@ Sources reviewed: `server/us/option-setups.ts`, `server/us/options-strategy.ts`,
 - OPR-006: synthetic arithmetic only, not observed quote/fill evidence.
 - XPH-0010 remains targeted to OQT-006; XPH-0008 remains LRN-004; XPH-0001 OPS-001 and XPH-0028 REL-001 remain open. RISK-0001/0002 remain open; synthetic work does not close them.
 
-No OQT-003 or later scope is started.
+Implementation is recorded in docs/v6/OQT-002-SELECTION.md and server/backtest/v6-oqt002-selection.ts with focused synthetic tests; task acceptance remains pending its own successful CI and evidence record.\n\nNo OQT-003 or later scope is started.
