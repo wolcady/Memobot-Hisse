@@ -1,6 +1,6 @@
 # V6-OQT-003 — Contract-level net scenario economics
 
-Status: DONE — synthetic technical/economic arithmetic only. Final acceptance-register CI [51090044768](https://github.com/wolcady/Memobot-Hisse/actions/runs/51090044768) initially failed governance because the CI evidence row lacked the required numeric job ID; corrected in follow-up record commit. Implementation commit: `520527338b84c84b447b79979438a1a633c94159`. CI: [51089316730](https://github.com/wolcady/Memobot-Hisse/actions/runs/51089316730), job 157754857641, SUCCESS; governance, `npm test`, and `npm run build` PASS. Twelve focused OQT-003 synthetic tests pass. Paper Only, 0 TL, Main/V5 unchanged.
+Status: DONE — synthetic technical/economic arithmetic only. Final acceptance-register CI [51090044768](https://github.com/wolcady/Memobot-Hisse/actions/runs/51090044768) initially failed governance because the CI evidence row lacked the required numeric job ID; corrected in follow-up record commit. Implementation commit: `5ae56a73fa4c4f4bc8b69fb523c9c7a16517c9e6`. CI: [51091515001](https://github.com/wolcady/Memobot-Hisse/actions/runs/51091515001), job 157762491668, SUCCESS; governance, `npm test`, and `npm run build` PASS. Twelve focused OQT-003 synthetic tests pass. Final code revision suppresses European BSM entry/theta/IV outputs on American expiry scenarios; American early exit remains fail-closed. Paper Only, 0 TL, Main/V5 unchanged.
 
 ## Exact scope
 Master Plan V1.1 / PLAN_SCOPE.json p.32: “Sözleşme bazlı net EV: PnL dağılımı, spread, fee, slippage, theta, IV crush, exercise/expiry; senaryo tabanlı beklenen getiri.”
@@ -34,6 +34,8 @@ Review found that the initial arithmetic charged a two-sided fee and modeled a s
 
 The first accounting-regression run [51088775079](https://github.com/wolcady/Memobot-Hisse/actions/runs/51088775079) exposed a floating-point equality assertion (20.900000000000016 versus 20.9), not an accounting discrepancy; assertion now uses a 1e-10 arithmetic tolerance.
 
+Acceptance evidence is on final code SHA `5ae56a73fa4c4f4bc8b69fb523c9c7a16517c9e6` / CI [51091515001](https://github.com/wolcady/Memobot-Hisse/actions/runs/51091515001), job `157762491668`, SUCCESS. Acceptance register correction commit `a3501b3c710426bfb19c8a400dd853ea1536be60` CI [51090461346](https://github.com/wolcady/Memobot-Hisse/actions/runs/51090461346) SUCCESS; a prior record run [51090044768](https://github.com/wolcady/Memobot-Hisse/actions/runs/51090044768) failed because its job ID was missing, then corrected.
+
 ## Tests
 Focused synthetic test file covers independent positive-signal option veto, deterministic scenario distribution, expiry CALL/PUT intrinsic, exercise fee handling, theta and IV-crush direction, spread/slippage/fee monotonicity, cohort isolation, weight/duplicate/invalid-input/time boundaries, and a BSM regression anchor. No OPR full-grid rerun.
 
@@ -41,8 +43,6 @@ Focused synthetic test file covers independent positive-signal option veto, dete
 
 Task-scoped central repo decisions: V6-R10 LEAN REJECT for OQT-003 arithmetic (existing OQT-006 replay target preserved); V6-R18 QuantLib and V6-R19 Vollib REJECT as OQT-003 runtime dependencies because native TypeScript European BSM and exact expiry arithmetic suffice for this synthetic scope. OPR mathematical-reference acceptance remains. No integration, install, or broad benchmark. Details are in REPO-INTEGRATION-TRACKING.md.
 OPR-001/002/006 synthetic reference evidence is reused for European BSM and cost arithmetic; no QuantLib/Vollib runtime dependency is needed. LEAN V6-R10 remains an OQT-006 replay candidate. No dependency, provider, service, model or production integration is added. The module does not assert American early-exercise value; unsupported contract/deliverable semantics fail closed.
-
-American expiry scenarios do not display European BSM entry value or theta/IV sensitivities, preventing model ambiguity.
 
 ## Evidence limits
 All fixtures are synthetic. No OPRA or indicative entitlement, actual option market price, fill, calibrated probability, historical chain coverage, profitable strategy, real-world expected return, locked OOS, target-PC resource measurement, or scientific acceptance is claimed. XPH-0008, XPH-0010, XPH-0028, XPH-0036 and RISK-0001/0002 remain unchanged. GPU: NO; CPU-only bounded arithmetic; target resource measurement UNKNOWN.
