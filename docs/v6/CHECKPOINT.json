@@ -29,7 +29,7 @@
   "resource_effect": {
     "execution": "CI_ONLY",
     "runtime_change": false,
-    "measurement": "Synthetic isolated CI CPU only; target PC and peak memory UNKNOWN",
+    "measurement": "UNKNOWN",
     "reason": "Synthetic scratch CPU; actual target Windows host UNKNOWN; GPU NO",
     "shared_schedule": "NO_RUNTIME_CHANGE"
   }
