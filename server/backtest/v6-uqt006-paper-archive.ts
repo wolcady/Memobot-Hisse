@@ -122,7 +122,7 @@ export function paperPreflight(j:USArchive,input:PaperPreflightInput,limits:Pape
  if(input.dollarVolumeUsd<limits.minDollarVolumeUsd)reasons.push('LIQUIDITY_LIMIT')
  if(risk<=0||reward/risk<limits.minRewardRisk)reasons.push('REWARD_RISK_LIMIT')
  const status=reasons.length?'BLOCKED':'READY_FOR_SEPARATE_EXE_GATE'
- const record=signed({decisionId:d.id,createdAt,policyHash:sha(limits),paperEnabled:input.paperEnabled,userApproved:input.userApproved,status,reasons,dispatchEnabled:false as const})
+ const record:PaperPreflightRecord=signed({decisionId:d.id,createdAt,policyHash:sha(limits),paperEnabled:input.paperEnabled,userApproved:input.userApproved,status:status as PaperPreflightRecord['status'],reasons,dispatchEnabled:false as const})
  const archive=appendBody(j,{kind:'PAPER_PREFLIGHT',value:record})
  return {archive,result:{status,reasons,intentHash:status==='BLOCKED'?null:record.id,dispatchEnabled:false,automationEnabled:false,brokerCalls:0}}
 }
