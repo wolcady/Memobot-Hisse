@@ -2032,9 +2032,11 @@
         "Inventory: docs/v6/DATASET_REGISTER.json has no records; docs/v6/ODA-005-REPLAY-COVERAGE.md explicitly reports actual historical chain coverage and entitlement UNKNOWN; its replay only MODEL_TEST_ONLY synthetic fixtures.",
         "Existing server/us/option-backtest.ts is OBSERVED_ADMISSION_REPLAY for previously admitted virtual-position traces; it does not reconstruct full historical chains or rejected opportunities. Native TS scope retained; LEAN not added because no registered history/rights evidence.",
         "OQT-006 CI 51119846766 and 51120423936 failed only during build on implicit-any callbacks; fixed in 3a9e16ef142ad89b741a0a2669fab6d93871e28f. Final CI 51121030138 attempt 1/job 157866392703 SUCCESS.",
-        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51121030138"
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51121030138",
+        "User explicitly approved on 22.12.2026: defer unresolved V6-XPH-0010 to V6-LRN-004. This is a deferral only, not evidence of actual chain coverage, entitlement, replay completion or performance.",
+        "XPH-0010 remains DEFERRED, not CLOSED; V6-LRN-004 owns the follow-up snapshot/replay evidence. Historical chain/entitlement remain UNKNOWN."
       ],
-      "acceptance": "Bounded native TypeScript replay scope/evidence gate accepted. Seven focused synthetic cases PASS in CI 51121030138/job 157866392703; governance, full npm test and build PASS (748 total, 742 passed, 6 skipped, 0 failed). Current V6 dataset register is empty and ODA-005 has no verified actual historical chain/entitlement; therefore no historical real-chain scan or market performance claim. Existing native option backtest is admission-trace replay only; LEAN not integrated. Unknown/mixed/insufficient evidence fails closed; synthetic cohort separate. Orders/PAPER/performance evidence remain disabled; XPH-0010 stays open.",
+      "acceptance": "Bounded native TypeScript replay scope/evidence gate accepted. Seven focused synthetic cases PASS in CI 51121030138/job 157866392703; governance, full npm test and build PASS (748 total, 742 passed, 6 skipped, 0 failed). Current V6 dataset register is empty and ODA-005 has no verified actual historical chain/entitlement; therefore no historical real-chain scan or market performance claim. Existing native option backtest is admission-trace replay only; LEAN not integrated. Unknown/mixed/insufficient evidence fails closed; synthetic cohort separate. Orders/PAPER/performance evidence remain disabled; XPH-0010 remains unresolved and was user-approved for non-waiving deferral to V6-LRN-004.",
       "commit_sha": "3a9e16ef142ad89b741a0a2669fab6d93871e28f",
       "ci_run_id": 51121030138,
       "resource_status": "UNKNOWN"

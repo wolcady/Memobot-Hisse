@@ -11,7 +11,7 @@
   "status": "DONE",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "OQT-006 accepted at 3a9e16ef142ad89b741a0a2669fab6d93871e28f / CI 51121030138 job 157866392703 SUCCESS. Seven focused synthetic replay-scope tests PASS; governance, npm test and build PASS; 748 total, 742 pass, 6 skip, 0 fail. Dataset register empty; ODA-005 reports actual chain coverage/entitlement UNKNOWN. No historical real-chain or profitability claim. Existing native admission-trace replay chosen; LEAN not integrated. Evidence gate keeps synthetic/indicative/OPRA separate and orders/PAPER/performance evidence disabled. XPH-0010 remains open. Main unchanged; resources UNKNOWN.",
+  "note": "OQT-006 accepted at 3a9e16ef142ad89b741a0a2669fab6d93871e28f / CI 51121030138 job 157866392703 SUCCESS. Seven focused synthetic replay-scope tests PASS; governance, npm test and build PASS; 748 total, 742 pass, 6 skip, 0 fail. Dataset register empty; ODA-005 reports actual chain coverage/entitlement UNKNOWN. No historical real-chain or profitability claim. Existing native admission-trace replay chosen; LEAN not integrated. Evidence gate keeps synthetic/indicative/OPRA separate and orders/PAPER/performance evidence disabled. XPH-0010 remains unresolved and is user-approved for non-waiving deferral to V6-LRN-004. Main unchanged; resources UNKNOWN.",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",

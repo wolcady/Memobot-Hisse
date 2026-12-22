@@ -567,13 +567,13 @@
     {
       "id": "V6-XPH-0010",
       "title": "Opsiyon replay yalnız geçmişte kabul edilmiş sanal pozisyonları kapsıyor; reddedilen zincir adaylarının tarihsel karar snapshot'ı tam değil",
-      "status": "IN_PROGRESS",
+      "status": "DEFERRED",
       "source_task_id": "V6-AUD-005",
-      "target_task_id": "V6-OQT-006",
+      "target_task_id": "V6-LRN-004",
       "relation": "AFFECTS",
       "severity": "MEDIUM",
       "blocking": false,
-      "owner": "V6-OQT",
+      "owner": "V6-LRN",
       "acceptance": "İzinli as-of chain/aday/red nedeni, quote/Greeks/IV/dayanak/metadata/coverage hash ve feed saklama; lisans ve erişim bilinmiyorsa bloklu; tüm evren backtest iddiası yok.",
       "evidence": [
         "docs/v6/AUD-005-DATA-LEARNING-AUDIT.md",
@@ -587,14 +587,15 @@
         "V6-CHG-0014",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/50553537696",
         "docs/v6/OQT-006-CHAIN-REPLAY.md",
-        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51121030138"
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51121030138",
+        "User explicitly approved on 22.12.2026: defer unresolved V6-XPH-0010 to V6-LRN-004. This is a deferral only, not evidence of actual chain coverage, entitlement, replay completion or performance."
       ],
       "finding_type": "OPTION_CHAIN_ARCHIVE",
-      "target_phase_id": "V6-OQT",
+      "target_phase_id": "V6-LRN",
       "verification": "VERIFIED",
-      "temporary_mitigation": "Mevcut observed admission replay ve indicative/OPRA ayrımı korunur. V6-RISK-0001/0002 açık; synthetic pricing gerçek performans değildir.",
-      "retest_plan": "ODA-004/005/OQT-006: chain completeness, admission-only scope, missing/rejected/overflow, immutable as-of and separate feed replay.",
-      "due_phase_id": "V6-OQT",
+      "temporary_mitigation": "Until V6-LRN-004 supplies authorized immutable point-in-time chain/candidate/rejection evidence, historical option-chain scanning stays blocked; synthetic and admitted-position trace replay remain separate; no full-universe/performance claim.",
+      "retest_plan": "V6-LRN-004: if authorized data exists, preserve immutable per-engine option snapshots including accepted/rejected candidate, rejection reason, quote/Greeks/IV/underlying, source/availability/observed timestamps, coverage hash and distinct feed. Unknown rights or incomplete coverage must block; no full-universe performance claim.",
+      "due_phase_id": "V6-LRN",
       "related_id": null,
       "history": [
         {
@@ -662,6 +663,23 @@
           ],
           "approval_ref": null,
           "deferred_to_task_id": null
+        },
+        {
+          "status": "DEFERRED",
+          "reason": "User-approved, non-waiving deferral to V6-LRN-004, which owns immutable same-snapshot Champion–Challenger/locked-OOS work. Actual historical chain coverage and entitlement remain UNKNOWN; no real-data capability is enabled.",
+          "evidence": [
+            "docs/v6/OQT-006-CHAIN-REPLAY.md",
+            "docs/v6/PHASE-13-CLOSE.md",
+            "User explicitly approved on 22.12.2026: defer unresolved V6-XPH-0010 to V6-LRN-004. This is a deferral only, not evidence of actual chain coverage, entitlement, replay completion or performance."
+          ],
+          "commit_sha": null,
+          "ci_run_id": null,
+          "acceptance_evidence": [],
+          "retest_evidence": [
+            "OQT-006 CI 51121030138/job 157866392703 SUCCESS: empty data catalog and fail-closed replay scope; no actual rejected-candidate archive or rights verification."
+          ],
+          "approval_ref": "User explicitly approved on 22.12.2026: defer unresolved V6-XPH-0010 to V6-LRN-004. This is a deferral only, not evidence of actual chain coverage, entitlement, replay completion or performance.",
+          "deferred_to_task_id": "V6-LRN-004"
         }
       ]
     },
