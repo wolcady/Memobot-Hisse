@@ -2,13 +2,14 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import test from 'node:test'
 import { evaluateOqt003, type Oqt003Input, type Oqt003Scenario } from './v6-oqt003-net-scenario.ts'
+import type { Oqt001Input } from './v6-oqt001-independent.ts'
 
 const asOf = '2026-12-22T15:00:00.000Z'
 const policy = { version: 'oqt-test-v1', maxSignalAgeMs: 3600000, maxOptionAgeMs: 3600000,
   minCalendarDteDays: 1, maxCalendarDteDays: 60, maxSpreadBps: 2000,
   minAbsDelta: 0.2, maxAbsDelta: 0.8, minIv: 0.05, maxIv: 2 }
 const hash = createHash('sha256').update('synthetic').digest('hex')
-const gate = {
+const gate: Oqt001Input = {
   decisionId: 'oqt003-test', asOf,
   equity: { sourceTask: 'V6-UQT-005', sourceId: 'uqt-syn-1', sourceHash: hash, feed: 'SYNTHETIC',
     asOf, availableAt: asOf, observedAt: asOf, direction: 'LONG', horizonSessions: 5, eventContext: null, event: null },

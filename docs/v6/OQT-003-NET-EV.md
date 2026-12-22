@@ -18,7 +18,7 @@ European BSM repricing uses a bounded standard-library TypeScript implementation
 
 ## CI attempt and correction
 
-Initial implementation CI [51084167153](https://github.com/wolcady/Memobot-Hisse/actions/runs/51084167153) passed governance and tests but failed TypeScript build because the synthetic UQT fixture omitted the required nullable event envelope. The fixture now includes `event: null`; a numerical regression now checks the OPR-006 30-day ATM call anchor (2.93925) within 0.00002.
+Initial implementation CI [51084167153](https://github.com/wolcady/Memobot-Hisse/actions/runs/51084167153) passed governance but TypeScript build found the missing nullable UQT event field. Retry CI [51084802354](https://github.com/wolcady/Memobot-Hisse/actions/runs/51084802354) found widened literal inference for `sourceTask`; fixture now uses the OQT-001 input type directly. A numerical regression checks OPR-006's 30-day ATM call anchor (2.93925) within 0.00002.
 
 ## Tests
 Focused synthetic test file covers independent positive-signal option veto, deterministic scenario distribution, expiry CALL/PUT intrinsic, exercise fee handling, theta and IV-crush direction, spread/slippage/fee monotonicity, cohort isolation, weight/duplicate/invalid-input/time boundaries, and a BSM regression anchor. No OPR full-grid rerun.
