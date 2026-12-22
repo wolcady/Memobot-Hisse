@@ -1894,7 +1894,7 @@
         "docs/v6/OPR-005-START.md",
         "Entry HEAD f8bfd79c0218490ed22df20e99463ae176db6c90; preceding CI 51039776761 SUCCESS; measurement not yet run.",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/51042142678 — job 157592709796 failed during governance checkpoint self-test before OPR-005 measurement; schema rejected resource_effect.measurement=PENDING (allowed: PASS/FAIL/UNKNOWN/NOT_APPLICABLE). Correcting checkpoint value to UNKNOWN; experiment did not execute in that run.",
-        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51042473170 — job 157592709796 failed during governance self-test before experiment; checkpoint was moved off the last accepted task. Restored checkpoint anchor to OPR-004/e871daad/CI 51038134110. No OPR-005 measurement ran.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51042473170 — job 157593834153 failed during governance self-test before experiment; checkpoint was moved off the last accepted task. Restored checkpoint anchor to OPR-004/e871daad/CI 51038134110. No OPR-005 measurement ran.",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/51042780688 — job 157594877142 failed before measurement because CI_EVIDENCE contained a failed run; removed from CI_EVIDENCE and retained as task history.",
         "docs/v6/OPR-005-MONTE-CARLO.md",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/51043057599 — job 157595820655; governance, OPR-005 measurement, npm test and npm run build SUCCESS. Output: 12 cases, 48 estimates, exact repeat PASS, max parity 1.42e-14, all 48 BSM intervals within 4 SE, Heston forward within 4 SE; peak memory/target PC UNKNOWN.",

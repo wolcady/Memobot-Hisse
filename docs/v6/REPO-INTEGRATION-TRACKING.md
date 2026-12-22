@@ -403,3 +403,20 @@ Run [50996015778](https://github.com/wolcady/Memobot-Hisse/actions/runs/50996015
 ## OPR-001 final technical evidence — 2026-12-22
 
 Confirmed synthetic benchmark in commit 29ea1383e7a164ec7413fe08356868b2670cf5ac / CI 51007407335 SUCCESS. Vollib 1.0.11 ACCEPT for European BSM mathematical reference only. QuantLib 1.44.1 ACCEPT for European BSM and American Douglas finite difference with 800x801 full-grid evaluation and 3200x3201 fallback; maximum final intrinsic/European lower-bound shortfall 8.36e-8 USD/share, 0/1,620 outside the pre-run 1e-6 tolerance. QuantLib CRR at 1,024 steps REJECTED for the fixed grid (580/1,620 below European bound). Repository statuses remain CANDIDATE and no production adoption/dependency/runtime activation occurred. OPR-001 is DONE as a technical benchmark decision; OPR phase remains IN_PROGRESS at 1/6. See docs/v6/OPR-001-PRICING-BENCHMARK.md.
+
+## OPR phase final repo integration reconciliation — 22.12.2026
+
+OPR-001 through OPR-006 are DONE for the bounded synthetic mathematical/cost scopes in their individual reports. This pass reviews the complete Master Plan candidate set V6-R13/R14/R17/R18/R19/R40, the actual OPR uses, and implementation alternatives before OPR closure. It does not authorize dependency/runtime activation or change canonical repo statuses.
+
+| Repo | Existing status | OPR evidence | Decision for this phase |
+|---|---|---|---|
+| V6-R13 arch | CANDIDATE | arch 9.0.0 was an isolated GARCH(1,1) comparator in OPR-004; exact hash-verified wheel closure, OSV preflight, temporary venv and recursion parity passed. One synthetic sequence did not establish broad forecast superiority or production value. | Keep candidate; no production dependency. Reopen for an approved, rights-valid workload with locked OOS advantage and resource proof. |
+| V6-R14 statsmodels | CANDIDATE | Not used by OPR methods; present in the arch dependency resolution but not the HAR-RV implementation or an independent comparator. | No OPR integration; retain unrelated BQT/UQT candidate scope. |
+| V6-R17 SciPy | CANDIDATE | Used only for the OPR-003 synthetic SVI/SABR diagnostic fit. Clean real-chain fit remains disabled. | Keep candidate; no production integration. Reopen only for eligible/rights-cleared calibration with separate approval. |
+| V6-R18 QuantLib | CANDIDATE | OPR-001/002 European BSM, American finite-difference, Greeks and eligible IV reference evidence passed; fixed-grid CRR rejection remains explicit. | Mathematical-reference acceptance only; no application integration. |
+| V6-R19 py_vollib/Vollib | CANDIDATE | OPR-001/002 European BSM, Greek and eligible IV reference checks passed; unsupported/invalid domains fail closed. | Mathematical-reference acceptance only; no application integration. |
+| V6-R40 NumPy | CANDIDATE | Isolated numerical use in OPR work and dependency closures; OPR-005/006 used standard-library implementations. Target-PC advantage unknown. | Keep candidate; no production dependency or lockfile change. |
+
+Alternatives reviewed: native/standard-library BSM as transparent golden reference; standard-library Gaussian Monte Carlo and standardized-residual bootstrap; synthetic quote and cost arithmetic. These covered current task tests without another package. GPU parallelism is plausible for a much larger Monte Carlo workload but is not benchmarked in CPU-only hosted CI; no CUDA repo/package was added. No new third-party candidate met a need that justified installing it. Full candidate statuses and historical decisions remain in REPO_REGISTER.json and this tracking file's earlier records.
+
+No candidate status is changed by this OPR closure. OPR-001/002/003 package results are not blanket production approvals; OPR-004/005/006 synthetic results establish no real-data right, forecast performance, trade edge or fill capability. Follow-on OQT is gated by ODA entitlement/coverage and XPH-0010, which remains targeted to OQT-006. All task evidence, including OPR-005 setup failures, remains auditable in TASK_REGISTER.json; successful proofs only remain in CI_EVIDENCE.json.

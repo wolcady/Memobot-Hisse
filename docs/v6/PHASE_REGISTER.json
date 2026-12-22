@@ -237,7 +237,7 @@
       "id": "V6-OPR",
       "number": 12,
       "title": "Opsiyon matematiksel fiyatlama ve volatilite yüzeyi",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "V6-ODA",
         "V6-FAC",
