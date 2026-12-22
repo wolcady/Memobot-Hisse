@@ -70,3 +70,8 @@ Task start authorizes scoped research and deterministic benchmark design only. N
 4. CPU runtime and peak memory for the bounded workload; GPU not presumed useful.
 5. Decision: accept for scoped mathematical reference, defer pending specific evidence, or reject for parity/security/maintenance/resource reasons. No inference of option-market data or fill accuracy.
 
+
+
+## Isolated execution gate history (2026-12-22)
+
+The first isolated run, CI 50992322910, resolved the exact candidate closure and OSV queried all 11 resolved PyPI package identities with zero findings. Candidate wheels were downloaded with SHA-256 requirements and installed into a temporary Python 3.12 virtual environment; pip check passed. The harness then attempted to import the candidate packages in the outer runner interpreter instead of the venv and stopped before pricing; no benchmark measurement was produced. The follow-up harness correction is commit 9a87a0f87a9cc3a74fcdd5726ffaa9de002b2bb8, CI 50992916169 SUCCESS, but its conditional OPR step was skipped because that commit message did not contain the task trigger. No parity or performance result is claimed from either run. Current branch execution is still pending.
