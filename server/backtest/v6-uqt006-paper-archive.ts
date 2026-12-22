@@ -91,7 +91,7 @@ export function appendOutcome(j:USArchive,input:OutcomeInput):USArchive{
  need(Boolean(d),'unknown decision')
  const value=signed(input);const existing=j.records.find(r=>r.body.kind==='OUTCOME'&&r.body.value.id===value.id)
  if(existing){need(sha(existing.body)===sha({kind:'OUTCOME',value}),'outcome id collision');return j}
- validateOutcome(value,(d as Extract<Body,{kind:'DECISION'}>).value)
+ validateOutcome(value,(d!.body as Extract<Body,{kind:'DECISION'}>).value)
  const previous=latestOutcomes(j).get(input.decisionId)
  need(!previous||previous.status==='PENDING'&&value.status!=='PENDING'&&value.statusAt>=previous.statusAt,'sealed outcome rewrite')
  return appendBody(j,{kind:'OUTCOME',value})
