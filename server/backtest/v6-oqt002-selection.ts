@@ -79,7 +79,7 @@ export function selectOqt002(input: unknown) {
   }
   if (!validPolicy(policy)) return { ...base, decisionId, asOf, vetoReasons: ['POLICY_INVALID'] as Oqt002Reason[] }
   if (!validProfile(profile, policy)) return { ...base, decisionId, asOf, vetoReasons: ['PROFILE_INVALID'] as Oqt002Reason[] }
-  if (candidates.length === 0) return { ...base, decisionId, asOf, profileVersion: profile.version, vetoReasons: ['CANDIDATE_SET_EMPTY'] as Oqt002Reason[] }
+  if (candidates.length === 0) return { ...base, status: 'NO_ELIGIBLE_CANDIDATE' as const, decisionId, asOf, profileVersion: profile.version, vetoReasons: ['CANDIDATE_SET_EMPTY'] as Oqt002Reason[] }
   if (candidates.length > 256) return { ...base, decisionId, asOf, profileVersion: profile.version, vetoReasons: ['CANDIDATE_SET_LIMIT_EXCEEDED'] as Oqt002Reason[] }
 
   const counts = new Map<string, number>()
