@@ -1753,9 +1753,12 @@
       "id": "V6-UQT-006",
       "phase_id": "V6-UQT",
       "title": "PAPER ve sanal arşiv",
-      "status": "PLANNED",
+      "status": "IN_PROGRESS",
       "plan_page": 30,
-      "evidence": [],
+      "evidence": [
+        "docs/v6/UQT-006-PAPER-ARCHIVE.md",
+        "Master Plan scope: US PAPER and virtual archive; rejected signals and forward monitoring separate; current risk/automation defaults preserved."
+      ],
       "acceptance": null,
       "commit_sha": null,
       "ci_run_id": null,
