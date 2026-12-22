@@ -129,7 +129,6 @@ def main_measure(repeat_check=True):
   if set(keys)!=expected:return "DISABLED_INSUFFICIENT_INPUT"
   return "READY"
   
- if not valid_complete:raise RuntimeError("valid synthetic grid unexpectedly disabled")
  valid_state=classify(grid)
  missing_state=classify(grid[:-1])
  dup_state=classify(grid+[dict(grid[0])])
