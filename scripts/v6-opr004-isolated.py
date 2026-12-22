@@ -63,7 +63,7 @@ def forecast_once():
     omega=float(par["omega"]); a=float(par["alpha[1]"]); b=float(par["beta[1]"])
     if not all(math.isfinite(x) for x in (omega,a,b)) or omega<=0 or a<0 or b<0 or a+b>=1:
         raise RuntimeError("arch_parameters_out_of_domain")
-    last_h=float(fit.conditional_volatility.iloc[-1]**2)
+    last_h=float(np.asarray(fit.conditional_volatility,dtype=float)[-1]**2)
     arch_first=float(fit.forecast(horizon=1,reindex=False).variance.iloc[-1,0])
     manual_first=omega+a*float((train[-1]*100.0)**2)+b*last_h
     parity=abs(manual_first-arch_first)
