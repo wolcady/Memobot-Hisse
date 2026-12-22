@@ -1,17 +1,17 @@
 {
   "schema_version": "1.1.0",
   "plan_version": "1.1",
-  "phase_id": "V6-OPR",
-  "task_id": "V6-OPR-006",
+  "phase_id": "V6-OQT",
+  "task_id": "V6-OQT-001",
   "branch": "v6-foundation",
-  "base_sha": "56bb5203afd796a5706e3f42dfcdc9d1ae335eb2",
+  "base_sha": "c60a02d85886df876116a0f49797f5bd85561943",
   "main_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
-  "head_sha": "943863645bb7303c2703e7e962925c94c7677f8c",
-  "ci_run_id": 51045618045,
+  "head_sha": "52c37f1510f4bbe4b035e1f9218a1a3f0843cd13",
+  "ci_run_id": 51064021232,
   "status": "DONE",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "V6-OPR-006 accepted for deterministic synthetic mathematical/cost arithmetic at 943863645bb7303c2703e7e962925c94c7677f8c / CI 51045618045 SUCCESS, job 157604530583. 54 BSM base cases, 2,916 synthetic quote/round-trip cost cases; repeat, quote bounds, spread/fee monotonicity, parity and gap arithmetic PASS. No real quote/fill or trade claim. Peak memory/target-PC UNKNOWN. OPR phase 6/6 task acceptance complete; phase closure still requires incoming cross-phase audit and final closure records/CI.",
+  "note": "V6-OQT-001 accepted for deterministic offline contract/gate behavior at 52c37f1510f4bbe4b035e1f9218a1a3f0843cd13 / CI 51064021232, job 157664487093 SUCCESS (governance, npm test, build). Six synthetic OQT-001 tests pass: evaluation-only candidate, positive UQT direction overridden by wide-spread veto, separate signal/option staleness plus future option time, unsupported/unspecified feed, crossed quote, expiry/strike/IV/Greek policy failures, event clocks and UQT/option hashes. No live/historical option data, entitlement, OPRA, market benefit, fill or scientific/OOS claim. IV/Greeks are option-side snapshot inputs validated/output by OQT; no new pricing-library runtime. Target-PC resources UNKNOWN; Paper Only, 0 TL, Main/V5 unchanged.",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",
@@ -30,7 +30,7 @@
     "execution": "CI_ONLY",
     "runtime_change": false,
     "measurement": "UNKNOWN",
-    "reason": "Hosted Windows synthetic model/cost experiment completed in 0.009s; peak working set unavailable and target-PC resources UNKNOWN. No local activation.",
+    "reason": "Hosted Windows CI verifies deterministic synthetic TypeScript gate behavior only; target-PC process-tree resources and latency remain UNKNOWN. No local activation or GPU workload.",
     "shared_schedule": "NO_RUNTIME_CHANGE"
   }
 }

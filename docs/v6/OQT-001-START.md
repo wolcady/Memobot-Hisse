@@ -1,6 +1,6 @@
 # V6-OQT-001 — Bağımsız karar (START)
 
-22.12.2026 | Master Plan V1.1 p.32 | Implementation acceptance pending.
+22.12.2026 | Master Plan V1.1 p.32 | Implementation and technical contract acceptance recorded in docs/v6/OQT-001-IMPLEMENTATION.md; see accepted SHA/CI there.
 
 ## Verified entry
 

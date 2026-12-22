@@ -1927,12 +1927,17 @@
       "id": "V6-OQT-001",
       "phase_id": "V6-OQT",
       "title": "Bağımsız karar",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "plan_page": 32,
-      "evidence": [],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "evidence": [
+        "docs/v6/OQT-001-IMPLEMENTATION.md",
+        "server/backtest/v6-oqt001-independent.ts",
+        "server/backtest/v6-oqt001-independent.test.ts",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51064021232"
+      ],
+      "acceptance": "One versioned UQT-005 envelope carries only direction/horizon/event plus provenance clocks; a separate option snapshot carries feed/source/revision/hash, expiry, strike/underlying, quote/depth, IV and Greeks. Independent OQT gates enforce timestamp/freshness, explicit policy, quote/spread/DTE/IV/Greek validity and stable veto codes; P-direction and Q-option analytics remain separate. Six deterministic synthetic tests pass, including positive UQT direction vetoed by wide option spread. Output is evaluation-only, NO_ORDER, paperAllowed=false. No market/scientific/entitlement/fill claim.",
+      "commit_sha": "52c37f1510f4bbe4b035e1f9218a1a3f0843cd13",
+      "ci_run_id": 51064021232,
       "resource_status": "UNKNOWN"
     },
     {
