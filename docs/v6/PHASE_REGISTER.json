@@ -257,7 +257,7 @@
       "id": "V6-OQT",
       "number": 13,
       "title": "ABD opsiyon bağımsız Quant motoru",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "V6-OPR",
         "V6-ODA",

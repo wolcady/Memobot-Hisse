@@ -585,7 +585,9 @@
         "docs/v6/ODA-006-COHORT-PAPER-GATE.md",
         "V6-ADR-0026",
         "V6-CHG-0014",
-        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50553537696"
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50553537696",
+        "docs/v6/OQT-006-CHAIN-REPLAY.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51121030138"
       ],
       "finding_type": "OPTION_CHAIN_ARCHIVE",
       "target_phase_id": "V6-OQT",
@@ -629,6 +631,11 @@
           "approval_ref": "20.12.2026 — owner: 'onaylıyorum' in response to transfer of unresolved XPH-0010 to V6-OQT-006 (Chain replay), with existing safeguards intact; no real archive verification or source/operational authorization.",
           "deferred_to_task_id": null
         }
+      ],
+      "reason": "OQT-006 retest confirms the V6 dataset catalog is empty and actual historical chain coverage/entitlement remain UNKNOWN. The replay-scope gate fails closed and preserves synthetic/indicative/OPRA separation; no actual rejected-candidate archive was produced, so the original finding remains IN_PROGRESS, MEDIUM/nonblocking, with no waiver or operational permission.",
+      "retest_evidence": [
+        "OQT-006 CI 51121030138/job 157866392703 SUCCESS: seven synthetic scope/coverage tests; no historical real-chain evidence; empty dataset register; actual entitlement remains UNKNOWN; all order/performance flags disabled.",
+        "docs/v6/OQT-006-CHAIN-REPLAY.md — scope restriction only, actual rejected-candidate archive requirement remains open."
       ]
     },
     {
