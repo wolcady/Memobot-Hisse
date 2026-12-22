@@ -1,6 +1,6 @@
 # V6-OQT-004 — Probability and exit analysis
 
-Status: IMPLEMENTED; synthetic contract validation only. Start CI [51104895501](https://github.com/wolcady/Memobot-Hisse/actions/runs/51104895501), job 157809581451, SUCCESS. Implementation CI pending. Paper Only; 0 TL; Main/V5 unchanged.
+Status: IMPLEMENTED; synthetic contract validation only. Start CI [51104895501](https://github.com/wolcady/Memobot-Hisse/actions/runs/51104895501), job 157809581451, SUCCESS. Implementation CI 51106313423 failed only the expired-forecast fixture: the test had issuedAt later than validUntil, so the clock-order veto correctly took precedence. The fixture is corrected with a valid interval that expired before as-of; no production code or acceptance rule changed. Corrective CI pending. Paper Only; 0 TL; Main/V5 unchanged.
 
 ## Decision boundary
 
