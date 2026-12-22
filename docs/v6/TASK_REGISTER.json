@@ -1967,7 +1967,7 @@
         "docs/v6/OQT-003-NET-EV.md",
         "server/backtest/v6-oqt003-net-scenario.ts",
         "server/backtest/v6-oqt003-net-scenario.test.ts",
-        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51089316730"
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51091515001"
       ],
       "acceptance": "12 focused synthetic tests and required Windows CI 51091515001/job 157762491668 SUCCESS (governance, npm test, build). Reapplies OQT-001 and requires OQT-002 selected contract ID plus snapshot hash; deterministic long CALL/PUT scenario PnL, explicit entry/exit spread, slippage, per-side fees, theta/IV sensitivities, IV-crush and exact expiry/exercise fee. Caller-weighted mean is SCENARIO_WEIGHTED_NOT_CALIBRATED_EV; all results are NO_ORDER/paperAllowed=false. American early-exit valuation, nonstandard deliverables, non-synthetic/mixed cohorts, malformed weights/times/costs and unsupported inputs veto. No actual market EV, calibrated probability, fill, scientific/OOS, rights, or host measurement claim.",
       "commit_sha": "5ae56a73fa4c4f4bc8b69fb523c9c7a16517c9e6",
