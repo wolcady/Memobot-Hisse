@@ -1827,7 +1827,7 @@
       "id": "V6-OPR-003",
       "phase_id": "V6-OPR",
       "title": "IV yüzeyi",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "plan_page": 31,
       "evidence": [
         "docs/v6/OPR-003-START.md",
@@ -1837,12 +1837,21 @@
         "Measurement CI 51029278311 / job 157548843785 FAILURE: governance self-test rejected duplicate CI proof rows for OPR-003; only one CI_EVIDENCE row per task is permitted. The start runs remain documented in this task's evidence, and duplicate rows were removed before rerun.",
         "Measurement CI 51029621851 / job 157549993970 FAILURE: OPR-002-compatible isolated hash-locked preflight completed, then Vollib raised BelowIntrinsicException for a deep-ITM price at the intrinsic bound. No measurement accepted. Before rerun, preregistered OPR-002 price-bound (>1e-8 USD/share) and Vega (>=1e-4) eligibility guard; boundary cases counted unsupported, eligible solver exceptions fail.",
         "Measurement CI 51030270641 / job 157552216958 FAILURE: the preregistered validator referenced valid_complete before assigning the positive-grid classification. No surface output was accepted. The next commit moves the check after classification.",
-        "Measurement CI 51030692222 / job 157552216958 FAILURE: the repeat run encountered a technical gate failure and exited before returning its JSON metrics, so the outer run could not preserve the diagnostic summary. Next patch permits the repeat subprocess to print metrics before the primary run applies the gate.",
-        "Measurement CI 51031181129 / job 157555330856 FAILURE: SVI/SABR ran on the 45-cell synthetic grid; the QuantLib price wrapper passed stdDev and forward in the wrong order to blackFormula, creating a false parity failure. No measurements accepted. Corrected call argument order before rerun."
+        "Measurement CI 51030692222 / job 157553669957 FAILURE: the repeat run encountered a technical gate failure and exited before returning its JSON metrics, so the outer run could not preserve the diagnostic summary. Next patch permits the repeat subprocess to print metrics before the primary run applies the gate.",
+        "Measurement CI 51031181129 / job 157555330856 FAILURE: SVI/SABR ran on the 45-cell synthetic grid; the QuantLib price wrapper passed stdDev and forward in the wrong order to blackFormula, creating a false parity failure. No measurements accepted. Corrected call argument order before rerun.",
+        "Corrected measurement commit: 908f64242c8367fe1482b1c0d3f3243bb367a7f5.",
+        "Measurement CI 51031692423 / job 157557066202 SUCCESS: governance validation, OPR-003 isolated synthetic IV surface benchmark, npm test and npm run build all PASS.",
+        "Isolated preflight: 11 resolved packages, official OSV query returned 0 findings; all resolved wheels SHA-256 locked and verified; pip check PASS. No application dependency or lockfile changed.",
+        "Results: 252 synthetic history; IV rank 78.0359908%, percentile 86.9047619%; matched 21-session synthetic realized vol 15.4074714%. ATM IV by 30/60/90/180/365 days: 19.2055%, 19.4110%, 19.6164%, 20.2329%, 21.5000%. Nearest-grid 25-delta put-minus-call skew 1.8 vol points.",
+        "45/45 synthetic cells eligible. 82/90 IV solver cases eligible and passed; 8/90 boundary/low-vega cases unsupported; eligible solver failures 0. Max absolute IV error: QuantLib 9.5641e-12; Vollib 6.1898e-12; max price parity difference 2.8422e-14 USD/share. Deterministic repeat matched.",
+        "SVI per-expiry fit max RMSE 6.39555e-5 total variance (limit 0.005); SABR beta 0.7 max RMSE 0.00142633 IV (limit 0.02); all ten fit diagnostics converged. Some SVI parameters approached search bounds at 60–365D, so calibration parameters are diagnostics and not stable parameter estimates.",
+        "Arbitrage checks on the tested discrete grid: 0 call monotonicity, 0 call convexity, 0 calendar total-variance, 0 put-call parity violations; max parity error 4.2633e-14 USD/share. These checks do not prove continuum arbitrage freedom.",
+        "Environment: Windows Server 2025, CPython 3.12.10 x64, reported CPU count 4. Peak working set and target-PC resource use UNKNOWN. Market data NONE; orders NONE.",
+        "docs/v6/OPR-003-IV-SURFACE.md"
       ],
-      "acceptance": "Preregistered synthetic-only contract: (1) deterministic synthetic IV history with explicit lookback, rank and percentile definitions; (2) implied and realized volatility kept distinct with same horizon/annualization stated; (3) skew and term structure computed only from eligible synthetic grid; (4) SVI/SABR fit/diagnostics run only on a sufficiently complete clean synthetic chain and clearly labeled calibration diagnostics, while real/absent chain yields DISABLED; (5) call-price strike monotonicity/convexity, calendar total-variance monotonicity and put-call parity checks with fail-closed behavior. No actual market chain, market premium, fill, runtime or production use.",
-      "commit_sha": null,
-      "ci_run_id": null,
+      "acceptance": "ACCEPTED — synthetic mathematical research reference only. Deterministic 252-observation IV rank/percentile, separate 21-session realized volatility, nearest-node 25-delta skew and five-expiry term structure; 45/45 synthetic cells eligible; SVI/SABR fit diagnostics pass preregistered residual limits; zero discrete strike monotonicity/convexity, calendar total-variance and put-call parity violations; 82/90 library IV cases pass with 8 boundary/low-vega cases fail-closed; missing, duplicate, nonfinite and flat-history controls fail closed. Real clean-chain SVI/SABR remains DISABLED. No market data, observed premium/fill, production dependency, runtime, model or order activation.",
+      "commit_sha": "908f64242c8367fe1482b1c0d3f3243bb367a7f5",
+      "ci_run_id": 51031692423,
       "resource_status": "UNKNOWN"
     },
     {

@@ -2,16 +2,16 @@
   "schema_version": "1.1.0",
   "plan_version": "1.1",
   "phase_id": "V6-OPR",
-  "task_id": "V6-OPR-002",
+  "task_id": "V6-OPR-003",
   "branch": "v6-foundation",
-  "base_sha": "e73a442f3e09bded1eadaea567e0cc9563231c71",
+  "base_sha": "58d9c0d9c1d0e593bd2940b7071bc127c95cb9ef",
   "main_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
-  "head_sha": "58d9c0d9c1d0e593bd2940b7071bc127c95cb9ef",
-  "ci_run_id": 51022552729,
+  "head_sha": "908f64242c8367fe1482b1c0d3f3243bb367a7f5",
+  "ci_run_id": 51031692423,
   "status": "DONE",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "Last accepted task is V6-OPR-002 at 58d9c0d9c1d0e593bd2940b7071bc127c95cb9ef / CI 51022552729 attempt 2 SUCCESS. Synthetic Greeks and IV validation passed; 2,700 analytic Greek cells and finite-difference checks pass; IV accepted only above predeclared bounds/vega floor; 930 boundary/low-vega cells or endpoints fail-closed unsupported. No production integration. OPR phase remains IN_PROGRESS, 2/6 accepted tasks. Target-host resources UNKNOWN.",
+  "note": "V6-OPR-003 accepted for synthetic mathematical reference only at 908f64242c8367fe1482b1c0d3f3243bb367a7f5 / CI 51031692423 SUCCESS. 45/45 synthetic cells; no discrete arbitrage violations; 82 IV cases pass, 8 boundary/low-vega unsupported; SVI/SABR diagnostics within preregistered residual limits. Real clean-chain surfaces remain disabled. No app dependency/runtime/model/order activation. OPR phase 3/6 accepted; target-PC resources UNKNOWN.",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",
@@ -30,7 +30,7 @@
     "execution": "CI_ONLY",
     "runtime_change": false,
     "measurement": "UNKNOWN",
-    "reason": "Synthetic scratch CPU; actual target Windows host UNKNOWN; GPU NO",
+    "reason": "Hosted Windows CI only; peak working set unavailable, target PC UNKNOWN; GPU NO",
     "shared_schedule": "NO_RUNTIME_CHANGE"
   }
 }
