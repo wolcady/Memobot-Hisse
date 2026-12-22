@@ -6,7 +6,7 @@ Status: implementation awaiting CI acceptance. Paper Only, 0 TL, Main/V5 unchang
 Master Plan V1.1 / PLAN_SCOPE.json p.32: “Sözleşme bazlı net EV: PnL dağılımı, spread, fee, slippage, theta, IV crush, exercise/expiry; senaryo tabanlı beklenen getiri.”
 
 ## Implementation boundary
-The isolated TypeScript evaluator re-applies OQT-001 to a single supplied contract and only evaluates synthetic equity/option cohorts. It does not select contracts, fetch chains, write databases, or connect to an order route. It emits per-scenario gross and net USD PnL, costs, return on paid premium, deterministic theta-only and IV-shock sensitivities, and a caller-weighted scenario mean. Weights are explicit scenario assumptions, not fitted or calibrated probabilities; the output is not a market-calibrated expected value. Status remains SCENARIO_ONLY with NO_ORDER and paperAllowed=false.
+The isolated TypeScript evaluator re-applies OQT-001 to a single supplied contract and only evaluates synthetic equity/option cohorts. It requires a matching OQT-002 SELECTED_FOR_FURTHER_RESEARCH contract identity and re-applies OQT-001; it cannot select or substitute contracts. It does not fetch chains, write databases, or connect to an order route. It emits per-scenario gross and net USD PnL, costs, return on paid premium, deterministic theta-only and IV-shock sensitivities, and a caller-weighted scenario mean. Weights are explicit scenario assumptions, not fitted or calibrated probabilities; the output is not a market-calibrated expected value. Status remains SCENARIO_ONLY with NO_ORDER and paperAllowed=false.
 
 European BSM repricing uses a bounded standard-library TypeScript implementation with a documented normal-CDF approximation. Expiry uses exact long CALL/PUT intrinsic. Exit mark is synthetic theoretical value reduced by explicit exit spread and slippage assumptions; neither is a guaranteed/executable fill. Entry assumes a synthetic ask and explicit adverse entry slippage. Per-side fees and an in-the-money expiry exercise fee are charged with a standard 100-share deliverable. Nonstandard deliverables are vetoed.
 
@@ -19,6 +19,10 @@ European BSM repricing uses a bounded standard-library TypeScript implementation
 ## CI attempt and correction
 
 Initial implementation CI [51084167153](https://github.com/wolcady/Memobot-Hisse/actions/runs/51084167153) passed governance but TypeScript build found the missing nullable UQT event field. Retry CI [51084802354](https://github.com/wolcady/Memobot-Hisse/actions/runs/51084802354) found widened literal inference for `sourceTask`; fixture now uses the OQT-001 input type directly. A numerical regression checks OPR-006's 30-day ATM call anchor (2.93925) within 0.00002.
+
+## OQT-002 selection handoff and numerical guard
+
+The calculator now requires OQT-002's selected-for-further-research contract ID to match the OQT-001 candidate, with a negative test for absent selection/mismatch. The European BSM result is clamped at zero to preserve the nonnegative price invariant under floating-point tails.
 
 ## Accounting correction after first passing CI
 

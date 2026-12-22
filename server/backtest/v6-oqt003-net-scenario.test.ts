@@ -27,13 +27,18 @@ const scenario = (id: string, more: Partial<Oqt003Scenario> = {}): Oqt003Scenari
   atExpiry: false, exitSpreadBps: 0, exitSlippageBps: 0, ...more,
 })
 const input = (scenarios: Oqt003Scenario[], changes: Partial<Oqt003Input> = {}): Oqt003Input =>
-  ({ gate, economics, scenarios, ...changes } as Oqt003Input)
+  ({ gate, selection: { status: 'SELECTED_FOR_FURTHER_RESEARCH', selectedContractId: (changes.gate ?? gate).option.contractId, profileVersion: 'oqt002-test-profile' }, economics, scenarios, ...changes } as Oqt003Input)
 
 test('valid positive UQT signal does not bypass OQT independent option gate or create an order', () => {
   const bad = { ...gate, option: { ...gate.option, ask: 3.7 } }
   const out = evaluateOqt003(input([scenario('s1')], { gate: bad }))
   assert.equal(out.status, 'VETOED'); assert.ok(out.vetoReasons.includes('OQT001_VETO'))
   assert.equal(out.action, 'NO_ORDER'); assert.equal(out.paperAllowed, false)
+})
+test('OQT-002 selected contract identity is required; no reselection or bypass', () => {
+  const out = evaluateOqt003(input([scenario('s1')], { selection: { status: 'NO_ELIGIBLE_CANDIDATE', selectedContractId: 'SYN-C-100', profileVersion: 'p1' } }))
+  const mismatch = evaluateOqt003(input([scenario('s1')], { selection: { status: 'SELECTED_FOR_FURTHER_RESEARCH', selectedContractId: 'OTHER', profileVersion: 'p1' } }))
+  assert.ok(out.vetoReasons.includes('OQT002_NOT_SELECTED')); assert.ok(mismatch.vetoReasons.includes('OQT002_NOT_SELECTED'))
 })
 test('synthetic-only contract produces reproducible scenario-weighted net PnL, not calibrated EV', () => {
   const scenarios = [scenario('expiry-up', { weight: 0.4, underlyingPrice: 110, remainingTimeYears: 0, atExpiry: true }),
@@ -45,7 +50,7 @@ test('synthetic-only contract produces reproducible scenario-weighted net PnL, n
 })
 test('expiry uses exact call and put intrinsic and charges exercise fee only when in the money', () => {
   const call = evaluateOqt003(input([scenario('call-itm', { atExpiry: true, remainingTimeYears: 0, underlyingPrice: 110 })]))
-  const putGate = { ...gate, option: { ...gate.option, contractId: 'SYN-P-100', side: 'PUT' as const,
+  const putGate: Oqt001Input = { ...gate, equity: { ...gate.equity, direction: 'SHORT' }, option: { ...gate.option, contractId: 'SYN-P-100', side: 'PUT',
     greeks: { ...gate.option.greeks, delta: -0.5 } } }
   const put = evaluateOqt003(input([scenario('put-itm', { atExpiry: true, remainingTimeYears: 0, underlyingPrice: 90 })], { gate: putGate }))
   const otm = evaluateOqt003(input([scenario('call-otm', { atExpiry: true, remainingTimeYears: 0, underlyingPrice: 90 })]))

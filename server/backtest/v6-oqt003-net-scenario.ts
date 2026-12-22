@@ -22,9 +22,10 @@ export type Oqt003Economics = {
   annualRiskFreeRate: number
   annualDividendYield: number
 }
-export type Oqt003Input = { gate: Oqt001Input; economics: Oqt003Economics; scenarios: readonly Oqt003Scenario[] }
+export type Oqt003Selection = { status: 'SELECTED_FOR_FURTHER_RESEARCH' | string; selectedContractId: string | null; profileVersion: string | null }
+export type Oqt003Input = { gate: Oqt001Input; selection: Oqt003Selection; economics: Oqt003Economics; scenarios: readonly Oqt003Scenario[] }
 export type Oqt003Reason =
-  | 'INVALID_INPUT' | 'NON_SYNTHETIC_COHORT' | 'OQT001_VETO' | 'ECONOMICS_INVALID'
+  | 'INVALID_INPUT' | 'NON_SYNTHETIC_COHORT' | 'OQT001_VETO' | 'OQT002_NOT_SELECTED' | 'ECONOMICS_INVALID'
   | 'UNSUPPORTED_DELIVERABLE' | 'SCENARIOS_INVALID' | 'SCENARIO_WEIGHTS_INVALID'
   | 'SCENARIO_INVALID' | 'SCENARIO_DUPLICATE_ID' | 'SCENARIO_TIME_INVALID'
   | 'SCENARIO_SPREAD_OR_SLIPPAGE_INVALID' | 'SCENARIO_PRICE_INVALID'
@@ -42,8 +43,8 @@ function theoreticalEuropean(side: 'CALL' | 'PUT', spot: number, strike: number,
   const root = Math.sqrt(years)
   const d1 = (Math.log(spot / strike) + (rate - dividend + 0.5 * iv * iv) * years) / (iv * root)
   const d2 = d1 - iv * root
-  if (side === 'CALL') return spot * Math.exp(-dividend * years) * normalCdf(d1) - strike * Math.exp(-rate * years) * normalCdf(d2)
-  return strike * Math.exp(-rate * years) * normalCdf(-d2) - spot * Math.exp(-dividend * years) * normalCdf(-d1)
+  if (side === 'CALL') return Math.max(0, spot * Math.exp(-dividend * years) * normalCdf(d1) - strike * Math.exp(-rate * years) * normalCdf(d2))
+  return Math.max(0, strike * Math.exp(-rate * years) * normalCdf(-d2) - spot * Math.exp(-dividend * years) * normalCdf(-d1))
 }
 const clampZero = (x: number) => Math.max(0, x)
 const day = 86400000
@@ -70,13 +71,14 @@ export function evaluateOqt003(input: unknown) {
     action: 'NO_ORDER' as const, paperAllowed: false as const,
     decisionId: null as string | null, asOf: null as string | null,
     contractId: null as string | null, feed: null as string | null, policyVersion: null as string | null,
+    selectionProfileVersion: null as string | null,
     economicsVersion: null as string | null, sourceHash: null as string | null, snapshotHash: null as string | null, entryTheoreticalValue: null as number | null,
     scenarioIds: [] as string[], results: [] as Array<Record<string, unknown>>,
     scenarioWeightedMeanNetPnlUsd: null as number | null,
     interpretation: 'SCENARIO_WEIGHTED_NOT_CALIBRATED_EV' as const,
     vetoReasons: [] as Oqt003Reason[],
   }
-  if (!object(input) || !object(input.gate)) return { ...base, vetoReasons: ['INVALID_INPUT'] as Oqt003Reason[] }
+  if (!object(input) || !object(input.gate) || !object(input.selection)) return { ...base, vetoReasons: ['INVALID_INPUT'] as Oqt003Reason[] }
   const v = input as Partial<Oqt003Input>, gate = v.gate!
   if (!object(gate.option) || !object(gate.equity) || !object(gate.policy) ||
       typeof gate.decisionId !== 'string' || typeof gate.asOf !== 'string' || !Array.isArray(v.scenarios)) {
@@ -88,6 +90,7 @@ export function evaluateOqt003(input: unknown) {
   const economics = v.economics
   const reasons = new Set<Oqt003Reason>()
   if (checked.status !== 'ELIGIBLE_FOR_FURTHER_EVALUATION') reasons.add('OQT001_VETO')
+  if (v.selection?.status !== 'SELECTED_FOR_FURTHER_RESEARCH' || v.selection.selectedContractId !== contract.contractId) reasons.add('OQT002_NOT_SELECTED')
   if (contract.feed !== 'SYNTHETIC' || gate.equity.feed !== 'SYNTHETIC') reasons.add('NON_SYNTHETIC_COHORT')
   if (!validEconomics(economics)) reasons.add('ECONOMICS_INVALID')
   else if (economics.contractMultiplier !== 100 || economics.deliverable !== '100_SHARES') reasons.add('UNSUPPORTED_DELIVERABLE')
@@ -172,7 +175,7 @@ export function evaluateOqt003(input: unknown) {
   return {
     ...base, status: 'SCENARIO_ONLY' as const, decisionId: gate.decisionId, asOf: gate.asOf,
     contractId: contract.contractId, feed: contract.feed, policyVersion: gate.policy.version,
-    economicsVersion: economicsOk.version, sourceHash: gate.equity.sourceHash, snapshotHash: contract.snapshotHash,
+    selectionProfileVersion: v.selection.profileVersion, economicsVersion: economicsOk.version, sourceHash: gate.equity.sourceHash, snapshotHash: contract.snapshotHash,
     entryTheoreticalValue: entryModel, scenarioIds: results.map(x => String(x.scenarioId)), results,
     scenarioWeightedMeanNetPnlUsd: weighted, vetoReasons: [],
   }
