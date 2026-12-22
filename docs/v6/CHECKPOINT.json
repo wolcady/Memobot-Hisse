@@ -2,16 +2,16 @@
   "schema_version": "1.1.0",
   "plan_version": "1.1",
   "phase_id": "V6-NWS",
-  "task_id": "V6-NWS-005",
+  "task_id": "V6-NWS-006",
   "branch": "v6-foundation",
-  "base_sha": "5ef295aa3ac15c4bf14332af814e47dc6f73eb8f",
+  "base_sha": "73554bd113010ff7309c8b5e0c7349f0342fa819",
   "main_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
-  "head_sha": "e669c4f24512fd729f9944cf016c64dd9f7da7ad",
-  "ci_run_id": 51167264104,
+  "head_sha": "2b0a63e754c23a3a79f31a8b354906e1379fa1a9",
+  "ci_run_id": 51171597877,
   "status": "DONE",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "NWS-005 accepted at e669c4f24512fd729f9944cf016c64dd9f7da7ad / CI 51167264104 job 158027689797 SUCCESS. Raw source body is processed transiently by deterministic normalization and excluded from stored NewsEvent payload and fixed-key model features. Model feature projection allows only validated enums and issuer symbols; source prose, URL and company names are excluded. Source title remains untrusted display metadata; no LLM API call exists in news/decision runtime. Two synthetic attack-string tests and full npm test/build pass. No public raw body, model integration, runtime or order change; target-PC resource measurement UNKNOWN. NWS phase IN_PROGRESS, 5/6 tasks done; next NWS-006. Hardware baseline unchanged. NWS-006 evaluator implementation 2b0a63e754c23a3a79f31a8b354906e1379fa1a9 / CI 51171597877 SUCCESS is tracked in TASK_REGISTER and CI_EVIDENCE; actual point-in-time market/news OOS is absent, so it is not accepted. Keep this checkpoint on last accepted NWS-005 pending NWS-006 empirical evidence. Closure-record CI #563/#564 caught invalid ahead-of-acceptance checkpoint state and were corrected.",
+  "note": "NWS-006 scoped evaluator accepted at 2b0a63e754c23a3a79f31a8b354906e1379fa1a9 / CI 51171597877 job 158042606983 SUCCESS, governance/test/build PASS. Three deterministic synthetic tests pass. User direction 2026-12-23: bot currently offline; actual point-in-time news/no-news locked-OOS comparison, false-veto and missed-opportunity results move to V6-LRN-004 under existing V6-XPH-0008. XPH-0008 stays IN_PROGRESS, MEDIUM, nonblocking and not waived. No real market effect claim, raw news collection, runtime/model/order change or activation. NWS phase technical completion 6/6; empirical retest remains open for LRN-004. Target-PC measurement UNKNOWN.",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",
@@ -30,7 +30,7 @@
     "execution": "CI_ONLY",
     "runtime_change": false,
     "measurement": "UNKNOWN",
-    "reason": "Small synchronous projection of fixed enums and validated issuer symbols; no LLM inference, provider call, persistent raw-body field or runtime caller. Target-PC resource performance remains UNKNOWN.",
+    "reason": "Pure bounded evaluator, no provider call or runtime caller. Actual point-in-time data/OOS inputs unavailable while bot is offline; target-PC resource measurement UNKNOWN.",
     "shared_schedule": "NO_RUNTIME_CHANGE"
   }
 }

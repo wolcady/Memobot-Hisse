@@ -950,7 +950,7 @@
     {
       "id": "V6-NWS-006",
       "phase_id": "V6-NWS",
-      "scope": "Haber katkısı no-news kontrolüyle karşılaştır; yanlış veto ve kaçırılan fırsatları raporla.",
+      "scope": "NWS: define and test the paired no-news/news-veto OOS evaluator. The real point-in-time empirical replay, false-veto and missed-opportunity results transfer to V6-LRN-004 under existing V6-XPH-0008.",
       "issue_number": 10,
       "plan_page": 33
     },
@@ -1104,7 +1104,7 @@
     {
       "id": "V6-LRN-004",
       "phase_id": "V6-LRN",
-      "scope": "Champion–Challenger aynı snapshot ve maliyetle; locked OOS, model kalibrasyonu, stres, gölge, drift ve rollback; başarısız deney saklanır.",
+      "scope": "Champion–Challenger same snapshot and costs, locked OOS, calibration/stress/shadow/drift/rollback; include V6-NWS-006 same-candidate no-news vs news-veto empirical comparison when the bot private replay/feed data is available.",
       "issue_number": 10,
       "plan_page": 37
     },

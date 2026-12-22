@@ -243,7 +243,7 @@ Repo adayları: V6-R10.
 ### V6-NWS
 Çıktı: Ücretsiz olay ve duygu analizi, olay veto matrisi
 
-Kabul: Yayın ve ilk görülme saatleri ayrı; LLM API ücreti yok; etki OOS doğrulanır.
+Kabul: Yayın ve ilk görülme saatleri ayrı; LLM API ücreti yok; olay/no-news evaluator sözleşmesi sentetik testlerle doğrulanır. Gerçek haber etkisi OOS retesti V6-XPH-0008 altında V6-LRN-004'e taşınmıştır; retest geçene kadar ampirik etki iddiası ve model kullanımı yoktur.
 
 Repo adayları: V6-R32, V6-R33, V6-R34, V6-R35, V6-R52.
 
@@ -252,7 +252,7 @@ Repo adayları: V6-R32, V6-R33, V6-R34, V6-R35, V6-R52.
 - **V6-NWS-003:** Event study abnormal returns, earnings surprise, bilanço, temettü, makro, şirket aksiyonu; 15dk/gün/hafta horizon veri uygunluğuna bağlı.
 - **V6-NWS-004:** Opsiyon earnings IV crush, olay/gün/vade riski; ücretsiz takvim eksikse güvenlik vetosu, FMP ücretli bağımlılık zorunlu değil.
 - **V6-NWS-005:** Haber içeriği untrusted; prompt injection ve ham içerik public'e yüklenmez; yalnız izinli metadata/özellikler.
-- **V6-NWS-006:** Haber katkısı no-news kontrolüyle karşılaştır; yanlış veto ve kaçırılan fırsatları raporla.
+- **V6-NWS-006:** Aynı temel adaylarda no-news/haber-veto karşılaştırma evaluator sözleşmesi ve sentetik kontroller. Gerçek point-in-time locked-OOS sonucu, yanlış veto ve kaçırılan fırsat raporu V6-XPH-0008 altında V6-LRN-004'te çalıştırılır.
 
 ### V6-PRB
 Çıktı: Motor başına kalibrasyon ve ekonomik avantaj modeli
@@ -306,7 +306,7 @@ Repo adayları: V6-R08, V6-R09, V6-R11, V6-R12, V6-R23, V6-R30, V6-R36, V6-R37, 
 - **V6-LRN-001:** Karar/sinyal/veto/sonuç olay sözleşmesi; BIST, US, OPT, feed ve sim/PAPER ayrı ID; etiket gecikmesi/censored outcome.
 - **V6-LRN-002:** Kapanan işlemler, reddedilen ve açılmayan sinyaller, shadow alternatifler; private gerçek veriyi public'e aktarmadan izinli araştırma yolu.
 - **V6-LRN-003:** Optuna: bağımsız motor/study, seed, pruning, bütçe, parametre sınırları; günlük incremental backtest, haftalık tuning, aylık/data-driven eğitim.
-- **V6-LRN-004:** Champion–Challenger aynı snapshot ve maliyetle; locked OOS, model kalibrasyonu, stres, gölge, drift ve rollback; başarısız deney saklanır.
+- **V6-LRN-004:** Champion–Challenger aynı snapshot ve maliyetle; locked OOS, model kalibrasyonu, stres, gölge, drift ve rollback; başarısız deney saklanır. NWS-006 haber/no-news overlay karşılaştırması, botun private replay/feed verisi kullanılabilir olduğunda aynı aday setinde ölçülür (XPH-0008).
 - **V6-LRN-005:** Qlib/MLflow hafif metadata vs JSON sicil; River drift, RD-Agent/DEAP/PySR aday, ücretli LLM yok; araştırma kodu ayrı, serbest kod çalıştırma yok.
 - **V6-LRN-006:** Aday manifest ve açıklama, kullanıcının açık onayı, atomik local activation/rollback; hiçbir model kod/risk/anahtar değiştiremez.
 

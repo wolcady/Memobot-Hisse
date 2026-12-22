@@ -15,6 +15,10 @@ Haberin katkısı, aynı point-in-time temel aday kümesinde iki kolu karşıla�
 
 Ölçüler tanımlayıcıdır; güven aralığı, nedensellik veya istatistiksel anlamlılık iddiası üretmez. Gerçek araştırmada zaman sıralı kilitli OOS bölümü, point-in-time KAP/SEC erişilebilirlik saatleri, tam feed kapsaması, aynı temel adaylar, önceden sabitlenmiş maliyetler ve bağımsız sonuç fiyatları gerekir. Veri yokluğu "haber yok" olarak etiketlenemez.
 
+## Faz sınırı ve ileri retest
+
+2026-12-23 owner direction: the bot is currently offline, so the empirical historical run is assigned to V6-LRN-004 under the existing V6-XPH-0008. NWS-006 closes at the verified evaluator contract and synthetic tests; the empirical replay is not waived and no real news effect is claimed. At LRN-004, use the same baseline candidate snapshot in both arms, a single-use locked OOS period, complete point-in-time source coverage, fixed after-cost outcomes, and this evaluator’s false-veto/missed-opportunity measures.
+
 ## Doğrulama ve mevcut kanıt sınırı
 
 Üç deterministik sentetik test, eşleştirilmiş toplamları, false-veto/kaçırılan-fırsat hesaplarını, OOS/coverage/dupe/leakage reddini ve sıfır payda davranışını kontrol eder. Sentetik testler gerçek piyasa performansı değildir.
