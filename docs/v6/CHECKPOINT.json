@@ -2,16 +2,16 @@
   "schema_version": "1.1.0",
   "plan_version": "1.1",
   "phase_id": "V6-OQT",
-  "task_id": "V6-OQT-003",
+  "task_id": "V6-OQT-004",
   "branch": "v6-foundation",
   "base_sha": "02e0880d8f71083cf26f4eaed44aaba935d26e57",
   "main_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
-  "head_sha": "5ae56a73fa4c4f4bc8b69fb523c9c7a16517c9e6",
-  "ci_run_id": 51091515001,
+  "head_sha": "90cb16e01daab6ca759d7450c97b18bd7487a00f",
+  "ci_run_id": 51106889765,
   "status": "DONE",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "OQT-003 accepted as synthetic contract-level scenario economics at 5ae56a73fa4c4f4bc8b69fb523c9c7a16517c9e6 / CI 51091515001/job 157762491668 SUCCESS. Twelve focused OQT-003 tests PASS, including OQT-001 veto and OQT-002 contract+snapshot identity, scenario weighted PnL, full spread/slippage/fee reconciliation, theta/IV shock, American early-exit veto and exact expiry. Output remains NO_ORDER and SCENARIO_WEIGHTED_NOT_CALIBRATED_EV. No market/OOS/fill/entitlement/host claims. Main remains d787b3c9808a5fc55255213a3ca35bc1cecc2cf7; resource UNKNOWN.",
+  "note": "OQT-004 accepted as bounded synthetic technical contract at 90cb16e01daab6ca759d7450c97b18bd7487a00f / CI 51106889765/job 157816559080 SUCCESS. Seven focused tests PASS; full npm suite 728 pass, 6 skipped, 0 fail; governance and build PASS. Separate profit-target/stop/pre-expiry forecast fields, explicit net-outcome break-even threshold and deterministic first-trigger exits are validated. Caller calibration metadata remains UNVERIFIED; no calibrated-probability, market/OOS/fill/entitlement/host claim. NO_ORDER, paperAllowed=false. Main remains d787b3c9808a5fc55255213a3ca35bc1cecc2cf7; resource UNKNOWN.",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",
@@ -30,7 +30,7 @@
     "execution": "CI_ONLY",
     "runtime_change": false,
     "measurement": "UNKNOWN",
-    "reason": "Bounded deterministic synthetic TypeScript candidate-ranking tests on hosted Windows CI; target-PC process-tree resources and latency remain UNKNOWN. No GPU workload or local activation.",
+    "reason": "Bounded deterministic synthetic TypeScript probability/exit contract and first-trigger logic; target-PC process-tree resources and latency remain UNKNOWN. CPU sufficient; GPU NO; no local activation.",
     "shared_schedule": "NO_RUNTIME_CHANGE"
   }
 }

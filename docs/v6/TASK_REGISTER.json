@@ -1978,15 +1978,18 @@
       "id": "V6-OQT-004",
       "phase_id": "V6-OQT",
       "title": "Olasılık ve çıkış",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "plan_page": 32,
       "evidence": [
         "docs/v6/OQT-004-START.md",
-        "Entry preflight 2026-12-22: branch v6-foundation HEAD bc95f2f471ee6ba1ad5f598592f04fe89c0d8fb6; latest CI 51092558049 SUCCESS; no active/queued branch CI; protected Main d787b3c9808a5fc55255213a3ca35bc1cecc2cf7. OQT-001–003 DONE and accepted; OQT-003 CI 51091515001 / job 157762491668. Start scope is Master Plan p.32 OQT-004 only. QuantLib/Vollib OPR scoped mathematical-reference evidence reused; OQT-001 runtime integration REJECT remains task-scoped. No runtime dependency or data source."
+        "Entry preflight 2026-12-22: branch v6-foundation HEAD bc95f2f471ee6ba1ad5f598592f04fe89c0d8fb6; latest CI 51092558049 SUCCESS; no active/queued branch CI; protected Main d787b3c9808a5fc55255213a3ca35bc1cecc2cf7. OQT-001–003 DONE and accepted; OQT-003 CI 51091515001 / job 157762491668. Start scope is Master Plan p.32 OQT-004 only. QuantLib/Vollib OPR scoped mathematical-reference evidence reused; OQT-001 runtime integration REJECT remains task-scoped. No runtime dependency or data source.",
+        "Implementation: server/backtest/v6-oqt004-probability-exit.ts; focused tests: server/backtest/v6-oqt004-probability-exit.test.ts; report: docs/v6/OQT-004-PROBABILITY-EXIT.md.",
+        "Initial implementation CI 51106313423 failed one expired-forecast test fixture because issuedAt was after validUntil; the evaluator correctly raised the chronology veto. Fixture chronology was corrected without changing implementation/acceptance rules.",
+        "Final implementation CI 51106889765 / job 157816559080 SUCCESS. Governance, npm test and npm run build PASS; 7/7 focused OQT-004 tests PASS; full npm suite 728 passed, 6 skipped, 0 failed. Code/test revision 90cb16e01daab6ca759d7450c97b18bd7487a00f."
       ],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "acceptance": "ACCEPTED — bounded synthetic technical contract only. Reuses OQT-003 scenario validation; separates caller-supplied profit-target, stop and pre-expiry probabilities; computes break-even win threshold from explicit positive net target/negative net stop; applies first-trigger target/stop/expiry/holding-time exit rules. Seven focused tests and required Windows CI pass. Caller calibration metadata is never certified: every estimate remains UNVERIFIED and cannot support a calibrated-probability, market, empirical or profitability claim. No delta-to-probability mapping, order path, dependency/runtime activation, market data, or target-PC resource claim; action NO_ORDER, paperAllowed=false.",
+      "commit_sha": "90cb16e01daab6ca759d7450c97b18bd7487a00f",
+      "ci_run_id": 51106889765,
       "resource_status": "UNKNOWN"
     },
     {
