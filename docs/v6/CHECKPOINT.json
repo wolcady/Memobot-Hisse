@@ -1,17 +1,17 @@
 {
   "schema_version": "1.1.0",
   "plan_version": "1.1",
-  "phase_id": "V6-OQT",
-  "task_id": "V6-OQT-006",
+  "phase_id": "V6-NWS",
+  "task_id": "V6-NWS-001",
   "branch": "v6-foundation",
-  "base_sha": "02e0880d8f71083cf26f4eaed44aaba935d26e57",
+  "base_sha": "5102352f3e9600f10e85edea1a274db9d88d0f62",
   "main_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
-  "head_sha": "3a9e16ef142ad89b741a0a2669fab6d93871e28f",
-  "ci_run_id": 51121030138,
+  "head_sha": "a0ce8a63eaaaf9f7c7ff1ae30017ebe6930c2f01",
+  "ci_run_id": 51146857337,
   "status": "DONE",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "OQT-006 accepted at 3a9e16ef142ad89b741a0a2669fab6d93871e28f / CI 51121030138 job 157866392703 SUCCESS. Seven focused synthetic replay-scope tests PASS; governance, npm test and build PASS; 748 total, 742 pass, 6 skip, 0 fail. Dataset register empty; ODA-005 reports actual chain coverage/entitlement UNKNOWN. No historical real-chain or profitability claim. Existing native admission-trace replay chosen; LEAN not integrated. Evidence gate keeps synthetic/indicative/OPRA separate and orders/PAPER/performance evidence disabled. XPH-0010 remains unresolved and is user-approved for non-waiving deferral to V6-LRN-004. Main unchanged; resources UNKNOWN.",
+  "note": "NWS-001 accepted at a0ce8a63eaaaf9f7c7ff1ae30017ebe6930c2f01 / CI 51146857337 job 157956726959 SUCCESS. Required governance validation, npm test and build passed on Windows CI. Source reliability/provenance contracts and raw-body non-retention regression documented. User approved KAP disclosures for personal local MemoBot use without redistribution; SEC EDGAR public API fair-access handling documented. No live provider call or complete historical coverage/OOS effect claim. NWS phase remains IN_PROGRESS; hardware baseline unchanged; resource status UNKNOWN.",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",
@@ -30,7 +30,7 @@
     "execution": "CI_ONLY",
     "runtime_change": false,
     "measurement": "UNKNOWN",
-    "reason": "Deterministic replay-scope metadata gate and synthetic tests; no chain loading, provider, persistence or runtime activation. CPU sufficient; GPU NO.",
+    "reason": "Documentation and synthetic regression coverage only; no live provider acquisition, runtime activation or resource measurement.",
     "shared_schedule": "NO_RUNTIME_CHANGE"
   }
 }
