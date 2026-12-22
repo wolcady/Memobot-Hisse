@@ -63,3 +63,21 @@ CI 51020535370 retained the analytic Greek pass and Vollib IV round-trip pass. T
 CI 51021014469: five-point finite differences passed all 2,700 cells. Vollib IV had 0 round-trip failures and 0 exceptions; QuantLib IV had 2 round-trip failures; combined synthetic bid/ask IV had 4 failures. Captured cases were deep ITM/OTM, where the solver is highly ill-conditioned despite the base-case Vega guard. Before rerun, increase the explicit IV eligibility floor from 1e-6 to 1e-4 USD/share per 1.00 volatility and apply it to each bid and ask endpoint as well as the mid synthetic price. This is a fail-closed applicability boundary, not a tolerance relaxation; accepted-cell IV tolerance remains 1e-8 and price residual 1e-8. Report excluded cells separately. No candidate decision until this run completes.
 
 CI 51021824436 completed SUCCESS, including the marker-gated isolated measurement. The technical gate returned success. Its JSON was captured by the parent wrapper and not surfaced in the workflow log; repeat the unchanged measurement with output forwarding so exact counters and environment evidence can be recorded. Candidate decision remains pending visible evidence.
+
+## Final measurement result — CI 51022552729, attempt 2 SUCCESS
+Environment: Windows Server 2025, CPython 3.12.10 x64, 4 CPUs. Synthetic only; no market data or orders. OSV pre-install query: 11 resolved packages, 0 findings; hash-locked temporary venv and pip check passed. Parent wrapper was corrected to persist JSON measurement output.
+
+| Check | Result |
+|---|---|
+| Cases | 2,700 |
+| Analytic Greeks | QuantLib and Vollib each passed 2,700/2,700; maximum absolute errors QL Δ 4.451994328746878e-14, Γ 1.2878587085651816e-14, Θ/day 3.5638159090467525e-14, Vega 4.511946372076636e-13, Rho 5.258016244624741e-13; Vollib Δ 2.220446049250313e-16, Γ 4.440892098500626e-16, Θ/day 4.440892098500626e-16, Vega 4.263256414560601e-14, Rho 1.1368683772161603e-13 |
+| Five-point finite differences | 0 tolerance failures |
+| No-arbitrage bounds | 0 violations |
+| Invalid price probes | 3/3 rejected |
+| Vollib IV | 0 round-trip failures, 0 unsupported eligible cases; max price residual 8.526512829121202e-14 USD/share |
+| QuantLib IV | 0 round-trip failures, 0 unsupported eligible cases; max price residual 1.1368683772161603e-13 USD/share |
+| Synthetic bid/ask IV bands | 0 failures |
+| Boundary/low-Vega classifications | 930 cells or endpoint sets explicitly unsupported and fail-closed |
+| Peak working set / target PC | UNKNOWN / UNKNOWN |
+
+Technical acceptance is limited to European BSM mathematical-reference behavior on the tested synthetic domain. Finite-difference and IV tolerances were fixed before the final run; the final IV applicability floor is 1e-4 USD/share per unit volatility plus 1e-8 USD/share no-arbitrage-bound proximity. Unsupported cells do not generate IVs. Model outputs are not market premiums or fills. No application dependency, runtime or production integration is authorized.

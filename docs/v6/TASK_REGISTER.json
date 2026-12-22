@@ -1796,7 +1796,7 @@
       "id": "V6-OPR-002",
       "phase_id": "V6-OPR",
       "title": "Greeks ve IV solver",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "plan_page": 31,
       "evidence": [
         "docs/v6/OPR-002-GREEKS-IV.md",
@@ -1814,11 +1814,12 @@
         "CI 51019778463: Greek analytic candidates pass 2,700 cells; two-point FD at revised steps failed 1,996 comparisons due truncation. IV no-arb/low-vega guard excluded 894 base cells; Vollib round-trip 0 failures, 0 exceptions, but 1 synthetic band issue; QL IV not yet included. Next preregistered run uses five-point FD, same perturbation sizes/tolerances, and tests both Vollib and QuantLib IV.",
         "CI 51020535370: analytic Greeks passed; Vollib IV 0 round-trip failures/0 unsupported after explicit boundary filter; FD 93 failures near expiry ATM, QuantLib IV 857 misses at default 1e-6 solver accuracy and 1.42e-4 price residual, 1 bid/ask band mismatch. Before next run, adaptive spot perturbation and QuantLib IV accuracy 1e-12/200 iterations are preregistered; tolerances unchanged.",
         "CI 51021014469: five-point FD passed all 2,700; Vollib IV 0/0 failures; QuantLib IV 2 round-trip misses; 4 synthetic bid/ask IV mismatches. Cases are deep tail/low-vega. Before rerun, raise fail-closed IV floor to 1e-4 and apply at each bid/ask endpoint; all IV tolerances unchanged.",
-        "CI 51021824436 SUCCESS; marker-gated isolated measurement exit 0 and technical gate passed. JSON was captured and not logged by wrapper; rerun unchanged to persist exact metrics before accepting task."
+        "CI 51021824436 SUCCESS; marker-gated isolated measurement exit 0 and technical gate passed. JSON was captured and not logged by wrapper; rerun unchanged to persist exact metrics before accepting task.",
+        "Final measurement CI 51022552729 attempt 2 SUCCESS. Attempt 1 failed unrelated npm connection settings test (HTTP 500 vs expected 200); rerun passed. The OPR-002 measurement step passed in both attempts. Exact metrics are recorded in docs/v6/OPR-002-GREEKS-IV.md."
       ],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "acceptance": "ACCEPT for scoped synthetic mathematical-reference use only. QuantLib 1.44.1 and Vollib 1.0.11 European BSM Delta/Gamma/Theta/Vega/Rho matched independent analytic formulas across 2,700/2,700 cases; all finite-difference checks passed. Greek maximum absolute errors: QL Δ 4.451994328746878e-14, Γ 1.2878587085651816e-14, Θ/day 3.5638159090467525e-14, Vega 4.511946372076636e-13, Rho 5.258016244624741e-13; Vollib Δ 2.220446049250313e-16, Γ 4.440892098500626e-16, Θ/day 4.440892098500626e-16, Vega 4.263256414560601e-14, Rho 1.1368683772161603e-13. No-arbitrage violations 0; invalid price probes 3/3 rejected. For cases eligible under the predeclared price-bound/vega floor, both IV solvers had 0 round-trip failures/unsupported cases and 0 bid/ask IV band failures; 930 boundary/low-vega cells or endpoint sets were explicitly unsupported and fail-closed. Max price residual Vollib 8.526512829121202e-14 USD/share; QuantLib 1.1368683772161603e-13. Windows Server 2025, CPython 3.12.10 x64, hosted CI 4 CPUs. Peak working set was unavailable (0 API reading -> UNKNOWN), target PC resources/runtime UNKNOWN. No market data, observed quote, fill, app dependency, runtime or production activation.",
+      "commit_sha": "58d9c0d9c1d0e593bd2940b7071bc127c95cb9ef",
+      "ci_run_id": 51022552729,
       "resource_status": "UNKNOWN"
     },
     {
