@@ -88,9 +88,10 @@ export function evaluateOqt003(input: unknown) {
   const checked = evaluateOqt001(gate as Oqt001Input)
   const contract = gate.option as Oqt001Input['option']
   const economics = v.economics
+  const selection = v.selection as Oqt003Selection
   const reasons = new Set<Oqt003Reason>()
   if (checked.status !== 'ELIGIBLE_FOR_FURTHER_EVALUATION') reasons.add('OQT001_VETO')
-  if (v.selection?.status !== 'SELECTED_FOR_FURTHER_RESEARCH' || v.selection.selectedContractId !== contract.contractId) reasons.add('OQT002_NOT_SELECTED')
+  if (selection.status !== 'SELECTED_FOR_FURTHER_RESEARCH' || selection.selectedContractId !== contract.contractId) reasons.add('OQT002_NOT_SELECTED')
   if (contract.feed !== 'SYNTHETIC' || gate.equity.feed !== 'SYNTHETIC') reasons.add('NON_SYNTHETIC_COHORT')
   if (!validEconomics(economics)) reasons.add('ECONOMICS_INVALID')
   else if (economics.contractMultiplier !== 100 || economics.deliverable !== '100_SHARES') reasons.add('UNSUPPORTED_DELIVERABLE')
@@ -175,7 +176,7 @@ export function evaluateOqt003(input: unknown) {
   return {
     ...base, status: 'SCENARIO_ONLY' as const, decisionId: gate.decisionId, asOf: gate.asOf,
     contractId: contract.contractId, feed: contract.feed, policyVersion: gate.policy.version,
-    selectionProfileVersion: v.selection.profileVersion, economicsVersion: economicsOk.version, sourceHash: gate.equity.sourceHash, snapshotHash: contract.snapshotHash,
+    selectionProfileVersion: selection.profileVersion, economicsVersion: economicsOk.version, sourceHash: gate.equity.sourceHash, snapshotHash: contract.snapshotHash,
     entryTheoreticalValue: entryModel, scenarioIds: results.map(x => String(x.scenarioId)), results,
     scenarioWeightedMeanNetPnlUsd: weighted, vetoReasons: [],
   }

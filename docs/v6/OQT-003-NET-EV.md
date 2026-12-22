@@ -24,6 +24,8 @@ Initial implementation CI [51084167153](https://github.com/wolcady/Memobot-Hisse
 
 The calculator now requires OQT-002's selected-for-further-research contract ID to match the OQT-001 candidate, with a negative test for absent selection/mismatch. The European BSM result is clamped at zero to preserve the nonnegative price invariant under floating-point tails.
 
+The first selection-gate build [51086607320](https://github.com/wolcady/Memobot-Hisse/actions/runs/51086607320) found a TypeScript optional-value narrowing issue; the already runtime-validated selection object is now narrowed locally.
+
 ## Accounting correction after first passing CI
 
 Review found that the initial arithmetic charged a two-sided fee and modeled a spread/slippage exit at expiry, and return on premium subtracted premium twice. These were corrected: expiry has no synthetic closing quote, charges one entry-side fee and an in-the-money exercise fee; premium return is net PnL divided by premium paid. The theta-only expiry sensitivity holds spot at entry spot, excluding direction move. Focused tests assert exact expiry PnL/cost and return arithmetic.
