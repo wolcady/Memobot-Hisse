@@ -281,11 +281,12 @@
       "title": "QuantLib",
       "url": "https://github.com/lballabio/QuantLib",
       "status": "CANDIDATE",
-      "pin": "1.44.1 (source-reviewed candidate; not installed)",
+      "pin": "1.44.1 (temporary isolated Windows CI benchmark only; no production dependency)",
       "license": "BSD-3-Clause",
       "evidence": [
         "2026-12-22 OPR-001 official-source preflight: PyPI lists BSD-3-Clause, full provenance for 33 release files, and a 13.3 MB cp39-abi3-win_amd64 wheel (eligible stable-ABI tag for ordinary CPython 3.12 x64; install not tested). Upstream 1.44.1 release fixes quadratic complexity on invalid PeriodParser::parse input. No package-specific full advisory scan, runtime, dependency/resource or install evidence; status remains CANDIDATE. https://pypi.org/project/QuantLib/1.44.1/ ; https://github.com/lballabio/QuantLib/releases/tag/QuantLib-v1.44.1 ; https://packaging.python.org/en/latest/guides/packaging-binary-extensions/",
-        "2026-12-22 OPR-001 isolated synthetic evidence, CI 50996015778: OSV queried all 11 resolved direct/transitive PyPI identities, 0 findings; exact wheel hashes, license metadata and pip check recorded in docs/v6/OPR-001-PRICING-BENCHMARK.md. QuantLib BlackCalculator matched independent European BSM (max abs 1.28e-13 USD/share); American CRR at 1,024 steps fell below exact European BSM in 580/1,620 grid cells and is not accepted at this resolution. No production dependency/adoption; candidate status unchanged."
+        "2026-12-22 OPR-001 isolated synthetic evidence, CI 50996015778: OSV queried all 11 resolved direct/transitive PyPI identities, 0 findings; exact wheel hashes, license metadata and pip check recorded in docs/v6/OPR-001-PRICING-BENCHMARK.md. QuantLib BlackCalculator matched independent European BSM (max abs 1.28e-13 USD/share); American CRR at 1,024 steps fell below exact European BSM in 580/1,620 grid cells and is not accepted at this resolution. No production dependency/adoption; candidate status unchanged.",
+        "Confirmatory OPR-001 CI 51007407335: QuantLib 1.44.1 accepted as European BSM and bounded American mathematical reference only. American route is Douglas finite difference, 800x801 full grid plus 3200x3201 fallback; 0/1,620 outside the pre-run 1e-6 USD/share lower-bound tolerance. Binomial CRR 1,024-step route rejected for the preregistered grid. No production adoption; peak memory/target PC UNKNOWN."
       ]
     },
     {
@@ -293,12 +294,13 @@
       "title": "py_vollib",
       "url": "https://github.com/vollib/py_vollib",
       "status": "CANDIDATE",
-      "pin": "vollib 1.0.11 (canonical candidate); py-vollib 1.0.12 transition shim only",
+      "pin": "vollib 1.0.11 (temporary isolated Windows CI benchmark only; European BSM scope; no production dependency)",
       "license": "MIT",
       "evidence": [
         "2026-12-21 ODA retrospective — BENCHMARK_REQUIRED; target V6-OPR-001; Canonical R19 already in plan; additional ODA-001 static review (MIT metadata, exact release/interface/dependencies/security UNKNOWN). Theoretical BSM/IV/Greeks reference, not vendor chain, observed IV/Greeks proof, American exercise or actual strategy performance. ODA audit CI 50539417754 not pricing benchmark. Compare approved pin against native implementation and planned QuantLib/independent analytic/finite-difference golden grid (moneyness, near-expiry, rate/dividend, volatility, zero/invalid inputs, no-arbitrage and unit/sign conventions); preregister absolute/relative tolerances and domain; OPR-002 consumes IV solver/Greek validation without rerun. Accept reference parity in supported European domain, explicit unsupported cases, stable solve and measurable value within CPU/RSS budget; reject unreliable convergence, unsupported instrument assumptions, unmaintained/unsafe pin or redundant tool. CPU small scalar reference; GPU not useful here. No new dependency now. See docs/v6/REPO-INTEGRATION-TRACKING.md. Historical closure CI 50554682434; existing status, pin, license and approvals unchanged.",
         "2026-12-22 OPR-001 official-source preflight: canonical PyPI project is vollib 1.0.11, Python >=3.9,<4, py3-none-any wheel, MIT metadata; PyPI shows no provenance and lists dependencies cody-special, piecewise-rational, lets_be_rational, numpy, pandas, scipy, simplejson. py-vollib 1.0.12 is a deprecated no-code transition shim. No install, full advisory/dependency scan, runtime parity, American engine or adoption. Status remains CANDIDATE. https://pypi.org/project/vollib/1.0.11/ ; https://pypi.org/project/py-vollib/1.0.12/",
-        "2026-12-22 OPR-001 isolated synthetic evidence, CI 50996015778: OSV queried all 11 resolved direct/transitive PyPI identities, 0 findings; exact wheel hashes, license metadata and pip check recorded in docs/v6/OPR-001-PRICING-BENCHMARK.md. Canonical Vollib 1.0.11 matched independent European BSM (max abs 8.53e-14 USD/share); no American engine and a negative-volatility sample was accepted, so caller validation is required. No production dependency/adoption; candidate status unchanged."
+        "2026-12-22 OPR-001 isolated synthetic evidence, CI 50996015778: OSV queried all 11 resolved direct/transitive PyPI identities, 0 findings; exact wheel hashes, license metadata and pip check recorded in docs/v6/OPR-001-PRICING-BENCHMARK.md. Canonical Vollib 1.0.11 matched independent European BSM (max abs 8.53e-14 USD/share); no American engine and a negative-volatility sample was accepted, so caller validation is required. No production dependency/adoption; candidate status unchanged.",
+        "Confirmatory OPR-001 CI 51007407335: canonical Vollib 1.0.11 accepted for European BSM mathematical reference only (1,620 synthetic cases, max absolute error 8.53e-14 USD/share, 0 tolerance/no-arbitrage failures). Not an American exercise engine. Negative-volatility sample was accepted, so explicit caller-side validation is required. No production adoption; peak memory/target PC UNKNOWN."
       ]
     },
     {

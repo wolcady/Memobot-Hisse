@@ -1,17 +1,17 @@
 {
   "schema_version": "1.1.0",
   "plan_version": "1.1",
-  "phase_id": "V6-UQT",
-  "task_id": "V6-UQT-006",
+  "phase_id": "V6-OPR",
+  "task_id": "V6-OPR-001",
   "branch": "v6-foundation",
   "base_sha": "e73a442f3e09bded1eadaea567e0cc9563231c71",
   "main_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
-  "head_sha": "84a23599abb80849d2de39bc569193e8746f3948",
-  "ci_run_id": 50976855851,
+  "head_sha": "29ea1383e7a164ec7413fe08356868b2670cf5ac",
+  "ci_run_id": 51007407335,
   "status": "DONE",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "Last accepted task checkpoint remains V6-UQT-006 at 84a23599abb80849d2de39bc569193e8746f3948 / CI 50976855851. UQT phase DONE; closure CI 50980134088 SUCCESS. Owner-approved XPH split: XPH-0009 CLOSED/VERIFIED for UQT event/archive contract; XPH-0036 OPEN MEDIUM nonblocking at EXE-002 for actual PAPER fill provenance and lifecycle. OPR phase V6-OPR and task V6-OPR-001 started. OPR start record commit 941652388b53404e3b47c8b0b1f632cd0e580797; CI 50981537888/job 157386213040 SUCCESS. Initial start CI 50981119063 found handoff phase mismatch; 50981367081 found checkpoint accepted-evidence rule; both corrected without changing validator. OPR dependencies ODA/FAC/VAL DONE. OPR-001 source-only preflight records QuantLib 1.44.1/BSD-3-Clause and canonical vollib 1.0.11/MIT as uninstalled candidates; py-vollib 1.0.12 is a transition shim. OPR-001 isolated benchmark CI 50996015778/job 157437573358 SUCCESS: resolved 11-package PyPI closure OSV query returned 0 findings; hash-locked temporary venv install/pip check PASS; European synthetic BSM parity passed 1,620 cases. American QuantLib CRR at 1,024 steps had 580/1,620 outputs below exact European BSM; this path is not accepted at current resolution. See OPR-001 report. V6-OPR-001 is CI_PASSED but not DONE; no adoption, runtime, market data or fills. Deterministic synthetic benchmark protocol CI 50984702777 SUCCESS; no market data/chain or package execution. Paper Only, 0 TL, Main/V5 unchanged.",
+  "note": "Last accepted task is V6-OPR-001 at 29ea1383e7a164ec7413fe08356868b2670cf5ac / CI 51007407335. OPR-001: European synthetic BSM PASS for QuantLib/Vollib; QuantLib CRR 1,024-step route rejected; American Douglas FD with 800x801 full grid and 3200x3201 fallback passed pre-run 1e-6 USD/share lower-bound tolerance (0/1,620 outside, max residual 8.36e-8). Scoped mathematical-reference decision only. OPR phase remains IN_PROGRESS, 1/6 accepted tasks. QuantLib/Vollib remain unadopted CANDIDATE repo items. OPR-001 report contains security, package, timing and limitations. UQT phase DONE; XPH-0009 CLOSED/VERIFIED for synthetic event/archive contract; XPH-0036 OPEN MEDIUM nonblocking at EXE-002 for actual PAPER fill provenance/lifecycle. Main SHA d787b3c9808a5fc55255213a3ca35bc1cecc2cf7 unchanged. Paper Only, 0 TL; no market data, real fill, dependency activation or production runtime.",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",
@@ -29,7 +29,7 @@
   "resource_effect": {
     "execution": "CI_ONLY",
     "runtime_change": false,
-    "measurement": "UNKNOWN",
+    "measurement": "Synthetic isolated CI CPU only; target PC and peak memory UNKNOWN",
     "reason": "Synthetic scratch CPU; actual target Windows host UNKNOWN; GPU NO",
     "shared_schedule": "NO_RUNTIME_CHANGE"
   }
