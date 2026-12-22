@@ -53,7 +53,7 @@ def measure():
    ref=analytic(f,s,k,t,r,v,q);got={"delta":vd(f,s,k,t,r,v,q),"gamma":vg(f,s,k,t,r,v,q),"theta":vt(f,s,k,t,r,v,q),"vega":vv(f,s,k,t,r,v,q)*100,"rho":vr(f,s,k,t,r,v,q)*100}
    calc=ql.BlackCalculator(ql.PlainVanillaPayoff(ql.Option.Call if f=="c" else ql.Option.Put,k),s*math.exp((r-q)*t),v*math.sqrt(t),math.exp(-r*t))
    qg={"delta":calc.delta(s),"gamma":calc.gamma(s),"theta":calc.theta(s,t)/365,"vega":calc.vega(t),"rho":calc.rho(t)}
-   h=s*1e-3;ht=min(1e-5,t/8);hv=hr=1e-3
+   h=min(s*1e-3,.02*s*v*math.sqrt(t));ht=min(1e-5,t/8);hv=hr=1e-3
    P=lambda ss=s,tt=t,vv_=v,rr=r:price(f,ss,k,tt,rr,vv_,q)
    d1=lambda fn,x,step:(fn(x-2*step)-8*fn(x-step)+8*fn(x+step)-fn(x+2*step))/(12*step);d2=lambda fn,x,step:(-fn(x+2*step)+16*fn(x+step)-30*fn(x)+16*fn(x-step)-fn(x-2*step))/(12*step**2)
    fd={"delta":d1(lambda ss:P(ss=ss),s,h),"gamma":d2(lambda ss:P(ss=ss),s,h),"theta":-d1(lambda tt:P(tt=tt),t,ht)/365,"vega":d1(lambda xx:P(vv_=xx),v,hv),"rho":d1(lambda xx:P(rr=xx),r,hr)}
@@ -72,12 +72,12 @@ def measure():
    else:
     try:
      z=iv(p,s,k,t,r,q,f);err=abs(float(z)-v);iv_over+=int(err>1e-8);resid=max(resid,abs(price(f,s,k,t,r,float(z),q)-p))
-     forward=s*math.exp((r-q)*t);discount=math.exp(-r*t);qz=float(ql.blackFormulaImpliedStdDev(ql.Option.Call if f=="c" else ql.Option.Put,k,forward,p,discount))/math.sqrt(t);ql_iv_over+=int(abs(qz-v)>1e-8);ql_resid=max(ql_resid,abs(price(f,s,k,t,r,qz,q)-p))
+     forward=s*math.exp((r-q)*t);discount=math.exp(-r*t);qz=float(ql.blackFormulaImpliedStdDev(ql.Option.Call if f=="c" else ql.Option.Put,k,forward,p,discount,0.0,v*math.sqrt(t),1e-12,200))/math.sqrt(t);ql_iv_over+=int(abs(qz-v)>1e-8);ql_resid=max(ql_resid,abs(price(f,s,k,t,r,qz,q)-p))
      if err>1e-8 and len(iv_fail_examples)<10:iv_fail_examples.append({"case":[f,s,k,t,r,q,v],"iv":float(z),"abs_error":err})
      vl=max(.02,.8*v);vh=min(1.2,1.2*v);bp=price(f,s,k,t,r,vl,q);ap=price(f,s,k,t,r,vh,q)
      if min(bp-lo,hi-bp)<=1e-8 or min(ap-lo,hi-ap)<=1e-8:boundary_unsupported+=1
      else:
-      il=iv(bp,s,k,t,r,q,f);ih=iv(ap,s,k,t,r,q,f);qlil=float(ql.blackFormulaImpliedStdDev(ql.Option.Call if f=="c" else ql.Option.Put,k,forward,bp,discount))/math.sqrt(t);qlia=float(ql.blackFormulaImpliedStdDev(ql.Option.Call if f=="c" else ql.Option.Put,k,forward,ap,discount))/math.sqrt(t)
+      il=iv(bp,s,k,t,r,q,f);ih=iv(ap,s,k,t,r,q,f);qlil=float(ql.blackFormulaImpliedStdDev(ql.Option.Call if f=="c" else ql.Option.Put,k,forward,bp,discount,0.0,vl*math.sqrt(t),1e-12,200))/math.sqrt(t);qlia=float(ql.blackFormulaImpliedStdDev(ql.Option.Call if f=="c" else ql.Option.Put,k,forward,ap,discount,0.0,vh*math.sqrt(t),1e-12,200))/math.sqrt(t)
       if il>ih+1e-10 or abs(il-vl)>1e-8 or abs(ih-vh)>1e-8 or qlil>qlia+1e-10 or abs(qlil-vl)>1e-8 or abs(qlia-vh)>1e-8:
        bands+=1
        if len(band_examples)<10:band_examples.append({"case":[f,s,k,t,r,q,v],"vollib":[float(il),float(ih)],"quantlib":[qlil,qlia],"expected":[vl,vh]})
