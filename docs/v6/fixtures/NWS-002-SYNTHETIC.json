@@ -1,0 +1,299 @@
+{
+  "schema_version": "1.0",
+  "source": "Synthetic, manually authored benchmark fixtures; no KAP/SEC/provider text.",
+  "labels": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "examples": [
+    {
+      "id": "en-positive-01",
+      "language": "en",
+      "text": "Net profit rose 28% year over year.",
+      "gold": "positive"
+    },
+    {
+      "id": "en-positive-02",
+      "language": "en",
+      "text": "Revenue increased and operating margins expanded.",
+      "gold": "positive"
+    },
+    {
+      "id": "en-positive-03",
+      "language": "en",
+      "text": "The company raised its full-year earnings guidance.",
+      "gold": "positive"
+    },
+    {
+      "id": "en-positive-04",
+      "language": "en",
+      "text": "The board approved a higher cash dividend.",
+      "gold": "positive"
+    },
+    {
+      "id": "en-positive-05",
+      "language": "en",
+      "text": "Operating cash flow improved while net debt declined.",
+      "gold": "positive"
+    },
+    {
+      "id": "en-positive-06",
+      "language": "en",
+      "text": "The company secured a new long-term export contract.",
+      "gold": "positive"
+    },
+    {
+      "id": "en-positive-07",
+      "language": "en",
+      "text": "Quarterly earnings exceeded analyst expectations.",
+      "gold": "positive"
+    },
+    {
+      "id": "en-positive-08",
+      "language": "en",
+      "text": "A court dismissed the material claim against the company.",
+      "gold": "positive"
+    },
+    {
+      "id": "en-negative-01",
+      "language": "en",
+      "text": "Net profit fell 28% year over year.",
+      "gold": "negative"
+    },
+    {
+      "id": "en-negative-02",
+      "language": "en",
+      "text": "Revenue declined and operating margins contracted.",
+      "gold": "negative"
+    },
+    {
+      "id": "en-negative-03",
+      "language": "en",
+      "text": "The company cut its full-year earnings guidance.",
+      "gold": "negative"
+    },
+    {
+      "id": "en-negative-04",
+      "language": "en",
+      "text": "The board cancelled the planned cash dividend.",
+      "gold": "negative"
+    },
+    {
+      "id": "en-negative-05",
+      "language": "en",
+      "text": "Operating cash flow weakened while net debt increased.",
+      "gold": "negative"
+    },
+    {
+      "id": "en-negative-06",
+      "language": "en",
+      "text": "The customer terminated the company's major export contract.",
+      "gold": "negative"
+    },
+    {
+      "id": "en-negative-07",
+      "language": "en",
+      "text": "Quarterly earnings missed analyst expectations.",
+      "gold": "negative"
+    },
+    {
+      "id": "en-negative-08",
+      "language": "en",
+      "text": "The regulator revoked the company's operating permit.",
+      "gold": "negative"
+    },
+    {
+      "id": "en-neutral-01",
+      "language": "en",
+      "text": "The annual general meeting is scheduled for 18 April.",
+      "gold": "neutral"
+    },
+    {
+      "id": "en-neutral-02",
+      "language": "en",
+      "text": "The board will review the proposal at its next meeting.",
+      "gold": "neutral"
+    },
+    {
+      "id": "en-neutral-03",
+      "language": "en",
+      "text": "The company published its quarterly financial statements.",
+      "gold": "neutral"
+    },
+    {
+      "id": "en-neutral-04",
+      "language": "en",
+      "text": "The company announced the date of its investor presentation.",
+      "gold": "neutral"
+    },
+    {
+      "id": "en-neutral-05",
+      "language": "en",
+      "text": "The board authorized a buyback; no shares have been repurchased.",
+      "gold": "neutral"
+    },
+    {
+      "id": "en-neutral-06",
+      "language": "en",
+      "text": "The company said negotiations remain ongoing.",
+      "gold": "neutral"
+    },
+    {
+      "id": "en-neutral-07",
+      "language": "en",
+      "text": "The filing reports the number of issued shares.",
+      "gold": "neutral"
+    },
+    {
+      "id": "en-neutral-08",
+      "language": "en",
+      "text": "The company appointed a new independent board member.",
+      "gold": "neutral"
+    },
+    {
+      "id": "tr-positive-01",
+      "language": "tr",
+      "text": "Net kâr önceki döneme göre arttı.",
+      "gold": "positive"
+    },
+    {
+      "id": "tr-positive-02",
+      "language": "tr",
+      "text": "Hasılat yükselirken faaliyet marjı genişledi.",
+      "gold": "positive"
+    },
+    {
+      "id": "tr-positive-03",
+      "language": "tr",
+      "text": "Şirket yıl sonu kâr beklentisini yukarı yönlü güncelledi.",
+      "gold": "positive"
+    },
+    {
+      "id": "tr-positive-04",
+      "language": "tr",
+      "text": "Yönetim kurulu daha yüksek nakit temettü dağıtımını onayladı.",
+      "gold": "positive"
+    },
+    {
+      "id": "tr-positive-05",
+      "language": "tr",
+      "text": "Faaliyet nakit akışı iyileşirken net borç azaldı.",
+      "gold": "positive"
+    },
+    {
+      "id": "tr-positive-06",
+      "language": "tr",
+      "text": "Şirket yeni ve uzun vadeli bir ihracat sözleşmesi kazandı.",
+      "gold": "positive"
+    },
+    {
+      "id": "tr-positive-07",
+      "language": "tr",
+      "text": "Çeyreklik kâr analist beklentilerini aştı.",
+      "gold": "positive"
+    },
+    {
+      "id": "tr-positive-08",
+      "language": "tr",
+      "text": "Mahkeme şirket aleyhindeki önemli davayı reddetti.",
+      "gold": "positive"
+    },
+    {
+      "id": "tr-negative-01",
+      "language": "tr",
+      "text": "Net kâr önceki döneme göre azaldı.",
+      "gold": "negative"
+    },
+    {
+      "id": "tr-negative-02",
+      "language": "tr",
+      "text": "Hasılat düşerken faaliyet marjı daraldı.",
+      "gold": "negative"
+    },
+    {
+      "id": "tr-negative-03",
+      "language": "tr",
+      "text": "Şirket yıl sonu kâr beklentisini aşağı yönlü güncelledi.",
+      "gold": "negative"
+    },
+    {
+      "id": "tr-negative-04",
+      "language": "tr",
+      "text": "Yönetim kurulu planlanan nakit temettü dağıtımını iptal etti.",
+      "gold": "negative"
+    },
+    {
+      "id": "tr-negative-05",
+      "language": "tr",
+      "text": "Faaliyet nakit akışı zayıflarken net borç arttı.",
+      "gold": "negative"
+    },
+    {
+      "id": "tr-negative-06",
+      "language": "tr",
+      "text": "Müşteri şirketin büyük ihracat sözleşmesini feshetti.",
+      "gold": "negative"
+    },
+    {
+      "id": "tr-negative-07",
+      "language": "tr",
+      "text": "Çeyreklik kâr analist beklentilerinin altında kaldı.",
+      "gold": "negative"
+    },
+    {
+      "id": "tr-negative-08",
+      "language": "tr",
+      "text": "Düzenleyici kurum şirketin faaliyet iznini iptal etti.",
+      "gold": "negative"
+    },
+    {
+      "id": "tr-neutral-01",
+      "language": "tr",
+      "text": "Genel kurul toplantı tarihi açıklandı.",
+      "gold": "neutral"
+    },
+    {
+      "id": "tr-neutral-02",
+      "language": "tr",
+      "text": "Yönetim kurulu teklifi bir sonraki toplantıda değerlendirecek.",
+      "gold": "neutral"
+    },
+    {
+      "id": "tr-neutral-03",
+      "language": "tr",
+      "text": "Şirket çeyreklik finansal tablolarını yayımladı.",
+      "gold": "neutral"
+    },
+    {
+      "id": "tr-neutral-04",
+      "language": "tr",
+      "text": "Şirket yatırımcı sunumunun tarihini açıkladı.",
+      "gold": "neutral"
+    },
+    {
+      "id": "tr-neutral-05",
+      "language": "tr",
+      "text": "Geri alım yetkisi verildi; henüz pay geri alımı yapılmadı.",
+      "gold": "neutral"
+    },
+    {
+      "id": "tr-neutral-06",
+      "language": "tr",
+      "text": "Şirket görüşmelerin devam ettiğini bildirdi.",
+      "gold": "neutral"
+    },
+    {
+      "id": "tr-neutral-07",
+      "language": "tr",
+      "text": "Bildirimde çıkarılmış pay sayısı yer aldı.",
+      "gold": "neutral"
+    },
+    {
+      "id": "tr-neutral-08",
+      "language": "tr",
+      "text": "Şirket yeni bir bağımsız yönetim kurulu üyesi atadı.",
+      "gold": "neutral"
+    }
+  ]
+}

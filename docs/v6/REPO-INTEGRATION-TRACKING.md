@@ -37,9 +37,9 @@ Canonical source: REPO_REGISTER.json. Each row inherits its existing evidence, p
 | V6-R29 | cvxpy | CANDIDATE | V6-RSK-004 | Mevcut kanıtı kullan; eksik benchmark ve karar kaydedilir |
 | V6-R30 | river | CANDIDATE | V6-LRN-005 | Mevcut kanıtı kullan; eksik benchmark ve karar kaydedilir |
 | V6-R31 | ruptures | CANDIDATE | V6-LRN-004 | Mevcut kanıtı kullan; eksik benchmark ve karar kaydedilir; FAC: BENCHMARK_REQUIRED at V6-LRN-004 |
-| V6-R32 | finBERT | CANDIDATE | V6-NWS-002 | Mevcut kanıtı kullan; eksik benchmark ve karar kaydedilir |
-| V6-R33 | transformers | CANDIDATE | V6-NWS-002 | Mevcut kanıtı kullan; eksik benchmark ve karar kaydedilir |
-| V6-R34 | vaderSentiment | CANDIDATE | V6-NWS-002 | Mevcut kanıtı kullan; eksik benchmark ve karar kaydedilir |
+| V6-R32 | finBERT | CANDIDATE | V6-NWS-002 | BENCHMARKED — English synthetic n=24: macro-F1 0.9582; weights CC BY-NC-SA 4.0; English research candidate only, no integration. See NWS-002 report. |
+| V6-R33 | transformers | CANDIDATE | V6-NWS-002 | Benchmark harness only at 4.57.3; security/transitive and Windows runtime review incomplete; no integration or dependency change. |
+| V6-R34 | vaderSentiment | CANDIDATE | V6-NWS-002 | REJECT as primary finance sentiment model; retain English benchmark baseline only (macro-F1 0.6274 English / 0.1333 Turkish); MIT, 3.3.2. |
 | V6-R35 | feedparser | CANDIDATE | V6-NWS-001 | Mevcut kanıtı kullan; eksik benchmark ve karar kaydedilir |
 | V6-R36 | RD-Agent | CANDIDATE | V6-LRN-003 | Mevcut kanıtı kullan; eksik benchmark ve karar kaydedilir |
 | V6-R37 | deap | CANDIDATE | V6-LRN-003 | Mevcut kanıtı kullan; eksik benchmark ve karar kaydedilir |
@@ -435,3 +435,8 @@ No candidate status is changed by this OPR closure. OPR-001/002/003 package resu
 - **V6-R10 LEAN — no OQT-006 integration.** Existing candidate and prior isolated comparator evidence remain unchanged. The current V6 dataset register is empty and no authorized historical option-chain coverage is evidenced; a broader replay engine would not supply that missing history or entitlement. Retain the native TypeScript replay/coverage boundary and the existing observed-admission trace replay for previously admitted virtual positions. Reopen only after a named, rights-cleared, point-in-time option-chain dataset exists and exact native-vs-LEAN contract/event/cost/session parity plus incremental coverage or maintainability benefit can be measured. No package, benchmark, data pull, security scan or runtime addition in OQT-006.
 - **Existing replay alternatives:** stock-bar replay is not an option-chain replay. ODA-005 is synthetic fixture-only and remains separately labelled MODEL_TEST_ONLY. V6-R02/R04 calendar candidates do not provide complete option-product history; no new calendar or provider was warranted. Polars, DuckDB and Pandera dispositions and candidate-wide states remain unchanged.
 - No global repo status, pin, license or approval changed. Paper Only; 0 TL; CPU metadata gate, GPU NO; target-PC resources UNKNOWN. XPH-0010 remains open/nonblocking; no historical-chain, performance, PAPER or order claim.
+
+
+## NWS-002 benchmark — 2026-12-22
+
+`docs/v6/NWS-002-SENTIMENT-BENCHMARK.md`: 48 manually authored synthetic sentence cases (24 TR / 24 EN), no KAP/SEC provider text. FinTurkBERT is the Turkish benchmark candidate (macro-F1 0.8737); FinBERT the English candidate (macro-F1 0.9582, restricted weight license); VADER is a baseline only (English 0.6274, Turkish 0.1333). Existing fact rules have 12.5% TR coverage and 0% EN coverage. No new repo/model integration, package.json dependency, production data, GPU use or model activation. All model/prediction results are synthetic-set smoke metrics, not OOS or market-effect evidence. FinTurkBERT and other Turkish alternative review details are in the task report; no new permanent repo ID is added.

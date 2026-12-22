@@ -2073,10 +2073,18 @@
       "id": "V6-NWS-002",
       "phase_id": "V6-NWS",
       "title": "Sentiment benchmark",
-      "status": "PLANNED",
+      "status": "IMPLEMENTED",
       "plan_page": 33,
-      "evidence": [],
-      "acceptance": null,
+      "evidence": [
+        "docs/v6/NWS-002-SENTIMENT-BENCHMARK.md",
+        "docs/v6/fixtures/NWS-002-SYNTHETIC.json",
+        "scripts/nws002-benchmark.py",
+        "scripts/nws002-rules.mjs",
+        "docs/v6/REPO-INTEGRATION-TRACKING.md",
+        "docs/v6/REPO_REGISTER.json",
+        "Synthetic CPU-only inference: FinTurkBERT Turkish n=24 accuracy 0.8750/macro-F1 0.8737; FinBERT English n=24 accuracy 0.9583/macro-F1 0.9582; VADER 0.6250/.6274 EN and .2500/.1333 TR. Current fact rules coverage TR 3/24 and EN 0/24. Fixture SHA-256 f4837e5c47006d76179a9478a22d3ebc9f821ca593bc254242b21fa0acd01172. No live provider text, runtime/model integration, or OOS claim."
+      ],
+      "acceptance": "Version-pinned FinTurkBERT, FinBERT and VADER benchmarked against a balanced synthetic TR/EN set and existing fact-rule baseline; macro-F1, coverage, license, weight size, CPU latency and source limitations recorded. Candidate recommendation made with no app integration. Required CI validates registers, npm test and build. Actual target PC/CUDA/Windows performance remains UNKNOWN.",
       "commit_sha": null,
       "ci_run_id": null,
       "resource_status": "UNKNOWN"

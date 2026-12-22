@@ -442,7 +442,9 @@
       "status": "CANDIDATE",
       "pin": null,
       "license": null,
-      "evidence": []
+      "evidence": [
+        "2026-12-22 NWS-002: ProsusAI/FinBERT weights tested at Hugging Face revision 0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031, weight SHA-256 e5897858ff819aad7629b96ce521ae5477952d03634ef5dd30ed2d76357a9f00. Synthetic English n=24: accuracy 0.9583, macro-F1 0.9582. Weight license CC BY-NC-SA 4.0; English-only; benchmark candidate only, no integration. Full report docs/v6/NWS-002-SENTIMENT-BENCHMARK.md."
+      ]
     },
     {
       "id": "V6-R33",
@@ -451,7 +453,9 @@
       "status": "CANDIDATE",
       "pin": null,
       "license": null,
-      "evidence": []
+      "evidence": [
+        "2026-12-22 NWS-002: Transformers 4.57.3 used only in isolated temporary benchmark harness with trust_remote_code disabled. No app dependency/integration. Transitive/security review and Windows target validation remain UNKNOWN; see docs/v6/NWS-002-SENTIMENT-BENCHMARK.md."
+      ]
     },
     {
       "id": "V6-R34",
@@ -460,7 +464,9 @@
       "status": "CANDIDATE",
       "pin": null,
       "license": null,
-      "evidence": []
+      "evidence": [
+        "2026-12-22 NWS-002: vaderSentiment 3.3.2 (MIT), isolated benchmark only. Macro-F1 0.6274 English and 0.1333 Turkish on synthetic n=24 per language. Retain as baseline only; reject as primary Turkish/financial classifier; no app integration. See docs/v6/NWS-002-SENTIMENT-BENCHMARK.md."
+      ]
     },
     {
       "id": "V6-R35",

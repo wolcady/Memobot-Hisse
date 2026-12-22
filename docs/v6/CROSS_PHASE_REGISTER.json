@@ -1575,8 +1575,8 @@
             "server/news/news.test.ts",
             "2026-12-22 user approval in NWS-001 record"
           ],
-          "commit_sha": "37087e12362951bc99a3bb189911dbd1508fc423",
-          "ci_run_id": 51148533118,
+          "commit_sha": "33fa3e2ec5245a9e189f3b1388da245779c50af4",
+          "ci_run_id": 51149413227,
           "acceptance_evidence": [
             "User approval for personal/local KAP use without redistribution; SEC EDGAR fair-access use",
             "NWS-001 source/provenance and raw-body non-retention regression"
