@@ -11,7 +11,7 @@
   "status": "DONE",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "Last accepted checkpoint: V6-OPR-004 at e871daad2ede6822a0fadf05a869367c040b62af / CI 51038134110 SUCCESS. V6-OPR-005 is active at v6-foundation; preregistration is in docs/v6/OPR-005-START.md. First CI 51042142678 failed before experiment execution: checkpoint self-test requires last accepted task evidence; do not advance until corrected CI succeeds. Target-PC resources UNKNOWN.",
+  "note": "Last accepted checkpoint: V6-OPR-004 at e871daad2ede6822a0fadf05a869367c040b62af / CI 51038134110 SUCCESS. V6-OPR-005 is active at v6-foundation; preregistration is in docs/v6/OPR-005-START.md. CI 51042142678 failed due unsupported measurement enum; CI 51042473170 failed because failed run was incorrectly included in CI_EVIDENCE, whose verifier requires success. Both failed before OPR-005 measurement. Failures are retained in TASK_REGISTER; CI_EVIDENCE contains only successful proofs. Corrected and rerun pending.",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",

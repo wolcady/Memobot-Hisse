@@ -1162,22 +1162,6 @@
         "Run npm run build": "success"
       },
       "url": "https://github.com/wolcady/Memobot-Hisse/actions/runs/51038134110"
-    },
-    {
-      "task_id": "V6-OPR-005",
-      "head_sha": "cbcc2b7935e9f63af44ac4b6f113c4fa2ab70045",
-      "branch": "v6-foundation",
-      "run_id": 51042142678,
-      "job_id": 157592709796,
-      "status": "completed",
-      "conclusion": "failure",
-      "required_steps": {
-        "Validate V6 governance registers": "failure",
-        "OPR-005 synthetic Monte Carlo, bootstrap, and Heston challenger": "skipped",
-        "Run npm test": "skipped",
-        "Run npm run build": "skipped"
-      },
-      "url": "https://github.com/wolcady/Memobot-Hisse/actions/runs/51042142678"
     }
   ]
 }
