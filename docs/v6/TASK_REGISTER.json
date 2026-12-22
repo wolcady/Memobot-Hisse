@@ -1910,10 +1910,13 @@
       "id": "V6-OPR-006",
       "phase_id": "V6-OPR",
       "title": "Model değer ve maliyet",
-      "status": "PLANNED",
+      "status": "IN_PROGRESS",
       "plan_page": 31,
-      "evidence": [],
-      "acceptance": null,
+      "evidence": [
+        "docs/v6/OPR-006-START.md",
+        "Entry HEAD 56bb5203afd796a5706e3f42dfcdc9d1ae335eb2; latest CI 51044408500 SUCCESS; OPR-005 accepted. OPR-006 measurement pending."
+      ],
+      "acceptance": "Preregistered synthetic BSM fair value vs synthetic market premium gaps, model-uncertainty envelope, bid/ask spread, fees, and round-trip exit costs. Require deterministic exact repeat, finite nonnegative prices, quote bounds, parity, gap identity, symmetric spread costs, fee/spread monotonicity, fail-closed inputs and bounded CPU completion. No fill/trading or production claim.",
       "commit_sha": null,
       "ci_run_id": null,
       "resource_status": "UNKNOWN"

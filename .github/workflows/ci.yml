@@ -143,6 +143,13 @@ jobs:
         run: |
           python scripts/v6-opr005-isolated.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: OPR-006 synthetic model value, premium gap, spread, and exit cost
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/v6-foundation' && contains(github.event.head_commit.message, '[opr006-isolated]') }}
+        shell: pwsh
+        timeout-minutes: 3
+        run: |
+          python scripts/v6-opr006-isolated.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - run: npm ci
       - name: SEC-003 native npm SBOM identity coverage
         if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/v6-foundation' && contains(github.event.head_commit.message, '[sec003-sbom]') }}
