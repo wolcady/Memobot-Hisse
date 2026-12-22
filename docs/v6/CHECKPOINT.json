@@ -2,16 +2,16 @@
   "schema_version": "1.1.0",
   "plan_version": "1.1",
   "phase_id": "V6-NWS",
-  "task_id": "V6-NWS-001",
+  "task_id": "V6-NWS-002",
   "branch": "v6-foundation",
-  "base_sha": "5102352f3e9600f10e85edea1a274db9d88d0f62",
+  "base_sha": "33fa3e2ec5245a9e189f3b1388da245779c50af4",
   "main_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
-  "head_sha": "a0ce8a63eaaaf9f7c7ff1ae30017ebe6930c2f01",
-  "ci_run_id": 51146857337,
+  "head_sha": "15b7f81abecc16c78ba1acad5c8b7ad8d8b118f4",
+  "ci_run_id": 51155744787,
   "status": "DONE",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "NWS-001 accepted at a0ce8a63eaaaf9f7c7ff1ae30017ebe6930c2f01 / CI 51146857337 job 157956726959 SUCCESS. Required governance validation, npm test and build passed on Windows CI. Source reliability/provenance contracts and raw-body non-retention regression documented. User approved KAP disclosures for personal local MemoBot use without redistribution; SEC EDGAR public API fair-access handling documented. No live provider call or complete historical coverage/OOS effect claim. NWS phase remains IN_PROGRESS; hardware baseline unchanged; resource status UNKNOWN.",
+  "note": "NWS-002 accepted at 15b7f81abecc16c78ba1acad5c8b7ad8d8b118f4 / CI 51155744787 job 157987740850 SUCCESS. Balanced synthetic benchmark: FinTurkBERT TR 24 examples accuracy 0.8750/macro-F1 0.8737; FinBERT EN 24 accuracy 0.9583/macro-F1 0.9582; VADER EN 0.6250/0.6274, TR 0.2500/0.1333. Existing fact rules coverage TR 3/24 and EN 0/24. No live provider text, OOS or market-impact claim; no model/runtime dependency integration. CPU-only research runner, target Windows PC/GPU performance UNKNOWN. NWS phase remains IN_PROGRESS, 2/6 tasks done; hardware baseline unchanged.",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",
@@ -27,10 +27,10 @@
     "activation_allowed": false
   },
   "resource_effect": {
-    "execution": "CI_ONLY",
+    "execution": "LOCAL",
     "runtime_change": false,
     "measurement": "UNKNOWN",
-    "reason": "Documentation and synthetic regression coverage only; no live provider acquisition, runtime activation or resource measurement.",
+    "reason": "Optional local CPU model inference and synthetic fixture only; target PC/CUDA unavailable, no runtime or provider activation.",
     "shared_schedule": "NO_RUNTIME_CHANGE"
   }
 }
