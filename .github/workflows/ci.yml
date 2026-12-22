@@ -108,6 +108,13 @@ jobs:
         run: |
           python scripts/v6-val001-lean-run.py --run
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: OPR-001 isolated synthetic pricing benchmark
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/v6-foundation' && contains(github.event.head_commit.message, '[opr001-isolated]') }}
+        shell: pwsh
+        timeout-minutes: 15
+        run: |
+          python scripts/v6-opr001-isolated.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - run: npm ci
       - name: SEC-003 native npm SBOM identity coverage
         if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/v6-foundation' && contains(github.event.head_commit.message, '[sec003-sbom]') }}
