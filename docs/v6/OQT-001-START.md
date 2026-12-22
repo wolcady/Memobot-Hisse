@@ -18,7 +18,7 @@ No raw event body is accepted. Event references require their own source and PIT
 
 - Deterministic synthetic valid candidate remains evaluation-only.
 - Positive UQT direction plus wide option spread must yield independent veto.
-- Invalid policy, stale/future timestamps, untimestamped event, unknown feed, crossed quote, expiry/strike/IV/Greek and provenance failures veto with stable codes.
+- Invalid policy, stale/future timestamps under separate equity and option age limits, unsupported feed, untimestamped event, unknown feed, crossed quote, expiry/strike/IV/Greek and provenance failures veto with stable codes.
 - No OQT-002 strategy selection and no OPR pricing grid rerun.
 
 ## Candidate decisions scoped to OQT-001
