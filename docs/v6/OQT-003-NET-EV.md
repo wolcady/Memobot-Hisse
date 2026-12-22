@@ -1,0 +1,26 @@
+# V6-OQT-003 — Contract-level net scenario economics
+
+Status: implementation awaiting CI acceptance. Paper Only, 0 TL, Main/V5 unchanged.
+
+## Exact scope
+Master Plan V1.1 / PLAN_SCOPE.json p.32: “Sözleşme bazlı net EV: PnL dağılımı, spread, fee, slippage, theta, IV crush, exercise/expiry; senaryo tabanlı beklenen getiri.”
+
+## Implementation boundary
+The isolated TypeScript evaluator re-applies OQT-001 to a single supplied contract and only evaluates synthetic equity/option cohorts. It does not select contracts, fetch chains, write databases, or connect to an order route. It emits per-scenario gross and net USD PnL, costs, return on paid premium, deterministic theta-only and IV-shock sensitivities, and a caller-weighted scenario mean. Weights are explicit scenario assumptions, not fitted or calibrated probabilities; the output is not a market-calibrated expected value. Status remains SCENARIO_ONLY with NO_ORDER and paperAllowed=false.
+
+European BSM repricing uses a bounded standard-library TypeScript implementation with a documented normal-CDF approximation. Expiry uses exact long CALL/PUT intrinsic. Exit mark is synthetic theoretical value reduced by explicit exit spread and slippage assumptions; neither is a guaranteed/executable fill. Entry assumes a synthetic ask and explicit adverse entry slippage. Per-side fees and an in-the-money expiry exercise fee are charged with a standard 100-share deliverable. Nonstandard deliverables are vetoed.
+
+## Frozen assumptions and calculations
+- Synthetic option: spot 100, strike 100, IV 25%, 30 calendar DTE, bid 2.80, ask 3.20; annual risk-free 2%, dividend yield 0%.
+- Scenario exits specify terminal/current underlying, IV, remaining years, expiry flag, exit spread/slippage, and explicit nonnegative weights summing to one. Maximum 256 scenarios.
+- Long-only premium PnL: (synthetic exit price after spread and slippage − ask after entry slippage) × multiplier × quantity − fees − applicable exercise fee. Weighted mean is the sum of scenario weights × scenario net PnL.
+- A decomposition field reports time passage at unchanged spot/entry IV and IV shock at the scenario spot/time. These are arithmetic sensitivities, not estimated causal contributions or forecast probabilities.
+
+## Tests
+Focused synthetic test file covers independent positive-signal option veto, deterministic scenario distribution, expiry CALL/PUT intrinsic, exercise fee handling, theta and IV-crush direction, spread/slippage/fee monotonicity, cohort isolation, weight/duplicate/invalid-input/time boundaries, and a BSM regression anchor. No OPR full-grid rerun.
+
+## Reused mathematics and repo decisions
+OPR-001/002/006 synthetic reference evidence is reused for European BSM and cost arithmetic; no QuantLib/Vollib runtime dependency is needed. LEAN V6-R10 remains an OQT-006 replay candidate. No dependency, provider, service, model or production integration is added. The module does not assert American early-exercise value; unsupported contract/deliverable semantics fail closed.
+
+## Evidence limits
+All fixtures are synthetic. No OPRA or indicative entitlement, actual option market price, fill, calibrated probability, historical chain coverage, profitable strategy, real-world expected return, locked OOS, target-PC resource measurement, or scientific acceptance is claimed. XPH-0008, XPH-0010, XPH-0028, XPH-0036 and RISK-0001/0002 remain unchanged. GPU: NO; CPU-only bounded arithmetic; target resource measurement UNKNOWN.
