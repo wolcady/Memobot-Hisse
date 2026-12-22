@@ -103,5 +103,5 @@ def main():
   lock=d/"resolved.lock";lock.write_text("".join(f'{x["name"]}=={x["version"]} --hash=sha256:{x["sha256"]}\n' for x in rows.values()),encoding="ascii")
   wheels=d/"wheels";wheels.mkdir();run([sys.executable,"-m","pip","--isolated","download","--index-url","https://pypi.org/simple","--no-cache-dir","--only-binary=:all:","--no-deps","--require-hashes","--dest",str(wheels),"-r",str(lock)],300)
   run([py,"-m","pip","--isolated","install","--no-index","--find-links",str(wheels),"--no-cache-dir","--only-binary=:all:","--no-deps","--require-hashes","-r",str(lock)],300);run([py,"-m","pip","check"],60)
-  print(json.dumps({"stage":"INSTALL","count":len(rows),"pip_check":"PASS","resolved":rows},sort_keys=True));run([py,str(pathlib.Path(__file__).resolve()),"--measure"],600)
+  print(json.dumps({"stage":"INSTALL","count":len(rows),"pip_check":"PASS","resolved":rows},sort_keys=True));print(run([py,str(pathlib.Path(__file__).resolve()),"--measure"],600))
 if __name__=="__main__":measure() if "--measure" in sys.argv else main()
