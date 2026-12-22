@@ -40,6 +40,10 @@ Master Plan V1.1 / PLAN_SCOPE.json (p.32):
 - Negative tests for stale/future/missing clocks, invalid quotes, fee/slippage, weights, unsupported deliverable/exercise style, and mixed or non-synthetic feed.
 - Reuse existing OPR regression evidence; do not rerun previous OPR grids or add probabilities, targets/stops, strategy comparisons or historical replay.
 
+## START CI correction
+
+Initial START CI [51082217390](https://github.com/wolcady/Memobot-Hisse/actions/runs/51082217390) failed in governance handoff self-test: CHECKPOINT must continue to match the prior accepted task evidence until OQT-003 is accepted. The failed check exposed an incorrect task-transition assumption, not an implementation/test failure. Preserve the OQT-002 accepted checkpoint during OQT-003 work; update it only with the final accepted OQT-003 evidence.
+
 ## Repo and resources
 
 - OQT-specific repo review: V6-R10 LEAN remains CANDIDATE for OQT-006 replay; no need in this bounded TypeScript scenario arithmetic. QuantLib/Vollib OPR mathematical reference acceptance remains; neither becomes an OQT runtime dependency.
