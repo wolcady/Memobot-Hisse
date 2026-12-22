@@ -278,7 +278,7 @@
       "id": "V6-NWS",
       "number": 14,
       "title": "Haber, KAP, SEC ve olay etkisi",
-      "status": "PLANNED",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "V6-BDA",
         "V6-UDA",

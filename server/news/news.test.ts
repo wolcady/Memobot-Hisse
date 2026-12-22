@@ -42,6 +42,16 @@ test('classifies explicit source facts, preserves official category and stays un
   assert.equal(assessNews('Genel kurul toplantı tarihi açıklandı.', 'governance').direction, 'nötr')
 })
 
+test('derives bounded news features without retaining the raw disclosure body', () => {
+  const item = normalizeEvent({ ...raw, content: 'Net kâr arttı.' }, source, directory, time)
+  assert.equal(Object.hasOwn(item, 'content'), false)
+  assert.equal(item.publishedAt, publishedAt)
+  assert.equal(item.availableAt, '2026-11-25T23:00:00.000Z')
+  assert.equal(item.receivedAt, time)
+  assert.equal(item.firstSeenAt, time)
+  assert.equal(item.direction, 'olumlu')
+})
+
 test('keeps ambiguous issuers unassigned and rejects links outside the source allowlist', () => {
   const conflict = normalizeEvent({ ...raw, issuers: [{ symbol: 'ORNEK', kapIssuerId: 'test-b' }],
     publishedAt: '2026-11-27T01:00:00Z', revision: 'correction', relatedIds: ['99', '99', '101'] }, source, directory, time)

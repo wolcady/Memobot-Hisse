@@ -2045,7 +2045,7 @@
       "id": "V6-NWS-001",
       "phase_id": "V6-NWS",
       "title": "İzinli olay kaynakları",
-      "status": "PLANNED",
+      "status": "IMPLEMENTED",
       "plan_page": 33,
       "evidence": [
         "docs/v6/NWS-MAIL-SOURCE-ADDENDUM.md",
@@ -2055,9 +2055,12 @@
         "https://github.com/saidsurucu/borsapy/blob/v0.11.0/borsapy/ticker.py",
         "2026-12-10 user pointed out borsapy KAP functionality. Exact pinned v0.11.0 source inspected read-only: Ticker.news calls KAPProvider.get_disclosures(symbol, default limit 20); returns Date, Title, URL parsed from KAP public website embedded Next.js data, not MKK sandbox REST. Ticker.get_news_content obtains raw disclosure HTML; calendar and earnings_dates available. Candidate for NWS-001; upstream permission, actual availability/freshness, history coverage, rate limits and retention/training rights unknown; no live query or integration, no rights waiver. Expired BorsaDirekt and paid production/sandbox exclusions unchanged.",
         "docs/v6/NWS-MAIL-SOURCE-ADDENDUM.md",
-        "2026-12-10: user approved proceeding from source discovery to validation, not live acquisition or blanket rights. Burgan and FED subscriptions user-reported, SEC agency email submission user-confirmed; additional agency selections reported, individual delivery unverified. Gedik old email signup failed; daily and recommendation archives candidates, new signup not verified. Alnus removed. TUİK email not confirmed, official data portal and official X candidate only; no unauthorized social scraping. Info research, Fintables news/circuit-breaker and Gedik daily recommendations candidates for NWS/BDA risk/event review. SEC EDGAR public data APIs separate from SEC agency email and GovInfo RSS. No new provider integration, mailbox reads, subscriptions or real data benchmark; BDA-001 BLOCKED_LICENSE."
+        "2026-12-10: user approved proceeding from source discovery to validation, not live acquisition or blanket rights. Burgan and FED subscriptions user-reported, SEC agency email submission user-confirmed; additional agency selections reported, individual delivery unverified. Gedik old email signup failed; daily and recommendation archives candidates, new signup not verified. Alnus removed. TUİK email not confirmed, official data portal and official X candidate only; no unauthorized social scraping. Info research, Fintables news/circuit-breaker and Gedik daily recommendations candidates for NWS/BDA risk/event review. SEC EDGAR public data APIs separate from SEC agency email and GovInfo RSS. No new provider integration, mailbox reads, subscriptions or real data benchmark; BDA-001 BLOCKED_LICENSE.",
+        "docs/v6/NWS-001-SOURCE-RELIABILITY.md",
+        "server/news/news.test.ts — regression test confirms raw disclosure body is not retained; publication/availability/receipt/first-seen times remain separate; existing issuer collision, canonical identity, duplicate revision and link allowlist tests pass.",
+        "2026-12-22 owner decision: KAP disclosures are approved for personal local MemoBot use, no redistribution; this supersedes the prior 2026-12-10 personal-use exclusion. No paid MKK production API or model-training approval is asserted."
       ],
-      "acceptance": null,
+      "acceptance": "Source classes and provenance/timestamp/entity/dedup/failure contracts documented; normalized events retain derived features only; NWS-001 regression test passed. No live provider call, complete historical coverage or OOS effect claim.",
       "commit_sha": null,
       "ci_run_id": null,
       "resource_status": "UNKNOWN"
