@@ -32,3 +32,8 @@ The protocol must use already reviewed, pinned candidates and dependencies only 
 ## Acceptance evidence still required
 
 Deterministic measurements for each defined metric, SVI/SABR valid/invalid synthetic controls, arbitrage negative controls, environment and package/dependency/advisory evidence, unsupported/error domains, resource limits/UNKNOWN values, required CI job and steps, and explicit scoped technical disposition. CI success alone is not technical acceptance.
+
+
+## Preregistered amendment before corrected measurement — 22.12.2026
+
+Measurement CI 51029621851 failed closed when a deep in-the-money synthetic price rounded to its intrinsic boundary and Vollib raised `BelowIntrinsicException`. No measurements were accepted. Before any retry, apply the already accepted OPR-002 IV applicability gate to each call/put solver case: invert only when the price is more than 1e-8 USD/share inside both no-arbitrage bounds and analytic Vega is at least 1e-4 USD/share per unit volatility. All other boundary/low-Vega solver inputs are explicitly counted as unsupported; they are never clipped or extrapolated. Any solver exception remaining inside this eligible domain is a technical failure. The full 45-cell synthetic surface remains eligible for skew, term structure, calibration diagnostics and arbitrage checks. The validity controls must execute and classify a missing cell, duplicate cell, nonfinite IV and flat-history rank. This amendment is fixed before the corrected rerun.
