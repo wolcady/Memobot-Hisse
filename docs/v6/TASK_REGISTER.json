@@ -2000,15 +2000,20 @@
       "id": "V6-OQT-005",
       "phase_id": "V6-OQT",
       "title": "İleri araştırma",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "plan_page": 32,
       "evidence": [
         "docs/v6/OQT-005-START.md",
-        "Entry preflight 2026-12-22: branch v6-foundation HEAD ced39ef72c7aa69ace370898da78a9eae59fac43; latest CI 51108657896 SUCCESS; no active/queued branch CI; protected Main d787b3c9808a5fc55255213a3ca35bc1cecc2cf7. OQT-001–004 DONE with accepted synthetic technical evidence; OQT-004 implementation CI 51106889765 and record validation CI 51108657896. Master Plan p.32 OQT-005 only. QuantLib/Vollib OPR-reference acceptance and OQT runtime-scope decisions reused unchanged; no new dependency/runtime/data source."
+        "Entry preflight 2026-12-22: branch v6-foundation HEAD ced39ef72c7aa69ace370898da78a9eae59fac43; latest CI 51108657896 SUCCESS; no active/queued branch CI; protected Main d787b3c9808a5fc55255213a3ca35bc1cecc2cf7. OQT-001–004 DONE with accepted synthetic technical evidence; OQT-004 implementation CI 51106889765 and record validation CI 51108657896. Master Plan p.32 OQT-005 only. QuantLib/Vollib OPR-reference acceptance and OQT runtime-scope decisions reused unchanged; no new dependency/runtime/data source.",
+        "server/backtest/v6-oqt005-strategy-research.ts",
+        "server/backtest/v6-oqt005-strategy-research.test.ts",
+        "docs/v6/OQT-005-STRATEGY-RESEARCH.md",
+        "OQT-005 focused synthetic tests: 7 PASS; full npm test and build passed in the successful CI attempt.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51114736827"
       ],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "acceptance": "Native deterministic TypeScript strategy-family research gate for volatility arbitrage, gamma scalping, dispersion, skew, term structure and multi-leg candidates. Seven focused synthetic tests PASS on CI 51114736827 attempt 2/job 157845731124; required governance, npm test and build PASS. All results NO_ORDER, paperAllowed=false and longOnlyExecutionEligible=false; short legs explicitly flagged. No profitability, market/OOS/calibration, runtime, host-resource or entitlement claim. No dependency or data-source addition.",
+      "commit_sha": "aaf76f1ac17cd3a4391951bc3343f8dd520022f6",
+      "ci_run_id": 51114736827,
       "resource_status": "UNKNOWN"
     },
     {

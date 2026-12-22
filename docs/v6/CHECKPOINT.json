@@ -2,16 +2,16 @@
   "schema_version": "1.1.0",
   "plan_version": "1.1",
   "phase_id": "V6-OQT",
-  "task_id": "V6-OQT-004",
+  "task_id": "V6-OQT-005",
   "branch": "v6-foundation",
   "base_sha": "02e0880d8f71083cf26f4eaed44aaba935d26e57",
   "main_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
-  "head_sha": "90cb16e01daab6ca759d7450c97b18bd7487a00f",
-  "ci_run_id": 51106889765,
+  "head_sha": "aaf76f1ac17cd3a4391951bc3343f8dd520022f6",
+  "ci_run_id": 51114736827,
   "status": "DONE",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "OQT-004 accepted as bounded synthetic technical contract at 90cb16e01daab6ca759d7450c97b18bd7487a00f / CI 51106889765/job 157816559080 SUCCESS. Seven focused tests PASS; full npm suite 728 pass, 6 skipped, 0 fail; governance and build PASS. Separate profit-target/stop/pre-expiry forecast fields, explicit net-outcome break-even threshold and deterministic first-trigger exits are validated. Caller calibration metadata remains UNVERIFIED; no calibrated-probability, market/OOS/fill/entitlement/host claim. NO_ORDER, paperAllowed=false. Main remains d787b3c9808a5fc55255213a3ca35bc1cecc2cf7; resource UNKNOWN.",
+  "note": "OQT-005 accepted as bounded synthetic TypeScript research-family eligibility contract at aaf76f1ac17cd3a4391951bc3343f8dd520022f6 / CI 51114736827 attempt 2, job 157845731124 SUCCESS. Seven focused tests PASS; governance, full npm test and build PASS. Six strategy families classified only as research candidates; short legs explicitly flagged. Every output NO_ORDER, paperAllowed=false and longOnlyExecutionEligible=false. No pricing, profitability, calibration, market/OOS, data entitlement or runtime claim. No new dependency; QuantLib/Vollib OPR reference and OQT-scoped rejection decisions unchanged. Main stays d787b3c9808a5fc55255213a3ca35bc1cecc2cf7; resources UNKNOWN.",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",
@@ -30,7 +30,7 @@
     "execution": "CI_ONLY",
     "runtime_change": false,
     "measurement": "UNKNOWN",
-    "reason": "Bounded deterministic synthetic TypeScript probability/exit contract and first-trigger logic; target-PC process-tree resources and latency remain UNKNOWN. CPU sufficient; GPU NO; no local activation.",
+    "reason": "Deterministic metadata eligibility gate and synthetic tests only; no runtime integration or target-host measurement. CPU sufficient; GPU NO; no local activation.",
     "shared_schedule": "NO_RUNTIME_CHANGE"
   }
 }
