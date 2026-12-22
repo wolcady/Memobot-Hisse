@@ -1888,10 +1888,13 @@
       "id": "V6-OPR-005",
       "phase_id": "V6-OPR",
       "title": "Monte Carlo",
-      "status": "PLANNED",
+      "status": "IN_PROGRESS",
       "plan_page": 31,
-      "evidence": [],
-      "acceptance": null,
+      "evidence": [
+        "docs/v6/OPR-005-START.md",
+        "Entry HEAD f8bfd79c0218490ed22df20e99463ae176db6c90; preceding CI 51039776761 SUCCESS; measurement not yet run."
+      ],
+      "acceptance": "Preregistration frozen in docs/v6/OPR-005-START.md: synthetic Q GBM Monte Carlo and standardized residual bootstrap vs independent BSM, spot/IV/expiry stresses, isolated fixed-spot time decay, Heston full-truncation forward experiment, reproducibility, fail-closed boundaries and bounded CPU CI. No production adoption or activation.",
       "commit_sha": null,
       "ci_run_id": null,
       "resource_status": "UNKNOWN"

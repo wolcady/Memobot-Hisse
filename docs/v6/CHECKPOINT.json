@@ -2,16 +2,16 @@
   "schema_version": "1.1.0",
   "plan_version": "1.1",
   "phase_id": "V6-OPR",
-  "task_id": "V6-OPR-004",
+  "task_id": "V6-OPR-005",
   "branch": "v6-foundation",
-  "base_sha": "908f64242c8367fe1482b1c0d3f3243bb367a7f5",
+  "base_sha": "f8bfd79c0218490ed22df20e99463ae176db6c90",
   "main_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
-  "head_sha": "e871daad2ede6822a0fadf05a869367c040b62af",
-  "ci_run_id": 51038134110,
-  "status": "DONE",
+  "head_sha": "f8bfd79c0218490ed22df20e99463ae176db6c90",
+  "ci_run_id": null,
+  "status": "IN_PROGRESS",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "V6-OPR-004 accepted for synthetic mathematical research reference only at e871daad2ede6822a0fadf05a869367c040b62af / CI 51038134110 SUCCESS, job 157579106490. Four forecast methods, 600 sequential OOS cases each; QLIKE/MSE reported; exact repeat PASS; arch one-step recursion parity 4.44e-16. P-measure only, no Q input or expected-return forecast. OPR phase 4/6 accepted; next V6-OPR-005. No app dependency/runtime/model/order activation. Target-PC resources UNKNOWN.",
+  "note": "V6-OPR-005 preregistered at entry HEAD f8bfd79c0218490ed22df20e99463ae176db6c90. Master Plan V1.1 synthetic Q Monte Carlo/bootstrap/IV/time decay scenarios and Heston exploratory challenger. Measurement pending. CPU-only bounded CI; target PC resources UNKNOWN; no new dependencies or activation.",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",
@@ -29,8 +29,8 @@
   "resource_effect": {
     "execution": "CI_ONLY",
     "runtime_change": false,
-    "measurement": "UNKNOWN",
-    "reason": "Hosted Windows CI only; peak working set unavailable, target PC UNKNOWN; GPU NO",
+    "measurement": "PENDING",
+    "reason": "Bounded CPU-only synthetic CI measurement; CUDA not benchmarked, target-PC resources UNKNOWN.",
     "shared_schedule": "NO_RUNTIME_CHANGE"
   }
 }
