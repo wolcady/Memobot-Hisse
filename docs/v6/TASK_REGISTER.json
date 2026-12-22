@@ -1892,7 +1892,8 @@
       "plan_page": 31,
       "evidence": [
         "docs/v6/OPR-005-START.md",
-        "Entry HEAD f8bfd79c0218490ed22df20e99463ae176db6c90; preceding CI 51039776761 SUCCESS; measurement not yet run."
+        "Entry HEAD f8bfd79c0218490ed22df20e99463ae176db6c90; preceding CI 51039776761 SUCCESS; measurement not yet run.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51042142678 — job 157592709796 failed during governance checkpoint self-test before OPR-005 measurement; schema rejected resource_effect.measurement=PENDING (allowed: PASS/FAIL/UNKNOWN/NOT_APPLICABLE). Correcting checkpoint value to UNKNOWN; experiment did not execute in that run."
       ],
       "acceptance": "Preregistration frozen in docs/v6/OPR-005-START.md: synthetic Q GBM Monte Carlo and standardized residual bootstrap vs independent BSM, spot/IV/expiry stresses, isolated fixed-spot time decay, Heston full-truncation forward experiment, reproducibility, fail-closed boundaries and bounded CPU CI. No production adoption or activation.",
       "commit_sha": null,

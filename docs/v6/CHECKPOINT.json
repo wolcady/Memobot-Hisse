@@ -4,14 +4,14 @@
   "phase_id": "V6-OPR",
   "task_id": "V6-OPR-005",
   "branch": "v6-foundation",
-  "base_sha": "f8bfd79c0218490ed22df20e99463ae176db6c90",
+  "base_sha": "cbcc2b7935e9f63af44ac4b6f113c4fa2ab70045",
   "main_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
-  "head_sha": "f8bfd79c0218490ed22df20e99463ae176db6c90",
-  "ci_run_id": null,
+  "head_sha": "cbcc2b7935e9f63af44ac4b6f113c4fa2ab70045",
+  "ci_run_id": 51042142678,
   "status": "IN_PROGRESS",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "V6-OPR-005 preregistered at entry HEAD f8bfd79c0218490ed22df20e99463ae176db6c90. Master Plan V1.1 synthetic Q Monte Carlo/bootstrap/IV/time decay scenarios and Heston exploratory challenger. Measurement pending. CPU-only bounded CI; target PC resources UNKNOWN; no new dependencies or activation.",
+  "note": "V6-OPR-005 preregistered at cbcc2b7935e9f63af44ac4b6f113c4fa2ab70045. CI 51042142678 / job 157592709796 failed at governance checkpoint self-test before OPR-005 measurement: resource_effect.measurement=PENDING outside enum. Correct to UNKNOWN; next run must execute experiment. No measurement acceptance yet.",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",
@@ -29,8 +29,8 @@
   "resource_effect": {
     "execution": "CI_ONLY",
     "runtime_change": false,
-    "measurement": "PENDING",
-    "reason": "Bounded CPU-only synthetic CI measurement; CUDA not benchmarked, target-PC resources UNKNOWN.",
+    "measurement": "UNKNOWN",
+    "reason": "First preregistration CI failed before measurement because checkpoint measurement used unsupported PENDING enum. Corrected to UNKNOWN; synthetic experiment not executed yet. Target-PC resources UNKNOWN.",
     "shared_schedule": "NO_RUNTIME_CHANGE"
   }
 }
