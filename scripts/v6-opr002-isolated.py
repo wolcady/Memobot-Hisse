@@ -47,7 +47,7 @@ def measure():
  cases=[(f,s,s*m,t,r,q,v) for f in ("c","p") for s in (50.,100.,200.) for m in (.7,.9,1.,1.1,1.3) for t in (1/365,7/365,30/365,.5,2.) for r in (-.05,0.,.05) for q in (0.,.03) for v in (.05,.2,.8)]
  abs_t=dict(delta=2e-7,gamma=2e-8,theta=2e-7,vega=2e-6,rho=2e-6);rel_t=dict(delta=2e-6,gamma=2e-5,theta=2e-5,vega=2e-5,rho=2e-5)
  stats={k:{"max_abs":0.,"over":0} for k in abs_t};qstats={k:{"max_abs":0.,"over":0} for k in abs_t}
- fd_over=0;fd_examples=[];iv_over=0;resid=0.;bands=0;bounds=0;unsupported=0;iv_unsupported=0;boundary_unsupported=0;iv_examples=[];iv_fail_examples=[];unsupported_examples=[]
+ fd_over=0;fd_examples=[];iv_over=0;ql_iv_over=0;ql_iv_unsupported=0;resid=0.;ql_resid=0.;bands=0;ql_bands=0;band_examples=[];bounds=0;unsupported=0;iv_unsupported=0;boundary_unsupported=0;iv_examples=[];iv_fail_examples=[];unsupported_examples=[]
  for f,s,k,t,r,q,v in cases:
   try:
    ref=analytic(f,s,k,t,r,v,q);got={"delta":vd(f,s,k,t,r,v,q),"gamma":vg(f,s,k,t,r,v,q),"theta":vt(f,s,k,t,r,v,q),"vega":vv(f,s,k,t,r,v,q)*100,"rho":vr(f,s,k,t,r,v,q)*100}
@@ -55,7 +55,8 @@ def measure():
    qg={"delta":calc.delta(s),"gamma":calc.gamma(s),"theta":calc.theta(s,t)/365,"vega":calc.vega(t),"rho":calc.rho(t)}
    h=s*1e-3;ht=min(1e-5,t/8);hv=hr=1e-3
    P=lambda ss=s,tt=t,vv_=v,rr=r:price(f,ss,k,tt,rr,vv_,q)
-   fd={"delta":(P(s+h)-P(s-h))/(2*h),"gamma":(P(s+h)-2*P()+P(s-h))/h**2,"theta":(P(tt=t-ht)-P(tt=t+ht))/(2*ht*365),"vega":(P(vv_=v+hv)-P(vv_=v-hv))/(2*hv),"rho":(P(rr=r+hr)-P(rr=r-hr))/(2*hr)}
+   d1=lambda fn,x,step:(fn(x-2*step)-8*fn(x-step)+8*fn(x+step)-fn(x+2*step))/(12*step);d2=lambda fn,x,step:(-fn(x+2*step)+16*fn(x+step)-30*fn(x)+16*fn(x-step)-fn(x-2*step))/(12*step**2)
+   fd={"delta":d1(lambda ss:P(ss=ss),s,h),"gamma":d2(lambda ss:P(ss=ss),s,h),"theta":-d1(lambda tt:P(tt=tt),t,ht)/365,"vega":d1(lambda xx:P(vv_=xx),v,hv),"rho":d1(lambda xx:P(rr=xx),r,hr)}
    for key in abs_t:
     for val,out,st in ((got[key],stats[key],stats),(qg[key],qstats[key],qstats)):
      e=abs(val-ref[key]);out["max_abs"]=max(out["max_abs"],e)
@@ -71,12 +72,15 @@ def measure():
    else:
     try:
      z=iv(p,s,k,t,r,q,f);err=abs(float(z)-v);iv_over+=int(err>1e-8);resid=max(resid,abs(price(f,s,k,t,r,float(z),q)-p))
+     forward=s*math.exp((r-q)*t);discount=math.exp(-r*t);qz=float(ql.blackFormulaImpliedStdDev(ql.Option.Call if f=="c" else ql.Option.Put,k,forward,p,discount))/math.sqrt(t);ql_iv_over+=int(abs(qz-v)>1e-8);ql_resid=max(ql_resid,abs(price(f,s,k,t,r,qz,q)-p))
      if err>1e-8 and len(iv_fail_examples)<10:iv_fail_examples.append({"case":[f,s,k,t,r,q,v],"iv":float(z),"abs_error":err})
      vl=max(.02,.8*v);vh=min(1.2,1.2*v);bp=price(f,s,k,t,r,vl,q);ap=price(f,s,k,t,r,vh,q)
      if min(bp-lo,hi-bp)<=1e-8 or min(ap-lo,hi-ap)<=1e-8:boundary_unsupported+=1
      else:
-      il=iv(bp,s,k,t,r,q,f);ih=iv(ap,s,k,t,r,q,f)
-      if il>ih+1e-10 or abs(il-vl)>1e-8 or abs(ih-vh)>1e-8:bands+=1
+      il=iv(bp,s,k,t,r,q,f);ih=iv(ap,s,k,t,r,q,f);qlil=float(ql.blackFormulaImpliedStdDev(ql.Option.Call if f=="c" else ql.Option.Put,k,forward,bp,discount))/math.sqrt(t);qlia=float(ql.blackFormulaImpliedStdDev(ql.Option.Call if f=="c" else ql.Option.Put,k,forward,ap,discount))/math.sqrt(t)
+      if il>ih+1e-10 or abs(il-vl)>1e-8 or abs(ih-vh)>1e-8 or qlil>qlia+1e-10 or abs(qlil-vl)>1e-8 or abs(qlia-vh)>1e-8:
+       bands+=1
+       if len(band_examples)<10:band_examples.append({"case":[f,s,k,t,r,q,v],"vollib":[float(il),float(ih)],"quantlib":[qlil,qlia],"expected":[vl,vh]})
     except Exception as exc:
      iv_unsupported+=1
      if len(iv_examples)<10:iv_examples.append({"case":[f,s,k,t,r,q,v],"error":type(exc).__name__+":"+str(exc)[:180]})
@@ -87,8 +91,8 @@ def measure():
  for f,p in (("c",-1.),("c",101.),("p",-1.)):
   try:iv(p,100.,100.,1.,.02,0.,f);invalid.append("ACCEPTED")
   except Exception:invalid.append("REJECTED")
- out={"stage":"OPR002_MEASUREMENT","environment":{"python":sys.version,"os":platform.platform(),"cpu_count":os.cpu_count(),"peak_working_set_bytes":peak() or None,"market_data":"NONE","orders":"NONE"},"cases":len(cases),"vollib":stats,"quantlib":qstats,"finite_difference_failures":fd_over,"finite_difference_examples":fd_examples,"unsupported":unsupported,"unsupported_examples":unsupported_examples,"no_arbitrage_violations":bounds,"iv_roundtrip_failures":iv_over,"iv_unsupported":iv_unsupported,"iv_error_examples":iv_examples,"iv_roundtrip_examples":iv_fail_examples,"boundary_low_vega_unsupported":boundary_unsupported,"max_price_residual_usd_share":resid,"synthetic_bid_ask_band_failures":bands,"invalid_price_results":invalid,"tolerances":{"abs":abs_t,"rel":rel_t,"iv":1e-8,"price_residual":1e-8,"bounds":1e-10}}
- out["gate_pass"]=unsupported==0 and fd_over==0 and bounds==0 and iv_over==0 and iv_unsupported==0 and bands==0 and resid<=1e-8 and all(x["over"]==0 for x in stats.values()) and all(x["over"]==0 for x in qstats.values()) and all(x=="REJECTED" for x in invalid)
+ out={"stage":"OPR002_MEASUREMENT","environment":{"python":sys.version,"os":platform.platform(),"cpu_count":os.cpu_count(),"peak_working_set_bytes":peak() or None,"market_data":"NONE","orders":"NONE"},"cases":len(cases),"vollib":stats,"quantlib":qstats,"finite_difference_failures":fd_over,"finite_difference_examples":fd_examples,"unsupported":unsupported,"unsupported_examples":unsupported_examples,"no_arbitrage_violations":bounds,"iv_roundtrip_failures":iv_over,"iv_unsupported":iv_unsupported,"quantlib_iv_unsupported":ql_iv_unsupported,"quantlib_iv_failures":ql_iv_over,"quantlib_price_residual":ql_resid,"iv_error_examples":iv_examples,"iv_roundtrip_examples":iv_fail_examples,"boundary_low_vega_unsupported":boundary_unsupported,"max_price_residual_usd_share":resid,"synthetic_bid_ask_band_failures":bands,"bid_ask_examples":band_examples,"invalid_price_results":invalid,"tolerances":{"abs":abs_t,"rel":rel_t,"iv":1e-8,"price_residual":1e-8,"bounds":1e-10}}
+ out["gate_pass"]=unsupported==0 and fd_over==0 and bounds==0 and iv_over==0 and iv_unsupported==0 and ql_iv_unsupported==0 and ql_iv_over==0 and bands==0 and resid<=1e-8 and ql_resid<=1e-8 and all(x["over"]==0 for x in stats.values()) and all(x["over"]==0 for x in qstats.values()) and all(x=="REJECTED" for x in invalid)
  print(json.dumps(out,sort_keys=True,default=str))
  if not out["gate_pass"]:raise RuntimeError("OPR002_TECHNICAL_GATE_FAILED")
 def main():
