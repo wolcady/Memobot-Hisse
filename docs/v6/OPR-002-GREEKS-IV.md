@@ -31,3 +31,6 @@ Use only the already audited, previously authorized isolated Windows CI package 
 - Central finite-difference steps: spot 1e-4*S, time-to-expiry min(1e-4,T/4), volatility 1e-4, rate 1e-4. Vollib theta is normalized to per day; Vega and Rho to per 1.00 input change.
 - IV round-trip absolute volatility error <= 1e-8; recovered price residual <= 1e-8 USD/share; bid/ask IV ordering tolerance 1e-10; no-arbitrage price-bound tolerance 1e-10 USD/share.
 - Confirmatory success requires all supported cells within tolerance, no silently accepted invalid/boundary cases, and zero unsupported interior-grid cells.
+
+## First measurement attempt
+CI 51015621503 on this measurement commit completed with failure. Package resolution, pre-install OSV scan (11 resolved packages, no findings), hash-locked wheel installation and pip check passed. The measurement subprocess failed its technical gate, but the parent wrapper initially captured the child JSON and omitted it from the job log. This is a diagnostic/logging defect; no technical candidate decision is made from this run. The next run preserves and prints the complete measurement result before returning failure.

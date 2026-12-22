@@ -1802,7 +1802,8 @@
         "docs/v6/OPR-002-GREEKS-IV.md",
         "Task start: head 179271def02d8f1e5f9b60283f23584fcbe52f77; Main d787b3c9808a5fc55255213a3ca35bc1cecc2cf7; prior CI 51009625563 SUCCESS. Reuse accepted OPR-001 synthetic package closure/security and BSM baseline; do not repeat installs or OPR-001. No app dependency/runtime activation.",
         "OPR-002 isolated measurement implementation and preregistered tolerances added; marker [opr002-isolated] runs the Windows synthetic-only CI job.",
-        "OPR-002 measurement implementation and preregistered tolerances are in docs/v6/OPR-002-GREEKS-IV.md; marker [opr002-isolated] is Windows synthetic-only."
+        "OPR-002 measurement implementation and preregistered tolerances are in docs/v6/OPR-002-GREEKS-IV.md; marker [opr002-isolated] is Windows synthetic-only.",
+        "Initial measurement CI 51015621503 failed after install/advisory pass; child result was hidden by wrapper capture. Diagnostic logging fix follows; no technical acceptance/rejection."
       ],
       "acceptance": null,
       "commit_sha": null,

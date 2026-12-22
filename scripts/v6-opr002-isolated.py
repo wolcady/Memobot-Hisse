@@ -3,7 +3,7 @@ import ctypes,ctypes.wintypes as wt,json,math,os,pathlib,platform,subprocess,sys
 PI=math.pi
 def run(a,timeout=300):
  p=subprocess.run(a,text=True,capture_output=True,timeout=timeout)
- if p.returncode: raise RuntimeError("command_failed:"+str(p.stderr)[-500:])
+ if p.returncode: raise RuntimeError("command_failed_stdout="+str(p.stdout)[-5000:]+" stderr="+str(p.stderr)[-2000:])
  return p.stdout
 def resolve(py,path):
  run([py,"-m","pip","--isolated","install","--dry-run","--report",str(path),"--index-url","https://pypi.org/simple","--no-cache-dir","--only-binary=:all:","QuantLib==1.44.1","vollib==1.0.11"],240)
