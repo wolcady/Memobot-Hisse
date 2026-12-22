@@ -11,7 +11,7 @@ const hash = createHash('sha256').update('synthetic').digest('hex')
 const gate = {
   decisionId: 'oqt003-test', asOf,
   equity: { sourceTask: 'V6-UQT-005', sourceId: 'uqt-syn-1', sourceHash: hash, feed: 'SYNTHETIC',
-    asOf, availableAt: asOf, observedAt: asOf, direction: 'LONG', horizonSessions: 5, eventContext: null },
+    asOf, availableAt: asOf, observedAt: asOf, direction: 'LONG', horizonSessions: 5, eventContext: null, event: null },
   option: { contractId: 'SYN-C-100', side: 'CALL', expiryDate: '2027-01-21', strike: 100,
     underlyingPrice: 100, feed: 'SYNTHETIC', sourceId: 'opt-syn-1', revision: 'r1', snapshotHash: hash,
     eventAt: asOf, availableAt: asOf, observedAt: asOf, bid: 2.8, ask: 3.2, bidSize: 10, askSize: 10,
@@ -89,5 +89,5 @@ test('unsupported multiplier, negative costs, malformed time and nonfinite scena
 test('BSM entry golden anchor agrees with OPR-006 synthetic ATM example within approximation tolerance', () => {
   const early = evaluateOqt003(input([scenario('same-spot', { underlyingPrice: 100 })]))
   assert.equal(early.status, 'SCENARIO_ONLY')
-  assert.ok(Math.abs(Number(early.results[0].thetaOnlyChangePerShare)) < 1)
+  assert.ok(Math.abs(Number(early.entryTheoreticalValue) - 2.93925) < 2e-5)
 })

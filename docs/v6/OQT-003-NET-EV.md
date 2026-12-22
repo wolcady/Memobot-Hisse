@@ -16,6 +16,10 @@ European BSM repricing uses a bounded standard-library TypeScript implementation
 - Long-only premium PnL: (synthetic exit price after spread and slippage − ask after entry slippage) × multiplier × quantity − fees − applicable exercise fee. Weighted mean is the sum of scenario weights × scenario net PnL.
 - A decomposition field reports time passage at unchanged spot/entry IV and IV shock at the scenario spot/time. These are arithmetic sensitivities, not estimated causal contributions or forecast probabilities.
 
+## CI attempt and correction
+
+Initial implementation CI [51084167153](https://github.com/wolcady/Memobot-Hisse/actions/runs/51084167153) passed governance and tests but failed TypeScript build because the synthetic UQT fixture omitted the required nullable event envelope. The fixture now includes `event: null`; a numerical regression now checks the OPR-006 30-day ATM call anchor (2.93925) within 0.00002.
+
 ## Tests
 Focused synthetic test file covers independent positive-signal option veto, deterministic scenario distribution, expiry CALL/PUT intrinsic, exercise fee handling, theta and IV-crush direction, spread/slippage/fee monotonicity, cohort isolation, weight/duplicate/invalid-input/time boundaries, and a BSM regression anchor. No OPR full-grid rerun.
 

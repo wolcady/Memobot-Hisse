@@ -70,7 +70,7 @@ export function evaluateOqt003(input: unknown) {
     action: 'NO_ORDER' as const, paperAllowed: false as const,
     decisionId: null as string | null, asOf: null as string | null,
     contractId: null as string | null, feed: null as string | null, policyVersion: null as string | null,
-    economicsVersion: null as string | null, sourceHash: null as string | null, snapshotHash: null as string | null,
+    economicsVersion: null as string | null, sourceHash: null as string | null, snapshotHash: null as string | null, entryTheoreticalValue: null as number | null,
     scenarioIds: [] as string[], results: [] as Array<Record<string, unknown>>,
     scenarioWeightedMeanNetPnlUsd: null as number | null,
     interpretation: 'SCENARIO_WEIGHTED_NOT_CALIBRATED_EV' as const,
@@ -172,7 +172,7 @@ export function evaluateOqt003(input: unknown) {
     ...base, status: 'SCENARIO_ONLY' as const, decisionId: gate.decisionId, asOf: gate.asOf,
     contractId: contract.contractId, feed: contract.feed, policyVersion: gate.policy.version,
     economicsVersion: economicsOk.version, sourceHash: gate.equity.sourceHash, snapshotHash: contract.snapshotHash,
-    scenarioIds: results.map(x => String(x.scenarioId)), results,
+    entryTheoreticalValue: entryModel, scenarioIds: results.map(x => String(x.scenarioId)), results,
     scenarioWeightedMeanNetPnlUsd: weighted, vetoReasons: [],
   }
 }
