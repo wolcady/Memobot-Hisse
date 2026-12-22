@@ -75,7 +75,13 @@ test('OQT-001 stale, future, crossed and thin candidates remain vetoed with reas
   assert.ok(result.candidateResults.find(x => x.contractId === 'thin-call')?.vetoReasons.includes('INSUFFICIENT_DISPLAYED_SIZE'))
 })
 
-test('non-synthetic feeds never mix into this synthetic selection experiment', () => {\n  const result = run([candidate('opra-call', 'CALL', { feed: 'OPRA' })])\n  assert.equal(result.selectedContractId, null)\n  assert.ok(result.candidateResults[0].vetoReasons.includes('NON_SYNTHETIC_COHORT'))\n})\n\ntest('candidate identifiers are unique and ranking is deterministic under input permutation', () => {
+test('non-synthetic feeds never mix into this synthetic selection experiment', () => {
+  const result = run([candidate('opra-call', 'CALL', { feed: 'OPRA' })])
+  assert.equal(result.selectedContractId, null)
+  assert.ok(result.candidateResults[0].vetoReasons.includes('NON_SYNTHETIC_COHORT'))
+})
+
+test('candidate identifiers are unique and ranking is deterministic under input permutation', () => {
   assert.deepEqual(run([candidate('dup', 'CALL'), candidate('dup', 'CALL')]).vetoReasons, ['DUPLICATE_CONTRACT_ID'])
   const a = candidate('a-call', 'CALL')
   const b = candidate('b-call', 'CALL')
