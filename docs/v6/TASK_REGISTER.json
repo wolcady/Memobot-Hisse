@@ -1809,7 +1809,8 @@
         "Unsupported-case diagnostic code passed required CI 51017117109 SUCCESS; exact synthetic measurement rerun with first exceptions emitted.",
         "Diagnostic run CI 51017467198: 2,700/2,700 cells stopped on harness KeyError 'delta' before comparisons. Candidate decision not reached. Counter access corrected; preregistered tolerances/grid unchanged; peak working set 0 UNKNOWN.",
         "Counter bug fix passed required CI 51017897417 SUCCESS; same preregistered OPR-002 measurement rerun now.",
-        "CI 51018371568: 2,700-case Windows synthetic run; QuantLib/Vollib analytic Greeks all within preregistered tolerances. Finite difference 341 cases exceeded fixed tolerance; Vollib IV API called with wrong q/flag order and failed all 2,700. No IV decision. Correct call order and retain FD failures/examples for analysis; no threshold changes."
+        "CI 51018371568: 2,700-case Windows synthetic run; QuantLib/Vollib analytic Greeks all within preregistered tolerances. Finite difference 341 cases exceeded fixed tolerance; Vollib IV API called with wrong q/flag order and failed all 2,700. No IV decision. Correct call order and retain FD failures/examples for analysis; no threshold changes.",
+        "CI 51019033101 confirmed analytic Greeks match; FD 341 failures at prior perturbation steps; IV 336 exceptions and 381 roundtrip misses. Before next run, measurement protocol amended with numerically stable FD steps and explicit no-arbitrage-bound/low-vega IV unsupported classification. All original acceptance tolerances retained."
       ],
       "acceptance": null,
       "commit_sha": null,
