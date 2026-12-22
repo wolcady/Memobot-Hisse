@@ -78,3 +78,6 @@ The first isolated run, CI 50992322910, resolved the exact candidate closure and
 
 
 The next run, CI 50993340679, repeated the 11-package OSV query with zero findings. It stopped at the hash-locked wheel download because the generated temporary requirements file contained an incorrectly escaped line separator; no candidate installation or pricing measurement occurred. The script correction is being recorded and the corrected run is the next evidence gate. No parity/performance result is claimed.
+
+
+CI 50993733865 repeated the successful zero-finding 11-package OSV scan and installed only SHA-256 locked wheels into the disposable venv; pip check passed. Candidate import succeeded in the corrected venv invocation, but the first QuantLib pricing call failed before a result because the binding exposes option kinds as `QuantLib.Option.Call/Put`. The adapter enum reference is corrected; no prices or timings are claimed from that run.

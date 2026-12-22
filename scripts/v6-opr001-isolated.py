@@ -166,7 +166,7 @@ def prices():
             ql.YieldTermStructureHandle(ql.FlatForward(today,q,dc)),
             ql.YieldTermStructureHandle(ql.FlatForward(today,r,dc)),
             ql.BlackVolTermStructureHandle(ql.BlackConstantVol(today,cal,v,dc)))
-        opt=ql.VanillaOption(ql.PlainVanillaPayoff(ql.Call if flag=="c" else ql.Put),
+        opt=ql.VanillaOption(ql.PlainVanillaPayoff(ql.Option.Call if flag=="c" else ql.Option.Put),
                              ql.EuropeanExercise(expiry))
         opt.setPricingEngine(ql.AnalyticEuropeanEngine(proc))
         return opt.NPV()
@@ -212,7 +212,7 @@ def prices():
                 ql.YieldTermStructureHandle(ql.FlatForward(today,q,dc)),
                 ql.YieldTermStructureHandle(ql.FlatForward(today,r,dc)),
                 ql.BlackVolTermStructureHandle(ql.BlackConstantVol(today,cal,v,dc)))
-            opt=ql.VanillaOption(ql.PlainVanillaPayoff(ql.Call if flag=="c" else ql.Put),
+            opt=ql.VanillaOption(ql.PlainVanillaPayoff(ql.Option.Call if flag=="c" else ql.Option.Put),
                 ql.AmericanExercise(today,today+int(round(t*365))))
             opt.setPricingEngine(ql.BinomialVanillaEngine(proc,"crr",1024))
             err=abs(opt.NPV()-tree); worst=max(worst,err)
