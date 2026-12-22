@@ -81,3 +81,6 @@ The next run, CI 50993340679, repeated the 11-package OSV query with zero findin
 
 
 CI 50993733865 repeated the successful zero-finding 11-package OSV scan and installed only SHA-256 locked wheels into the disposable venv; pip check passed. Candidate import succeeded in the corrected venv invocation, but the first QuantLib pricing call failed before a result because the binding exposes option kinds as `QuantLib.Option.Call/Put`. The adapter enum reference is corrected; no prices or timings are claimed from that run.
+
+
+CI 50994128310 again passed the 11-identity OSV gate, hash-verified wheel download/install and `pip check`. The venv import passed, but the first price call exposed that QuantLib's `PlainVanillaPayoff` binding requires both option type and strike. The adapter now passes the strike; the run produced no pricing measurement.
