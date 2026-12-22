@@ -44,3 +44,5 @@ Diagnostic-only code change passed required CI 51017117109. Rerun the same synth
 
 ## Diagnostic result and correction
 CI 51017467198 reached the full synthetic loop and showed the logging defect was fixed. It reported 2,700/2,700 unsupported because the measurement accumulator indexed a per-Greek counter twice (KeyError 'delta'); no candidate output was compared. This is a harness implementation bug. The accumulator access is corrected; tolerance and input grid remain unchanged. Peak working set returned 0 and remains UNKNOWN.
+
+Counter correction passed required CI 51017897417. Repeat the unchanged measurement grid and tolerance with marker-gated isolated Windows job; this run is for technical validation, not production activation.
