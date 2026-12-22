@@ -250,7 +250,64 @@ def prices():
         convergence.append({"case":list(x),"effective_actual365_t":effective_t,
             "steps":list(ns),"values":vals,
             "deltas":[abs(vals[i]-vals[i-1]) for i in range(1,len(vals))]})
-    result={"european":output,"boundary_and_validation":boundaries,
+    # Independent finite-difference route: full fixed grid at two resolutions,
+    # then a six-case resolution study against the existing 8,192-step CRR reference.
+    fd_full=[]; fd_unsupported=0; fd_bound_violations={"100x101":0,"200x201":0}
+    fd_max_vs_crr1024={"100x101":0.0,"200x201":0.0}
+    fd_times={}
+    for tg,xg,label in ((100,101,"100x101"),(200,201,"200x201")):
+        start=time.perf_counter()
+        for ix,x in enumerate(acases):
+            flag,spot,strike,t,r,v,q=x
+            effective_t=round(t*365)/365
+            try:
+                proc=ql.BlackScholesMertonProcess(ql.QuoteHandle(ql.SimpleQuote(spot)),
+                    ql.YieldTermStructureHandle(ql.FlatForward(today,q,dc)),
+                    ql.YieldTermStructureHandle(ql.FlatForward(today,r,dc)),
+                    ql.BlackVolTermStructureHandle(ql.BlackConstantVol(today,cal,v,dc)))
+                opt=ql.VanillaOption(
+                    ql.PlainVanillaPayoff(ql.Option.Call if flag=="c" else ql.Option.Put,strike),
+                    ql.AmericanExercise(today,today+round(t*365)))
+                opt.setPricingEngine(ql.FdBlackScholesVanillaEngine(proc,tg,xg))
+                value=float(opt.NPV())
+                intrinsic=max((spot-strike) if flag=="c" else (strike-spot),0.0)
+                european=bsm(flag,spot,strike,effective_t,r,v,q)
+                if value < intrinsic-1e-8 or value < european-1e-8:
+                    fd_bound_violations[label]+=1
+                ref_tree=amer[ix]["tree"]
+                fd_max_vs_crr1024[label]=max(fd_max_vs_crr1024[label],abs(value-ref_tree))
+                if label=="200x201":
+                    fd_full.append({"case":list(x),"effective_actual365_t":effective_t,
+                                    "value":value})
+            except Exception:
+                fd_unsupported+=1
+        fd_times[label]=time.perf_counter()-start
+    fd_convergence=[]
+    for idx,base in enumerate(convergence):
+        flag,spot,strike,t,r,v,q=base["case"]
+        effective_t=base["effective_actual365_t"]
+        vals=[]
+        for tg,xg in ((100,101),(200,201),(400,401)):
+            proc=ql.BlackScholesMertonProcess(ql.QuoteHandle(ql.SimpleQuote(spot)),
+                ql.YieldTermStructureHandle(ql.FlatForward(today,q,dc)),
+                ql.YieldTermStructureHandle(ql.FlatForward(today,r,dc)),
+                ql.BlackVolTermStructureHandle(ql.BlackConstantVol(today,cal,v,dc)))
+            opt=ql.VanillaOption(
+                ql.PlainVanillaPayoff(ql.Option.Call if flag=="c" else ql.Option.Put,strike),
+                ql.AmericanExercise(today,today+round(t*365)))
+            opt.setPricingEngine(ql.FdBlackScholesVanillaEngine(proc,tg,xg))
+            vals.append(float(opt.NPV()))
+        fd_convergence.append({"case":base["case"],"effective_actual365_t":effective_t,
+            "grids":["100x101","200x201","400x401"],"values":vals,
+            "deltas":[abs(vals[i]-vals[i-1]) for i in range(1,len(vals))],
+            "crr_8192_reference":base["values"][-1],
+            "abs_error_vs_crr_8192":abs(vals[-1]-base["values"][-1])})
+    fd_result={"full_grid_cases":len(acases),"full_grid_resolution":"200 time x 201 space",
+        "unsupported":fd_unsupported,"bound_violations":fd_bound_violations,
+        "max_abs_vs_independent_crr_1024":fd_max_vs_crr1024,
+        "seconds_by_resolution":fd_times,"convergence_subset":fd_convergence,
+        "full_grid_200x201":fd_full}
+    result={"european":output,"boundary_and_validation":boundaries,"american_fd":fd_result,
         "american":{"cases":len(acases),"unsupported":unsupported,"steps":1024,
         "max_abs_quantlib_vs_independent_crr":worst,"intrinsic_or_european_bound_violations":american_violations,
         "effective_actual365_calendar_mapping":"round(T*365) whole days; each effective T recorded",
