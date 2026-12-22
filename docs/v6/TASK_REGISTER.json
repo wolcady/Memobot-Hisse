@@ -1776,10 +1776,12 @@
       "plan_page": 31,
       "evidence": [
         "docs/v6/OPR-001-PRICING-BENCHMARK.md",
-        "Master Plan V1.1 p.31: QuantLib and Vollib benchmark against Black-Scholes-Merton, American exercise binomial/finite difference, dividends, rates, calendar and multiplier."
+        "Master Plan V1.1 p.31: QuantLib and Vollib benchmark against Black-Scholes-Merton, American exercise binomial/finite difference, dividends, rates, calendar and multiplier.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50981537888",
+        "OPR start CI 50981537888/job 157386213040 SUCCESS: governance, npm test and build. Earlier 50981119063 failed handoff phase alignment; 50981367081 failed because checkpoint was moved to a non-accepted task. Corrected checkpoint preserves last accepted UQT-006 and records OPR start here."
       ],
       "acceptance": null,
-      "commit_sha": null,
+      "commit_sha": "941652388b53404e3b47c8b0b1f632cd0e580797",
       "ci_run_id": null,
       "resource_status": "UNKNOWN"
     },
