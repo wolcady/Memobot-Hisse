@@ -2186,10 +2186,17 @@
       "id": "V6-PRB-001",
       "phase_id": "V6-PRB",
       "title": "Etiketler",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 34,
-      "evidence": [],
-      "acceptance": null,
+      "evidence": [
+        "docs/v6/PRB-001-OUTCOME-LABELING.md",
+        "server/backtest/v6-prb001-labels.ts",
+        "server/backtest/v6-prb001-labels.test.ts",
+        "Local focused node --test: 6/6 deterministic cases PASS.",
+        "Local npm run build: TypeScript and Vite build PASS; bundle-size warning is existing build output, not a failure.",
+        "CPU-only pure function; GPU NO; target-PC resource measurement UNKNOWN; no runtime, data provider, model or order path."
+      ],
+      "acceptance": "Deterministic research-only label contract: plan known at decision time; later entry and point-in-time OHLC bars; first take-profit/stop-loss touch; dual touch in one bar is AMBIGUOUS with no training label; complete-horizon TIME_EXIT; explicit OPEN and CENSORED without label; separate BIST/US/OPT namespace and instrument/feed identity. Synthetic acceptance only; no runtime or scientific performance claim.",
       "commit_sha": null,
       "ci_run_id": null,
       "resource_status": "UNKNOWN"

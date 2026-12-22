@@ -1,0 +1,21 @@
+# PHASE-15-START — PRB
+
+2026-12-23 — Phase entry preflight: GitHub `v6-foundation` HEAD `9d58412f6a2ee172b01283dde5976c74ca4c31ac`; NWS closure CI #567 / run 51178051787 SUCCESS. Phase 14 NWS is DONE 6/6. V6-PRB-001 is the first task; this commit records it as CI_PENDING. Main SHA: `d787b3c9808a5fc55255213a3ca35bc1cecc2cf7` (reconfirm at each CI gate). No active CI was reported for the verified latest branch push run.
+
+## Scope
+
+Implement V6-PRB-001: triple-barrier outcome labels with point-in-time decision/plan/entry/bar timestamps, time exit, explicit open and censored outcomes, and intrabar stop/take ambiguity. BIST, US equity and US options retain separate namespaces and instrument/feed identity. Options must use the option contract’s own premium series. Costs, calibration, challenger models, empirical performance, live integration and model activation are outside this task.
+
+## Incoming findings
+
+- V6-XPH-0008 remains IN_PROGRESS, MEDIUM, nonblocking at V6-LRN-004. Actual locked-OOS news/no-news and model validation are mandatory later; not waived.
+- V6-XPH-0035 remains OPEN at V6-PRB-006; it does not block PRB-001.
+- All V6-PRB phase dependencies (VAL, BQT, UQT, OQT, NWS) are DONE in the current phase register.
+
+## Acceptance
+
+Six deterministic synthetic tests cover barrier touches/gaps, dual-touch ambiguity, full-horizon time exit, open/censored paths, engine separation and invalid/PIT input. Focused test and build pass locally. CI is required before DONE. Synthetic results are not market evidence.
+
+## Boundaries and operating rules
+
+CPU-only; GPU is not useful. Target-PC measurement UNKNOWN. No new dependency/repository integration, provider collection, runtime, model, portfolio or order changes. Main/V5 protected, Paper Only, 0 TL. Read and sync existing Notion task/phase/dashboard pages on status and CI changes. One task/one CI; no push while CI is active. The applicable model policy is GPT-6.2 Sol Medium for code, Luna for routine coordination if available, Astra Light only for genuinely critical quant/security analysis; no automatic model switching.
