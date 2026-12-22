@@ -11,7 +11,7 @@ def resolve(py, report):
     run([py,"-m","pip","--isolated","install","--dry-run","--report",str(report),
          "--index-url","https://pypi.org/simple","--no-cache-dir","--only-binary=:all:","arch==9.0.0"],240)
     rows={}
-    for item in json.loads(report.read_text()).get("install",[]):
+    for item in json.loads(report.read_text(encoding="utf-8")).get("install",[]):
         m=item.get("metadata",{}); d=item.get("download_info",{}); hashes=d.get("archive_info",{}).get("hashes",{})
         name=m.get("name"); version=m.get("version"); url=d.get("url","")
         if not name or not version or not hashes.get("sha256") or urllib.parse.urlparse(url).netloc!="files.pythonhosted.org":
