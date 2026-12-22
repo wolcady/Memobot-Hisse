@@ -1944,12 +1944,17 @@
       "id": "V6-OQT-002",
       "phase_id": "V6-OQT",
       "title": "CALL/PUT seçimi",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "plan_page": 32,
-      "evidence": [],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "evidence": [
+        "docs/v6/OQT-002-SELECTION.md",
+        "server/backtest/v6-oqt002-selection.ts",
+        "server/backtest/v6-oqt002-selection.test.ts",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51071616199"
+      ],
+      "acceptance": "Synthetic-only independent long CALL/PUT candidate selector reuses OQT-001 veto, maps UQT LONG/SHORT to CALL/PUT, conservatively vetoes event context and non-synthetic/mixed cohorts, validates explicit delta/calendar-DTE/moneyness/displayed-size profile, and produces deterministic supplied-subset ranking with stable rejection reasons. Seven focused synthetic tests and full required CI pass. Output is NO_ORDER/paperAllowed=false. No actual chain completeness, market, fill, EV, probability, strategy edge, scientific/OOS or host resource claim.",
+      "commit_sha": "9bd1c5bf88140cb20cfa3c00dfc2ea1209d310c4",
+      "ci_run_id": 51071616199,
       "resource_status": "UNKNOWN"
     },
     {
