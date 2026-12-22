@@ -23,7 +23,7 @@ Reviewed current V5 sources `server/us/option-setups.ts`, `server/us/options-str
 2. keeps this experiment synthetic-only, vetoing indicative/OPRA or mixed cohorts;
 3. vetoes a present event context, weak displayed top-of-book size under the explicit profile, duplicate contract IDs, empty/oversized candidate sets and all OQT-001 rejections;
 4. ranks eligible candidates lexicographically by distance from explicit absolute-delta target, calendar-DTE target, signed-moneyness target, then narrower spread, larger minimum displayed size and contract ID;
-5. returns the ordered supplied subset, candidate-specific stable reasons, selected candidate ID, input source/hash references and profile version. It is labelled `SUPPLIED_CANDIDATES_ONLY`, `NO_ORDER` and `paperAllowed=false`.
+5. returns the ordered supplied subset, candidate-specific stable reasons, the specific OQT-001 veto code(s), selected candidate ID, input source/hash references and profile version. It is labelled `SUPPLIED_CANDIDATES_ONLY`, `NO_ORDER` and `paperAllowed=false`.
 
 Profile thresholds/targets are caller supplied and validated against OQT-001 hard bounds. No implicit live defaults, expiry-calendar package, pricing dependency or V5 runtime route was added. Moneyness uses signed log(S/K) for CALL and log(K/S) for PUT in basis points; positive values mean in-the-money for either side. DTE is explicitly calendar days, not trading sessions. Displayed size is a top-of-book proxy, not executable liquidity.
 

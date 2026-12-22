@@ -101,7 +101,10 @@ export function selectOqt002(input: unknown) {
     let checked: ReturnType<typeof evaluateOqt001> | null = null
     try {
       checked = evaluateOqt001({ decisionId, asOf, equity: equity as UqtEnvelope, option: option as OptionCandidateSnapshot, policy })
-      if (checked.vetoReasons.length) reasons.add('OQT001_VETO')
+      if (checked.vetoReasons.length) {
+        reasons.add('OQT001_VETO')
+        for (const reason of checked.vetoReasons) reasons.add('OQT001_' + reason)
+      }
     } catch {
       reasons.add('OQT001_VETO')
     }

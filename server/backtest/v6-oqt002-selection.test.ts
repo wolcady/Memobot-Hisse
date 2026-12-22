@@ -72,6 +72,7 @@ test('OQT-001 stale, future, crossed and thin candidates remain vetoed with reas
   const result = run([stale, future, crossed, thin])
   assert.equal(result.selectedContractId, null)
   assert.deepEqual(result.candidateResults.map(x => x.vetoReasons.includes('OQT001_VETO')), [true, true, true, false])
+  assert.ok(result.candidateResults.find(x => x.contractId === 'stale-call')?.vetoReasons.includes('OQT001_OPTION_SNAPSHOT_STALE_OR_FUTURE'))
   assert.ok(result.candidateResults.find(x => x.contractId === 'thin-call')?.vetoReasons.includes('INSUFFICIENT_DISPLAYED_SIZE'))
 })
 
