@@ -1808,7 +1808,8 @@
         "Confirmatory synthetic run CI 51016557082: preinstall OSV 0 findings, install/pip check PASS; 2,700 cases all hit an exception before measurements, so technical gate FAILED. No candidate decision; diagnostic exception capture follows. Peak working set 0 treated UNKNOWN.",
         "Unsupported-case diagnostic code passed required CI 51017117109 SUCCESS; exact synthetic measurement rerun with first exceptions emitted.",
         "Diagnostic run CI 51017467198: 2,700/2,700 cells stopped on harness KeyError 'delta' before comparisons. Candidate decision not reached. Counter access corrected; preregistered tolerances/grid unchanged; peak working set 0 UNKNOWN.",
-        "Counter bug fix passed required CI 51017897417 SUCCESS; same preregistered OPR-002 measurement rerun now."
+        "Counter bug fix passed required CI 51017897417 SUCCESS; same preregistered OPR-002 measurement rerun now.",
+        "CI 51018371568: 2,700-case Windows synthetic run; QuantLib/Vollib analytic Greeks all within preregistered tolerances. Finite difference 341 cases exceeded fixed tolerance; Vollib IV API called with wrong q/flag order and failed all 2,700. No IV decision. Correct call order and retain FD failures/examples for analysis; no threshold changes."
       ],
       "acceptance": null,
       "commit_sha": null,
