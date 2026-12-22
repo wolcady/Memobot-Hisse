@@ -34,6 +34,7 @@ The Windows hosted job completed the measurement in approximately 6.31 seconds. 
 - CI 51042142678 / job 157592709796 failed in the governance checkpoint self-test before the measurement because the new checkpoint used unsupported resource measurement status PENDING. No OPR-005 experiment ran.
 - CI 51042473170 / job 157593834153 failed before measurement because checkpoint pointed at an unaccepted in-progress task rather than the last accepted OPR-004 evidence. No OPR-005 experiment ran.
 - CI 51042780688 / job 157594877142 failed before measurement because a failed run had been placed in CI_EVIDENCE.json, whose verifier requires successful proofs. Failed attempts were removed from CI_EVIDENCE and retained in TASK_REGISTER; checkpoint was anchored to the last accepted task.
+- Record-only CI 51044096410 / job 157599358567 failed because the successful measurement run URL was embedded in descriptive evidence rather than present as an exact evidence-array item. Added the exact URL as a separate item; measurement was not rerun.
 - Corrected CI 51043057599 / job 157595820655 passed governance, OPR-005 measurement, npm test and build. Failure details are retained for traceability in TASK_REGISTER; CI_EVIDENCE contains successful proof rows only.
 
 ## Measure separation and limits
