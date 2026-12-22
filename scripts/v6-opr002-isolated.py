@@ -58,8 +58,8 @@ def measure():
    fd={"delta":(P(s+h)-P(s-h))/(2*h),"gamma":(P(s+h)-2*P()+P(s-h))/h**2,"theta":(P(tt=t-ht)-P(tt=t+ht))/(2*ht*365),"vega":(P(vv_=v+hv)-P(vv_=v-hv))/(2*hv),"rho":(P(rr=r+hr)-P(rr=r-hr))/(2*hr)}
    for key in abs_t:
     for val,out,st in ((got[key],stats[key],stats),(qg[key],qstats[key],qstats)):
-     e=abs(val-ref[key]);out[key]["max_abs"]=max(out[key]["max_abs"],e)
-     if e>abs_t[key]+rel_t[key]*abs(ref[key]):out[key]["over"]+=1
+     e=abs(val-ref[key]);out["max_abs"]=max(out["max_abs"],e)
+     if e>abs_t[key]+rel_t[key]*abs(ref[key]):out["over"]+=1
     if abs(fd[key]-ref[key])>abs_t[key]+rel_t[key]*abs(ref[key]):fd_over+=1
    p=price(f,s,k,t,r,v,q);lo=max(0,s*math.exp(-q*t)-k*math.exp(-r*t)) if f=="c" else max(0,k*math.exp(-r*t)-s*math.exp(-q*t));hi=s*math.exp(-q*t) if f=="c" else k*math.exp(-r*t)
    if p<lo-1e-10 or p>hi+1e-10:bounds+=1

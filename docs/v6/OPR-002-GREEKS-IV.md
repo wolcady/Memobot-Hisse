@@ -41,3 +41,6 @@ Diagnostic logging fix passed required CI 51016199326. Re-run the exact preregis
 Windows Server 2025 / CPython 3.12.10 x64; 4 logical CPUs; 11 resolved packages, OSV findings 0, hash-locked installation and pip check passed. The synthetic loop covered 2,700 intended cases but all were counted unsupported before comparisons; Greek counters remained zero, IV round-trip/band counters zero because the failure occurred earlier. The technical gate correctly failed. Peak working set was reported as 0 and is treated as invalid/UNKNOWN, not a measurement. The current log therefore shows an implementation/API integration error, not a candidate rejection. A follow-up diagnostic records the first exception.
 
 Diagnostic-only code change passed required CI 51017117109. Rerun the same synthetic grid to capture concrete unsupported exception details. No convention, acceptance threshold or package candidate changed.
+
+## Diagnostic result and correction
+CI 51017467198 reached the full synthetic loop and showed the logging defect was fixed. It reported 2,700/2,700 unsupported because the measurement accumulator indexed a per-Greek counter twice (KeyError 'delta'); no candidate output was compared. This is a harness implementation bug. The accumulator access is corrected; tolerance and input grid remain unchanged. Peak working set returned 0 and remains UNKNOWN.
