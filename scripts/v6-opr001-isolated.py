@@ -250,69 +250,76 @@ def prices():
         convergence.append({"case":list(x),"effective_actual365_t":effective_t,
             "steps":list(ns),"values":vals,
             "deltas":[abs(vals[i]-vals[i-1]) for i in range(1,len(vals))]})
-    # Independent finite-difference route: full fixed grid at two resolutions,
-    # then a six-case resolution study against the existing 8,192-step CRR reference.
-    fd_full=[]; fd_unsupported=0; fd_bound_violations={"100x101":0,"200x201":0}
-    fd_max_vs_crr1024={"100x101":0.0,"200x201":0.0}
-    fd_times={}
-    for tg,xg,label in ((100,101,"100x101"),(200,201,"200x201")):
-        start=time.perf_counter()
-        for ix,x in enumerate(acases):
-            flag,spot,strike,t,r,v,q=x
-            effective_t=round(t*365)/365
-            try:
-                proc=ql.BlackScholesMertonProcess(ql.QuoteHandle(ql.SimpleQuote(spot)),
-                    ql.YieldTermStructureHandle(ql.FlatForward(today,q,dc)),
-                    ql.YieldTermStructureHandle(ql.FlatForward(today,r,dc)),
-                    ql.BlackVolTermStructureHandle(ql.BlackConstantVol(today,cal,v,dc)))
-                opt=ql.VanillaOption(
-                    ql.PlainVanillaPayoff(ql.Option.Call if flag=="c" else ql.Option.Put,strike),
-                    ql.AmericanExercise(today,today+round(t*365)))
-                opt.setPricingEngine(ql.FdBlackScholesVanillaEngine(proc,tg,xg))
-                value=float(opt.NPV())
-                intrinsic=max((spot-strike) if flag=="c" else (strike-spot),0.0)
-                european=bsm(flag,spot,strike,effective_t,r,v,q)
-                if value < intrinsic-1e-8 or value < european-1e-8:
-                    fd_bound_violations[label]+=1
-                ref_tree=amer[ix]["tree"]
-                fd_max_vs_crr1024[label]=max(fd_max_vs_crr1024[label],abs(value-ref_tree))
-                if label=="200x201":
-                    fd_full.append({"case":list(x),"effective_actual365_t":effective_t,
-                                    "value":value})
-            except Exception:
-                fd_unsupported+=1
-        fd_times[label]=time.perf_counter()-start
-    fd_convergence=[]
-    for idx,base in enumerate(convergence):
-        flag,spot,strike,t,r,v,q=base["case"]
-        effective_t=base["effective_actual365_t"]
-        vals=[]
-        for tg,xg in ((100,101),(200,201),(400,401)):
-            proc=ql.BlackScholesMertonProcess(ql.QuoteHandle(ql.SimpleQuote(spot)),
-                ql.YieldTermStructureHandle(ql.FlatForward(today,q,dc)),
-                ql.YieldTermStructureHandle(ql.FlatForward(today,r,dc)),
-                ql.BlackVolTermStructureHandle(ql.BlackConstantVol(today,cal,v,dc)))
-            opt=ql.VanillaOption(
-                ql.PlainVanillaPayoff(ql.Option.Call if flag=="c" else ql.Option.Put,strike),
-                ql.AmericanExercise(today,today+round(t*365)))
-            opt.setPricingEngine(ql.FdBlackScholesVanillaEngine(proc,tg,xg))
-            vals.append(float(opt.NPV()))
-        fd_convergence.append({"case":base["case"],"effective_actual365_t":effective_t,
-            "grids":["100x101","200x201","400x401"],"values":vals,
-            "deltas":[abs(vals[i]-vals[i-1]) for i in range(1,len(vals))],
-            "crr_8192_reference":base["values"][-1],
-            "abs_error_vs_crr_8192":abs(vals[-1]-base["values"][-1])})
-    fd_result={"full_grid_cases":len(acases),"full_grid_resolution":"200 time x 201 space",
-        "unsupported":fd_unsupported,"bound_violations":fd_bound_violations,
-        "max_abs_vs_independent_crr_1024":fd_max_vs_crr1024,
-        "seconds_by_resolution":fd_times,"convergence_subset":fd_convergence,
-        "full_grid_200x201":fd_full}
     result={"european":output,"boundary_and_validation":boundaries,"american_fd":fd_result,
         "american":{"cases":len(acases),"unsupported":unsupported,"steps":1024,
         "max_abs_quantlib_vs_independent_crr":worst,"intrinsic_or_european_bound_violations":american_violations,
         "effective_actual365_calendar_mapping":"round(T*365) whole days; each effective T recorded",
         "convergence_subset":convergence}}
     print(json.dumps(result,sort_keys=True,default=lambda x:x.item() if hasattr(x,"item") else str(x)))
+
+def measure_fd():
+    if sys.platform!="win32" or sys.version_info[:2]!=(3,12):
+        raise RuntimeError("Windows CPython 3.12 required for finite-difference measurement")
+    import QuantLib as ql
+    today=ql.Date(2,1,2026); ql.Settings.instance().evaluationDate=today
+    dc=ql.Actual365Fixed(); cal=ql.NullCalendar()
+    cases=list(grid())
+    full={}; full_values={}
+    for tg,xg,label in ((100,101,"100x101"),(200,201,"200x201")):
+        began=time.perf_counter(); values=[]; violations=0; unsupported=0
+        for x in cases:
+            flag,spot,strike,t,r,v,q=x; days=round(t*365); effective_t=days/365
+            try:
+                process=ql.BlackScholesMertonProcess(ql.QuoteHandle(ql.SimpleQuote(spot)),
+                    ql.YieldTermStructureHandle(ql.FlatForward(today,q,dc)),
+                    ql.YieldTermStructureHandle(ql.FlatForward(today,r,dc)),
+                    ql.BlackVolTermStructureHandle(ql.BlackConstantVol(today,cal,v,dc)))
+                option=ql.VanillaOption(
+                    ql.PlainVanillaPayoff(ql.Option.Call if flag=="c" else ql.Option.Put,strike),
+                    ql.AmericanExercise(today,today+days))
+                option.setPricingEngine(ql.FdBlackScholesVanillaEngine(process,tg,xg))
+                value=float(option.NPV()); values.append(value)
+                intrinsic=max((spot-strike) if flag=="c" else (strike-spot),0.0)
+                european=bsm(flag,spot,strike,effective_t,r,v,q)
+                if value<intrinsic-1e-8 or value<european-1e-8: violations+=1
+            except Exception as exc:
+                unsupported+=1; values.append(None)
+        full_values[label]=values
+        full[label]={"time_grid":tg,"space_grid":xg,"cases":len(cases),
+                     "unsupported":unsupported,"intrinsic_or_european_bound_violations":violations,
+                     "elapsed_s":time.perf_counter()-began}
+    paired=[abs(a-b) for a,b in zip(full_values["100x101"],full_values["200x201"])
+            if a is not None and b is not None]
+    full["grid_difference_100x101_vs_200x201"]={"paired_cases":len(paired),
+        "max_abs":max(paired) if paired else None}
+    subset=[("c",100.,100.,.5,.02,.1,.04),("c",100.,100.,.5,.02,.25,.04),
+            ("c",100.,100.,.5,.02,.6,.04),("p",100.,100.,.5,.02,.1,.04),
+            ("p",100.,100.,.5,.02,.25,.04),("p",100.,100.,.5,.02,.6,.04)]
+    convergence=[]
+    for x in subset:
+        flag,spot,strike,t,r,v,q=x; days=round(t*365); effective_t=days/365
+        vals=[]
+        for tg,xg in ((100,101),(200,201),(400,401)):
+            process=ql.BlackScholesMertonProcess(ql.QuoteHandle(ql.SimpleQuote(spot)),
+                ql.YieldTermStructureHandle(ql.FlatForward(today,q,dc)),
+                ql.YieldTermStructureHandle(ql.FlatForward(today,r,dc)),
+                ql.BlackVolTermStructureHandle(ql.BlackConstantVol(today,cal,v,dc)))
+            option=ql.VanillaOption(
+                ql.PlainVanillaPayoff(ql.Option.Call if flag=="c" else ql.Option.Put,strike),
+                ql.AmericanExercise(today,today+days))
+            option.setPricingEngine(ql.FdBlackScholesVanillaEngine(process,tg,xg))
+            vals.append(float(option.NPV()))
+        crr1024=cr_tree(flag,spot,strike,effective_t,r,v,q,1024)
+        crr2048=cr_tree(flag,spot,strike,effective_t,r,v,q,2048)
+        convergence.append({"case":list(x),"effective_actual365_t":effective_t,
+            "grids":["100x101","200x201","400x401"],"fd_values":vals,
+            "fd_deltas":[abs(vals[i]-vals[i-1]) for i in range(1,len(vals))],
+            "independent_crr_steps":[1024,2048],"independent_crr_values":[crr1024,crr2048],
+            "abs_error_fd400_vs_crr2048":abs(vals[-1]-crr2048)})
+    print(json.dumps({"stage":"AMERICAN_FINITE_DIFFERENCE","cases":len(cases),
+        "full_grid":full,"convergence_subset":convergence,
+        "method":"QuantLib FdBlackScholesVanillaEngine / continuous r,q / Actual365 nearest whole-day maturity",
+        "scope":"synthetic only; no market data, orders, fills, or runtime integration"},sort_keys=True))
 
 def main():
     if sys.platform!="win32" or sys.version_info[:2]!=(3,12):
@@ -352,7 +359,7 @@ def main():
                     "license":(dist.metadata.get("License") or "")[:120],
                     "requires_python":dist.metadata.get("Requires-Python"),
                     "requires_dist":dist.metadata.get_all("Requires-Dist",[]) or []},sort_keys=True))
-        out=run([py,str(pathlib.Path(__file__).resolve()),"--measure"],600)
+        out=run([py,str(pathlib.Path(__file__).resolve()),"--measure-fd"],600)
         print(out.strip())
 
 def measure():
