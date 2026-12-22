@@ -449,3 +449,8 @@ Native TypeScript OLS market-model event study; no repo or dependency needed. `s
 ## NWS-004 IV crush and event/expiry risk — 2026-12-22
 
 Reused native `option-events.ts` source freshness/event gate and `option-volatility.ts` ATM30, IV history and 10/20/30% volatility-only stress. Added `event-iv-risk.ts` to require calendar coverage through expiry; near earnings or elevated IV is `RISK_PRESENT`; stale/incomplete coverage and unknown IV remain `UNKNOWN`; a covered no-flag window is not clearance (`clearanceAllowed=false`). Four synthetic tests; CI 51164571648/job 158018344544 SUCCESS (governance validation, npm test and build). No new repo/dependency, paid feed, provider request, P&L estimate, historical event result, runtime wiring, or option selection/order effect. V6-RISK-0009 remains OPEN because provider completeness and longer-expiry coverage remain unverified. See `docs/v6/NWS-004-IV-CRUSH-RISK.md`.
+
+
+## NWS-005 untrusted news boundary — 2026-12-22
+
+No new repository or dependency. Existing `normalizeEvent`/`newsStore` process transient source body, persist normalized fields only, validate source-host URLs, and use deterministic exact-fact rules. Added `newsModelFeatures` as a versioned fixed-key allowlist of enums and validated issuer symbols; source prose, URL, summary, rationale, company names and body are omitted. Two synthetic prompt-injection projection tests pass. Current decision/news path contains no LLM API call. Source title is retained as untrusted local display metadata and rendered as a React text node; no raw body is uploaded to public GitHub/Notion. This boundary is not a claim of complete injection detection or model sandboxing. See `docs/v6/NWS-005-UNTRUSTED-NEWS.md`.

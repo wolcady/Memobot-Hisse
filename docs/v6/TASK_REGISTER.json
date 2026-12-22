@@ -2140,10 +2140,18 @@
       "id": "V6-NWS-005",
       "phase_id": "V6-NWS",
       "title": "Untrusted haber",
-      "status": "PLANNED",
+      "status": "IMPLEMENTED",
       "plan_page": 33,
-      "evidence": [],
-      "acceptance": null,
+      "evidence": [
+        "docs/v6/NWS-005-UNTRUSTED-NEWS.md",
+        "server/news/model-boundary.ts",
+        "server/news/model-boundary.test.ts",
+        "server/news/normalize.ts — bounded, allowlisted source URL/entity and deterministic fact parsing; raw body transient and omitted from NewsEvent",
+        "server/news/store.ts — persists normalized NewsEvent payload, not source body",
+        "src/components/BistNews.tsx — source title rendered as React text node",
+        "Two deterministic synthetic prompt-injection boundary tests pass locally; full CI pending. No LLM call or new external model path."
+      ],
+      "acceptance": "Raw body is not retained in normalized event/storage and is not included in the versioned fixed-key model feature projection; projection excludes all free text/URL/company names, validates enums, and rejects invalid normalized features. Source title remains untrusted display metadata and renders as React text. Current news/decision path has no LLM API call. Two synthetic attack-string tests pass; full CI pending. No public raw content, new dependency, training, runtime or order change.",
       "commit_sha": null,
       "ci_run_id": null,
       "resource_status": "UNKNOWN"
