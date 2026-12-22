@@ -630,12 +630,23 @@
           "retest_evidence": [],
           "approval_ref": "20.12.2026 — owner: 'onaylıyorum' in response to transfer of unresolved XPH-0010 to V6-OQT-006 (Chain replay), with existing safeguards intact; no real archive verification or source/operational authorization.",
           "deferred_to_task_id": null
+        },
+        {
+          "status": "IN_PROGRESS",
+          "reason": "OQT-006 retest found the registered dataset catalog empty and actual chain coverage/entitlement UNKNOWN. Replay scope fails closed and labels synthetic separately; no actual rejected-candidate archive was produced. Preserve the finding as open and nonblocking; no waiver or operational permission.",
+          "evidence": [
+            "docs/v6/OQT-006-CHAIN-REPLAY.md",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/51121030138"
+          ],
+          "commit_sha": "3a9e16ef142ad89b741a0a2669fab6d93871e28f",
+          "ci_run_id": 51121030138,
+          "acceptance_evidence": [],
+          "retest_evidence": [
+            "Seven synthetic scope/coverage tests passed; historical chain and entitlement remain UNKNOWN; performance and order outputs disabled."
+          ],
+          "approval_ref": null,
+          "deferred_to_task_id": null
         }
-      ],
-      "reason": "OQT-006 retest confirms the V6 dataset catalog is empty and actual historical chain coverage/entitlement remain UNKNOWN. The replay-scope gate fails closed and preserves synthetic/indicative/OPRA separation; no actual rejected-candidate archive was produced, so the original finding remains IN_PROGRESS, MEDIUM/nonblocking, with no waiver or operational permission.",
-      "retest_evidence": [
-        "OQT-006 CI 51121030138/job 157866392703 SUCCESS: seven synthetic scope/coverage tests; no historical real-chain evidence; empty dataset register; actual entitlement remains UNKNOWN; all order/performance flags disabled.",
-        "docs/v6/OQT-006-CHAIN-REPLAY.md — scope restriction only, actual rejected-candidate archive requirement remains open."
       ]
     },
     {
