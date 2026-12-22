@@ -632,8 +632,24 @@
           "deferred_to_task_id": null
         },
         {
+          "status": "VALIDATING",
+          "reason": "OQT-006 retest confirms the catalog is empty and actual chain coverage/entitlement UNKNOWN. The replay scope fails closed and labels synthetic separately; no actual rejected-candidate archive was produced. Keep the finding open/nonblocking; no waiver or operational permission.",
+          "evidence": [
+            "docs/v6/OQT-006-CHAIN-REPLAY.md",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/51121030138"
+          ],
+          "commit_sha": "3a9e16ef142ad89b741a0a2669fab6d93871e28f",
+          "ci_run_id": 51121030138,
+          "acceptance_evidence": [],
+          "retest_evidence": [
+            "Seven synthetic scope/coverage tests passed; historical chain and entitlement remain UNKNOWN; performance and order outputs disabled."
+          ],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        },
+        {
           "status": "IN_PROGRESS",
-          "reason": "OQT-006 retest found the registered dataset catalog empty and actual chain coverage/entitlement UNKNOWN. Replay scope fails closed and labels synthetic separately; no actual rejected-candidate archive was produced. Preserve the finding as open and nonblocking; no waiver or operational permission.",
+          "reason": "OQT-006 retest confirms the catalog is empty and actual chain coverage/entitlement UNKNOWN. The replay scope fails closed and labels synthetic separately; no actual rejected-candidate archive was produced. Keep the finding open/nonblocking; no waiver or operational permission.",
           "evidence": [
             "docs/v6/OQT-006-CHAIN-REPLAY.md",
             "https://github.com/wolcady/Memobot-Hisse/actions/runs/51121030138"
