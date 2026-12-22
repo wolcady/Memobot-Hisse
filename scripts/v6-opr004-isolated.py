@@ -9,7 +9,7 @@ def run(args, timeout=300):
 
 def resolve(py, report):
     run([py,"-m","pip","--isolated","install","--dry-run","--report",str(report),
-         "--index-url","https://pypi.org/simple","--no-cache-dir","--only-binary=:all:","--ignore-installed","arch==9.0.0"],240)
+         "--index-url","https://pypi.org/simple","--no-cache-dir","--only-binary=:all:","--ignore-installed","arch==9.0.0","packaging","typing-extensions"],240)
     rows={}
     for item in json.loads(report.read_text(encoding="utf-8")).get("install",[]):
         m=item.get("metadata",{}); d=item.get("download_info",{}); hashes=d.get("archive_info",{}).get("hashes",{})
