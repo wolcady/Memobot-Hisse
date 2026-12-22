@@ -373,7 +373,9 @@ def measure():
       "model_price_is_market_price":False,"paper_fill_claim":False,"production_adoption":False}))
 
 if __name__=="__main__":
-    if "--measure" in sys.argv:
+    if "--measure-fd" in sys.argv:
+        measure_fd()
+    elif "--measure" in sys.argv:
         measure()
     else:
         main()
