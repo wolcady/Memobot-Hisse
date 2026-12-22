@@ -1847,7 +1847,9 @@
         "SVI per-expiry fit max RMSE 6.39555e-5 total variance (limit 0.005); SABR beta 0.7 max RMSE 0.00142633 IV (limit 0.02); all ten fit diagnostics converged. Some SVI parameters approached search bounds at 60–365D, so calibration parameters are diagnostics and not stable parameter estimates.",
         "Arbitrage checks on the tested discrete grid: 0 call monotonicity, 0 call convexity, 0 calendar total-variance, 0 put-call parity violations; max parity error 4.2633e-14 USD/share. These checks do not prove continuum arbitrage freedom.",
         "Environment: Windows Server 2025, CPython 3.12.10 x64, reported CPU count 4. Peak working set and target-PC resource use UNKNOWN. Market data NONE; orders NONE.",
-        "docs/v6/OPR-003-IV-SURFACE.md"
+        "docs/v6/OPR-003-IV-SURFACE.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51031692423",
+        "Acceptance-record CI 51032674934 / job 157560446898 FAILURE: V6 CI gate required the exact task CI URL as an evidence string. The proof run, implementation SHA and run ID match; the missing URL is added above for the corrected record CI."
       ],
       "acceptance": "ACCEPTED — synthetic mathematical research reference only. Deterministic 252-observation IV rank/percentile, separate 21-session realized volatility, nearest-node 25-delta skew and five-expiry term structure; 45/45 synthetic cells eligible; SVI/SABR fit diagnostics pass preregistered residual limits; zero discrete strike monotonicity/convexity, calendar total-variance and put-call parity violations; 82/90 library IV cases pass with 8 boundary/low-vega cases fail-closed; missing, duplicate, nonfinite and flat-history controls fail closed. Real clean-chain SVI/SABR remains DISABLED. No market data, observed premium/fill, production dependency, runtime, model or order activation.",
       "commit_sha": "908f64242c8367fe1482b1c0d3f3243bb367a7f5",
