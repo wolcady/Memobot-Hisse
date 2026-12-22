@@ -122,6 +122,13 @@ jobs:
         run: |
           python scripts/v6-opr002-isolated.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: OPR-003 isolated synthetic IV surface benchmark
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/v6-foundation' && contains(github.event.head_commit.message, '[opr003-isolated]') }}
+        shell: pwsh
+        timeout-minutes: 15
+        run: |
+          python scripts/v6-opr003-isolated.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - run: npm ci
       - name: SEC-003 native npm SBOM identity coverage
         if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/v6-foundation' && contains(github.event.head_commit.message, '[sec003-sbom]') }}
