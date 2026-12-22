@@ -75,3 +75,6 @@ Task start authorizes scoped research and deterministic benchmark design only. N
 ## Isolated execution gate history (2026-12-22)
 
 The first isolated run, CI 50992322910, resolved the exact candidate closure and OSV queried all 11 resolved PyPI package identities with zero findings. Candidate wheels were downloaded with SHA-256 requirements and installed into a temporary Python 3.12 virtual environment; pip check passed. The harness then attempted to import the candidate packages in the outer runner interpreter instead of the venv and stopped before pricing; no benchmark measurement was produced. The follow-up harness correction is commit 9a87a0f87a9cc3a74fcdd5726ffaa9de002b2bb8, CI 50992916169 SUCCESS, but its conditional OPR step was skipped because that commit message did not contain the task trigger. No parity or performance result is claimed from either run. Current branch execution is still pending.
+
+
+The next run, CI 50993340679, repeated the 11-package OSV query with zero findings. It stopped at the hash-locked wheel download because the generated temporary requirements file contained an incorrectly escaped line separator; no candidate installation or pricing measurement occurred. The script correction is being recorded and the corrected run is the next evidence gate. No parity/performance result is claimed.

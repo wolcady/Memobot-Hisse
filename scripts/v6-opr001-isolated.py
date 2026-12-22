@@ -241,7 +241,7 @@ def main():
         run([sys.executable,"-m","venv",str(venv)],120)
         py=str(venv/"Scripts"/"python.exe")
         lock=pathlib.Path(d)/"resolved.lock"
-        lock.write_text("".join(f'{x["name"]}=={x["version"]} --hash=sha256:{x["sha256"]}\\n'
+        lock.write_text("".join(f'{x["name"]}=={x["version"]} --hash=sha256:{x["sha256"]}\n'
                                 for x in rows.values()),encoding="ascii")
         wheels=pathlib.Path(d)/"wheels"; wheels.mkdir()
         run([sys.executable,"-m","pip","--isolated","download","--index-url","https://pypi.org/simple",
