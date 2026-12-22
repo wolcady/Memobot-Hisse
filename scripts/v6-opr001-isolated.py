@@ -265,7 +265,7 @@ def measure_fd():
     dc=ql.Actual365Fixed(); cal=ql.NullCalendar()
     cases=list(grid())
     full={}; full_values={}
-    for tg,xg,label in ((100,101,"100x101"),(200,201,"200x201")):
+    for tg,xg,label in ((100,101,"100x101"),(200,201,"200x201"),(400,401,"400x401"),(800,801,"800x801")):
         began=time.perf_counter(); values=[]; violations=0; unsupported=0
         for x in cases:
             flag,spot,strike,t,r,v,q=x; days=round(t*365); effective_t=days/365
@@ -288,10 +288,11 @@ def measure_fd():
         full[label]={"time_grid":tg,"space_grid":xg,"cases":len(cases),
                      "unsupported":unsupported,"intrinsic_or_european_bound_violations":violations,
                      "elapsed_s":time.perf_counter()-began}
-    paired=[abs(a-b) for a,b in zip(full_values["100x101"],full_values["200x201"])
-            if a is not None and b is not None]
-    full["grid_difference_100x101_vs_200x201"]={"paired_cases":len(paired),
-        "max_abs":max(paired) if paired else None}
+    for left,right in (("100x101","200x201"),("200x201","400x401"),("400x401","800x801")):
+        paired=[abs(a-b) for a,b in zip(full_values[left],full_values[right])
+                if a is not None and b is not None]
+        full["grid_difference_"+left+"_vs_"+right]={"paired_cases":len(paired),
+            "max_abs":max(paired) if paired else None}
     subset=[("c",100.,100.,.5,.02,.1,.04),("c",100.,100.,.5,.02,.25,.04),
             ("c",100.,100.,.5,.02,.6,.04),("p",100.,100.,.5,.02,.1,.04),
             ("p",100.,100.,.5,.02,.25,.04),("p",100.,100.,.5,.02,.6,.04)]
