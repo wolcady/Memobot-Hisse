@@ -1860,11 +1860,13 @@
       "id": "V6-OPR-004",
       "phase_id": "V6-OPR",
       "title": "Volatilite tahmini",
-      "status": "IN_PROGRESS",
+      "status": "CI_PENDING",
       "plan_page": 31,
       "evidence": [
         "docs/v6/OPR-004-START.md",
-        "Task entry verified at 30e2bd0ace1295fd39869d2258518dd5259f1883; latest CI 51032979575 SUCCESS; OPR-001/002/003 accepted. OPR-004 measurement not yet run; no technical acceptance."
+        "Task entry verified at 30e2bd0ace1295fd39869d2258518dd5259f1883; latest CI 51032979575 SUCCESS; OPR-001/002/003 accepted. OPR-004 measurement not yet run; no technical acceptance.",
+        "Start/protocol commit 2838fe581fb3aa73f00926fb70a9f24f4f8d6bfa / CI 51034622401 / job 157567141398 SUCCESS; governance, npm test and build PASS. Frozen synthetic design, scoring and gate in docs/v6/OPR-004-START.md; isolated measurement implementation submitted separately. No measurement or acceptance yet.",
+        "arch 9.0.0 official PyPI metadata reviewed: NCSA license expression, Python >=3.10, no file provenance; exact dependency, wheel, advisory and runtime results pending isolated measurement. Candidate remains unadopted."
       ],
       "acceptance": null,
       "commit_sha": null,

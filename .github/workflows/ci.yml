@@ -129,6 +129,13 @@ jobs:
         run: |
           python scripts/v6-opr003-isolated.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: OPR-004 isolated synthetic volatility forecast
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/v6-foundation' && contains(github.event.head_commit.message, '[opr004-isolated]') }}
+        shell: pwsh
+        timeout-minutes: 8
+        run: |
+          python scripts/v6-opr004-isolated.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - run: npm ci
       - name: SEC-003 native npm SBOM identity coverage
         if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/v6-foundation' && contains(github.event.head_commit.message, '[sec003-sbom]') }}
