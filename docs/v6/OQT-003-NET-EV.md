@@ -32,6 +32,8 @@ Execution costs now reconcile exactly: entry half-spread, entry slippage, exit s
 
 Review found that the initial arithmetic charged a two-sided fee and modeled a spread/slippage exit at expiry, and return on premium subtracted premium twice. These were corrected: expiry has no synthetic closing quote, charges one entry-side fee and an in-the-money exercise fee; premium return is net PnL divided by premium paid. The theta-only expiry sensitivity holds spot at entry spot, excluding direction move. Focused tests assert exact expiry PnL/cost and return arithmetic.
 
+The first accounting-regression run [51088775079](https://github.com/wolcady/Memobot-Hisse/actions/runs/51088775079) exposed a floating-point equality assertion (20.900000000000016 versus 20.9), not an accounting discrepancy; assertion now uses a 1e-10 arithmetic tolerance.
+
 ## Tests
 Focused synthetic test file covers independent positive-signal option veto, deterministic scenario distribution, expiry CALL/PUT intrinsic, exercise fee handling, theta and IV-crush direction, spread/slippage/fee monotonicity, cohort isolation, weight/duplicate/invalid-input/time boundaries, and a BSM regression anchor. No OPR full-grid rerun.
 
