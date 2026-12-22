@@ -1867,7 +1867,8 @@
         "Task entry verified at 30e2bd0ace1295fd39869d2258518dd5259f1883; latest CI 51032979575 SUCCESS; OPR-001/002/003 accepted. OPR-004 measurement not yet run; no technical acceptance.",
         "Start/protocol commit 2838fe581fb3aa73f00926fb70a9f24f4f8d6bfa / CI 51034622401 / job 157567141398 SUCCESS; governance, npm test and build PASS. Frozen synthetic design, scoring and gate in docs/v6/OPR-004-START.md; isolated measurement implementation submitted separately. No measurement or acceptance yet.",
         "arch 9.0.0 official PyPI metadata reviewed: NCSA license expression, Python >=3.10, no file provenance; exact dependency, wheel, advisory and runtime results pending isolated measurement. Candidate remains unadopted.",
-        "Measurement CI 51036568872 / job 157573781174 FAILURE before package preflight: Windows CP1252 could not decode pip resolution JSON. No package installation, model fit or result was produced. Fix is explicit UTF-8 report decoding only; protocol, data, model, tolerances and candidate pin unchanged."
+        "Measurement CI 51036568872 / job 157573781174 FAILURE before package preflight: Windows CP1252 could not decode pip resolution JSON. No package installation, model fit or result was produced. Fix is explicit UTF-8 report decoding only; protocol, data, model, tolerances and candidate pin unchanged.",
+        "Retry measurement CI 51036866298 / job 157574799443 failed at isolated environment `pip check`: main interpreter packaging was considered already installed during resolution and omitted from temporary wheelhouse. No model measurement ran. Fix forces a complete dependency resolution with --ignore-installed; package pin and protocol unchanged."
       ],
       "acceptance": null,
       "commit_sha": null,
