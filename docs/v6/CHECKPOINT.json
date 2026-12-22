@@ -2,16 +2,16 @@
   "schema_version": "1.1.0",
   "plan_version": "1.1",
   "phase_id": "V6-OPR",
-  "task_id": "V6-OPR-005",
+  "task_id": "V6-OPR-006",
   "branch": "v6-foundation",
-  "base_sha": "f8bfd79c0218490ed22df20e99463ae176db6c90",
+  "base_sha": "56bb5203afd796a5706e3f42dfcdc9d1ae335eb2",
   "main_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
-  "head_sha": "cf4d620654f607b025265067814f6cefff678c80",
-  "ci_run_id": 51043057599,
+  "head_sha": "943863645bb7303c2703e7e962925c94c7677f8c",
+  "ci_run_id": 51045618045,
   "status": "DONE",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "Last accepted task V6-OPR-005 at cf4d620654f607b025265067814f6cefff678c80 / CI 51043057599 SUCCESS. V6-OPR-006 preregistered at entry HEAD 56bb5203afd796a5706e3f42dfcdc9d1ae335eb2 after branch CI 51044408500 SUCCESS. Synthetic valuation/premium gap, uncertainty, spread and cost test pending. Target-PC resources UNKNOWN; no activation.",
+  "note": "V6-OPR-006 accepted for deterministic synthetic mathematical/cost arithmetic at 943863645bb7303c2703e7e962925c94c7677f8c / CI 51045618045 SUCCESS, job 157604530583. 54 BSM base cases, 2,916 synthetic quote/round-trip cost cases; repeat, quote bounds, spread/fee monotonicity, parity and gap arithmetic PASS. No real quote/fill or trade claim. Peak memory/target-PC UNKNOWN. OPR phase 6/6 task acceptance complete; phase closure still requires incoming cross-phase audit and final closure records/CI.",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",
@@ -30,7 +30,7 @@
     "execution": "CI_ONLY",
     "runtime_change": false,
     "measurement": "UNKNOWN",
-    "reason": "OPR-005 completed on bounded hosted CI; OPR-006 bounded CPU synthetic test pending. Target PC resources UNKNOWN.",
+    "reason": "Hosted Windows synthetic model/cost experiment completed in 0.009s; peak working set unavailable and target-PC resources UNKNOWN. No local activation.",
     "shared_schedule": "NO_RUNTIME_CHANGE"
   }
 }

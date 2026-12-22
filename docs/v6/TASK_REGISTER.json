@@ -1910,15 +1910,17 @@
       "id": "V6-OPR-006",
       "phase_id": "V6-OPR",
       "title": "Model değer ve maliyet",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "plan_page": 31,
       "evidence": [
         "docs/v6/OPR-006-START.md",
-        "Entry HEAD 56bb5203afd796a5706e3f42dfcdc9d1ae335eb2; latest CI 51044408500 SUCCESS; OPR-005 accepted. OPR-006 measurement pending."
+        "docs/v6/OPR-006-MONTE-CARLO-COSTS.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51045618045",
+        "Measurement job 157604530583: governance, OPR-006, npm test and build SUCCESS; 54 base cases, 2,916 quote/cost cases; all acceptance checks PASS; peak working set and target-PC resources UNKNOWN."
       ],
-      "acceptance": "Preregistered synthetic BSM fair value vs synthetic market premium gaps, model-uncertainty envelope, bid/ask spread, fees, and round-trip exit costs. Require deterministic exact repeat, finite nonnegative prices, quote bounds, parity, gap identity, symmetric spread costs, fee/spread monotonicity, fail-closed inputs and bounded CPU completion. No fill/trading or production claim.",
-      "commit_sha": null,
-      "ci_run_id": null,
+      "acceptance": "ACCEPT for deterministic synthetic mathematical/cost arithmetic only. 54 European theoretical BSM cases and 2,916 synthetic premium/spread/fee/round-trip cost scenarios. Exact repeat, finite nonnegative prices, quote bounds/spread arithmetic, parity, premium-gap identity, symmetric gross spread losses, monotonic spread/fee cost and fail-closed input checks all passed. Model uncertainty is a deterministic wide stress envelope, not calibrated confidence. No observed quote/fill, trade/edge/expected-return claim, dependency, production runtime/model/risk/order/deployment activation. Hosted measurement 0.009s; peak working set and target-PC resources UNKNOWN.",
+      "commit_sha": "943863645bb7303c2703e7e962925c94c7677f8c",
+      "ci_run_id": 51045618045,
       "resource_status": "UNKNOWN"
     },
     {
