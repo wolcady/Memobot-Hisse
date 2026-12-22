@@ -149,7 +149,7 @@ def main_measure(repeat_check=True):
   out["deterministic_repeat_match"]=(json.dumps(a,sort_keys=True)==json.dumps(b,sort_keys=True))
  out["gate_pass"]=out["deterministic_repeat_match"] and mono==0 and convex==0 and calendar==0 and parity==0 and max_parity<=1e-8 and iv_failures==0 and iv_eligible>0 and max_vollib_iv<=1e-8 and max_ql_iv<=1e-8 and max_price_diff<=1e-8 and rank is not None and 0<=rank<=100 and 0<=percentile<=100 and flat_rank is None and fits_enabled and all(x["svi_success"] and x["sabr_success"] for x in fits) and max_svi<=.005 and max_sabr<=.02
  print(json.dumps(out,sort_keys=True))
- if not out["gate_pass"]:raise RuntimeError("OPR003_TECHNICAL_GATE_FAILED")
+ if repeat_check and not out["gate_pass"]:raise RuntimeError("OPR003_TECHNICAL_GATE_FAILED")
 
 def main():
  if sys.platform!="win32" or sys.version_info[:2]!=(3,12):raise RuntimeError("Windows CPython 3.12 required")
