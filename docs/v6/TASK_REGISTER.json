@@ -1772,9 +1772,12 @@
       "id": "V6-OPR-001",
       "phase_id": "V6-OPR",
       "title": "Fiyatlama benchmark",
-      "status": "PLANNED",
+      "status": "IN_PROGRESS",
       "plan_page": 31,
-      "evidence": [],
+      "evidence": [
+        "docs/v6/OPR-001-PRICING-BENCHMARK.md",
+        "Master Plan V1.1 p.31: QuantLib and Vollib benchmark against Black-Scholes-Merton, American exercise binomial/finite difference, dividends, rates, calendar and multiplier."
+      ],
       "acceptance": null,
       "commit_sha": null,
       "ci_run_id": null,
