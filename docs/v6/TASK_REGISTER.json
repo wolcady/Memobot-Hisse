@@ -1796,9 +1796,12 @@
       "id": "V6-OPR-002",
       "phase_id": "V6-OPR",
       "title": "Greeks ve IV solver",
-      "status": "PLANNED",
+      "status": "IN_PROGRESS",
       "plan_page": 31,
-      "evidence": [],
+      "evidence": [
+        "docs/v6/OPR-002-GREEKS-IV.md",
+        "Task start: head 179271def02d8f1e5f9b60283f23584fcbe52f77; Main d787b3c9808a5fc55255213a3ca35bc1cecc2cf7; prior CI 51009625563 SUCCESS. Reuse accepted OPR-001 synthetic package closure/security and BSM baseline; do not repeat installs or OPR-001. No app dependency/runtime activation."
+      ],
       "acceptance": null,
       "commit_sha": null,
       "ci_run_id": null,

@@ -1,0 +1,28 @@
+# V6-OPR-002 — Greeks ve IV solver
+
+Status: IN_PROGRESS (task-start record; measurement not run). Repo wolcady/Memobot-Hisse, branch v6-foundation. Paper Only, 0 TL; Main/V5 unchanged.
+
+## Verified start point
+- Branch HEAD: 179271def02d8f1e5f9b60283f23584fcbe52f77.
+- Main: d787b3c9808a5fc55255213a3ca35bc1cecc2cf7.
+- Latest CI: 51009625563 SUCCESS; no active CI at task start.
+- OPR-001 accepted synthetic BSM/library baseline and package closure/security evidence are reused. No repeat installation or source preflight.
+
+## Scope
+Validate European BSM Delta, Gamma, Theta, Vega and Rho signs and units against independent analytic formulas and central finite differences; validate implied-volatility inversion, no-arbitrage bounds and synthetic bid/ask IV intervals. These are mathematical references only. No option chain, market premium, broker quote or fill is used.
+
+## Preregistered conventions and grid
+- USD/share, spot and strike in USD/share; multiplier 100 only for explicitly reported contract-scaled Greeks. Rates and dividend yields are continuously compounded annual decimals; volatility annualized decimal; time in ACT/365F years.
+- European calls and puts; zero and nonzero continuous dividend yield; rates {-0.05, 0, 0.05}; q {0, 0.03}; T {1/365, 7/365, 30/365, 0.5, 2}; S/K ratios {0.7, 0.9, 1.0, 1.1, 1.3}; sigma {0.05, 0.2, 0.8}; deterministic Cartesian grid plus explicit expiry/zero-vol limits.
+- Analytic BSM formulas are the primary Greek reference. Independently perturb S, calendar time-to-expiry, sigma and r using central differences; use relative step 1e-4, with one-sided boundary checks where necessary. Units: Delta shares/share, Gamma 1/share, Theta USD/share/day (calendar-time decay), Vega USD/share per 1.00 volatility (also show per 1 vol point = /100), Rho USD/share per 1.00 rate (also show per 1 percentage point = /100). Confirm put-call relationships where applicable.
+- IV solver must check European price bounds before root finding; reject below/above-bound prices, report sigma=0 or non-unique/infinite boundary cases explicitly, and never silently clip. Use a deterministic bracket and safeguarded solver with a declared residual tolerance. Compare recovered sigma to generating sigma.
+- Synthetic bid/ask prices are generated from known IV endpoints on the same contract; require monotonicity and bid-IV <= ask-IV, preserving price-to-IV mapping. Inconsistent/crossed/out-of-bound quotes are rejected; no quote is represented as observed market data.
+
+## Acceptance gates to apply before measurement
+- All analytic Greeks finite and sign/unit/put-call identities correct on supported nondegenerate cells; central finite-difference agreement within absolute/relative tolerances declared in the measurement implementation before the confirmatory CI.
+- IV round-trip absolute volatility error <= 1e-8 on interior cases and price residual <= 1e-8 USD/share; all rejected/boundary cases correctly classified; zero accepted out-of-bound prices.
+- Bid/ask synthetic IV ordering correct for all supported cases; invalid inputs, zero time, zero volatility, deep ITM/OTM and low-vega instability are documented and fail closed.
+- Candidate/library comparison only against independent formulas. CI pass alone is not technical acceptance. Report exact package/version, environment, runtime/RSS if measurable, unsupported/errors and hosted-runner limitations.
+
+## Execution and constraints
+Use only the already audited, previously authorized isolated Windows CI package closure if needed; do not install new candidates or dependencies. Synthetic inputs only. No market data, paid source, application dependency/lockfile edit, model/runtime/production integration, real fill claim or target-PC activation. Keep a single OPR task and one prioritized CI. Do not push while a CI is active.
