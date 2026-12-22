@@ -1860,9 +1860,12 @@
       "id": "V6-OPR-004",
       "phase_id": "V6-OPR",
       "title": "Volatilite tahmini",
-      "status": "PLANNED",
+      "status": "IN_PROGRESS",
       "plan_page": 31,
-      "evidence": [],
+      "evidence": [
+        "docs/v6/OPR-004-START.md",
+        "Task entry verified at 30e2bd0ace1295fd39869d2258518dd5259f1883; latest CI 51032979575 SUCCESS; OPR-001/002/003 accepted. OPR-004 measurement not yet run; no technical acceptance."
+      ],
       "acceptance": null,
       "commit_sha": null,
       "ci_run_id": null,
