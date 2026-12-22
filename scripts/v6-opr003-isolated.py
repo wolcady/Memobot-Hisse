@@ -1,10 +1,5 @@
 """OPR-003 isolated Windows synthetic IV surface benchmark."""
 import importlib.util,json,math,os,pathlib,platform,random,subprocess,sys,tempfile
-from scipy.optimize import least_squares
-import QuantLib as ql
-from vollib.black_scholes_merton import black_scholes_merton
-from vollib.black_scholes_merton.implied_volatility import implied_volatility
-from vollib.black_scholes_merton.greeks.analytical import delta as vollib_delta
 
 def run(args,timeout=300):
  p=subprocess.run(args,text=True,capture_output=True,timeout=timeout)
@@ -49,8 +44,14 @@ def sabr_iv(fwd,strike,t,alpha,rho,nu,beta=.7):
  corr=(one*one*alpha*alpha/(24*fk**one)+rho*beta*nu*alpha/(4*power)+(2-3*rho*rho)*nu*nu/24)
  return alpha/den*zx*(1+t*corr)
 
-def main_measure():
+def main_measure(repeat_check=True):
  if sys.platform!="win32" or sys.version_info[:2]!=(3,12):raise RuntimeError("Windows CPython 3.12 required")
+ from scipy.optimize import least_squares
+ import QuantLib as ql
+ from vollib.black_scholes_merton import black_scholes_merton
+ from vollib.black_scholes_merton.implied_volatility import implied_volatility
+ from vollib.black_scholes_merton.greeks.analytical import delta as vollib_delta
+ import contextlib,io
  today=ql.Date(2,1,2026);ql.Settings.instance().evaluationDate=today
  s0=100.;r=.02;q=.01;days=[30,60,90,180,365];ks=[-.4,-.3,-.2,-.1,0,.1,.2,.3,.4]
  grid=[];max_vollib_iv=0.;max_ql_iv=0.;max_price_diff=0.
@@ -112,7 +113,15 @@ def main_measure():
  fits_enabled=valid_complete
  max_svi=max(x["svi_rmse_total_variance"] for x in fits);max_sabr=max(x["sabr_rmse_iv"] for x in fits)
  out={"stage":"OPR003_SYNTHETIC_IV_SURFACE","environment":{"python":sys.version,"os":platform.platform(),"cpu_count":os.cpu_count(),"peak_working_set_bytes":peak(),"market_data":"NONE","quotes":"SYNTHETIC_ONLY","orders":"NONE"},"seed":12003,"history_count":252,"grid":{"expiries_days":days,"log_moneyness_nodes":ks,"cells":len(grid),"eligible":valid_complete},"iv_rank":{"current":current,"min":lo,"max":hi,"rank_pct":rank,"percentile_pct":percentile,"flat_history":"UNDEFINED"},"realized_volatility":{"sessions":21,"annualized_sample_std":rv},"implied_volatility":{"atm_by_expiry":[{"days":d,"iv":byday[d][4]["iv"],"total_variance":byday[d][4]["iv"]**2*d/365.} for d in days],"skew_25d_put_minus_call":skew,"put_node_k":putrow["k"],"call_node_k":callrow["k"]},"calibration":{"enabled":fits_enabled,"model":"SVI raw total variance; Hagan SABR beta=0.7; per-expiry least-squares diagnostics","fits":fits,"max_svi_rmse_total_variance":max_svi,"max_sabr_rmse_iv":max_sabr},"arbitrage_checks":{"call_monotonic_violations":mono,"call_convexity_violations":convex,"calendar_total_variance_violations":calendar,"put_call_parity_violations":parity,"max_put_call_parity_error":max_parity},"reference_parity":{"vollib_max_iv_error":max_vollib_iv,"quantlib_max_iv_error":max_ql_iv,"max_price_difference":max_price_diff},"negative_controls":invalid,"tolerances":{"strike_price_usd_share":1e-8,"calendar_total_variance":1e-10,"library_iv_abs":1e-8,"library_price_abs_usd_share":1e-8,"deterministic_repeat_abs":1e-12,"svi_rmse_total_variance_max":.005,"sabr_rmse_iv_max":.02}}
- out["gate_pass"]=mono==0 and convex==0 and calendar==0 and parity==0 and max_parity<=1e-8 and max_vollib_iv<=1e-8 and max_ql_iv<=1e-8 and max_price_diff<=1e-8 and rank is not None and 0<=rank<=100 and 0<=percentile<=100 and flat_rank is None and fits_enabled and all(x["svi_success"] and x["sabr_success"] for x in fits) and max_svi<=.005 and max_sabr<=.02
+ out["deterministic_repeat_match"]=True
+ if repeat_check:
+  capture=io.StringIO()
+  with contextlib.redirect_stdout(capture): main_measure(False)
+  twin=json.loads(capture.getvalue().splitlines()[-1])
+  a={k:v for k,v in out.items() if k not in ("environment","gate_pass","deterministic_repeat_match")}
+  b={k:v for k,v in twin.items() if k not in ("environment","gate_pass","deterministic_repeat_match")}
+  out["deterministic_repeat_match"]=(json.dumps(a,sort_keys=True)==json.dumps(b,sort_keys=True))
+ out["gate_pass"]=out["deterministic_repeat_match"] and mono==0 and convex==0 and calendar==0 and parity==0 and max_parity<=1e-8 and max_vollib_iv<=1e-8 and max_ql_iv<=1e-8 and max_price_diff<=1e-8 and rank is not None and 0<=rank<=100 and 0<=percentile<=100 and flat_rank is None and fits_enabled and all(x["svi_success"] and x["sabr_success"] for x in fits) and max_svi<=.005 and max_sabr<=.02
  print(json.dumps(out,sort_keys=True))
  if not out["gate_pass"]:raise RuntimeError("OPR003_TECHNICAL_GATE_FAILED")
 

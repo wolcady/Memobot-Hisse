@@ -1833,7 +1833,8 @@
         "docs/v6/OPR-003-START.md",
         "Master Plan V1.1 p.31 / PLAN_SCOPE.json V6-OPR-003; synthetic-only and data-absent disabled gate preregistered before measurement.",
         "Start CI 51027828925 / job 157543906433 FAILURE: checkpoint temporarily pointed at unaccepted OPR-003; the handoff self-test rejected it. Corrected by restoring the last accepted OPR-002 checkpoint.",
-        "Corrected task-start commit 2d4553c71f76ce9e2fc7c43e7250d03659aaf405 / CI 51028151217 / job 157545023081 SUCCESS: governance validation, npm test and build all PASS. Checkpoint remains at last accepted OPR-002."
+        "Corrected task-start commit 2d4553c71f76ce9e2fc7c43e7250d03659aaf405 / CI 51028151217 / job 157545023081 SUCCESS: governance validation, npm test and build all PASS. Checkpoint remains at last accepted OPR-002.",
+        "Measurement CI 51029278311 / job 157548843785 FAILURE: governance self-test rejected duplicate CI proof rows for OPR-003; only one CI_EVIDENCE row per task is permitted. The start runs remain documented in this task's evidence, and duplicate rows were removed before rerun."
       ],
       "acceptance": "Preregistered synthetic-only contract: (1) deterministic synthetic IV history with explicit lookback, rank and percentile definitions; (2) implied and realized volatility kept distinct with same horizon/annualization stated; (3) skew and term structure computed only from eligible synthetic grid; (4) SVI/SABR fit/diagnostics run only on a sufficiently complete clean synthetic chain and clearly labeled calibration diagnostics, while real/absent chain yields DISABLED; (5) call-price strike monotonicity/convexity, calendar total-variance monotonicity and put-call parity checks with fail-closed behavior. No actual market chain, market premium, fill, runtime or production use.",
       "commit_sha": null,
