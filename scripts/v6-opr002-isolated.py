@@ -47,7 +47,7 @@ def measure():
  cases=[(f,s,s*m,t,r,q,v) for f in ("c","p") for s in (50.,100.,200.) for m in (.7,.9,1.,1.1,1.3) for t in (1/365,7/365,30/365,.5,2.) for r in (-.05,0.,.05) for q in (0.,.03) for v in (.05,.2,.8)]
  abs_t=dict(delta=2e-7,gamma=2e-8,theta=2e-7,vega=2e-6,rho=2e-6);rel_t=dict(delta=2e-6,gamma=2e-5,theta=2e-5,vega=2e-5,rho=2e-5)
  stats={k:{"max_abs":0.,"over":0} for k in abs_t};qstats={k:{"max_abs":0.,"over":0} for k in abs_t}
- fd_over=0;iv_over=0;resid=0.;bands=0;bounds=0;unsupported=0;iv_unsupported=0
+ fd_over=0;iv_over=0;resid=0.;bands=0;bounds=0;unsupported=0;iv_unsupported=0;unsupported_examples=[]
  for f,s,k,t,r,q,v in cases:
   try:
    ref=analytic(f,s,k,t,r,v,q);got={"delta":vd(f,s,k,t,r,v,q),"gamma":vg(f,s,k,t,r,v,q),"theta":vt(f,s,k,t,r,v,q),"vega":vv(f,s,k,t,r,v,q)*100,"rho":vr(f,s,k,t,r,v,q)*100}
@@ -68,12 +68,14 @@ def measure():
     vl=max(.02,.8*v);vh=min(1.2,1.2*v);il=iv(price(f,s,k,t,r,vl,q),s,k,t,r,f,q);ih=iv(price(f,s,k,t,r,vh,q),s,k,t,r,f,q)
     if il>ih+1e-10 or abs(il-vl)>1e-8 or abs(ih-vh)>1e-8:bands+=1
    except Exception:iv_unsupported+=1
-  except Exception:unsupported+=1
+  except Exception as exc:
+   unsupported+=1
+   if len(unsupported_examples)<10:unsupported_examples.append(type(exc).__name__+':'+str(exc)[:180])
  invalid=[]
  for f,p in (("c",-1.),("c",101.),("p",-1.)):
   try:iv(p,100.,100.,1.,.02,f,0.);invalid.append("ACCEPTED")
   except Exception:invalid.append("REJECTED")
- out={"stage":"OPR002_MEASUREMENT","environment":{"python":sys.version,"os":platform.platform(),"cpu_count":os.cpu_count(),"peak_working_set_bytes":peak(),"market_data":"NONE","orders":"NONE"},"cases":len(cases),"vollib":stats,"quantlib":qstats,"finite_difference_failures":fd_over,"unsupported":unsupported,"no_arbitrage_violations":bounds,"iv_roundtrip_failures":iv_over,"iv_unsupported":iv_unsupported,"max_price_residual_usd_share":resid,"synthetic_bid_ask_band_failures":bands,"invalid_price_results":invalid,"tolerances":{"abs":abs_t,"rel":rel_t,"iv":1e-8,"price_residual":1e-8,"bounds":1e-10}}
+ out={"stage":"OPR002_MEASUREMENT","environment":{"python":sys.version,"os":platform.platform(),"cpu_count":os.cpu_count(),"peak_working_set_bytes":peak(),"market_data":"NONE","orders":"NONE"},"cases":len(cases),"vollib":stats,"quantlib":qstats,"finite_difference_failures":fd_over,"unsupported":unsupported,"unsupported_examples":unsupported_examples,"no_arbitrage_violations":bounds,"iv_roundtrip_failures":iv_over,"iv_unsupported":iv_unsupported,"max_price_residual_usd_share":resid,"synthetic_bid_ask_band_failures":bands,"invalid_price_results":invalid,"tolerances":{"abs":abs_t,"rel":rel_t,"iv":1e-8,"price_residual":1e-8,"bounds":1e-10}}
  out["gate_pass"]=unsupported==0 and fd_over==0 and bounds==0 and iv_over==0 and iv_unsupported==0 and bands==0 and resid<=1e-8 and all(x["over"]==0 for x in stats.values()) and all(x["over"]==0 for x in qstats.values()) and all(x=="REJECTED" for x in invalid)
  print(json.dumps(out,sort_keys=True,default=str))
  if not out["gate_pass"]:raise RuntimeError("OPR002_TECHNICAL_GATE_FAILED")

@@ -1804,7 +1804,8 @@
         "OPR-002 isolated measurement implementation and preregistered tolerances added; marker [opr002-isolated] runs the Windows synthetic-only CI job.",
         "OPR-002 measurement implementation and preregistered tolerances are in docs/v6/OPR-002-GREEKS-IV.md; marker [opr002-isolated] is Windows synthetic-only.",
         "Initial measurement CI 51015621503 failed after install/advisory pass; child result was hidden by wrapper capture. Diagnostic logging fix follows; no technical acceptance/rejection.",
-        "Logging-only diagnostic fix CI 51016199326 SUCCESS; rerunning exact preregistered synthetic measurement, no tolerance or grid changes."
+        "Logging-only diagnostic fix CI 51016199326 SUCCESS; rerunning exact preregistered synthetic measurement, no tolerance or grid changes.",
+        "Confirmatory synthetic run CI 51016557082: preinstall OSV 0 findings, install/pip check PASS; 2,700 cases all hit an exception before measurements, so technical gate FAILED. No candidate decision; diagnostic exception capture follows. Peak working set 0 treated UNKNOWN."
       ],
       "acceptance": null,
       "commit_sha": null,
