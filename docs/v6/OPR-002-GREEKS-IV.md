@@ -26,3 +26,8 @@ Validate European BSM Delta, Gamma, Theta, Vega and Rho signs and units against 
 
 ## Execution and constraints
 Use only the already audited, previously authorized isolated Windows CI package closure if needed; do not install new candidates or dependencies. Synthetic inputs only. No market data, paid source, application dependency/lockfile edit, model/runtime/production integration, real fill claim or target-PC activation. Keep a single OPR task and one prioritized CI. Do not push while a CI is active.
+## Measurement tolerances fixed before confirmatory CI
+- Greek comparison: absolute error <= absolute tolerance + relative tolerance * abs(reference). Delta: 2e-7 + 2e-6 relative; Gamma: 2e-8 + 2e-5; Theta USD/share/day: 2e-7 + 2e-5; Vega USD/share per 1.00 volatility: 2e-6 + 2e-5; Rho USD/share per 1.00 rate: 2e-6 + 2e-5.
+- Central finite-difference steps: spot 1e-4*S, time-to-expiry min(1e-4,T/4), volatility 1e-4, rate 1e-4. Vollib theta is normalized to per day; Vega and Rho to per 1.00 input change.
+- IV round-trip absolute volatility error <= 1e-8; recovered price residual <= 1e-8 USD/share; bid/ask IV ordering tolerance 1e-10; no-arbitrage price-bound tolerance 1e-10 USD/share.
+- Confirmatory success requires all supported cells within tolerance, no silently accepted invalid/boundary cases, and zero unsupported interior-grid cells.
