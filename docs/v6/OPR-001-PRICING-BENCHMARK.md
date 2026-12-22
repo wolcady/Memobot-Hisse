@@ -1,6 +1,6 @@
 # V6-OPR-001 — Pricing benchmark
 
-Status: IN_PROGRESS; task start CI pending. Repo wolcady/Memobot-Hisse, branch v6-foundation; Paper Only, 0 TL; Main/V5 unchanged.
+Status: IN_PROGRESS; task start CI 50981537888 SUCCESS. Repo wolcady/Memobot-Hisse, branch v6-foundation; Paper Only, 0 TL; Main/V5 unchanged.
 
 ## Master Plan scope
 
@@ -9,8 +9,8 @@ QuantLib and Vollib benchmark against a Black-Scholes-Merton reference; American
 ## Candidate baseline
 
 - V6-R18 QuantLib and V6-R19 py_vollib are existing research candidates, not accepted dependencies.
-- Existing ODA-001 static review for py_vollib was metadata only; exact version, source API, dependency/security state, Windows compatibility and runtime parity remain unknown. Do not repeat that audit.
-- QuantLib currently has no recorded version, pin, license or package execution evidence in the repo register.
+- Existing ODA-001 static review for py_vollib was metadata only; reuse its historical record and do not repeat that audit. This source check identifies current upstream package naming and metadata; runtime parity remains unknown.
+- QuantLib had no recorded version, pin, license or package execution evidence in the repo register before this OPR source review.
 
 ## Work boundary
 
