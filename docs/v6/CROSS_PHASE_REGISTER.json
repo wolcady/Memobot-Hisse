@@ -569,11 +569,11 @@
       "title": "Opsiyon replay yalnız geçmişte kabul edilmiş sanal pozisyonları kapsıyor; reddedilen zincir adaylarının tarihsel karar snapshot'ı tam değil",
       "status": "DEFERRED",
       "source_task_id": "V6-AUD-005",
-      "target_task_id": "V6-LRN-004",
+      "target_task_id": "V6-OQT-006",
       "relation": "AFFECTS",
       "severity": "MEDIUM",
       "blocking": false,
-      "owner": "V6-LRN",
+      "owner": "V6-OQT",
       "acceptance": "İzinli as-of chain/aday/red nedeni, quote/Greeks/IV/dayanak/metadata/coverage hash ve feed saklama; lisans ve erişim bilinmiyorsa bloklu; tüm evren backtest iddiası yok.",
       "evidence": [
         "docs/v6/AUD-005-DATA-LEARNING-AUDIT.md",
@@ -591,11 +591,11 @@
         "User explicitly approved on 22.12.2026: defer unresolved V6-XPH-0010 to V6-LRN-004. This is a deferral only, not evidence of actual chain coverage, entitlement, replay completion or performance."
       ],
       "finding_type": "OPTION_CHAIN_ARCHIVE",
-      "target_phase_id": "V6-LRN",
+      "target_phase_id": "V6-OQT",
       "verification": "VERIFIED",
       "temporary_mitigation": "Until V6-LRN-004 supplies authorized immutable point-in-time chain/candidate/rejection evidence, historical option-chain scanning stays blocked; synthetic and admitted-position trace replay remain separate; no full-universe/performance claim.",
       "retest_plan": "V6-LRN-004: if authorized data exists, preserve immutable per-engine option snapshots including accepted/rejected candidate, rejection reason, quote/Greeks/IV/underlying, source/availability/observed timestamps, coverage hash and distinct feed. Unknown rights or incomplete coverage must block; no full-universe performance claim.",
-      "due_phase_id": "V6-LRN",
+      "due_phase_id": "V6-OQT",
       "related_id": null,
       "history": [
         {
@@ -2115,6 +2115,46 @@
           "acceptance_evidence": [],
           "retest_evidence": [],
           "approval_ref": "22.12.2026 — owner explicitly approved the proposed split: close the UQT-006 event/archive contract at its verified synthetic acceptance, and keep real broker PAPER fill provenance as an open follow-up at EXE-002. No broker access, order, data entitlement, activation or production authorization.",
+          "deferred_to_task_id": null
+        }
+      ]
+    },
+    {
+      "id": "V6-XPH-0011",
+      "title": "Opsiyon replay için reddedilen zincir adaylarının tarihsel karar snapshot'ı LRN-004 kapsamında kanıtlanmalı",
+      "status": "OPEN",
+      "source_task_id": "V6-AUD-005",
+      "target_task_id": "V6-LRN-004",
+      "relation": "AFFECTS",
+      "severity": "MEDIUM",
+      "blocking": false,
+      "owner": "V6-LRN",
+      "acceptance": "V6-XPH-0010 ile bağlantılı takip: izinli as-of chain/aday/red nedeni, quote/Greeks/IV/dayanak/metadata/coverage hash ve feed saklama; lisans ve erişim bilinmiyorsa bloklu; tüm evren backtest iddiası yok.",
+      "evidence": [
+        "docs/v6/OQT-006-CHAIN-REPLAY.md",
+        "docs/v6/PHASE-13-CLOSE.md",
+        "User explicitly approved on 22.12.2026: defer unresolved V6-XPH-0010 to V6-LRN-004; linked follow-up retains the unresolved archive requirement."
+      ],
+      "finding_type": "OPTION_CHAIN_ARCHIVE",
+      "target_phase_id": "V6-LRN",
+      "verification": "PENDING_VERIFICATION",
+      "temporary_mitigation": "Actual historical option-chain scanning remains blocked until authorized immutable chain/candidate/rejection evidence is available; synthetic and admitted-position trace replay stay separate.",
+      "retest_plan": "V6-LRN-004: preserve immutable per-engine option snapshots with accepted/rejected candidates, rejection reason, quote/Greeks/IV/underlying, source/availability/observed timestamps, coverage hash and distinct feed. Unknown rights or incomplete coverage must block.",
+      "due_phase_id": "V6-LRN",
+      "related_id": "V6-XPH-0010",
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Follow-up tracking record for user-approved non-waiving deferral of V6-XPH-0010 to V6-LRN-004. Actual chain coverage, entitlement and replay evidence remain UNKNOWN.",
+          "evidence": [
+            "docs/v6/OQT-006-CHAIN-REPLAY.md",
+            "User explicitly approved on 22.12.2026: defer unresolved V6-XPH-0010 to V6-LRN-004."
+          ],
+          "commit_sha": null,
+          "ci_run_id": null,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": null,
           "deferred_to_task_id": null
         }
       ]
