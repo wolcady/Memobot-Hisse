@@ -1888,17 +1888,20 @@
       "id": "V6-OPR-005",
       "phase_id": "V6-OPR",
       "title": "Monte Carlo",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "plan_page": 31,
       "evidence": [
         "docs/v6/OPR-005-START.md",
         "Entry HEAD f8bfd79c0218490ed22df20e99463ae176db6c90; preceding CI 51039776761 SUCCESS; measurement not yet run.",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/51042142678 — job 157592709796 failed during governance checkpoint self-test before OPR-005 measurement; schema rejected resource_effect.measurement=PENDING (allowed: PASS/FAIL/UNKNOWN/NOT_APPLICABLE). Correcting checkpoint value to UNKNOWN; experiment did not execute in that run.",
-        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51042473170 — job 157592709796 failed during governance self-test before experiment; checkpoint was moved off the last accepted task. Restored checkpoint anchor to OPR-004/e871daad/CI 51038134110. No OPR-005 measurement ran."
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51042473170 — job 157592709796 failed during governance self-test before experiment; checkpoint was moved off the last accepted task. Restored checkpoint anchor to OPR-004/e871daad/CI 51038134110. No OPR-005 measurement ran.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51042780688 — job 157594877142 failed before measurement because CI_EVIDENCE contained a failed run; removed from CI_EVIDENCE and retained as task history.",
+        "docs/v6/OPR-005-MONTE-CARLO.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51043057599 — job 157595820655; governance, OPR-005 measurement, npm test and npm run build SUCCESS. Output: 12 cases, 48 estimates, exact repeat PASS, max parity 1.42e-14, all 48 BSM intervals within 4 SE, Heston forward within 4 SE; peak memory/target PC UNKNOWN."
       ],
-      "acceptance": "Preregistration frozen in docs/v6/OPR-005-START.md: synthetic Q GBM Monte Carlo and standardized residual bootstrap vs independent BSM, spot/IV/expiry stresses, isolated fixed-spot time decay, Heston full-truncation forward experiment, reproducibility, fail-closed boundaries and bounded CPU CI. No production adoption or activation.",
-      "commit_sha": null,
-      "ci_run_id": null,
+      "acceptance": "ACCEPT for synthetic mathematical research reference only. 48 European call/put price estimates (24 parametric MC, 24 standardized-residual bootstrap), 12,000 paths per estimator/cell, across frozen spot/IV/expiry stress scenarios; all 48 BSM references within four reported SE. Exact repeat, monotonicity, fixed-spot time decay, parity and boundary checks passed. Heston 5,000-path Q full-truncation challenger passed terminal-mean within 4 SE and positivity diagnostics only; no Heston accuracy/superiority claim. No real-data claim, expected-return inference, new dependency, production runtime/model/risk/order/deployment activation. Hosted measurement 6.31s; peak working set and target-PC resources UNKNOWN.",
+      "commit_sha": "cf4d620654f607b025265067814f6cefff678c80",
+      "ci_run_id": 51043057599,
       "resource_status": "UNKNOWN"
     },
     {

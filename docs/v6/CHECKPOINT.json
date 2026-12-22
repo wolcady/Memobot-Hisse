@@ -2,16 +2,16 @@
   "schema_version": "1.1.0",
   "plan_version": "1.1",
   "phase_id": "V6-OPR",
-  "task_id": "V6-OPR-004",
+  "task_id": "V6-OPR-005",
   "branch": "v6-foundation",
-  "base_sha": "908f64242c8367fe1482b1c0d3f3243bb367a7f5",
+  "base_sha": "f8bfd79c0218490ed22df20e99463ae176db6c90",
   "main_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
-  "head_sha": "e871daad2ede6822a0fadf05a869367c040b62af",
-  "ci_run_id": 51038134110,
+  "head_sha": "cf4d620654f607b025265067814f6cefff678c80",
+  "ci_run_id": 51043057599,
   "status": "DONE",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "Last accepted checkpoint: V6-OPR-004 at e871daad2ede6822a0fadf05a869367c040b62af / CI 51038134110 SUCCESS. V6-OPR-005 is active at v6-foundation; preregistration is in docs/v6/OPR-005-START.md. CI 51042142678 failed due unsupported measurement enum; CI 51042473170 failed because failed run was incorrectly included in CI_EVIDENCE, whose verifier requires success. Both failed before OPR-005 measurement. Failures are retained in TASK_REGISTER; CI_EVIDENCE contains only successful proofs. Corrected and rerun pending.",
+  "note": "V6-OPR-005 accepted for bounded synthetic mathematical research reference only at cf4d620654f607b025265067814f6cefff678c80 / CI 51043057599 SUCCESS, job 157595820655. 48 MC/bootstrap estimates in 12 cases; all BSM values within 4 reported SE; exact repeat, monotonicity, decay, parity and boundary PASS. Heston is exploratory only, forward mean within 4 SE; no accuracy claim. Peak working set and target-PC resources UNKNOWN. OPR phase 5/6; next OPR-006. No dependency/runtime/model/risk/order/deployment activation.",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",
@@ -30,7 +30,7 @@
     "execution": "CI_ONLY",
     "runtime_change": false,
     "measurement": "UNKNOWN",
-    "reason": "Last accepted OPR-004 was bounded hosted CI only. OPR-005 measurement is pending; target-PC resources UNKNOWN; no activation.",
+    "reason": "Hosted Windows synthetic experiment completed in 6.31s; peak working set unavailable and target-PC resources UNKNOWN. No local activation.",
     "shared_schedule": "NO_RUNTIME_CHANGE"
   }
 }
