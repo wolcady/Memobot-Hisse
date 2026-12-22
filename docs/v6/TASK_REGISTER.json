@@ -2000,9 +2000,12 @@
       "id": "V6-OQT-005",
       "phase_id": "V6-OQT",
       "title": "İleri araştırma",
-      "status": "PLANNED",
+      "status": "IN_PROGRESS",
       "plan_page": 32,
-      "evidence": [],
+      "evidence": [
+        "docs/v6/OQT-005-START.md",
+        "Entry preflight 2026-12-22: branch v6-foundation HEAD ced39ef72c7aa69ace370898da78a9eae59fac43; latest CI 51108657896 SUCCESS; no active/queued branch CI; protected Main d787b3c9808a5fc55255213a3ca35bc1cecc2cf7. OQT-001–004 DONE with accepted synthetic technical evidence; OQT-004 implementation CI 51106889765 and record validation CI 51108657896. Master Plan p.32 OQT-005 only. QuantLib/Vollib OPR-reference acceptance and OQT runtime-scope decisions reused unchanged; no new dependency/runtime/data source."
+      ],
       "acceptance": null,
       "commit_sha": null,
       "ci_run_id": null,
