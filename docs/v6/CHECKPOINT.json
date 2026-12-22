@@ -2,16 +2,16 @@
   "schema_version": "1.1.0",
   "plan_version": "1.1",
   "phase_id": "V6-NWS",
-  "task_id": "V6-NWS-002",
+  "task_id": "V6-NWS-003",
   "branch": "v6-foundation",
-  "base_sha": "33fa3e2ec5245a9e189f3b1388da245779c50af4",
+  "base_sha": "82092dcf1bcb47267f9b393a451de8bdfa192a45",
   "main_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
-  "head_sha": "15b7f81abecc16c78ba1acad5c8b7ad8d8b118f4",
-  "ci_run_id": 51155744787,
+  "head_sha": "5b017ed998cd09803fcd13bab448fadea1d68bb9",
+  "ci_run_id": 51160828999,
   "status": "DONE",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "NWS-002 accepted at 15b7f81abecc16c78ba1acad5c8b7ad8d8b118f4 / CI 51155744787 job 157987740850 SUCCESS. Balanced synthetic benchmark: FinTurkBERT TR 24 examples accuracy 0.8750/macro-F1 0.8737; FinBERT EN 24 accuracy 0.9583/macro-F1 0.9582; VADER EN 0.6250/0.6274, TR 0.2500/0.1333. Existing fact rules coverage TR 3/24 and EN 0/24. No live provider text, OOS or market-impact claim; no model/runtime dependency integration. CPU-only research runner, target Windows PC/GPU performance UNKNOWN. NWS phase remains IN_PROGRESS, 2/6 tasks done; hardware baseline unchanged.",
+  "note": "NWS-003 accepted at 5b017ed998cd09803fcd13bab448fadea1d68bb9 / CI 51160828999 job 158005420584 SUCCESS. Deterministic native TypeScript market-model OLS abnormal return/CAR, pre-event estimation window, point-in-time consensus gate; 3 synthetic event-study tests included in full npm test. No real dataset/OOS or market effect claim; empirical cadences, dividends adjustment, event overlap and benchmark suitability remain unvalidated. No runtime/provider/data integration. NWS phase IN_PROGRESS, 3/6 tasks done; next NWS-004. Hardware baseline unchanged.",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",
@@ -27,10 +27,10 @@
     "activation_allowed": false
   },
   "resource_effect": {
-    "execution": "LOCAL",
+    "execution": "CI_ONLY",
     "runtime_change": false,
     "measurement": "UNKNOWN",
-    "reason": "Optional local CPU model inference and synthetic fixture only; target PC/CUDA unavailable, no runtime or provider activation.",
+    "reason": "Pure TypeScript research utility and deterministic synthetic tests; no provider call, dataset ingestion, runtime wiring or heavy computation. Target PC resource measurement not applicable to current CI-only verification and remains UNKNOWN.",
     "shared_schedule": "NO_RUNTIME_CHANGE"
   }
 }
