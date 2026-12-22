@@ -11,7 +11,7 @@
   "status": "DONE",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "OQT-003 accepted as synthetic contract-level scenario economics at 520527338b84c84b447b79979438a1a633c94159 / CI 51089316730 SUCCESS. Twelve focused OQT-003 tests PASS, including OQT-001 veto and OQT-002 contract+snapshot identity, scenario weighted PnL, full spread/slippage/fee reconciliation, theta/IV shock, American early-exit veto and exact expiry. Output remains NO_ORDER and SCENARIO_WEIGHTED_NOT_CALIBRATED_EV. No market/OOS/fill/entitlement/host claims. Main remains d787b3c9808a5fc55255213a3ca35bc1cecc2cf7; resource UNKNOWN.",
+  "note": "OQT-003 accepted as synthetic contract-level scenario economics at 520527338b84c84b447b79979438a1a633c94159 / CI 51089316730/job 157754857641 SUCCESS. Twelve focused OQT-003 tests PASS, including OQT-001 veto and OQT-002 contract+snapshot identity, scenario weighted PnL, full spread/slippage/fee reconciliation, theta/IV shock, American early-exit veto and exact expiry. Output remains NO_ORDER and SCENARIO_WEIGHTED_NOT_CALIBRATED_EV. No market/OOS/fill/entitlement/host claims. Main remains d787b3c9808a5fc55255213a3ca35bc1cecc2cf7; resource UNKNOWN.",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",

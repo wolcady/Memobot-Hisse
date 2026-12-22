@@ -1230,7 +1230,7 @@
       "head_sha": "520527338b84c84b447b79979438a1a633c94159",
       "branch": "v6-foundation",
       "run_id": 51089316730,
-      "job_id": null,
+      "job_id": 157754857641,
       "status": "completed",
       "conclusion": "success",
       "required_steps": {

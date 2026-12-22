@@ -1,6 +1,6 @@
 # V6-OQT-003 — Contract-level net scenario economics
 
-Status: DONE — synthetic technical/economic arithmetic only. Implementation commit: `520527338b84c84b447b79979438a1a633c94159`. CI: [51089316730](https://github.com/wolcady/Memobot-Hisse/actions/runs/51089316730), job 157? JOB_ID, SUCCESS; governance, `npm test`, and `npm run build` PASS. Twelve focused OQT-003 synthetic tests pass. Paper Only, 0 TL, Main/V5 unchanged.
+Status: DONE — synthetic technical/economic arithmetic only. Final acceptance-register CI [51090044768](https://github.com/wolcady/Memobot-Hisse/actions/runs/51090044768) initially failed governance because the CI evidence row lacked the required numeric job ID; corrected in follow-up record commit. Implementation commit: `520527338b84c84b447b79979438a1a633c94159`. CI: [51089316730](https://github.com/wolcady/Memobot-Hisse/actions/runs/51089316730), job 157754857641, SUCCESS; governance, `npm test`, and `npm run build` PASS. Twelve focused OQT-003 synthetic tests pass. Paper Only, 0 TL, Main/V5 unchanged.
 
 ## Exact scope
 Master Plan V1.1 / PLAN_SCOPE.json p.32: “Sözleşme bazlı net EV: PnL dağılımı, spread, fee, slippage, theta, IV crush, exercise/expiry; senaryo tabanlı beklenen getiri.”
