@@ -39,3 +39,5 @@ Diagnostic logging fix passed required CI 51016199326. Re-run the exact preregis
 
 ## Confirmatory run 51016557082
 Windows Server 2025 / CPython 3.12.10 x64; 4 logical CPUs; 11 resolved packages, OSV findings 0, hash-locked installation and pip check passed. The synthetic loop covered 2,700 intended cases but all were counted unsupported before comparisons; Greek counters remained zero, IV round-trip/band counters zero because the failure occurred earlier. The technical gate correctly failed. Peak working set was reported as 0 and is treated as invalid/UNKNOWN, not a measurement. The current log therefore shows an implementation/API integration error, not a candidate rejection. A follow-up diagnostic records the first exception.
+
+Diagnostic-only code change passed required CI 51017117109. Rerun the same synthetic grid to capture concrete unsupported exception details. No convention, acceptance threshold or package candidate changed.
