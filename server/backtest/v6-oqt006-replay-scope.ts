@@ -28,7 +28,7 @@ export function evaluateOqt006(input:unknown){
   if(x.contractIds.some(k=>!d.contractIds.includes(k)))reasons.add('CONTRACT_COVERAGE_INCOMPLETE')
   if(d.snapshotHashes.length===0||d.snapshotHashes.some(h=>!hash(h)))reasons.add('SNAPSHOT_PIN_MISSING')
   if(d.entitlement!=='VERIFIED')reasons.add('ENTITLEMENT_UNVERIFIED')
-  if(d.feed===x.feed&&d.coverage==='VERIFIED'&&d.entitlement==='VERIFIED'&&d.from<=x.from&&d.through>=x.through&&x.contractIds.every(k=>d.contractIds.includes(k))&&d.snapshotHashes.length>0&&d.snapshotHashes.every(hash))matches.push(d)
+  if(d.feed===x.feed&&d.coverage==='VERIFIED'&&d.entitlement==='VERIFIED'&&d.from<=x.from&&d.through>=x.through&&x.contractIds.every(k=>d.contractIds.includes(k))&&d.snapshotHashes.length>0&&d.snapshotHashes.every((h:string)=>hash(h)))matches.push(d)
  }
  if(matches.length===1&&reasons.size===0)return{...base,status:'HISTORICAL_CHAIN_COVERED' as const,
   historicalChainScanEligible:true as const,selectedMode:'COVERED_HISTORICAL_CHAIN_REPLAY' as const,datasetId:matches[0].datasetId,contractCount:x.contractIds.length,reasons:[] as Oqt006Reason[]}
