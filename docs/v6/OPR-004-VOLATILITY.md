@@ -28,7 +28,7 @@ The ranking differs by metric: HAR-RV has the lowest aggregate QLIKE, while EWMA
 
 | Test segment | Sessions | Historical QLIKE / MSE | EWMA QLIKE / MSE | GARCH QLIKE / MSE | HAR-RV QLIKE / MSE |
 |---|---:|---:|---:|---:|---:|
-| Base | 350 | -6.77385617 / 6.78033769e-8 | -6.79801617 / 9.95114647e-8 | -6.82743991 / 2.68548728e-8 | -6.82135923 / 1.64185987e-8 |
+| Base | 350 | -6.77385653 / 6.78033769e-8 | -6.79801617 / 9.95114647e-8 | -6.82743991 / 2.68548728e-8 | -6.82135923 / 1.64185987e-8 |
 | Variance shock | 250 | -5.47735947 / 2.12906340e-7 | -5.50068176 / 1.23466660e-7 | -5.37679000 / 3.87499714e-7 | -5.47682593 / 2.93385905e-7 |
 
 GARCH fit converged (flag 0), with scaled percent-squared parameters `omega=0.2284996943`, `alpha=0.0824489424`, `beta=0.8545728396`. Its independent one-step recursion matched the package forecast within (4.440892098500626\times10^{-16}) scaled variance. The deterministic repeat reproduced model parameters and aggregate scores within 1e-10. One fit took about 20.4 ms on the hosted runner; this single synthetic timing is not a target-PC or broad performance claim.
