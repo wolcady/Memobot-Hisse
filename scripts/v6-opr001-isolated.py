@@ -319,6 +319,32 @@ def measure_fd():
             "unsupported":unsupported,"intrinsic_or_european_bound_violations":violations,
             "elapsed_s":time.perf_counter()-began,"values":values})
     full["critical_subset_high_resolution"]=high
+    cn=[]
+    for tg,xg in ((400,401),(800,801),(1600,1601)):
+        values=[]; violations=0; unsupported=0; began=time.perf_counter()
+        for row in critical:
+            flag,spot,strike,t,r,v,q=row["case"]; days=round(t*365)
+            try:
+                process=ql.BlackScholesMertonProcess(ql.QuoteHandle(ql.SimpleQuote(spot)),
+                    ql.YieldTermStructureHandle(ql.FlatForward(today,q,dc)),
+                    ql.YieldTermStructureHandle(ql.FlatForward(today,r,dc)),
+                    ql.BlackVolTermStructureHandle(ql.BlackConstantVol(today,cal,v,dc)))
+                option=ql.VanillaOption(
+                    ql.PlainVanillaPayoff(ql.Option.Call if flag=="c" else ql.Option.Put,strike),
+                    ql.AmericanExercise(today,today+days))
+                scheme=ql.FdmSchemeDesc.CrankNicolson()
+                option.setPricingEngine(ql.FdBlackScholesVanillaEngine(process,tg,xg,2,scheme))
+                value=float(option.NPV()); values.append(value)
+                intrinsic=max((spot-strike) if flag=="c" else (strike-spot),0.0)
+                european=bsm(flag,spot,strike,days/365,r,v,q)
+                if value<intrinsic-1e-8 or value<european-1e-8: violations+=1
+            except Exception:
+                unsupported+=1; values.append(None)
+        cn.append({"scheme":"Crank-Nicolson","damping_steps":2,"time_grid":tg,
+            "space_grid":xg,"cases":len(critical),"unsupported":unsupported,
+            "intrinsic_or_european_bound_violations":violations,
+            "elapsed_s":time.perf_counter()-began,"values":values})
+    full["critical_subset_crank_nicolson"]=cn
     for left,right in (("100x101","200x201"),("200x201","400x401"),("400x401","800x801")):
         paired=[abs(a-b) for a,b in zip(full_values[left],full_values[right])
                 if a is not None and b is not None]
