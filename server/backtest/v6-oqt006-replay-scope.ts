@@ -26,7 +26,7 @@ export function evaluateOqt006(input:unknown){
   if(d.coverage!=='VERIFIED'||d.entitlement!=='VERIFIED')reasons.add('DATASET_EVIDENCE_UNKNOWN')
   if(d.from>x.from||d.through<x.through)reasons.add('COVERAGE_WINDOW_INSUFFICIENT')
   if(x.contractIds.some(k=>!d.contractIds.includes(k)))reasons.add('CONTRACT_COVERAGE_INCOMPLETE')
-  if(d.snapshotHashes.length===0||d.snapshotHashes.some(h=>!hash(h)))reasons.add('SNAPSHOT_PIN_MISSING')
+  if(d.snapshotHashes.length===0||d.snapshotHashes.some((h:string)=>!hash(h)))reasons.add('SNAPSHOT_PIN_MISSING')
   if(d.entitlement!=='VERIFIED')reasons.add('ENTITLEMENT_UNVERIFIED')
   if(d.feed===x.feed&&d.coverage==='VERIFIED'&&d.entitlement==='VERIFIED'&&d.from<=x.from&&d.through>=x.through&&x.contractIds.every(k=>d.contractIds.includes(k))&&d.snapshotHashes.length>0&&d.snapshotHashes.every((h:string)=>hash(h)))matches.push(d)
  }
