@@ -86,6 +86,8 @@ test('American early-exit valuation is vetoed; expiry settlement remains exact',
   const expiry = evaluateOqt003(input([scenario('american-expiry', { atExpiry: true, remainingTimeYears: 0, underlyingPrice: 110 })], { economics: american }))
   assert.ok(early.vetoReasons.includes('UNSUPPORTED_EARLY_EXERCISE_MODEL'))
   assert.equal(expiry.status, 'SCENARIO_ONLY'); assert.equal(expiry.results[0].fairExitValue, 10)
+  assert.equal(expiry.entryTheoreticalValue, null); assert.equal(expiry.results[0].thetaOnlyChangePerShare, null)
+  assert.equal(expiry.results[0].ivShockOnlyChangePerShare, null)
 })
 test('indicative, OPRA and mixed source cohorts fail closed', () => {
   const indicative = { ...gate, option: { ...gate.option, feed: 'INDICATIVE_REQUESTED' as const } }

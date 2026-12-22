@@ -42,5 +42,7 @@ Focused synthetic test file covers independent positive-signal option veto, dete
 Task-scoped central repo decisions: V6-R10 LEAN REJECT for OQT-003 arithmetic (existing OQT-006 replay target preserved); V6-R18 QuantLib and V6-R19 Vollib REJECT as OQT-003 runtime dependencies because native TypeScript European BSM and exact expiry arithmetic suffice for this synthetic scope. OPR mathematical-reference acceptance remains. No integration, install, or broad benchmark. Details are in REPO-INTEGRATION-TRACKING.md.
 OPR-001/002/006 synthetic reference evidence is reused for European BSM and cost arithmetic; no QuantLib/Vollib runtime dependency is needed. LEAN V6-R10 remains an OQT-006 replay candidate. No dependency, provider, service, model or production integration is added. The module does not assert American early-exercise value; unsupported contract/deliverable semantics fail closed.
 
+American expiry scenarios do not display European BSM entry value or theta/IV sensitivities, preventing model ambiguity.
+
 ## Evidence limits
 All fixtures are synthetic. No OPRA or indicative entitlement, actual option market price, fill, calibrated probability, historical chain coverage, profitable strategy, real-world expected return, locked OOS, target-PC resource measurement, or scientific acceptance is claimed. XPH-0008, XPH-0010, XPH-0028, XPH-0036 and RISK-0001/0002 remain unchanged. GPU: NO; CPU-only bounded arithmetic; target resource measurement UNKNOWN.

@@ -140,8 +140,8 @@ export function evaluateOqt003(input: unknown) {
   const side = contract.side, spot0 = contract.underlyingPrice, strike = contract.strike
   const entryYears = calendarYears(contract.expiryDate, gate.asOf)
   const entryMid = (contract.bid + contract.ask) / 2
-  const entryModel = theoreticalEuropean(side, spot0, strike, entryYears, contract.impliedVolatility,
-    economicsOk.annualRiskFreeRate, economicsOk.annualDividendYield)
+  const entryModel = economicsOk.exerciseStyle === 'EUROPEAN' ? theoreticalEuropean(side, spot0, strike, entryYears, contract.impliedVolatility,
+    economicsOk.annualRiskFreeRate, economicsOk.annualDividendYield) : null
   const entryPrice = contract.ask * (1 + economicsOk.entrySlippageBps / 10000)
   const results: Array<Record<string, unknown>> = []
   let weighted = 0
@@ -162,9 +162,9 @@ export function evaluateOqt003(input: unknown) {
     const exitSlippageCostUsd = (exitBid - exitPrice) * multiplier
     const totalCostsUsd = entrySpreadCostUsd + entrySlippageCostUsd + exitSpreadCostUsd + exitSlippageCostUsd + fees + exerciseFees
     const netPnlUsd = grossPnlUsd - totalCostsUsd
-    const thetaOnlyChange = s.atExpiry ? (side === 'CALL' ? Math.max(spot0 - strike, 0) : Math.max(strike - spot0, 0)) - entryModel : theoreticalEuropean(side, spot0, strike,
+    const thetaOnlyChange = entryModel === null ? null : s.atExpiry ? (side === 'CALL' ? Math.max(spot0 - strike, 0) : Math.max(strike - spot0, 0)) - entryModel : theoreticalEuropean(side, spot0, strike,
       s.remainingTimeYears, contract.impliedVolatility, economicsOk.annualRiskFreeRate, economicsOk.annualDividendYield) - entryModel
-    const ivShockOnlyChange = s.atExpiry ? 0 : theoreticalEuropean(side, s.underlyingPrice, strike, s.remainingTimeYears,
+    const ivShockOnlyChange = entryModel === null ? null : s.atExpiry ? 0 : theoreticalEuropean(side, s.underlyingPrice, strike, s.remainingTimeYears,
       s.impliedVolatility, economicsOk.annualRiskFreeRate, economicsOk.annualDividendYield) -
       theoreticalEuropean(side, s.underlyingPrice, strike, s.remainingTimeYears, contract.impliedVolatility,
         economicsOk.annualRiskFreeRate, economicsOk.annualDividendYield)
