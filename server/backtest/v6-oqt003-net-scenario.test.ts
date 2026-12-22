@@ -51,7 +51,10 @@ test('expiry uses exact call and put intrinsic and charges exercise fee only whe
   const otm = evaluateOqt003(input([scenario('call-otm', { atExpiry: true, remainingTimeYears: 0, underlyingPrice: 90 })]))
   assert.equal(call.results[0].fairExitValue, 10); assert.equal(put.results[0].fairExitValue, 10)
   assert.equal(call.results[0].exerciseFeesUsd, 0.25); assert.equal(put.results[0].exerciseFeesUsd, 0.25)
+  assert.equal(call.results[0].feesUsd, 0.65); assert.equal(call.results[0].netPnlUsd, 679.1)
+  assert.equal(call.results[0].netReturnOnPremium, 679.1 / 320)
   assert.equal(otm.results[0].fairExitValue, 0); assert.equal(otm.results[0].exerciseFeesUsd, 0)
+  assert.equal(otm.results[0].feesUsd, 0.65)
 })
 test('theta and IV crush sensitivities are explicit and directionally correct', () => {
   const theta = evaluateOqt003(input([scenario('time-only')]))
@@ -70,6 +73,10 @@ test('indicative, OPRA and mixed source cohorts fail closed', () => {
   const indicative = { ...gate, option: { ...gate.option, feed: 'INDICATIVE_REQUESTED' as const } }
   const out = evaluateOqt003(input([scenario('s1')], { gate: indicative }))
   assert.ok(out.vetoReasons.includes('NON_SYNTHETIC_COHORT')); assert.equal(out.status, 'VETOED')
+})
+test('expiry settlement rejects quote exit costs because exercise is not an exit fill', () => {
+  const out = evaluateOqt003(input([scenario('expiry-cost', { atExpiry: true, remainingTimeYears: 0, underlyingPrice: 110, exitSpreadBps: 25 })]))
+  assert.ok(out.vetoReasons.includes('SCENARIO_SPREAD_OR_SLIPPAGE_INVALID'))
 })
 test('weights must sum to one, be nonnegative, and scenario IDs are unique', () => {
   const badWeights = evaluateOqt003(input([scenario('a', { weight: 0.7 }), scenario('b', { weight: 0.2 })]))

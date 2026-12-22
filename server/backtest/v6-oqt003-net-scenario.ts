@@ -104,7 +104,8 @@ export function evaluateOqt003(input: unknown) {
         typeof s.atExpiry !== 'boolean') reasons.add('SCENARIO_INVALID')
     else weightSum += s.weight
     if (!finite(s.exitSpreadBps) || s.exitSpreadBps < 0 || s.exitSpreadBps > 5000 ||
-        !finite(s.exitSlippageBps) || s.exitSlippageBps < 0 || s.exitSlippageBps > 1000) reasons.add('SCENARIO_SPREAD_OR_SLIPPAGE_INVALID')
+        !finite(s.exitSlippageBps) || s.exitSlippageBps < 0 || s.exitSlippageBps > 1000 ||
+        (s.atExpiry && (s.exitSpreadBps !== 0 || s.exitSlippageBps !== 0))) reasons.add('SCENARIO_SPREAD_OR_SLIPPAGE_INVALID')
   }
   if (!finite(weightSum) || Math.abs(weightSum - 1) > 1e-9) reasons.add('SCENARIO_WEIGHTS_INVALID')
   if (validEconomics(economics) && object(gate.option) && typeof gate.asOf === 'string' &&
@@ -144,19 +145,19 @@ export function evaluateOqt003(input: unknown) {
       s.impliedVolatility, economicsOk.annualRiskFreeRate, economicsOk.annualDividendYield)
     const exitBid = clampZero(fairExit * (1 - s.exitSpreadBps / 20000))
     const exitPrice = clampZero(exitBid * (1 - s.exitSlippageBps / 10000))
-    const fees = economicsOk.feePerContractUsdPerSide * economicsOk.quantity * 2
+    const fees = economicsOk.feePerContractUsdPerSide * economicsOk.quantity * (s.atExpiry ? 1 : 2)
     const exerciseFees = s.atExpiry && intrinsic > 0 ? economicsOk.exerciseFeePerContractUsd * economicsOk.quantity : 0
     const grossPnlUsd = (exitPrice - entryPrice) * economicsOk.contractMultiplier * economicsOk.quantity
     const totalCostsUsd = (entryPrice - contract.ask) * economicsOk.contractMultiplier * economicsOk.quantity +
       (exitBid - exitPrice) * economicsOk.contractMultiplier * economicsOk.quantity + fees + exerciseFees
     const netPnlUsd = grossPnlUsd - fees - exerciseFees
-    const thetaOnlyChange = s.atExpiry ? intrinsic - entryModel : theoreticalEuropean(side, spot0, strike,
+    const thetaOnlyChange = s.atExpiry ? (side === 'CALL' ? Math.max(spot0 - strike, 0) : Math.max(strike - spot0, 0)) - entryModel : theoreticalEuropean(side, spot0, strike,
       s.remainingTimeYears, contract.impliedVolatility, economicsOk.annualRiskFreeRate, economicsOk.annualDividendYield) - entryModel
     const ivShockOnlyChange = s.atExpiry ? 0 : theoreticalEuropean(side, s.underlyingPrice, strike, s.remainingTimeYears,
       s.impliedVolatility, economicsOk.annualRiskFreeRate, economicsOk.annualDividendYield) -
       theoreticalEuropean(side, s.underlyingPrice, strike, s.remainingTimeYears, contract.impliedVolatility,
         economicsOk.annualRiskFreeRate, economicsOk.annualDividendYield)
-    const netWithPremiumUsd = netPnlUsd - entryPrice * economicsOk.contractMultiplier * economicsOk.quantity
+    const premiumPaidUsd = entryPrice * economicsOk.contractMultiplier * economicsOk.quantity
     weighted += s.weight * netPnlUsd
     results.push({
       scenarioId: s.id, weight: s.weight, atExpiry: s.atExpiry, remainingTimeYears: s.remainingTimeYears,
@@ -165,7 +166,7 @@ export function evaluateOqt003(input: unknown) {
       fairExitValue: fairExit, syntheticExitBid: exitBid, exitPriceAfterSlippage: exitPrice,
       grossPnlUsd, feesUsd: fees, exerciseFeesUsd: exerciseFees, totalCostsUsd, netPnlUsd,
       thetaOnlyChangePerShare: thetaOnlyChange, ivShockOnlyChangePerShare: ivShockOnlyChange,
-      netReturnOnPremium: entryPrice > 0 ? netWithPremiumUsd / (entryPrice * economicsOk.contractMultiplier * economicsOk.quantity) : null,
+      netReturnOnPremium: premiumPaidUsd > 0 ? netPnlUsd / premiumPaidUsd : null,
     })
   }
   return {
