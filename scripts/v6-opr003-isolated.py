@@ -59,8 +59,8 @@ def main_measure(repeat_check=True):
   t=d/365.; fwd=s0*math.exp((r-q)*t);disc=math.exp(-r*t)
   for k in ks:
    strike=s0*math.exp(k);sigma=vol(k,t);std=sigma*math.sqrt(t)
-   call=ql.blackFormula(ql.Option.Call,strike,std,fwd,disc)
-   put=ql.blackFormula(ql.Option.Put,strike,std,fwd,disc)
+   call=ql.blackFormula(ql.Option.Call,strike,fwd,std,disc)
+   put=ql.blackFormula(ql.Option.Put,strike,fwd,std,disc)
    cv=black_scholes_merton("c",s0,strike,t,r,sigma,q)
    pv=black_scholes_merton("p",s0,strike,t,r,sigma,q)
    max_price_diff=max(max_price_diff,abs(cv-call),abs(pv-put))
