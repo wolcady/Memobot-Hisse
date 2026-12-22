@@ -27,7 +27,8 @@ const scenario = (id: string, more: Partial<Oqt003Scenario> = {}): Oqt003Scenari
   atExpiry: false, exitSpreadBps: 0, exitSlippageBps: 0, ...more,
 })
 const input = (scenarios: Oqt003Scenario[], changes: Partial<Oqt003Input> = {}): Oqt003Input =>
-  ({ gate, selection: { status: 'SELECTED_FOR_FURTHER_RESEARCH', selectedContractId: (changes.gate ?? gate).option.contractId, profileVersion: 'oqt002-test-profile' }, economics, scenarios, ...changes } as Oqt003Input)
+  ({ gate, selection: { status: 'SELECTED_FOR_FURTHER_RESEARCH', selectedContractId: (changes.gate ?? gate).option.contractId,
+    selectedSnapshotHash: (changes.gate ?? gate).option.snapshotHash, profileVersion: 'oqt002-test-profile' }, economics, scenarios, ...changes } as Oqt003Input)
 
 test('valid positive UQT signal does not bypass OQT independent option gate or create an order', () => {
   const bad = { ...gate, option: { ...gate.option, ask: 3.7 } }
@@ -36,9 +37,11 @@ test('valid positive UQT signal does not bypass OQT independent option gate or c
   assert.equal(out.action, 'NO_ORDER'); assert.equal(out.paperAllowed, false)
 })
 test('OQT-002 selected contract identity is required; no reselection or bypass', () => {
-  const out = evaluateOqt003(input([scenario('s1')], { selection: { status: 'NO_ELIGIBLE_CANDIDATE', selectedContractId: 'SYN-C-100', profileVersion: 'p1' } }))
-  const mismatch = evaluateOqt003(input([scenario('s1')], { selection: { status: 'SELECTED_FOR_FURTHER_RESEARCH', selectedContractId: 'OTHER', profileVersion: 'p1' } }))
+  const out = evaluateOqt003(input([scenario('s1')], { selection: { status: 'NO_ELIGIBLE_CANDIDATE', selectedContractId: 'SYN-C-100', selectedSnapshotHash: hash, profileVersion: 'p1' } }))
+  const mismatch = evaluateOqt003(input([scenario('s1')], { selection: { status: 'SELECTED_FOR_FURTHER_RESEARCH', selectedContractId: 'OTHER', selectedSnapshotHash: hash, profileVersion: 'p1' } }))
+  const hashMismatch = evaluateOqt003(input([scenario('s1')], { selection: { status: 'SELECTED_FOR_FURTHER_RESEARCH', selectedContractId: 'SYN-C-100', selectedSnapshotHash: 'different-snapshot', profileVersion: 'p1' } }))
   assert.ok(out.vetoReasons.includes('OQT002_NOT_SELECTED')); assert.ok(mismatch.vetoReasons.includes('OQT002_NOT_SELECTED'))
+  assert.ok(hashMismatch.vetoReasons.includes('OQT002_NOT_SELECTED'))
 })
 test('synthetic-only contract produces reproducible scenario-weighted net PnL, not calibrated EV', () => {
   const scenarios = [scenario('expiry-up', { weight: 0.4, underlyingPrice: 110, remainingTimeYears: 0, atExpiry: true }),

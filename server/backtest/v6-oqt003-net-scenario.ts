@@ -22,7 +22,7 @@ export type Oqt003Economics = {
   annualRiskFreeRate: number
   annualDividendYield: number
 }
-export type Oqt003Selection = { status: 'SELECTED_FOR_FURTHER_RESEARCH' | string; selectedContractId: string | null; profileVersion: string | null }
+export type Oqt003Selection = { status: 'SELECTED_FOR_FURTHER_RESEARCH' | string; selectedContractId: string | null; selectedSnapshotHash: string | null; profileVersion: string | null }
 export type Oqt003Input = { gate: Oqt001Input; selection: Oqt003Selection; economics: Oqt003Economics; scenarios: readonly Oqt003Scenario[] }
 export type Oqt003Reason =
   | 'INVALID_INPUT' | 'NON_SYNTHETIC_COHORT' | 'OQT001_VETO' | 'OQT002_NOT_SELECTED' | 'ECONOMICS_INVALID'
@@ -91,7 +91,8 @@ export function evaluateOqt003(input: unknown) {
   const selection = v.selection as Oqt003Selection
   const reasons = new Set<Oqt003Reason>()
   if (checked.status !== 'ELIGIBLE_FOR_FURTHER_EVALUATION') reasons.add('OQT001_VETO')
-  if (selection.status !== 'SELECTED_FOR_FURTHER_RESEARCH' || selection.selectedContractId !== contract.contractId) reasons.add('OQT002_NOT_SELECTED')
+  if (selection.status !== 'SELECTED_FOR_FURTHER_RESEARCH' || selection.selectedContractId !== contract.contractId ||
+      selection.selectedSnapshotHash !== contract.snapshotHash || !id(selection.profileVersion)) reasons.add('OQT002_NOT_SELECTED')
   if (contract.feed !== 'SYNTHETIC' || gate.equity.feed !== 'SYNTHETIC') reasons.add('NON_SYNTHETIC_COHORT')
   if (!validEconomics(economics)) reasons.add('ECONOMICS_INVALID')
   else if (economics.contractMultiplier !== 100 || economics.deliverable !== '100_SHARES') reasons.add('UNSUPPORTED_DELIVERABLE')
