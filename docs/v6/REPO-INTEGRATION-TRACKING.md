@@ -444,3 +444,8 @@ No candidate status is changed by this OPR closure. OPR-001/002/003 package resu
 ## NWS-003 event study — 2026-12-22
 
 Native TypeScript OLS market-model event study; no repo or dependency needed. `server/news/event-study.ts` uses a strictly pre-event estimation window, calculates abnormal returns and CAR, and accepts only timestamped pre-event consensus for an earnings surprise. Three synthetic regression tests check known alpha/beta/CAR, consensus timing, and invalid or insufficient windows. CI 51160828999/job 158005420584 SUCCESS (governance validation, npm test, build). No authorized historic price/event dataset is currently listed in DATASET_REGISTER.json, so 15-minute/daily/weekly empirical event effects, dividends-adjusted returns, benchmark choice and OOS contribution remain unverified. No provider call, dataset ingestion, persistent raw-content storage, runtime wiring, model activation, or portfolio/order effect.
+
+
+## NWS-004 IV crush and event/expiry risk — 2026-12-22
+
+Reused native `option-events.ts` source freshness/event gate and `option-volatility.ts` ATM30, IV history and 10/20/30% volatility-only stress. Added `event-iv-risk.ts` to require calendar coverage through expiry; near earnings or elevated IV is `RISK_PRESENT`; stale/incomplete coverage and unknown IV remain `UNKNOWN`; a covered no-flag window is not clearance (`clearanceAllowed=false`). Four synthetic tests; no new repo/dependency, paid feed, provider request, P&L estimate, historical event result, runtime wiring, or option selection/order effect. V6-RISK-0009 remains OPEN because provider completeness and longer-expiry coverage remain unverified. See `docs/v6/NWS-004-IV-CRUSH-RISK.md`.

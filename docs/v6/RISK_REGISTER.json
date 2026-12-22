@@ -351,14 +351,16 @@
       "title": "Ücretsiz olay takvimi eksik olabilir",
       "mitigation": "Entitlement ve veto",
       "status": "OPEN",
-      "evidence": [],
+      "evidence": [
+        "docs/v6/NWS-004-IV-CRUSH-RISK.md — short rolling calendar horizon produces UNKNOWN whenever it does not cover contract expiry; no paid fallback or false clean result."
+      ],
       "owner": "V6-NWS",
       "source_task_id": "V6-GOV-001",
       "target_task_id": "V6-NWS-004",
       "severity": "UNKNOWN",
       "likelihood": "UNKNOWN",
       "blocking": false,
-      "acceptance": "Olay kapsamı ve veto testi.",
+      "acceptance": "Fail closed when calendar is stale or does not cover through expiry; actual provider completeness and usable coverage across option expiries remain UNKNOWN, so risk stays OPEN.",
       "related_id": null,
       "approval_ref": null,
       "history": [
@@ -366,6 +368,16 @@
           "status": "OPEN",
           "reason": "Başlangıç risk sicilinden taşındı; risk skoru ölçülmedi.",
           "evidence": [],
+          "approval_ref": null,
+          "commit_sha": null,
+          "ci_run_id": null
+        },
+        {
+          "status": "OPEN",
+          "reason": "NWS-004 added event/expiry coverage and IV evidence gate; residual provider completeness/long-expiry coverage is unverified, so retain OPEN.",
+          "evidence": [
+            "docs/v6/NWS-004-IV-CRUSH-RISK.md"
+          ],
           "approval_ref": null,
           "commit_sha": null,
           "ci_run_id": null

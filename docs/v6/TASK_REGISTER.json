@@ -2117,10 +2117,18 @@
       "id": "V6-NWS-004",
       "phase_id": "V6-NWS",
       "title": "IV crush ve olay riski",
-      "status": "PLANNED",
+      "status": "IMPLEMENTED",
       "plan_page": 33,
-      "evidence": [],
-      "acceptance": null,
+      "evidence": [
+        "docs/v6/NWS-004-IV-CRUSH-RISK.md",
+        "server/us/event-iv-risk.ts",
+        "server/us/event-iv-risk.test.ts",
+        "server/us/option-events.ts — existing source/calendar freshness and fail-closed event gate reused",
+        "server/us/option-volatility.ts — existing ATM30/IV history and 10/20/30% IV stress reused",
+        "docs/v6/REPO-INTEGRATION-TRACKING.md",
+        "Four deterministic synthetic event/expiry/coverage/IV risk tests pass locally; full CI pending. No paid feed, historical-chain claim, runtime/order integration or OOS result."
+      ],
+      "acceptance": "Earnings before/on expiry and IV-crush risk are explicitly surfaced; stale or insufficient calendar horizon and unknown IV evidence remain UNKNOWN; a no-flag result is not clearance (clearanceAllowed always false). Four deterministic tests pass; GitHub CI pending. Existing event and volatility gates reused. No paid calendar dependency or runtime/order wiring. Residual calendar completeness/coverage risk remains OPEN.",
       "commit_sha": null,
       "ci_run_id": null,
       "resource_status": "UNKNOWN"
