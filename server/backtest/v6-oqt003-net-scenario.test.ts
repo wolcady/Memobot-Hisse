@@ -20,7 +20,7 @@ const gate: Oqt001Input = {
   policy,
 }
 const economics = { version: 'synthetic-cost-v1', quantity: 1, contractMultiplier: 100 as const,
-  deliverable: '100_SHARES' as const, feePerContractUsdPerSide: 0.65, exerciseFeePerContractUsd: 0.25,
+  deliverable: '100_SHARES' as const, exerciseStyle: 'EUROPEAN' as const, feePerContractUsdPerSide: 0.65, exerciseFeePerContractUsd: 0.25,
   entrySlippageBps: 0, annualRiskFreeRate: 0.02, annualDividendYield: 0 }
 const scenario = (id: string, more: Partial<Oqt003Scenario> = {}): Oqt003Scenario => ({
   id, weight: 1, underlyingPrice: 100, impliedVolatility: 0.25, remainingTimeYears: 14 / 365,
@@ -59,7 +59,9 @@ test('expiry uses exact call and put intrinsic and charges exercise fee only whe
   const otm = evaluateOqt003(input([scenario('call-otm', { atExpiry: true, remainingTimeYears: 0, underlyingPrice: 90 })]))
   assert.equal(call.results[0].fairExitValue, 10); assert.equal(put.results[0].fairExitValue, 10)
   assert.equal(call.results[0].exerciseFeesUsd, 0.25); assert.equal(put.results[0].exerciseFeesUsd, 0.25)
-  assert.equal(call.results[0].feesUsd, 0.65); assert.equal(call.results[0].netPnlUsd, 679.1)
+  assert.equal(call.results[0].feesUsd, 0.65); assert.equal(call.results[0].grossPnlUsd, 700)
+  assert.equal(call.results[0].totalCostsUsd, 20.9); assert.equal(call.results[0].netPnlUsd, 679.1)
+  assert.equal(Number(call.results[0].grossPnlUsd) - Number(call.results[0].totalCostsUsd), call.results[0].netPnlUsd)
   assert.equal(call.results[0].netReturnOnPremium, 679.1 / 320)
   assert.equal(otm.results[0].fairExitValue, 0); assert.equal(otm.results[0].exerciseFeesUsd, 0)
   assert.equal(otm.results[0].feesUsd, 0.65)
@@ -76,6 +78,13 @@ test('spread, slippage and per-side fees increase costs and reduce net PnL', () 
     { economics: { ...economics, feePerContractUsdPerSide: 1 } }))
   assert.ok(Number(costly.results[0].totalCostsUsd) > Number(clean.results[0].totalCostsUsd))
   assert.ok(Number(costly.results[0].netPnlUsd) < Number(clean.results[0].netPnlUsd))
+})
+test('American early-exit valuation is vetoed; expiry settlement remains exact', () => {
+  const american = { ...economics, exerciseStyle: 'AMERICAN' as const }
+  const early = evaluateOqt003(input([scenario('american-early')], { economics: american }))
+  const expiry = evaluateOqt003(input([scenario('american-expiry', { atExpiry: true, remainingTimeYears: 0, underlyingPrice: 110 })], { economics: american }))
+  assert.ok(early.vetoReasons.includes('UNSUPPORTED_EARLY_EXERCISE_MODEL'))
+  assert.equal(expiry.status, 'SCENARIO_ONLY'); assert.equal(expiry.results[0].fairExitValue, 10)
 })
 test('indicative, OPRA and mixed source cohorts fail closed', () => {
   const indicative = { ...gate, option: { ...gate.option, feed: 'INDICATIVE_REQUESTED' as const } }

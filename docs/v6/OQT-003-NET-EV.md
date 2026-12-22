@@ -8,7 +8,7 @@ Master Plan V1.1 / PLAN_SCOPE.json p.32: “Sözleşme bazlı net EV: PnL dağı
 ## Implementation boundary
 The isolated TypeScript evaluator re-applies OQT-001 to a single supplied contract and only evaluates synthetic equity/option cohorts. It requires a matching OQT-002 SELECTED_FOR_FURTHER_RESEARCH contract identity and re-applies OQT-001; it cannot select or substitute contracts. It does not fetch chains, write databases, or connect to an order route. It emits per-scenario gross and net USD PnL, costs, return on paid premium, deterministic theta-only and IV-shock sensitivities, and a caller-weighted scenario mean. Weights are explicit scenario assumptions, not fitted or calibrated probabilities; the output is not a market-calibrated expected value. Status remains SCENARIO_ONLY with NO_ORDER and paperAllowed=false.
 
-European BSM repricing uses a bounded standard-library TypeScript implementation with a documented normal-CDF approximation. Expiry uses exact long CALL/PUT intrinsic. Exit mark is synthetic theoretical value reduced by explicit exit spread and slippage assumptions; neither is a guaranteed/executable fill. Entry assumes a synthetic ask and explicit adverse entry slippage. Per-side fees and an in-the-money expiry exercise fee are charged with a standard 100-share deliverable. Nonstandard deliverables are vetoed.
+European BSM repricing uses a bounded standard-library TypeScript implementation with a documented normal-CDF approximation. Expiry uses exact long CALL/PUT intrinsic. Exit mark is synthetic theoretical value reduced by explicit exit spread and slippage assumptions; neither is a guaranteed/executable fill. Entry assumes a synthetic ask and explicit adverse entry slippage. Per-side fees and an in-the-money expiry exercise fee are charged with a standard 100-share deliverable. Nonstandard deliverables are vetoed. Exact expiry settlement is supported for standard 100-share contracts; American early-exit valuation is explicitly vetoed because the retained OQT module has no accepted American early-exercise pricer. A European BSM approximation is never used to value an American early exit.
 
 ## Frozen assumptions and calculations
 - Synthetic option: spot 100, strike 100, IV 25%, 30 calendar DTE, bid 2.80, ask 3.20; annual risk-free 2%, dividend yield 0%.
@@ -25,6 +25,8 @@ Initial implementation CI [51084167153](https://github.com/wolcady/Memobot-Hisse
 The calculator now requires OQT-002's selected-for-further-research contract ID to match the OQT-001 candidate, with negative tests for absent selection, contract mismatch and snapshot-hash mismatch. The European BSM result is clamped at zero to preserve the nonnegative price invariant under floating-point tails.
 
 The first selection-gate build [51086607320](https://github.com/wolcady/Memobot-Hisse/actions/runs/51086607320) found a TypeScript optional-value narrowing issue; the already runtime-validated selection object is now narrowed locally.
+
+Execution costs now reconcile exactly: entry half-spread, entry slippage, exit spread, exit slippage, one or two per-side fees depending on expiry vs early exit, and ITM exercise fee. Net PnL equals scenario fair-value gross PnL less those costs. American early-exit scenarios fail closed; American expiry intrinsic settlement remains supported.
 
 ## Accounting correction after first passing CI
 

@@ -16,6 +16,7 @@ export type Oqt003Economics = {
   quantity: number
   contractMultiplier: number
   deliverable: '100_SHARES'
+  exerciseStyle: 'EUROPEAN' | 'AMERICAN'
   feePerContractUsdPerSide: number
   exerciseFeePerContractUsd: number
   entrySlippageBps: number
@@ -26,7 +27,7 @@ export type Oqt003Selection = { status: 'SELECTED_FOR_FURTHER_RESEARCH' | string
 export type Oqt003Input = { gate: Oqt001Input; selection: Oqt003Selection; economics: Oqt003Economics; scenarios: readonly Oqt003Scenario[] }
 export type Oqt003Reason =
   | 'INVALID_INPUT' | 'NON_SYNTHETIC_COHORT' | 'OQT001_VETO' | 'OQT002_NOT_SELECTED' | 'ECONOMICS_INVALID'
-  | 'UNSUPPORTED_DELIVERABLE' | 'SCENARIOS_INVALID' | 'SCENARIO_WEIGHTS_INVALID'
+  | 'UNSUPPORTED_DELIVERABLE' | 'UNSUPPORTED_EARLY_EXERCISE_MODEL' | 'SCENARIOS_INVALID' | 'SCENARIO_WEIGHTS_INVALID'
   | 'SCENARIO_INVALID' | 'SCENARIO_DUPLICATE_ID' | 'SCENARIO_TIME_INVALID'
   | 'SCENARIO_SPREAD_OR_SLIPPAGE_INVALID' | 'SCENARIO_PRICE_INVALID'
 const finite = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x)
@@ -55,7 +56,7 @@ function validEconomics(x: unknown): x is Oqt003Economics {
   if (!object(x)) return false
   return id(x.version) && Number.isSafeInteger(x.quantity) && Number(x.quantity) > 0 &&
     Number.isSafeInteger(x.contractMultiplier) && Number(x.contractMultiplier) === 100 &&
-    x.deliverable === '100_SHARES' && finite(x.feePerContractUsdPerSide) && x.feePerContractUsdPerSide >= 0 &&
+    x.deliverable === '100_SHARES' && (x.exerciseStyle === 'EUROPEAN' || x.exerciseStyle === 'AMERICAN') && finite(x.feePerContractUsdPerSide) && x.feePerContractUsdPerSide >= 0 &&
     finite(x.exerciseFeePerContractUsd) && x.exerciseFeePerContractUsd >= 0 &&
     finite(x.entrySlippageBps) && x.entrySlippageBps >= 0 && x.entrySlippageBps <= 1000 &&
     finite(x.annualRiskFreeRate) && x.annualRiskFreeRate >= -0.5 && x.annualRiskFreeRate <= 1 &&
@@ -94,6 +95,7 @@ export function evaluateOqt003(input: unknown) {
   if (selection.status !== 'SELECTED_FOR_FURTHER_RESEARCH' || selection.selectedContractId !== contract.contractId ||
       selection.selectedSnapshotHash !== contract.snapshotHash || !id(selection.profileVersion)) reasons.add('OQT002_NOT_SELECTED')
   if (contract.feed !== 'SYNTHETIC' || gate.equity.feed !== 'SYNTHETIC') reasons.add('NON_SYNTHETIC_COHORT')
+  if (validEconomics(economics) && economics.exerciseStyle === 'AMERICAN' && v.scenarios.some(s => object(s) && s.atExpiry === false)) reasons.add('UNSUPPORTED_EARLY_EXERCISE_MODEL')
   if (!validEconomics(economics)) reasons.add('ECONOMICS_INVALID')
   else if (economics.contractMultiplier !== 100 || economics.deliverable !== '100_SHARES') reasons.add('UNSUPPORTED_DELIVERABLE')
   const maxScenarios = 256
@@ -152,10 +154,14 @@ export function evaluateOqt003(input: unknown) {
     const exitPrice = clampZero(exitBid * (1 - s.exitSlippageBps / 10000))
     const fees = economicsOk.feePerContractUsdPerSide * economicsOk.quantity * (s.atExpiry ? 1 : 2)
     const exerciseFees = s.atExpiry && intrinsic > 0 ? economicsOk.exerciseFeePerContractUsd * economicsOk.quantity : 0
-    const grossPnlUsd = (exitPrice - entryPrice) * economicsOk.contractMultiplier * economicsOk.quantity
-    const totalCostsUsd = (entryPrice - contract.ask) * economicsOk.contractMultiplier * economicsOk.quantity +
-      (exitBid - exitPrice) * economicsOk.contractMultiplier * economicsOk.quantity + fees + exerciseFees
-    const netPnlUsd = grossPnlUsd - fees - exerciseFees
+    const multiplier = economicsOk.contractMultiplier * economicsOk.quantity
+    const grossPnlUsd = (fairExit - entryMid) * multiplier
+    const entrySpreadCostUsd = (contract.ask - entryMid) * multiplier
+    const entrySlippageCostUsd = (entryPrice - contract.ask) * multiplier
+    const exitSpreadCostUsd = (fairExit - exitBid) * multiplier
+    const exitSlippageCostUsd = (exitBid - exitPrice) * multiplier
+    const totalCostsUsd = entrySpreadCostUsd + entrySlippageCostUsd + exitSpreadCostUsd + exitSlippageCostUsd + fees + exerciseFees
+    const netPnlUsd = grossPnlUsd - totalCostsUsd
     const thetaOnlyChange = s.atExpiry ? (side === 'CALL' ? Math.max(spot0 - strike, 0) : Math.max(strike - spot0, 0)) - entryModel : theoreticalEuropean(side, spot0, strike,
       s.remainingTimeYears, contract.impliedVolatility, economicsOk.annualRiskFreeRate, economicsOk.annualDividendYield) - entryModel
     const ivShockOnlyChange = s.atExpiry ? 0 : theoreticalEuropean(side, s.underlyingPrice, strike, s.remainingTimeYears,
@@ -167,9 +173,10 @@ export function evaluateOqt003(input: unknown) {
     results.push({
       scenarioId: s.id, weight: s.weight, atExpiry: s.atExpiry, remainingTimeYears: s.remainingTimeYears,
       underlyingPrice: s.underlyingPrice, impliedVolatility: s.impliedVolatility,
-      entryAsk: contract.ask, entryMid, entrySlippageCostUsd: (entryPrice - contract.ask) * economicsOk.contractMultiplier * economicsOk.quantity,
+      entryAsk: contract.ask, entryMid, entryExecutionPrice: entryPrice,
+      entrySpreadCostUsd, entrySlippageCostUsd,
       fairExitValue: fairExit, syntheticExitBid: exitBid, exitPriceAfterSlippage: exitPrice,
-      grossPnlUsd, feesUsd: fees, exerciseFeesUsd: exerciseFees, totalCostsUsd, netPnlUsd,
+      exitSpreadCostUsd, exitSlippageCostUsd, grossPnlUsd, feesUsd: fees, exerciseFeesUsd: exerciseFees, totalCostsUsd, netPnlUsd,
       thetaOnlyChangePerShare: thetaOnlyChange, ivShockOnlyChangePerShare: ivShockOnlyChange,
       netReturnOnPremium: premiumPaidUsd > 0 ? netPnlUsd / premiumPaidUsd : null,
     })
