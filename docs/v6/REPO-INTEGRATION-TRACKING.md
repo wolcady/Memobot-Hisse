@@ -420,3 +420,11 @@ OPR-001 through OPR-006 are DONE for the bounded synthetic mathematical/cost sco
 Alternatives reviewed: native/standard-library BSM as transparent golden reference; standard-library Gaussian Monte Carlo and standardized-residual bootstrap; synthetic quote and cost arithmetic. These covered current task tests without another package. GPU parallelism is plausible for a much larger Monte Carlo workload but is not benchmarked in CPU-only hosted CI; no CUDA repo/package was added. No new third-party candidate met a need that justified installing it. Full candidate statuses and historical decisions remain in REPO_REGISTER.json and this tracking file's earlier records.
 
 No candidate status is changed by this OPR closure. OPR-001/002/003 package results are not blanket production approvals; OPR-004/005/006 synthetic results establish no real-data right, forecast performance, trade edge or fill capability. Follow-on OQT is gated by ODA entitlement/coverage and XPH-0010, which remains targeted to OQT-006. All task evidence, including OPR-005 setup failures, remains auditable in TASK_REGISTER.json; successful proofs only remain in CI_EVIDENCE.json.
+
+
+## V6-OQT-003 scoped repository dispositions
+
+- **V6-R10 LEAN — REJECT for OQT-003.** The task is single-contract scenario arithmetic after OQT-002 selection; LEAN portfolio/replay machinery has no incremental correctness or data-coverage value. Preserve its existing OQT-006 replay assessment. Existing pin/license metadata and historical isolated benchmark are reused; no new install, security scan, benchmark or resource claim.
+- **V6-R18 QuantLib 1.44.1 — REJECT runtime for OQT-003.** Reuse the OPR mathematical-reference acceptance; native TypeScript European BSM covers this synthetic-only scope. American early-exit valuation is explicitly vetoed; expiry intrinsic is exact. No dependency/integration approval is implied.
+- **V6-R19 Vollib 1.0.11 — REJECT runtime for OQT-003.** Same bounded scope and rationale; existing European BSM reference evidence is reused. No new dependency/security/resource benchmark.
+- Decision scope is this task only. Global canonical statuses/pins/licenses and OQT-006 replay targets remain unchanged. Runtime resource measurements remain UNKNOWN; low-dimensional CPU-only work, GPU NO; no additional budget.

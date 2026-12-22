@@ -1,6 +1,6 @@
 # V6-OQT-003 — Contract-level net scenario economics
 
-Status: implementation awaiting CI acceptance. Paper Only, 0 TL, Main/V5 unchanged.
+Status: DONE — synthetic technical/economic arithmetic only. Implementation commit: `520527338b84c84b447b79979438a1a633c94159`. CI: [51089316730](https://github.com/wolcady/Memobot-Hisse/actions/runs/51089316730), job 157? JOB_ID, SUCCESS; governance, `npm test`, and `npm run build` PASS. Twelve focused OQT-003 synthetic tests pass. Paper Only, 0 TL, Main/V5 unchanged.
 
 ## Exact scope
 Master Plan V1.1 / PLAN_SCOPE.json p.32: “Sözleşme bazlı net EV: PnL dağılımı, spread, fee, slippage, theta, IV crush, exercise/expiry; senaryo tabanlı beklenen getiri.”
@@ -26,7 +26,7 @@ The calculator now requires OQT-002's selected-for-further-research contract ID 
 
 The first selection-gate build [51086607320](https://github.com/wolcady/Memobot-Hisse/actions/runs/51086607320) found a TypeScript optional-value narrowing issue; the already runtime-validated selection object is now narrowed locally.
 
-Execution costs now reconcile exactly: entry half-spread, entry slippage, exit spread, exit slippage, one or two per-side fees depending on expiry vs early exit, and ITM exercise fee. Net PnL equals scenario fair-value gross PnL less those costs. American early-exit scenarios fail closed; American expiry intrinsic settlement remains supported.
+Execution costs reconcile as entry half-spread, entry slippage, exit spread, exit slippage, one or two per-side fees depending on expiry vs early exit, and ITM exercise fee. Net PnL equals scenario fair-value gross PnL less those costs. American early-exit scenarios fail closed; American expiry intrinsic settlement remains supported.
 
 ## Accounting correction after first passing CI
 
@@ -38,6 +38,8 @@ The first accounting-regression run [51088775079](https://github.com/wolcady/Mem
 Focused synthetic test file covers independent positive-signal option veto, deterministic scenario distribution, expiry CALL/PUT intrinsic, exercise fee handling, theta and IV-crush direction, spread/slippage/fee monotonicity, cohort isolation, weight/duplicate/invalid-input/time boundaries, and a BSM regression anchor. No OPR full-grid rerun.
 
 ## Reused mathematics and repo decisions
+
+Task-scoped central repo decisions: V6-R10 LEAN REJECT for OQT-003 arithmetic (existing OQT-006 replay target preserved); V6-R18 QuantLib and V6-R19 Vollib REJECT as OQT-003 runtime dependencies because native TypeScript European BSM and exact expiry arithmetic suffice for this synthetic scope. OPR mathematical-reference acceptance remains. No integration, install, or broad benchmark. Details are in REPO-INTEGRATION-TRACKING.md.
 OPR-001/002/006 synthetic reference evidence is reused for European BSM and cost arithmetic; no QuantLib/Vollib runtime dependency is needed. LEAN V6-R10 remains an OQT-006 replay candidate. No dependency, provider, service, model or production integration is added. The module does not assert American early-exercise value; unsupported contract/deliverable semantics fail closed.
 
 ## Evidence limits
