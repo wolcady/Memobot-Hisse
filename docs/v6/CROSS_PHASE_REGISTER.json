@@ -2005,23 +2005,24 @@
       "title": "Kontrol Merkezi gerçek telemetri ve üç motor veri ayrımı",
       "status": "OPEN",
       "source_task_id": "V6-UXF-003",
-      "target_task_id": "V6-UIX-001",
+      "target_task_id": "V6-REL-002",
       "relation": "BLOCKS",
       "severity": "HIGH",
       "blocking": true,
-      "owner": "V6-UIX",
+      "owner": "V6-REL",
       "acceptance": "Actual authenticated read-only engine/status/regime/opportunity/position/PnL/feed contract with provenance, as-of, state, separate ledger and market identity; no demo or unknown as real, no pending fill as open. Verify UIX-004/006/007 integrations independently.",
       "evidence": [
         "docs/v6/UXF-003-CONTROL-CENTER.md",
         "docs/v6/UXF-003-CONTROL-CONTRACT.json",
-        "scripts/v6-uxf-control.py"
+        "scripts/v6-uxf-control.py",
+        "V6-ADR-0055 -- owner-directed 2026-12-23 retarget to V6-REL-002 (Final regresyon), same destination as V6-XPH-0041; no real broker/market telemetry connection attempted or claimed."
       ],
       "finding_type": "UI_TELEMETRY_CONTRACT",
-      "target_phase_id": "V6-UIX",
+      "target_phase_id": "V6-REL",
       "verification": "PENDING_VERIFICATION",
       "temporary_mitigation": "Design only, no runtime connection or new permissions; explicit UNKNOWN and DEMO.",
-      "retest_plan": "UIX-001 actual payload/read-only/state/engine isolation; UIX-004 cloud/resources, UIX-006 map and health, UIX-007 end-to-end; OPS-001 target host measurements separately.",
-      "due_phase_id": "V6-UIX",
+      "retest_plan": "UIX-001 actual payload/read-only/state/engine isolation; UIX-004 cloud/resources, UIX-006 map and health, UIX-007 end-to-end; OPS-001 target host measurements separately. Retarget 2026-12-23: the real authenticated read-only telemetry retest (actual engine/status/regime/opportunity/position/PnL/feed payloads with provenance) now sits at V6-REL-002 (Final regresyon), the Master Plan's own pre-release BIST/ABD/OPT regression gate -- the natural place for this once real broker/market account access exists. V6-UIX-001 closes technically on its pure field-packaging contract with this retest carried forward, not waived.",
+      "due_phase_id": "V6-REL",
       "related_id": null,
       "history": [
         {
