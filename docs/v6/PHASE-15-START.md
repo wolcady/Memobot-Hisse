@@ -30,3 +30,8 @@ Accepted at a47ef619fd650624d3b1c9eebc5413442731071f; CI #568 / 51181917750, job
 
 Accepted at 2914ebcb5af0e4f7cd1f5e8b2716835eb6a6a5df; CI #571 / run 51251553570, job 158311932530, governance/full npm test/build SUCCESS. Fourteen focused deterministic synthetic tests pass. Raw, Platt logistic, weighted isotonic PAV and Beta-Binomial base-rate shrinkage are compared on chronological holdout sets isolated by BIST/US/OPT and explicit label definition. Both fit and holdout require Kish effective N >=300; insufficient sample abstains and recommendation remains NONE. No actual market/OOS or economic claim, no runtime/model/order integration, no Main/V5 change. CPU-only; GPU NO; target-PC measurement UNKNOWN.
 
+
+
+## V6-PRB-003 implementation — CI_PENDING
+
+Implementation is recorded in the next branch commit. It calculates scenario-probability-weighted expected net PnL in integer minor currency units, subtracts explicit BIST/US costs, and uses the named OPT contract’s own premium outcomes, side and multiplier. Scenario weights, cost assumptions and mature historical outcomes must be point-in-time known by decision. A deterministic stratified bootstrap interval is conditional on fixed scenario weights; any scenario with fewer than 30 independent observations abstains. Eleven focused synthetic tests and local build passed; branch CI is pending. No actual quote/fill, market distribution, profitable EV or locked-OOS claim. No runtime/model/order/dependency change; CPU-only, GPU NO, target-PC measurement UNKNOWN.

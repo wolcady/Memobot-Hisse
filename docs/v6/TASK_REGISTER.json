@@ -2224,10 +2224,12 @@
       "id": "V6-PRB-003",
       "phase_id": "V6-PRB",
       "title": "Net EV",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 34,
-      "evidence": [],
-      "acceptance": null,
+      "evidence": [
+        "11 focused deterministic synthetic tests PASS; local npm run build PASS; awaiting exact branch CI."
+      ],
+      "acceptance": "Probability-weighted net EV with explicit scenario weights and itemized costs; BIST/US equity and contract-premium-based OPT paths are engine/currency isolated; all weights, cost assumptions and historical outcomes are mature and point-in-time known by decision. Report scenario means and a deterministic stratified 95% bootstrap interval conditional on fixed probabilities; abstain when any scenario has fewer than 30 independent mature outcomes. Synthetic technical acceptance only; no realized fill or empirical performance claim.",
       "commit_sha": null,
       "ci_run_id": null,
       "resource_status": "UNKNOWN"
