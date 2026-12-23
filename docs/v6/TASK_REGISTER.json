@@ -2392,9 +2392,15 @@
       "id": "V6-RSK-005",
       "phase_id": "V6-RSK",
       "title": "Sınırlı Kelly",
-      "status": "PLANNED",
+      "status": "IN_PROGRESS",
       "plan_page": 35,
-      "evidence": [],
+      "evidence": [
+        "docs/v6/RSK-005-START.md",
+        "docs/v6/RSK-005-BOUNDED-KELLY.md",
+        "shared/bounded-kelly.ts",
+        "server/us/bounded-kelly.test.ts (12/12 deterministic synthetic PASS)",
+        "Entry HEAD 463c74f5a68cd13c1dee03a4ca0936171a3c2bfd; RSK-004 acceptance-record CI 51345855453 SUCCESS. Exact implementation Windows CI pending."
+      ],
       "acceptance": null,
       "commit_sha": null,
       "ci_run_id": null,

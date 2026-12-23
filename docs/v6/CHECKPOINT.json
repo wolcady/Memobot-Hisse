@@ -11,7 +11,7 @@
   "status": "DONE",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "V6-RSK-004 accepted at exact task HEAD 372743f12446b1c58cc564bcea791de5d31f76a7 / CI 51343931827, job 158622033081: governance, npm test and build PASS; extended isolated benchmark 38/38 native verdicts PASS against cvxpy oracle and Riskfolio-Lib. Owner decisions Riskfolio-Lib ACCEPT (V6-ADR-0050) and VectorBT personal-use ACCEPT (V6-ADR-0051) recorded; Pillow advisory retained (V6-RISK-0012) and transferred to REL-001 (V6-XPH-0038). No runtime dependency or wiring. Target-PC resources UNKNOWN. V6-XPH-0003 remains OPEN. Next: V6-RSK-005.",
+  "note": "V6-RSK-004 accepted at exact task HEAD 372743f12446b1c58cc564bcea791de5d31f76a7 / CI 51343931827, job 158622033081: governance, npm test and build PASS; extended isolated benchmark 38/38 native verdicts PASS against cvxpy oracle and Riskfolio-Lib. Owner decisions Riskfolio-Lib ACCEPT (V6-ADR-0050) and VectorBT personal-use ACCEPT (V6-ADR-0051) recorded; Pillow advisory retained (V6-RISK-0012) and transferred to REL-001 (V6-XPH-0038). No runtime dependency or wiring. Target-PC resources UNKNOWN. V6-XPH-0003 remains OPEN. V6-RSK-005 IN_PROGRESS (bounded Kelly research contract); implementation CI pending.",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",
