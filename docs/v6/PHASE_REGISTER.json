@@ -299,7 +299,7 @@
       "id": "V6-PRB",
       "number": 15,
       "title": "Olasılık, EV ve meta-labeling",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "V6-VAL",
         "V6-BQT",
