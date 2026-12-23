@@ -2322,18 +2322,20 @@
       "id": "V6-RSK-002",
       "phase_id": "V6-RSK",
       "title": "Kovaryans ve stres",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 35,
       "evidence": [
         "Entry verified from branch v6-foundation HEAD 5ba795aae10faf3410d6304d656db99d112fd0e4; Main d787b3c9808a5fc55255213a3ca35bc1cecc2cf7 unchanged; latest exact-head CI #591 / 51292538983 SUCCESS.",
         "V6-RSK-001 remains DONE at exact task HEAD 0d5661f28d3091fca163a4119b8228ee96a392bb / CI #588; RSK phase remains IN_PROGRESS.",
         "Added dependency-free shared/risk-statistics.ts and server/us/risk-statistics.test.ts. Nine focused deterministic tests pass; npm run build and git diff --check pass. Build retains the existing >500 kB advisory.",
         "Ledoit-Wolf shrinkage/covariance output was compared to the preinstalled scikit-learn 1.8.0 oracle and matched to floating-point tolerance; this task adds no Python/npm dependency. Official formulation source: https://scikit-learn.org/stable/modules/generated/sklearn.covariance.ledoit_wolf.html.",
-        "No authorized immutable PIT return panel or current sector mapping is present. Real-market estimates/calibration and target-PC resource measurement remain UNKNOWN; no V5/Main/runtime/order/model/data activation. Exact task CI pending."
+        "No authorized immutable PIT return panel or current sector mapping is present. Real-market estimates/calibration and target-PC resource measurement remain UNKNOWN; no V5/Main/runtime/order/model/data activation. Exact task CI pending.",
+        "Exact task CI #592 / 51304453050 at 38f63c2535397f8ea647891c29e7e5bd563813e2: required governance, npm test and build steps PASS; job 158487467014 SUCCESS.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51304453050"
       ],
       "acceptance": "Given caller-supplied simple-return rows, provide unbiased sample and Ledoit-Wolf scaled-identity shrinkage covariance, explicit-decay centered EWMA covariance, beta, supplied-sector groups and positive-correlation groups, empirical VaR/CVaR/ES with documented tail conventions, maximum drawdown, and multi-day buy-and-hold stress/gap outputs. Reject malformed, unaligned, out-of-order/future, non-finite and insufficient observations. Verify deterministic synthetic formulas, including numeric Ledoit-Wolf parity. No imputation, inferred sectors, empirical calibration or runtime activation.",
-      "commit_sha": null,
-      "ci_run_id": null,
+      "commit_sha": "38f63c2535397f8ea647891c29e7e5bd563813e2",
+      "ci_run_id": 51304453050,
       "resource_status": "UNKNOWN"
     },
     {
