@@ -3,8 +3,15 @@
 Each package and its closure is installed into a temporary venv only. A pip
 dry-run report resolves a Windows/Python 3.12 closure; every wheel URL/hash is
 checked against PyPI, then the wheel bytes are checked before offline install.
-The same deterministic return fixture and long-only minimum-variance problem is
-run for each library. No candidate becomes a runtime dependency.
+The committed synthetic fixture set (docs/v6/RSK-004-FIXTURES.json) is run for
+minimum variance, ERC, HRP and historical CVaR by every candidate and by the native
+TypeScript engine; cvxpy is the independent oracle. No candidate becomes a runtime
+dependency.
+
+Security exception (V6-ADR-0050 / V6-RISK-0012): ONLY for candidate riskfolio-lib,
+ONLY package pillow==13.0.0, ONLY advisory IDs GHSA-rr9w-vmjp-9cg9 / CVE-2026-137940,
+ONLY inside this temporary isolated venv on synthetic numeric fixtures. Any other
+finding still blocks before install.
 """
 from __future__ import annotations
 
@@ -21,9 +28,16 @@ import urllib.request
 import venv
 from pathlib import Path
 
-PINS = [("skfolio", "1.18.0"), ("riskfolio-lib", "7.4.1"), ("PyPortfolioOpt", "1.6.0")]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from v6_rsk004_compare import max_abs, metrics, verdict  # noqa: E402
+
+PINS = [("cvxpy", "1.10.0"), ("skfolio", "1.18.0"), ("riskfolio-lib", "7.4.1"), ("PyPortfolioOpt", "1.6.0")]
 PYPI = "https://pypi.org/pypi/"
-FIXTURE = {"assets": ["LOW_VOL", "HIGH_VOL"], "covariance": [[0.04, 0.0], [0.0, 0.09]], "rows": 100}
+ROOT = Path(__file__).resolve().parents[1]
+FIXTURES = ROOT / "docs" / "v6" / "RSK-004-FIXTURES.json"
+RUNNER = ROOT / "scripts" / "v6-rsk004-candidate-runner.py"
+ADVISORY_EXCEPTIONS = {("riskfolio-lib", "pillow", "13.0.0"): frozenset({"GHSA-rr9w-vmjp-9cg9", "CVE-2026-137940"})}
+REFERENCE = {"minimum_variance": "cvxpy", "risk_parity": "cvxpy", "cvar": "cvxpy", "hrp": "riskfolio-lib"}
 BENCHMARK_SUPPORT = "packaging==25.0"
 
 
@@ -101,54 +115,14 @@ def resolve_and_download(name: str, version: str, root: Path, python: Path) -> t
     return sorted(wheelhouse.glob("*.whl")), checked, advisories
 
 
-def candidate_code(candidate: str, fixture_path: str) -> str:
-    return r'''
-import json, math, sys, time, tracemalloc
-import numpy as np
-from pathlib import Path
-fixture=json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-cov=np.array(fixture["covariance"], dtype=float)
-# Orthogonal, centered vectors with sample covariance exactly equal to cov.
-n=fixture["rows"]
-t=np.arange(n, dtype=float)
-u=np.cos(2*np.pi*t/n); v=np.sin(2*np.pi*t/n)
-u=(u-u.mean())/u.std(ddof=1); v=(v-v.mean())/v.std(ddof=1)
-X=np.column_stack((u*math.sqrt(cov[0,0]),v*math.sqrt(cov[1,1])))
-names=fixture["assets"]
-solver="package-default"; tracemalloc.start(); started=time.perf_counter()
-candidate=sys.argv[2]
-if candidate=="skfolio":
-    from skfolio import RiskMeasure
-    from skfolio.optimization import MeanRisk
-    model=MeanRisk(risk_measure=RiskMeasure.VARIANCE,min_weights=0.0,max_weights=1.0)
-    model.fit(X)
-    weights=np.asarray(model.weights_,dtype=float).reshape(-1)
-    solver=str(getattr(model,"solver", "package-default"))
-elif candidate=="riskfolio-lib":
-    import pandas as pd, riskfolio as rp
-    returns=pd.DataFrame(X,columns=names)
-    portfolio=rp.Portfolio(returns=returns)
-    portfolio.assets_stats(method_mu="hist",method_cov="hist")
-    frame=portfolio.optimization(model="Classic",rm="MV",obj="MinRisk",hist=True)
-    if frame is None: raise RuntimeError("RISKFOLIO_NO_SOLUTION")
-    weights=frame[names[0]].to_numpy(dtype=float) if len(frame.columns)>1 else frame.iloc[:,0].to_numpy(dtype=float)
-    solver="Riskfolio-Lib default"
-elif candidate=="PyPortfolioOpt":
-    from pypfopt import EfficientFrontier
-    optimizer=EfficientFrontier(None,cov,weight_bounds=(0.0,1.0))
-    weights=np.asarray(list(optimizer.min_volatility().values()),dtype=float)
-    solver=str(getattr(optimizer._opt,"status", "package-default"))
-else: raise RuntimeError("UNKNOWN_CANDIDATE")
-elapsed=time.perf_counter()-started
-_,peak=tracemalloc.get_traced_memory();tracemalloc.stop()
-weights=np.asarray(weights,dtype=float).reshape(-1)
-if weights.shape!=(2,) or not np.isfinite(weights).all() or (weights < -1e-7).any() or (weights > 1+1e-7).any() or abs(weights.sum()-1)>1e-6:
-    raise RuntimeError("WEIGHTS_INFEASIBLE:"+repr(weights.tolist()))
-objective=float(weights@cov@weights)
-print(json.dumps({"candidate":candidate,"weights":weights.tolist(),"objective_variance":objective,
- "solver_status":solver,"elapsed_ms":elapsed*1000,"python_tracemalloc_peak_bytes":peak,
- "fixture_covariance":cov.tolist()}))
-'''
+def split_advisories(name: str, advisories: list[dict]) -> tuple[list[dict], list[dict]]:
+    """Return (blocking, excepted). Exceptions are exact (candidate, package, version, id)."""
+    blocking, excepted = [], []
+    for item in advisories:
+        key = (name, item["package"].casefold(), item["version"])
+        allowed = ADVISORY_EXCEPTIONS.get(key, frozenset())
+        (excepted if item["id"] in allowed else blocking).append(item)
+    return blocking, excepted
 
 
 def benchmark(name: str, version: str, parent: Path) -> dict:
@@ -161,65 +135,103 @@ def benchmark(name: str, version: str, parent: Path) -> dict:
     # site packages; add packaging explicitly because some candidate imports
     # reach it through their API package without declaring the metadata edge.
     wheel_paths, checked, advisories = resolve_and_download(name, version, root, python)
-    if advisories:
-        return {"candidate": name, "version": version, "status": "BLOCKED_ADVISORY",
-                "advisories": advisories, "closure_count": len(checked),
-                "all_wheel_hashes_verified_against_pypi_and_bytes": True,
-                "candidate_package_installed_or_executed": False}
-    installed = run([str(python), "-m", "pip", "--isolated", "install", "--no-index", "--no-deps", *map(str, wheel_paths)], timeout=600)
+    blocking, excepted = split_advisories(name, advisories)
+    base = {"candidate": name, "version": version, "closure_count": len(checked), "wheel_identities": checked,
+            "all_wheel_hashes_verified_against_pypi_and_bytes": True, "advisories": advisories,
+            "excepted_advisories": excepted}
+    if blocking:
+        return {**base, "status": "BLOCKED_ADVISORY", "blocking_advisories": blocking, "candidate_package_installed_or_executed": False}
+    installed = run([str(python), "-m", "pip", "--isolated", "install", "--no-index", "--no-deps", *map(str, wheel_paths)], timeout=900)
     if installed.returncode:
         raise RuntimeError(f"OFFLINE_INSTALL_FAILED:{name}:{installed.stderr[-2000:]}")
-    fixture_path = root / "fixture.json"
-    fixture_path.write_text(json.dumps(FIXTURE), encoding="utf-8")
-    code_path = root / "run_candidate.py"
-    code_path.write_text(candidate_code(name, str(fixture_path)), encoding="utf-8")
-    result = run([str(python), str(code_path), str(fixture_path), name], timeout=300)
+    started = time.perf_counter()
+    result = run([str(python), "-I", str(RUNNER), str(FIXTURES), name], timeout=1800)
+    wall_ms = (time.perf_counter() - started) * 1000
     if result.returncode:
-        raise RuntimeError(f"CANDIDATE_EXECUTION_FAILED:{name}:{result.stderr[-2400:]}")
+        raise RuntimeError(f"CANDIDATE_EXECUTION_FAILED:{name}:{result.stderr[-2400:]}{result.stdout[-800:]}")
     measured = json.loads(result.stdout.strip().splitlines()[-1])
-    expected = [0.09 / 0.13, 0.04 / 0.13]
-    measured["expected_closed_form_weights"] = expected
-    measured["max_weight_abs_error"] = max(abs(measured["weights"][i] - expected[i]) for i in range(2))
-    measured["closure_count"] = len(checked)
-    measured["all_wheel_hashes_verified_against_pypi_and_bytes"] = True
-    measured["wheel_identities"] = checked
-    if measured["max_weight_abs_error"] > 2e-4 or abs(measured["objective_variance"] - 0.02769230769230769) > 1e-6:
-        measured["parity"] = "FAIL"
-    else:
-        measured["parity"] = "PASS"
-    return measured
+    return {**base, **measured, "status": "EXECUTED", "subprocess_wall_ms": wall_ms,
+            "candidate_package_installed_or_executed": True}
+
+
+def native_results(parent: Path) -> dict:
+    exported = run(["node", str(ROOT / "scripts" / "v6-rsk004-native-export.ts"), str(FIXTURES)], timeout=900)
+    if exported.returncode:
+        raise RuntimeError(f"NATIVE_EXPORT_FAILED:{exported.stderr[-2000:]}")
+    return json.loads(exported.stdout.strip().splitlines()[-1])
+
+
+def compare(native: dict, candidates: dict[str, dict]) -> tuple[list[dict], bool]:
+    fixtures = json.loads(FIXTURES.read_text(encoding="utf-8"))["fixtures"]
+    rows, ok = [], True
+    for fx in fixtures:
+        nat = native["results"][fx["name"]]
+        if fx["expect"] == "REJECT":
+            rejected = all(entry["status"] == "REJECTED" for entry in nat.values())
+            ok &= rejected
+            rows.append({"fixture": fx["name"], "method": "all", "verdict": "PASS" if rejected else "FAIL",
+                         "native": {m: e.get("error") for m, e in nat.items()}})
+            continue
+        for method, ref_name in REFERENCE.items():
+            native_w = nat[method].get("weights")
+            ref = candidates.get(ref_name, {}).get("results", {}).get(fx["name"], {}).get(method, {})
+            row = {"fixture": fx["name"], "method": method, **verdict(method, fx, native_w, ref.get("weights"), ref_name)}
+            if native_w is not None:
+                row["native_metrics"] = metrics(fx, method, native_w)
+                row["native_converged"] = nat[method].get("converged")
+                row["native_elapsed_ms"] = nat[method].get("elapsed_ms")
+                row["turnover_proxy_vs_equal_weight"] = 0.5 * sum(abs(w - 1 / len(native_w)) for w in native_w)
+            libs = {}
+            for cname, cres in candidates.items():
+                entry = cres.get("results", {}).get(fx["name"], {}).get(method)
+                if entry is None:
+                    libs[cname] = {"status": cres.get("status")}
+                elif "weights" in entry and native_w is not None:
+                    libs[cname] = {"status": entry["status"], "max_weight_diff_vs_native": max_abs(entry["weights"], native_w),
+                                   "metrics": metrics(fx, method, entry["weights"]), "elapsed_ms": entry["elapsed_ms"]}
+                else:
+                    libs[cname] = {"status": entry.get("status"), "error": entry.get("error")}
+            row["candidates"] = libs
+            ok &= row["verdict"] in ("PASS", "NOT_COMPARABLE")
+            rows.append(row)
+    return rows, ok
 
 
 def main() -> int:
     if os.name != "nt" or sys.version_info[:2] != (3, 12):
         raise SystemExit("BLOCKED: benchmark requires Windows/Python 3.12 CI")
-    results = []
+    candidates: dict[str, dict] = {}
     with tempfile.TemporaryDirectory(prefix="memobot-rsk004-benchmark-") as temp:
         root = Path(temp)
+        native = native_results(root)
         for name, version in PINS:
-            results.append(benchmark(name, version, root))
-    parity = all(item.get("parity") == "PASS" or item.get("status") == "BLOCKED_ADVISORY" for item in results)
-    output = {"task": "V6-RSK-004", "scope": "isolated exact-wheel-verified minimum-variance technical benchmark",
-              "fixture": FIXTURE, "package_install_scope": "temporary candidate-specific venvs; offline wheels; deleted after run",
-                "results": results, "all_unblocked_candidate_parity_pass": parity,
-                "blocked_candidates": [r["candidate"] for r in results if r.get("status") == "BLOCKED_ADVISORY"],
-              "limitations": ["Synthetic fixture only; no market-performance claim.",
-                              "Peak memory is Python tracemalloc only and excludes native allocations.",
-                              "Solver status reporting is package-specific.",
-                              "Riskfolio-Lib closure includes vectorbt 1.2.2 under Apache-2.0 WITH Commons Clause 1.0; commercial restriction remains flagged."]}
-    print(json.dumps(output, ensure_ascii=False, indent=2))
+            candidates[name] = benchmark(name, version, root)
+    blocked = [c for c, r in candidates.items() if r["status"] == "BLOCKED_ADVISORY"]
+    rows, parity = compare(native, candidates)
+    passed = parity and not blocked
+    summary = {c: {k: r.get(k) for k in ("version", "status", "closure_count", "import_ms", "total_ms", "subprocess_wall_ms",
+                                          "peak_process_memory_bytes", "excepted_advisories", "blocking_advisories")}
+               for c, r in candidates.items()}
+    output = {"task": "V6-RSK-004", "scope": "isolated exact-wheel-verified MV/ERC/HRP/CVaR benchmark on synthetic fixtures",
+              "fixtures": str(FIXTURES.relative_to(ROOT)), "native": {k: native[k] for k in ("engine", "node", "peak_rss_bytes")},
+              "candidates": summary, "comparisons": rows, "all_native_verdicts_pass": parity, "blocked_candidates": blocked,
+              "limitations": ["Synthetic fixtures only; no market-performance claim.",
+                              "Timings and memory are GitHub-hosted runner measurements, not target-PC results.",
+                              "Peak process memory is Windows PeakWorkingSetSize of each candidate subprocess.",
+                              "HRP methodology differs across libraries; reference is Riskfolio-Lib single linkage, leaf_order=False.",
+                              "pillow 13.0.0 advisory excepted only for riskfolio-lib inside this isolated venv (V6-RISK-0012).",
+                              "vectorbt 1.2.2 Apache-2.0 WITH Commons Clause 1.0 accepted for personal use only (V6-ADR-0051)."]}
+    print(json.dumps(output, ensure_ascii=False, indent=1))
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as stream:
-            stream.write("## RSK-004 isolated candidate benchmark\n\n")
-            stream.write("All candidate wheels were hash-checked against PyPI and their downloaded bytes before offline installation in separate temporary venvs.\n\n")
-            stream.write("| Candidate | Parity | Max weight error | Time ms | Python heap peak bytes | Closure |\n|---|---:|---:|---:|---:|---:|\n")
-            for result in results:
-                if result.get("status") == "BLOCKED_ADVISORY":
-                    stream.write(f"| {result['candidate']} | BLOCKED_ADVISORY | — | — | — | {result['closure_count']} |\n")
-                else:
-                    stream.write(f"| {result['candidate']} | {result['parity']} | {result['max_weight_abs_error']:.3g} | {result['elapsed_ms']:.3f} | {result['python_tracemalloc_peak_bytes']} | {result['closure_count']} |\n")
-    return 0 if parity else 1
-
+            stream.write("## RSK-004 extended isolated benchmark\n\n| Candidate | Status | Closure | Import ms | Total ms | Peak WS bytes | Excepted |\n|---|---|---:|---:|---:|---:|---|\n")
+            for c, r in summary.items():
+                ex = ",".join(f"{a['package']}=={a['version']}:{a['id']}" for a in (r.get("excepted_advisories") or [])) or "-"
+                stream.write(f"| {c} | {r['status']} | {r['closure_count']} | {r.get('import_ms') or 0:.0f} | {r.get('total_ms') or 0:.0f} | {r.get('peak_process_memory_bytes')} | {ex} |\n")
+            stream.write("\n| Fixture | Method | Verdict | Reference | Max w diff | Objective gap | Native RC residual |\n|---|---|---|---|---:|---:|---:|\n")
+            for row in rows:
+                stream.write(f"| {row['fixture']} | {row['method']} | {row['verdict']} | {row.get('reference', '-')} | {row.get('max_weight_diff', '-')} | {row.get('objective_rel_gap', '-')} | {row.get('native_rc_residual', '-')} |\n")
+    return 0 if passed else 1
 
 if __name__ == "__main__":
     raise SystemExit(main())

@@ -478,6 +478,40 @@
           "ci_run_id": null
         }
       ]
+    },
+    {
+      "id": "V6-RISK-0012",
+      "phase_id": "V6-RSK",
+      "title": "Riskfolio-Lib closure contains pillow 13.0.0 with OSV GHSA-rr9w-vmjp-9cg9 / CVE-2026-137940",
+      "mitigation": "Advisory retained, not hidden. Exception limited to: candidate riskfolio-lib==7.4.1, package pillow==13.0.0, advisory IDs GHSA-rr9w-vmjp-9cg9 and CVE-2026-137940, RSK-004 temporary isolated Windows CI venv, deterministic synthetic numeric fixtures, no image/TIFF or untrusted file input. Every other advisory or version still blocks. Recheck OSV/PyPI on every benchmark run; adopt a fixed Pillow release when published. No runtime dependency, production or order activation.",
+      "status": "OPEN",
+      "evidence": [
+        "V6-ADR-0050",
+        "V6-R27",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51333728229",
+        "2026-12-23 PyPI JSON latest pillow version 13.0.0 (no newer fixed release visible); OSV direct API not reachable from this workspace — CI OSV re-query is authoritative."
+      ],
+      "owner": "V6-RSK",
+      "source_task_id": "V6-RSK-004",
+      "target_task_id": "V6-RSK-004",
+      "severity": "MEDIUM",
+      "likelihood": "LOW",
+      "blocking": false,
+      "acceptance": "At RSK-004 acceptance: Pillow fixed release adopted in a clean OSV closure, or the risk is transferred by an explicit cross-phase record to REL-001 with Riskfolio-Lib kept out of every runtime/production closure.",
+      "related_id": "V6-ADR-0050",
+      "approval_ref": "Önceki RSK sohbeti, devir 2026-12-23'te alındı (kesin zaman damgası UNKNOWN) — kullanıcı açık kararı: ‘Ben onaylıyorum Riskfolio’yu.’ ve ‘Conditional değil direkt accept.’ Riskfolio-Lib 7.4.1 ACCEPT (CONDITIONAL/DEFERRED/REJECT değil).",
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Owner ACCEPT of Riskfolio-Lib does not remediate the advisory; narrow benchmark exception recorded.",
+          "evidence": [
+            "V6-ADR-0050"
+          ],
+          "approval_ref": "Önceki RSK sohbeti, devir 2026-12-23'te alındı (kesin zaman damgası UNKNOWN) — kullanıcı açık kararı: ‘Ben onaylıyorum Riskfolio’yu.’ ve ‘Conditional değil direkt accept.’ Riskfolio-Lib 7.4.1 ACCEPT (CONDITIONAL/DEFERRED/REJECT değil).",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     }
   ]
 }

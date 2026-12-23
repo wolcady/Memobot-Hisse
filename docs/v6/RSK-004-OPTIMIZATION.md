@@ -39,6 +39,48 @@ The common fixture used 100 deterministic rows with sample covariance `diag(0.04
 
 The Riskfolio-Lib closure includes `pillow==13.0.0`, flagged by the fresh OSV query as `GHSA-rr9w-vmjp-9cg9` / `CVE-2026-137940`. It remains blocked pending an upstream fixed Pillow release and a clean recheck. No override was applied. Timings include candidate imports and one solve on the hosted CI runner; they are not target-PC performance estimates. Memory is Python `tracemalloc` peak only and excludes native allocations. This single synthetic fixture demonstrates numerical parity only, not economic performance or broad robustness.
 
+## Owner decisions — 2026-12-23 (V6-ADR-0050 / V6-ADR-0051)
+
+- **Riskfolio-Lib 7.4.1: ACCEPT** (owner: “Ben onaylıyorum Riskfolio’yu.” / “Conditional değil direkt accept.”). Not CONDITIONAL ACCEPT, DEFERRED or REJECT. The accepted artifact is PyPI 7.4.1; the earlier 8.0.0 / `d5ec08654efa98810f1da99fa8f24958d739183e` source review is a different development version.
+- The `pillow==13.0.0` advisory `GHSA-rr9w-vmjp-9cg9` / `CVE-2026-137940` is **retained** as V6-RISK-0012 (OPEN). PyPI still lists 13.0.0 as the latest Pillow release on 2026-12-23; the direct OSV API is not reachable from the development workspace, so the CI OSV re-query is authoritative. ACCEPT does not mean the advisory is fixed, that technical tests passed, or that anything is IMPLEMENTED.
+- Benchmark-only exception: exact tuple (candidate `riskfolio-lib`, package `pillow`, version `13.0.0`, advisory IDs above), temporary isolated venv, synthetic numeric fixtures, no image/TIFF input. The general OSV gate is unchanged; any other finding still blocks before install.
+- **VectorBT 1.2.2 (Apache-2.0 WITH Commons Clause 1.0): ACCEPT for personal use** (owner: “Yani sorun yok biz satış yapmayacağız.”). License blocker removed for non-commercial personal use; no VectorBT PRO purchase (0 TL); re-evaluate before any commercialization. This does not integrate the standalone VectorBT engine.
+
+## Native optimizer mathematical review — 2026-12-23
+
+The handoff listed suspected defects. Each was checked on the extended synthetic fixtures against independent references (CVXPY/Clarabel oracle; Riskfolio-Lib for HRP). Results for the previous implementation (`7459138`):
+
+| Area | Finding on previous code | Evidence |
+|---|---|---|
+| ERC | Multiplicative update failed under negative correlation: `converged=false`, risk-contribution residual 0.333. Under a binding cap it reported `converged=true` with residual 8.8e-4 (false convergence). | `negative_correlation`, `weight_cap` |
+| CVaR | `ceil` tail count, tie-inclusive cutoff subgradient and step-size stopping: never converged; objective up to 2.97% above the LP optimum. | `high_correlation`, `regime_stress` |
+| HRP | Tree-split recursion is not the canonical quasi-diagonal halves bisection; weights differed by up to 0.18 from Riskfolio-Lib single-linkage HRP. | `multi_asset_8`, `regime_stress` |
+| General | Output cap was not verified; objective finiteness unchecked; `converged` meant “iterates stopped moving”. | code review |
+
+Corrections in `shared/portfolio-optimization.ts`:
+
+- **ERC**: Spinu / Griveau-Billion cyclic coordinate form (positive quadratic root per coordinate, valid for negative marginal contributions), exact homogeneous rescale when uncapped. Under a cap: active-set capped risk-budget point — capped assets at the cap with RC ≤ the common free RC, solved by verified-bracket bisection on λ; unbracketable cases fail closed (`OPT_RISK_PARITY_CAP_BRACKET_FAILED`). `converged` requires residual ≤ 1e-7 and the capped KKT condition.
+- **CVaR**: exact fractional empirical expected shortfall (`fractionalExpectedShortfall`, k = (1−α)T with floating-noise rounding, deterministic index tie-break), matching the Rockafellar–Uryasev LP definition; normalized projected subgradient with best-iterate tracking. No cheap optimality certificate exists, so oracle parity is verified externally and in tests.
+- **HRP**: default `canonical-bisection` (López de Prado: single linkage on √((1−ρ)/2) in SciPy merge convention, quasi-diagonal order, halves bisection, inverse-variance cluster variance); `tree` kept as an explicit, non-default variant.
+- **Minimum variance**: `converged` now requires a projected-gradient KKT residual ≤ 1e-6.
+- **General**: diagnostics on every result (stopping reason, max weight, weight-sum error, constraint violation, method residuals); output cap/sum/finite-objective checks; scale-relative Cholesky pivot so near-singular covariance fails closed.
+
+Focused tests: 12/12 PASS (`node --test server/us/portfolio-optimization.test.ts`), including the negative-correlation and capped ERC, fractional/tied ES, CVaR LP-oracle goldens, HRP Riskfolio goldens, KKT/no-false-convergence and fail-closed cases. `npm run build` PASS. Full `npm test` on the Linux scratch workspace: 850 tests, 841 pass, 7 skip, 2 failures — the same two Python renderer tests that need Windows-only dependencies; Windows CI is authoritative.
+
+## Extended synthetic fixture set
+
+`docs/v6/RSK-004-FIXTURES.json` is generated by `scripts/v6-rsk004-fixtures.py` (seed 20261223). Every fixture carries a returns matrix and its exact ddof=1 sample covariance, so covariance- and returns-based libraries see identical inputs: two-asset analytic, 8-asset one-factor, high correlation (ρ=0.95), negative correlation, mixed volatility, weight cap 0.14 (binds MV/ERC/HRP/CVaR), near-singular (must reject), infeasible cap (must reject), fat left tail, exact ties (every row repeated 4×, α=0.90), and a calm/stress regime mix. Synthetic only; no market data.
+
+Pre-registered tolerances (`scripts/v6_rsk004_compare.py`): MV objective gap ≤ 1e-6 relative to the oracle; ERC native RC residual ≤ 1e-9 and weights within 1e-4 of the oracle (the oracle's own solver tolerance is ~1e-5); CVaR objective gap ≤ 1e-4 relative to the LP oracle; HRP weights within 1e-9 of Riskfolio-Lib. Objectives are recomputed uniformly from returned weights for every engine.
+
+### Development-workspace check (Linux, Python 3.13 — not acceptance evidence)
+
+Before CI, the same runner was executed on the Linux development workspace with the same pins (cvxpy 1.10.0, skfolio 1.18.0, PyPortfolioOpt 1.6.0, riskfolio-lib 7.4.1 with pillow 13.0.0 and vectorbt 1.2.2 in its closure). All 38 native verdicts passed: MV max objective gap 3.5e-16; ERC residuals ≤ 3.6e-13 (oracle weight gaps ≤ 2.3e-5 reflect Clarabel tolerance); CVaR gaps ≤ 2.0e-6; HRP identical to Riskfolio-Lib on all 9 solvable fixtures; both reject fixtures fail closed. PyPortfolioOpt 1.6.0 HRP failed with SciPy 1.18 (`scipy.cluster.hierarchy._LINKAGE_METHODS` removed); its CVaR matched the oracle. skfolio HRP differs methodologically (up to 0.099). This is not Windows/Python 3.12 evidence and is not used for acceptance.
+
+### Windows/Python 3.12 CI extended benchmark
+
+Pending: commit with `[rsk004-benchmark]`; result recorded here after the exact-SHA CI run.
+
 ## Verification
 
 - `node --test server/us/portfolio-optimization.test.ts`: 5/5 PASS.

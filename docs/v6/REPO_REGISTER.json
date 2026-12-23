@@ -166,7 +166,8 @@
         "2026-12-21 FAC retrospective — BENCHMARK_REQUIRED; target V6-BQT-004; Reuse VAL 50664609452; only actual authorized strategy replay and batch throughput/RSS gap; exact ledger parity. Existing CI 50664609452/50751019382 is native baseline except scoped VAL VectorBT comparator. Exact pin/license/security and owner approval required; no new integration. See REPO-INTEGRATION-TRACKING.md.",
         "2026-12-21 BQT-004 — REJECT current production strategy route; retain isolated VAL-001 50664609452/job 156334814953 oracle (67 verified wheels, 6 fills/12 equity points, 15.984s cold, Commons Clause). Native VAL-003/005 and BQT/FAC strategy fixture complete. Cross-workload timing not comparable; real BIST strategy parity/benefit and complete security/production license clearance UNKNOWN. Reopen only authorized tape, demonstrable throughput need, approval and exact ledger parity; no install or rerun. docs/v6/BQT-004-STRATEGIES.md",
         "BQT-004 technical DONE: four fixed native long-only strategies, same synthetic 6-security/9-session quote tape; PIT universe/FAC/BQT-002, VAL-003 costs/liquidity/next-session fills and VAL-005 metrics; 7/7 focused local tests, 15 descriptive pair diagnostics only, no formal cointegration or executable short. R09 REJECT current production strategy route; reuse isolated VAL-001 oracle, actual strategy parity/throughput and full license/security clearance unknown, no installation. CI 50873468173/job 157026120098 SUCCESS: Validate V6 governance registers, Run npm test, Run npm run build. Exact implementation 5a880c75f99db1b2ca53c88b805a4aebde559976. Scientific actual PIT data, multiple-testing and locked OOS remain LRN-004/XPH-0008; counterfactual XPH-0007 BQT-006 and host XPH-0001 OPS/REL unchanged. No runtime/production/Main/V5/other bot change; GPU NO, actual host UNKNOWN, Paper Only, 0 TL. BQT 4/6; overall 65/146 (44.52%); BQT-005 PLANNED until closure CI.",
-        "BQT-005 reuse only — docs/v6/BQT-005-SIGNALS.md; native fixed cohort estimate and VAL cost/interval, no additional dependency or new benchmark, existing scoped decision unchanged. CI 50875734277/job 157033999226 SUCCESS; required governance, npm test and build PASS; exact SHA 046fa81288802dd818448cd1713fb58c3c96c7e7."
+        "BQT-005 reuse only — docs/v6/BQT-005-SIGNALS.md; native fixed cohort estimate and VAL cost/interval, no additional dependency or new benchmark, existing scoped decision unchanged. CI 50875734277/job 157033999226 SUCCESS; required governance, npm test and build PASS; exact SHA 046fa81288802dd818448cd1713fb58c3c96c7e7.",
+        "2026-12-23 RSK-004 USER_DECISION: ACCEPT for personal use as a Riskfolio-Lib 7.4.1 transitive dependency (vectorbt==1.2.2, Apache-2.0 WITH Commons Clause 1.0). Önceki RSK sohbeti, devir 2026-12-23'te alındı (kesin zaman damgası UNKNOWN) — kullanıcı açık kararı: ‘Yani sorun yok biz satış yapmayacağız.’ VectorBT 1.2.2 (Apache-2.0 WITH Commons Clause 1.0) kişisel kullanım kapsamında ACCEPT; VectorBT PRO satın alınmaz, 0 TL. License blocker removed for personal, non-commercial use; re-evaluate before any commercialization. This does not integrate the standalone VectorBT engine and does not change the BQT-004 production-route REJECT; existing pin/evidence retained."
       ]
     },
     {
@@ -383,36 +384,50 @@
       "title": "skfolio",
       "url": "https://github.com/skfolio/skfolio",
       "status": "CANDIDATE",
-      "pin": null,
-      "license": null,
-      "evidence": []
+      "pin": "skfolio==1.18.0 (source f6f44223d3746e2ab7eafa27ab45773cd963a6bb)",
+      "license": "BSD-3-Clause",
+      "evidence": [
+        "docs/v6/RSK-004-OPTIMIZATION.md",
+        "2026-12-23 RSK-004 CI 51334666626/job 158590395281 isolated 19-wheel closure, minimum-variance parity PASS (max weight error 4.19e-7, 7,484.7 ms hosted runner incl. import). Final per-algorithm acceptance pending extended benchmark; no runtime integration."
+      ]
     },
     {
       "id": "V6-R27",
       "title": "Riskfolio-Lib",
       "url": "https://github.com/dcajasn/Riskfolio-Lib",
       "status": "CANDIDATE",
-      "pin": null,
-      "license": null,
-      "evidence": []
+      "pin": "riskfolio-lib==7.4.1",
+      "license": "BSD-3-Clause",
+      "evidence": [
+        "docs/v6/RSK-004-OPTIMIZATION.md",
+        "2026-12-23 RSK-004 USER_DECISION: ACCEPT (not CONDITIONAL ACCEPT/DEFERRED/REJECT). Önceki RSK sohbeti, devir 2026-12-23'te alındı (kesin zaman damgası UNKNOWN) — kullanıcı açık kararı: ‘Ben onaylıyorum Riskfolio’yu.’ ve ‘Conditional değil direkt accept.’ Riskfolio-Lib 7.4.1 ACCEPT (CONDITIONAL/DEFERRED/REJECT değil).",
+        "2026-12-23 RSK-004 Version separation: initial source review looked at development 8.0.0 / source commit d5ec08654efa98810f1da99fa8f24958d739183e; the benchmarked and accepted artifact is PyPI 7.4.1 only. Do not conflate.",
+        "2026-12-23 RSK-004 Technical state: CI 51333728229/51334666626 resolved and hash-verified a 93-wheel Windows/Python 3.12 closure and stopped before install on OSV GHSA-rr9w-vmjp-9cg9 / CVE-2026-137940 (pillow 13.0.0). ACCEPT does not mean the advisory is fixed, nor technical PASS, nor IMPLEMENTED/runtime integration. Narrow benchmark-only exception V6-RISK-0012 (pillow==13.0.0 + that advisory only, riskfolio-lib isolated temporary venv, synthetic numeric inputs, no image/TIFF input). General OSV gate stays on; any other advisory still blocks."
+      ]
     },
     {
       "id": "V6-R28",
       "title": "PyPortfolioOpt",
       "url": "https://github.com/robertmartin8/PyPortfolioOpt",
       "status": "CANDIDATE",
-      "pin": null,
-      "license": null,
-      "evidence": []
+      "pin": "PyPortfolioOpt==1.6.0 (source 0186e707a0d2ec03406608d3400539d0f140c625)",
+      "license": "MIT",
+      "evidence": [
+        "docs/v6/RSK-004-OPTIMIZATION.md",
+        "2026-12-23 RSK-004 CI 51334666626/job 158590395281 isolated 25-wheel closure (+benchmark-only packaging==25.0, hash/OSV checked), minimum-variance parity PASS (max weight error 0, 3,256.5 ms hosted runner). Extended benchmark pending; no runtime integration."
+      ]
     },
     {
       "id": "V6-R29",
       "title": "cvxpy",
       "url": "https://github.com/cvxpy/cvxpy",
       "status": "CANDIDATE",
-      "pin": null,
-      "license": null,
-      "evidence": []
+      "pin": "cvxpy==1.10.0 (source 2f5d07a86711602da08388a75c13ef1fb8c8e814; benchmark closure resolved per candidate)",
+      "license": "Apache-2.0",
+      "evidence": [
+        "docs/v6/RSK-004-OPTIMIZATION.md",
+        "2026-12-23 RSK-004 Role: independent mathematical oracle for MV/ERC/CVaR in isolated benchmark only; not a production dependency."
+      ]
     },
     {
       "id": "V6-R30",

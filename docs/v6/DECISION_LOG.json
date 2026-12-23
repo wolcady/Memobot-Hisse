@@ -1938,6 +1938,78 @@
       ],
       "consequences": "PRB phase may close after all six technical task records and closure CI pass. XPH-0008 remains IN_PROGRESS, MEDIUM, nonblocking, PENDING_VERIFICATION at LRN-004. Real market calibration, net EV and news effect remain unverified; no runtime, model, portfolio, order, data permission, paid service or Main/V5 change. Paper Only, 0 TL.",
       "supersedes": null
+    },
+    {
+      "id": "V6-ADR-0050",
+      "title": "Riskfolio-Lib 7.4.1 owner ACCEPT with retained Pillow advisory and benchmark-only exception",
+      "status": "DONE",
+      "phase_id": "V6-RSK",
+      "rationale": "Owner explicitly accepted Riskfolio-Lib as a direct ACCEPT. Acceptance is a library decision, not a security fix, technical PASS or runtime integration. The Pillow advisory in its closure stays recorded; to complete the RSK-004 comparison the benchmark may install the closure only with a pin- and advisory-bound exception in a temporary isolated venv on synthetic numeric inputs.",
+      "evidence": [
+        "V6-R27",
+        "V6-RISK-0012",
+        "docs/v6/RSK-004-OPTIMIZATION.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51334666626"
+      ],
+      "owner": "V6-RSK",
+      "source_task_id": "V6-RSK-004",
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Owner ACCEPT recorded; advisory retained; exception scoped to RSK-004 isolated benchmark.",
+          "evidence": [
+            "V6-R27",
+            "V6-RISK-0012"
+          ],
+          "approval_ref": "Önceki RSK sohbeti, devir 2026-12-23'te alındı (kesin zaman damgası UNKNOWN) — kullanıcı açık kararı: ‘Ben onaylıyorum Riskfolio’yu.’ ve ‘Conditional değil direkt accept.’ Riskfolio-Lib 7.4.1 ACCEPT (CONDITIONAL/DEFERRED/REJECT değil).",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ],
+      "approval_ref": "Önceki RSK sohbeti, devir 2026-12-23'te alındı (kesin zaman damgası UNKNOWN) — kullanıcı açık kararı: ‘Ben onaylıyorum Riskfolio’yu.’ ve ‘Conditional değil direkt accept.’ Riskfolio-Lib 7.4.1 ACCEPT (CONDITIONAL/DEFERRED/REJECT değil).",
+      "category": "SECURITY",
+      "alternatives": [
+        "Keep Riskfolio-Lib BLOCKED until an upstream fixed Pillow release (superseded by owner decision).",
+        "CONDITIONAL ACCEPT (explicitly rejected by owner).",
+        "ACCEPT with retained advisory and narrow benchmark-only exception (selected)."
+      ],
+      "consequences": "R27 user decision ACCEPT. General OSV gate unchanged; only pillow==13.0.0 with GHSA-rr9w-vmjp-9cg9/CVE-2026-137940 is excepted, only for riskfolio-lib in the RSK-004 isolated benchmark. No TIFF/image input, no runtime dependency, no production or order activation. Integration scope and phase are recorded separately at RSK-004 acceptance; REL-001 reconciles.",
+      "supersedes": null
+    },
+    {
+      "id": "V6-ADR-0051",
+      "title": "VectorBT 1.2.2 Commons Clause accepted for personal use",
+      "status": "DONE",
+      "phase_id": "V6-RSK",
+      "rationale": "Commons Clause restricts selling products/services whose value derives substantially from the software. MemoBot is personal-use only with no sale or paid subscription planned; owner explicitly accepted. The license restriction remains documented and triggers re-evaluation on any commercialization.",
+      "evidence": [
+        "V6-R09",
+        "docs/v6/RSK-004-OPTIMIZATION.md",
+        "https://pypi.org/project/vectorbt/1.2.2/"
+      ],
+      "owner": "V6-RSK",
+      "source_task_id": "V6-RSK-004",
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Owner ACCEPT recorded for personal-use scope.",
+          "evidence": [
+            "V6-R09"
+          ],
+          "approval_ref": "Önceki RSK sohbeti, devir 2026-12-23'te alındı (kesin zaman damgası UNKNOWN) — kullanıcı açık kararı: ‘Yani sorun yok biz satış yapmayacağız.’ VectorBT 1.2.2 (Apache-2.0 WITH Commons Clause 1.0) kişisel kullanım kapsamında ACCEPT; VectorBT PRO satın alınmaz, 0 TL.",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ],
+      "approval_ref": "Önceki RSK sohbeti, devir 2026-12-23'te alındı (kesin zaman damgası UNKNOWN) — kullanıcı açık kararı: ‘Yani sorun yok biz satış yapmayacağız.’ VectorBT 1.2.2 (Apache-2.0 WITH Commons Clause 1.0) kişisel kullanım kapsamında ACCEPT; VectorBT PRO satın alınmaz, 0 TL.",
+      "category": "SCOPE",
+      "alternatives": [
+        "Keep license flag as blocker (superseded).",
+        "Buy VectorBT PRO (rejected: 0 TL budget).",
+        "ACCEPT for personal use with commercialization re-evaluation (selected)."
+      ],
+      "consequences": "License blocker removed for Riskfolio-Lib closure in personal use. Standalone VectorBT engine is not integrated by this decision; BQT-004 production-route REJECT unchanged. Exact license text: Apache-2.0 WITH Commons Clause 1.0 per vectorbt 1.2.2 release metadata/LICENSE (preflight source review CI 51330191923).",
+      "supersedes": null
     }
   ]
 }
