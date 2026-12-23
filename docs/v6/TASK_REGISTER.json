@@ -2730,16 +2730,19 @@
       "id": "V6-UIX-003",
       "phase_id": "V6-UIX",
       "title": "Opsiyon ekranları",
-      "status": "PLANNED",
+      "status": "DONE",
       "plan_page": 39,
       "evidence": [
         "docs/v6/UXF-005-CHART-MANUAL.md",
-        "UXF-005 option contract/underlying chart and virtual/PAPER boundary."
+        "UXF-005 option contract/underlying chart and virtual/PAPER boundary.",
+        "shared/option-detail-contract.ts",
+        "server/uix/uix-003-option-detail-contract.test.ts",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51440646720"
       ],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
-      "resource_status": "UNKNOWN"
+      "acceptance": "shared/option-detail-contract.ts packages (never computes) the eight option-screen card groups named in the task scope (underlying, chain, IV surface, Greeks, EV distribution, contract detail, virtual/PAPER separation, risk, exit) for US_OPTIONS; BIST/US_EQUITY out of scope (V6-UIX-002). Reuses OptionRight/ExerciseStyle/OptionGreeksPerShare from option-risk-exposure.ts, UsOptionFeed (OPRA/indicative) from us-market.ts, ReliabilityGate from V6-UIX-002's stock-detail-contract.ts, FieldState/assertNoPlaceholderForUnknownField from V6-UIX-001's control-center-contract.ts. activationEligible is never a caller input and is always false (no invented quote or PAPER enable). assertUnderlyingContractConsistency: every card record's underlying must match the snapshot root (underlying vs contract). assertNoCrossLedgerMixing: VIRTUAL_MODEL and PAPER_BROKER_VERIFIED ledger rows never duplicate/merge per contract (sanal/PAPER ayrı). 32 new focused tests PASS; full npm test 1294/1303 PASS (same 2 pre-existing Linux-only renderer failures, unrelated); tsc --noEmit clean; npm run build clean. CI 51440646720 SUCCESS at 83eb0c804885310f27c77e171d430d0a607c29f7. No runtime/order/risk-gate/activation change, no new dependency. CROSS_PHASE_REGISTER has no OPEN finding targeting V6-UIX-003 (verified before start and again before closing).",
+      "commit_sha": "83eb0c804885310f27c77e171d430d0a607c29f7",
+      "ci_run_id": 51440646720,
+      "resource_status": "NOT_APPLICABLE"
     },
     {
       "id": "V6-UIX-004",
