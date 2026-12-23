@@ -2705,7 +2705,7 @@
       "id": "V6-UIX-002",
       "phase_id": "V6-UIX",
       "title": "BIST/US sayfaları",
-      "status": "PLANNED",
+      "status": "DONE",
       "plan_page": 39,
       "evidence": [
         "docs/v6/UXF-005-CHART-MANUAL.md",
@@ -2716,12 +2716,15 @@
         "design/v6/v0.33/prototype.html",
         "design/v6/v0.33/MANIFEST.json",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/49556691942",
-        "V0.33 visual acceptance recorded. Exact Space HTML 716238 bytes SHA-256 6600f0e99a9cbbae7bcf58cee2c128806252fee53e6bc8c5aeab817672d956b6 matches successful build/fixture CI https://github.com/wolcady/Memobot-Hisse/actions/runs/49556691942, development SHA a04ec686d916b196650a94e70fb9344ad3913fc6, job 152585050553; governance/test/build PASS, 320/326 regular tests passed, 6 PostgreSQL skips, 0 failures, DPAPI 3/3. Full standalone HTML archived at design/v6/v0.33/prototype.html with source JS/CSS, deterministic builder, manifest and UIX implementation contract. Archive CI verifies raw git blob byte equality with rebuilt output. UIX-002/007 remain PLANNED; live data, integrated browser regression/WCAG and actual authority acceptance remain open. V0.31/V0.32 immutable, Main/V5 unchanged, no phase/task additions. 15.12.2026 — owner reviewed the Space V0.33 interactive prototype and said: 'çok güzel oldu bunu githuba kesinlikle herşeyi ile kaydet'. Visual design accepted; explicit archive authorization for the reviewed demo in existing GitHub repository. No live runtime, data-provider, order, or release authority."
+        "V0.33 visual acceptance recorded. Exact Space HTML 716238 bytes SHA-256 6600f0e99a9cbbae7bcf58cee2c128806252fee53e6bc8c5aeab817672d956b6 matches successful build/fixture CI https://github.com/wolcady/Memobot-Hisse/actions/runs/49556691942, development SHA a04ec686d916b196650a94e70fb9344ad3913fc6, job 152585050553; governance/test/build PASS, 320/326 regular tests passed, 6 PostgreSQL skips, 0 failures, DPAPI 3/3. Full standalone HTML archived at design/v6/v0.33/prototype.html with source JS/CSS, deterministic builder, manifest and UIX implementation contract. Archive CI verifies raw git blob byte equality with rebuilt output. UIX-002/007 remain PLANNED; live data, integrated browser regression/WCAG and actual authority acceptance remain open. V0.31/V0.32 immutable, Main/V5 unchanged, no phase/task additions. 15.12.2026 — owner reviewed the Space V0.33 interactive prototype and said: 'çok güzel oldu bunu githuba kesinlikle herşeyi ile kaydet'. Visual design accepted; explicit archive authorization for the reviewed demo in existing GitHub repository. No live runtime, data-provider, order, or release authority.",
+        "shared/stock-detail-contract.ts",
+        "server/uix/uix-002-stock-detail-contract.test.ts",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51437801853"
       ],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
-      "resource_status": "UNKNOWN"
+      "acceptance": "shared/stock-detail-contract.ts packages (never computes) the ten UIX-002-SUPERBOARD.md card groups (recommendation summary, price/trend, technical, fundamental/valuation, analyst targets, news/catalysts, levels, volume profile, quant/strategy, risk) for BIST/US_EQUITY stock detail (Overview/Chart/Superboard); US_OPTIONS out of scope (options_detail targets V6-UIX-003). assertEligibilityFromAuthoritativeLink: eligibility derived solely from recommendationLink.linkType, never a caller-supplied boolean (no inference from symbol or manual origin). assertNoCrossSymbolMixing: every per-card record must name the snapshot's own instrumentId. assertBotPlanDistinctFromAnalystTargets: rejects bot plan silently substituted with analyst targets. assertOriginalPlanKeptSeparateFromUpdates: rejects an update entry duplicating the original plan. assertNoPlaceholderForUnknownField reused from V6-UIX-001's control-center-contract.ts: non-AVAILABLE/EMPTY/DEMO fields carry null, never a fabricated last price/P&L or defaulted NEUTRAL sentiment. 35 new focused tests PASS; full npm test 1262/1271 PASS (same 2 pre-existing Linux-only renderer failures, unrelated); tsc --noEmit clean; npm run build clean. CI 51437801853 SUCCESS at 8b7777476f2f1413fc8a4cf25de612e8903af571. No runtime/order/risk-gate/activation change, no new dependency. CROSS_PHASE_REGISTER has no OPEN finding targeting V6-UIX-002 (verified before start and again before closing).",
+      "commit_sha": "8b7777476f2f1413fc8a4cf25de612e8903af571",
+      "ci_run_id": 51437801853,
+      "resource_status": "NOT_APPLICABLE"
     },
     {
       "id": "V6-UIX-003",
