@@ -2362,10 +2362,12 @@
       "id": "V6-RSK-004",
       "phase_id": "V6-RSK",
       "title": "Portföy optimizasyonu",
-      "status": "PLANNED",
+      "status": "IN_PROGRESS",
       "plan_page": 35,
-      "evidence": [],
-      "acceptance": null,
+      "evidence": [
+        "docs/v6/RSK-004-START.md"
+      ],
+      "acceptance": "Pure deterministic long-only portfolio weight methods over aligned caller-supplied return/covariance inputs; equal weight, inverse volatility, minimum variance, HRP, CVaR and risk parity tested against one frozen synthetic fixture with explicit feasibility, numerical parity, risk/concentration and bounded resource evidence. Robust/Black-Litterman remain candidate-only absent explicit validated uncertainty sets/views. Benchmark skfolio, Riskfolio-Lib and PyPortfolioOpt in isolation only after exact source/version, dependency, security and license checks; no persistent dependency or runtime integration without explicit approval. Synthetic evidence is not market performance.",
       "commit_sha": null,
       "ci_run_id": null,
       "resource_status": "UNKNOWN"

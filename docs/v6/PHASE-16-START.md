@@ -47,3 +47,7 @@ Entry HEAD `f3e2283d71b5fb0d0f198587db7cf4dffe09e730`; protected Main `d787b3c98
 ## V6-RSK-003 technical acceptance — 2026-12-23
 
 Exact implementation HEAD `66247d7658607deb4a438aa4bebbb5235eee4f2d`, CI #594 / `51318626597`, job `158535808644`: governance, full npm test and build SUCCESS. Fourteen focused deterministic tests PASS. The helper is a pure caller-supplied one-account snapshot contract; real account, quote and premium evidence and target-PC resources remain UNKNOWN. V6-XPH-0003 stays OPEN for a consumer-level shared preflight and EXE regression. RSK remains IN_PROGRESS, 3/6; next task V6-RSK-004 after confirming this acceptance-record CI succeeds.
+
+## V6-RSK-004 start — 2026-12-23
+
+Entry HEAD `c503bc8fb5559a2fb3bbefeb337ef32635bd069d`, tree `769ac21331087ad9ac8c9b0a2ccc4338140d0854`, clean checkout. Entry Windows CI run `51319237769` / job `158537904453` SUCCESS; RSK-003 exact implementation CI `51318626597` / job `158535808644` SUCCESS. RSK 3/6; V6-RSK-004 is IN_PROGRESS. Frozen scope and acceptance profile: `docs/v6/RSK-004-START.md`. No real market evidence, runtime wiring, new persistent dependency, model/order behavior or Main/V5 change. Incoming XPH-0003 remains OPEN.
