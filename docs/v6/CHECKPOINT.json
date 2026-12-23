@@ -2,16 +2,16 @@
   "schema_version": "1.1.0",
   "plan_version": "1.1",
   "phase_id": "V6-LRN",
-  "task_id": "V6-LRN-005",
+  "task_id": "V6-LRN-006",
   "branch": "v6-foundation",
-  "base_sha": "f9c9ebc7fb00392630ef668a2ca6d4b756b6aa32",
+  "base_sha": "607c45baa852ba59ec5c49cac364ab7327d7c150",
   "main_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
-  "head_sha": "607c45baa852ba59ec5c49cac364ab7327d7c150",
-  "ci_run_id": 51400990565,
+  "head_sha": "1e55f14335d20cde8aec00cd32d72bf4a3ce23fa",
+  "ci_run_id": 51403019366,
   "status": "DONE",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "V6-LRN-005 accepted at exact task HEAD 607c45baa852ba59ec5c49cac364ab7327d7c150 / CI 51400990565, job 158820022459: governance, npm test and build PASS. New shared/model-registry-contract.ts: deriveModelRegistry is a pure projection of an existing V6-LRN-001 hash-chained event log's MODEL_CANDIDATE_REGISTERED/APPROVED/ROLLED_BACK and DRIFT_DETECTED events (recorded by V6-LRN-004) into one entry per model (modelId, status PENDING/SHADOW/CHAMPION/ROLLED_BACK/RETIRED, lifecycleEventCount, lastDriftStatus, driftEventCount) - no new storage, no new dependency; fails closed on a malformed history (e.g. rollback for a model never CHAMPION). assertNoEmbeddedCode structurally enforces 'arastirma kodu ayri, serbest kod calistirma yok' by rejecting any payload containing a code-like token (function(, =>, require(, import , eval(, exec(, child_process, new Function). Dependency decision mirrors V6-LRN-003's Optuna reasoning exactly: qlib (V6-R08), mlflow (V6-R12), river (V6-R30), rd-agent (V6-R36), deap (V6-R37), pysr (V6-R38) all remain CANDIDATE in REPO_REGISTER.json, unchanged - the Master Plan's own line names the JSON-register path as the explicit alternative to Qlib/MLflow, so it was taken natively rather than re-presenting the same owner-approval decision point. Drift is PRB-005's already-DONE analyzePrbStability results, surfaced only through the DriftStatus values V6-LRN-004 already records; river's streaming detectors stay untouched. No LLM, paid or free, used anywhere. 13 new focused tests PASS (103/103 together with V6-LRN-001/002/003/004's learning tests). No training run, no model activation, no real data pull, no code execution, no new dependency, no Main/V5 change. LRN 5/6, 114/146 (78.08%), phases unchanged 18/24 until LRN fully DONE. Next: V6-LRN-006 (aday onay ve rollback), then phase closure once all 6 LRN tasks are DONE and no open/blocking finding targets V6-LRN.",
+  "note": "V6-LRN-006 accepted at exact task HEAD 1e55f14335d20cde8aec00cd32d72bf4a3ce23fa / CI 51403019366, job 158827078777: governance, npm test and build PASS. New shared/candidate-activation-contract.ts: buildCandidateManifest (pure human-readable summary of an existing PromotionResult/CandidateMetrics pair), activateCandidate (ACTIVATED only for a PROMOTE decision plus a fresh, named owner approval scoped exactly via candidateActivationScope(candidateId) - no default-allow, same shape as EXE-006/LRN-002/LRN-003's gates; BLOCKED_NOT_PROMOTED for any non-PROMOTE decision regardless of approval validity; BLOCKED_APPROVAL_INVALID for missing/wrong-scope/stale-future/unnamed approval), rollbackActivation (deliberately approval-free - fires only on an already-deterministic V6-LRN-004 decideRollback trigger, documented reasoning: gating the safety net behind a human would keep a failing candidate live longer, not safer). assertNoCodeRiskOrKeyMutation structurally enforces 'hicbir model kod/risk/anahtar degistiremez' by rejecting any payload containing a code/risk-gate/credential-like field. Composes only V6-LRN-004's types and V6-EXE-006's OwnerApproval by import; no duplication. 14 new focused tests PASS (117/117 together with V6-LRN-001 through 005's learning tests). No training run, no real engine activation, no code/risk/key mutation, no new dependency, no Main/V5 change. LRN 6/6 technically DONE, 115/146 (78.77%). PHASE_REGISTER.json's V6-LRN entry DELIBERATELY STAYS PLANNED, NOT flipped to DONE: V6-XPH-0008 (MEDIUM, nonblocking, targets V6-LRN-004) remains IN_PROGRESS and its retest plan requires an actual authorized real per-engine snapshot and private news/outcome replay, unavailable in this environment (bot offline) - this is an explicit carry-forward per the finding's own history, not a waiver, exactly the same gate that required explicit owner approval before V6-EXE could close against XPH-0003/XPH-0036. scripts/v6-ci-gate.py verify would itself reject a V6-LRN phase-DONE flip while this finding is still IN_PROGRESS against that phase. Next real step is outside this session's authority: either real per-engine/news data becomes available so XPH-0008's empirical retest can actually run, or the owner explicitly approves a different disposition the way EXE-phase closure needed one. No phase-19 (V6-ORC) entry before that happens.",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",
@@ -30,7 +30,7 @@
     "execution": "CI_ONLY",
     "runtime_change": false,
     "measurement": "UNKNOWN",
-    "reason": "Pure in-memory projection over an existing event chain; no new storage, runtime, process, dependency, provider or local activation change. GPU NO. Target-PC resources UNKNOWN.",
+    "reason": "Pure in-memory decision/gate functions over caller-supplied manifests and approvals; no real engine activation, no new runtime, process, dependency, provider or local activation change. GPU NO. Target-PC resources UNKNOWN.",
     "shared_schedule": "NO_RUNTIME_CHANGE"
   }
 }

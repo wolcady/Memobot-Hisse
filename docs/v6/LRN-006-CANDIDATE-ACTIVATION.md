@@ -80,8 +80,8 @@ V6-LRN phase closure waits on it.
 
 ## Technical acceptance
 
-- Commit (feat): `_PENDING_`
-- CI run: `_PENDING_`
-- CI job: `_PENDING_`
+- Commit (feat): `1e55f14335d20cde8aec00cd32d72bf4a3ce23fa`
+- CI run: `51403019366` (https://github.com/wolcady/Memobot-Hisse/actions/runs/51403019366)
+- CI job: `158827078777`
 - Required steps: Validate V6 governance registers, Run npm test, Run npm run build — all
-  `_PENDING_`
+  `success`

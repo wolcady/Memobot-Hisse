@@ -2588,12 +2588,14 @@
       "id": "V6-LRN-006",
       "phase_id": "V6-LRN",
       "title": "Aday onay ve rollback",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 37,
-      "evidence": [],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "evidence": [
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51403019366"
+      ],
+      "acceptance": "Aday aktivasyon onay kapisi native olarak eklendi (shared/candidate-activation-contract.ts): activateCandidate yalnizca V6-LRN-004 PROMOTE karari VE sahibin taze/isimli/adaya ozel kapsamli (candidateActivationScope) onayi ile ACTIVATED doner; onay yok/yanlis kapsam/eski-gelecek tarihli/isimsiz onaylayici hepsi BLOCKED_APPROVAL_INVALID, PROMOTE olmayan her karar BLOCKED_NOT_PROMOTED (onay ne olursa olsun). rollbackActivation kasitli olarak onay gerektirmez: yalnizca V6-LRN-004 decideRollback zaten deterministik tetiklediginde calisir (guvenlik agini insan onayinin arkasina kilitlemek basarisiz adayi daha uzun canli tutardi). assertNoCodeRiskOrKeyMutation \"hicbir model kod/risk/anahtar degistiremez\" kuralini yapisal olarak uygular. 14 test PASS, sentetik veri, gercek motor aktivasyonu yok. Faz notu: V6-LRN 6/6 teknik olarak DONE ancak PHASE_REGISTER V6-LRN PLANNED kalir -- V6-XPH-0008 hala IN_PROGRESS ve gercek veri retesti bekliyor, waiver degil. CI: Windows tests and build SUCCESS (governance + npm test + npm run build).",
+      "commit_sha": "1e55f14335d20cde8aec00cd32d72bf4a3ce23fa",
+      "ci_run_id": 51403019366,
       "resource_status": "UNKNOWN"
     },
     {
