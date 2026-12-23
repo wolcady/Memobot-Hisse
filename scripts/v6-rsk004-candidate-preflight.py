@@ -25,6 +25,15 @@ PYPI = "https://pypi.org/pypi/"
 OSV = "https://api.osv.dev/v1/querybatch"
 MAX_CLOSURE = 300
 
+# Exact-version source review for packages whose wheel metadata omitted a
+# license. Keep restrictive terms explicit; source review is not legal approval.
+LICENSE_SOURCE_REVIEWS = {
+    ("prompttoolkit", "3.0.53"): ("BSD-3-Clause", "https://github.com/prompt-toolkit/python-prompt-toolkit/blob/3.0.53/LICENSE"),
+    ("wcwidth", "0.9.6"): ("MIT", "https://github.com/jquast/wcwidth/blob/0.9.6/LICENSE"),
+    ("jinja2", "3.1.6"): ("BSD-3-Clause", "https://github.com/pallets/jinja/blob/3.1.6/LICENSE.txt"),
+    ("vectorbt", "1.2.2"): ("Apache-2.0 WITH Commons-Clause-1.0 (commercial restriction)", "https://github.com/polakowo/vectorbt/blob/v1.2.2/LICENSE.md"),
+}
+
 
 def request_json(url: str, payload: dict | None = None) -> dict:
     data = None if payload is None else json.dumps(payload).encode("utf-8")
@@ -94,9 +103,16 @@ def resolve(name: str, version: str, temp: Path) -> dict:
         classifiers = metadata.get("classifiers", [])
         license_text = metadata.get("license_expression") or metadata.get("license") or ""
         osi = any(c.startswith("License :: OSI Approved :: ") for c in classifiers)
+        source_review = LICENSE_SOURCE_REVIEWS.get(key)
+        if source_review and not (license_text or osi):
+            license_text, license_source = source_review
+            license_review = "EXACT_SOURCE_REVIEWED_RESTRICTIVE" if "Commons-Clause" in license_text else "EXACT_SOURCE_REVIEWED"
+        else:
+            license_source = None
+            license_review = "METADATA_PRESENT" if (license_text or osi) else "UNKNOWN"
         packages.append({"name": package_name, "version": package_version, "sha256": expected_hash,
-                         "license": license_text[:160], "osi_classifier": osi,
-                         "license_review": "METADATA_PRESENT" if (license_text or osi) else "UNKNOWN"})
+                         "license": license_text[:160], "license_source": license_source,
+                         "osi_classifier": osi, "license_review": license_review})
     if artifact_errors:
         return {"candidate": name, "pin": version, "status": "BLOCKED_ARTIFACT_OR_REGISTRY",
                 "resolved_count": len(installs), "errors": artifact_errors[:25]}
@@ -119,11 +135,15 @@ def resolve(name: str, version: str, temp: Path) -> dict:
                 "resolved_count": len(packages)}
 
     unknown_licenses = [f"{p['name']}=={p['version']}" for p in packages if p["license_review"] == "UNKNOWN"]
+    restrictive_licenses = [f"{p['name']}=={p['version']}:{p['license']}" for p in packages
+                            if p["license_review"] == "EXACT_SOURCE_REVIEWED_RESTRICTIVE"]
     return {"candidate": name, "pin": version,
-            "status": "REVIEW_REQUIRED_LICENSE" if unknown_licenses else "PRELIMINARY_METADATA_PASS",
+            "status": "REVIEW_REQUIRED_RESTRICTIVE_LICENSE" if restrictive_licenses else
+                      "REVIEW_REQUIRED_LICENSE" if unknown_licenses else "PRELIMINARY_METADATA_PASS",
             "resolved_count": len(packages), "wheel_hashes_verified": True,
             "osv_query": "completed; no matching advisories returned",
             "license_unknown_count": len(unknown_licenses), "license_unknown": unknown_licenses[:40],
+            "restrictive_licenses": restrictive_licenses,
             "packages": packages}
 
 
