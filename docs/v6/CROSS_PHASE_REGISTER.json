@@ -2156,7 +2156,7 @@
     {
       "id": "V6-XPH-0036",
       "title": "US PAPER gerçek fill kaynağı ve sanal sonuç ayrımı",
-      "status": "OPEN",
+      "status": "VALIDATING",
       "source_task_id": "V6-AUD-005",
       "target_task_id": "V6-EXE-002",
       "relation": "AFFECTS",
@@ -2173,7 +2173,7 @@
       "finding_type": "PAPER_FILL_PROVENANCE",
       "target_phase_id": "V6-EXE",
       "verification": "PENDING_VERIFICATION",
-      "temporary_mitigation": "Broker endpoint/client ve emir gönderimi kapalı; UQT yalnız sentetik kaynak-kohort sözleşmesini doğruladı. Gerçek fill, kaynak, hesap ve host UNKNOWN.",
+      "temporary_mitigation": "shared/paper-fill-provenance.ts pure classifier separates BROKER_PAPER_VERIFIED from VIRTUAL/SYNTHETIC_REPLAY/UNKNOWN by source, broker status and timestamp sanity, failing closed to UNKNOWN on any missing/invalid field; existing bracket/OCO engine unchanged and regressed (idempotency, partial fill, timeout, restart, orphan position). Broker endpoint/client and order submission remain closed in this repro; no live account, credential or network call used.",
       "retest_plan": "At V6-EXE-002, prove provenance from an authorized PAPER observation path and preserve mode separation under idempotent/duplicate, partial-fill, timeout, restart and orphan-position cases; include exact event, source, test and CI evidence. No live order or permission expansion.",
       "due_phase_id": "V6-EXE",
       "related_id": "V6-XPH-0009",
@@ -2193,6 +2193,27 @@
           "acceptance_evidence": [],
           "retest_evidence": [],
           "approval_ref": "22.12.2026 — owner explicitly approved the proposed split: close the UQT-006 event/archive contract at its verified synthetic acceptance, and keep real broker PAPER fill provenance as an open follow-up at EXE-002. No broker access, order, data entitlement, activation or production authorization.",
+          "deferred_to_task_id": null
+        },
+        {
+          "status": "VALIDATING",
+          "reason": "EXE-002 delivers the provenance separation contract and the five named lifecycle regressions against the existing, unmodified V5 Alpaca PAPER bracket/OCO engine, self/CI-verified. Not CLOSED: no explicit owner approval for closure has been sought or given, and live Alpaca PAPER sandbox connectivity/account/provenance remains unverified, per governance (no close/defer/waive without evidence and owner approval).",
+          "evidence": [
+            "shared/paper-fill-provenance.ts",
+            "server/us/paper-fill-provenance.test.ts",
+            "server/us/paper-orders-lifecycle.test.ts",
+            "docs/v6/EXE-002-US-PAPER-BRACKET-REGRESSION.md",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/51375560101"
+          ],
+          "commit_sha": "1624dd06ee015ddd10d27e8caeefb9fc8907e391",
+          "ci_run_id": 51375560101,
+          "acceptance_evidence": [
+            "9/9 focused tests PASS: 4 provenance-classifier tests, 5 lifecycle regressions (idempotency, partial fill, timeout, restart, orphan position)."
+          ],
+          "retest_evidence": [
+            "server/us/paper-fill-provenance.test.ts; server/us/paper-orders-lifecycle.test.ts; CI 51375560101/job 158731505243 SUCCESS; no broker calls."
+          ],
+          "approval_ref": null,
           "deferred_to_task_id": null
         }
       ]

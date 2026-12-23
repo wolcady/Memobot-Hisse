@@ -2,16 +2,16 @@
   "schema_version": "1.1.0",
   "plan_version": "1.1",
   "phase_id": "V6-EXE",
-  "task_id": "V6-EXE-001",
+  "task_id": "V6-EXE-002",
   "branch": "v6-foundation",
-  "base_sha": "f7cfcd3df44c950670a7f407a63877fe335efc1e",
+  "base_sha": "61a24cb67cefb86a8e9bb938d84bb2facdcf4d17",
   "main_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
-  "head_sha": "61a24cb67cefb86a8e9bb938d84bb2facdcf4d17",
-  "ci_run_id": 51372375418,
+  "head_sha": "1624dd06ee015ddd10d27e8caeefb9fc8907e391",
+  "ci_run_id": 51375560101,
   "status": "DONE",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "V6-EXE-001 accepted at exact task HEAD 61a24cb67cefb86a8e9bb938d84bb2facdcf4d17 / CI 51372375418, job 158720362794: governance, npm test and build PASS. Native BIST recommendation target/stop tracking consuming BQT-005 PAPER_CANDIDATE rows unchanged; delay label (REALTIME/DELAYED/STALE/UNKNOWN) from declared feed latency and observation age; monotone PENDING_ENTRY->ACTIVE->TARGET_HIT|STOP_HIT|EXPIRED, idempotent on terminal states; paper simulation books exits at the signal's own stop/take reference price, never the raw touch price, execution always NO_ORDERS. 15/15 focused tests PASS incl a static source-text guard proving zero coupling with the user's own recorded trade history. RSK phase remains closed (docs/v6/PHASE-16-CLOSE.md). EXE 1/6, 104/146 (71.23%), phases unchanged 17/24 until EXE fully DONE. Next: V6-EXE-002 (ABD hisse PAPER bracket/OCO, V5 reconciliation, idempotency, partial fill, timeout, restart, orphan position; XPH-0036 target).",
+  "note": "V6-EXE-002 accepted at exact task HEAD 1624dd06ee015ddd10d27e8caeefb9fc8907e391 / CI 51375560101, job 158731505243: governance, npm test and build PASS. Regression over the existing, unmodified V5 Alpaca PAPER bracket/OCO engine (server/us/paper-orders.ts, alpaca.ts): idempotency, partial fill, timeout, restart, orphan position, each independently proven against a mocked Alpaca HTTP surface answering in the broker own validated response shape. New shared/paper-fill-provenance.ts pure classifier separates BROKER_PAPER_VERIFIED fills from VIRTUAL/SYNTHETIC_REPLAY/UNKNOWN by source, broker status and timestamp sanity; fails closed to UNKNOWN on any missing/invalid field, never fabricates verification. 9/9 focused tests PASS. V6-XPH-0036 moved OPEN->VALIDATING (technical delivery self/CI-verified; not CLOSED, no owner approval for closure obtained, live Alpaca PAPER sandbox connectivity remains UNKNOWN). No new dependency, no broker/order behavior change, no Main/V5 change. EXE 2/6, 105/146 (71.92%), phases unchanged 17/24 until EXE fully DONE. Next: V6-EXE-003 (opsiyon PAPER preflight: account authority/buying power, OPRA fresh quote, position_intent, session, DTE, broker contract and limit preflight; V5 passive adapter).",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",
@@ -30,7 +30,7 @@
     "execution": "CI_ONLY",
     "runtime_change": false,
     "measurement": "UNKNOWN",
-    "reason": "Pure in-memory BIST recommendation tracking/simulation contract; no runtime, process, dependency or local activation. GPU NO. Target-PC resources and live-feed latency UNKNOWN.",
+    "reason": "Regression tests only over the existing, unmodified US equity PAPER bracket/OCO engine, plus a new pure in-memory fill-provenance classifier; no runtime, process, dependency or local activation change. GPU NO. Target-PC resources and live Alpaca PAPER sandbox connectivity UNKNOWN.",
     "shared_schedule": "NO_RUNTIME_CHANGE"
   }
 }

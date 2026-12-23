@@ -2448,12 +2448,14 @@
       "id": "V6-EXE-002",
       "phase_id": "V6-EXE",
       "title": "Hisse PAPER",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 36,
-      "evidence": [],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "evidence": [
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51375560101"
+      ],
+      "acceptance": "9/9 focused tests PASS (5 lifecycle regressions: idempotency, partial fill, timeout, restart, orphan position, against the existing unmodified V5 Alpaca PAPER bracket/OCO engine; 4 fill-provenance classifier tests). Governance/npm test/build SUCCESS. No new dependency, no behavior change to paper-orders.ts/alpaca.ts, no Main/V5 change. V6-XPH-0036 moved to VALIDATING (not CLOSED pending owner approval and live sandbox verification).",
+      "commit_sha": "1624dd06ee015ddd10d27e8caeefb9fc8907e391",
+      "ci_run_id": 51375560101,
       "resource_status": "UNKNOWN"
     },
     {
