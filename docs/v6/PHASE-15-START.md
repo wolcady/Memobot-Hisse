@@ -47,3 +47,7 @@ Accepted at 8ab77e11cee00c3c9ff58a1bd886b92a1cfe5492; CI #577 / run 51264042705,
 ## V6-PRB-006 acceptance
 
 Accepted at 73567141854111c968081bcff199f78a63ca06e3; CI #579 / run 51265922988, job 158358905141, governance/full npm test/build SUCCESS. Five focused deterministic synthetic tests pass. All 96 BQT-006 IDs and 16/80 candidate denominators are retained with learning-journal identity/value parity. Final counts: 64 CLOSED, 8 NO_ENTRY, 24 UNKNOWN; pending outcomes remain CENSORED. Only observed CLOSED returns with quote/tape hashes and as-of knowledge are reported. Separate BIST counterfactual namespace; zero training eligibility, no orders, no locked-OOS access. V6-XPH-0035 is CLOSED/VERIFIED. No real data/OOS or economic claim. XPH-0008 remains open at LRN-004; phase stays IN_PROGRESS despite 6/6 technical tasks. Main/V5 unchanged.
+
+## PRB-006 closure record correction
+
+CI #580 failed only the governance schema check: `acceptance_evidence` and `retest_evidence` were added to the cross-phase top level, where the schema forbids them. Both fields remain under the CLOSED history entry and were removed from the cross-phase record top level. No code, retest evidence, or acceptance scope changed. Corrected closure-record CI is pending.

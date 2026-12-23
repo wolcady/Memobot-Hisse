@@ -2130,17 +2130,6 @@
           "approval_ref": null,
           "deferred_to_task_id": null
         }
-      ],
-      "acceptance_evidence": [
-        "Full BQT-006 96-row identity retained: 16 PAPER_CANDIDATE and 80 REJECTED, exact decision-hash parity.",
-        "Final synthetic observation counts preserved: 64 CLOSED, 8 NO_ENTRY and 24 UNKNOWN; immature PENDING is mapped to CENSORED; locked exclusion remains separate.",
-        "Only observed CLOSED finite net returns with source hash, tape hash and knownAt <= report.asOf are retained; all other outcomes keep netReturn=null.",
-        "BIST_COUNTERFACTUAL_V1 is isolated; learning journal row parity is checked, trainingEligible=false, autoTraining=false; NO_ORDERS and locked-OOS NOT_READ_NOT_CONSUMED."
-      ],
-      "retest_evidence": [
-        "Five focused PRB-006 deterministic tests PASS, including selected/rejected denominator, no-entry/censored/unknown retention, fabricated return rejection and BQT learning ID/state/value parity.",
-        "CI #579 / job 158358905141 SUCCESS: Validate V6 governance registers, Run npm test and Run npm run build.",
-        "BQT-006 fixture outcomes and costs are consumed unchanged; no quote, fill, missing return or cross-engine outcome was synthesized."
       ]
     },
     {
