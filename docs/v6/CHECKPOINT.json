@@ -2,16 +2,16 @@
   "schema_version": "1.1.0",
   "plan_version": "1.1",
   "phase_id": "V6-LRN",
-  "task_id": "V6-LRN-002",
+  "task_id": "V6-LRN-003",
   "branch": "v6-foundation",
-  "base_sha": "c9e5bf0c7315d290f4fa5ad4f08ec10aaffb619d",
+  "base_sha": "bdbb1207329cc6096af24438e78bb3280d2652da",
   "main_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
-  "head_sha": "bdbb1207329cc6096af24438e78bb3280d2652da",
-  "ci_run_id": 51393985781,
+  "head_sha": "267e542a1d7544e95b50bb7966eeabcc4975a880",
+  "ci_run_id": 51396503032,
   "status": "DONE",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "V6-LRN-002 accepted at exact task HEAD bdbb1207329cc6096af24438e78bb3280d2652da / CI 51393985781, job 158795650296: governance, npm test and build PASS. New shared/outcome-research-contract.ts: closed trades, rejected signals, unopened signals and shadow alternatives (OutcomeRecord, buildOutcomeLearningEnvelope) recorded through V6-LRN-001's event envelope via a new additive OUTCOME_RECORDED kind, each tagged with V6-EXE-006's TradeDataClass and a labelAvailable flag for a still-open/right-censored outcome. researchExportGate: SIMULATED/INDICATIVE always ALLOWED any granularity; UNKNOWN always BLOCKED; PAPER/REAL raw always BLOCKED (never transferred, approval or not); PAPER/REAL aggregate ALLOWED only with a fresh, exactly-scoped, named owner approval (PRIVATE_OUTCOME_RESEARCH_EXPORT) - same gate shape as EXE-006's releaseActivationGate. 17 new focused tests PASS (35/35 together with V6-LRN-001's). No training run, no model activation, no real data pull, no new dependency, no Main/V5 change. LRN 2/6, 111/146 (76.03%), phases unchanged 18/24 until LRN fully DONE. Next: V6-LRN-003 (Optuna).",
+  "note": "V6-LRN-003 accepted at exact task HEAD 267e542a1d7544e95b50bb7966eeabcc4975a880 / CI 51396503032, job 158804385939: governance, npm test and build PASS. New shared/bounded-study-contract.ts: StudySpec/validateStudySpec (named parameter bounds, seed, maxTrials), enforceBudget, proposeTrialParameters (deterministic FNV-1a+mulberry32 sampler keyed on studyId:seed:trialIndex, bound-respecting, budget-rejecting), decidePruning (patience window, no-baseline-no-prune, fail-closed on invalid input), decideCadence (DAILY_INCREMENTAL_BACKTEST/WEEKLY_TUNING/MONTHLY_DATA_DRIVEN_TRAINING/NONE_DUE, rarer-wins priority, fail-closed to NONE_DUE), gpuUsageGate (CPU always ALLOWED, GPU only with fresh/exactly-scoped/named owner approval - same shape as EXE-006's releaseActivationGate), buildTrialProposedEnvelope/buildTrialRecordedEnvelope (V6-LRN-001 TRIAL_PROPOSED/TRIAL_RECORDED kinds, each asserting no manual-trade-history coupling), deriveStudyState (durable study/checkpoint/trial-ID/resume derived purely from an existing V6-LRN-001 hash-chained event log, no filesystem/process state of its own). Dependency decision: optuna (V6-R11) stays CANDIDATE in REPO_REGISTER.json, pin/license still null, unchanged - per REPO_REVIEW_PROTOCOL.md's owner-approval gate for any new package, an 8-point decision file was presented and the owner approved the native-contract path ('nasil olmasi en iyi ise oyle yap') rather than installing the unreviewed dependency now; real Optuna adoption as a swappable sampler backend remains a separate future step. 28 new focused tests PASS (63/63 together with V6-LRN-001/002's learning tests). No training run, no model activation, no real data pull, no new dependency, no Main/V5 change. LRN 3/6, 112/146 (76.71%), phases unchanged 18/24 until LRN fully DONE. Next: V6-LRN-004 (Champion-Challenger, must resolve incoming V6-XPH-0008 against its exact retest plan).",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",
@@ -30,7 +30,7 @@
     "execution": "CI_ONLY",
     "runtime_change": false,
     "measurement": "UNKNOWN",
-    "reason": "Pure in-memory outcome-record and export-gate functions over caller-supplied synthetic data; no runtime, process, dependency, provider or local activation change. GPU NO. Target-PC resources UNKNOWN.",
+    "reason": "Pure in-memory study/trial sampling, pruning, cadence and gate functions over caller-supplied synthetic data; no runtime, process, dependency, provider or local activation change. GPU NO (gated, default-blocked). Target-PC resources UNKNOWN.",
     "shared_schedule": "NO_RUNTIME_CHANGE"
   }
 }

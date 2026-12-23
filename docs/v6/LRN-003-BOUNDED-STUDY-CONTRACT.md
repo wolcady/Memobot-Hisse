@@ -81,8 +81,8 @@ against its exact retest plan).
 
 ## Technical acceptance
 
-- Commit (feat): `_PENDING_`
-- CI run: `_PENDING_`
-- CI job: `_PENDING_`
+- Commit (feat): `267e542a1d7544e95b50bb7966eeabcc4975a880`
+- CI run: `51396503032` (https://github.com/wolcady/Memobot-Hisse/actions/runs/51396503032)
+- CI job: `158804385939`
 - Required steps: Validate V6 governance registers, Run npm test, Run npm run build — all
-  `_PENDING_`
+  `success`

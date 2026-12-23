@@ -2546,12 +2546,14 @@
       "id": "V6-LRN-003",
       "phase_id": "V6-LRN",
       "title": "Optuna",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 37,
-      "evidence": [],
-      "acceptance": "Bounded Optuna, izinli kalıcı study/checkpoint, trial ID ve resume; GPU onay kapısı. Ayrıntı: docs/v6/CLOUD_BACKTEST_PROTOCOL.md; gerçek test kanıtı görevde eklenir.",
-      "commit_sha": null,
-      "ci_run_id": null,
+      "evidence": [
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51396503032"
+      ],
+      "acceptance": "Bounded study/trial contract native olarak uygulandı (shared/bounded-study-contract.ts): arama uzayı sınır doğrulama, (studyId,seed,trialIndex) ile deterministik örnekleme, bütçe/trial sınırlama, budama kararı, günlük/haftalık/aylık kademe sınıflandırma, GPU onay kapısı (varsayılan CPU, GPU icin taze/kapsamlı/isimli onay şart). Kalıcı study/checkpoint/trial ID/resume V6-LRN-001 hash-zincirinden saf okuma (deriveStudyState) ile sağlandı. Optuna paketi (V6-R11) REPO_REGISTER.json icinde CANDIDATE kaldı, degismedi; REPO_REVIEW_PROTOCOL.md 8 maddelik karar dosyası sunuldu, kullanıcı native yaklaşımı onayladı (\"nasıl olması en iyisi ise öyle yap\"). 28 test PASS, sentetik veri, gerçek piyasa verisi/eğitim/model aktivasyonu yok. CI: Windows tests and build SUCCESS (governance + npm test + npm run build).",
+      "commit_sha": "267e542a1d7544e95b50bb7966eeabcc4975a880",
+      "ci_run_id": 51396503032,
       "resource_status": "UNKNOWN"
     },
     {
