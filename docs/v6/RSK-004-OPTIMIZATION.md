@@ -79,7 +79,42 @@ Before CI, the same runner was executed on the Linux development workspace with 
 
 ### Windows/Python 3.12 CI extended benchmark
 
-Pending: commit with `[rsk004-benchmark]`; result recorded here after the exact-SHA CI run.
+Run `51342183476`, job `158616017782`, at `c4714e40571c8f9cf290370d855ca243e4e85f0c`: governance, full `npm test`, build and the extended benchmark step SUCCESS. Each candidate closure was resolved in a fresh venv, every wheel hash-checked against PyPI metadata and downloaded bytes, OSV re-queried, then installed offline. The fresh OSV query again returned `GHSA-rr9w-vmjp-9cg9` for `pillow==13.0.0` in the Riskfolio-Lib closure only; it was the sole finding, matched the exact exception and was reported as excepted. No other advisory was returned for any closure.
+
+| Candidate | Closure | Import ms | Total ms (all fixtures) | Excepted advisory |
+|---|---:|---:|---:|---|
+| cvxpy 1.10.0 (oracle) | 17 | 556 | 1,136 | — |
+| skfolio 1.18.0 | 19 | 2,166 | 3,015 | — |
+| Riskfolio-Lib 7.4.1 | 93 | 6,726 | 10,005 | pillow 13.0.0 GHSA-rr9w-vmjp-9cg9 |
+| PyPortfolioOpt 1.6.0 | 25 | 903 | 1,386 | — |
+| native TypeScript (Node v22.24.0) | 0 | — | MV 16 / ERC 8 / HRP 2 / CVaR 4,180 | peak RSS 68.7 MB |
+
+All 38 native verdicts PASS (9 solvable fixtures × 4 methods, plus both reject fixtures failing closed):
+
+| Method | Reference | Worst native result |
+|---|---|---|
+| Minimum variance | cvxpy QP | objective gap 3.5e-16; max weight diff 2.4e-7 |
+| ERC (uncapped) | cvxpy log-barrier | native RC residual ≤ 3.6e-13; weight diff ≤ 2.3e-5 (oracle tolerance) |
+| ERC (cap 0.14) | capped KKT self-check | RC residual 2.3e-14; capped RC ≤ free RC |
+| Historical CVaR | cvxpy Rockafellar–Uryasev LP | objective gap ≤ 2.0e-6 (tolerance 1e-4) |
+| HRP | Riskfolio-Lib single linkage, `leaf_order=False` | weight diff ≤ 3.3e-16 on all 9 fixtures |
+
+Candidate agreement with native (max weight difference over the 9 fixtures): Riskfolio-Lib MV 1.1e-4, ERC 6.2e-6 (cap not supported by `rp_optimization`), HRP 3.3e-16, CVaR 1.8e-4 (alternative optimum of equal CVaR); skfolio MV 1.8e-4, ERC 7.4e-4 (its capped risk-budgeting differs), CVaR 1.8e-4, HRP up to 0.099 (different HRP allocation methodology); PyPortfolioOpt MV 2.4e-7, CVaR 1.8e-4, no ERC method, HRP **fails** in its resolved closure (`AttributeError: scipy.cluster.hierarchy._LINKAGE_METHODS`) and does not support a weight cap. CVaR weight differences of 1.8e-4 coincide with objective gaps ≤ 2e-6 (flat optimum).
+
+Peak process memory was not captured in this run (the Windows pseudo-handle was truncated by default ctypes types; reported `null`). The runner is corrected to use `K32GetProcessMemoryInfo` with 64-bit handle types; a follow-up benchmark run records it. Timings are GitHub-hosted runner values including imports, not target-PC performance (target-PC CPU/RAM remains UNKNOWN). GPU: NO — small dense matrices and LPs on CPU.
+
+## Proposed RSK-004 disposition (per library and function)
+
+| Engine | Technical result | Use | Integration phase |
+|---|---|---|---|
+| Native TS (`shared/portfolio-optimization.ts`) | PASS all methods | RSK research reference for EW/IV/MV/ERC/HRP/CVaR | No runtime wiring in RSK; consumer wiring belongs to the task that owns allocation (EXE/ORC), not this task |
+| Riskfolio-Lib 7.4.1 | Owner ACCEPT; technical PASS as isolated HRP/MV/ERC/CVaR comparator | Offline research comparator only (isolated venv) | LRN-004 real-data comparison may reuse it; never in a runtime closure while V6-RISK-0012 is open; REL-001 reconciles |
+| cvxpy 1.10.0 | PASS as oracle | Independent oracle for MV/ERC/CVaR in benchmarks | Benchmark-only |
+| skfolio 1.18.0 | PASS MV/ERC/CVaR; HRP methodologically different | Optional cross-check only | Not integrated; no incremental benefit over native + Riskfolio-Lib |
+| PyPortfolioOpt 1.6.0 | MV/CVaR PASS; HRP broken in current closure; no ERC | Not used | Not integrated for RSK-004 |
+| VectorBT 1.2.2 | Owner ACCEPT (personal use) as Riskfolio-Lib transitive dependency | Only inside the Riskfolio-Lib isolated closure | Standalone engine not integrated |
+
+Robust optimization and Black-Litterman remain candidate-only: no validated uncertainty set or view/prior contract exists.
 
 ## Verification
 

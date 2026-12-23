@@ -37,8 +37,13 @@ def peak_working_set() -> int | None:
                     ("PeakPagefileUsage", ctypes.c_size_t)]
     counters = Counters()
     counters.cb = ctypes.sizeof(Counters)
-    handle = ctypes.windll.kernel32.GetCurrentProcess()
-    if not ctypes.windll.psapi.GetProcessMemoryInfo(handle, ctypes.byref(counters), counters.cb):
+    # 64-bit pseudo-handle (-1) must not be truncated to a C int.
+    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel32.GetCurrentProcess.restype = ctypes.c_void_p
+    get_info = kernel32.K32GetProcessMemoryInfo
+    get_info.argtypes = [ctypes.c_void_p, ctypes.POINTER(Counters), ctypes.c_ulong]
+    get_info.restype = ctypes.c_int
+    if not get_info(kernel32.GetCurrentProcess(), ctypes.byref(counters), counters.cb):
         return None
     return int(counters.PeakWorkingSetSize)
 
