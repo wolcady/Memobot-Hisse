@@ -2518,12 +2518,14 @@
       "id": "V6-LRN-001",
       "phase_id": "V6-LRN",
       "title": "Olay sözleşmesi",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 37,
-      "evidence": [],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "evidence": [
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51391153709"
+      ],
+      "acceptance": "18/18 focused tests PASS: deterministic key construction/validation, privacy guard (clean payload passes, every EXE-phase forbidden token fails closed, checked at append time), genesis start, chain-array immutability, duplicate-key and out-of-order-sequence rejection, independent per-subject sequencing, deterministic cross-build hash reproduction, end-to-end and empty-chain validation, tamper detection (altered envelope and broken previousHash), a static source-text guard on the contract module itself, and a synthetic multi-kind/multi-engine chain. Governance/npm test/build SUCCESS. No new dependency, no behavior change to any existing file, no training run, no model activation, no Main/V5 change.",
+      "commit_sha": "c9e5bf0c7315d290f4fa5ad4f08ec10aaffb619d",
+      "ci_run_id": 51391153709,
       "resource_status": "UNKNOWN"
     },
     {
