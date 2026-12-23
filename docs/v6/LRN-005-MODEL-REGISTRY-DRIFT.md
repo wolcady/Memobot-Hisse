@@ -66,8 +66,8 @@ rollback workflow/UX around the decisions V6-LRN-004/005 already make), then pha
 
 ## Technical acceptance
 
-- Commit (feat): `_PENDING_`
-- CI run: `_PENDING_`
-- CI job: `_PENDING_`
+- Commit (feat): `607c45baa852ba59ec5c49cac364ab7327d7c150`
+- CI run: `51400990565` (https://github.com/wolcady/Memobot-Hisse/actions/runs/51400990565)
+- CI job: `158820022459`
 - Required steps: Validate V6 governance registers, Run npm test, Run npm run build — all
-  `_PENDING_`
+  `success`

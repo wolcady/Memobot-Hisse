@@ -2574,12 +2574,14 @@
       "id": "V6-LRN-005",
       "phase_id": "V6-LRN",
       "title": "Model sicil ve drift",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 37,
-      "evidence": [],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "evidence": [
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51400990565"
+      ],
+      "acceptance": "Hafif JSON model sicili native olarak eklendi (shared/model-registry-contract.ts): deriveModelRegistry, V6-LRN-001 olay zincirindeki MODEL_CANDIDATE_REGISTERED/APPROVED/ROLLED_BACK ve DRIFT_DETECTED olaylarindan (V6-LRN-004 tarafindan kaydedilir) saf projeksiyon ile model basina PENDING/SHADOW/CHAMPION/ROLLED_BACK/RETIRED durumu turetir; yeni depolama veya bagimlilik yok. assertNoEmbeddedCode kod-benzeri belirteci olan her payload'u reddederek \"arastirma kodu ayri, serbest kod calistirma yok\" kuralini yapisal olarak uygular. Qlib (V6-R08), MLflow (V6-R12), River (V6-R30), RD-Agent (V6-R36), DEAP (V6-R37), PySR (V6-R38) REPO_REGISTER.json icinde CANDIDATE kaldi, degismedi; Master Plan'in kendi belirttigi JSON sicil alternatifi kullanildi (V6-LRN-003'teki Optuna karariyla ayni gerekce). Drift PRB-005'in (analyzePrbStability) zaten DONE sonuclarindan gelir. Ucretli/ucretsiz LLM kullanimi yok. 13 test PASS, sentetik veri, gercek veri/egitim/model aktivasyonu/kod calistirma yok. CI: Windows tests and build SUCCESS (governance + npm test + npm run build).",
+      "commit_sha": "607c45baa852ba59ec5c49cac364ab7327d7c150",
+      "ci_run_id": 51400990565,
       "resource_status": "UNKNOWN"
     },
     {
