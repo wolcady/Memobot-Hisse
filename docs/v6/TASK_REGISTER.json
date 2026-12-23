@@ -2616,12 +2616,14 @@
       "id": "V6-ORC-002",
       "phase_id": "V6-ORC",
       "title": "Ensemble deneyleri",
-      "status": "PLANNED",
+      "status": "DONE",
       "plan_page": 38,
-      "evidence": [],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "evidence": [
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51413680036"
+      ],
+      "acceptance": "shared/ensemble-weighting-contract.ts: assertSingleEngineScope ORC-001'in EngineId'ini yeniden kullanarak bir ensemble'in asla motorlar arasi karismamasini garanti eder (yalniz bir motor icindeki strateji agirliklarini birlestirir). correlationAdjustedWeights saf, deterministik bir kucult-ve-yeniden-normallestir adimidir: yuksek korele stratejilerin agirligini (double counting riskini) azaltir, risk-statistics.ts'nin RiskCovariance tipini yeniden kullanir (korelasyon matematigini tekrarlamaz), tam korele bir ciftte bile agirligi sifirlamaz (MIN_SHRINK_FLOOR=0.1). compareEnsembleToBaseline bu fazin eklendigi tek karardir: aday agirliklandirma semasinin (equal/IC/rejim/performans) ayni kilitli OOS maliyet-duzeltilmis net EV uzerinde (V6-PRB-003 EVResult ozet sekli yeniden kullanilarak) mevcut V5 baseline'i gecip gecmedigini belirler; istege bagli V6-PRB-004 meta-labeling onayi da (zayif kalibrasyonda -- en iyi Brier >= 0.5 -- adopte etmeyi engeller) dahil edilebilir. Ayni champion-challenger (V6-LRN-004) gercek-veri kapisi: dataProvenance != REAL_AUTHORIZED_SNAPSHOT ise her zaman BLOCKED_NO_REAL_DATA; herhangi bir EV degerlendirmesi kendisi abstain ederse (yetersiz sonuc) BLOCKED_ABSTAIN -- hicbir belirsiz kanit adopte kararina donusmez. Bu oturumda gercek yetkili anlik goruntu olmadigindan sentetik sayilar uzerinde karar mantigi test edilmistir; bu bir ampirik performans iddiasi degildir. 21 yeni odakli test (toplam ORC 37/37) PASS. Yeni repo bagimliligi yok (V6-R16 scikit-learn zaten REJECT). Runtime/risk-gate/order/aktivasyon degisikligi yok. XPH-0041 (HIGH, blocking, ORC-003) bu gorevden etkilenmedi, cozulmedi; ORC-003'un runtime sert-veto entegrasyonunu kapsar, bu saf-tip ORC-002 gorevini degil.",
+      "commit_sha": "ae679a324f9b24db709bd5c64c2d731ddd6e3ef7",
+      "ci_run_id": 51413680036,
       "resource_status": "UNKNOWN"
     },
     {
