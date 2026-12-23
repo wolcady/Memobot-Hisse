@@ -2644,12 +2644,14 @@
       "id": "V6-ORC-004",
       "phase_id": "V6-ORC",
       "title": "Motor izolasyonu",
-      "status": "PLANNED",
+      "status": "DONE",
       "plan_page": 38,
-      "evidence": [],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "evidence": [
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51420906090"
+      ],
+      "acceptance": "shared/engine-isolation-contract.ts: assertNoCrossEngineSignalCoupling reddeder bir motorun karar kaydinin baska bir motorun sinyalinden turetildigini (US_EQUITY -> US_OPTIONS yonu ve tersi dahil, ayni underlying uzerinde) -- planin 'Ayni hisse uzerinde US sinyali opsiyonun karari degil' cumlesinin somut, test edilebilir hali. evaluateEnginesIndependently her motorun degerlendirme callback'ini kendi hata sinirinda calistirir; bir motorun throw etmesi digerlerinin tamamlanmasini asla engellemez -- 'bir motor basarisizsa digerleri etkilenmez' dogrudan uygulanmasi. applyCentralAccountRiskVeto tek sanctioned cross-engine baglanti noktasidir: zaten hesaplanmis RSK-001 RiskBudgetSnapshot'ini (risk-budget.ts; US_EQUITY/US_OPTIONS kasitli olarak tek havuzu paylasir, BIST'in havuzu bagimsizdir) okur ve yalnizca cagiran motorun kendi satirindaki tukenmis/bloke sermaye-risk durumunda ENTER'i NO_TRADE'e cevirir -- baska bir motorun skor/sinyal/kararini asla okumaz. ORC-003'un evaluateVetoPriorityDecision'ini degistirmez, onunla birlikte calisir. 26 yeni odakli test PASS (toplam ORC 88/88). Runtime/order/broker baglantisi, risk-gate degisikligi veya aktivasyon yok.",
+      "commit_sha": "46f0b0ce84dfc8fadb44ece356ac75be9140897e",
+      "ci_run_id": 51420906090,
       "resource_status": "UNKNOWN"
     },
     {
