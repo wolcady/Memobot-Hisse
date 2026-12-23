@@ -321,7 +321,7 @@
       "id": "V6-RSK",
       "number": 16,
       "title": "Bağımsız risk ve merkezi hesap maruziyeti",
-      "status": "PLANNED",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "V6-PRB",
         "V6-OPR"
