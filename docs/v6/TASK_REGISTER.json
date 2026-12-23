@@ -2504,7 +2504,7 @@
       "id": "V6-EXE-006",
       "phase_id": "V6-EXE",
       "title": "Özel işlem kaydı ve onay",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 36,
       "evidence": [],
       "acceptance": null,
