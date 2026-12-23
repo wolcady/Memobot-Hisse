@@ -2574,7 +2574,7 @@
       "id": "V6-LRN-005",
       "phase_id": "V6-LRN",
       "title": "Model sicil ve drift",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 37,
       "evidence": [],
       "acceptance": null,
