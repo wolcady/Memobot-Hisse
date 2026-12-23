@@ -2365,11 +2365,14 @@
       "status": "IN_PROGRESS",
       "plan_page": 35,
       "evidence": [
-        "docs/v6/RSK-004-START.md"
+        "docs/v6/RSK-004-START.md",
+        "docs/v6/RSK-004-OPTIMIZATION.md",
+        "scripts/v6-rsk004-candidate-preflight.py (metadata-only, no candidate install/import/execute)",
+        "Exact native-method CI 51326834687 / job 158563778882 at 48dda9d3a572bf209812b745719ed04ed67c3721: governance, npm test and build SUCCESS; task remains IN_PROGRESS pending isolated candidate benchmark."
       ],
       "acceptance": "Pure deterministic long-only portfolio weight methods over aligned caller-supplied return/covariance inputs; equal weight, inverse volatility, minimum variance, HRP, CVaR and risk parity tested against one frozen synthetic fixture with explicit feasibility, numerical parity, risk/concentration and bounded resource evidence. Robust/Black-Litterman remain candidate-only absent explicit validated uncertainty sets/views. Benchmark skfolio, Riskfolio-Lib and PyPortfolioOpt in isolation only after exact source/version, dependency, security and license checks; no persistent dependency or runtime integration without explicit approval. Synthetic evidence is not market performance.",
-      "commit_sha": null,
-      "ci_run_id": null,
+      "commit_sha": "48dda9d3a572bf209812b745719ed04ed67c3721",
+      "ci_run_id": 51326834687,
       "resource_status": "UNKNOWN"
     },
     {
