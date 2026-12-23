@@ -2,16 +2,16 @@
   "schema_version": "1.1.0",
   "plan_version": "1.1",
   "phase_id": "V6-EXE",
-  "task_id": "V6-EXE-002",
+  "task_id": "V6-EXE-003",
   "branch": "v6-foundation",
-  "base_sha": "61a24cb67cefb86a8e9bb938d84bb2facdcf4d17",
+  "base_sha": "1624dd06ee015ddd10d27e8caeefb9fc8907e391",
   "main_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
-  "head_sha": "1624dd06ee015ddd10d27e8caeefb9fc8907e391",
-  "ci_run_id": 51375560101,
+  "head_sha": "69f371e4e2e1724346da3a91247c02353986505a",
+  "ci_run_id": 51378245189,
   "status": "DONE",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "V6-EXE-002 accepted at exact task HEAD 1624dd06ee015ddd10d27e8caeefb9fc8907e391 / CI 51375560101, job 158731505243: governance, npm test and build PASS. Regression over the existing, unmodified V5 Alpaca PAPER bracket/OCO engine (server/us/paper-orders.ts, alpaca.ts): idempotency, partial fill, timeout, restart, orphan position, each independently proven against a mocked Alpaca HTTP surface answering in the broker own validated response shape. New shared/paper-fill-provenance.ts pure classifier separates BROKER_PAPER_VERIFIED fills from VIRTUAL/SYNTHETIC_REPLAY/UNKNOWN by source, broker status and timestamp sanity; fails closed to UNKNOWN on any missing/invalid field, never fabricates verification. 9/9 focused tests PASS. V6-XPH-0036 moved OPEN->VALIDATING (technical delivery self/CI-verified; not CLOSED, no owner approval for closure obtained, live Alpaca PAPER sandbox connectivity remains UNKNOWN). No new dependency, no broker/order behavior change, no Main/V5 change. EXE 2/6, 105/146 (71.92%), phases unchanged 17/24 until EXE fully DONE. Next: V6-EXE-003 (opsiyon PAPER preflight: account authority/buying power, OPRA fresh quote, position_intent, session, DTE, broker contract and limit preflight; V5 passive adapter).",
+  "note": "V6-EXE-003 accepted at exact task HEAD 69f371e4e2e1724346da3a91247c02353986505a / CI 51378245189, job 158740869187: governance, npm test and build PASS. New shared/option-paper-preflight.ts: a pure, read-only US option PAPER gate upstream of the existing, unmodified server/us/option-paper.ts payload/submit path (which stays explicitly disabled by default). Composes account authority/buying power, OPRA-only fresh quote (indicative never accepted), derived position_intent (buy_to_open/sell_to_close, never guessed or defaulted), session, DTE policy band, broker-contract (OCC symbol) identity, and spread/quantity/premium-budget limit preflight into one READY/BLOCKED decision with a priced plan; never throws, never calls a provider, never submits or activates anything. 11/11 focused tests PASS. No new dependency, no behavior change to option-paper.ts, no Main/V5 change. EXE 3/6, 106/146 (72.60%), phases unchanged 17/24 until EXE fully DONE. Next: V6-EXE-004 (opsiyon single-leg day limit; partial entry/exit, cancel/replace, gerçek broker pozisyonu, account lease, hisse ortak bütçe; stop/exit güvenliği ve gap; V6-XPH-0003 target).",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",
@@ -30,7 +30,7 @@
     "execution": "CI_ONLY",
     "runtime_change": false,
     "measurement": "UNKNOWN",
-    "reason": "Regression tests only over the existing, unmodified US equity PAPER bracket/OCO engine, plus a new pure in-memory fill-provenance classifier; no runtime, process, dependency or local activation change. GPU NO. Target-PC resources and live Alpaca PAPER sandbox connectivity UNKNOWN.",
+    "reason": "Pure in-memory US option PAPER preflight gate; no runtime, process, dependency, provider or local activation change. GPU NO. Target-PC resources and live OPRA/Alpaca options entitlement UNKNOWN.",
     "shared_schedule": "NO_RUNTIME_CHANGE"
   }
 }

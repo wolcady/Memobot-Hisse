@@ -2462,12 +2462,14 @@
       "id": "V6-EXE-003",
       "phase_id": "V6-EXE",
       "title": "Opsiyon PAPER preflight",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 36,
-      "evidence": [],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "evidence": [
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51378245189"
+      ],
+      "acceptance": "11/11 focused tests PASS: account authority/buying power, OPRA-only fresh quote, derived position_intent (buy_to_open/sell_to_close), session, DTE band, broker-contract (OCC symbol) identity, spread/quantity/premium-budget limit preflight, all fail closed and never throw. Governance/npm test/build SUCCESS. Pure read-only gate upstream of the existing, unmodified option-paper.ts payload/submit path; no activation, no Main/V5 change.",
+      "commit_sha": "69f371e4e2e1724346da3a91247c02353986505a",
+      "ci_run_id": 51378245189,
       "resource_status": "UNKNOWN"
     },
     {
