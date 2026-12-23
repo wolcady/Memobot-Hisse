@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 29455)
-Total output lines: 1938
-
 {
   "schema_version": "1.1.0",
   "plan_version": "1.1",
@@ -199,7 +196,1603 @@ Total output lines: 1938
       "consequences": "V1.1 hedefi ve limitleri korunur; görev kabul açıklaması ve devir. Yeni ağır yerel sınıf, dinamik VRAM, bağımlılık, public/deploy/model yetkisi onaylanmadı; runtime uygulanmadı.",
       "supersedes": null,
       "approval_ref": "09.12.2026 — kullanıcı talimatı: bulut backtest sınırları ve bu konuşmadaki önemli koordinasyon bilgilerini ilgili görev ve gelecek fazların okuyacağı kayıtlara ekle. Kaynak limiti, yeni yerel ağır iş sınıfı ve canlı aktivasyon onayı verilmedi.",
- …24455 tokens truncated…QT technical scope closed, future PRB-006 retest mandatory via XPH-0035, no scientific/host/activation waiver; R03/R14 conditional oracle research only.",
+      "evidence": [
+        "docs/v6/CLOUD_BACKTEST_PROTOCOL.md",
+        "AGENTS.md",
+        "docs/v6/MASTER_PLAN.md",
+        "docs/v6/HANDOFF_PROTOCOL.md"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Kullanıcının koordinasyon kaydı talebi; teknik uygulama değil.",
+          "evidence": [
+            "docs/v6/CLOUD_BACKTEST_PROTOCOL.md",
+            "AGENTS.md",
+            "docs/v6/MASTER_PLAN.md",
+            "docs/v6/HANDOFF_PROTOCOL.md"
+          ],
+          "approval_ref": "09.12.2026 — kullanıcı talimatı: bulut backtest sınırları ve bu konuşmadaki önemli koordinasyon bilgilerini ilgili görev ve gelecek fazların okuyacağı kayıtlara ekle. Kaynak limiti, yeni yerel ağır iş sınıfı ve canlı aktivasyon onayı verilmedi.",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
+    },
+    {
+      "id": "V6-ADR-0007",
+      "title": "Operasyonel repo ile temiz public araştırma reposunun ayrılması önerisi",
+      "status": "APPROVAL_PENDING",
+      "phase_id": "V6-SEC",
+      "owner": "V6-SEC",
+      "source_task_id": "V6-SEC-002",
+      "category": "PUBLIC",
+      "rationale": "Public kod/log/artifact erişimi ve veri/lisans belirsizliği nedeniyle operasyonel içerik ile izinli ücretsiz araştırma yükünü ayırmak; Master Plan V1.1 SEC-002 tercihine uygun.",
+      "alternatives": [
+        "Mevcut public repo ile sınırlı CI (geçici mevcut durum; yayın uygunluğu onaylanmadı)",
+        "Yalnız private repo ve doğrulanmış ücretsiz kota (kota dışı işler bloke)",
+        "Ayrı temiz public araştırma reposu, özel operasyonel alan (öneri)"
+      ],
+      "consequences": "Sadece tasarım ve uygunluk raporu. Yeni repo oluşturma, görünürlük değişikliği, kod kopyalama, yayın, iş akışı veya erişim ayarı, lisans seçimi, veri aktarımı ve aktivasyon onaylanmış değildir. SEC-003/004/005/006 ve CLD görevleri kendi kabul kapılarına tabidir. Main/V5 korunur; uzun backtestler bulutta kalır, ücretsiz ve izinli yol yoksa bloklanır.",
+      "supersedes": null,
+      "approval_ref": null,
+      "evidence": [
+        "docs/v6/SEC-002-PUBLIC-READINESS.md",
+        "docs/v6/SEC-002-ACCESS-MATRIX.md",
+        "docs/v6/SEC-001-AUDIT.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48405055530",
+        "docs/v6/SEC-006-PUBLIC-GATE.md",
+        "docs/v6/SEC-006-PUBLIC-POLICY.json"
+      ],
+      "history": [
+        {
+          "status": "APPROVAL_PENDING",
+          "reason": "Araştırma reposu tasarımı önerildi; gerçek oluşturma/yayın/görünürlük ve lisans için ayrı açık onay gerekli.",
+          "evidence": [
+            "docs/v6/SEC-002-PUBLIC-READINESS.md",
+            "docs/v6/SEC-002-ACCESS-MATRIX.md",
+            "docs/v6/SEC-001-AUDIT.md",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/48405055530"
+          ],
+          "approval_ref": null,
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
+    },
+    {
+      "id": "V6-ADR-0008",
+      "title": "Doğrudan OSV API ile public bağımlılık denetimi",
+      "status": "DONE",
+      "phase_id": "V6-SEC",
+      "owner": "V6-SEC",
+      "source_task_id": "V6-SEC-003",
+      "category": "SECURITY",
+      "rationale": "R47 binary güvenlik belirsizliği; mevcut Python stdlib ile sınırlı public package/version sorgusu, ek dependency yok.",
+      "alternatives": [
+        "OSV-Scanner v2.7.1 (HOLD)",
+        "Mevcut npm audit/PyPI metadata (kapsam sınırlı)",
+        "Doğrudan OSV querybatch API (onaylandı)"
+      ],
+      "consequences": "Yalnız mevcut 191 npm ve 9 CI Python public kimliğinin sabit allowlist'i, tek güvenilir V6 push CI opt-in, ücretsiz HTTPS; private data, source, manifest upload, credentials, runtime, auto remediation, yeni package, repo settings veya Main değişikliği yok. Liste genişletme ve yeni scope ayrı inceleme/onay. API erişimi/hata/bulgu kabul kapısı; CI kanıtı bekleniyor.",
+      "supersedes": null,
+      "approval_ref": "10.12.2026 — kullanıcı: 'öneri kabul devam edelim' (OSV-Scanner yerine doğrudan ücretsiz OSV API; yalnız public paket isim/sürümleri, mevcut CI, özel veri/kaynak kodu yok, yeni paket yok).",
+      "evidence": [
+        "docs/v6/REPO-REVIEW-OSV-API.md",
+        "docs/v6/SEC-003-OSV-ALLOWLIST.json",
+        "scripts/v6-osv-audit.py",
+        "https://google.github.io/osv.dev/api/",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48413812172"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Kullanıcı sınırlı OSV API yaklaşımını açıkça onayladı; teknik uygulama kabulü değil.",
+          "evidence": [
+            "docs/v6/REPO-REVIEW-OSV-API.md",
+            "docs/v6/SEC-003-OSV-ALLOWLIST.json",
+            "scripts/v6-osv-audit.py",
+            "https://google.github.io/osv.dev/api/",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/48413812172"
+          ],
+          "approval_ref": "10.12.2026 — kullanıcı: 'öneri kabul devam edelim' (OSV-Scanner yerine doğrudan ücretsiz OSV API; yalnız public paket isim/sürümleri, mevcut CI, özel veri/kaynak kodu yok, yeni paket yok).",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
+    },
+    {
+      "id": "V6-ADR-0009",
+      "title": "Main koruması ve kontrollü Dependabot uyarıları",
+      "status": "DONE",
+      "phase_id": "V6-SEC",
+      "owner": "V6-SEC",
+      "source_task_id": "V6-SEC-003",
+      "category": "SECURITY",
+      "rationale": "Main dalı korumasız; kullanıcı onayı ile PR ve CI kapısı, force push/silme engeli, kontrollü bağımlılık uyarıları; tek CI ve V5 koruması.",
+      "alternatives": [
+        "Mevcut korumasız Main (reddedildi)",
+        "Otomatik Dependabot PR ve merge (şimdilik uygun değil)",
+        "Main PR/CI koruması ve uyarı-only Dependabot (onaylandı)"
+      ],
+      "consequences": "Karar onaylandı, ayarlar uygulanmadı. Repo sahibi UI üzerinden uygulamalı; bağlı araç yönetim yazma yetkisi yok. Main içeriği, V5 çalışma, V6 dalı, görünürlük, ücret ve merge değişmez. Otomatik PR/merge yok. Actions izinleri ve fork ayrımı ayrıca doğrulanacak; ayar kanıtı ve gerçek runtime bağımlılık kapsamı olmadan SEC-003 DONE değil.",
+      "supersedes": null,
+      "approval_ref": "10.12.2026 — kullanıcı: 'Onaylıyorum' (Main PR/CI koruması, force push/silme engeli, Dependabot alerts açık, otomatik PR/merge kapalı; önceki SEC-003 önerisi).",
+      "evidence": [
+        "docs/v6/SEC-003-OWNER-SETTINGS.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48418382770",
+        "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule",
+        "https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/configure-dependabot-alerts",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48419252700",
+        "https://github.com/wolcady/Memobot-Hisse/rules/29146996",
+        "docs/v6/SEC-003-OWNER-SETTINGS.md",
+        "CI 48419252700/job 148715707987 exact HEAD 62be7dbe6f5a12b17dc7bd1e14359ea43648bb1c SUCCESS; required governance, npm test, build success. Main SHA d787b3c9808a5fc55255213a3ca35bc1cecc2cf7 unchanged and protected=true; V6-foundation protected=false; Ruleset 29146996 active, target refs/heads/main only, no bypass, deletion/non_fast_forward/pull_request rules, 0 mandatory reviews, strict required status check Windows tests and build (GitHub Actions integration 15368); auto_merge=false. Repo visibility unchanged. Owner Actions screenshot shows read repository contents/packages, create/approve PR off, all external contributors require approval, all actions allowed, repository-wide SHA requirement off, 90-day retention. User states 'depedabotta hazır' after instructions to enable dependency graph/alerts and disable security updates. Dependabot state owner-reported, independent API unavailable (unsupported endpoints); no claim verified by API. Fork PR secrets control not displayed; public PR default security boundary and current V6 workflow no explicit secrets/privileged PR event; repository-level settings not independently verified."
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Kullanıcı önerilen Main ve Dependabot ayarlarını açıkça onayladı. Bu karar kaydı ayarların uygulandığı anlamına gelmez.",
+          "evidence": [
+            "docs/v6/SEC-003-OWNER-SETTINGS.md",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/48418382770",
+            "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule",
+            "https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/configure-dependabot-alerts"
+          ],
+          "approval_ref": "10.12.2026 — kullanıcı: 'Onaylıyorum' (Main PR/CI koruması, force push/silme engeli, Dependabot alerts açık, otomatik PR/merge kapalı; önceki SEC-003 önerisi).",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
+    },
+    {
+      "id": "V6-ADR-0010",
+      "title": "SEC-003 repo/CI kapsamı kabulü ve sonraki aktivasyon kapıları",
+      "status": "DONE",
+      "phase_id": "V6-SEC",
+      "owner": "V6-SEC",
+      "source_task_id": "V6-SEC-003",
+      "category": "SECURITY",
+      "rationale": "Repo ve CI güvenlik kontrolleri doğrulandı; mevcut V5'i ve doğrulanmamış hedef hostu değiştirmeden görev kapsamı kabulü. Gerçek runtime ve repo geneli SHA uygulaması kendi zorunlu aktivasyon/release görevlerinde engelleyici kanıt gerektirir.",
+      "alternatives": [
+        "V5/Main ve hostu şimdi değiştirmek (yasak/onaysız)",
+        "Belirsiz güvenlik kontrollerini kaldırmak veya ertelemek (reddedildi)",
+        "Repo/CI kapsamı kabulü, OPS-005 ve REL-003 engelleyici kapıları (onaylandı)"
+      ],
+      "consequences": "User-approved scoped repository and V6 CI acceptance: three Action SHA pins, minimum permissions, trusted workflow/fork policy, active Main Ruleset, Dependabot screenshot, 191 npm + 9 Python SBOM/license metadata and OSV 200/200 no known advisories, verified hash lock and offline reference tests; XPH-0002 CLOSED. Actual runtime inventory/security and global SHA enforcement remain OPEN HIGH blocking XPH-0022 OPS-005 and XPH-0023 REL-003, not waived; no runtime activation or Main transfer. Full legal license review SEC-004; advisory coverage and SBOM semantic/schema/legal limits recorded. 10.12.2026 — kullanıcı: 'Cl tamamönerilerini kabul ediyorum' (SEC-003 repo/CI kapsamı kabulü; gerçek runtime OPS-005/XPH-0022 ve repo geneli SHA REL-003/XPH-0023 engelleyici kapıları korunur).",
+      "supersedes": null,
+      "approval_ref": "10.12.2026 — kullanıcı: 'Cl tamamönerilerini kabul ediyorum' (SEC-003 repo/CI kapsamı kabulü; gerçek runtime OPS-005/XPH-0022 ve repo geneli SHA REL-003/XPH-0023 engelleyici kapıları korunur).",
+      "evidence": [
+        "docs/v6/SEC-003-SUPPLY-CHAIN.md",
+        "docs/v6/SEC-003-OWNER-SETTINGS.md",
+        "docs/v6/SEC-003-RUNTIME-DEPENDENCY-BOUNDARY.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48422163387",
+        "V6-XPH-0022",
+        "V6-XPH-0023"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Kullanıcı dar kabul kapsamını açıkça onayladı; iki HIGH blocker açık kalır, waiver/deferral yok.",
+          "evidence": [
+            "docs/v6/SEC-003-SUPPLY-CHAIN.md",
+            "docs/v6/SEC-003-OWNER-SETTINGS.md",
+            "docs/v6/SEC-003-RUNTIME-DEPENDENCY-BOUNDARY.md",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/48422163387",
+            "V6-XPH-0022",
+            "V6-XPH-0023"
+          ],
+          "approval_ref": "10.12.2026 — kullanıcı: 'Cl tamamönerilerini kabul ediyorum' (SEC-003 repo/CI kapsamı kabulü; gerçek runtime OPS-005/XPH-0022 ve repo geneli SHA REL-003/XPH-0023 engelleyici kapıları korunur).",
+          "commit_sha": "dfd8dc80f1e64d9760fb4801edc6ce0187623e17",
+          "ci_run_id": 48422163387
+        }
+      ]
+    },
+    {
+      "id": "V6-ADR-0011",
+      "title": "Kişisel, ticari olmayan veri kullanımı ve amaç bazlı izin ayrımı",
+      "status": "DONE",
+      "phase_id": "V6-SEC",
+      "owner": "V6-SEC",
+      "source_task_id": "V6-SEC-004",
+      "category": "SECURITY",
+      "rationale": "User confirmed personal non-commercial research, not a sold service. A commercial-use restriction alone is not a reason to reject otherwise authorized personal processing; personal use is not blanket automation/retention/ML/cloud authorization.",
+      "alternatives": [
+        "Require commercial-use rights for all personal research (rejected)",
+        "Treat personal use as blanket provider authorization (rejected)",
+        "Separate purpose and operation-specific source rights; fail closed for unverified rights (selected)"
+      ],
+      "consequences": "No provider eligibility upgrade, raw data transfer, paid resource, integration, runtime activation or trading authority. Existing V5 and already approved scoped CI remain unchanged. BDA/UDA/ODA/NWS/CLD/LRN must preserve source-specific restrictions and verify account/series/feed rights; public redistribution separately prohibited unless verified and approved.",
+      "supersedes": null,
+      "approval_ref": "2026-12-10 — user clarified personal, non-commercial research for own use only; no provider-rights, public, runtime, order or cloud approval.",
+      "evidence": [
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md",
+        "docs/v6/SEC-004-RIGHTS-POLICY.json",
+        "https://www.tradingview.com/policies/",
+        "https://fred.stlouisfed.org/legal/terms/",
+        "https://www.borsaistanbul.com/sss/veri-dagitim-ve-endeks-lisanslama"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Record explicit personal non-commercial scope, no waiver of provider rights or activation gates.",
+          "evidence": [
+            "docs/v6/SEC-004-SOURCE-RIGHTS.md",
+            "docs/v6/SEC-004-RIGHTS-POLICY.json"
+          ],
+          "approval_ref": "2026-12-10 — user clarified personal, non-commercial research for own use only; no provider-rights, public, runtime, order or cloud approval.",
+          "commit_sha": "a593eb5ca5dacd7507d7020add2f70b4afabf223",
+          "ci_run_id": 48423735386
+        }
+      ]
+    },
+    {
+      "id": "V6-ADR-0012",
+      "title": "Notion kalıcı proje takibi ve UXF geçici faz geçişi",
+      "status": "DONE",
+      "phase_id": "V6-GOV",
+      "owner": "V6-GOV",
+      "source_task_id": "V6-GOV-005",
+      "category": "DESIGN",
+      "rationale": "User requires complementary Notion tracking at each task/status and in all future phase handoffs; UXF prerequisites satisfied while BDA-001 awaits real evidence.",
+      "alternatives": [
+        "GitHub only",
+        "Duplicate Notion workspace",
+        "Existing Notion records as complementary mirror with GitHub authority (selected)"
+      ],
+      "consequences": "No new task, dependency, runtime, paid service or scope change; BDA-001 blocked and BDA-002 planned. Policy implementation/CI and actual sync verified separately.",
+      "supersedes": null,
+      "approval_ref": "2026-12-13 — explicit user instruction: permanent Notion tracking in every phase, UXF entry while BDA-001 remains blocked; no scope/dependency/runtime change.",
+      "evidence": [
+        "docs/v6/NOTION_TRACKING_PROTOCOL.md",
+        "AGENTS.md",
+        "docs/v6/HANDOFF_PROTOCOL.md",
+        "scripts/v6-handoff.py",
+        "docs/v6/PHASE-08-START.md"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Explicit user decision recorded; implementation acceptance separate.",
+          "evidence": [
+            "docs/v6/NOTION_TRACKING_PROTOCOL.md",
+            "AGENTS.md",
+            "docs/v6/HANDOFF_PROTOCOL.md",
+            "scripts/v6-handoff.py",
+            "docs/v6/PHASE-08-START.md"
+          ],
+          "approval_ref": "2026-12-13 — explicit user instruction: permanent Notion tracking in every phase, UXF entry while BDA-001 remains blocked; no scope/dependency/runtime change.",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
+    },
+    {
+      "id": "V6-ADR-0013",
+      "title": "Hedef donanım satın alma teyidi ve soğutucu revizyonu",
+      "status": "DONE",
+      "phase_id": "V6-GOV",
+      "owner": "V6-GOV",
+      "source_task_id": "V6-GOV-004",
+      "category": "HARDWARE",
+      "rationale": "Kullanıcı tüm kayıtlı parçaların aynı olduğunu, siparişlerin verildiğini ve yalnız soğutucunun değiştiğini teyit etti.",
+      "alternatives": [
+        "Önceki Thermalright referansı",
+        "Scythe Mugen 6 Dual Fan Black Edition (satın alındı)"
+      ],
+      "consequences": "Donanım listesi CONFIRMED; gerçek montaj/ölçüm UNKNOWN, aktivasyon kapalı, kaynak bütçeleri değişmez.",
+      "supersedes": null,
+      "approval_ref": "2026-12-14 — kullanıcı açık teyidi: tüm önceki parçalar aynı, siparişler verildi ve geliyor; yalnız soğutucu Scythe Mugen 6 Dual Fan Black Edition olarak değişti; DONANIM.md güncellenebilir.",
+      "evidence": [
+        "DONANIM.md",
+        "docs/v6/RESOURCE_BASELINE.md",
+        "https://www.scytheus.com/mugen6dbe",
+        "https://antec.com/product/case/nx416L"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Kullanıcı satın alma teyidi; host kabulü değildir.",
+          "evidence": [
+            "DONANIM.md",
+            "docs/v6/RESOURCE_BASELINE.md",
+            "https://www.scytheus.com/mugen6dbe",
+            "https://antec.com/product/case/nx416L"
+          ],
+          "approval_ref": "2026-12-14 — kullanıcı açık teyidi: tüm önceki parçalar aynı, siparişler verildi ve geliyor; yalnız soğutucu Scythe Mugen 6 Dual Fan Black Edition olarak değişti; DONANIM.md güncellenebilir.",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
+    },
+    {
+      "id": "V6-ADR-0014",
+      "title": "V0.31 onaylı tasarım paketinin mevcut public V6 dalına aktarımı",
+      "status": "DONE",
+      "phase_id": "V6-UXF",
+      "owner": "V6-UXF",
+      "source_task_id": "V6-UXF-001",
+      "category": "PUBLIC",
+      "rationale": "Preserve approved design reference and exact source in version control; owner explicitly approved this scoped publication.",
+      "alternatives": [
+        "Keep only personal design archive",
+        "Publish scoped reviewed synthetic prototype and sanitized documentation (selected)"
+      ],
+      "consequences": "Only design/v6/v0.31 reference package. No wider public research/cloud approval, source rights, private data, license selection, dependency, runtime, order, model, cost, host or Main/V5 change. UXF tasks remain PLANNED, separate technical acceptance; SEC-006 research gate and ADR-0007 unchanged.",
+      "supersedes": null,
+      "approval_ref": "2026-12-14 — explicit owner approval: transfer the approved V0.31 design package to existing public v6-foundation; public visibility acceptable. Scoped design source only.",
+      "evidence": [
+        "design/v6/v0.31/MANIFEST.json",
+        "design/v6/v0.31/PUBLICATION-REVIEW.md",
+        "design/v6/v0.31/README.md"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Owner approved exact V0.31 design transfer; this decision does not constitute technical task acceptance.",
+          "evidence": [
+            "design/v6/v0.31/MANIFEST.json",
+            "design/v6/v0.31/PUBLICATION-REVIEW.md",
+            "design/v6/v0.31/README.md"
+          ],
+          "approval_ref": "2026-12-14 — explicit owner approval: transfer the approved V0.31 design package to existing public v6-foundation; public visibility acceptable. Scoped design source only.",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
+    },
+    {
+      "id": "V6-ADR-0015",
+      "title": "V0.32 erişilebilirlik düzeltme önerisi ve R43 test-only onay",
+      "status": "DONE",
+      "phase_id": "V6-UXF",
+      "owner": "V6-UXF",
+      "source_task_id": "V6-UXF-006",
+      "category": "DESIGN",
+      "rationale": "Actual V0.31 browser diagnostics revealed contrast, 320px weekly overflow and drawer focus defects. Owner approved scoped correction preparation and test-only Playwright pin subject to checks.",
+      "alternatives": [
+        "Preserve V0.31 with unresolved issues",
+        "Separate V0.32 accessibility proposal plus isolated test tooling (selected)"
+      ],
+      "consequences": "Immutable V0.31, scoped prototype proposal, playwright-core@1.66.0 candidate pin for CI-only testing after package security/notice checks; no dependency in production package, no runtime/authority change, no paid services. Public identity-only npm/OSV preflight for this package; no account/runtime data. Final visual review still pending. Final scoped closure approval recorded; UIX-007 / XPH-0031 mandatory integrated WCAG 2.2 AA conformance evaluation: criterion-by-criterion A/AA coverage, all routes and complete user processes including five themes and responsive/mobile, manual keyboard/focus, screen reader/accessible names/status announcements, zoom/reflow, contrast (including previously excluded rendered samples), non-text controls, alternatives and error/state handling; automated checks plus manual evidence, justified N/A and remediation/retest of failures. Record results and limitations; no formal external certification claim or paid service. Preserve existing UIX-007 parity/remote read-only checks. REL-002 consumes final verification evidence; OPS-001 actual host/resource measurements separate.",
+      "supersedes": null,
+      "approval_ref": "2026-12-14 — user replied 'yap' to proposal: preserve V0.31, prepare V0.32 accessibility corrections and add Playwright v1.66.0 test-only after security checks. Scope isolated CI prototype tests, no production dependency/activation; final visual review still required.",
+      "evidence": [
+        "design/v6/v0.32/MANIFEST.json",
+        "design/v6/v0.32/accessibility.css",
+        "design/v6/v0.32/accessibility.js",
+        "scripts/v6-uxf-build-candidate.mjs",
+        "scripts/v6-uxf-r43-preflight.mjs",
+        "docs/v6/REPO-REVIEW-UXF.md",
+        "docs/v6/PHASE-08-CLOSE.md",
+        "docs/v6/UXF-006-FINAL-RESULTS.json",
+        "15.12.2026 — user: 'tamam bunu ekle uygun göreve sonrasında bu fazı kapatalım bda dan devam edicez biliyorsun oraya da bir devir promptu yaz'. Scoped V0.32 design/task closure authorization following verified technical results; not a statement of personal visual inspection, public release, runtime activation or WCAG conformance."
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Explicit preparation and conditional test dependency approval recorded; actual install and UXF acceptance separate.",
+          "evidence": [
+            "design/v6/v0.32/MANIFEST.json",
+            "design/v6/v0.32/accessibility.css",
+            "design/v6/v0.32/accessibility.js",
+            "scripts/v6-uxf-build-candidate.mjs",
+            "scripts/v6-uxf-r43-preflight.mjs",
+            "docs/v6/REPO-REVIEW-UXF.md"
+          ],
+          "approval_ref": "2026-12-14 — user replied 'yap' to proposal: preserve V0.31, prepare V0.32 accessibility corrections and add Playwright v1.66.0 test-only after security checks. Scope isolated CI prototype tests, no production dependency/activation; final visual review still required.",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
+    },
+    {
+      "id": "V6-ADR-0016",
+      "title": "Öneri hissesi detayında Superboard",
+      "status": "DONE",
+      "phase_id": "V6-UIX",
+      "owner": "V6-UIX",
+      "source_task_id": "V6-UIX-002",
+      "category": "DESIGN",
+      "rationale": "User explicitly requested TradingView Superboard-style detail in place of Notes for recommended stocks.",
+      "alternatives": [
+        "Keep review tab only",
+        "Superboard with preserved nested review for eligible stocks (selected)"
+      ],
+      "consequences": "V0.33 separate design candidate; UIX-002/007 retain PLANNED, no task or phase count change. Real signal linkage and data rights, browser/visual/authority acceptance pending. Owner approved visual design and exact archive; UIX runtime and integrated acceptance remain pending.",
+      "supersedes": null,
+      "approval_ref": "15.12.2026 — user requested TradingView-style Superboard instead of notes in recommendation-stock detail reached from open positions. Design revision only; no live V5 or UIX implementation authorization.; 15.12.2026 — owner reviewed the Space V0.33 interactive prototype and said: 'çok güzel oldu bunu githuba kesinlikle herşeyi ile kaydet'. Visual design accepted; explicit archive authorization for the reviewed demo in existing GitHub repository. No live runtime, data-provider, order, or release authority.",
+      "evidence": [
+        "docs/v6/UIX-002-SUPERBOARD.md",
+        "design/v6/v0.33/MANIFEST.json",
+        "scripts/v6-uxf-build-superboard.mjs",
+        "design/v6/v0.33/prototype.html",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/49556691942"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "User instruction approves design revision, not runtime or candidate visual acceptance.",
+          "evidence": [
+            "docs/v6/UIX-002-SUPERBOARD.md",
+            "design/v6/v0.33/MANIFEST.json",
+            "scripts/v6-uxf-build-superboard.mjs"
+          ],
+          "approval_ref": "15.12.2026 — user requested TradingView-style Superboard instead of notes in recommendation-stock detail reached from open positions. Design revision only; no live V5 or UIX implementation authorization.",
+          "commit_sha": null,
+          "ci_run_id": null
+        },
+        {
+          "status": "DONE",
+          "reason": "15.12.2026 — owner reviewed the Space V0.33 interactive prototype and said: 'çok güzel oldu bunu githuba kesinlikle herşeyi ile kaydet'. Visual design accepted; explicit archive authorization for the reviewed demo in existing GitHub repository. No live runtime, data-provider, order, or release authority.",
+          "evidence": [
+            "design/v6/v0.33/prototype.html",
+            "design/v6/v0.33/MANIFEST.json",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/49556691942"
+          ],
+          "approval_ref": "15.12.2026 — owner reviewed the Space V0.33 interactive prototype and said: 'çok güzel oldu bunu githuba kesinlikle herşeyi ile kaydet'. Visual design accepted; explicit archive authorization for the reviewed demo in existing GitHub repository. No live runtime, data-provider, order, or release authority.",
+          "commit_sha": "a04ec686d916b196650a94e70fb9344ad3913fc6",
+          "ci_run_id": 49556691942
+        }
+      ]
+    },
+    {
+      "id": "V6-ADR-0017",
+      "title": "V6 OHLCV build: harici teknik tarama bağımlılığının kaldırılması",
+      "status": "DONE",
+      "phase_id": "V6-BDA",
+      "owner": "V6-BDA",
+      "source_task_id": "V6-BDA-001",
+      "category": "DESIGN",
+      "rationale": "Removed upstream package blocks installation; external technical scanning is unnecessary for OHLCV and local Quant.",
+      "alternatives": [
+        "Downgrade upstream Borsapy to 0.6.0",
+        "Restore deleted package from mirror (rejected)",
+        "Hash-verified local 0.11.0 derivative excluding external scanner (selected)"
+      ],
+      "consequences": "No upstream price transport change, no source status upgrade, derived wheel code and CI only; Windows build/import/provider acceptance open.",
+      "supersedes": null,
+      "approval_ref": "18.12.2026 — user: 'Screener çıkart hiç bir yerde olmasın'. Scope: remove external TradingView technical scanner from V6's active package and keep local Quant scanning, Main/V5, rights and resource gates.",
+      "evidence": [
+        "docs/v6/BDA-001-BORSAPY-PRICE-BUILD.md",
+        "scripts/v6-bda-build-borsapy.py",
+        "scripts/v6-bda-build-borsapy-test.py",
+        "requirements-borsapy.txt",
+        "scripts/watchdog.mjs"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "User approved exclusion design; actual runtime acceptance separate.",
+          "evidence": [
+            "docs/v6/BDA-001-BORSAPY-PRICE-BUILD.md",
+            "scripts/v6-bda-build-borsapy.py",
+            "scripts/v6-bda-build-borsapy-test.py",
+            "requirements-borsapy.txt",
+            "scripts/watchdog.mjs"
+          ],
+          "approval_ref": "18.12.2026 — user: 'Screener çıkart hiç bir yerde olmasın'. Scope: remove external TradingView technical scanner from V6's active package and keep local Quant scanning, Main/V5, rights and resource gates.",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
+    },
+    {
+      "id": "V6-ADR-0018",
+      "title": "BDA-001 teknik kabul ve geliştirme geçişi",
+      "status": "DONE",
+      "phase_id": "V6-BDA",
+      "owner": "V6-BDA",
+      "source_task_id": "V6-BDA-001",
+      "category": "RISK",
+      "rationale": "Owner accepts technical benchmark and explicitly directs removal of administrative block. Source-specific permission facts remain unknown; development and release acceptance are separate.",
+      "alternatives": [
+        "Keep BDA-001 development blocked",
+        "Accept technical work and retain source safety as HIGH release gate (selected)",
+        "Disable source guard or assert unknown entitlements (rejected)"
+      ],
+      "consequences": "Allow next offline development task after CI. XPH-0024 retains HIGH blocking scope at REL-001 release register closure, prior target and rationale recorded. Existing source acquisition/retention/training/redistribution controls unchanged; no data acquisition permission or production activation, no new task or phase.",
+      "supersedes": null,
+      "approval_ref": "2026-12-19 — owner explicitly directs removal of BDA-001 administrative block and continuation to BDA-002; following confirmation: 'tamam diyorum ya kaydet geç'. Scope: technical development acceptance, not third-party rights evidence or live activation.",
+      "evidence": [
+        "docs/v6/BDA-002-HANDOFF.md",
+        "docs/v6/TASK_REGISTER.json",
+        "docs/v6/CROSS_PHASE_REGISTER.json",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50407146059"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Owner explicitly approved the scoped development acceptance boundary.",
+          "evidence": [
+            "docs/v6/BDA-002-HANDOFF.md",
+            "docs/v6/TASK_REGISTER.json",
+            "docs/v6/CROSS_PHASE_REGISTER.json",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50407146059"
+          ],
+          "approval_ref": "2026-12-19 — owner explicitly directs removal of BDA-001 administrative block and continuation to BDA-002; following confirmation: 'tamam diyorum ya kaydet geç'. Scope: technical development acceptance, not third-party rights evidence or live activation.",
+          "commit_sha": "a4b0b5c0dcdbb28d0fa30532af9b22f0f648ace6",
+          "ci_run_id": 50407146059
+        }
+      ]
+    },
+    {
+      "id": "V6-ADR-0019",
+      "title": "Tüm fazlarda Instant varsayılan ve gerekçeli Sol Medium istisnası",
+      "status": "DONE",
+      "phase_id": "V6-GOV",
+      "owner": "V6-GOV",
+      "source_task_id": "V6-UDA-001",
+      "category": "DESIGN",
+      "rationale": "Owner requests efficient model selection and avoidance of unnecessary higher reasoning for routine work.",
+      "alternatives": [
+        "Sol Medium for routine work (rejected)",
+        "Instant default with necessary, justified manual Sol Medium escalation (selected)"
+      ],
+      "consequences": "Applies to all 24 phases and 146 tasks and all future handoff prompts; no automatic model switching, scope, resource, runtime, acceptance or safety change.",
+      "supersedes": null,
+      "approval_ref": "2026-12-19 — explicit owner instruction: do not use Sol Medium unless necessary; save permanently in GitHub for all phases; Instant work stays Instant.",
+      "evidence": [
+        "AGENTS.md",
+        "docs/v6/MASTER_PLAN.md",
+        "docs/v6/HANDOFF_PROTOCOL.md",
+        "scripts/v6-handoff.py",
+        "docs/v6/NOTION_TRACKING_PROTOCOL.md",
+        "docs/v6/PHASE-04-START.md"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Explicit owner workflow preference; records and generated handoff updated; CI pending.",
+          "evidence": [
+            "AGENTS.md",
+            "docs/v6/MASTER_PLAN.md",
+            "docs/v6/HANDOFF_PROTOCOL.md",
+            "scripts/v6-handoff.py",
+            "docs/v6/NOTION_TRACKING_PROTOCOL.md",
+            "docs/v6/PHASE-04-START.md"
+          ],
+          "approval_ref": "2026-12-19 — explicit owner instruction: do not use Sol Medium unless necessary; save permanently in GitHub for all phases; Instant work stays Instant.",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
+    },
+    {
+      "id": "V6-ADR-0020",
+      "title": "UDA-001 teknik kabul ve geliştirme geçişi",
+      "status": "DONE",
+      "phase_id": "V6-UDA",
+      "owner": "V6-UDA",
+      "source_task_id": "V6-UDA-001",
+      "category": "RISK",
+      "rationale": "Owner explicitly accepts scoped technical work and reports personal-use permissions. Actual sampled IEX access and historical window observed; independent account agreement, retention/ML rights remain unverified. Separate offline development acceptance from operational authority, following ADR-0018 precedent.",
+      "alternatives": [
+        "Keep UDA-001 development blocked",
+        "Accept technical work and preserve HIGH release gate, fail-closed source guard (selected)",
+        "Assert unverified contractual rights or activate runtime (rejected)"
+      ],
+      "consequences": "UDA-001 technical DONE; XPH-0027 remains HIGH blocking pending verification at REL-001 release-register acceptance; previous UDA-001 target and reason recorded. Operation-specific permission remains mandatory before new automated acquisition, retention, training, transfer or activation. UDA-002 offline development only after closure-record CI success; no new task, phase, paid service, runtime or policy change.",
+      "supersedes": null,
+      "approval_ref": "19.12.2026 — owner explicitly asserts permissions exist for personal noncommercial use and accepts responsibility, no data sale; requests technical acceptance ('Bu konuda onayı verdim sen de ver'), then confirms CI complete. Owner-reported, not independent provider entitlement evidence. Scoped offline development acceptance only; no live activation or source guard change.",
+      "evidence": [
+        "docs/v6/UDA-001-ALPACA-BASIC.md",
+        "docs/v6/TASK_REGISTER.json",
+        "docs/v6/CROSS_PHASE_REGISTER.json",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50494454262"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Owner explicit scoped approval; real diagnostics and CI verified; release/operation gates preserved.",
+          "evidence": [
+            "docs/v6/UDA-001-ALPACA-BASIC.md",
+            "docs/v6/TASK_REGISTER.json",
+            "docs/v6/CROSS_PHASE_REGISTER.json",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50494454262"
+          ],
+          "approval_ref": "19.12.2026 — owner explicitly asserts permissions exist for personal noncommercial use and accepts responsibility, no data sale; requests technical acceptance ('Bu konuda onayı verdim sen de ver'), then confirms CI complete. Owner-reported, not independent provider entitlement evidence. Scoped offline development acceptance only; no live activation or source guard change.",
+          "commit_sha": "2e97106fb4f851ce687c630c5a5c7543ab8f5d20",
+          "ci_run_id": 50494454262
+        }
+      ]
+    },
+    {
+      "id": "V6-ADR-0021",
+      "title": "Net manuel model geçiş komutu ve eylem disiplini",
+      "status": "DONE",
+      "phase_id": "V6-GOV",
+      "owner": "V6-GOV",
+      "source_task_id": "V6-UDA-005",
+      "category": "DESIGN",
+      "rationale": "Owner requests concise manual switching instructions and concrete action instead of repetitive status.",
+      "alternatives": [
+        "Repeated status or automatic switching assumption (rejected)",
+        "Explicit manual Medium/Instant commands when needed, action-first continuation (selected)"
+      ],
+      "consequences": "Clarifies ADR-0019 without changing Instant default or acceptance, scope, resources or runtime. Applies to all tasks and handoffs.",
+      "supersedes": null,
+      "approval_ref": "19.12.2026 — owner: 'bu kadar bunu diğer chatlerin okuyacağı şekild githuba da kaydet bana bu komutu ver yeterli şimdi instant de şimdi orta de ben ayarlarım'.",
+      "evidence": [
+        "AGENTS.md",
+        "docs/v6/MASTER_PLAN.md",
+        "docs/v6/HANDOFF_PROTOCOL.md",
+        "docs/v6/NOTION_TRACKING_PROTOCOL.md",
+        "docs/v6/PHASE-04-START.md",
+        "scripts/v6-handoff.py"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Explicit owner instruction to use concise manual switch commands and act rather than repeat status; CI pending.",
+          "evidence": [
+            "AGENTS.md",
+            "docs/v6/MASTER_PLAN.md",
+            "docs/v6/HANDOFF_PROTOCOL.md",
+            "docs/v6/NOTION_TRACKING_PROTOCOL.md",
+            "docs/v6/PHASE-04-START.md",
+            "scripts/v6-handoff.py"
+          ],
+          "approval_ref": "19.12.2026 — owner: 'bu kadar bunu diğer chatlerin okuyacağı şekild githuba da kaydet bana bu komutu ver yeterli şimdi instant de şimdi orta de ben ayarlarım'.",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
+    },
+    {
+      "id": "V6-ADR-0022",
+      "title": "UDA-005 teknik kabul ve REL-001 kaynak kapısı",
+      "status": "DONE",
+      "phase_id": "V6-UDA",
+      "owner": "V6-UDA",
+      "source_task_id": "V6-UDA-005",
+      "category": "RISK",
+      "rationale": "Owner explicitly approves technical closure and gate transfer; bounded provider diagnostics and offline parsing verified, exact rights, quotas and vintage chain unresolved. Follow ADR-0020 scoped development precedent.",
+      "alternatives": [
+        "Keep administrative development blocked",
+        "Accept scoped technical work with HIGH release gate and unchanged operational safeguards (selected)",
+        "Waive rights or activate unverified sources (rejected)"
+      ],
+      "consequences": "UDA-005 technical DONE; XPH-0026 remains HIGH blocking pending verification at REL-001. Operation-specific rights/quotas/vintage proof remain mandatory before relevant acquisition, retention, training, transfer or activation. UDA-006 offline development only after record CI passes; no runtime or scope expansion.",
+      "supersedes": null,
+      "approval_ref": "19.12.2026 — owner: 'RELi onaylıyorum' in response to explicit scoped UDA-005 technical closure and transfer of remaining data-rights/vintage gate to REL-001; no operational permission, activation or independent rights proof.",
+      "evidence": [
+        "docs/v6/UDA-005-MACRO-SOURCES.md",
+        "docs/v6/TASK_REGISTER.json",
+        "docs/v6/CROSS_PHASE_REGISTER.json",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50536600709"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Explicit owner approval and exact technical CI; release and operation gates preserved.",
+          "evidence": [
+            "docs/v6/UDA-005-MACRO-SOURCES.md",
+            "docs/v6/TASK_REGISTER.json",
+            "docs/v6/CROSS_PHASE_REGISTER.json",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50536600709"
+          ],
+          "approval_ref": "19.12.2026 — owner: 'RELi onaylıyorum' in response to explicit scoped UDA-005 technical closure and transfer of remaining data-rights/vintage gate to REL-001; no operational permission, activation or independent rights proof.",
+          "commit_sha": "273f1d3d4c8785ec420678c7fb69ad385a860b50",
+          "ci_run_id": 50536600709
+        }
+      ]
+    },
+    {
+      "id": "V6-ADR-0023",
+      "title": "ODA-002 teknik kabul ve REL-001 kaynak kapısı",
+      "status": "DONE",
+      "phase_id": "V6-ODA",
+      "owner": "V6-ODA",
+      "source_task_id": "V6-ODA-002",
+      "category": "RISK",
+      "rationale": "Owner explicitly approved scoped technical closure and release gate transfer; bounded indicative-requested diagnostic succeeded, historical feed and actual operation-specific entitlement remain unverified.",
+      "alternatives": [
+        "Keep administrative development blocked",
+        "Accept scoped technical work with HIGH release gate and unchanged operational safeguards (selected)",
+        "Waive rights or activate unverified sources (rejected)"
+      ],
+      "consequences": "ODA-002 technical DONE; XPH-0028 remains HIGH blocking pending verification at REL-001. No automatic acquisition, retention, training, transfer or activation; OPRA/PAPER disabled. ODA-003 offline development only after closure-record CI passes.",
+      "supersedes": null,
+      "approval_ref": "20.12.2026 — owner: 'onaylıyorum cl başarılı' in response to scoped ODA-002 technical acceptance and moving XPH-0028 to REL-001 with gates intact; no operational permission or independent entitlement proof.",
+      "evidence": [
+        "docs/v6/ODA-002-OPTION-ACCESS.md",
+        "docs/v6/TASK_REGISTER.json",
+        "docs/v6/CROSS_PHASE_REGISTER.json",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50546950873"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Explicit owner approval and exact technical CI; release and operation gates preserved.",
+          "evidence": [
+            "docs/v6/ODA-002-OPTION-ACCESS.md",
+            "docs/v6/TASK_REGISTER.json",
+            "docs/v6/CROSS_PHASE_REGISTER.json",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50546950873"
+          ],
+          "approval_ref": "20.12.2026 — owner: 'onaylıyorum cl başarılı' in response to scoped ODA-002 technical acceptance and moving XPH-0028 to REL-001 with gates intact; no operational permission or independent entitlement proof.",
+          "commit_sha": "a54e3d2d431b6f99c201eaaaec8ee6e878671828",
+          "ci_run_id": 50546950873
+        }
+      ]
+    },
+    {
+      "id": "V6-ADR-0024",
+      "title": "Haftalık kullanım bütçesi ve düşük tüketim",
+      "status": "DONE",
+      "phase_id": "V6-GOV",
+      "owner": "V6-GOV",
+      "source_task_id": "V6-ODA-003",
+      "category": "DESIGN",
+      "rationale": "Owner requests permanent conservation of weekly allowance; avoid duplicate work, context dumps, gratuitous model escalation and redundant tool/CI operations.",
+      "alternatives": [
+        "Continue existing repetitive process (rejected)",
+        "Conserve context, tools and model escalation with verified gates and adjustable reserve (selected)",
+        "Skip verification or purchase credits (rejected)"
+      ],
+      "consequences": "All tasks and handoffs use the conservation protocol; no guaranteed quota savings, no automatic switching or purchases, no acceptance/risk/source waiver.",
+      "supersedes": null,
+      "approval_ref": "20.12.2026 — owner: 'cl tamam ama bir sorunumuz var değişen kullanım hakları yüzünden haftalık limiimiz çok hızlı eriyor şimdiden yüzde 96 kaldı bunla ilgili kalıcı bir önlem almamız lazım' (permanent conservation request; reserve thresholds chosen as adjustable operating defaults, not provider quota claims).",
+      "evidence": [
+        "AGENTS.md",
+        "docs/v6/MASTER_PLAN.md",
+        "docs/v6/HANDOFF_PROTOCOL.md",
+        "docs/v6/NOTION_TRACKING_PROTOCOL.md",
+        "scripts/v6-handoff.py"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Owner requests permanent process change; no scope or runtime change.",
+          "evidence": [
+            "AGENTS.md",
+            "docs/v6/MASTER_PLAN.md",
+            "docs/v6/HANDOFF_PROTOCOL.md",
+            "docs/v6/NOTION_TRACKING_PROTOCOL.md",
+            "scripts/v6-handoff.py"
+          ],
+          "approval_ref": "20.12.2026 — owner: 'cl tamam ama bir sorunumuz var değişen kullanım hakları yüzünden haftalık limiimiz çok hızlı eriyor şimdiden yüzde 96 kaldı bunla ilgili kalıcı bir önlem almamız lazım' (permanent conservation request; reserve thresholds chosen as adjustable operating defaults, not provider quota claims).",
+          "commit_sha": "e2e24bc9019b4746a9877b502e0596f23f97f480",
+          "ci_run_id": 50548369936
+        }
+      ]
+    },
+    {
+      "id": "V6-ADR-0025",
+      "title": "Görev bazlı Luna/Sol/Astra model dağılımı",
+      "status": "DONE",
+      "phase_id": "V6-GOV",
+      "owner": "V6-GOV",
+      "source_task_id": "V6-ODA-004",
+      "category": "DESIGN",
+      "rationale": "Instant execution repeatedly failed to complete tasks; owner approves role-specific allocation to reduce repeated work.",
+      "alternatives": [
+        "Instant for project execution (rejected)",
+        "Luna coordination/Sol Medium coding/Astra critical and Instant chat only (selected)",
+        "Use strongest model for every task (rejected)"
+      ],
+      "consequences": "Supersedes earlier model defaults only; all usage reserve, verification and source/security gates preserved. Availability dependent, no autonomous picker/price promise.",
+      "supersedes": null,
+      "approval_ref": "20.12.2026 — owner: 'tamam bu şekilde güncelle ve son fazı yaz agent mdye de ekle ve bunları oto olarka seçemiyor musun ?' approving Luna for interim work, Sol Medium coding, Astra Light/Medium for critical work; no automatic picker control or quota guarantee.",
+      "evidence": [
+        "AGENTS.md",
+        "docs/v6/MASTER_PLAN.md",
+        "docs/v6/HANDOFF_PROTOCOL.md",
+        "docs/v6/NOTION_TRACKING_PROTOCOL.md",
+        "scripts/v6-handoff.py"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Explicit owner approval; closure record CI pending.",
+          "evidence": [
+            "AGENTS.md",
+            "docs/v6/MASTER_PLAN.md",
+            "docs/v6/HANDOFF_PROTOCOL.md",
+            "docs/v6/NOTION_TRACKING_PROTOCOL.md",
+            "scripts/v6-handoff.py"
+          ],
+          "approval_ref": "20.12.2026 — owner: 'tamam bu şekilde güncelle ve son fazı yaz agent mdye de ekle ve bunları oto olarka seçemiyor musun ?' approving Luna for interim work, Sol Medium coding, Astra Light/Medium for critical work; no automatic picker control or quota guarantee.",
+          "commit_sha": "d98c709b80c31cc721446f10d63cc8421b1e4d0a",
+          "ci_run_id": 50549753705
+        }
+      ]
+    },
+    {
+      "id": "V6-ADR-0026",
+      "title": "ODA teknik kapanışı ve OQT-006 gerçek zincir replay doğrulaması",
+      "status": "DONE",
+      "phase_id": "V6-ODA",
+      "owner": "V6-ODA",
+      "source_task_id": "V6-ODA-006",
+      "category": "RISK",
+      "approval_ref": "20.12.2026 — owner: 'onaylıyorum' in response to transfer of unresolved XPH-0010 to V6-OQT-006 (Chain replay), with existing safeguards intact; no real archive verification or source/operational authorization.",
+      "evidence": [
+        "docs/v6/ODA-004-DECISION-ARCHIVE.md",
+        "docs/v6/ODA-005-REPLAY-COVERAGE.md",
+        "docs/v6/ODA-006-COHORT-PAPER-GATE.md",
+        "V6-ADR-0026",
+        "V6-CHG-0014",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50553537696"
+      ],
+      "rationale": "ODA-004/005/006 synthetic reference coverage does not demonstrate actual entitled archive or historical rejected candidate coverage. Existing OQT-006 chain replay is the proper verification target.",
+      "alternatives": [
+        "Keep ODA phase open",
+        "Transfer active finding to OQT-006 with safeguards (selected)",
+        "Close/waive unsupported actual history finding (rejected)"
+      ],
+      "consequences": "ODA scoped technical closure; XPH-0010 remains active MEDIUM nonblocking at OQT-006 with original acceptance and retest criteria. No source/paper/live/learning/observed replay authorization; XPH-0028 HIGH REL-001 unchanged.",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Explicit owner-approved active target transfer; no waiver.",
+          "evidence": [
+            "docs/v6/ODA-004-DECISION-ARCHIVE.md",
+            "docs/v6/ODA-005-REPLAY-COVERAGE.md",
+            "docs/v6/ODA-006-COHORT-PAPER-GATE.md",
+            "V6-ADR-0026",
+            "V6-CHG-0014",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50553537696"
+          ],
+          "approval_ref": "20.12.2026 — owner: 'onaylıyorum' in response to transfer of unresolved XPH-0010 to V6-OQT-006 (Chain replay), with existing safeguards intact; no real archive verification or source/operational authorization.",
+          "commit_sha": "8a92bf4a0cb474da4d3fc6a2ef0946d11d09747a",
+          "ci_run_id": 50553537696
+        }
+      ]
+    },
+    {
+      "id": "V6-ADR-0027",
+      "title": "CLD-003 teknik kabulü ve XPH-0020 aktif REL-001 doğrulaması",
+      "status": "DONE",
+      "phase_id": "V6-CLD",
+      "owner": "V6-CLD",
+      "source_task_id": "V6-CLD-003",
+      "category": "RISK",
+      "approval_ref": "20.12.2026 — owner: 'XPH-0020'nin bloklayıcı statüsü korunarak REL-001'e taşınmasını ve CLD-003 teknik kabulünü onaylıyorum.' Scoped technical acceptance; no operational permission, waiver or independent evidence.",
+      "evidence": [
+        "docs/v6/CLD-003-SOURCE-PRIVATE-ROUTE.md",
+        "V6-ADR-0027",
+        "V6-CHG-0015",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50589851573"
+      ],
+      "rationale": "Synthetic offline route admission does not establish actual source rights, approved private/public destination or trusted runtime enforcement. REL-001 remains the mandatory release gate.",
+      "alternatives": [
+        "Keep CLD-003 open",
+        "Active retarget to REL-001 with all safeguards (selected)",
+        "Waive or close unverified risk (rejected)"
+      ],
+      "consequences": "Owner-approved scoped technical acceptance; XPH-0020 active target moved from CLD-003 to REL-001 with HIGH blocking and PENDING_VERIFICATION intact; no operational permission or waiver. All source and operational safeguards unchanged.",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Owner-approved scoped technical acceptance; XPH-0020 active target moved from CLD-003 to REL-001 with HIGH blocking and PENDING_VERIFICATION intact; no operational permission or waiver.",
+          "evidence": [
+            "docs/v6/CLD-003-SOURCE-PRIVATE-ROUTE.md",
+            "V6-ADR-0027",
+            "V6-CHG-0015",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50589851573"
+          ],
+          "approval_ref": "20.12.2026 — owner: 'XPH-0020'nin bloklayıcı statüsü korunarak REL-001'e taşınmasını ve CLD-003 teknik kabulünü onaylıyorum.' Scoped technical acceptance; no operational permission, waiver or independent evidence.",
+          "commit_sha": "6febd835dc492ead379d3cb42ceb8b15f474a284",
+          "ci_run_id": 50589851573
+        }
+      ]
+    },
+    {
+      "id": "V6-ADR-0028",
+      "title": "CLD-004 teknik kabulü ve XPH-0015 aktif CLD-006 doğrulaması",
+      "status": "DONE",
+      "phase_id": "V6-CLD",
+      "owner": "V6-CLD",
+      "source_task_id": "V6-CLD-004",
+      "category": "RISK",
+      "approval_ref": "20.12.2026 — owner: 'Devam' in direct response to the proposed CLD-004 scoped technical acceptance and active XPH-0015 retarget to CLD-006 preserving HIGH blocking. Interpreted as authorization to proceed with that stated proposal only; no waiver or operational authorization.",
+      "evidence": [
+        "docs/v6/CLD-004-DATASET-MANIFEST.md",
+        "V6-ADR-0028",
+        "V6-CHG-0016",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50632377331"
+      ],
+      "rationale": "Offline fixture integrity is verified; persistent authorized artifact/checkpoint recovery is not established and is already required by CLD-006. Scientific parity remains VAL-001/002.",
+      "alternatives": [
+        "Keep CLD-004 open",
+        "Active retarget to CLD-006 with blocker preserved (selected)",
+        "Waive unverified persistent recovery (rejected)"
+      ],
+      "consequences": "Scoped technical acceptance after owner continuation; XPH-0015 active target moved from CLD-004 to CLD-006 with HIGH blocking, BLOCKS and PENDING_VERIFICATION intact; no waiver, phase closure or operational permission.",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Scoped technical acceptance after owner continuation; XPH-0015 active target moved from CLD-004 to CLD-006 with HIGH blocking, BLOCKS and PENDING_VERIFICATION intact; no waiver, phase closure or operational permission.",
+          "evidence": [
+            "docs/v6/CLD-004-DATASET-MANIFEST.md",
+            "V6-ADR-0028",
+            "V6-CHG-0016",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50632377331"
+          ],
+          "approval_ref": "20.12.2026 — owner: 'Devam' in direct response to the proposed CLD-004 scoped technical acceptance and active XPH-0015 retarget to CLD-006 preserving HIGH blocking. Interpreted as authorization to proceed with that stated proposal only; no waiver or operational authorization.",
+          "commit_sha": "f9a2210c2d85fa9842d256bd958994375ebaf336",
+          "ci_run_id": 50632377331
+        }
+      ]
+    },
+    {
+      "id": "V6-ADR-0029",
+      "title": "CLD-005 teknik kabulü ve XPH-0016 aktif CLD-007 doğrulaması",
+      "status": "DONE",
+      "phase_id": "V6-CLD",
+      "owner": "V6-CLD",
+      "source_task_id": "V6-CLD-005",
+      "category": "RISK",
+      "approval_ref": "20.12.2026 — owner: 'Devam' in direct response to the proposed CLD-005 scoped technical acceptance and active XPH-0016 retarget to CLD-007 preserving HIGH blocking. Interpreted as authorization to proceed with that stated proposal only; no waiver or operational authorization.",
+      "evidence": [
+        "docs/v6/CLD-005-QUEUE-RESOURCE.md",
+        "V6-ADR-0029",
+        "V6-CHG-0017",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50639483400"
+      ],
+      "rationale": "Offline queue and bounded fixture probe do not demonstrate actual hosted capacity or lease. CLD-007 already requires quota, time and shared reservation validation; original acceptance remains mandatory.",
+      "alternatives": [
+        "Keep CLD-005 open",
+        "Active retarget to CLD-007 with blocker preserved (selected)",
+        "Waive actual capacity or lease validation (rejected)"
+      ],
+      "consequences": "Scoped technical acceptance after owner continuation; XPH-0016 active target moved from CLD-005 to CLD-007 with HIGH blocking, BLOCKS and PENDING_VERIFICATION intact; no waiver, phase closure or operational permission.",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Scoped technical acceptance after owner continuation; XPH-0016 active target moved from CLD-005 to CLD-007 with HIGH blocking, BLOCKS and PENDING_VERIFICATION intact; no waiver, phase closure or operational permission.",
+          "evidence": [
+            "docs/v6/CLD-005-QUEUE-RESOURCE.md",
+            "V6-ADR-0029",
+            "V6-CHG-0017",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50639483400"
+          ],
+          "approval_ref": "20.12.2026 — owner: 'Devam' in direct response to the proposed CLD-005 scoped technical acceptance and active XPH-0016 retarget to CLD-007 preserving HIGH blocking. Interpreted as authorization to proceed with that stated proposal only; no waiver or operational authorization.",
+          "commit_sha": "2b6a7f50bc18a639d14635b289c723ebc6968acb",
+          "ci_run_id": 50639483400
+        }
+      ]
+    },
+    {
+      "id": "V6-ADR-0030",
+      "title": "CLD-006 teknik kabulü ve XPH-0015/0021 aktif doğrulama",
+      "status": "DONE",
+      "phase_id": "V6-CLD",
+      "owner": "V6-CLD",
+      "source_task_id": "V6-CLD-006",
+      "category": "RISK",
+      "approval_ref": "20.12.2026 — owner: 'Onayliyorum devam' in direct response to CLD-006 scoped technical acceptance and preserving HIGH blocking while actively retargeting XPH-0015 to CLD-007 and XPH-0021 to REL-001. No waiver or operational/publication authorization.",
+      "evidence": [
+        "docs/v6/CLD-006-ARTIFACT-SHADOW.md",
+        "V6-ADR-0030",
+        "V6-CHG-0018",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50649626135"
+      ],
+      "rationale": "Offline fixture artifact and shadow verification do not establish actual persistent storage or trusted egress/release enforcement. Existing CLD-007 and REL-001 are mandatory verification targets.",
+      "alternatives": [
+        "Keep CLD-006 open",
+        "Active retarget to CLD-007 and REL-001 with blockers preserved (selected)",
+        "Waive actual evidence (rejected)"
+      ],
+      "consequences": "Owner-approved scoped technical acceptance; XPH-0015 active target CLD-007, XPH-0021 active target REL-001; HIGH blocking and PENDING_VERIFICATION, original relationships and acceptance retained; no waiver, operational or publication permission. XPH-0015 VALIDATING, actual verification pending.",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Owner-approved scoped technical acceptance; XPH-0015 active target CLD-007, XPH-0021 active target REL-001; HIGH blocking and PENDING_VERIFICATION, original relationships and acceptance retained; no waiver, operational or publication permission.",
+          "evidence": [
+            "docs/v6/CLD-006-ARTIFACT-SHADOW.md",
+            "V6-ADR-0030",
+            "V6-CHG-0018",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50649626135"
+          ],
+          "approval_ref": "20.12.2026 — owner: 'Onayliyorum devam' in direct response to CLD-006 scoped technical acceptance and preserving HIGH blocking while actively retargeting XPH-0015 to CLD-007 and XPH-0021 to REL-001. No waiver or operational/publication authorization.",
+          "commit_sha": "6c1c3019a849676b35130d4b422458e3d5516ce1",
+          "ci_run_id": 50649626135
+        }
+      ]
+    },
+    {
+      "phase_id": "V6-CLD",
+      "owner": "V6-CLD",
+      "source_task_id": "V6-CLD-007",
+      "category": "RISK",
+      "approval_ref": "20.12.2026 — owner: 'onaylıyorum  val fazı için chat promptunu da hazırla' in direct response to scoped CLD-007 technical acceptance and active retarget XPH-0015/0029 to OPS-003, XPH-0016 to OPS-002 preserving HIGH blocking. No waiver, release or operational authorization.",
+      "evidence": [
+        "docs/v6/CLD-007-QUOTA-FALLBACK.md",
+        "V6-ADR-0031",
+        "V6-CHG-0019",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50658328050",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50658328050/job/156315639457"
+      ],
+      "rationale": "Actual ephemeral Linux verification and synthetic guards pass; real operational gates must remain active at existing OPS tasks, with VAL/REL checks preserved.",
+      "id": "V6-ADR-0031",
+      "title": "CLD-007 teknik kabulü ve üç aktif OPS doğrulama kapısı",
+      "status": "DONE",
+      "alternatives": [
+        "Keep CLD-007 open",
+        "Active retarget with all blockers retained (selected)",
+        "Waive actual evidence (rejected)"
+      ],
+      "consequences": "XPH-0015 IN_PROGRESS HIGH blocking OPS-003; XPH-0016 VALIDATING HIGH blocking OPS-002; XPH-0029 IN_PROGRESS HIGH blocking OPS-003. Original acceptance/retest, relationships, PENDING_VERIFICATION retained. No waiver or operational authorization.",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "XPH-0015 IN_PROGRESS HIGH blocking OPS-003; XPH-0016 VALIDATING HIGH blocking OPS-002; XPH-0029 IN_PROGRESS HIGH blocking OPS-003. Original acceptance/retest, relationships, PENDING_VERIFICATION retained. No waiver or operational authorization.",
+          "evidence": [
+            "docs/v6/CLD-007-QUOTA-FALLBACK.md",
+            "V6-ADR-0031",
+            "V6-CHG-0019",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50658328050",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50658328050/job/156315639457"
+          ],
+          "approval_ref": "20.12.2026 — owner: 'onaylıyorum  val fazı için chat promptunu da hazırla' in direct response to scoped CLD-007 technical acceptance and active retarget XPH-0015/0029 to OPS-003, XPH-0016 to OPS-002 preserving HIGH blocking. No waiver, release or operational authorization.",
+          "commit_sha": "6d41e5f34c8af6a0bd4d6decc3a1ef1e9afda1c2",
+          "ci_run_id": 50658328050
+        }
+      ]
+    },
+    {
+      "phase_id": "V6-VAL",
+      "owner": "V6-VAL",
+      "source_task_id": "V6-VAL-001",
+      "category": "RISK",
+      "approval_ref": "20.12.2026 — owner: 'devam' in direct response to the proposed VAL-001 scoped technical acceptance and active retarget of XPH-0017 to VAL-002 preserving HIGH blocking. Interpreted as authorization to proceed with that stated proposal only; no waiver, deployment, production or model authorization.",
+      "evidence": [
+        "docs/v6/VAL-001-REPLAY-BENCHMARK.md",
+        "V6-ADR-0032",
+        "V6-CHG-0020",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50670410435",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50670410435/job/156352947034"
+      ],
+      "rationale": "Deterministic fixture resume/parity and both actual third-party comparator components pass; remaining original PIT/OOS, fold/warmup and joined metrics acceptance stays active at VAL-002.",
+      "id": "V6-ADR-0032",
+      "title": "VAL-001 teknik kabulü ve XPH-0017 aktif doğrulama",
+      "status": "DONE",
+      "alternatives": [
+        "Keep VAL-001 open",
+        "Active retarget with all blockers retained (selected)",
+        "Waive actual evidence (rejected)"
+      ],
+      "consequences": "XPH-0017 IN_PROGRESS HIGH blocking at VAL-002, BLOCKS and PENDING_VERIFICATION unchanged; original acceptance/retest including warmup/PIT/OOS retained. No waiver or operational authorization.",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "XPH-0017 IN_PROGRESS HIGH blocking at VAL-002, BLOCKS and PENDING_VERIFICATION unchanged; original acceptance/retest including warmup/PIT/OOS retained. No waiver or operational authorization.",
+          "evidence": [
+            "docs/v6/VAL-001-REPLAY-BENCHMARK.md",
+            "V6-ADR-0032",
+            "V6-CHG-0020",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50670410435",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50670410435/job/156352947034"
+          ],
+          "approval_ref": "20.12.2026 — owner: 'devam' in direct response to the proposed VAL-001 scoped technical acceptance and active retarget of XPH-0017 to VAL-002 preserving HIGH blocking. Interpreted as authorization to proceed with that stated proposal only; no waiver, deployment, production or model authorization.",
+          "commit_sha": "b27d79b2346d5bd06d76bb9c51567c62805c8c18",
+          "ci_run_id": 50670410435
+        }
+      ]
+    },
+    {
+      "phase_id": "V6-VAL",
+      "owner": "V6-VAL",
+      "source_task_id": "V6-VAL-002",
+      "category": "RISK",
+      "approval_ref": "20.12.2026 — owner explicitly: 'VAL-002 teknik kabulünü ve XPH-0017 kapanışını onaylıyorum. XPH-0008 açık kalsın. Devam.' Scoped technical acceptance only; no production, model, risk, deployment or data authorization.",
+      "evidence": [
+        "docs/v6/VAL-001-REPLAY-BENCHMARK.md",
+        "docs/v6/VAL-002-PIT-OOS.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50670410435",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50673145102",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50673145102/job/156361567555",
+        "V6-ADR-0033",
+        "V6-CHG-0021"
+      ],
+      "rationale": "VAL-001/002 combined deterministic replay and fold/merged metric parity verified. Actual experiment-level OOS, multiple testing and OPS/REL operational gates remain.",
+      "id": "V6-ADR-0033",
+      "title": "VAL-002 teknik kabulü ve XPH-0017 kapanışı",
+      "status": "DONE",
+      "alternatives": [
+        "Keep technical parity open",
+        "Close verified scoped CPU parity (selected)",
+        "Waive remaining scientific or operational gates (rejected)"
+      ],
+      "consequences": "XPH-0017 CLOSED VERIFIED via accepted scoped technical CPU replay/fold/metric evidence, XPH-0008 OPEN unchanged; original HIGH/BLOCKS/acceptance/retest retained, not waived.",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "XPH-0017 CLOSED VERIFIED via accepted scoped technical CPU replay/fold/metric evidence, XPH-0008 OPEN unchanged; original HIGH/BLOCKS/acceptance/retest retained, not waived.",
+          "evidence": [
+            "docs/v6/VAL-001-REPLAY-BENCHMARK.md",
+            "docs/v6/VAL-002-PIT-OOS.md",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50670410435",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50673145102",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50673145102/job/156361567555",
+            "V6-ADR-0033",
+            "V6-CHG-0021"
+          ],
+          "approval_ref": "20.12.2026 — owner explicitly: 'VAL-002 teknik kabulünü ve XPH-0017 kapanışını onaylıyorum. XPH-0008 açık kalsın. Devam.' Scoped technical acceptance only; no production, model, risk, deployment or data authorization.",
+          "commit_sha": "e56daa92e20c7096823869543e0500b165f539cf",
+          "ci_run_id": 50673145102
+        }
+      ]
+    },
+    {
+      "phase_id": "V6-VAL",
+      "owner": "V6-VAL",
+      "source_task_id": "V6-VAL-006",
+      "category": "RISK",
+      "approval_ref": "21.12.2026 — owner: 'onaylıyorum' in direct response to explicit proposal: accept VAL-006 technically, retain XPH-0008 open and move to LRN-004 for actual data OOS/model comparison, close VAL technically and proceed FAC after closure CI. No waiver, actual data permission, production/model/order authorization.",
+      "evidence": [
+        "docs/v6/VAL-002-PIT-OOS.md",
+        "docs/v6/VAL-004-LEAKAGE.md",
+        "docs/v6/VAL-006-EXPERIMENT.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50733277442",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50733277442/job/156551861636",
+        "V6-ADR-0034",
+        "V6-CHG-0022"
+      ],
+      "rationale": "VAL-002/004/006 synthetic PIT, fold, label, multiple-testing and durable same-root one-use OOS reference evidence passes; actual historical market source/completeness, p validity, trusted persistent registry and model performance remain UNKNOWN.",
+      "id": "V6-ADR-0034",
+      "title": "VAL-006 teknik kabulü ve XPH-0008 aktif doğrulama",
+      "status": "DONE",
+      "alternatives": [
+        "Keep VAL open until actual data/model validation",
+        "Scoped technical acceptance and active retarget to LRN-004 (selected)",
+        "Close or waive real-data/model evidence (rejected)"
+      ],
+      "consequences": "XPH-0008 IN_PROGRESS MEDIUM nonblocking AFFECTS at V6-LRN-004, PENDING_VERIFICATION; original acceptance and retest retained, not CLOSED/DEFERRED/waived. Actual data and model validation mandatory.",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "XPH-0008 IN_PROGRESS MEDIUM nonblocking AFFECTS at V6-LRN-004, PENDING_VERIFICATION; original acceptance and retest retained, not CLOSED/DEFERRED/waived. Actual data and model validation mandatory.",
+          "evidence": [
+            "docs/v6/VAL-002-PIT-OOS.md",
+            "docs/v6/VAL-004-LEAKAGE.md",
+            "docs/v6/VAL-006-EXPERIMENT.md",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50733277442",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50733277442/job/156551861636",
+            "V6-ADR-0034",
+            "V6-CHG-0022"
+          ],
+          "approval_ref": "21.12.2026 — owner: 'onaylıyorum' in direct response to explicit proposal: accept VAL-006 technically, retain XPH-0008 open and move to LRN-004 for actual data OOS/model comparison, close VAL technically and proceed FAC after closure CI. No waiver, actual data permission, production/model/order authorization.",
+          "commit_sha": "9e668f3a03f582a79585ac3b283dacf4b58ff9a5",
+          "ci_run_id": 50733277442
+        }
+      ]
+    },
+    {
+      "id": "V6-ADR-0035",
+      "phase_id": "V6-BQT",
+      "source_task_id": "V6-BQT-001",
+      "owner": "V6-BQT",
+      "category": "DESIGN",
+      "title": "BQT-001 dependency-free BIST market snapshot and scoped repo disposition",
+      "status": "DONE",
+      "approval_ref": null,
+      "evidence": [
+        "docs/v6/BQT-001-BIST-MARKET.md",
+        "docs/v6/REPO-INTEGRATION-TRACKING.md",
+        "V6-XPH-0007 retained OPEN at BQT-006",
+        "V6-XPH-0008 retained IN_PROGRESS at LRN-004"
+      ],
+      "rationale": "Use existing TypeScript/PIT/FAC infrastructure as BIST baseline; do not install unapproved external candidates. Apply only provided training-lineage-bound FAC parameters; return UNKNOWN without them. Record R03/R14 benchmark gates and R25/R51 current-scope rejections without changing canonical global candidate status.",
+      "alternatives": [
+        "Add Python calendar/regime/full-library dependencies now (rejected: no approved exact pin, parity, security or resource evidence)",
+        "Use bounded native BIST snapshot and retain named candidates behind task-scoped gates (selected)"
+      ],
+      "consequences": "No dependency, runtime activation, order path, data access, source entitlement or BIST scientific claim. BIST regime remains UNKNOWN without approved training inputs; actual-data, survivorship, multiple-testing and locked OOS gates remain.",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "BQT-001 native implementation accepted on scoped technical evidence; no activation or empirical claim.",
+          "evidence": [
+            "docs/v6/BQT-001-BIST-MARKET.md",
+            "docs/v6/REPO-INTEGRATION-TRACKING.md"
+          ],
+          "approval_ref": null,
+          "commit_sha": "1d4cb5844e6010fcb4afb6b2536bc497ceb18b0c",
+          "ci_run_id": 50787388163
+        }
+      ]
+    },
+    {
+      "id": "V6-ADR-0036",
+      "phase_id": "V6-BQT",
+      "source_task_id": "V6-BQT-002",
+      "owner": "V6-BQT",
+      "category": "DESIGN",
+      "title": "BIST PIT native factor reference and isolated benchmark gates",
+      "status": "DONE",
+      "approval_ref": null,
+      "evidence": [
+        "docs/v6/BQT-002-BIST-FACTORS.md"
+      ],
+      "rationale": "Reuse BDA/FAC/BQT references and preserve V5 baseline. External candidate package execution and integration require approved exact scope and verified evidence.",
+      "alternatives": [
+        "New package integration without benchmark (rejected)",
+        "Existing native reference plus isolated comparisons (selected)"
+      ],
+      "consequences": "No package, live activation or orders; BQT-002 remains pending benchmark decisions; XPH-0008 retained.",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Architecture decision only; task CI and external comparisons pending.",
+          "evidence": [
+            "docs/v6/BQT-002-BIST-FACTORS.md"
+          ],
+          "approval_ref": null,
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
+    },
+    {
+      "id": "V6-ADR-0037",
+      "phase_id": "V6-BQT",
+      "source_task_id": "V6-BQT-002",
+      "owner": "V6-BQT",
+      "category": "DESIGN",
+      "title": "Alphalens-reloaded BQT-002 disposition",
+      "status": "DONE",
+      "approval_ref": null,
+      "evidence": [
+        "docs/v6/REPO-INTEGRATION-TRACKING.md",
+        "docs/v6/REPO_REGISTER.json",
+        "scripts/v6-bqt002-alphalens-fac002.py",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50819450534"
+      ],
+      "rationale": "Alphalens-reloaded 0.5.1 exact-wheel isolated run matched actual FAC-002 TypeScript on a synthetic 40-row fixture: 1D/2D Rank IC, mean Rank IC/ICIR and 7/7 top-2 turnover pairs. No incremental metric/coverage benefit over native FAC-002 was shown; direct resource advantage remains UNKNOWN and the 58-package Python closure adds avoidable maintenance and runtime cost.",
+      "alternatives": [
+        "INTEGRATE_NOW (rejected: no incremental benefit; 58-package bridge cost)",
+        "INTEGRATE_LATER (not selected: no named unmet capability)",
+        "REJECT (selected for BQT-002 production integration)"
+      ],
+      "consequences": "Alphalens remains absent from production. FAC-002 remains authoritative. Synthetic parity is not market-performance evidence. BQT-002 remains open for other candidate comparisons.",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Scoped BQT-002 REJECT decision after successful exact-wheel isolated direct comparison; no production package installation.",
+          "evidence": [
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50819450534",
+            "docs/v6/REPO-INTEGRATION-TRACKING.md"
+          ],
+          "approval_ref": null,
+          "commit_sha": "63c224e7daf7b33306b98036b7da9f90fc2bfb7a",
+          "ci_run_id": 50819450534
+        }
+      ]
+    },
+    {
+      "id": "V6-ADR-0038",
+      "phase_id": "V6-BQT",
+      "source_task_id": "V6-BQT-002",
+      "owner": "V6-BQT",
+      "category": "DESIGN",
+      "title": "Qlib selective feature evaluation — INTEGRATE_LATER",
+      "status": "DONE",
+      "approval_ref": "Owner approval in BQT-002 conversation 2026-12-21",
+      "evidence": [
+        "docs/v6/BQT-002-BIST-FACTORS.md",
+        "docs/v6/REPO-INTEGRATION-TRACKING.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50851055048"
+      ],
+      "rationale": "## Owner-approved BQT-002 dispositions — 2026-12-21\n\nQlib (V6-R08, pyqlib 0.9.7): INTEGRATE_LATER, selective feature evaluation only; no full production integration. Linux CI 50851055048/job 156949364600/step 10, commit bf68fcd9168fe1e0dc05c26c94021d09938f493a: 100 synthetic symbols, 320 sessions, 26,000 evaluated rows; Alpha158 median/max 2.356/2.491 s, process peak RSS 404804 KiB, finite 96.835%; Alpha360 6.118/6.136 s, 511520 KiB, finite 100%, 25 close-ratio checks passed. Alpha158 independent parity absent. 188 resolved packages including build tools, 187 verified wheels 342722958 bytes, installed 1415 MiB, pip check PASS, OSV zero known findings at scan. Process RSS excludes aggregate worker memory. Before any integration: selected feature parity against native TS, direct resource comparison, Windows compatibility, actual host OPS and real PIT scientific validation LRN-004/XPH-0008; separate owner integration approval and REL gates. No production dependency.\n\nTA-Lib (ALT-FAC-01): REJECT production integration, owner approved. CI 50810402855 independent Python ATR/ADX/EMA/ROC parity passed; actual TS parity, resource advantage and full security closure UNKNOWN. Existing indicator coverage makes new dependency unjustified. Alphalens REJECT unchanged. BQT-002 remains CI_PASSED pending remaining reconciliation and closure. Paper Only, zero budget, Main/V5 unchanged.",
+      "alternatives": [
+        "INTEGRATE_NOW",
+        "INTEGRATE_LATER",
+        "REJECT"
+      ],
+      "consequences": "No production dependency; remaining gates retained.",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "## Owner-approved BQT-002 dispositions — 2026-12-21\n\nQlib (V6-R08, pyqlib 0.9.7): INTEGRATE_LATER, selective feature evaluation only; no full production integration. Linux CI 50851055048/job 156949364600/step 10, commit bf68fcd9168fe1e0dc05c26c94021d09938f493a: 100 synthetic symbols, 320 sessions, 26,000 evaluated rows; Alpha158 median/max 2.356/2.491 s, process peak RSS 404804 KiB, finite 96.835%; Alpha360 6.118/6.136 s, 511520 KiB, finite 100%, 25 close-ratio checks passed. Alpha158 independent parity absent. 188 resolved packages including build tools, 187 verified wheels 342722958 bytes, installed 1415 MiB, pip check PASS, OSV zero known findings at scan. Process RSS excludes aggregate worker memory. Before any integration: selected feature parity against native TS, direct resource comparison, Windows compatibility, actual host OPS and real PIT scientific validation LRN-004/XPH-0008; separate owner integration approval and REL gates. No production dependency.\n\nTA-Lib (ALT-FAC-01): REJECT production integration, owner approved. CI 50810402855 independent Python ATR/ADX/EMA/ROC parity passed; actual TS parity, resource advantage and full security closure UNKNOWN. Existing indicator coverage makes new dependency unjustified. Alphalens REJECT unchanged. BQT-002 remains CI_PASSED pending remaining reconciliation and closure. Paper Only, zero budget, Main/V5 unchanged.",
+          "evidence": [
+            "docs/v6/BQT-002-BIST-FACTORS.md",
+            "docs/v6/REPO-INTEGRATION-TRACKING.md",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50851055048"
+          ],
+          "approval_ref": "Owner approval in BQT-002 conversation 2026-12-21",
+          "commit_sha": "bf68fcd9168fe1e0dc05c26c94021d09938f493a",
+          "ci_run_id": 50851055048
+        }
+      ]
+    },
+    {
+      "id": "V6-ADR-0039",
+      "phase_id": "V6-BQT",
+      "source_task_id": "V6-BQT-002",
+      "owner": "V6-BQT",
+      "category": "DESIGN",
+      "title": "TA-Lib production integration — REJECT",
+      "status": "DONE",
+      "approval_ref": "Owner approval in BQT-002 conversation 2026-12-21",
+      "evidence": [
+        "docs/v6/BQT-002-BIST-FACTORS.md",
+        "docs/v6/REPO-INTEGRATION-TRACKING.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50810402855"
+      ],
+      "rationale": "Owner approved rejection; native coverage duplicates candidate. Independent Python parity passed; direct TS parity and resource/security advantage unknown.",
+      "alternatives": [
+        "INTEGRATE_NOW",
+        "INTEGRATE_LATER",
+        "REJECT"
+      ],
+      "consequences": "No production dependency; remaining gates retained.",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Owner approved rejection; native coverage duplicates candidate. Independent Python parity passed; direct TS parity and resource/security advantage unknown.",
+          "evidence": [
+            "docs/v6/BQT-002-BIST-FACTORS.md",
+            "docs/v6/REPO-INTEGRATION-TRACKING.md",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50810402855"
+          ],
+          "approval_ref": "Owner approval in BQT-002 conversation 2026-12-21",
+          "commit_sha": "e1e10271b95d71b76147e30cda4d93e304023cc5",
+          "ci_run_id": 50810402855
+        }
+      ]
+    },
+    {
+      "id": "V6-ADR-0040",
+      "phase_id": "V6-BQT",
+      "source_task_id": "V6-BQT-002",
+      "owner": "V6-BQT",
+      "category": "DESIGN",
+      "title": "Polars scoped BQT-002 REJECT",
+      "status": "DONE",
+      "approval_ref": null,
+      "evidence": [
+        "docs/v6/BQT-002-BIST-FACTORS.md",
+        "docs/v6/REPO-INTEGRATION-TRACKING.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50810402855"
+      ],
+      "rationale": "## BQT-002 final scoped Polars/Pandera reconciliation — 2026-12-21\n\nV6-R05 Polars: REJECT for BQT-002 production row conversion. CI 50810402855/job 156806763457, commit e1e10271b95d71b76147e30cda4d93e304023cc5: 100k synthetic parity PASS; native Python median 89.850 ms vs Polars 275.071 ms (3.06x slower); tracked Python allocations 17,602,016 vs 23,987,897 bytes. No demonstrated incremental benefit. Not a global rejection: reopen BENCHMARK_REQUIRED only for a named authorized lazy PIT partition workload, compare native TS and DuckDB, require prior BDA >=20% measured advantage and parity, security/license and owner approval.\n\nV6-R55 Pandera: REJECT for BQT-002 production validation route. Same CI: six synthetic cases parity PASS; native Python median 0.608 ms vs Pandera 1.986 ms (3.27x slower), tracked allocations 13,925 vs 26,649 bytes. Native checks sufficient for measured cases. Reopen only if a tabular backend is selected and mixed-basis/vintage/schema fault coverage shows incremental value against actual TS. Both comparisons are scoped Python diagnostics, not direct TS or aggregate RSS or target-host measurements. No new dependency. DuckDB INTEGRATE_LATER, Qlib INTEGRATE_LATER, Alphalens/TA-Lib/ta REJECT unchanged. BQT-002 remains CI_PASSED pending formal closure; XPH-0008, OPS/REL unchanged.",
+      "alternatives": [
+        "INTEGRATE_NOW",
+        "INTEGRATE_LATER",
+        "REJECT (selected for measured BQT-002 route)"
+      ],
+      "consequences": "No production dependency; conditional future benchmark retained.",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Polars scoped BQT-002 REJECT",
+          "evidence": [
+            "docs/v6/BQT-002-BIST-FACTORS.md",
+            "docs/v6/REPO-INTEGRATION-TRACKING.md",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50810402855"
+          ],
+          "approval_ref": null,
+          "commit_sha": "e1e10271b95d71b76147e30cda4d93e304023cc5",
+          "ci_run_id": 50810402855
+        }
+      ]
+    },
+    {
+      "id": "V6-ADR-0041",
+      "phase_id": "V6-BQT",
+      "source_task_id": "V6-BQT-002",
+      "owner": "V6-BQT",
+      "category": "DESIGN",
+      "title": "Pandera scoped BQT-002 REJECT",
+      "status": "DONE",
+      "approval_ref": null,
+      "evidence": [
+        "docs/v6/BQT-002-BIST-FACTORS.md",
+        "docs/v6/REPO-INTEGRATION-TRACKING.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50810402855"
+      ],
+      "rationale": "## BQT-002 final scoped Polars/Pandera reconciliation — 2026-12-21\n\nV6-R05 Polars: REJECT for BQT-002 production row conversion. CI 50810402855/job 156806763457, commit e1e10271b95d71b76147e30cda4d93e304023cc5: 100k synthetic parity PASS; native Python median 89.850 ms vs Polars 275.071 ms (3.06x slower); tracked Python allocations 17,602,016 vs 23,987,897 bytes. No demonstrated incremental benefit. Not a global rejection: reopen BENCHMARK_REQUIRED only for a named authorized lazy PIT partition workload, compare native TS and DuckDB, require prior BDA >=20% measured advantage and parity, security/license and owner approval.\n\nV6-R55 Pandera: REJECT for BQT-002 production validation route. Same CI: six synthetic cases parity PASS; native Python median 0.608 ms vs Pandera 1.986 ms (3.27x slower), tracked allocations 13,925 vs 26,649 bytes. Native checks sufficient for measured cases. Reopen only if a tabular backend is selected and mixed-basis/vintage/schema fault coverage shows incremental value against actual TS. Both comparisons are scoped Python diagnostics, not direct TS or aggregate RSS or target-host measurements. No new dependency. DuckDB INTEGRATE_LATER, Qlib INTEGRATE_LATER, Alphalens/TA-Lib/ta REJECT unchanged. BQT-002 remains CI_PASSED pending formal closure; XPH-0008, OPS/REL unchanged.",
+      "alternatives": [
+        "INTEGRATE_NOW",
+        "INTEGRATE_LATER",
+        "REJECT (selected for measured BQT-002 route)"
+      ],
+      "consequences": "No production dependency; conditional future benchmark retained.",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Pandera scoped BQT-002 REJECT",
+          "evidence": [
+            "docs/v6/BQT-002-BIST-FACTORS.md",
+            "docs/v6/REPO-INTEGRATION-TRACKING.md",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50810402855"
+          ],
+          "approval_ref": null,
+          "commit_sha": "e1e10271b95d71b76147e30cda4d93e304023cc5",
+          "ci_run_id": 50810402855
+        }
+      ]
+    },
+    {
+      "id": "V6-ADR-0042",
+      "phase_id": "V6-BQT",
+      "source_task_id": "V6-BQT-003",
+      "owner": "V6-BQT",
+      "category": "DESIGN",
+      "title": "R16 scikit-learn BQT-003 production REJECT",
+      "status": "DONE",
+      "approval_ref": null,
+      "evidence": [
+        "docs/v6/BQT-003-RANKING.md",
+        "docs/v6/BQT-003-SKLEARN-EVIDENCE.json",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50870975362"
+      ],
+      "rationale": "Owner-directed scoped technical closure: R16 scikit-learn 1.10.0 REJECT production BQT-003 route; independent Ridge and ElasticNet oracle retained in opt-in CI only. Windows CPython 3.12.10, 7 SHA-256 verified wheels (58709470 bytes), OSV exact-version query zero findings, license metadata and notice hashes recorded; offline hash-locked install/pip check PASS, isolated venv 252898749 bytes; 3 anchored folds (48/72/96 training rows), six fits parity max absolute coefficient 5.276e-10, prediction 1.370e-10; fit medians 0.626–0.863 ms, peak process RSS 115007488 bytes, CPU one thread, GPU none. Native historical full-pipeline timing and isolated fit timing not directly comparable; incremental resource/market benefit not demonstrated. Native ranking retained, external predictions independently checked on the identical validation matrix; full external rank tie and economic metric parity not asserted. R20 LightGBM REJECT security CVE-2026-92786; no install. CI 50870975362/job 157017409327 SUCCESS, governance, comparator, test and build. Real PIT scientific validation and one-use locked OOS remain LRN-004/XPH-0008; XPH-0007 BQT-006 and XPH-0001 OPS/REL open. No runtime or production dependency, Main/V5 unchanged; Paper Only, 0 TL. BQT 3/6, overall 64/146 (43.84%), BQT-004 PLANNED until closure CI.",
+      "alternatives": [
+        "INTEGRATE_NOW",
+        "INTEGRATE_LATER",
+        "REJECT (selected scoped production route)"
+      ],
+      "consequences": "Native ranking retained; no new production dependency; scientific and host gates unchanged.",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "R16 scikit-learn BQT-003 production REJECT",
+          "evidence": [
+            "docs/v6/BQT-003-RANKING.md",
+            "docs/v6/BQT-003-SKLEARN-EVIDENCE.json",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50870975362"
+          ],
+          "approval_ref": null,
+          "commit_sha": "9d14ad65581e51b6e55586198443f1d5bfd7546b",
+          "ci_run_id": 50870975362
+        }
+      ]
+    },
+    {
+      "id": "V6-ADR-0043",
+      "phase_id": "V6-BQT",
+      "source_task_id": "V6-BQT-003",
+      "owner": "V6-BQT",
+      "category": "DESIGN",
+      "title": "R20 LightGBM BQT-003 security REJECT",
+      "status": "DONE",
+      "approval_ref": null,
+      "evidence": [
+        "docs/v6/BQT-003-RANKING.md",
+        "docs/v6/BQT-003-SKLEARN-EVIDENCE.json",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50870975362"
+      ],
+      "rationale": "CVE-2026-92786 affects through 4.7.0. No verified fixed release; no install. Reopen only verified patched release and evidence of incremental benefit. Owner-directed scoped technical closure: R16 scikit-learn 1.10.0 REJECT production BQT-003 route; independent Ridge and ElasticNet oracle retained in opt-in CI only. Windows CPython 3.12.10, 7 SHA-256 verified wheels (58709470 bytes), OSV exact-version query zero findings, license metadata and notice hashes recorded; offline hash-locked install/pip check PASS, isolated venv 252898749 bytes; 3 anchored folds (48/72/96 training rows), six fits parity max absolute coefficient 5.276e-10, prediction 1.370e-10; fit medians 0.626–0.863 ms, peak process RSS 115007488 bytes, CPU one thread, GPU none. Native historical full-pipeline timing and isolated fit timing not directly comparable; incremental resource/market benefit not demonstrated. Native ranking retained, external predictions independently checked on the identical validation matrix; full external rank tie and economic metric parity not asserted. R20 LightGBM REJECT security CVE-2026-92786; no install. CI 50870975362/job 157017409327 SUCCESS, governance, comparator, test and build. Real PIT scientific validation and one-use locked OOS remain LRN-004/XPH-0008; XPH-0007 BQT-006 and XPH-0001 OPS/REL open. No runtime or production dependency, Main/V5 unchanged; Paper Only, 0 TL. BQT 3/6, overall 64/146 (43.84%), BQT-004 PLANNED until closure CI.",
+      "alternatives": [
+        "INTEGRATE_NOW",
+        "INTEGRATE_LATER",
+        "REJECT (selected scoped production route)"
+      ],
+      "consequences": "Native ranking retained; no new production dependency; scientific and host gates unchanged.",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "R20 LightGBM BQT-003 security REJECT",
+          "evidence": [
+            "docs/v6/BQT-003-RANKING.md",
+            "docs/v6/BQT-003-SKLEARN-EVIDENCE.json",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50870975362"
+          ],
+          "approval_ref": null,
+          "commit_sha": "9d14ad65581e51b6e55586198443f1d5bfd7546b",
+          "ci_run_id": 50870975362
+        }
+      ]
+    },
+    {
+      "id": "V6-ADR-0044",
+      "phase_id": "V6-BQT",
+      "source_task_id": "V6-BQT-004",
+      "owner": "V6-BQT",
+      "category": "DESIGN",
+      "title": "BQT-004 fixed native strategy and scoped VectorBT disposition",
+      "status": "DONE",
+      "approval_ref": null,
+      "evidence": [
+        "docs/v6/BQT-004-STRATEGIES.md",
+        "docs/v6/BQT-004-BASELINE.json",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50873468173",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50664609452"
+      ],
+      "rationale": "BQT-004 technical DONE: four fixed native long-only strategies, same synthetic 6-security/9-session quote tape; PIT universe/FAC/BQT-002, VAL-003 costs/liquidity/next-session fills and VAL-005 metrics; 7/7 focused local tests, 15 descriptive pair diagnostics only, no formal cointegration or executable short. R09 REJECT current production strategy route; reuse isolated VAL-001 oracle, actual strategy parity/throughput and full license/security clearance unknown, no installation. CI 50873468173/job 157026120098 SUCCESS: Validate V6 governance registers, Run npm test, Run npm run build. Exact implementation 5a880c75f99db1b2ca53c88b805a4aebde559976. Scientific actual PIT data, multiple-testing and locked OOS remain LRN-004/XPH-0008; counterfactual XPH-0007 BQT-006 and host XPH-0001 OPS/REL unchanged. No runtime/production/Main/V5/other bot change; GPU NO, actual host UNKNOWN, Paper Only, 0 TL. BQT 4/6; overall 65/146 (44.52%); BQT-005 PLANNED until closure CI.",
+      "alternatives": [
+        "Native strategy + accepted VAL-003/005 (selected)",
+        "VectorBT production integration (REJECT current scope)",
+        "Pair trading execution (not eligible)"
+      ],
+      "consequences": "Native only; no new runtime dependency, model or order activation; real-data scientific/host gates unchanged.",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Scoped technical native strategy benchmark accepted by verified CI; no production or risk permission.",
+          "evidence": [
+            "docs/v6/BQT-004-STRATEGIES.md",
+            "docs/v6/BQT-004-BASELINE.json",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50873468173",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50664609452"
+          ],
+          "approval_ref": null,
+          "commit_sha": "5a880c75f99db1b2ca53c88b805a4aebde559976",
+          "ci_run_id": 50873468173
+        }
+      ]
+    },
+    {
+      "id": "V6-ADR-0045",
+      "phase_id": "V6-BQT",
+      "source_task_id": "V6-BQT-005",
+      "owner": "V6-BQT",
+      "category": "DESIGN",
+      "title": "BQT-005 fixed native paper expected return and signal contract",
+      "status": "DONE",
+      "approval_ref": null,
+      "evidence": [
+        "docs/v6/BQT-005-SIGNALS.md",
+        "docs/v6/BQT-005-BASELINE.json",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50875734277"
+      ],
+      "rationale": "BQT-005 technical DONE: native fixed 1/5-session cohort gross/net return and approximate block-bootstrap mean CI, empirical outcome interval, PIT mature/nonoverlapping label dates with embargo; quote cost stress via VAL003, validity/latency, illustrative stop/TP, all 96 candidate/rejected records (16 paper candidates, 80 rejected, synthetic only). 8/8 new focused and 6/6 affected ranking tests PASS. CI 50875734277/job 157033999226 SUCCESS; required governance, npm test and build PASS; exact SHA 046fa81288802dd818448cd1713fb58c3c96c7e7. No new dependency or production model/order activation, prior scoped repo decisions maintained, R14 BQT-001 regime gap remains. Actual real PIT data, scientific confidence calibration, entire experiment family/multiple testing and single-use locked OOS remain LRN-004/XPH-0008; XPH-0007 BQT-006, XPH-0001 OPS/REL host gates OPEN. Main/V5 protected, 0 TL, no other bot change, GPU NO host UNKNOWN. BQT 5/6, 66/146 (45.21%); BQT-006 PLANNED until closure CI.",
+      "alternatives": [
+        "Native cohort calibration and VAL cost stress (selected)",
+        "Treat rank score as return (rejected units mismatch)",
+        "Automated model/order activation (out of scope)"
+      ],
+      "consequences": "No risk-policy change, external package, real orders or scientific acceptance; XPH gates preserved.",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Technical evidence verified; no real-data/model/order authorization.",
+          "evidence": [
+            "docs/v6/BQT-005-SIGNALS.md",
+            "docs/v6/BQT-005-BASELINE.json",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/50875734277"
+          ],
+          "approval_ref": null,
+          "commit_sha": "046fa81288802dd818448cd1713fb58c3c96c7e7",
+          "ci_run_id": 50875734277
+        }
+      ]
+    },
+    {
+      "id": "V6-ADR-0046",
+      "phase_id": "V6-BQT",
+      "source_task_id": "V6-BQT-006",
+      "owner": "V6-BQT",
+      "category": "DESIGN",
+      "title": "BQT shadow monitoring closure and downstream counterfactual retest separation",
+      "status": "DONE",
+      "approval_ref": null,
+      "evidence": [
+        "docs/v6/BQT-006-MONITOR.md",
+        "docs/v6/BQT-006-BASELINE.json",
+        "server/backtest/v6-bqt006-monitor.test.ts",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50878314928"
+      ],
+      "rationale": "BQT-006 technical DONE: 96/96 PIT candidates retained incl 16 paper candidates/80 rejected; 64 closed, 8 known no-entry, 24 unknown, no actual orders. Six focused tests PASS: independent cash/cost/partial, no-entry/unknown, future/locked/feed isolation, overlapping decisions, hash-chain JSON restore and sealed-outcome veto. Separate shared-cash BIST_MODEL and eight BIST_RULE books, BIST-only learning namespace, no auto-training. CI 50878314928/job 157042979789 SUCCESS: governance, npm test and build; exact implementation 23f4d060b9b2a1ed4937ae35f8f2822b573e00fc. XPH-0007 BQT target technical CLOSED, original PRB-006 retest preserved as related XPH-0035 OPEN, XPH-0008 LRN-004 and XPH-0001 OPS/REL unchanged. R14/R03 conditional INTEGRATE_LATER, actual parity/pin/security/resource gap explicitly unknown; no fresh install or production dependency. Actual market/OOS/host acceptance not established. Main/V5, Paper Only, 0 TL, GPU NO target host UNKNOWN. BQT 6/6, 67/146 (45.89%), 11/24 phases (45.83%); UQT-001 PLANNED until closure CI.",
+      "alternatives": [
+        "Separate append-only BIST counterfactual model/rule books (selected)",
+        "Treat selected closed samples as full population (rejected)",
+        "Share cross-engine learning or real orders (out of scope)"
+      ],
+      "consequences": "BQT technical scope closed, future PRB-006 retest mandatory via XPH-0035, no scientific/host/activation waiver; R03/R14 conditional oracle research only.",
       "supersedes": null,
       "history": [
         {

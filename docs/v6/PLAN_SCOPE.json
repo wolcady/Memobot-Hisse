@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 12565)
-Total output lines: 1343
-
 {
   "schema_version": "1.0.0",
   "plan_version": "1.1",
@@ -342,7 +339,766 @@ Total output lines: 1343
       "plan_page": 19
     },
     {
-      "id": …7565 tokens truncated…mber": 10,
+      "id": "V6-GOV-004",
+      "phase_id": "V6-GOV",
+      "scope": "Faz giriş/çıkış kontrol listesi, checkpoint ve devir promptu üreticisi; donanım sürümü, kaynak etkisi, yerel/bulut kararı ve açık ölçüm blokları dahil; açılış dry-run.",
+      "issue_number": 10,
+      "plan_page": 19
+    },
+    {
+      "id": "V6-GOV-005",
+      "phase_id": "V6-GOV",
+      "scope": "Kapsam değişikliği, ADR, risk, teknik borç ve ertelenen iş politikası; görev kodları asla yeniden kullanılmasın.",
+      "issue_number": 10,
+      "plan_page": 19
+    },
+    {
+      "id": "V6-GOV-006",
+      "phase_id": "V6-GOV",
+      "scope": "Tek CI/branch disiplini, geri dönüş, ilerleme hesaplaması; kullanıcı onayı gerektiren kararları ayır.",
+      "issue_number": 10,
+      "plan_page": 19
+    },
+    {
+      "id": "V6-AUD-001",
+      "phase_id": "V6-AUD",
+      "scope": "Main SHA, branch zinciri, CI sonuçları, sunucuda kurulu SHA ve runtime şema sürümünü sabitle; kullanıcı tarafından bildirilen UI açılışını bağımsız doğrulamadan ayrı tut.",
+      "issue_number": 10,
+      "plan_page": 20
+    },
+    {
+      "id": "V6-AUD-002",
+      "phase_id": "V6-AUD",
+      "scope": "BIST, ABD hisse, opsiyon: dosya, API, DB, ajan, strateji ID/formül/parametre, risk vetosu, gölge/aktif işlev matrisi.",
+      "issue_number": 10,
+      "plan_page": 20
+    },
+    {
+      "id": "V6-AUD-003",
+      "phase_id": "V6-AUD",
+      "scope": "Tüm V5 route, menü, form, grafik, ayar, manuel kontrol ve Telegram/JSON/MD raporlarını ekran bazında kaydet; UI kayıp testi çıkar.",
+      "issue_number": 10,
+      "plan_page": 20
+    },
+    {
+      "id": "V6-AUD-004",
+      "phase_id": "V6-AUD",
+      "scope": "Koddan kaynak darboğazı, CPU/RSS/RAM/disk/I/O, ağ, p50/p95 gecikme, API 429 ve Python worker envanteri. Eski laptop ve özel eş zamanlı test WAIVED; gerçek kaynak verisi UNKNOWN. Hedef PC’de yeni bileşen kabul ölçümü OPS’ye bağlanır.",
+      "issue_number": 10,
+      "plan_page": 20
+    },
+    {
+      "id": "V6-AUD-005",
+      "phase_id": "V6-AUD",
+      "scope": "Mevcut BIST/ABD ileri izleme, backtest, model portföyü ve opsiyon arşivi kapsamını kontrol et; model, veri ve öğrenme boşluklarını sicile aç.",
+      "issue_number": 10,
+      "plan_page": 20
+    },
+    {
+      "id": "V6-AUD-006",
+      "phase_id": "V6-AUD",
+      "scope": "V5 karşılaştırma veri seti (izinli veya sentetik), referans karar/dolum/rapor testleri ve yedek geri yükleme senaryosu oluştur.",
+      "issue_number": 10,
+      "plan_page": 20
+    },
+    {
+      "id": "V6-SEC-001",
+      "phase_id": "V6-SEC",
+      "scope": "Git history, tüm branch/tag, LFS, release, artifact, CI log, issue, config ve örnekleri Gitleaks/manuel denetle; sır tespitinde rotate/revoke, geçmiş temizliği ve yeniden tarama.",
+      "issue_number": 10,
+      "plan_page": 21
+    },
+    {
+      "id": "V6-SEC-002",
+      "phase_id": "V6-SEC",
+      "scope": "Orijinal repo public yapılabilirliğini değerlendir; tercih: temiz, kod ve sentetik veriden oluşan public araştırma reposu; özel işlem geçmişi/hesap/konfigürasyon asla public değil.",
+      "issue_number": 10,
+      "plan_page": 21
+    },
+    {
+      "id": "V6-SEC-003",
+      "phase_id": "V6-SEC",
+      "scope": "GitHub Actions minimum izin, SHA-pin, trusted workflow, fork/PR secrets ayrımı, korumalı Main, Dependabot ve SBOM/OSV taraması.",
+      "issue_number": 10,
+      "plan_page": 21
+    },
+    {
+      "id": "V6-SEC-004",
+      "phase_id": "V6-SEC",
+      "scope": "Ücretsiz servis uygunluk ve lisans sicili: erişim, kota, saklama, yeniden dağıtım, cloud izinleri, ticari kullanım, bağımlılık lisansı, alternatif kaynak.",
+      "issue_number": 10,
+      "plan_page": 21
+    },
+    {
+      "id": "V6-SEC-005",
+      "phase_id": "V6-SEC",
+      "scope": "0 ücret politikası: standart runner, büyük runner/ücretli depolama/API/LLM yok; bütçe sınırı/uyarılar, stop koşulları; hizmet şartlarına uygun kullanım.",
+      "issue_number": 10,
+      "plan_page": 21
+    },
+    {
+      "id": "V6-SEC-006",
+      "phase_id": "V6-SEC",
+      "scope": "Public yayın öncesi kullanıcının ayrı onayı; ücretsiz erişim yoksa BLOCKED_FREE_DATA, kaynak izni yoksa BLOCKED_LICENSE; kotayı delme veya yetkisiz erişim yok.",
+      "issue_number": 10,
+      "plan_page": 21
+    },
+    {
+      "id": "V6-BDA-001",
+      "phase_id": "V6-BDA",
+      "scope": "borsapy mevcut sağlayıcılarını benchmark et; İş Yatırım tarihsel ve KAP/izinli kaynak adaylarını şartlara göre karşılaştır; erişim hakkı ve rate-limit doğrula. [19.12.2026 owner decision V6-ADR-0018/V6-CHG-0006: technical benchmark acceptance separated from release entitlement/quota gate XPH-0024 at REL-001; no change to actual source safeguards.]",
+      "issue_number": 10,
+      "plan_page": 22
+    },
+    {
+      "id": "V6-BDA-002",
+      "phase_id": "V6-BDA",
+      "scope": "BIST hisse evreni, endeks üyeliği, sembol değişikliği, işlemden kalkma, kurumsal aksiyonlar; tarihsel üyelik yoksa survivorship riskini kaydet.",
+      "issue_number": 10,
+      "plan_page": 22
+    },
+    {
+      "id": "V6-BDA-003",
+      "phase_id": "V6-BDA",
+      "scope": "Günlük/haftalık ve izinli 15 dk veri; seans, tatil, yarım gün, müzayede, gecikme, kapanmış mum ve TL/USD dönüşümü; gelecekteki veriyi kullanma.",
+      "issue_number": 10,
+      "plan_page": 22
+    },
+    {
+      "id": "V6-BDA-004",
+      "phase_id": "V6-BDA",
+      "scope": "Finansal tabloları yayın tarihi, revizyon, TMS 29/enflasyon düzeltmesi, para birimi ve dönem ile sakla; KAP olay bağlantısı.",
+      "issue_number": 10,
+      "plan_page": 22
+    },
+    {
+      "id": "V6-BDA-005",
+      "phase_id": "V6-BDA",
+      "scope": "Artımlı çekim, tek alım/çok tüketici, cache, backfill, idempotency, checksum, eksik veri karantinası ve kaynağa göre stale eşiği.",
+      "issue_number": 10,
+      "plan_page": 22
+    },
+    {
+      "id": "V6-BDA-006",
+      "phase_id": "V6-BDA",
+      "scope": "EOD fallback, açık kalite göstergesi; gecikmeli BIST sinyali gerçek zamanlı gibi sunulmaz; BIST emir altyapısı kapsam dışı.",
+      "issue_number": 10,
+      "plan_page": 22
+    },
+    {
+      "id": "V6-UDA-001",
+      "phase_id": "V6-UDA",
+      "scope": "Alpaca Basic gerçek erişimini test et; IEX kapsamı, SIP yetkisi/gecikmesi, tarihsel veri pencere sınırı, sembol ve istek kotasını belgeye al.",
+      "issue_number": 10,
+      "plan_page": 23
+    },
+    {
+      "id": "V6-UDA-002",
+      "phase_id": "V6-UDA",
+      "scope": "NYSE/Nasdaq, ETF, endeks vekilleri, borsa takvimi, DST, tatil/yarım seans; point-in-time evren ve delisted veri boşluğu.",
+      "issue_number": 10,
+      "plan_page": 23
+    },
+    {
+      "id": "V6-UDA-003",
+      "phase_id": "V6-UDA",
+      "scope": "OHLCV, split/dividend, adjusted/unadjusted fiyat ve toplam getiri ayrımı; bar kapanışı ve yayın/ilk görülme zamanlarını doğrula.",
+      "issue_number": 10,
+      "plan_page": 23
+    },
+    {
+      "id": "V6-UDA-004",
+      "phase_id": "V6-UDA",
+      "scope": "SEC EDGAR XBRL, filings, şirket/CIK eşleşmesi; raporlama dönemi ve kabul zamanı; restatement önceki veriyi üzerine yazmaz.",
+      "issue_number": 10,
+      "plan_page": 23
+    },
+    {
+      "id": "V6-UDA-005",
+      "phase_id": "V6-UDA",
+      "scope": "İzinli makro/kur kaynakları: FRED, TCMB EVDS aday; yayın vintages ve gecikmeler; ücretsiz veri anahtarı işlem anahtarından ayrı.",
+      "issue_number": 10,
+      "plan_page": 23
+    },
+    {
+      "id": "V6-UDA-006",
+      "phase_id": "V6-UDA",
+      "scope": "Batch/stream alternatifleri, backoff, circuit breaker, feed-aware cache ve data lineage; IEX sinyalini tam piyasa SIP gibi gösterme.",
+      "issue_number": 10,
+      "plan_page": 23
+    },
+    {
+      "id": "V6-ODA-001",
+      "phase_id": "V6-ODA",
+      "scope": "V5 opsiyon zinciri, sayfalama, audit, Greeks/IV, metadata, OI/hacim ve dayanak eşlemesini denetle; OCC sembol/çarpan/teslimat doğrula.",
+      "issue_number": 10,
+      "plan_page": 24
+    },
+    {
+      "id": "V6-ODA-002",
+      "phase_id": "V6-ODA",
+      "scope": "Alpaca Basic indicative ve OPRA entitlement ayrımı; tarihsel quote/trade/bar/Greeks erişimi, gerçek kullanılabilir tarih aralığı ve veri koşulları ölç.",
+      "issue_number": 10,
+      "plan_page": 24
+    },
+    {
+      "id": "V6-ODA-003",
+      "phase_id": "V6-ODA",
+      "scope": "Vade/strike tarama, listelenme ve delisting geçmişi, as-of zincir snapshot, bid/ask size, OI gün gecikmesi, olay ve tatil bilgileri.",
+      "issue_number": 10,
+      "plan_page": 24
+    },
+    {
+      "id": "V6-ODA-004",
+      "phase_id": "V6-ODA",
+      "scope": "Arşivle: karar anındaki sözleşme listesi, reddedilen aday, quote timestamp, dayanak, IV/Greeks ve kalite; ham lisanslı veri public değil.",
+      "issue_number": 10,
+      "plan_page": 24
+    },
+    {
+      "id": "V6-ODA-005",
+      "phase_id": "V6-ODA",
+      "scope": "Geçmiş tam zincir bulunamazsa gerçekçi replay yalnız kapsanan tarih/sözleşmelerde; sentetik fiyatlama sadece model testi, performans kanıtı değil.",
+      "issue_number": 10,
+      "plan_page": 24
+    },
+    {
+      "id": "V6-ODA-006",
+      "phase_id": "V6-ODA",
+      "scope": "V5 sanal takip ve indicative öğrenme ayrı kohort; OPRA gerekli kapılar ücretsiz erişimle karşılanmazsa PAPER opsiyon pasif kalır.",
+      "issue_number": 10,
+      "plan_page": 24
+    },
+    {
+      "id": "V6-CLD-001",
+      "phase_id": "V6-CLD",
+      "scope": "Standart Linux GitHub-hosted runner üzerinde BIST/US/OPT araştırma workflow'ları; öncelik CI, günlük incremental, haftalık Optuna/WF, aylık veya veri eşiği ML.",
+      "issue_number": 10,
+      "plan_page": 25
+    },
+    {
+      "id": "V6-CLD-002",
+      "phase_id": "V6-CLD",
+      "scope": "Public araştırma reposuna yalnız yeniden dağıtımı ve cloud işlemeyi izin veren dataset/sentetik test; raw işlem günlüğü, hesap kimliği, sır ve özel konum yasak.",
+      "issue_number": 10,
+      "plan_page": 25
+    },
+    {
+      "id": "V6-CLD-003",
+      "phase_id": "V6-CLD",
+      "scope": "İzinli veriyi runner'da kaynaktan al; gerekiyorsa özel ve ücretsiz kota içindeki ayrı araştırma yolu açık onayla; mümkün değilse veri bağımlı eğitim BLOCKED_PRIVATE_DATA.",
+      "issue_number": 10,
+      "plan_page": 25
+    },
+    {
+      "id": "V6-CLD-004",
+      "phase_id": "V6-CLD",
+      "scope": "Dataset manifest: source/feed, as-of, hash, şema, lisans, aralık, eksikler; parça/delta, küçük cache, checkpoint ve tekrar üretilebilir seed.",
+      "issue_number": 10,
+      "plan_page": 25
+    },
+    {
+      "id": "V6-CLD-005",
+      "phase_id": "V6-CLD",
+      "scope": "Kuyruk, tek ağır cloud job başlangıç limiti, 60–120 dk timeout hedefi, concurrency/backoff; CI ve araştırma iptalleri ayrı. Yerel küçük iş için BELOW_NORMAL, en çok 4 işçi ve kaynak kapısı; iki bot ortak ağır iş lease ve çakışma önleme.",
+      "issue_number": 10,
+      "plan_page": 25
+    },
+    {
+      "id": "V6-CLD-006",
+      "phase_id": "V6-CLD",
+      "scope": "Artifact/release manifesti, hash, güvenilir commit, boyut ve güvenli model formatı; hedef PC pull-only doğrulama, gölge ve atomik swap; güvenilmez pickle yok.",
+      "issue_number": 10,
+      "plan_page": 25
+    },
+    {
+      "id": "V6-CLD-007",
+      "phase_id": "V6-CLD",
+      "scope": "Ücretsiz runner/depolama, süre/retention, missed schedule; ağır cloud iş için yerel fallback yok, no keepalive abuse. Yalnız önceden sınıflandırılmış ve ölçülmüş küçük işler yerelde; maliyet 0 TL.",
+      "issue_number": 10,
+      "plan_page": 25
+    },
+    {
+      "id": "V6-VAL-001",
+      "phase_id": "V6-VAL",
+      "scope": "VectorBT, LEAN ve mevcut replay'i aynı veri/karar zamanında benchmark et; hızlı vektör taraması ve event-driven doğrulama ayrımı.",
+      "issue_number": 10,
+      "plan_page": 26
+    },
+    {
+      "id": "V6-VAL-002",
+      "phase_id": "V6-VAL",
+      "scope": "Point-in-time train/validation/locked OOS; rolling/anchored walk-forward, purged folds, embargo ve CPCV uygunluğunu test et.",
+      "issue_number": 10,
+      "plan_page": 26
+    },
+    {
+      "id": "V6-VAL-003",
+      "phase_id": "V6-VAL",
+      "scope": "Gerçekçi spread, slippage, komisyon, vergi/işlem ücretleri, kur, likidite/lot/partial fill; BIST gecikme, ABD seans, opsiyon çarpan ve theta.",
+      "issue_number": 10,
+      "plan_page": 26
+    },
+    {
+      "id": "V6-VAL-004",
+      "phase_id": "V6-VAL",
+      "scope": "Look-ahead, survivorship, leakage, selection bias, imbalanced labels, data snooping ve multiple-testing kontrolleri.",
+      "issue_number": 10,
+      "plan_page": 26
+    },
+    {
+      "id": "V6-VAL-005",
+      "phase_id": "V6-VAL",
+      "scope": "Net EV, PnL, Sharpe, Sortino, Calmar, PF, MDD, CVaR, turnover, Brier, IC, DSR/PBO/PSR, block bootstrap ve etkin örneklem.",
+      "issue_number": 10,
+      "plan_page": 26
+    },
+    {
+      "id": "V6-VAL-006",
+      "phase_id": "V6-VAL",
+      "scope": "Model başına deney protokolü, baseline, seed, veri hash, kod SHA, maliyet senaryoları ve başarısız deney kayıtları; OOS bir kez final seçimde.",
+      "issue_number": 10,
+      "plan_page": 26
+    },
+    {
+      "id": "V6-UXF-001",
+      "phase_id": "V6-UXF",
+      "scope": "Mevcut React/TS/Vite ve CSS envanteri; baştan tasarlanan sidebar, dashboard ve market switch; eski route'lara yönlendirme.",
+      "issue_number": 10,
+      "plan_page": 27
+    },
+    {
+      "id": "V6-UXF-002",
+      "phase_id": "V6-UXF",
+      "scope": "Tipografi, spacing, kontrast, dark/light, kart, tablo, badge, progress, chart, drawer, modal ve responsive ortak bileşenler.",
+      "issue_number": 10,
+      "plan_page": 27
+    },
+    {
+      "id": "V6-UXF-003",
+      "phase_id": "V6-UXF",
+      "scope": "Kontrol Merkezi: üç motor, rejim, fırsatlar, pozisyon, feed yaşı, PnL türü, cloud durum ve CPU/RAM; temsili veri gerçek gibi gösterilmez.",
+      "issue_number": 10,
+      "plan_page": 27
+    },
+    {
+      "id": "V6-UXF-004",
+      "phase_id": "V6-UXF",
+      "scope": "Quant Lab tasarım prototipi: Bulut Optimizasyonu, Backtest, Öğrenme, Model Registry; iş durumları ve Champion–Challenger.",
+      "issue_number": 10,
+      "plan_page": 27
+    },
+    {
+      "id": "V6-UXF-005",
+      "phase_id": "V6-UXF",
+      "scope": "Mevcut grafik/işlem detayları, ayarlar ve manuel eylemleri yeniden yerleştir; sadece yetkili yerel UI yazabilir; uzak salt okunur.",
+      "issue_number": 10,
+      "plan_page": 27
+    },
+    {
+      "id": "V6-UXF-006",
+      "phase_id": "V6-UXF",
+      "scope": "Görsel regresyon, Playwright, a11y ve performans bütçesi; eski ekranlar tüm fonksiyon eşlemesi geçmeden kaldırılmaz.",
+      "issue_number": 10,
+      "plan_page": 27
+    },
+    {
+      "id": "V6-FAC-001",
+      "phase_id": "V6-FAC",
+      "scope": "Momentum, reversal, kalite, değer, kârlılık, büyüme, likidite, hacim, beta, volatilite ve teknik yapı faktörleri; Qlib Alpha158/360 aday.",
+      "issue_number": 10,
+      "plan_page": 28
+    },
+    {
+      "id": "V6-FAC-002",
+      "phase_id": "V6-FAC",
+      "scope": "PIT standardizasyon, winsorization, sektör/market nötralizasyonu, IC/Rank IC/ICIR, decay ve turnover.",
+      "issue_number": 10,
+      "plan_page": 28
+    },
+    {
+      "id": "V6-FAC-003",
+      "phase_id": "V6-FAC",
+      "scope": "ATR/EWMA, GARCH/EGARCH/GJR, HAR-RV ve basit rolling volatility benchmark; ayrı horizon ve piyasa.",
+      "issue_number": 10,
+      "plan_page": 28
+    },
+    {
+      "id": "V6-FAC-004",
+      "phase_id": "V6-FAC",
+      "scope": "HMM, GMM, Markov switching, ADX/trend ve volatilite rejimleri; belirsiz/unknown durumu; geçmişi geleceğe göre yeniden etiketleme yok.",
+      "issue_number": 10,
+      "plan_page": 28
+    },
+    {
+      "id": "V6-FAC-005",
+      "phase_id": "V6-FAC",
+      "scope": "Mevcut AlphaTrend/SuperTrend/EMA/SMC vb. strateji sinyallerini korunmuş ID'lerle feature olarak bağla; koşullu performans matrisi.",
+      "issue_number": 10,
+      "plan_page": 28
+    },
+    {
+      "id": "V6-FAC-006",
+      "phase_id": "V6-FAC",
+      "scope": "Model seçimi yalnız eğitim/validation; rejime göre soft weighting/hard veto deneyleri, OOS net fayda ve kararlılık.",
+      "issue_number": 10,
+      "plan_page": 28
+    },
+    {
+      "id": "V6-BQT-001",
+      "phase_id": "V6-BQT",
+      "scope": "BIST100/BIST30 ve uygun geniş evren; TL ve USD bazlı endeks yönü, göreli güç, sektör breadth/volume, enflasyon ve kur etkisi.",
+      "issue_number": 10,
+      "plan_page": 29
+    },
+    {
+      "id": "V6-BQT-002",
+      "phase_id": "V6-BQT",
+      "scope": "Mevcut temel/teknik skorlar baseline; value, quality, momentum, earnings revision (veri varsa), likidite ve piyasa rejimi faktörleri.",
+      "issue_number": 10,
+      "plan_page": 29
+    },
+    {
+      "id": "V6-BQT-003",
+      "phase_id": "V6-BQT",
+      "scope": "Eşit ağırlık, IC weighted, Ridge/ElasticNet, LightGBM karşılaştır; sektör ve likidite nötr aday sıralaması.",
+      "issue_number": 10,
+      "plan_page": 29
+    },
+    {
+      "id": "V6-BQT-004",
+      "phase_id": "V6-BQT",
+      "scope": "Cross-sectional momentum, mean reversion, breakout ve earnings drift; cointegration çiftleri yalnız araştırma/öneri, uygulanabilir short verisi yoksa long-only.",
+      "issue_number": 10,
+      "plan_page": 29
+    },
+    {
+      "id": "V6-BQT-005",
+      "phase_id": "V6-BQT",
+      "scope": "Beklenen getiri ve horizon, güven aralığı, giriş/stop/TP, sinyal geçerliliği, gecikme ve maliyet; otomatik emir gönderimi yok.",
+      "issue_number": 10,
+      "plan_page": 29
+    },
+    {
+      "id": "V6-BQT-006",
+      "phase_id": "V6-BQT",
+      "scope": "İleri izleme, reddedilen sinyal karşı-olgusal sonucu ve BIST sanal/model portföyü ayrı; BIST öğrenme kayıtları izole.",
+      "issue_number": 10,
+      "plan_page": 29
+    },
+    {
+      "id": "V6-UQT-001",
+      "phase_id": "V6-UQT",
+      "scope": "NYSE/Nasdaq ve ETF evreni; piyasa breadth, SPY/QQQ/IWM, sektör rotasyonu, VIX ve makro rejim; veri yoksa unknown.",
+      "issue_number": 10,
+      "plan_page": 30
+    },
+    {
+      "id": "V6-UQT-002",
+      "phase_id": "V6-UQT",
+      "scope": "Qlib faktör araştırması, SEC PIT temel skor, value/quality/profitability, momentum/reversal/earnings drift; benchmark baseline V5.",
+      "issue_number": 10,
+      "plan_page": 30
+    },
+    {
+      "id": "V6-UQT-003",
+      "phase_id": "V6-UQT",
+      "scope": "Ridge/ElasticNet, LightGBM/XGBoost ve basit ensemble; tahmin horizon, likidite, IC, turnover ve maliyet.",
+      "issue_number": 10,
+      "plan_page": 30
+    },
+    {
+      "id": "V6-UQT-004",
+      "phase_id": "V6-UQT",
+      "scope": "StatArb: Engle-Granger/Johansen, Kalman/OLS hedge ratio, PCA residual; short/borrow ve iki bacak riski varsa sadece araştırma.",
+      "issue_number": 10,
+      "plan_page": 30
+    },
+    {
+      "id": "V6-UQT-005",
+      "phase_id": "V6-UQT",
+      "scope": "Portföy adayları, stop/TP, MFE/MAE, limit ve slippage tahmini; hisse ve opsiyon yön veri paylaşımı ancak karar bağımsız.",
+      "issue_number": 10,
+      "plan_page": 30
+    },
+    {
+      "id": "V6-UQT-006",
+      "phase_id": "V6-UQT",
+      "scope": "ABD hisse PAPER ve sanal arşiv, rejected signals ve ileri izleme ayrı; mevcut risk ve otomasyon varsayılanı korunur.",
+      "issue_number": 10,
+      "plan_page": 30
+    },
+    {
+      "id": "V6-OPR-001",
+      "phase_id": "V6-OPR",
+      "scope": "QuantLib ve Vollib benchmark; Black-Scholes-Merton referans, Amerikan egzersiz için binomial/finite difference; temettü, faiz, takvim, çarpan.",
+      "issue_number": 10,
+      "plan_page": 31
+    },
+    {
+      "id": "V6-OPR-002",
+      "phase_id": "V6-OPR",
+      "scope": "Greeks (Delta/Gamma/Theta/Vega/Rho) işaret/birim, sonlu fark kontrolü; IV solver no-arbitrage bounds ve bid/ask IV bandı.",
+      "issue_number": 10,
+      "plan_page": 31
+    },
+    {
+      "id": "V6-OPR-003",
+      "phase_id": "V6-OPR",
+      "scope": "IV rank/percentile, realized vs implied, skew, term structure; yeterli temiz zincirde SVI/SABR, arbitrage-free kontrolleri; veri yoksa disabled.",
+      "issue_number": 10,
+      "plan_page": 31
+    },
+    {
+      "id": "V6-OPR-004",
+      "phase_id": "V6-OPR",
+      "scope": "EWMA/GARCH/HAR-RV ve tarihsel volatilite baseline; risk-neutral pricing ile gerçek-dünya getiri tahminini ayır.",
+      "issue_number": 10,
+      "plan_page": 31
+    },
+    {
+      "id": "V6-OPR-005",
+      "phase_id": "V6-OPR",
+      "scope": "Monte Carlo ve bootstrap dayanak + IV + zaman decay senaryoları; Heston ileri deney, seed, stres, hesaplama sınırı; ücretsiz cloud.",
+      "issue_number": 10,
+      "plan_page": 31
+    },
+    {
+      "id": "V6-OPR-006",
+      "phase_id": "V6-OPR",
+      "scope": "Teorik değer-piyasa primi farkı, model belirsizliği, spread ve exit maliyeti; model fiyatı gerçek dolum değildir.",
+      "issue_number": 10,
+      "plan_page": 31
+    },
+    {
+      "id": "V6-OQT-001",
+      "phase_id": "V6-OQT",
+      "scope": "ABD hisse motorundan yalnız yön/horizon/olay verisi al; opsiyon kendi vade, strike, IV, Greeks, risk ve bağımsız veto kararını üretir.",
+      "issue_number": 10,
+      "plan_page": 32
+    },
+    {
+      "id": "V6-OQT-002",
+      "phase_id": "V6-OQT",
+      "scope": "Long CALL/PUT V5 strateji envanteri; trend, breakout, reversal, event avoidance; delta, DTE, moneyness, likidite ve vade seçimi deneyleri.",
+      "issue_number": 10,
+      "plan_page": 32
+    },
+    {
+      "id": "V6-OQT-003",
+      "phase_id": "V6-OQT",
+      "scope": "Sözleşme bazlı net EV: PnL dağılımı, spread, fee, slippage, theta, IV crush, exercise/expiry; senaryo tabanlı beklenen getiri.",
+      "issue_number": 10,
+      "plan_page": 32
+    },
+    {
+      "id": "V6-OQT-004",
+      "phase_id": "V6-OQT",
+      "scope": "Olasılık, breakeven, hedef/stop gerçekleşme ve vade öncesi çıkış; delta kazanma olasılığı olarak kullanılmaz; kalibre edilmiş ayrı hedefler.",
+      "issue_number": 10,
+      "plan_page": 32
+    },
+    {
+      "id": "V6-OQT-005",
+      "phase_id": "V6-OQT",
+      "scope": "Volatility arbitrage, gamma scalping, dispersion, skew/term ve multileg stratejileri yalnız araştırma adayları; mevcut long-only sınırı dışına emir yok.",
+      "issue_number": 10,
+      "plan_page": 32
+    },
+    {
+      "id": "V6-OQT-006",
+      "phase_id": "V6-OQT",
+      "scope": "LEAN veya mevcut event replay, geçmiş gerçek chain varsa seçenek taraması; yoksa yalnız ileri izleme ve kapsanan sözleşme replay, sentetik ayrı etiket.",
+      "issue_number": 10,
+      "plan_page": 32
+    },
+    {
+      "id": "V6-NWS-001",
+      "phase_id": "V6-NWS",
+      "scope": "KAP, SEC, şirket IR, izinli RSS ve makro takvim; kaynak şartları, timestamp, entity eşleştirme, mükerrer ve yanlış haber kontrolü.",
+      "issue_number": 10,
+      "plan_page": 33
+    },
+    {
+      "id": "V6-NWS-002",
+      "phase_id": "V6-NWS",
+      "scope": "FinBERT/yerel küçük modeller, VADER ve kural tabanlı baseline; Türkçe model adayları lisans/benchmark; ağır inference cloud, yerel hafif.",
+      "issue_number": 10,
+      "plan_page": 33
+    },
+    {
+      "id": "V6-NWS-003",
+      "phase_id": "V6-NWS",
+      "scope": "Event study abnormal returns, earnings surprise, bilanço, temettü, makro, şirket aksiyonu; 15dk/gün/hafta horizon veri uygunluğuna bağlı.",
+      "issue_number": 10,
+      "plan_page": 33
+    },
+    {
+      "id": "V6-NWS-004",
+      "phase_id": "V6-NWS",
+      "scope": "Opsiyon earnings IV crush, olay/gün/vade riski; ücretsiz takvim eksikse güvenlik vetosu, FMP ücretli bağımlılık zorunlu değil.",
+      "issue_number": 10,
+      "plan_page": 33
+    },
+    {
+      "id": "V6-NWS-005",
+      "phase_id": "V6-NWS",
+      "scope": "Haber içeriği untrusted; prompt injection ve ham içerik public'e yüklenmez; yalnız izinli metadata/özellikler.",
+      "issue_number": 10,
+      "plan_page": 33
+    },
+    {
+      "id": "V6-NWS-006",
+      "phase_id": "V6-NWS",
+      "scope": "NWS: define and test the paired no-news/news-veto OOS evaluator. The real point-in-time empirical replay, false-veto and missed-opportunity results transfer to V6-LRN-004 under existing V6-XPH-0008.",
+      "issue_number": 10,
+      "plan_page": 33
+    },
+    {
+      "id": "V6-PRB-001",
+      "phase_id": "V6-PRB",
+      "scope": "Triple-barrier veya horizon bazlı etiket; time exit, açık/censored işlem ve intrabar stop/TP belirsizliğini ayrı işle.",
+      "issue_number": 10,
+      "plan_page": 34
+    },
+    {
+      "id": "V6-PRB-002",
+      "phase_id": "V6-PRB",
+      "scope": "Ham skor vs logistic/isotonic/Bayesian kalibrasyon; BIST/US/OPT ayrı, yeterli etkin örneklem ve base-rate.",
+      "issue_number": 10,
+      "plan_page": 34
+    },
+    {
+      "id": "V6-PRB-003",
+      "phase_id": "V6-PRB",
+      "scope": "Expected Value = olası net sonuçların olasılık ağırlıklı toplamı; opsiyon gerçek dağılım, hisse maliyetleri; güven aralığı.",
+      "issue_number": 10,
+      "plan_page": 34
+    },
+    {
+      "id": "V6-PRB-004",
+      "phase_id": "V6-PRB",
+      "scope": "Logistic, RF, LightGBM/XGBoost/CatBoost challenger; meta-labeling mevcut sinyali kabul/ret/azaltma; sınıf dengesizliği.",
+      "issue_number": 10,
+      "plan_page": 34
+    },
+    {
+      "id": "V6-PRB-005",
+      "phase_id": "V6-PRB",
+      "scope": "SHAP/permutation, leakage ve feature stability; drift/PSI, Brier, ECE, model açıklaması, fallback V5.",
+      "issue_number": 10,
+      "plan_page": 34
+    },
+    {
+      "id": "V6-PRB-006",
+      "phase_id": "V6-PRB",
+      "scope": "Reddedilen aday karşı-olgusal outcome'ları ayrı güvenilirlik; görülmeyen quote/dolum uydurma yok; model sonuçları motorlar arası taşınmaz.",
+      "issue_number": 10,
+      "plan_page": 34
+    },
+    {
+      "id": "V6-RSK-001",
+      "phase_id": "V6-RSK",
+      "scope": "Her motor ayrı sermaye/para birimi/risk bütçesi; V5 limitler immutable üst sınır; BIST yalnız öneri/sanal, ABD ortak broker hesabı.",
+      "issue_number": 10,
+      "plan_page": 35
+    },
+    {
+      "id": "V6-RSK-002",
+      "phase_id": "V6-RSK",
+      "scope": "Ledoit-Wolf/EWMA kovaryans, sektör/korelasyon kümeleri, beta, VaR/CVaR/ES, drawdown, stres ve gap senaryoları.",
+      "issue_number": 10,
+      "plan_page": 35
+    },
+    {
+      "id": "V6-RSK-003",
+      "phase_id": "V6-RSK",
+      "scope": "Opsiyon delta-equivalent exposure, gamma/vega/theta, premium-at-risk, max loss, expiry/exercise ve aynı dayanak çakışması.",
+      "issue_number": 10,
+      "plan_page": 35
+    },
+    {
+      "id": "V6-RSK-004",
+      "phase_id": "V6-RSK",
+      "scope": "Equal weight, inverse-vol, minimum variance, HRP, CVaR, risk parity, robust/Black-Litterman aday; skfolio/Riskfolio/PyPortfolioOpt benchmark.",
+      "issue_number": 10,
+      "plan_page": 35
+    },
+    {
+      "id": "V6-RSK-005",
+      "phase_id": "V6-RSK",
+      "scope": "Fractional Kelly yalnız sınırlı araştırma; net EV ve belirsizlik, pozisyon boyutu, turnover, nakit rezervi ve lot maliyeti; otomatik risk artışı yasak.",
+      "issue_number": 10,
+      "plan_page": 35
+    },
+    {
+      "id": "V6-RSK-006",
+      "phase_id": "V6-RSK",
+      "scope": "Risk veri eksikliği, kill switch, günlük kayıp latch, drift ve account reconciliation; broker bilgisi bilinmiyorsa yeni risk yok.",
+      "issue_number": 10,
+      "plan_page": 35
+    },
+    {
+      "id": "V6-EXE-001",
+      "phase_id": "V6-EXE",
+      "scope": "BIST öneri ve hedef/stop izleme; gecikme etiketi ve simülasyon; kullanıcı manuel işlem geçmişi özel kalır.",
+      "issue_number": 10,
+      "plan_page": 36
+    },
+    {
+      "id": "V6-EXE-002",
+      "phase_id": "V6-EXE",
+      "scope": "ABD hisse PAPER mevcut bracket/OCO ve V5 mutabakat regresyonu; idempotency, partial fill, timeout, restart, orphan position.",
+      "issue_number": 10,
+      "plan_page": 36
+    },
+    {
+      "id": "V6-EXE-003",
+      "phase_id": "V6-EXE",
+      "scope": "Opsiyon PAPER V5 pasif adaptör: hesap yetkisi/buying power, OPRA fresh quote, position_intent, seans, DTE, broker sözleşme ve limit preflight.",
+      "issue_number": 10,
+      "plan_page": 36
+    },
+    {
+      "id": "V6-EXE-004",
+      "phase_id": "V6-EXE",
+      "scope": "Opsiyon single-leg day limit; partial entry/exit, cancel/replace, gerçek broker pozisyonu, account lease, hisse ortak bütçe; stop/exit güvenliği ve gap.",
+      "issue_number": 10,
+      "plan_page": 36
+    },
+    {
+      "id": "V6-EXE-005",
+      "phase_id": "V6-EXE",
+      "scope": "MFE/MAE, break-even, trailing ve time/expiry exit deneyleri; gerçek emir maliyeti, implementation shortfall; riski zayıflatma yok.",
+      "issue_number": 10,
+      "plan_page": 36
+    },
+    {
+      "id": "V6-EXE-006",
+      "phase_id": "V6-EXE",
+      "scope": "İşlem geçmişi ve dolum verisi private; simüle, indicative, PAPER, gerçek ayrı; etkinleştirme ancak RELEASE kapısı ve açık onayla.",
+      "issue_number": 10,
+      "plan_page": 36
+    },
+    {
+      "id": "V6-LRN-001",
+      "phase_id": "V6-LRN",
+      "scope": "Karar/sinyal/veto/sonuç olay sözleşmesi; BIST, US, OPT, feed ve sim/PAPER ayrı ID; etiket gecikmesi/censored outcome.",
+      "issue_number": 10,
+      "plan_page": 37
+    },
+    {
+      "id": "V6-LRN-002",
+      "phase_id": "V6-LRN",
+      "scope": "Kapanan işlemler, reddedilen ve açılmayan sinyaller, shadow alternatifler; private gerçek veriyi public'e aktarmadan izinli araştırma yolu.",
+      "issue_number": 10,
+      "plan_page": 37
+    },
+    {
+      "id": "V6-LRN-003",
+      "phase_id": "V6-LRN",
+      "scope": "Optuna: bağımsız motor/study, seed, pruning, bütçe, parametre sınırları; günlük incremental backtest, haftalık tuning, aylık/data-driven eğitim.",
+      "issue_number": 10,
       "plan_page": 37
     },
     {
