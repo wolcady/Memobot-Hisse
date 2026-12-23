@@ -2588,7 +2588,7 @@
       "id": "V6-LRN-006",
       "phase_id": "V6-LRN",
       "title": "Aday onay ve rollback",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 37,
       "evidence": [],
       "acceptance": null,
