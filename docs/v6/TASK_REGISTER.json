@@ -2560,7 +2560,7 @@
       "id": "V6-LRN-004",
       "phase_id": "V6-LRN",
       "title": "Champion–Challenger",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 37,
       "evidence": [],
       "acceptance": "Incomplete experiments/models do not enter Champion–Challenger. Include the V6-NWS-006 paired no-news/news-veto comparison on the same candidate snapshot, locked OOS partition and predeclared costs when complete private point-in-time news coverage and matched outcomes are available. Report false vetoes, missed profitable opportunities, veto precision and incremental net return; do not tune on locked OOS. See V6-XPH-0008. Owner-approved PRB empirical transfer: evaluate BIST/US/OPT calibration (Brier, Log Loss, ECE/reliability) and cost-adjusted EV/net results on authorized immutable snapshots, with mature labels and one-use locked OOS; include NWS-006 paired news-veto evaluation. If real data is unavailable, remain UNKNOWN/BLOCKED; no synthetic-to-empirical claim.",
