@@ -21,3 +21,8 @@ Fewer than 30 independent mature outcomes in any scenario returns `ABSTAIN_INSUF
 Eleven focused deterministic synthetic tests cover net cost arithmetic, probability weighting, stock and option-contract math, long/short options, currency and engine separation, PIT maturity, scenario/contract identity, abstention, repeatable confidence intervals and resource bounds. Synthetic acceptance establishes implementation behavior only. It does not establish actual market distributions, calibrated probabilities, fill likelihood, realized costs, confidence-interval coverage, profitable EV, or locked-OOS performance.
 
 VAL-003 cost arithmetic and VAL-005 metrics/bootstrap conventions inform this contract; OQT-003 contract-level option arithmetic is reused in spirit. No package or provider is added. There is no connection to the production decision, learner, portfolio or order path. CPU-only; GPU NO for bounded scalar arithmetic; target-PC resource measurement UNKNOWN. Main/V5 untouched; Paper Only, 0 TL.
+
+
+## Technical acceptance
+
+Implementation `a1612bc4fd4ec56c303aab5d8221ff04741d3a54`; CI #573 / https://github.com/wolcady/Memobot-Hisse/actions/runs/51257202908; job 158330406703. Governance, full npm test and build passed; 11 focused synthetic tests passed. Acceptance is limited to deterministic contract behavior. Real market distributions, calibrated scenario probabilities, fills, realized costs and economic performance remain UNKNOWN.

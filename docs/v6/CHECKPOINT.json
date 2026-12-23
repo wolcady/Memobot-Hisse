@@ -2,16 +2,16 @@
   "schema_version": "1.1.0",
   "plan_version": "1.1",
   "phase_id": "V6-PRB",
-  "task_id": "V6-PRB-002",
+  "task_id": "V6-PRB-003",
   "branch": "v6-foundation",
-  "base_sha": "a170b576c6f56b5cfda9d95762bad5a2916a8495",
+  "base_sha": "3e6d85fdc02b2508e717c2540701ebecb21ab66d",
   "main_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
-  "head_sha": "2914ebcb5af0e4f7cd1f5e8b2716835eb6a6a5df",
-  "ci_run_id": 51251553570,
+  "head_sha": "a1612bc4fd4ec56c303aab5d8221ff04741d3a54",
+  "ci_run_id": 51257202908,
   "status": "DONE",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "V6-PRB-002 accepted at 2914ebcb5af0e4f7cd1f5e8b2716835eb6a6a5df / CI #571 51251553570, job 158311932530 SUCCESS; governance, full npm test and build PASS. Fourteen focused synthetic tests validate raw, Platt logistic, weighted isotonic and Beta-Binomial calibration comparison, engine/label-definition isolation, temporal maturity, disjoint fit/holdout outcomes, base-rate reporting and n_eff>=300 abstention. Synthetic technical comparison only: no real OOS, method winner, market calibration, cost-adjusted economic benefit or statistical-independence claim. No runtime, model, portfolio, order or Main/V5 changes. CPU only; GPU NO; target-PC measurement UNKNOWN.",
+  "note": "V6-PRB-003 accepted at a1612bc4fd4ec56c303aab5d8221ff04741d3a54 / CI #573 51257202908, job 158330406703 SUCCESS; governance, full npm test and build PASS. Eleven focused synthetic tests validate probability-weighted net EV, explicit stock cost items, contract-premium option PnL with multiplier/side, engine/currency isolation, PIT probability/cost/outcome inputs, scenario identities, insufficient-sample abstention, deterministic stratified percentile bootstrap and workload bounds. Technical synthetic contract only; interval is conditional on fixed scenario probabilities and does not quantify probability-model uncertainty. No actual quote/fill, realized cost, empirical distribution or profitable/locked-OOS result claimed. No provider, dependency, runtime, model, portfolio, order or Main/V5 changes. CPU only; GPU NO; target-PC measurement UNKNOWN.",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",
@@ -30,7 +30,7 @@
     "execution": "CI_ONLY",
     "runtime_change": false,
     "measurement": "UNKNOWN",
-    "reason": "Bounded pure labeling contract; no runtime caller or provider. Target-PC resource measurement remains UNKNOWN.",
+    "reason": "Bounded pure arithmetic and stratified bootstrap for a research-only EV contract; no production caller, provider or external dependency. Target-PC resource measurement remains UNKNOWN.",
     "shared_schedule": "NO_RUNTIME_CHANGE"
   }
 }

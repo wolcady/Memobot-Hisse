@@ -2224,14 +2224,17 @@
       "id": "V6-PRB-003",
       "phase_id": "V6-PRB",
       "title": "Net EV",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 34,
       "evidence": [
-        "11 focused deterministic synthetic tests PASS; local npm run build PASS; awaiting exact branch CI."
+        "11 focused deterministic synthetic tests PASS; local npm run build PASS.",
+        "https://github.com/wolcady/Memobot-Hisse/commit/a1612bc4fd4ec56c303aab5d8221ff04741d3a54",
+        "CI #573, job 158330406703: governance, full npm test and build SUCCESS.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51257202908"
       ],
       "acceptance": "Probability-weighted net EV with explicit scenario weights and itemized costs; BIST/US equity and contract-premium-based OPT paths are engine/currency isolated; all weights, cost assumptions and historical outcomes are mature and point-in-time known by decision. Report scenario means and a deterministic stratified 95% bootstrap interval conditional on fixed probabilities; abstain when any scenario has fewer than 30 independent mature outcomes. Synthetic technical acceptance only; no realized fill or empirical performance claim.",
-      "commit_sha": null,
-      "ci_run_id": null,
+      "commit_sha": "a1612bc4fd4ec56c303aab5d8221ff04741d3a54",
+      "ci_run_id": 51257202908,
       "resource_status": "UNKNOWN"
     },
     {

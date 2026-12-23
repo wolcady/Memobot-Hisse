@@ -32,6 +32,7 @@ Accepted at 2914ebcb5af0e4f7cd1f5e8b2716835eb6a6a5df; CI #571 / run 51251553570,
 
 
 
-## V6-PRB-003 implementation — CI_PENDING
+## V6-PRB-003 acceptance
 
-Implementation is recorded in the next branch commit. It calculates scenario-probability-weighted expected net PnL in integer minor currency units, subtracts explicit BIST/US costs, and uses the named OPT contract’s own premium outcomes, side and multiplier. Scenario weights, cost assumptions and mature historical outcomes must be point-in-time known by decision. A deterministic stratified bootstrap interval is conditional on fixed scenario weights; any scenario with fewer than 30 independent observations abstains. Eleven focused synthetic tests and local build passed; branch CI is pending. No actual quote/fill, market distribution, profitable EV or locked-OOS claim. No runtime/model/order/dependency change; CPU-only, GPU NO, target-PC measurement UNKNOWN.
+Accepted at a1612bc4fd4ec56c303aab5d8221ff04741d3a54; CI #573 / run 51257202908, job 158330406703, governance/full npm test/build SUCCESS. Eleven focused deterministic synthetic tests pass. The evaluator reports probability-weighted net EV, itemized BIST/US cost components, OPT contract-premium outcomes and a stratified 95% bootstrap interval conditional on explicit scenario probabilities. Under 30 independent mature outcomes in any scenario abstains. No actual quote/fill, empirical distribution, economic benefit or locked OOS claim. No dependency or runtime/model/order integration; Main/V5 unchanged. CPU-only; GPU NO; target-PC resource measurement UNKNOWN.
+
