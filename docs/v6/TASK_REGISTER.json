@@ -2786,18 +2786,21 @@
       "id": "V6-UIX-006",
       "phase_id": "V6-UIX",
       "title": "Rapor ve Sistem",
-      "status": "PLANNED",
+      "status": "DONE",
       "plan_page": 39,
       "evidence": [
         "docs/v6/UXF-003-CONTROL-CENTER.md",
         "UXF-003 map/health actual evidence, offline/demo distinct, read-only authority.",
         "docs/v6/UXF-005-CHART-MANUAL.md",
-        "UXF-005 local manual ledger/settings/controls; exact SHA, DPAPI, kill switch semantics; no remote write target."
+        "UXF-005 local manual ledger/settings/controls; exact SHA, DPAPI, kill switch semantics; no remote write target.",
+        "shared/system-report-contract.ts",
+        "server/uix/uix-006-system-report-contract.test.ts",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51450774815"
       ],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
-      "resource_status": "UNKNOWN"
+      "acceptance": "V6-UIX-006 kabul edildi (24.12.2026). shared/system-report-contract.ts, buildSystemReportSnapshot UXF-003 health ve system_map alan gruplarini (V6-UIX-001den beri bu goreve ayrilmisti), UXF-005 report_chart grubunu ve UXF-005in dokuz manuel kontrolunun tamamini (manual_trade, manual_commit, personal_tracking, risk_draft, protection, connections, backup, kill_switch, notification) tek bir SystemReportSnapshota paketler/dogrular; hicbir saglik skoru, sistem haritasi akis olcumu, rapor metrigi veya manuel kontrol is kararini kendisi hesaplamaz. assertNoHealthScoreWithoutInputs \"no numerical health score without defined inputs; unknown stays unknown\" kuralinin somut mekanizmasi: score yalnizca inputs bos degilken sayisal olabilir. assertNoGreenMotionWithoutMeasuredFlow \"never green motion without measured flow\" kuralini sistem haritasi kenarlarinda zorunlu kilar: animated yalnizca measuredFlow true iken true olabilir. report_chart \"measured return type and units\" kuralini yapisal olarak uygular: returnType UNKNOWN iken herhangi bir heatmap/performans degeri tasinamaz. Dokuz manuel kontrolun her birinin sert kurali yapisal hale getirildi: girdi tipi guvenlik alanini (isLive, brokerOrderPlaced, isTrade, appliedSilently, liveAuthorization, actualFileWrite, actualDispatch, autoLiquidation) disarida birakir, builder guvenli degeri sabit doner -- cagiran yanlislikla bile gecersiz kilamaz (V6-UIX-003un activationEligible ve V6-UIX-004un bulut-isi nihailigiyle ayni disiplin). kill_switch: engaged iken blocksNewEntries ve positionMonitoringContinues zorunlu, autoLiquidation her zaman false. FieldState/assertNoPlaceholderForUnknownField (V6-UIX-001in control-center-contract.tsinden) yeniden kullanildi. 37 yeni test PASS, tam npm test 1391/1400 PASS (ayni 2 onceden var olan Linux-only renderer hatasi, ilgisiz, 7 skipped), tsc --noEmit ve npm run build temiz. CROSS_PHASE_REGISTERda bu gorevi hedefleyen hicbir kayit yok (baslamadan once dogrulandi). Hicbir runtime/order/risk-gate/aktivasyon degisikligi yok; yeni bagimlilik yok; gercek broker/piyasa/saglayici baglantisi yok; Paper Only, 0 TL.",
+      "commit_sha": "3ebbb6f99229c4201d15b74213d5e97857023068",
+      "ci_run_id": 51450774815,
+      "resource_status": "NOT_APPLICABLE"
     },
     {
       "id": "V6-UIX-007",
