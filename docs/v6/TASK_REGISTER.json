@@ -2490,7 +2490,7 @@
       "id": "V6-EXE-005",
       "phase_id": "V6-EXE",
       "title": "Çıkış deneyleri",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 36,
       "evidence": [],
       "acceptance": null,
