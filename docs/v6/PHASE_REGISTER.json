@@ -340,7 +340,7 @@
       "id": "V6-EXE",
       "number": 17,
       "title": "İşlem, takip ve çıkış altyapısı",
-      "status": "PLANNED",
+      "status": "DONE",
       "dependencies": [
         "V6-RSK",
         "V6-OQT",

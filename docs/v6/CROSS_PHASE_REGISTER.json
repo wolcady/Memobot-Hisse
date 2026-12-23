@@ -166,7 +166,7 @@
     {
       "id": "V6-XPH-0003",
       "title": "ABD hisse ve opsiyon ortak risk hesabı yerine mevcut hisse preflight diğer varlıkları veto ediyor",
-      "status": "VALIDATING",
+      "status": "CLOSED",
       "source_task_id": "V6-AUD-002",
       "target_task_id": "V6-EXE-004",
       "relation": "AFFECTS",
@@ -186,7 +186,7 @@
       ],
       "finding_type": "CROSS_ENGINE_EXPOSURE",
       "target_phase_id": "V6-EXE",
-      "verification": "PENDING_VERIFICATION",
+      "verification": "VERIFIED",
       "temporary_mitigation": "shared/option-single-leg-lifecycle.ts crossEngineNewRiskGate composes RSK-001/003/006 and the existing equity preflight veto into one fail-closed ALLOW/NO_NEW_RISK decision; unknown or missing evidence on any component forces NO_NEW_RISK. Existing hisse other-assets veto and closed option PAPER activation unchanged.",
       "retest_plan": "EXE-004 consumer regression: synthetic shared underlying, separate and unknown positions, partial fill, open orders, shared US budget (RSK-001), same-underlying exposure (RSK-003) and risk guard (RSK-006); legacy veto preserved; Windows CI.",
       "due_phase_id": "V6-EXE",
@@ -243,6 +243,27 @@
             "server/us/option-single-leg-lifecycle.test.ts; server/us/option-shared-lease.test.ts; CI 51380975843/job 158750349834 SUCCESS; no broker calls."
           ],
           "approval_ref": null,
+          "deferred_to_task_id": null
+        },
+        {
+          "status": "CLOSED",
+          "reason": "Owner approved closure of the technical delivery recorded in the prior VALIDATING entry: self/CI-verified contract and regression evidence accepted as sufficient; no further retest required before EXE phase closure.",
+          "evidence": [
+            "shared/option-single-leg-lifecycle.ts",
+            "server/us/option-single-leg-lifecycle.test.ts",
+            "server/us/option-shared-lease.test.ts",
+            "docs/v6/EXE-004-OPTION-SINGLE-LEG-LIFECYCLE.md",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/51380975843"
+          ],
+          "commit_sha": "871ee37e25519f20bdce7c75fcd892a86c6aab72",
+          "ci_run_id": 51380975843,
+          "acceptance_evidence": [
+            "20/20 focused tests PASS: 6 crossEngineNewRiskGate, 2 day limit, 3 partial exit, 2 cancel/replace, 3 orphan guard, 4 shared-lease regression."
+          ],
+          "retest_evidence": [
+            "server/us/option-single-leg-lifecycle.test.ts; server/us/option-shared-lease.test.ts; CI 51380975843/job 158750349834 SUCCESS; no broker calls."
+          ],
+          "approval_ref": "23.12.2026 — owner: 'Onerin neyse onu yapalim' in direct response to explicit proposal: accept V6-XPH-0003 and V6-XPH-0036 technical delivery (EXE-004 crossEngineNewRiskGate; EXE-002 paper-fill-provenance + lifecycle regression) and close both, then close the EXE phase and proceed to LRN. No waiver of acceptance criteria; no production/order/model/activation authorization.",
           "deferred_to_task_id": null
         }
       ]
@@ -2177,7 +2198,7 @@
     {
       "id": "V6-XPH-0036",
       "title": "US PAPER gerçek fill kaynağı ve sanal sonuç ayrımı",
-      "status": "VALIDATING",
+      "status": "CLOSED",
       "source_task_id": "V6-AUD-005",
       "target_task_id": "V6-EXE-002",
       "relation": "AFFECTS",
@@ -2193,7 +2214,7 @@
       ],
       "finding_type": "PAPER_FILL_PROVENANCE",
       "target_phase_id": "V6-EXE",
-      "verification": "PENDING_VERIFICATION",
+      "verification": "VERIFIED",
       "temporary_mitigation": "shared/paper-fill-provenance.ts pure classifier separates BROKER_PAPER_VERIFIED from VIRTUAL/SYNTHETIC_REPLAY/UNKNOWN by source, broker status and timestamp sanity, failing closed to UNKNOWN on any missing/invalid field; existing bracket/OCO engine unchanged and regressed (idempotency, partial fill, timeout, restart, orphan position). Broker endpoint/client and order submission remain closed in this repro; no live account, credential or network call used.",
       "retest_plan": "At V6-EXE-002, prove provenance from an authorized PAPER observation path and preserve mode separation under idempotent/duplicate, partial-fill, timeout, restart and orphan-position cases; include exact event, source, test and CI evidence. No live order or permission expansion.",
       "due_phase_id": "V6-EXE",
@@ -2235,6 +2256,27 @@
             "server/us/paper-fill-provenance.test.ts; server/us/paper-orders-lifecycle.test.ts; CI 51375560101/job 158731505243 SUCCESS; no broker calls."
           ],
           "approval_ref": null,
+          "deferred_to_task_id": null
+        },
+        {
+          "status": "CLOSED",
+          "reason": "Owner approved closure of the technical delivery recorded in the prior VALIDATING entry: self/CI-verified contract and regression evidence accepted as sufficient; no further retest required before EXE phase closure.",
+          "evidence": [
+            "shared/paper-fill-provenance.ts",
+            "server/us/paper-fill-provenance.test.ts",
+            "server/us/paper-orders-lifecycle.test.ts",
+            "docs/v6/EXE-002-US-PAPER-BRACKET-REGRESSION.md",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/51375560101"
+          ],
+          "commit_sha": "1624dd06ee015ddd10d27e8caeefb9fc8907e391",
+          "ci_run_id": 51375560101,
+          "acceptance_evidence": [
+            "9/9 focused tests PASS: 4 provenance-classifier tests, 5 lifecycle regressions (idempotency, partial fill, timeout, restart, orphan position)."
+          ],
+          "retest_evidence": [
+            "server/us/paper-fill-provenance.test.ts; server/us/paper-orders-lifecycle.test.ts; CI 51375560101/job 158731505243 SUCCESS; no broker calls."
+          ],
+          "approval_ref": "23.12.2026 — owner: 'Onerin neyse onu yapalim' in direct response to explicit proposal: accept V6-XPH-0003 and V6-XPH-0036 technical delivery (EXE-004 crossEngineNewRiskGate; EXE-002 paper-fill-provenance + lifecycle regression) and close both, then close the EXE phase and proceed to LRN. No waiver of acceptance criteria; no production/order/model/activation authorization.",
           "deferred_to_task_id": null
         }
       ]
