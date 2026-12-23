@@ -2,16 +2,16 @@
   "schema_version": "1.1.0",
   "plan_version": "1.1",
   "phase_id": "V6-EXE",
-  "task_id": "V6-EXE-005",
+  "task_id": "V6-EXE-006",
   "branch": "v6-foundation",
-  "base_sha": "871ee37e25519f20bdce7c75fcd892a86c6aab72",
+  "base_sha": "a1496ac2f5606c3c0c206d0b7c7c90872b2932db",
   "main_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
-  "head_sha": "a1496ac2f5606c3c0c206d0b7c7c90872b2932db",
-  "ci_run_id": 51383320109,
+  "head_sha": "b045a6fa2f77fc1d705091c661556b880674f36d",
+  "ci_run_id": 51385531586,
   "status": "DONE",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "V6-EXE-005 accepted at exact task HEAD a1496ac2f5606c3c0c206d0b7c7c90872b2932db / CI 51383320109, job 158758504166: governance, npm test and build PASS. New shared/option-exit-experiment.ts: pure, read-only MFE/MAE (same risk-normalized formula as the existing equity ledger, over the observed bid stream), implementation shortfall (decided exit reference vs realized fill), and an exit-reason bucketed experiment summary comparing break-even/trailing/time-expiry policy variants on real recorded outcomes. No change to option-exit.ts live decision logic, no risk-gate change of any kind. 12/12 focused tests PASS. No new dependency, no Main/V5 change. EXE 5/6, 108/146 (73.97%), phases unchanged 17/24 until EXE fully DONE. Next: V6-EXE-006 (işlem geçmişi ve dolum verisi private; simüle/indicative/PAPER/gerçek ayrı; etkinleştirme ancak RELEASE kapısı ve açık onayla — last EXE task).",
+  "note": "V6-EXE-006 accepted at exact task HEAD b045a6fa2f77fc1d705091c661556b880674f36d / CI 51385531586, job 158766218156: governance, npm test and build PASS. New shared/trade-data-privacy.ts generalizes EXE-001/002s per-engine guards into one SIMULATED/INDICATIVE/PAPER/REAL/UNKNOWN classification (PAPER/REAL only with concrete verified broker evidence, else UNKNOWN) and an explicit releaseActivationGate (ALLOWED only with RELEASE phase reached plus a named, exactly-scoped, fresh owner approval; no default-allow path). A static source-text guard proves zero coupling to the users manual trade history across 8 US/shared EXE files (paper-orders.ts, paper-risk.ts, option-paper.ts, and every pure module from EXE-002 through EXE-006), and a regression pins option-paper.tss enabled=false default. 13/13 focused tests PASS. No new dependency, no behavior change to any existing file, no activation, no Main/V5 change. This is the last EXE task: EXE 6/6, 109/146 (74.66%). EXE phase (number 17) moves to phase-closure next: PHASE-17-CLOSE.md / PHASE-17-HANDOFF.md, PHASE_REGISTER.json V6-EXE -> DONE, phases 17->18/24.",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",
@@ -30,7 +30,7 @@
     "execution": "CI_ONLY",
     "runtime_change": false,
     "measurement": "UNKNOWN",
-    "reason": "Pure in-memory measurement functions over caller-supplied data; no runtime, process, dependency, provider or local activation change. GPU NO. Target-PC resources UNKNOWN.",
+    "reason": "Pure in-memory classification/gate functions plus one static source-text scan; no runtime, process, dependency, provider or local activation change. GPU NO. Target-PC resources UNKNOWN.",
     "shared_schedule": "NO_RUNTIME_CHANGE"
   }
 }

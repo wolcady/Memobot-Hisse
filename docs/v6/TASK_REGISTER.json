@@ -2504,12 +2504,14 @@
       "id": "V6-EXE-006",
       "phase_id": "V6-EXE",
       "title": "Özel işlem kaydı ve onay",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 36,
-      "evidence": [],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "evidence": [
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51385531586"
+      ],
+      "acceptance": "13/13 focused tests PASS: classifyTradeDataSource (SIMULATED/INDICATIVE/PAPER/REAL/UNKNOWN, PAPER/REAL only with concrete verified evidence), releaseActivationGate (ALLOWED only with release phase reached + named fresh exactly-scoped owner approval, else BLOCKED), static cross-file guard proving zero coupling to the manual trade history across 8 US/shared EXE files, enabled=false default regression. Governance/npm test/build SUCCESS. No new dependency, no behavior change to any existing file, no activation, no Main/V5 change.",
+      "commit_sha": "b045a6fa2f77fc1d705091c661556b880674f36d",
+      "ci_run_id": 51385531586,
       "resource_status": "UNKNOWN"
     },
     {
