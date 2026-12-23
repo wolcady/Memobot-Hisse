@@ -2258,10 +2258,12 @@
       "id": "V6-PRB-005",
       "phase_id": "V6-PRB",
       "title": "Açıklama ve drift",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 34,
-      "evidence": [],
-      "acceptance": null,
+      "evidence": [
+        "Five focused deterministic synthetic tests PASS; local TypeScript check PASS. Full local npm test not rerun in this stale Linux checkout; prior full run showed two renderer tests require the Windows-only runtime path; exact Windows branch CI is authoritative."
+      ],
+      "acceptance": "Research-only holdout Brier/ECE, fit-derived PSI drift and deterministic permutation importance that recomputes the supplied model predictor. Enforce feature availability by decision time, label maturity, chronological disjoint partitions and unique identities; abstain on leakage or invalid inputs. Report V5 fallback recommendation on preregistered high PSI without wiring an automatic switch. SHAP NOT_RUN; no dependency/runtime/model/order integration. Synthetic technical evidence only; no real OOS or model superiority claim.",
       "commit_sha": null,
       "ci_run_id": null,
       "resource_status": "UNKNOWN"
