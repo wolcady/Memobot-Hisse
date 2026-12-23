@@ -2476,12 +2476,14 @@
       "id": "V6-EXE-004",
       "phase_id": "V6-EXE",
       "title": "Single-leg ve mutabakat",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 36,
-      "evidence": [],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "evidence": [
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51380975843"
+      ],
+      "acceptance": "20/20 focused tests PASS: crossEngineNewRiskGate (composes RSK-001/003/006 + legacy equity veto into fail-closed ALLOW/NO_NEW_RISK, closing V6-XPH-0003 acceptance), optionDayLimitDecision, optionPartialExitPlan, optionCancelReplaceDecision, optionOrphanPositionGuard, and a 4-test regression proving the existing us_paper_lease mechanism is directly reusable for the required account lease/shared budget. Governance/npm test/build SUCCESS. No new dependency, no behavior change to any existing file, no activation, no Main/V5 change. V6-XPH-0003 moved to VALIDATING (not CLOSED pending owner approval).",
+      "commit_sha": "871ee37e25519f20bdce7c75fcd892a86c6aab72",
+      "ci_run_id": 51380975843,
       "resource_status": "UNKNOWN"
     },
     {

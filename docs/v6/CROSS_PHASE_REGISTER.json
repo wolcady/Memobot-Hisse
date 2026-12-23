@@ -166,7 +166,7 @@
     {
       "id": "V6-XPH-0003",
       "title": "ABD hisse ve opsiyon ortak risk hesabı yerine mevcut hisse preflight diğer varlıkları veto ediyor",
-      "status": "IN_PROGRESS",
+      "status": "VALIDATING",
       "source_task_id": "V6-AUD-002",
       "target_task_id": "V6-EXE-004",
       "relation": "AFFECTS",
@@ -186,8 +186,8 @@
       ],
       "finding_type": "CROSS_ENGINE_EXPOSURE",
       "target_phase_id": "V6-EXE",
-      "verification": "VERIFIED",
-      "temporary_mitigation": "Mevcut hisse other-assets vetosu ve opsiyon PAPER kapalı tutulur; izin/risk artırımı yok.",
+      "verification": "PENDING_VERIFICATION",
+      "temporary_mitigation": "shared/option-single-leg-lifecycle.ts crossEngineNewRiskGate composes RSK-001/003/006 and the existing equity preflight veto into one fail-closed ALLOW/NO_NEW_RISK decision; unknown or missing evidence on any component forces NO_NEW_RISK. Existing hisse other-assets veto and closed option PAPER activation unchanged.",
       "retest_plan": "EXE-004 consumer regression: synthetic shared underlying, separate and unknown positions, partial fill, open orders, shared US budget (RSK-001), same-underlying exposure (RSK-003) and risk guard (RSK-006); legacy veto preserved; Windows CI.",
       "due_phase_id": "V6-EXE",
       "related_id": null,
@@ -222,6 +222,27 @@
           "acceptance_evidence": [],
           "retest_evidence": [],
           "approval_ref": "2026-12-23 — owner: 'Guvenlik durumuna bak ve yeni goreve basla fazi kapatmadan baska fazda tamamlanacak gorevler varsa onlari kayitlarini gir' (direct instruction to record other-phase work before RSK closure).",
+          "deferred_to_task_id": null
+        },
+        {
+          "status": "VALIDATING",
+          "reason": "EXE-004 delivers crossEngineNewRiskGate, the consumer-level fail-closed combined preflight over RSK-001/003/006 plus the preserved legacy equity veto, with focused regression proving any blocked/unknown/missing component or the legacy veto alone forces NO_NEW_RISK, self/CI-verified. Not CLOSED: no explicit owner approval for closure has been sought or given.",
+          "evidence": [
+            "shared/option-single-leg-lifecycle.ts",
+            "server/us/option-single-leg-lifecycle.test.ts",
+            "server/us/option-shared-lease.test.ts",
+            "docs/v6/EXE-004-OPTION-SINGLE-LEG-LIFECYCLE.md",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/51380975843"
+          ],
+          "commit_sha": "871ee37e25519f20bdce7c75fcd892a86c6aab72",
+          "ci_run_id": 51380975843,
+          "acceptance_evidence": [
+            "20/20 focused tests PASS: 6 crossEngineNewRiskGate, 2 day limit, 3 partial exit, 2 cancel/replace, 3 orphan guard, 4 shared-lease regression."
+          ],
+          "retest_evidence": [
+            "server/us/option-single-leg-lifecycle.test.ts; server/us/option-shared-lease.test.ts; CI 51380975843/job 158750349834 SUCCESS; no broker calls."
+          ],
+          "approval_ref": null,
           "deferred_to_task_id": null
         }
       ]
