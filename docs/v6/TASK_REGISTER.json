@@ -2241,10 +2241,12 @@
       "id": "V6-PRB-004",
       "phase_id": "V6-PRB",
       "title": "Meta-label challenger",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 34,
-      "evidence": [],
-      "acceptance": null,
+      "evidence": [
+        "Five focused deterministic synthetic tests PASS; local TypeScript/Vite build PASS. Full local npm test: 788 pass, 7 skip, 2 renderer tests could not run because this Linux checkout lacks the Windows-only runtime/borsapy-venv/Scripts/python.exe; exact Windows branch CI pending."
+      ],
+      "acceptance": "Research-only meta-label comparison of regularized logistic and bounded deterministic RF on chronological fit/holdout data, with inverse-frequency fit-only class weights, engine/instrument isolation, leakage rejection and insufficient-class abstention. Map probability to accept/reject/reduced-size without changing or originating the base signal. External LightGBM/XGBoost/CatBoost status explicit NOT_RUN; no dependency, runtime, model or order integration. Synthetic technical evidence only; no empirical OOS or market-performance claim.",
       "commit_sha": null,
       "ci_run_id": null,
       "resource_status": "UNKNOWN"
