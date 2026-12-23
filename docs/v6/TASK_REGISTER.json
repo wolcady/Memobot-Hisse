@@ -2310,7 +2310,8 @@
         "Task CI acceptance is pending. Real account identity/capital, open-order/position reconciliation and target-PC performance remain UNKNOWN. No runtime, broker, model, data, dependency, V5 or Main activation.",
         "Implementation commit 15c018cbea4ea0c015b2553a2b00fa6ba77d4662 triggered CI #586 and failed at GOV-004 checkpoint partial-reference validation; no tests/build ran.",
         "Checkpoint retained last accepted PRB-006 reference (73567141854111c968081bcff199f78a63ca06e3 / CI #584). CI #587 showed governance, npm test and build success was blocked solely by the GOV-004 self-test's negative mutation expecting a non-null CI reference; checkpoint was corrected to preserve the previous accepted pair.",
-        "Exact task acceptance CI #588 (https://github.com/wolcady/Memobot-Hisse/actions/runs/51291411418) on 0d5661f28d3091fca163a4119b8228ee96a392bb: Validate V6 governance registers PASS, npm test PASS, npm run build PASS; job 158443326771 SUCCESS."
+        "Exact task acceptance CI #588 (https://github.com/wolcady/Memobot-Hisse/actions/runs/51291411418) on 0d5661f28d3091fca163a4119b8228ee96a392bb: Validate V6 governance registers PASS, npm test PASS, npm run build PASS; job 158443326771 SUCCESS.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51291411418"
       ],
       "acceptance": "Three distinct engine budgets and currencies; BIST recommendation-only and separate from US; US equity/options share one pool and are counted once; no V5 ceiling is exceeded; unknown, stale, future, invalid or mismatched account/FX evidence blocks allocation. Synthetic unit tests do not establish real account capital or runtime activation.",
       "commit_sha": "0d5661f28d3091fca163a4119b8228ee96a392bb",
