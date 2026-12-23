@@ -2296,7 +2296,9 @@
         "Chain: mailparser 3.15.0 (latest 3.15.9 still pins html-to-text 10.0.1) -> html-to-text 10.0.1 (htmlparser2 ^10.1.0) -> htmlparser2 10.1.0 -> domutils 3.2.2; domutils 4.1.0 needs htmlparser2 12 line",
         "2026-12-23 scratch-only test: npm override domutils 4.1.0 installs; mail/bulletin tests 6/6 and full suite 862 (853 pass, 7 skip, 2 known Linux renderer failures) unchanged; domhandler 5.0.3 and 6.0.1 coexist (compatibility risk). Not committed.",
         "V6-ADR-0052",
-        "server/bulletins/mail-html-hardening.test.ts"
+        "server/bulletins/mail-html-hardening.test.ts",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51367390295",
+        "CI 51367390295 / job 158703050237 at f1f04ed8ec9aeba81f725a40c77d21946119244d SUCCESS: governance (verifier 13 checks), SEC-003 npm SBOM IDENTITY_COVERAGE_PASS 191/191, OSV 200/200 queried ACCEPTED_RESIDUAL_ONLY (findings 0; accepted pillow 13.0.0 GHSA-rr9w-vmjp-9cg9), SBOM/license evidence 0 missing license metadata, npm test 878/872 pass/6 skip/0 fail, build."
       ],
       "finding_type": "DEPENDENCY_SUPPLY_CHAIN",
       "target_phase_id": "V6-OPS",
@@ -2354,7 +2356,9 @@
         "V6-RISK-0012",
         "V6-ADR-0052",
         "scripts/v6-python-requirements.py",
-        "scripts/v6-osv-audit.py"
+        "scripts/v6-osv-audit.py",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51367390295",
+        "CI 51367390295 / job 158703050237 at f1f04ed8ec9aeba81f725a40c77d21946119244d SUCCESS: governance (verifier 13 checks), SEC-003 npm SBOM IDENTITY_COVERAGE_PASS 191/191, OSV 200/200 queried ACCEPTED_RESIDUAL_ONLY (findings 0; accepted pillow 13.0.0 GHSA-rr9w-vmjp-9cg9), SBOM/license evidence 0 missing license metadata, npm test 878/872 pass/6 skip/0 fail, build."
       ],
       "finding_type": "DEPENDENCY_SUPPLY_CHAIN",
       "target_phase_id": "V6-OPS",
@@ -2463,7 +2467,9 @@
         "V6-ADR-0052",
         "https://github.com/TauricResearch/TradingAgents/tree/c4544913a14ed3df5f1ed7b9e8483270ce20682a",
         "PyPI JSON API 2026-12-23: tradingagents, TradingAgents and trading-agents return 404",
-        "Observed archive sha256 d1fc7f149b0df3bd4f79f91ffd42569fda7555255bbc10eadfe0e508af625745 (pip direct_url.json)"
+        "Observed archive sha256 d1fc7f149b0df3bd4f79f91ffd42569fda7555255bbc10eadfe0e508af625745 (pip direct_url.json)",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51367390295",
+        "CI 51367390295 / job 158703050237 at f1f04ed8ec9aeba81f725a40c77d21946119244d SUCCESS: governance (verifier 13 checks), SEC-003 npm SBOM IDENTITY_COVERAGE_PASS 191/191, OSV 200/200 queried ACCEPTED_RESIDUAL_ONLY (findings 0; accepted pillow 13.0.0 GHSA-rr9w-vmjp-9cg9), SBOM/license evidence 0 missing license metadata, npm test 878/872 pass/6 skip/0 fail, build."
       ],
       "finding_type": "DEPENDENCY_SUPPLY_CHAIN",
       "target_phase_id": "V6-OPS",

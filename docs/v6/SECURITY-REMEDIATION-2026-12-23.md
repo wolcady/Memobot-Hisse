@@ -41,3 +41,7 @@ GHSA-rr9w-vmjp-9cg9 / CVE-2026-137940 has no patched release (13.0.0 is the late
 ## Not changed and remaining
 
 Main still carries domutils 3.2.2, the name-only tradingagents pin and Pillow 13.0.0; its Dependabot alerts remain until REL-003. Final verification: OPS-005 on the target host, REL-002 e-mail regression, REL-003 Main merge. All three XPH records are VALIDATING / PENDING_VERIFICATION, not closed. No runtime activation, order, model, paid resource or Main/V5 change. Paper Only, 0 TL.
+
+## CI evidence
+
+Remediation commit `f1f04ed8ec9aeba81f725a40c77d21946119244d`, Windows CI [51367390295](https://github.com/wolcady/Memobot-Hisse/actions/runs/51367390295) / job `158703050237` SUCCESS: governance (verifier 13 checks), SEC-003 npm SBOM identity coverage 191/191, real OSV query 200/200 with status `ACCEPTED_RESIDUAL_ONLY` (no open finding; only pillow 13.0.0 GHSA-rr9w-vmjp-9cg9 accepted), SBOM/license evidence with no missing license metadata, npm test 878 total / 872 pass / 6 skip / 0 fail, build.

@@ -2028,7 +2028,9 @@
         "scripts/watchdog.mjs",
         "V6-XPH-0039",
         "V6-XPH-0040",
-        "V6-XPH-0042"
+        "V6-XPH-0042",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51367390295",
+        "CI 51367390295 / job 158703050237 at f1f04ed8ec9aeba81f725a40c77d21946119244d SUCCESS: governance (verifier 13 checks), SEC-003 npm SBOM IDENTITY_COVERAGE_PASS 191/191, OSV 200/200 queried ACCEPTED_RESIDUAL_ONLY (findings 0; accepted pillow 13.0.0 GHSA-rr9w-vmjp-9cg9), SBOM/license evidence 0 missing license metadata, npm test 878/872 pass/6 skip/0 fail, build."
       ],
       "owner": "V6-RSK",
       "source_task_id": "V6-RSK-006",
@@ -2050,8 +2052,8 @@
             "V6-XPH-0042"
           ],
           "approval_ref": "2026-12-23 18:05 — owner: 'Tum guvenlikle ilgili durumlari cozmen icin sana tam yetki veriyorum kaliteden odun verme ve master plana aykiri hareket etme' (full authority for security remediation; Master Plan constraints, including protected Main/V5, retained).",
-          "commit_sha": null,
-          "ci_run_id": null
+          "commit_sha": "f1f04ed8ec9aeba81f725a40c77d21946119244d",
+          "ci_run_id": 51367390295
         }
       ],
       "approval_ref": "2026-12-23 18:05 — owner: 'Tum guvenlikle ilgili durumlari cozmen icin sana tam yetki veriyorum kaliteden odun verme ve master plana aykiri hareket etme' (full authority for security remediation; Master Plan constraints, including protected Main/V5, retained).",
