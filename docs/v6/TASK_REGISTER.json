@@ -2602,12 +2602,14 @@
       "id": "V6-ORC-001",
       "phase_id": "V6-ORC",
       "title": "Bağımsız skor",
-      "status": "PLANNED",
+      "status": "DONE",
       "plan_page": 38,
-      "evidence": [],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "evidence": [
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51410966426"
+      ],
+      "acceptance": "shared/orchestrator-score-contract.ts native olarak eklendi: buildEngineScoreEnvelope (bir motorun zaten hesaplanmis skor/EV/rejim/strateji agirligi ciktisini sadece paketler/dogrular; hicbir skor/EV/rejim/agirlik kendisi hesaplamaz), assertNoCrossEngineMixing (ayni engine+instrumentId+computedAt ucluisunun tekrarini reddeder -- \"double counting 0\" kabulunun somut mekanizmasi) ve summarizeEngineTelemetry (ORC-006 icin motor basina telemetry ozeti). Engine kimligi risk-budget.ts RiskBudgetEngine (BIST/US_EQUITY/US_OPTIONS), kaynak siniflandirmasi trade-data-privacy.ts TradeDataClass ile paylasilir; regimeLabel/strategyWeights motora-ozel serbest deger kalir, paylasilan enum degil -- her motor kendi skor/rejim/agirlik mantigini tamamen bagimsiz tutar (server/monitor.ts, server/us/decision-v2.ts, server/us/option-score.ts, ...). Yeni repo bagimliligi yok (V6-R16 scikit-learn zaten production icin REJECT edildi). 16 odakli test PASS; gercek motor/risk/order baglama yok -- ORC-003 bu sozlesmeyi veto/EV kararina baglayacak katman. CI: Windows tests and build SUCCESS (governance + npm test + npm run build).",
+      "commit_sha": "4555812b507ddb383308112c1919fa65524595e4",
+      "ci_run_id": 51410966426,
       "resource_status": "UNKNOWN"
     },
     {
