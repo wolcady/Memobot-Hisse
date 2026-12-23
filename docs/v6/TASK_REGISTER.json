@@ -2748,18 +2748,21 @@
       "id": "V6-UIX-004",
       "phase_id": "V6-UIX",
       "title": "Bulut Optimizasyonu",
-      "status": "PLANNED",
+      "status": "DONE",
       "plan_page": 39,
       "evidence": [
         "docs/v6/UXF-003-CONTROL-CENTER.md",
         "UXF-003 cloud and resource state/units/as-of; XPH-0019 and OPS-001 evidence mandatory, unknown not estimated.",
         "docs/v6/UXF-004-QUANT-LAB.md",
-        "UXF-004 actual queue/checkpoint/partial/failed and artifact states, no DEMO as real; XPH-0019 retained."
+        "UXF-004 actual queue/checkpoint/partial/failed and artifact states, no DEMO as real; XPH-0019 retained.",
+        "shared/cloud-resource-contract.ts",
+        "server/uix/uix-004-cloud-resource-contract.test.ts",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51442561043"
       ],
-      "acceptance": "Gerçek parça/checkpoint/runner/timeout/retry/incomplete; tahminler etiketli. Ayrıntı: docs/v6/CLOUD_BACKTEST_PROTOCOL.md; gerçek test kanıtı görevde eklenir.",
-      "commit_sha": null,
-      "ci_run_id": null,
-      "resource_status": "UNKNOWN"
+      "acceptance": "Gerçek parça/checkpoint/runner/timeout/retry/incomplete; tahminler etiketli. Ayrıntı: docs/v6/CLOUD_BACKTEST_PROTOCOL.md; gerçek test kanıtı görevde eklenir. CloudResourceSnapshot (cloudJob + resources[]) UXF-003'ün V6-UIX-004'ü hedefleyen son iki alan grubunu (cloud, resources) paketler/doğrular; hiçbir ilerleme, CPU/RSS ölçümü veya kota değeri kendisi hesaplamaz. CloudJobState UXF-004'ün kendi sekiz-değerli yaşam döngüsünü (QUEUED/RUNNING/INCOMPLETE/FAILED/CANCELLED/BLOCKED/DONE_VERIFIED/UNKNOWN) birebir sabitler. assertNoFakeCloudSuccess \"sahte başarı yok\"/\"yapay %100 yok\" kuralının somut mekanizması: doğrulanmış ilerleme asla toplamı geçemez, tam eşleşme yalnız DONE_VERIFIED durumunda geçerlidir, finalArtifactRef yalnız DONE_VERIFIED görevde var olabilir — V6-XPH-0019'un (\"nihai başarı yalnız tam sonuç\") kabulünün birebir karşılığı; bulgu kendisi OPEN/non-blocking kalır, retest_plan'i V6-REP-002'yi adlandırdığından tek taraflı kapatılmadı. assertNoProcessScopeMixing LIVE ve RESEARCH süreç ağacı kayıtlarının asla birleşmemesini/tekrarlanmamasını sağlar (\"host versus Hisse process tree and live/research distinction\"). FieldState/assertNoPlaceholderForUnknownField V6-UIX-001'in control-center-contract.ts'inden yeniden kullanıldı (\"no inferred target-host usage\"). 25 yeni test PASS, HEAD e9175a350d106b6ed4b4dd38ca75eb605cdfbc4e, CI 51442561043 SUCCESS. Hiçbir runtime/order/risk-gate/aktivasyon değişikliği yok; yeni bağımlılık yok; yerel kaynak tahsisi/toplayıcı yok; Paper Only, 0 TL.",
+      "commit_sha": "e9175a350d106b6ed4b4dd38ca75eb605cdfbc4e",
+      "ci_run_id": 51442561043,
+      "resource_status": "NOT_APPLICABLE"
     },
     {
       "id": "V6-UIX-005",
