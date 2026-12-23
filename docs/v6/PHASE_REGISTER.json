@@ -360,7 +360,7 @@
       "id": "V6-LRN",
       "number": 18,
       "title": "Otonom öğrenme, deney ve model sicili",
-      "status": "PLANNED",
+      "status": "DONE",
       "dependencies": [
         "V6-CLD",
         "V6-VAL",

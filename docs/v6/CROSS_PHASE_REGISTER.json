@@ -486,11 +486,11 @@
       "title": "V5 replay/araştırma kıyaslarında kilitli final OOS ve deney düzeyi çoklu test kontrolü henüz kanıtlanmadı",
       "status": "IN_PROGRESS",
       "source_task_id": "V6-AUD-005",
-      "target_task_id": "V6-LRN-004",
+      "target_task_id": "V6-REL-005",
       "relation": "AFFECTS",
       "severity": "MEDIUM",
       "blocking": false,
-      "owner": "V6-LRN",
+      "owner": "V6-REL",
       "acceptance": "Üç motor için ayrı immutable snapshot, kronolojik train/validation/locked OOS, purge/embargo ve deney/fold manifest; label availability, overlap, multiple testing değerlendirmesi. OOS tekrar tuning girdisi olmaz. PRB gerçek doğrulaması: BIST/US/OPT ayrı gerçek snapshotlarda calibration reliability (Brier, Log Loss, ECE) ve maliyet sonrası EV/net sonuçlar; örneklem yetersizse abstain/UNKNOWN.",
       "evidence": [
         "docs/v6/AUD-005-DATA-LEARNING-AUDIT.md",
@@ -519,14 +519,15 @@
         "server/news/no-news-oos.test.ts",
         "V6-NWS-006 evaluator CI 51171597877/job 158042606983 SUCCESS; synthetic only, no empirical effect claim.",
         "V6-ADR-0048 / V6-CHG-0024 — owner-approved transfer of empirical NWS comparison to V6-LRN-004.",
-        "V6-ADR-0049 / V6-CHG-0025 — owner-approved PRB technical close and empirical OOS transfer to LRN-004; 2026-12-23."
+        "V6-ADR-0049 / V6-CHG-0025 — owner-approved PRB technical close and empirical OOS transfer to LRN-004; 2026-12-23.",
+        "V6-ADR-0053 -- owner-directed 2026-12-23 21:19 retarget to V6-REL-005 (Model onayi), the plan's own real-data model-approval gate; no real connection attempted or claimed."
       ],
       "finding_type": "VALIDATION_SCOPE",
-      "target_phase_id": "V6-LRN",
+      "target_phase_id": "V6-REL",
       "verification": "PENDING_VERIFICATION",
       "temporary_mitigation": "V5 shadow/frozen evidence korunur, CI veya mevcut holdout başarıları model aktivasyonuna çevrilmez.",
-      "retest_plan": "VAL-002/004/006: sentetik delayed labels, overlapping horizons, repeated selection, train/test boundaries; gerçek veri kanıtı ayrı. V6-LRN-004: actual authorized immutable per-engine snapshots, complete experiment and fold family (including failures), valid trial evidence, persistent trusted registry and single-use locked OOS with overlap/tuning veto, model comparison/stress and original PIT/label/embargo retest; REL-005 model gate remains separate. V6-NWS-006: when private point-in-time replay/feed inputs are available, compare the identical baseline candidate snapshot with and without the news-veto overlay on the locked OOS window; verify complete source coverage and decision-time availability, fixed costs, false vetoes, missed profitable opportunities, veto precision and incremental net return. Preserve the one-use/no-tuning locked OOS rule. Bot currently offline; this retest is pending, not waived. PRB follow-up (owner-approved 2026-12-23): at LRN-004, evaluate PRB-002/003/005 calibration and cost-adjusted EV on authorized per-engine immutable snapshots; report Brier, Log Loss, ECE/reliability, net EV and uncertainty under preregistered costs and mature labels. Keep locked OOS single-use and exclude it from tuning. If bot data is still unavailable, retain UNKNOWN/BLOCKED and do not claim performance. This is an explicit carry-forward, not a waiver.",
-      "due_phase_id": "V6-LRN",
+      "retest_plan": "VAL-002/004/006: sentetik delayed labels, overlapping horizons, repeated selection, train/test boundaries; gerçek veri kanıtı ayrı. V6-LRN-004: actual authorized immutable per-engine snapshots, complete experiment and fold family (including failures), valid trial evidence, persistent trusted registry and single-use locked OOS with overlap/tuning veto, model comparison/stress and original PIT/label/embargo retest; REL-005 model gate remains separate. V6-NWS-006: when private point-in-time replay/feed inputs are available, compare the identical baseline candidate snapshot with and without the news-veto overlay on the locked OOS window; verify complete source coverage and decision-time availability, fixed costs, false vetoes, missed profitable opportunities, veto precision and incremental net return. Preserve the one-use/no-tuning locked OOS rule. Bot currently offline; this retest is pending, not waived. PRB follow-up (owner-approved 2026-12-23): at LRN-004, evaluate PRB-002/003/005 calibration and cost-adjusted EV on authorized per-engine immutable snapshots; report Brier, Log Loss, ECE/reliability, net EV and uncertainty under preregistered costs and mature labels. Keep locked OOS single-use and exclude it from tuning. If bot data is still unavailable, retain UNKNOWN/BLOCKED and do not claim performance. This is an explicit carry-forward, not a waiver. Retarget 2026-12-23: execution of this retest now sits at V6-REL-005 (Model onayi), the Master Plan's own real-data/model-approval gate referenced in this plan since the V6-LRN-004 design ('REL-005 model gate remains separate'); V6-LRN closes technically with this retest carried forward, not waived.",
+      "due_phase_id": "V6-REL",
       "related_id": null,
       "history": [
         {
@@ -656,7 +657,8 @@
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/50553537696",
         "docs/v6/OQT-006-CHAIN-REPLAY.md",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/51121030138",
-        "User explicitly approved on 22.12.2026: defer unresolved V6-XPH-0010 to V6-LRN-004. This is a deferral only, not evidence of actual chain coverage, entitlement, replay completion or performance."
+        "User explicitly approved on 22.12.2026: defer unresolved V6-XPH-0010 to V6-LRN-004. This is a deferral only, not evidence of actual chain coverage, entitlement, replay completion or performance.",
+        "V6-ADR-0053/V6-CHG-0027 -- deferral destination corrected from V6-LRN-004 to V6-REL-005, consistent with V6-XPH-0011."
       ],
       "finding_type": "OPTION_CHAIN_ARCHIVE",
       "target_phase_id": "V6-OQT",
@@ -738,7 +740,8 @@
           "evidence": [
             "docs/v6/OQT-006-CHAIN-REPLAY.md",
             "docs/v6/PHASE-13-CLOSE.md",
-            "User explicitly approved on 22.12.2026: defer unresolved V6-XPH-0010 to V6-LRN-004. This is a deferral only, not evidence of actual chain coverage, entitlement, replay completion or performance."
+            "User explicitly approved on 22.12.2026: defer unresolved V6-XPH-0010 to V6-LRN-004. This is a deferral only, not evidence of actual chain coverage, entitlement, replay completion or performance.",
+            "V6-ADR-0053/V6-CHG-0027 -- deferral destination updated from V6-LRN-004 to V6-REL-005, since the linked follow-up (V6-XPH-0011) was retargeted there for the same real-data reason."
           ],
           "commit_sha": null,
           "ci_run_id": null,
@@ -747,7 +750,7 @@
             "OQT-006 CI 51121030138/job 157866392703 SUCCESS: empty data catalog and fail-closed replay scope; no actual rejected-candidate archive or rights verification."
           ],
           "approval_ref": "User explicitly approved on 22.12.2026: defer unresolved V6-XPH-0010 to V6-LRN-004. This is a deferral only, not evidence of actual chain coverage, entitlement, replay completion or performance.",
-          "deferred_to_task_id": "V6-LRN-004"
+          "deferred_to_task_id": "V6-REL-005"
         }
       ]
     },
@@ -756,11 +759,11 @@
       "title": "V5 öğrenme yolları ayrı yerel arşiv ve kalibrasyonlar; V6 ortak olay/manifest ve onaylı model yaşam döngüsü henüz yok",
       "status": "OPEN",
       "source_task_id": "V6-AUD-005",
-      "target_task_id": "V6-LRN-001",
+      "target_task_id": "V6-REL-005",
       "relation": "AFFECTS",
       "severity": "MEDIUM",
       "blocking": false,
-      "owner": "V6-LRN",
+      "owner": "V6-REL",
       "acceptance": "BIST/US/OPT ayrı karar/veto/outcome event IDs ve label as-of, feed/execution/version lineage; immutable dataset/model manifest, hash/seed, approval/drift/rollback; target frequency ve net win ayrı etiket.",
       "evidence": [
         "docs/v6/AUD-005-DATA-LEARNING-AUDIT.md",
@@ -769,14 +772,15 @@
         "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us/option-learning.ts",
         "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us/options-strategy.ts",
         "docs/v6/MODEL_REGISTRY.json",
-        "docs/v6/DATASET_REGISTER.json"
+        "docs/v6/DATASET_REGISTER.json",
+        "V6-ADR-0053/V6-CHG-0027 -- retargeted to V6-REL-005 (Model onayi): LRN-001 (shared/learning-event-contract.ts), LRN-005 (shared/model-registry-contract.ts) and LRN-006 (shared/candidate-activation-contract.ts) now implement the structural requirement (separate event lineage, immutable manifest/registry, approval/drift/rollback) on synthetic data; actual host archive and statistical performance remain unresolved and require real data access this session does not have."
       ],
       "finding_type": "LEARNING_LINEAGE",
-      "target_phase_id": "V6-LRN",
+      "target_phase_id": "V6-REL",
       "verification": "VERIFIED",
       "temporary_mitigation": "Mevcut V5 modelleri baseline; yeni model aktive edilmez. Opsiyon scoreProfiles sıralaması ve legacy adjustment ayrımı korunur; gerçek model/dataset sicili boş bırakılır.",
       "retest_plan": "LRN-001/002/004/006 ve PRB-001/002: duplicate/censored/unverified, feed mix, late label, artifact hash, shadow/active and user approval negative tests.",
-      "due_phase_id": "V6-LRN",
+      "due_phase_id": "V6-REL",
       "related_id": null,
       "history": [
         {
@@ -2286,23 +2290,24 @@
       "title": "Opsiyon replay için reddedilen zincir adaylarının tarihsel karar snapshot'ı LRN-004 kapsamında kanıtlanmalı",
       "status": "OPEN",
       "source_task_id": "V6-AUD-005",
-      "target_task_id": "V6-LRN-004",
+      "target_task_id": "V6-REL-005",
       "relation": "AFFECTS",
       "severity": "MEDIUM",
       "blocking": false,
-      "owner": "V6-LRN",
+      "owner": "V6-REL",
       "acceptance": "V6-XPH-0010 ile bağlantılı takip: izinli as-of chain/aday/red nedeni, quote/Greeks/IV/dayanak/metadata/coverage hash ve feed saklama; lisans ve erişim bilinmiyorsa bloklu; tüm evren backtest iddiası yok.",
       "evidence": [
         "docs/v6/OQT-006-CHAIN-REPLAY.md",
         "docs/v6/PHASE-13-CLOSE.md",
-        "User explicitly approved on 22.12.2026: defer unresolved V6-XPH-0010 to V6-LRN-004; linked follow-up retains the unresolved archive requirement."
+        "User explicitly approved on 22.12.2026: defer unresolved V6-XPH-0010 to V6-LRN-004; linked follow-up retains the unresolved archive requirement.",
+        "V6-ADR-0053/V6-CHG-0027 -- retargeted to V6-REL-005 (Model onayi): this finding needs an actual immutable option-chain archive, which V6-LRN tasks have no further technical contract to build; real archive/entitlement access this session does not have."
       ],
       "finding_type": "OPTION_CHAIN_ARCHIVE",
-      "target_phase_id": "V6-LRN",
+      "target_phase_id": "V6-REL",
       "verification": "PENDING_VERIFICATION",
       "temporary_mitigation": "Actual historical option-chain scanning remains blocked until authorized immutable chain/candidate/rejection evidence is available; synthetic and admitted-position trace replay stay separate.",
       "retest_plan": "V6-LRN-004: preserve immutable per-engine option snapshots with accepted/rejected candidates, rejection reason, quote/Greeks/IV/underlying, source/availability/observed timestamps, coverage hash and distinct feed. Unknown rights or incomplete coverage must block.",
-      "due_phase_id": "V6-LRN",
+      "due_phase_id": "V6-REL",
       "related_id": "V6-XPH-0010",
       "history": [
         {

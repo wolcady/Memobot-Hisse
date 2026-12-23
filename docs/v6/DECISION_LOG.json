@@ -2068,6 +2068,42 @@
       ],
       "consequences": "V6-XPH-0039, V6-XPH-0040 and V6-XPH-0042 move to VALIDATING; final verification at OPS-005 on the target host, REL-002 e-mail regression and REL-003 Main merge. Existing target-host us-research venv is re-verified by watchdog; a non-matching install is never upgraded in place (new venv from the pinned manifest). Adopt a patched Pillow as soon as one is published; acceptance is re-tested at OPS-005 and REL-001. No runtime activation, order, model, paid resource or Main/V5 change.",
       "supersedes": null
+    },
+    {
+      "id": "V6-ADR-0053",
+      "title": "Retarget the three real-data-pending V6-LRN findings to V6-REL-005",
+      "status": "DONE",
+      "phase_id": "V6-LRN",
+      "rationale": "V6-LRN is 6/6 technically complete on synthetic contracts. Three incoming findings (V6-XPH-0008, V6-XPH-0037, V6-XPH-0011) remain open only because they need real market/bot/data access this sandboxed session does not have; none has further technical work V6-LRN can perform. The owner asked that these be moved to the phase where that real-data work actually happens, rather than attempting any real connection from here. V6-REL-005 (Model onayi) is the plan's own real-data/model-approval gate, already named in V6-XPH-0008's own retest plan.",
+      "evidence": [
+        "docs/v6/CROSS_PHASE_REGISTER.json#V6-XPH-0008",
+        "docs/v6/CROSS_PHASE_REGISTER.json#V6-XPH-0037",
+        "docs/v6/CROSS_PHASE_REGISTER.json#V6-XPH-0011",
+        "docs/v6/TASK_REGISTER.json#V6-REL-005"
+      ],
+      "owner": "V6-LRN",
+      "source_task_id": "V6-LRN-004",
+      "approval_ref": "2026-12-23 21:16-21:29 -- owner asked to move this finding and the other two with the same real-data blocker to the appropriate phase, after confirming no real connection is to be attempted from this session.",
+      "category": "SCOPE",
+      "alternatives": [
+        "Leave all three findings targeted at V6-LRN indefinitely (rejected: blocks phase closure with no further LRN task able to act on them).",
+        "Attempt any real data/bot connection from this sandboxed session (rejected: no credentials or access exist here; owner did not ask for this).",
+        "Close or waive the findings outright (rejected: no real-data evidence exists for any of the three)."
+      ],
+      "consequences": "All three findings keep their original status (not CLOSED/DEFERRED/waived) and move to target_task_id V6-REL-005, target_phase_id/due_phase_id/owner V6-REL. PHASE_REGISTER.json V6-LRN -> DONE. The real retests execute at V6-REL-005 once real data/bot access exists, as a separate owner-gated step.",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "All three findings retargeted to the plan's own real-data gate; no real connection established from this session.",
+          "evidence": [
+            "docs/v6/CROSS_PHASE_REGISTER.json#V6-XPH-0008"
+          ],
+          "approval_ref": "2026-12-23 21:16-21:29 -- owner asked to move this finding and the other two with the same real-data blocker to the appropriate phase.",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     }
   ]
 }

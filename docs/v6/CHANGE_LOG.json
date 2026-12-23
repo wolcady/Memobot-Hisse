@@ -2240,6 +2240,47 @@
           "ci_run_id": 51367390295
         }
       ]
+    },
+    {
+      "id": "V6-CHG-0027",
+      "title": "Retarget three real-data-pending V6-LRN findings to V6-REL-005 and close V6-LRN phase",
+      "status": "IMPLEMENTED",
+      "phase_id": "V6-LRN",
+      "source_task_id": "V6-LRN-004",
+      "owner": "V6-LRN",
+      "category": "SCOPE",
+      "rationale": "V6-LRN 6/6 tasks technically DONE. V6-XPH-0008, V6-XPH-0037 and V6-XPH-0011 all remain open only because they need real market/bot/data access this sandboxed session does not have, with no further technical work V6-LRN can perform on any of them. Owner asked that these be sent to the appropriate phase rather than any real connection being attempted here. V6-REL-005 (Model onayi) is the plan's own real-data/model-approval gate.",
+      "before": "V6-XPH-0008/0037/0011 open against V6-LRN-004/V6-LRN-001/V6-LRN-004 and V6-LRN; PHASE_REGISTER.json V6-LRN PLANNED (blocked from DONE by these three incoming findings).",
+      "after": "All three findings retain their status (not CLOSED/DEFERRED/waived), target_task_id V6-REL-005, target_phase_id/due_phase_id/owner V6-REL; PHASE_REGISTER.json V6-LRN DONE (no incoming OPEN/IN_PROGRESS/VALIDATING/REOPENED finding remains targeted at it).",
+      "impact": "146 tasks/24 phases unchanged. LRN 6/6, phases 19/24 (79.17%). No runtime activation, order, model, paid resource or Main/V5 change. No simulated or assumed real-data evidence introduced for any of the three; the real retests are carried forward to V6-REL-005, not waived.",
+      "acceptance": "scripts/validate-v6-registers.py and scripts/v6-ci-gate.py verify PASS with the retargeted finding and PHASE_REGISTER update; CI required steps (governance, npm test, npm run build) green.",
+      "decision_id": "V6-ADR-0053",
+      "affected_task_ids": [
+        "V6-LRN-001",
+        "V6-LRN-004",
+        "V6-REL-005"
+      ],
+      "evidence": [
+        "docs/v6/CROSS_PHASE_REGISTER.json#V6-XPH-0008",
+        "docs/v6/CROSS_PHASE_REGISTER.json#V6-XPH-0037",
+        "docs/v6/CROSS_PHASE_REGISTER.json#V6-XPH-0011",
+        "V6-ADR-0053",
+        "docs/v6/PHASE-18-CLOSE.md",
+        "docs/v6/PHASE-18-HANDOFF.md"
+      ],
+      "approval_ref": "2026-12-23 21:16-21:29 -- owner asked to move this finding and the other two with the same real-data blocker to the appropriate phase, after confirming no real connection is to be attempted from this session.",
+      "history": [
+        {
+          "status": "IMPLEMENTED",
+          "reason": "All three findings retargeted under V6-ADR-0053.",
+          "evidence": [
+            "V6-ADR-0053"
+          ],
+          "approval_ref": "2026-12-23 21:16-21:29 -- owner asked to move this finding and the other two with the same real-data blocker to the appropriate phase, after confirming no real connection is to be attempted from this session.",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     }
   ]
 }
