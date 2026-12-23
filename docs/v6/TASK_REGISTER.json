@@ -2658,12 +2658,14 @@
       "id": "V6-ORC-005",
       "phase_id": "V6-ORC",
       "title": "Opportunity Radar",
-      "status": "PLANNED",
+      "status": "DONE",
       "plan_page": 38,
-      "evidence": [],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "evidence": [
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51422660633"
+      ],
+      "acceptance": "shared/opportunity-radar-contract.ts: scoreOpportunity bir enstrumanin zaten hesaplanmis EV'sini (V6-PRB-003 EVResult sekli) horizon faktoru (yakin vadeli firsatlar daha yuksek puan) ve likidite faktoru (genis bid/ask spread puani dusurur) ile indirimler; stale veri, abstain EV, pozitif olmayan risk birimi veya gecersiz likidite kanitinda fail-closed olur (EXCLUDED, skor yok). assertNoDuplicateInstruments bir motorun siralama grubunda tekrar eden instrumentId'yi reddeder (ORC-001'in assertNoCrossEngineMixing'inin ayni double-counting onleme deseni). rankEngineOpportunities bir motorun adaylarini skora gore siralar; birden fazla motor karisirsa throw eder ('motor ici' yapisal olarak zorunlu kilinir). 'Farkli varlik PnL'leri dogrudan puanla karistirilmaz' yapisal olarak saglanir: scoreOpportunity tam olarak bir aday alir ve bir skor dondurur -- iki enstrumanin expectedNetMinor'inin tek bir harmanlanmis degerde toplanabilecegi bir agregasyon adimi yoktur. 23 yeni odakli test PASS (toplam ORC 111/111). EV/likidite/risk-birimi hesabi burada yapilmaz; runtime/order baglantisi, risk-gate degisikligi veya aktivasyon yok.",
+      "commit_sha": "95d4e8b2f56c1ec5e3a58e4b953c0ab4a4f73379",
+      "ci_run_id": 51422660633,
       "resource_status": "UNKNOWN"
     },
     {
