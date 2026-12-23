@@ -21,3 +21,8 @@ Long-option maximum loss uses entry premium, not current mark. Short-put expiry 
 There is no supplied authorized live account/position snapshot, verified broker assignment/exercise event, OPRA quote feed, historical entry premium provenance, or target-PC measurement. Those facts remain UNKNOWN. This contract does not connect to the existing equity PAPER preflight, change V5 ceilings, alter the existing conservative other-assets veto, reconcile broker state, grant order permission, or prove XPH-0003 closed. XPH-0003 remains OPEN for a consumer-level fail-closed shared preflight and EXE regression.
 
 No dependency, network provider, persistence, UI, model, runtime, order or Main/V5 change. Paper Only, 0 TL; CPU-only bounded arithmetic; GPU NO. Real host/resources UNKNOWN.
+
+
+## Exact task CI acceptance
+
+Implementation commit `66247d7658607deb4a438aa4bebbb5235eee4f2d`; [CI #594 / 51318626597](https://github.com/wolcady/Memobot-Hisse/actions/runs/51318626597), job `158535808644`, completed SUCCESS. Required governance, full `npm test`, and `npm run build` steps passed. Task accepted as bounded synthetic contract only. XPH-0003 remains OPEN; no consumer integration or EXE regression is claimed. Actual account, quote, premium provenance and target-PC resources remain UNKNOWN.

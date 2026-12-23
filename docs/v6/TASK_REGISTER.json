@@ -2342,18 +2342,20 @@
       "id": "V6-RSK-003",
       "phase_id": "V6-RSK",
       "title": "Opsiyon Greeks maruziyet",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 35,
       "evidence": [
         "Entry preflight: exact branch HEAD f3e2283d71b5fb0d0f198587db7cf4dffe09e730 and protected Main d787b3c9808a5fc55255213a3ca35bc1cecc2cf7; latest exact entry CI #593 / 51304946061 SUCCESS; no active branch run.",
         "Implemented pure shared/option-risk-exposure.ts contract and 14 deterministic tests. No provider, order, runtime, UI, persistence, dependency or V5-limit change.",
         "Local focused suite 14/14 PASS. Full npm test 838 total, 831 PASS, 7 existing SKIP, 0 FAIL. npm run build and git diff --check PASS; existing >500 kB build advisory unchanged.",
         "Linux full-suite renderer compatibility used untracked temporary Python 3.12 and Arial-compatible paths; no tracked renderer/test code changed. Windows GitHub CI remains acceptance authority.",
-        "Real account identity/positions, broker reconciliation, OPRA quote evidence, historical premium provenance and target-PC measurement remain UNKNOWN. V6-XPH-0003 remains OPEN for a consumer-level shared preflight and EXE regression. No runtime/order/data/model activation."
+        "Real account identity/positions, broker reconciliation, OPRA quote evidence, historical premium provenance and target-PC measurement remain UNKNOWN. V6-XPH-0003 remains OPEN for a consumer-level shared preflight and EXE regression. No runtime/order/data/model activation.",
+        "Exact task CI #594 / 51318626597 at 66247d7658607deb4a438aa4bebbb5235eee4f2d: required governance, npm test and build steps PASS; job 158535808644 SUCCESS.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51318626597"
       ],
       "acceptance": "For a caller-supplied single-account snapshot, validate point-in-time equity marks, option quotes/Greeks and contract identity; report signed option delta-equivalent shares and USD exposure, same-underlying equity plus options net/gross exposure, gamma PnL for a 1% underlying move, vega per one volatility point, theta per calendar day, long premium debit at risk, option-only maximum loss, and expiry/exercise flags. Long loss uses entry debit; short-put loss uses strike less entry credit at the underlying-zero bound; unbounded naked short calls block. Reject missing, stale, future, mismatched, duplicate, expired and unsupported input without partial totals. Verify with deterministic synthetic tests; no empirical account/broker claim or runtime activation.",
-      "commit_sha": null,
-      "ci_run_id": null,
+      "commit_sha": "66247d7658607deb4a438aa4bebbb5235eee4f2d",
+      "ci_run_id": 51318626597,
       "resource_status": "UNKNOWN"
     },
     {

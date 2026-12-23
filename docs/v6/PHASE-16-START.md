@@ -43,3 +43,7 @@ Remote entry HEAD `5ba795aae10faf3410d6304d656db99d112fd0e4`; latest exact CI #5
 ## V6-RSK-003 start — 2026-12-23
 
 Entry HEAD `f3e2283d71b5fb0d0f198587db7cf4dffe09e730`; protected Main `d787b3c9808a5fc55255213a3ca35bc1cecc2cf7`; exact entry CI #593 / `51304946061` SUCCESS, with governance, npm test and build passed; no active run at start. RSK-001 and RSK-002 remain DONE; RSK is 2/6 and IN_PROGRESS. Scope: pure one-account snapshot contract for stock/option same-underlying delta exposure, gamma/vega/theta, premium-at-risk, option-only maximum loss and expiry/exercise flags. No provider, database, UI, runtime, order, dependency, or V5-limit change. Incoming XPH-0003 remains OPEN until consumer-level shared preflight and EXE regression are proven. Detailed scope: `docs/v6/RSK-003-START.md`; implementation/test limits: `docs/v6/RSK-003-OPTION-EXPOSURE.md`.
+
+## V6-RSK-003 technical acceptance — 2026-12-23
+
+Exact implementation HEAD `66247d7658607deb4a438aa4bebbb5235eee4f2d`, CI #594 / `51318626597`, job `158535808644`: governance, full npm test and build SUCCESS. Fourteen focused deterministic tests PASS. The helper is a pure caller-supplied one-account snapshot contract; real account, quote and premium evidence and target-PC resources remain UNKNOWN. V6-XPH-0003 stays OPEN for a consumer-level shared preflight and EXE regression. RSK remains IN_PROGRESS, 3/6; next task V6-RSK-004 after confirming this acceptance-record CI succeeds.
