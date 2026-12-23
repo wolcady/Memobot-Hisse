@@ -2434,7 +2434,7 @@
       "id": "V6-EXE-001",
       "phase_id": "V6-EXE",
       "title": "BIST öneri",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 36,
       "evidence": [],
       "acceptance": null,
