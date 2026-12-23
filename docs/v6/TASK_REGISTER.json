@@ -2532,12 +2532,14 @@
       "id": "V6-LRN-002",
       "phase_id": "V6-LRN",
       "title": "Özel outcome araştırma",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 37,
-      "evidence": [],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "evidence": [
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51393985781"
+      ],
+      "acceptance": "17 new focused tests PASS (35/35 together with V6-LRN-001's): envelope construction for all four Master-Plan outcome kinds (CLOSED_TRADE/REJECTED_SIGNAL/UNOPENED_SIGNAL/SHADOW_ALTERNATIVE), labelAvailable fidelity, malformed-input and manual-trade-history-coupling rejection, chain append/validation, export-gate matrix (SIMULATED/INDICATIVE always allowed, UNKNOWN always blocked, raw PAPER/REAL always blocked, aggregate PAPER/REAL gated on a fresh exactly-scoped named owner approval), static source-text guard, synthetic multi-kind chain. Governance/npm test/build SUCCESS. No new dependency, no behavior change to any existing function, no training run, no model activation, no Main/V5 change.",
+      "commit_sha": "bdbb1207329cc6096af24438e78bb3280d2652da",
+      "ci_run_id": 51393985781,
       "resource_status": "UNKNOWN"
     },
     {
