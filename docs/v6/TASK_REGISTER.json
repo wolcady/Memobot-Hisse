@@ -2546,7 +2546,7 @@
       "id": "V6-LRN-003",
       "phase_id": "V6-LRN",
       "title": "Optuna",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 37,
       "evidence": [],
       "acceptance": "Bounded Optuna, izinli kalıcı study/checkpoint, trial ID ve resume; GPU onay kapısı. Ayrıntı: docs/v6/CLOUD_BACKTEST_PROTOCOL.md; gerçek test kanıtı görevde eklenir.",
