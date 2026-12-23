@@ -2476,7 +2476,7 @@
       "id": "V6-EXE-004",
       "phase_id": "V6-EXE",
       "title": "Single-leg ve mutabakat",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 36,
       "evidence": [],
       "acceptance": null,
