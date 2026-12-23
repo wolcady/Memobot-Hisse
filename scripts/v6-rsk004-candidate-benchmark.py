@@ -52,9 +52,9 @@ def query_osv(identities: list[dict]) -> None:
             raise RuntimeError(f"OSV_ADVISORIES:{findings[:20]}")
 
 
-def resolve_and_download(name: str, version: str, root: Path) -> tuple[list[Path], list[dict]]:
+def resolve_and_download(name: str, version: str, root: Path, python: Path) -> tuple[list[Path], list[dict]]:
     report_path = root / "resolve.json"
-    resolved = run([sys.executable, "-m", "pip", "--isolated", "install", "--dry-run", "--report", str(report_path),
+    resolved = run([str(python), "-m", "pip", "--isolated", "install", "--dry-run", "--report", str(report_path),
                     "--index-url", "https://pypi.org/simple", "--no-cache-dir", "--only-binary=:all:", f"{name}=={version}"])
     if resolved.returncode or not report_path.exists():
         raise RuntimeError(f"RESOLUTION_FAILED:{name}:{resolved.stderr[-1600:]}")
@@ -152,10 +152,12 @@ print(json.dumps({"candidate":candidate,"weights":weights.tolist(),"objective_va
 def benchmark(name: str, version: str, parent: Path) -> dict:
     root = parent / name.replace("/", "_")
     root.mkdir()
-    wheel_paths, checked = resolve_and_download(name, version, root)
     environment = root / "venv"
     venv.EnvBuilder(with_pip=True, clear=True).create(environment)
     python = environment / "Scripts" / "python.exe"
+    # Resolve against the fresh candidate environment, not the runner's global
+    # site packages; otherwise dry-run can omit globally satisfied dependencies.
+    wheel_paths, checked = resolve_and_download(name, version, root, python)
     installed = run([str(python), "-m", "pip", "--isolated", "install", "--no-index", "--no-deps", *map(str, wheel_paths)], timeout=600)
     if installed.returncode:
         raise RuntimeError(f"OFFLINE_INSTALL_FAILED:{name}:{installed.stderr[-2000:]}")
