@@ -2,16 +2,16 @@
   "schema_version": "1.1.0",
   "plan_version": "1.1",
   "phase_id": "V6-EXE",
-  "task_id": "V6-EXE-004",
+  "task_id": "V6-EXE-005",
   "branch": "v6-foundation",
-  "base_sha": "69f371e4e2e1724346da3a91247c02353986505a",
+  "base_sha": "871ee37e25519f20bdce7c75fcd892a86c6aab72",
   "main_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
-  "head_sha": "871ee37e25519f20bdce7c75fcd892a86c6aab72",
-  "ci_run_id": 51380975843,
+  "head_sha": "a1496ac2f5606c3c0c206d0b7c7c90872b2932db",
+  "ci_run_id": 51383320109,
   "status": "DONE",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "V6-EXE-004 accepted at exact task HEAD 871ee37e25519f20bdce7c75fcd892a86c6aab72 / CI 51380975843, job 158750349834: governance, npm test and build PASS. New shared/option-single-leg-lifecycle.ts: crossEngineNewRiskGate composes RSK-001 shared budget, RSK-003 combined delta/premium exposure and RSK-006 guard mode with the existing equity preflight veto into one fail-closed ALLOW/NO_NEW_RISK decision for either US_EQUITY or US_OPTIONS against a shared underlying/account, closing V6-XPH-0003 stated acceptance at this technical scope. optionDayLimitDecision (single-leg day limit, cancels only the unfilled remainder), optionPartialExitPlan (tracks exits against what remains owned across multiple partial submissions), optionCancelReplaceDecision (bounded, size/side-preserving reprice), optionOrphanPositionGuard (fail-closed orphan handling mirroring the equity engine). Account lease / shared equity budget satisfied by regressing the existing, unmodified us_paper_lease mechanism under a distinct options-side owner id (no second lease table). 20/20 focused tests PASS. V6-XPH-0003 moved IN_PROGRESS->VALIDATING (technical delivery self/CI-verified; not CLOSED, no owner approval obtained). No new dependency, no behavior change to any existing file, no activation, no Main/V5 change. EXE 4/6, 107/146 (73.29%), phases unchanged 17/24 until EXE fully DONE. Next: V6-EXE-005 (MFE/MAE, break-even, trailing ve time/expiry exit deneyleri; gerçek emir maliyeti, implementation shortfall).",
+  "note": "V6-EXE-005 accepted at exact task HEAD a1496ac2f5606c3c0c206d0b7c7c90872b2932db / CI 51383320109, job 158758504166: governance, npm test and build PASS. New shared/option-exit-experiment.ts: pure, read-only MFE/MAE (same risk-normalized formula as the existing equity ledger, over the observed bid stream), implementation shortfall (decided exit reference vs realized fill), and an exit-reason bucketed experiment summary comparing break-even/trailing/time-expiry policy variants on real recorded outcomes. No change to option-exit.ts live decision logic, no risk-gate change of any kind. 12/12 focused tests PASS. No new dependency, no Main/V5 change. EXE 5/6, 108/146 (73.97%), phases unchanged 17/24 until EXE fully DONE. Next: V6-EXE-006 (işlem geçmişi ve dolum verisi private; simüle/indicative/PAPER/gerçek ayrı; etkinleştirme ancak RELEASE kapısı ve açık onayla — last EXE task).",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",
@@ -30,7 +30,7 @@
     "execution": "CI_ONLY",
     "runtime_change": false,
     "measurement": "UNKNOWN",
-    "reason": "Pure in-memory composition of already-accepted contracts plus one in-memory SQLite lease regression; no runtime, process, dependency, provider or local activation change. GPU NO. Target-PC resources and live Alpaca account entitlement UNKNOWN.",
+    "reason": "Pure in-memory measurement functions over caller-supplied data; no runtime, process, dependency, provider or local activation change. GPU NO. Target-PC resources UNKNOWN.",
     "shared_schedule": "NO_RUNTIME_CHANGE"
   }
 }

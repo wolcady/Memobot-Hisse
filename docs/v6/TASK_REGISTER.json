@@ -2490,12 +2490,14 @@
       "id": "V6-EXE-005",
       "phase_id": "V6-EXE",
       "title": "Çıkış deneyleri",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 36,
-      "evidence": [],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "evidence": [
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51383320109"
+      ],
+      "acceptance": "12/12 focused tests PASS: optionTradeExcursion (MFE/MAE matching the existing equity ledger formula over the bid stream), optionImplementationShortfall (cost vs price-improvement vs exact fill, unverified multiplier/invalid input blocked), summarizeOptionExitExperiments (bucketed by exit reason, unverifiable measurements excluded not estimated, empty input yields no buckets). Governance/npm test/build SUCCESS. Pure read-only measurement; no change to option-exit.ts or any risk gate.",
+      "commit_sha": "a1496ac2f5606c3c0c206d0b7c7c90872b2932db",
+      "ci_run_id": 51383320109,
       "resource_status": "UNKNOWN"
     },
     {
