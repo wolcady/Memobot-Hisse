@@ -11,7 +11,7 @@
   "status": "DONE",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "V6-RSK-005 accepted at exact task HEAD 0bf4cc32faf2b29cf72cedde0ec917b4afab9967 / CI 51358380313, job 158671851630: governance, npm test (862/856/6 skip/0 fail) and build PASS. Pure research-only bounded fractional Kelly contract; synthetic evidence only; no runtime/order wiring. RSK 5/6. V6-XPH-0003 OPEN (EXE); V6-XPH-0038/V6-RISK-0012 OPEN (REL-001). Next: V6-RSK-006.",
+  "note": "V6-RSK-005 accepted at exact task HEAD 0bf4cc32faf2b29cf72cedde0ec917b4afab9967 / CI 51358380313, job 158671851630: governance, npm test (862/856/6 skip/0 fail) and build PASS. Pure research-only bounded fractional Kelly contract; synthetic evidence only; no runtime/order wiring. RSK 5/6. V6-XPH-0003 OPEN (EXE); V6-XPH-0038/V6-RISK-0012 OPEN (REL-001). V6-RSK-006 IN_PROGRESS (risk guard contract; XPH-0039/0040/0041 recorded); implementation CI pending.",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",

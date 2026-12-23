@@ -2258,6 +2258,141 @@
           "deferred_to_task_id": null
         }
       ]
+    },
+    {
+      "id": "V6-XPH-0039",
+      "title": "domutils 3.2.2 has six open Dependabot advisories (2 HIGH) in the mailparser e-mail/bulletin HTML parsing path on Main and v6-foundation",
+      "status": "OPEN",
+      "source_task_id": "V6-RSK-006",
+      "target_task_id": "V6-OPS-005",
+      "relation": "AFFECTS",
+      "severity": "HIGH",
+      "blocking": false,
+      "owner": "V6-OPS",
+      "acceptance": "domutils advisories GHSA-67qx-9g9r-35qr, GHSA-42h4-gpjh-8xhf, GHSA-qx47-vpjg-465w, GHSA-f3vc-4w2g-4762, GHSA-5pwf-qwq7-cwxj and GHSA-pvqx-4ghw-x6gp are resolved by an owner-approved, lockfile-pinned fix (domutils >= 4.1.0 through an upstream chain release or a tested override) with mail/bulletin regression, OSV/Dependabot re-scan clean for these IDs, and REL-002 e-mail regression PASS; or owner-documented risk acceptance with input-size/depth bounds. No release with an open HIGH advisory.",
+      "evidence": [
+        "https://github.com/wolcady/Memobot-Hisse/security/dependabot",
+        "Dependabot alerts #2-#7 (package-lock.json, domutils 3.2.2, patched 4.1.0)",
+        "Chain: mailparser 3.15.0 (latest 3.15.9 still pins html-to-text 10.0.1) -> html-to-text 10.0.1 (htmlparser2 ^10.1.0) -> htmlparser2 10.1.0 -> domutils 3.2.2; domutils 4.1.0 needs htmlparser2 12 line",
+        "2026-12-23 scratch-only test: npm override domutils 4.1.0 installs; mail/bulletin tests 6/6 and full suite 862 (853 pass, 7 skip, 2 known Linux renderer failures) unchanged; domhandler 5.0.3 and 6.0.1 coexist (compatibility risk). Not committed."
+      ],
+      "finding_type": "DEPENDENCY_SUPPLY_CHAIN",
+      "target_phase_id": "V6-OPS",
+      "verification": "PENDING_VERIFICATION",
+      "temporary_mitigation": "No change applied. Exposure is denial of service (CPU, quadratic time, stack overflow) from deeply nested or wide HTML in parsed e-mail. Main untouched; V5 runtime unchanged.",
+      "retest_plan": "At OPS-005: re-check upstream mailparser/html-to-text/htmlparser2 releases; if none, test npm override domutils 4.1.0 with mixed domhandler 5/6 compatibility, nested-HTML fuzz/bound tests, full npm test and Windows CI; re-query Dependabot/OSV.",
+      "due_phase_id": "V6-OPS",
+      "related_id": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Security review during RSK-006: Dependabot reports open HIGH/MEDIUM domutils advisories; remediation is a dependency/security task outside RSK scope and requires owner approval.",
+          "evidence": [
+            "https://github.com/wolcady/Memobot-Hisse/security/dependabot",
+            "Dependabot alerts #2-#7 (package-lock.json, domutils 3.2.2, patched 4.1.0)",
+            "Chain: mailparser 3.15.0 (latest 3.15.9 still pins html-to-text 10.0.1) -> html-to-text 10.0.1 (htmlparser2 ^10.1.0) -> htmlparser2 10.1.0 -> domutils 3.2.2; domutils 4.1.0 needs htmlparser2 12 line",
+            "2026-12-23 scratch-only test: npm override domutils 4.1.0 installs; mail/bulletin tests 6/6 and full suite 862 (853 pass, 7 skip, 2 known Linux renderer failures) unchanged; domhandler 5.0.3 and 6.0.1 coexist (compatibility risk). Not committed."
+          ],
+          "commit_sha": "8fba2eaf2318599d7ba315e42e7bd39496738fe7",
+          "ci_run_id": 51358959957,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        }
+      ]
+    },
+    {
+      "id": "V6-XPH-0040",
+      "title": "Pillow 13.0.0 pinned in requirements-borsapy.txt (BIST data runtime) matches GHSA-rr9w-vmjp-9cg9 with no patched release",
+      "status": "OPEN",
+      "source_task_id": "V6-RSK-006",
+      "target_task_id": "V6-OPS-005",
+      "relation": "AFFECTS",
+      "severity": "MEDIUM",
+      "blocking": false,
+      "owner": "V6-OPS",
+      "acceptance": "A patched Pillow release is adopted in requirements-borsapy.txt with hash/OSV verification and borsapy regression, or OPS-005 documents that the borsapy runtime never evaluates untrusted ImageMath expressions and the owner accepts the residual risk. Distinct from the Riskfolio-only exception in V6-RISK-0012/V6-XPH-0038; that exception does not cover this file.",
+      "evidence": [
+        "Dependabot alert #1 (pip, requirements-borsapy.txt, pillow <= 13.0.0, no patched version)",
+        "https://github.com/wolcady/Memobot-Hisse/security/dependabot",
+        "V6-RISK-0012"
+      ],
+      "finding_type": "DEPENDENCY_SUPPLY_CHAIN",
+      "target_phase_id": "V6-OPS",
+      "verification": "PENDING_VERIFICATION",
+      "temporary_mitigation": "No change applied. Advisory affects ImageMath integer division/modulo (hardware exception); BIST data path processes market data, not untrusted image expressions (unverified).",
+      "retest_plan": "At OPS-005: re-query PyPI/OSV for a fixed Pillow; check borsapy/Pillow call sites; update pin or record owner decision; re-run Dependabot.",
+      "due_phase_id": "V6-OPS",
+      "related_id": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Security review during RSK-006: Pillow advisory also present in the borsapy runtime requirement, outside the RSK-004 benchmark-only exception.",
+          "evidence": [
+            "Dependabot alert #1 (pip, requirements-borsapy.txt, pillow <= 13.0.0, no patched version)",
+            "https://github.com/wolcady/Memobot-Hisse/security/dependabot",
+            "V6-RISK-0012"
+          ],
+          "commit_sha": "8fba2eaf2318599d7ba315e42e7bd39496738fe7",
+          "ci_run_id": 51358959957,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        }
+      ]
+    },
+    {
+      "id": "V6-XPH-0041",
+      "title": "RSK-001..006 risk contracts are pure and unwired: runtime hard-veto integration and regression required before any activation",
+      "status": "OPEN",
+      "source_task_id": "V6-RSK-006",
+      "target_task_id": "V6-ORC-003",
+      "relation": "DEPENDS_ON",
+      "severity": "HIGH",
+      "blocking": true,
+      "owner": "V6-ORC",
+      "acceptance": "ORC-003 applies RSK-006 guard (risk-data gap, kill switch, daily loss latch, drift, reconciliation) and RSK-001 budgets as hard vetoes before probability/EV and sizing; RSK-005 Kelly stays research-only unless separately approved; EXE-002/003/004 regressions prove persisted latch/kill/mismatch records, shared US pool and broker-unknown no-new-risk on the real PAPER path; V5 limits never raised.",
+      "evidence": [
+        "shared/risk-budget.ts",
+        "shared/risk-statistics.ts",
+        "shared/option-risk-exposure.ts",
+        "shared/portfolio-optimization.ts",
+        "shared/bounded-kelly.ts",
+        "shared/risk-guard.ts",
+        "docs/v6/RSK-006-RISK-GUARD.md",
+        "V6-XPH-0003"
+      ],
+      "finding_type": "INTEGRATION_GAP",
+      "target_phase_id": "V6-ORC",
+      "verification": "PENDING_VERIFICATION",
+      "temporary_mitigation": "Contracts are not called by any runtime path. Existing V5 preflights, option daily-loss latch and paper reconciliation remain authoritative and unchanged.",
+      "retest_plan": "At ORC-003 and EXE-002/003/004: wire through consumer adapters, persist guard records, restart/regression tests and Windows CI; verify no limit increase and fail-closed on unknown broker state.",
+      "due_phase_id": "V6-ORC",
+      "related_id": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "RSK phase delivers pure contracts by design; activation requires orchestration and execution phases.",
+          "evidence": [
+            "shared/risk-budget.ts",
+            "shared/risk-statistics.ts",
+            "shared/option-risk-exposure.ts",
+            "shared/portfolio-optimization.ts",
+            "shared/bounded-kelly.ts",
+            "shared/risk-guard.ts",
+            "docs/v6/RSK-006-RISK-GUARD.md",
+            "V6-XPH-0003"
+          ],
+          "commit_sha": "8fba2eaf2318599d7ba315e42e7bd39496738fe7",
+          "ci_run_id": 51358959957,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        }
+      ]
     }
   ]
 }

@@ -63,3 +63,7 @@ Entry HEAD `463c74f5a68cd13c1dee03a4ca0936171a3c2bfd` clean = remote; RSK-004 ac
 ## V6-RSK-005 technical acceptance — 2026-12-23
 
 Exact task HEAD `0bf4cc32faf2b29cf72cedde0ec917b4afab9967`, CI `51358380313` / job `158671851630`: governance, npm test (862 total, 856 pass, 6 skip, 0 fail) and build SUCCESS. Twelve focused deterministic synthetic tests PASS, including analytic binary-bet and grid Kelly oracles. Research-only; no runtime wiring, order, dependency or V5 change; real outcome/cost/account evidence UNKNOWN. RSK 5/6; next V6-RSK-006 after this acceptance-record CI succeeds. XPH-0003 and XPH-0038 remain OPEN.
+
+## V6-RSK-006 start — 2026-12-23
+
+Entry HEAD `8fba2eaf2318599d7ba315e42e7bd39496738fe7` clean = remote; RSK-005 acceptance-record CI `51358959957` SUCCESS. RSK 5/6; V6-RSK-006 IN_PROGRESS: risk-data gaps, kill switch, daily loss latch, drift, account reconciliation, no new risk with unknown broker state. Pure contract `shared/risk-guard.ts`. Owner-requested security review: seven open Dependabot alerts recorded as V6-XPH-0039 (domutils, HIGH) and V6-XPH-0040 (Pillow in borsapy requirements, MEDIUM) → OPS-005; no dependency change without approval. Pre-closure other-phase work recorded as V6-XPH-0041 → ORC-003 (runtime hard-veto integration of RSK-001..006). XPH-0003 and XPH-0038 remain OPEN. Details: `docs/v6/RSK-006-START.md`, `docs/v6/RSK-006-RISK-GUARD.md`.
