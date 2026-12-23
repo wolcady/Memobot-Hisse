@@ -2492,11 +2492,11 @@
       "title": "RSK-001..006 risk contracts are pure and unwired: runtime hard-veto integration and regression required before any activation",
       "status": "OPEN",
       "source_task_id": "V6-RSK-006",
-      "target_task_id": "V6-ORC-003",
+      "target_task_id": "V6-REL-002",
       "relation": "DEPENDS_ON",
       "severity": "HIGH",
       "blocking": true,
-      "owner": "V6-ORC",
+      "owner": "V6-REL",
       "acceptance": "ORC-003 applies RSK-006 guard (risk-data gap, kill switch, daily loss latch, drift, reconciliation) and RSK-001 budgets as hard vetoes before probability/EV and sizing; RSK-005 Kelly stays research-only unless separately approved; EXE-002/003/004 regressions prove persisted latch/kill/mismatch records, shared US pool and broker-unknown no-new-risk on the real PAPER path; V5 limits never raised.",
       "evidence": [
         "shared/risk-budget.ts",
@@ -2506,14 +2506,15 @@
         "shared/bounded-kelly.ts",
         "shared/risk-guard.ts",
         "docs/v6/RSK-006-RISK-GUARD.md",
-        "V6-XPH-0003"
+        "V6-XPH-0003",
+        "V6-ADR-0054 -- owner-directed 2026-12-23 retarget to V6-REL-002 (Final regresyon), the plan's own BIST/ABD/OPT final-regression gate; no real broker/runtime connection attempted or claimed."
       ],
       "finding_type": "INTEGRATION_GAP",
-      "target_phase_id": "V6-ORC",
+      "target_phase_id": "V6-REL",
       "verification": "PENDING_VERIFICATION",
       "temporary_mitigation": "Contracts are not called by any runtime path. Existing V5 preflights, option daily-loss latch and paper reconciliation remain authoritative and unchanged.",
-      "retest_plan": "At ORC-003 and EXE-002/003/004: wire through consumer adapters, persist guard records, restart/regression tests and Windows CI; verify no limit increase and fail-closed on unknown broker state.",
-      "due_phase_id": "V6-ORC",
+      "retest_plan": "At ORC-003 and EXE-002/003/004: wire through consumer adapters, persist guard records, restart/regression tests and Windows CI; verify no limit increase and fail-closed on unknown broker state. Retarget 2026-12-23: execution of this retest now sits at V6-REL-002 (Final regresyon), the Master Plan's own pre-release BIST/ABD/OPT regression gate -- the natural place for the real 'wire through consumer adapters, persist guard records, restart/regression tests and Windows CI' work this finding's own retest_plan calls for, once real broker/PAPER account access exists. V6-ORC closes technically on its pure-contract veto-priority ordering (V6-ORC-003) with this retest carried forward, not waived; RSK-005 Kelly stays research-only; V5 limits never raised.",
+      "due_phase_id": "V6-REL",
       "related_id": null,
       "history": [
         {

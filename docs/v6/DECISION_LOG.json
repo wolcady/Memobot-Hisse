@@ -2104,6 +2104,44 @@
           "ci_run_id": null
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0054",
+      "title": "Retarget V6-XPH-0041 (RSK runtime hard-veto integration) to V6-REL-002 and accept V6-ORC-003 on its pure contract",
+      "status": "DONE",
+      "phase_id": "V6-ORC",
+      "rationale": "V6-ORC-003 (veto priority) delivered a pure, tested, CI-green decision-ordering contract (shared/veto-priority-decision-contract.ts) composing already-accepted RSK-001/003/006 contracts in the Master Plan's required hard-veto -> EV -> portfolio-fit -> action sequence. V6-XPH-0041 (HIGH, blocking) targets V6-ORC-003 directly and its full acceptance also demands real runtime wiring with persisted guard/latch/kill-switch records on the real PAPER path -- work this sandboxed session cannot perform (no broker/account access). The governance validator (scripts/v6-cross-phase.py) correctly refuses to let V6-ORC-003 be marked DONE while a blocking finding still targets it. The owner asked that this blocker be moved to the appropriate phase, like the three real-data V6-LRN findings before it (V6-ADR-0053), rather than attempting or claiming any real connection from here, and that nothing be skipped.",
+      "evidence": [
+        "docs/v6/CROSS_PHASE_REGISTER.json#V6-XPH-0041",
+        "docs/v6/TASK_REGISTER.json#V6-ORC-003",
+        "docs/v6/TASK_REGISTER.json#V6-REL-002",
+        "shared/veto-priority-decision-contract.ts",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51416554415",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51417832260"
+      ],
+      "owner": "V6-ORC",
+      "source_task_id": "V6-ORC-003",
+      "approval_ref": "2026-12-23 -- owner, in direct response to the explicit report that scripts/v6-cross-phase.py rejected marking V6-ORC-003 DONE: 'bloklayan şeyleri daha uygun bir faza gönder orda bakalım sonrasında devam et hiçbbir şeyi atlama' (move the blockers to a more suitable phase, we'll look there, then continue, don't skip anything).",
+      "category": "SCOPE",
+      "alternatives": [
+        "Leave V6-XPH-0041 targeted at V6-ORC-003 indefinitely (rejected: no further V6-ORC task can perform real broker/runtime integration; blocks V6-ORC-003 and the whole phase from DONE with no path forward from this session).",
+        "Attempt real broker/PAPER account wiring from this sandboxed session (rejected: no credentials or account access exist here; owner did not ask for this, and the original hard-gate instruction explicitly forbids runtime hard-veto integration/activation without XPH-0041 resolved).",
+        "Close or waive V6-XPH-0041 outright (rejected: no real-data/real-broker evidence exists; the finding's own acceptance is unmet)."
+      ],
+      "consequences": "V6-XPH-0041 keeps its original status (OPEN, not CLOSED/DEFERRED/waived), severity (HIGH) and blocking flag, and moves to target_task_id V6-REL-002 (Final regresyon), target_phase_id/due_phase_id/owner V6-REL -- the Master Plan's own pre-release BIST/ABD/OPT regression gate, the natural place for its 'wire through consumer adapters, persist guard records, restart/regression tests and Windows CI' retest plan. With no blocking finding left targeting it, V6-ORC-003 moves from CI_PASSED to DONE in TASK_REGISTER.json (same commit/CI evidence, unchanged). V6-ORC progresses to 3/6, overall 118/146 (80.82%).",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "V6-XPH-0041 retargeted to the plan's own final-regression gate; V6-ORC-003 accepted DONE on its pure contract; no real broker/runtime connection established from this session.",
+          "evidence": [
+            "docs/v6/CROSS_PHASE_REGISTER.json#V6-XPH-0041"
+          ],
+          "approval_ref": "2026-12-23 -- owner, in direct response to the explicit report that scripts/v6-cross-phase.py rejected marking V6-ORC-003 DONE: 'bloklayan şeyleri daha uygun bir faza gönder orda bakalım sonrasında devam et hiçbbir şeyi atlama' (move the blockers to a more suitable phase, we'll look there, then continue, don't skip anything).",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     }
   ]
 }

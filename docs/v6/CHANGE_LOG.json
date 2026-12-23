@@ -2281,6 +2281,44 @@
           "ci_run_id": null
         }
       ]
+    },
+    {
+      "id": "V6-CHG-0028",
+      "title": "Retarget V6-XPH-0041 to V6-REL-002 and accept V6-ORC-003 (veto priority) technically DONE",
+      "status": "IMPLEMENTED",
+      "phase_id": "V6-ORC",
+      "source_task_id": "V6-ORC-003",
+      "owner": "V6-ORC",
+      "category": "SCOPE",
+      "rationale": "V6-ORC-003 delivered a pure, CI-green veto-priority decision contract composing already-accepted RSK-001/003/006 contracts. V6-XPH-0041 (HIGH, blocking) targets it directly and also demands real broker/runtime integration this sandboxed session cannot perform. scripts/v6-cross-phase.py correctly refused to mark V6-ORC-003 DONE while the finding was active against it. Owner asked that the blocker move to the appropriate phase, not that it be skipped or waived.",
+      "before": "V6-XPH-0041 open against V6-ORC-003 (HIGH, blocking); TASK_REGISTER.json V6-ORC-003 status CI_PASSED (blocked from DONE); V6-ORC 2/6 DONE.",
+      "after": "V6-XPH-0041 retains its status (OPEN), severity (HIGH) and blocking flag (not CLOSED/DEFERRED/waived); target_task_id V6-REL-002, target_phase_id/due_phase_id/owner V6-REL. TASK_REGISTER.json V6-ORC-003 status DONE (same commit 70a78449222eac0c802c64c6c78f93053294ae8d / CI 51416554415, unchanged). V6-ORC 3/6, overall 118/146 (80.82%).",
+      "impact": "146 tasks/24 phases unchanged. No runtime wiring, order, broker call, risk-gate change, model activation, paid resource or Main/V5 change. No real broker/PAPER-path evidence introduced or claimed; the real retest (persisted guard/latch/kill-switch records on the real PAPER path) is carried forward to V6-REL-002, not waived.",
+      "acceptance": "scripts/validate-v6-registers.py and scripts/v6-ci-gate.py verify PASS with the retargeted finding and the V6-ORC-003 status update; CI required steps (governance, npm test, npm run build) green.",
+      "decision_id": "V6-ADR-0054",
+      "affected_task_ids": [
+        "V6-ORC-003",
+        "V6-REL-002"
+      ],
+      "evidence": [
+        "docs/v6/CROSS_PHASE_REGISTER.json#V6-XPH-0041",
+        "V6-ADR-0054",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51416554415",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51417832260"
+      ],
+      "approval_ref": "2026-12-23 -- owner, in direct response to the explicit report that scripts/v6-cross-phase.py rejected marking V6-ORC-003 DONE: 'bloklayan şeyleri daha uygun bir faza gönder orda bakalım sonrasında devam et hiçbbir şeyi atlama' (move the blockers to a more suitable phase, we'll look there, then continue, don't skip anything).",
+      "history": [
+        {
+          "status": "IMPLEMENTED",
+          "reason": "V6-XPH-0041 retargeted under V6-ADR-0054; V6-ORC-003 accepted DONE.",
+          "evidence": [
+            "V6-ADR-0054"
+          ],
+          "approval_ref": "2026-12-23 -- owner, in direct response to the explicit report that scripts/v6-cross-phase.py rejected marking V6-ORC-003 DONE: 'bloklayan şeyleri daha uygun bir faza gönder orda bakalım sonrasında devam et hiçbbir şeyi atlama' (move the blockers to a more suitable phase, we'll look there, then continue, don't skip anything).",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     }
   ]
 }
