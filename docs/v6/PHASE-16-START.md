@@ -34,3 +34,7 @@ The focused suite passed 8/8. The full local suite passed 809/815, with 6 existi
 ## Operating controls
 
 One task, one logical commit, one priority CI; do not push while a CI is active. Keep the clean checkout on `v6-foundation`; no unnecessary branch/worktree, force push, dependency/workflow addition, provider call or Main update. Read and follow current `AGENTS.md`, `DONANIM.md`, `RESOURCE_BASELINE.md`, governance/CI/repo/Notion protocols and current registers. GitHub registers are authoritative; Notion is synchronized after task/status/CI changes. Keep the task report concise and preserve unknown evidence explicitly.
+
+## V6-RSK-002 start — 2026-12-23
+
+Remote entry HEAD `5ba795aae10faf3410d6304d656db99d112fd0e4`; latest exact CI #591 / `51292538983` SUCCESS. V6-RSK-001 accepted at exact task HEAD `0d5661f28d3091fca163a4119b8228ee96a392bb` / CI #588 `51291411418`. V6-RSK-002 is IN_PROGRESS under Master Plan scope: covariance estimators, beta, sector/correlation groups, VaR/CVaR/ES, drawdown and stress/gap. Task-scoped details: `docs/v6/RSK-002-START.md`; implementation and limitations: `docs/v6/RSK-002-COVARIANCE-STRESS.md`. No real PIT data, new dependency, runtime activation, orders, Main/V5 change or cost.
