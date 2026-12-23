@@ -24,3 +24,8 @@ CPU-only; GPU is not useful. Target-PC measurement UNKNOWN. No new dependency/re
 ## V6-PRB-001 acceptance
 
 Accepted at a47ef619fd650624d3b1c9eebc5413442731071f; CI #568 / 51181917750, job 158078345127, governance/test/build SUCCESS. Six focused deterministic tests and local build passed. Triple barrier, first-touch/gap exit, dual-touch ambiguity, time exit, OPEN/CENSORED and isolated BIST/US/OPT identity are recorded in `docs/v6/PRB-001-OUTCOME-LABELING.md`. Synthetic only; no scientific market-effect claim, runtime/model/order activation or Main/V5 change. Next task: V6-PRB-002 after closure-record CI succeeds.
+
+
+## V6-PRB-002 implementation — CI_PENDING
+
+Implementation is recorded in the next branch commit. A deterministic TypeScript evaluator compares raw, Platt logistic, weighted isotonic PAV and a Beta-Binomial map using one chronological holdout per engine and label definition. Both fit and holdout require Kish effective N >=300; output is diagnostic and recommendation is NONE. Fourteen local synthetic tests and build passed; exact GitHub CI is pending. No market/OOS, cost-adjusted performance or method-winner claim. CPU-only, GPU NO, target-PC measurement UNKNOWN; no dependency, runtime, model or order integration.

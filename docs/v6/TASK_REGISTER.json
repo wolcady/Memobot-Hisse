@@ -2207,10 +2207,12 @@
       "id": "V6-PRB-002",
       "phase_id": "V6-PRB",
       "title": "Kalibrasyon",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 34,
-      "evidence": [],
-      "acceptance": null,
+      "evidence": [
+        "14 focused deterministic synthetic tests PASS; local npm run build PASS; awaiting branch CI."
+      ],
+      "acceptance": "Chronological engine- and label-definition-isolated comparison of raw score, Platt logistic, weighted isotonic PAV and Beta-Binomial base-rate shrinkage; mature, disjoint fit/holdout outcomes; report base rates, Brier, log loss and reliability/ECE; abstain below Kish effective N 300 in either split. Synthetic technical acceptance only; no winner, empirical OOS or economic claim.",
       "commit_sha": null,
       "ci_run_id": null,
       "resource_status": "UNKNOWN"
