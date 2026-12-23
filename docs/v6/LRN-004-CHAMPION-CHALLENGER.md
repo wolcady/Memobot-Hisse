@@ -87,8 +87,8 @@ Optuna received at V6-LRN-003).
 
 ## Technical acceptance
 
-- Commit (feat): `_PENDING_`
-- CI run: `_PENDING_`
-- CI job: `_PENDING_`
+- Commit (feat): `f9c9ebc7fb00392630ef668a2ca6d4b756b6aa32`
+- CI run: `51398845379` (https://github.com/wolcady/Memobot-Hisse/actions/runs/51398845379)
+- CI job: `158812543677`
 - Required steps: Validate V6 governance registers, Run npm test, Run npm run build — all
-  `_PENDING_`
+  `success`

@@ -2,16 +2,16 @@
   "schema_version": "1.1.0",
   "plan_version": "1.1",
   "phase_id": "V6-LRN",
-  "task_id": "V6-LRN-003",
+  "task_id": "V6-LRN-004",
   "branch": "v6-foundation",
-  "base_sha": "bdbb1207329cc6096af24438e78bb3280d2652da",
+  "base_sha": "267e542a1d7544e95b50bb7966eeabcc4975a880",
   "main_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
-  "head_sha": "267e542a1d7544e95b50bb7966eeabcc4975a880",
-  "ci_run_id": 51396503032,
+  "head_sha": "f9c9ebc7fb00392630ef668a2ca6d4b756b6aa32",
+  "ci_run_id": 51398845379,
   "status": "DONE",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "V6-LRN-003 accepted at exact task HEAD 267e542a1d7544e95b50bb7966eeabcc4975a880 / CI 51396503032, job 158804385939: governance, npm test and build PASS. New shared/bounded-study-contract.ts: StudySpec/validateStudySpec (named parameter bounds, seed, maxTrials), enforceBudget, proposeTrialParameters (deterministic FNV-1a+mulberry32 sampler keyed on studyId:seed:trialIndex, bound-respecting, budget-rejecting), decidePruning (patience window, no-baseline-no-prune, fail-closed on invalid input), decideCadence (DAILY_INCREMENTAL_BACKTEST/WEEKLY_TUNING/MONTHLY_DATA_DRIVEN_TRAINING/NONE_DUE, rarer-wins priority, fail-closed to NONE_DUE), gpuUsageGate (CPU always ALLOWED, GPU only with fresh/exactly-scoped/named owner approval - same shape as EXE-006's releaseActivationGate), buildTrialProposedEnvelope/buildTrialRecordedEnvelope (V6-LRN-001 TRIAL_PROPOSED/TRIAL_RECORDED kinds, each asserting no manual-trade-history coupling), deriveStudyState (durable study/checkpoint/trial-ID/resume derived purely from an existing V6-LRN-001 hash-chained event log, no filesystem/process state of its own). Dependency decision: optuna (V6-R11) stays CANDIDATE in REPO_REGISTER.json, pin/license still null, unchanged - per REPO_REVIEW_PROTOCOL.md's owner-approval gate for any new package, an 8-point decision file was presented and the owner approved the native-contract path ('nasil olmasi en iyi ise oyle yap') rather than installing the unreviewed dependency now; real Optuna adoption as a swappable sampler backend remains a separate future step. 28 new focused tests PASS (63/63 together with V6-LRN-001/002's learning tests). No training run, no model activation, no real data pull, no new dependency, no Main/V5 change. LRN 3/6, 112/146 (76.71%), phases unchanged 18/24 until LRN fully DONE. Next: V6-LRN-004 (Champion-Challenger, must resolve incoming V6-XPH-0008 against its exact retest plan).",
+  "note": "V6-LRN-004 accepted at exact task HEAD f9c9ebc7fb00392630ef668a2ca6d4b756b6aa32 / CI 51398845379, job 158812543677: governance, npm test and build PASS. New shared/champion-challenger-contract.ts: decidePromotion (PROMOTE requires the challenger to beat the champion on Brier, Log Loss, ECE and cost-adjusted net EV all at once, with no DRIFT_HIGH and no net-negative news-veto overlay; SHADOW for no-worse-on-EV-but-not-fully-winning; REJECT otherwise; BLOCKED_INCOMPLETE for an unfinished/failed/unreserved experiment; BLOCKED_NO_REAL_DATA whenever dataProvenance is not the explicit REAL_AUTHORIZED_SNAPSHOT literal, regardless of how good the numbers look) and decideRollback (HOLD below a minimum monitoring-window count, then ROLLBACK on high drift, net-EV regression or simultaneous Brier+Log-Loss regression, else HOLD; same real-data gate). Deliberately a decision layer only: composes already-DONE VAL-006 ExperimentJournal (completeness/locked-OOS single-use), PRB-002 compareCalibration, PRB-003 evaluateExpectedNetValue, PRB-005 analyzePrbStability and NWS-006 compareNewsOverlayToNoNews via small type-compatible summary shapes, duplicating none of their code. Decisions recorded through V6-LRN-001's MODEL_CANDIDATE_REGISTERED (every non-PROMOTE outcome, so a rejected/shadowed/blocked candidate is retained, never dropped - 'basarisiz deney saklanir'), MODEL_CANDIDATE_APPROVED (PROMOTE only), MODEL_CANDIDATE_ROLLED_BACK (actual ROLLBACK only) and DRIFT_DETECTED (actual WARNING/HIGH only) kinds, reserved for exactly this task since V6-LRN-001. V6-XPH-0008 (MEDIUM, nonblocking, AFFECTS this task) stays IN_PROGRESS and unmodified - no authorized real per-engine snapshot or private news/outcome feed is available in this environment (bot offline per its own retest plan), so every actual use of this contract today is, and must remain, BLOCKED_NO_REAL_DATA; the 27 synthetic tests exercise the decision logic itself (with dataProvenance forced to REAL_AUTHORIZED_SNAPSHOT to prove the rule deterministically), not an empirical performance claim. No training run, no model activation, no real data pull, no new dependency, no Main/V5 change. LRN 4/6, 113/146 (77.40%), phases unchanged 18/24 until LRN fully DONE. Next: V6-LRN-005 (model sicil ve drift - Qlib/MLflow/River repo candidates likely need the same REPO_REVIEW_PROTOCOL.md owner-approval treatment Optuna received at V6-LRN-003).",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",
@@ -30,7 +30,7 @@
     "execution": "CI_ONLY",
     "runtime_change": false,
     "measurement": "UNKNOWN",
-    "reason": "Pure in-memory study/trial sampling, pruning, cadence and gate functions over caller-supplied synthetic data; no runtime, process, dependency, provider or local activation change. GPU NO (gated, default-blocked). Target-PC resources UNKNOWN.",
+    "reason": "Pure in-memory decision functions over caller-supplied summary metrics; composes existing modules by type only, no new runtime, process, dependency, provider or local activation change. GPU NO. Target-PC resources UNKNOWN.",
     "shared_schedule": "NO_RUNTIME_CHANGE"
   }
 }

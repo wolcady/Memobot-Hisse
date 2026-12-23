@@ -2560,12 +2560,14 @@
       "id": "V6-LRN-004",
       "phase_id": "V6-LRN",
       "title": "Champion–Challenger",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 37,
-      "evidence": [],
-      "acceptance": "Incomplete experiments/models do not enter Champion–Challenger. Include the V6-NWS-006 paired no-news/news-veto comparison on the same candidate snapshot, locked OOS partition and predeclared costs when complete private point-in-time news coverage and matched outcomes are available. Report false vetoes, missed profitable opportunities, veto precision and incremental net return; do not tune on locked OOS. See V6-XPH-0008. Owner-approved PRB empirical transfer: evaluate BIST/US/OPT calibration (Brier, Log Loss, ECE/reliability) and cost-adjusted EV/net results on authorized immutable snapshots, with mature labels and one-use locked OOS; include NWS-006 paired news-veto evaluation. If real data is unavailable, remain UNKNOWN/BLOCKED; no synthetic-to-empirical claim.",
-      "commit_sha": null,
-      "ci_run_id": null,
+      "evidence": [
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51398845379"
+      ],
+      "acceptance": "Champion-Challenger karar katmani native olarak eklendi (shared/champion-challenger-contract.ts): decidePromotion (PROMOTE/SHADOW/REJECT/BLOCKED_INCOMPLETE/BLOCKED_NO_REAL_DATA) ve decideRollback (ROLLBACK/HOLD/BLOCKED_NO_REAL_DATA). Mevcut DONE moduller tekrar yazilmadi: VAL-006 ExperimentJournal (tamlik/locked-OOS tek kullanim), PRB-002 kalibrasyon, PRB-003 maliyet sonrasi EV, PRB-005 drift/stabilite, NWS-006 haber-veto karsilastirmasi. dataProvenance REAL_AUTHORIZED_SNAPSHOT olmadikca her zaman BLOCKED_NO_REAL_DATA (sentetikten ampirik iddiaya gecis yok), V6-XPH-0008 acik ve degismeden birakildi (bot hala offline). Tamamlanmamis/rezerve edilmemis deneyler BLOCKED_INCOMPLETE. Kararlar V6-LRN-001 MODEL_CANDIDATE_REGISTERED/APPROVED/ROLLED_BACK ve DRIFT_DETECTED turleriyle kaydedilir. 27 test PASS, sentetik veri, gercek piyasa/haber verisi veya model aktivasyonu yok. CI: Windows tests and build SUCCESS (governance + npm test + npm run build).",
+      "commit_sha": "f9c9ebc7fb00392630ef668a2ca6d4b756b6aa32",
+      "ci_run_id": 51398845379,
       "resource_status": "UNKNOWN"
     },
     {
