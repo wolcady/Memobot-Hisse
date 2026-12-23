@@ -15,6 +15,11 @@
  * same forbidden tokens already banned across the EXE phase appear anywhere in a payload's
  * serialized form, so every event recorded through this contract carries the same separation
  * V6-EXE-001/002/006 already proved per engine.
+ *
+ * V6-LRN-002 addendum: the `OUTCOME_RECORDED` kind (closed trades, rejected/unopened signals,
+ * shadow alternatives) is recorded through `shared/outcome-research-contract.ts`'s
+ * `buildOutcomeLearningEnvelope`, which also carries that task's own authorized-research-export
+ * gate for keeping private real-data outcomes out of this public repository's research path.
  */
 
 import { createHash } from 'node:crypto'
@@ -29,12 +34,14 @@ export type LearningEventKind =
   | 'MODEL_CANDIDATE_APPROVED'
   | 'MODEL_CANDIDATE_ROLLED_BACK'
   | 'DRIFT_DETECTED'
+  | 'OUTCOME_RECORDED'
 
 export type LearningEngine = 'BIST' | 'US' | 'OPT'
 
 const VALID_KINDS: readonly LearningEventKind[] = [
   'EVENT_CONTRACT_SELF_TEST', 'TRIAL_PROPOSED', 'TRIAL_RECORDED',
   'MODEL_CANDIDATE_REGISTERED', 'MODEL_CANDIDATE_APPROVED', 'MODEL_CANDIDATE_ROLLED_BACK', 'DRIFT_DETECTED',
+  'OUTCOME_RECORDED',
 ]
 const VALID_ENGINES: readonly LearningEngine[] = ['BIST', 'US', 'OPT']
 const ID_RE = /^[a-zA-Z0-9_-]{1,64}$/
