@@ -1,0 +1,28 @@
+# EXE-002 — US equity PAPER bracket/OCO regression; fill-provenance separation (Paper Only)
+
+Master Plan V1.1 p.36. "ABD hisse PAPER mevcut bracket/OCO ve V5 mutabakat regresyonu; idempotency, partial fill, timeout, restart, orphan position." Targets V6-XPH-0036 (US PAPER real fill source vs virtual result separation). No new broker/order engine: the already-accepted V5 Alpaca paper-broker bracket/OCO engine (`server/us/paper-orders.ts`, `server/us/alpaca.ts`) is regression-tested as-is, with zero behavior change to its code.
+
+## Contract
+- Five named lifecycle cases are each independently regressed against the existing engine with a mocked Alpaca HTTP surface that answers in the broker's own response shape (validated by `alpaca.ts`'s own field checks, not relaxed for the test):
+  - **Idempotency**: a second sequential `submit()` for the same decision never reaches the broker (single `active`-slot uniqueness constraint; one POST only).
+  - **Partial fill**: a terminal entry left with unprotected remaining shares submits OCO protection exactly once, and a later reconcile with the same unresolved shortfall never resends it.
+  - **Timeout**: an unfilled entry past its 120s entry lifetime is canceled exactly once; if the broker still reports it working past the 90s retry window, the cancel is retried, never abandoned silently.
+  - **Restart**: a brand-new runtime instance opened over the same durable SQLite store resumes the exact persisted record (no in-memory state required) and carries it through to a correct close.
+  - **Orphan position**: a tracked order the broker can no longer find, while a real open position for that symbol still exists, never silently drops to `VOID`; it stays `UNKNOWN` indefinitely until the position itself is accounted for, even long past the window that would void a genuinely absent, flat order.
+- A new, pure, source-labelled fill-provenance classifier (`shared/paper-fill-provenance.ts`) separates real broker PAPER fills from anything else: an observation is `BROKER_PAPER_VERIFIED` only when tagged with the one source naming the existing Alpaca paper-broker reconciliation path, carries a concrete non-empty broker status, and has a chronologically sane observation time (on/after creation, not in the future). An offline-replay or virtual-book source collapses to `SYNTHETIC_REPLAY`/`VIRTUAL` respectively regardless of how complete its other fields are; a broker-tagged observation that fails the status/time check fails closed to `UNKNOWN` rather than fabricating a verification — relabeling identical fields under a different source can never produce `BROKER_PAPER_VERIFIED`. This is the acceptance criterion from V6-XPH-0036 made into a standalone, directly testable contract, consistent with the VIRTUAL/BROKER_PAPER source-cohort separation UQT-006 already established for the archive/event layer.
+- No dependency, no new broker call, no order path and no model-activation path were added; the mocked HTTP layer exercises the already-accepted production code exactly as it runs today.
+
+## Synthetic proof
+9/9 focused tests PASS: 5 lifecycle regressions (idempotency, partial fill, timeout, restart, orphan position) against the existing `startPaperOrders`/`alpacaPaperClient` engine, and 4 fill-provenance classifier tests (genuine broker observation verified; offline/virtual sources never counted as real; missing/invalid status or timestamp fails closed to UNKNOWN; relabeling cannot fabricate verification). Reproduce `node --test server/us/paper-orders-lifecycle.test.ts server/us/paper-fill-provenance.test.ts`. No real Alpaca account or network call: the mocked fetch layer only emits response shapes that `alpaca.ts`'s own parsers already require, so the regression exercises real parsing/state-machine logic end to end. Actual live Alpaca PAPER sandbox connectivity, account, and target-host CPU/RSS/p95 remain UNKNOWN (DONANIM.md, RESOURCE_BASELINE.md; OPS-001 gate unchanged). CPU-only; GPU NO, no benefit expected. No new disk or worker budget, other bot unaffected.
+
+## Repo scope
+No new candidate required; this task reuses the already-accepted Alpaca client and bracket/OCO engine unchanged. Phase repo candidates V6-R02, V6-R10 remain under REPO_REVIEW_PROTOCOL.md review for later EXE tasks; neither is needed here.
+
+## Boundaries, resources and next step
+No dependency, provider, runtime, order, model, Main/V5 or cost change. Paper Only, 0 TL, no real-money or live order, no broker credential or account used (mocked HTTP only). CPU-only bounded arithmetic; GPU NO; target-PC resource and live Alpaca sandbox connectivity UNKNOWN (OPS-001 gate unchanged).
+
+V6-XPH-0036 is targeted and closed at this technical scope (provenance separation contract + the five named lifecycle regressions against the existing engine); V6-XPH-0041 (ORC-003, blocking — RSK runtime hard-veto integration) and V6-XPH-0003 (EXE-004) remain open and unaffected by this task.
+
+## Technical acceptance
+
+EXE-002 technical DONE: regression over the existing, already-accepted V5 US equity PAPER bracket/OCO engine (idempotency, partial fill, timeout, restart, orphan position) plus a new pure fill-provenance classifier separating BROKER_PAPER_VERIFIED from VIRTUAL/SYNTHETIC_REPLAY/UNKNOWN. 9/9 focused tests PASS. CI _PENDING_/job _PENDING_ SUCCESS; required governance, full `npm test` and build PASS; exact implementation SHA _PENDING_. No new dependency, no behavior change to the existing bracket/OCO engine, no Main/V5 change. Paper Only, 0 TL, GPU NO, target host and live Alpaca sandbox connectivity UNKNOWN. V6-XPH-0036 CLOSED at this technical scope. EXE 2/6, 105/146 (71.92%); phases unchanged at 17/24 until the whole EXE phase is DONE; EXE-003 PLANNED.
