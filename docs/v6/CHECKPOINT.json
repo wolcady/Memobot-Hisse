@@ -2,16 +2,16 @@
   "schema_version": "1.1.0",
   "plan_version": "1.1",
   "phase_id": "V6-RSK",
-  "task_id": "V6-RSK-003",
+  "task_id": "V6-RSK-004",
   "branch": "v6-foundation",
-  "base_sha": "f3e2283d71b5fb0d0f198587db7cf4dffe09e730",
+  "base_sha": "7459138c96489323bfae5cb05071a0e780b06389",
   "main_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
-  "head_sha": "66247d7658607deb4a438aa4bebbb5235eee4f2d",
-  "ci_run_id": 51318626597,
+  "head_sha": "372743f12446b1c58cc564bcea791de5d31f76a7",
+  "ci_run_id": 51343931827,
   "status": "DONE",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "V6-RSK-003 accepted at exact task HEAD 66247d7658607deb4a438aa4bebbb5235eee4f2d / CI #594 (51318626597), job 158535808644: governance, npm test and build PASS. Fourteen focused synthetic tests PASS; full test suite 838 total, 831 pass, 7 existing skips. Pure one-account equity/options aggregate with explicit Greek units, option premium/max-loss and expiry/exercise outputs. Real account/positions/quotes/entry provenance and target-PC resources UNKNOWN. V6-XPH-0003 remains OPEN pending consumer-level shared preflight and EXE regression. No runtime, data, order, model, Main or V5 activation.",
+  "note": "V6-RSK-004 accepted at exact task HEAD 372743f12446b1c58cc564bcea791de5d31f76a7 / CI 51343931827, job 158622033081: governance, npm test and build PASS; extended isolated benchmark 38/38 native verdicts PASS against cvxpy oracle and Riskfolio-Lib. Owner decisions Riskfolio-Lib ACCEPT (V6-ADR-0050) and VectorBT personal-use ACCEPT (V6-ADR-0051) recorded; Pillow advisory retained (V6-RISK-0012) and transferred to REL-001 (V6-XPH-0038). No runtime dependency or wiring. Target-PC resources UNKNOWN. V6-XPH-0003 remains OPEN. Next: V6-RSK-005.",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",
@@ -30,7 +30,7 @@
     "execution": "CI_ONLY",
     "runtime_change": false,
     "measurement": "UNKNOWN",
-    "reason": "Pure in-memory deterministic budget validation; no account provider, broker, runtime or new local component. Target-PC performance remains UNKNOWN.",
+    "reason": "Pure in-memory optimizer research helpers and isolated CI benchmark venvs; hosted-runner timings/memory only. Target-PC performance UNKNOWN.",
     "shared_schedule": "NO_RUNTIME_CHANGE"
   }
 }

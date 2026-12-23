@@ -1512,20 +1512,19 @@
     },
     {
       "task_id": "V6-RSK-004",
-      "head_sha": "ad15197060246a697acbf9d5198e0efb6ffe6bf6",
+      "head_sha": "372743f12446b1c58cc564bcea791de5d31f76a7",
       "branch": "v6-foundation",
-      "run_id": 51334666626,
-      "job_id": 158590395281,
+      "run_id": 51343931827,
+      "job_id": 158622033081,
       "status": "completed",
       "conclusion": "success",
       "required_steps": {
         "Validate V6 governance registers": "success",
-        "RSK-004 portfolio candidate metadata preflight": "success",
         "RSK-004 isolated candidate benchmark": "success",
         "Run npm test": "success",
         "Run npm run build": "success"
       },
-      "url": "https://github.com/wolcady/Memobot-Hisse/actions/runs/51334666626"
+      "url": "https://github.com/wolcady/Memobot-Hisse/actions/runs/51343931827"
     }
   ]
 }

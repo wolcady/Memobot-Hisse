@@ -489,7 +489,9 @@
         "V6-ADR-0050",
         "V6-R27",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/51333728229",
-        "2026-12-23 PyPI JSON latest pillow version 13.0.0 (no newer fixed release visible); OSV direct API not reachable from this workspace — CI OSV re-query is authoritative."
+        "2026-12-23 PyPI JSON latest pillow version 13.0.0 (no newer fixed release visible); OSV direct API not reachable from this workspace — CI OSV re-query is authoritative.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51343931827",
+        "V6-XPH-0038"
       ],
       "owner": "V6-RSK",
       "source_task_id": "V6-RSK-004",
@@ -510,6 +512,17 @@
           "approval_ref": "Önceki RSK sohbeti, devir 2026-12-23'te alındı (kesin zaman damgası UNKNOWN) — kullanıcı açık kararı: ‘Ben onaylıyorum Riskfolio’yu.’ ve ‘Conditional değil direkt accept.’ Riskfolio-Lib 7.4.1 ACCEPT (CONDITIONAL/DEFERRED/REJECT değil).",
           "commit_sha": null,
           "ci_run_id": null
+        },
+        {
+          "status": "OPEN",
+          "reason": "RSK-004 accepted; advisory still present in CI OSV re-query, no fixed release. Transferred to REL-001 by V6-XPH-0038; exception remains benchmark-only.",
+          "evidence": [
+            "V6-XPH-0038",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/51343931827"
+          ],
+          "approval_ref": "Önceki RSK sohbeti, devir 2026-12-23'te alındı (kesin zaman damgası UNKNOWN) — kullanıcı açık kararı: ‘Ben onaylıyorum Riskfolio’yu.’ ve ‘Conditional değil direkt accept.’ Riskfolio-Lib 7.4.1 ACCEPT (CONDITIONAL/DEFERRED/REJECT değil).",
+          "commit_sha": "372743f12446b1c58cc564bcea791de5d31f76a7",
+          "ci_run_id": 51343931827
         }
       ]
     }

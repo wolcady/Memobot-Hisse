@@ -2216,6 +2216,48 @@
           "deferred_to_task_id": null
         }
       ]
+    },
+    {
+      "id": "V6-XPH-0038",
+      "title": "Riskfolio-Lib closure pillow 13.0.0 advisory (GHSA-rr9w-vmjp-9cg9) must be reconciled before any runtime use",
+      "status": "OPEN",
+      "source_task_id": "V6-RSK-004",
+      "target_task_id": "V6-REL-001",
+      "relation": "AFFECTS",
+      "severity": "MEDIUM",
+      "blocking": false,
+      "owner": "V6-REL",
+      "acceptance": "Either a fixed Pillow release is adopted in a clean, hash-verified OSV-checked Riskfolio-Lib closure, or REL-001 confirms Riskfolio-Lib is absent from every runtime/production closure and remains an isolated offline comparator. Owner ACCEPT (V6-ADR-0050) is preserved; the advisory is not waived.",
+      "evidence": [
+        "V6-RISK-0012",
+        "V6-ADR-0050",
+        "docs/v6/RSK-004-OPTIMIZATION.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51343931827"
+      ],
+      "finding_type": "DEPENDENCY_SUPPLY_CHAIN",
+      "target_phase_id": "V6-REL",
+      "verification": "PENDING_VERIFICATION",
+      "temporary_mitigation": "Exact-tuple exception only in the RSK-004 isolated temporary benchmark venv; synthetic numeric fixtures; no image/TIFF input; general OSV gate unchanged.",
+      "retest_plan": "Re-run the isolated benchmark closure resolution and OSV query at REL-001; confirm fixed Pillow version or runtime-closure absence; record SHA/CI.",
+      "due_phase_id": "V6-REL",
+      "related_id": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "RSK-004 closes technically; upstream Pillow fix unavailable. Transfer advisory reconciliation to REL-001.",
+          "evidence": [
+            "V6-RISK-0012",
+            "V6-ADR-0050",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/51343931827"
+          ],
+          "commit_sha": "372743f12446b1c58cc564bcea791de5d31f76a7",
+          "ci_run_id": 51343931827,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        }
+      ]
     }
   ]
 }

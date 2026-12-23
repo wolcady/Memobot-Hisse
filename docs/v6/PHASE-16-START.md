@@ -51,3 +51,7 @@ Exact implementation HEAD `66247d7658607deb4a438aa4bebbb5235eee4f2d`, CI #594 / 
 ## V6-RSK-004 start — 2026-12-23
 
 Entry HEAD `c503bc8fb5559a2fb3bbefeb337ef32635bd069d`, tree `769ac21331087ad9ac8c9b0a2ccc4338140d0854`, clean checkout. Entry Windows CI run `51319237769` / job `158537904453` SUCCESS; RSK-003 exact implementation CI `51318626597` / job `158535808644` SUCCESS. RSK 3/6; V6-RSK-004 is IN_PROGRESS. Frozen scope and acceptance profile: `docs/v6/RSK-004-START.md`. No real market evidence, runtime wiring, new persistent dependency, model/order behavior or Main/V5 change. Incoming XPH-0003 remains OPEN.
+
+## V6-RSK-004 technical acceptance — 2026-12-23
+
+Entry HEAD `7459138c96489323bfae5cb05071a0e780b06389` re-verified clean against remote; CI #603 SUCCESS. Owner decisions recorded: Riskfolio-Lib 7.4.1 ACCEPT (V6-ADR-0050) and VectorBT 1.2.2 personal-use ACCEPT (V6-ADR-0051); Pillow advisory retained (V6-RISK-0012) with a benchmark-only exact exception. Native optimizer review found and fixed ERC failure/false convergence, CVaR tail/objective errors and non-canonical HRP splitting. Exact task HEAD `372743f12446b1c58cc564bcea791de5d31f76a7`, CI `51343931827` / job `158622033081`: governance, extended benchmark (38/38 native verdicts against the cvxpy oracle and Riskfolio-Lib), npm test and build SUCCESS. V6-XPH-0038 transfers the advisory reconciliation to REL-001. V6-XPH-0003 remains OPEN. RSK 4/6; next V6-RSK-005 after this acceptance-record CI succeeds. Details: `docs/v6/RSK-004-OPTIMIZATION.md`.

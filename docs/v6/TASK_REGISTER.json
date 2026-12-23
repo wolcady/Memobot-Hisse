@@ -2362,7 +2362,7 @@
       "id": "V6-RSK-004",
       "phase_id": "V6-RSK",
       "title": "Portföy optimizasyonu",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "plan_page": 35,
       "evidence": [
         "docs/v6/RSK-004-START.md",
@@ -2371,11 +2371,21 @@
         "Exact native-method CI 51326834687 / job 158563778882 at 48dda9d3a572bf209812b745719ed04ed67c3721: governance, npm test and build SUCCESS; task remains IN_PROGRESS pending isolated candidate benchmark.",
         "scripts/v6-rsk004-candidate-benchmark.py: Windows/Python 3.12 isolated candidate-specific temporary venvs; exact wheel SHA-256 checks against PyPI and bytes, OSV re-query, offline install.",
         "CI 51334666626 / job 158590395281 SUCCESS at ad15197060246a697acbf9d5198e0efb6ffe6bf6: skfolio 1.18.0 and PyPortfolioOpt 1.6.0 minimum-variance parity PASS on the identical 2-asset fixture. Riskfolio-Lib 7.4.1 BLOCKED before install/import/execute by OSV GHSA-rr9w-vmjp-9cg9 affecting pillow 13.0.0 in the resolved 93-wheel closure. RSK-004 remains IN_PROGRESS.",
-        "2026-12-23 owner decisions recorded: Riskfolio-Lib 7.4.1 ACCEPT (V6-ADR-0050; Pillow advisory retained as V6-RISK-0012 with benchmark-only exception) and VectorBT 1.2.2 ACCEPT for personal use (V6-ADR-0051). ACCEPT is not technical PASS or IMPLEMENTED. RSK-004 remains IN_PROGRESS."
+        "2026-12-23 owner decisions recorded: Riskfolio-Lib 7.4.1 ACCEPT (V6-ADR-0050; Pillow advisory retained as V6-RISK-0012 with benchmark-only exception) and VectorBT 1.2.2 ACCEPT for personal use (V6-ADR-0051). ACCEPT is not technical PASS or IMPLEMENTED. RSK-004 remains IN_PROGRESS.",
+        "docs/v6/RSK-004-FIXTURES.json (synthetic, seed 20261223)",
+        "scripts/v6-rsk004-candidate-runner.py",
+        "scripts/v6_rsk004_compare.py",
+        "Native review: previous ERC failed under negative correlation (residual 0.333) and false-converged under cap (8.8e-4); CVaR up to 2.97% above LP optimum; HRP tree-split up to 0.18 from canonical. Corrected and covered by 12 focused tests.",
+        "Implementation CI 51342183476 / job 158616017782 at c4714e40571c8f9cf290370d855ca243e4e85f0c SUCCESS (peak memory not captured; corrected).",
+        "Exact task CI 51343931827 / job 158622033081 at 372743f12446b1c58cc564bcea791de5d31f76a7: governance, npm test (850 total, 844 pass, 6 skip, 0 fail) and build SUCCESS; extended isolated benchmark 38/38 native verdicts PASS (MV vs cvxpy QP gap <=3.5e-16; ERC RC residual <=3.6e-13, capped KKT PASS; CVaR vs Rockafellar-Uryasev LP gap <=2.0e-6; HRP vs Riskfolio-Lib single-linkage <=3.3e-16; near-singular and infeasible cap fail closed).",
+        "Peak working set (hosted runner): cvxpy 74.9 MB, skfolio 183.8 MB, Riskfolio-Lib 274.9 MB, PyPortfolioOpt 121.3 MB; native Node peak RSS 65.7 MB. Target-PC resources UNKNOWN. GPU NO.",
+        "Pillow advisory GHSA-rr9w-vmjp-9cg9 excepted only for riskfolio-lib isolated venv; no other advisory in any closure. V6-RISK-0012 OPEN, transferred to V6-REL-001 by V6-XPH-0038.",
+        "Disposition: native TS is the RSK research reference; Riskfolio-Lib 7.4.1 offline comparator only (owner ACCEPT, no runtime closure); cvxpy benchmark oracle; skfolio/PyPortfolioOpt not integrated; VectorBT only inside Riskfolio-Lib closure. No runtime dependency, wiring, order, model or Main/V5 change.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51343931827"
       ],
       "acceptance": "Pure deterministic long-only portfolio weight methods over aligned caller-supplied return/covariance inputs; equal weight, inverse volatility, minimum variance, HRP, CVaR and risk parity tested against one frozen synthetic fixture with explicit feasibility, numerical parity, risk/concentration and bounded resource evidence. Robust/Black-Litterman remain candidate-only absent explicit validated uncertainty sets/views. Benchmark skfolio, Riskfolio-Lib and PyPortfolioOpt in isolation only after exact source/version, dependency, security and license checks; no persistent dependency or runtime integration without explicit approval. Synthetic evidence is not market performance.",
-      "commit_sha": "ad15197060246a697acbf9d5198e0efb6ffe6bf6",
-      "ci_run_id": 51334666626,
+      "commit_sha": "372743f12446b1c58cc564bcea791de5d31f76a7",
+      "ci_run_id": 51343931827,
       "resource_status": "UNKNOWN"
     },
     {
