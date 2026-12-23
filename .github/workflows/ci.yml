@@ -301,6 +301,15 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -u scripts/v6-rsk004-candidate-preflight.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: RSK-004 isolated candidate benchmark
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/v6-foundation' && contains(github.event.head_commit.message, '[rsk004-benchmark]') }}
+        shell: pwsh
+        timeout-minutes: 45
+        run: |
+          python -m py_compile scripts/v6-rsk004-candidate-benchmark.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -u scripts/v6-rsk004-candidate-benchmark.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: BDA-001 synthetic comparator benchmark
         if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/v6-foundation' && contains(github.event.head_commit.message, '[bda001-benchmark]') }}
         shell: pwsh
