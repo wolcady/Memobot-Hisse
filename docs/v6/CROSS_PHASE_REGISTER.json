@@ -166,26 +166,30 @@
     {
       "id": "V6-XPH-0003",
       "title": "ABD hisse ve opsiyon ortak risk hesabı yerine mevcut hisse preflight diğer varlıkları veto ediyor",
-      "status": "OPEN",
+      "status": "IN_PROGRESS",
       "source_task_id": "V6-AUD-002",
-      "target_task_id": "V6-RSK-003",
+      "target_task_id": "V6-EXE-004",
       "relation": "AFFECTS",
       "severity": "MEDIUM",
       "blocking": false,
-      "owner": "RSK",
+      "owner": "EXE",
       "acceptance": "Hisse+opsiyon aynı dayanak toplam premium/delta-equivalent ve hesap maruziyetinin fail-closed birleşik kontrolü; bilinmeyen hesap/pozisyon yeni risk alamaz; mevcut veto korunur; EXE regresyon kanıtı.",
       "evidence": [
         "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us/paper-risk.ts#L71-L77",
         "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us/option-risk.ts",
         "https://github.com/wolcady/Memobot-Hisse/blob/d787b3c9808a5fc55255213a3ca35bc1cecc2cf7/server/us/option-paper.ts",
-        "docs/v6/AUD-002-ENGINE-INVENTORY.md §5"
+        "docs/v6/AUD-002-ENGINE-INVENTORY.md §5",
+        "shared/option-risk-exposure.ts (RSK-003)",
+        "shared/risk-budget.ts (RSK-001)",
+        "shared/risk-guard.ts (RSK-006)",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51361754111"
       ],
       "finding_type": "CROSS_ENGINE_EXPOSURE",
-      "target_phase_id": "V6-RSK",
+      "target_phase_id": "V6-EXE",
       "verification": "VERIFIED",
       "temporary_mitigation": "Mevcut hisse other-assets vetosu ve opsiyon PAPER kapalı tutulur; izin/risk artırımı yok.",
-      "retest_plan": "Sentetik ortak dayanak, ayrı ve bilinmeyen pozisyon, partial fill, açık emir, risk bütçesi ve legacy veto testleri; RSK-003 ve EXE retest.",
-      "due_phase_id": "V6-RSK",
+      "retest_plan": "EXE-004 consumer regression: synthetic shared underlying, separate and unknown positions, partial fill, open orders, shared US budget (RSK-001), same-underlying exposure (RSK-003) and risk guard (RSK-006); legacy veto preserved; Windows CI.",
+      "due_phase_id": "V6-EXE",
       "related_id": null,
       "history": [
         {
@@ -202,6 +206,22 @@
           "acceptance_evidence": [],
           "retest_evidence": [],
           "approval_ref": null,
+          "deferred_to_task_id": null
+        },
+        {
+          "status": "IN_PROGRESS",
+          "reason": "Owner-instructed active retarget from V6-RSK-003 to V6-EXE-004 at RSK closure: RSK-001/003/006 deliver the pure shared-pool budget, same-underlying exposure and guard contracts; the remaining acceptance (consumer-level fail-closed combined preflight and EXE regression) belongs to EXE-004 (single-leg options, shared equity budget, account lease). MEDIUM, nonblocking, PENDING_VERIFICATION and original acceptance retained; no waiver or deferral.",
+          "evidence": [
+            "shared/option-risk-exposure.ts (RSK-003)",
+            "shared/risk-budget.ts (RSK-001)",
+            "shared/risk-guard.ts (RSK-006)",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/51361754111"
+          ],
+          "commit_sha": "1bd74e10848dbb7e672b093e1944cdccbdd30404",
+          "ci_run_id": 51361754111,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": "2026-12-23 — owner: 'Guvenlik durumuna bak ve yeni goreve basla fazi kapatmadan baska fazda tamamlanacak gorevler varsa onlari kayitlarini gir' (direct instruction to record other-phase work before RSK closure).",
           "deferred_to_task_id": null
         }
       ]

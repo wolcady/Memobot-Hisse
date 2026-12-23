@@ -67,3 +67,7 @@ Exact task HEAD `0bf4cc32faf2b29cf72cedde0ec917b4afab9967`, CI `51358380313` / j
 ## V6-RSK-006 start — 2026-12-23
 
 Entry HEAD `8fba2eaf2318599d7ba315e42e7bd39496738fe7` clean = remote; RSK-005 acceptance-record CI `51358959957` SUCCESS. RSK 5/6; V6-RSK-006 IN_PROGRESS: risk-data gaps, kill switch, daily loss latch, drift, account reconciliation, no new risk with unknown broker state. Pure contract `shared/risk-guard.ts`. Owner-requested security review: seven open Dependabot alerts recorded as V6-XPH-0039 (domutils, HIGH) and V6-XPH-0040 (Pillow in borsapy requirements, MEDIUM) → OPS-005; no dependency change without approval. Pre-closure other-phase work recorded as V6-XPH-0041 → ORC-003 (runtime hard-veto integration of RSK-001..006). XPH-0003 and XPH-0038 remain OPEN. Details: `docs/v6/RSK-006-START.md`, `docs/v6/RSK-006-RISK-GUARD.md`.
+
+## V6-RSK-006 technical acceptance and RSK closure — 2026-12-23
+
+Exact task HEAD `1bd74e10848dbb7e672b093e1944cdccbdd30404`, CI `51361754111` / job `158683579540`: governance, npm test (873 total, 867 pass, 6 skip, 0 fail) and build SUCCESS; 11 focused synthetic tests PASS. Owner-instructed pre-closure transfer: V6-XPH-0003 retargeted to V6-EXE-004 (IN_PROGRESS, MEDIUM, nonblocking, not waived). Outgoing V6-XPH-0038, 0039, 0040, 0041 recorded. RSK 6/6 DONE; 103/146, 17/24. Close and handoff: `PHASE-16-CLOSE.md`, `PHASE-16-HANDOFF.md`. Next V6-EXE-001 after this closure-record CI succeeds.

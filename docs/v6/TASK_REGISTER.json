@@ -2413,7 +2413,7 @@
       "id": "V6-RSK-006",
       "phase_id": "V6-RSK",
       "title": "Kill switch ve mutabakat",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "plan_page": 35,
       "evidence": [
         "docs/v6/RSK-006-START.md",
@@ -2421,11 +2421,13 @@
         "shared/risk-guard.ts",
         "server/us/risk-guard.test.ts (11/11 deterministic synthetic PASS)",
         "Entry HEAD 8fba2eaf2318599d7ba315e42e7bd39496738fe7; RSK-005 acceptance-record CI 51358959957 SUCCESS.",
-        "Security review: V6-XPH-0039 (domutils, HIGH) and V6-XPH-0040 (Pillow borsapy, MEDIUM) -> V6-OPS-005; integration V6-XPH-0041 -> V6-ORC-003. Exact implementation CI pending."
+        "Security review: V6-XPH-0039 (domutils, HIGH) and V6-XPH-0040 (Pillow borsapy, MEDIUM) -> V6-OPS-005; integration V6-XPH-0041 -> V6-ORC-003; V6-XPH-0003 retargeted to V6-EXE-004.",
+        "Exact task CI 51361754111 / job 158683579540 at 1bd74e10848dbb7e672b093e1944cdccbdd30404: governance, npm test (873 total, 867 pass, 6 skip, 0 fail) and build SUCCESS.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51361754111"
       ],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "acceptance": "Pure risk-guard contract accepted on synthetic evidence: unknown/stale risk data and broker state give no new risk; daily loss latch persists for the trading day; kill threshold and persistent reconciliation mismatch auto-trip engine kill switches; operator-only reset with clear conditions; position/cash/order reconciliation; exposure drift; shared US pool. Not wired to runtime (V6-XPH-0041).",
+      "commit_sha": "1bd74e10848dbb7e672b093e1944cdccbdd30404",
+      "ci_run_id": 51361754111,
       "resource_status": "UNKNOWN"
     },
     {

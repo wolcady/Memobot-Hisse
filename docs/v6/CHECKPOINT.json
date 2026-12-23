@@ -2,16 +2,16 @@
   "schema_version": "1.1.0",
   "plan_version": "1.1",
   "phase_id": "V6-RSK",
-  "task_id": "V6-RSK-005",
+  "task_id": "V6-RSK-006",
   "branch": "v6-foundation",
-  "base_sha": "463c74f5a68cd13c1dee03a4ca0936171a3c2bfd",
+  "base_sha": "8fba2eaf2318599d7ba315e42e7bd39496738fe7",
   "main_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
-  "head_sha": "0bf4cc32faf2b29cf72cedde0ec917b4afab9967",
-  "ci_run_id": 51358380313,
+  "head_sha": "1bd74e10848dbb7e672b093e1944cdccbdd30404",
+  "ci_run_id": 51361754111,
   "status": "DONE",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "V6-RSK-005 accepted at exact task HEAD 0bf4cc32faf2b29cf72cedde0ec917b4afab9967 / CI 51358380313, job 158671851630: governance, npm test (862/856/6 skip/0 fail) and build PASS. Pure research-only bounded fractional Kelly contract; synthetic evidence only; no runtime/order wiring. RSK 5/6. V6-XPH-0003 OPEN (EXE); V6-XPH-0038/V6-RISK-0012 OPEN (REL-001). V6-RSK-006 IN_PROGRESS (risk guard contract; XPH-0039/0040/0041 recorded); implementation CI pending.",
+  "note": "V6-RSK-006 accepted at exact task HEAD 1bd74e10848dbb7e672b093e1944cdccbdd30404 / CI 51361754111, job 158683579540: governance, npm test (873/867/6 skip/0 fail) and build PASS. RSK technical scope 6/6 DONE; phase closed (docs/v6/PHASE-16-CLOSE.md, PHASE-16-HANDOFF.md). XPH-0003 retargeted to EXE-004; new XPH-0039/0040 -> OPS-005, XPH-0041 -> ORC-003; XPH-0038/RISK-0012 -> REL-001. 103/146, 16/24. Next: V6-EXE-001 after closure-record CI succeeds.",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",
@@ -30,7 +30,7 @@
     "execution": "CI_ONLY",
     "runtime_change": false,
     "measurement": "UNKNOWN",
-    "reason": "Pure in-memory scalar Kelly sizing research helper; no runtime, process, dependency or local activation. GPU NO. Target-PC resources UNKNOWN.",
+    "reason": "Pure in-memory risk guard contract; no runtime, process, dependency or local activation. GPU NO. Target-PC resources UNKNOWN.",
     "shared_schedule": "NO_RUNTIME_CHANGE"
   }
 }

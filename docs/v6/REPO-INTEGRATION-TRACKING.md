@@ -462,3 +462,7 @@ CI `51343931827` at `372743f12446b1c58cc564bcea791de5d31f76a7`. Native TS engine
 ## RSK-005 — 2026-12-23
 
 Phase candidates V6-R16, V6-R26, V6-R27, V6-R28, V6-R29 and V6-R31 reviewed for bounded Kelly sizing; none required (one-dimensional concave root plus integer caps). Native TypeScript `shared/bounded-kelly.ts` retained; no install, status change or approval expansion. RSK-004 dispositions unchanged.
+
+## RSK phase reconciliation — 2026-12-23
+
+RSK closed 6/6. Candidates: V6-R26 skfolio (benchmarked, not integrated), V6-R27 Riskfolio-Lib (CI_PASSED, owner ACCEPT V6-ADR-0050, isolated offline comparator only; Pillow V6-RISK-0012 / V6-XPH-0038 → REL-001), V6-R28 PyPortfolioOpt (benchmarked, not integrated; HRP SciPy incompatibility), V6-R29 cvxpy (benchmark oracle only), V6-R16 scikit-learn and V6-R31 ruptures (not required by RSK scope; prior/other-phase dispositions unchanged). V6-R09 VectorBT personal-use ACCEPT (V6-ADR-0051), status unchanged. No runtime dependency added. Separate security findings V6-XPH-0039 (domutils) and V6-XPH-0040 (Pillow in requirements-borsapy.txt) → OPS-005.
