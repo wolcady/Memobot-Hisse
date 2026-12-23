@@ -2,16 +2,16 @@
   "schema_version": "1.1.0",
   "plan_version": "1.1",
   "phase_id": "V6-RSK",
-  "task_id": "V6-RSK-004",
+  "task_id": "V6-RSK-005",
   "branch": "v6-foundation",
-  "base_sha": "7459138c96489323bfae5cb05071a0e780b06389",
+  "base_sha": "463c74f5a68cd13c1dee03a4ca0936171a3c2bfd",
   "main_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
-  "head_sha": "372743f12446b1c58cc564bcea791de5d31f76a7",
-  "ci_run_id": 51343931827,
+  "head_sha": "0bf4cc32faf2b29cf72cedde0ec917b4afab9967",
+  "ci_run_id": 51358380313,
   "status": "DONE",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "V6-RSK-004 accepted at exact task HEAD 372743f12446b1c58cc564bcea791de5d31f76a7 / CI 51343931827, job 158622033081: governance, npm test and build PASS; extended isolated benchmark 38/38 native verdicts PASS against cvxpy oracle and Riskfolio-Lib. Owner decisions Riskfolio-Lib ACCEPT (V6-ADR-0050) and VectorBT personal-use ACCEPT (V6-ADR-0051) recorded; Pillow advisory retained (V6-RISK-0012) and transferred to REL-001 (V6-XPH-0038). No runtime dependency or wiring. Target-PC resources UNKNOWN. V6-XPH-0003 remains OPEN. V6-RSK-005 IN_PROGRESS (bounded Kelly research contract); implementation CI pending.",
+  "note": "V6-RSK-005 accepted at exact task HEAD 0bf4cc32faf2b29cf72cedde0ec917b4afab9967 / CI 51358380313, job 158671851630: governance, npm test (862/856/6 skip/0 fail) and build PASS. Pure research-only bounded fractional Kelly contract; synthetic evidence only; no runtime/order wiring. RSK 5/6. V6-XPH-0003 OPEN (EXE); V6-XPH-0038/V6-RISK-0012 OPEN (REL-001). Next: V6-RSK-006.",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",
@@ -30,7 +30,7 @@
     "execution": "CI_ONLY",
     "runtime_change": false,
     "measurement": "UNKNOWN",
-    "reason": "Pure in-memory optimizer research helpers and isolated CI benchmark venvs; hosted-runner timings/memory only. Target-PC performance UNKNOWN.",
+    "reason": "Pure in-memory scalar Kelly sizing research helper; no runtime, process, dependency or local activation. GPU NO. Target-PC resources UNKNOWN.",
     "shared_schedule": "NO_RUNTIME_CHANGE"
   }
 }

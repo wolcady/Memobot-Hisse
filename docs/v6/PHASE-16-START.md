@@ -59,3 +59,7 @@ Entry HEAD `7459138c96489323bfae5cb05071a0e780b06389` re-verified clean against 
 ## V6-RSK-005 start — 2026-12-23
 
 Entry HEAD `463c74f5a68cd13c1dee03a4ca0936171a3c2bfd` clean = remote; RSK-004 acceptance-record CI `51345855453` SUCCESS; no active CI. RSK 4/6; V6-RSK-005 IN_PROGRESS under the exact scope: fractional Kelly as bounded research only, net EV and uncertainty, position size, turnover, cash reserve, lot cost, no automatic risk increase. Pure native contract `shared/bounded-kelly.ts`; no candidate library needed. Details: `docs/v6/RSK-005-START.md`, `docs/v6/RSK-005-BOUNDED-KELLY.md`. No runtime wiring, order, dependency, Main/V5 or cost change. XPH-0003 and XPH-0038 remain OPEN.
+
+## V6-RSK-005 technical acceptance — 2026-12-23
+
+Exact task HEAD `0bf4cc32faf2b29cf72cedde0ec917b4afab9967`, CI `51358380313` / job `158671851630`: governance, npm test (862 total, 856 pass, 6 skip, 0 fail) and build SUCCESS. Twelve focused deterministic synthetic tests PASS, including analytic binary-bet and grid Kelly oracles. Research-only; no runtime wiring, order, dependency or V5 change; real outcome/cost/account evidence UNKNOWN. RSK 5/6; next V6-RSK-006 after this acceptance-record CI succeeds. XPH-0003 and XPH-0038 remain OPEN.

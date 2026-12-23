@@ -458,3 +458,7 @@ No new repository or dependency. Existing `normalizeEvent`/`newsStore` process t
 ## RSK-004 decisions — 2026-12-23
 
 CI `51343931827` at `372743f12446b1c58cc564bcea791de5d31f76a7`. Native TS engine is the RSK research reference (all methods PASS). R27 Riskfolio-Lib 7.4.1: owner ACCEPT, technical PASS, offline isolated comparator only; runtime use blocked while V6-RISK-0012 is open (V6-XPH-0038 → V6-REL-001); LRN-004 may reuse it as a real-data comparator. R29 cvxpy: benchmark oracle only. R26 skfolio: PASS MV/ERC/CVaR, HRP methodology differs; not integrated (no incremental benefit). R28 PyPortfolioOpt: MV/CVaR PASS, HRP broken in resolved closure, no ERC; not integrated. R09 VectorBT: personal-use ACCEPT only inside the Riskfolio-Lib closure. ACCEPT ≠ IMPLEMENTED; no runtime dependency added.
+
+## RSK-005 — 2026-12-23
+
+Phase candidates V6-R16, V6-R26, V6-R27, V6-R28, V6-R29 and V6-R31 reviewed for bounded Kelly sizing; none required (one-dimensional concave root plus integer caps). Native TypeScript `shared/bounded-kelly.ts` retained; no install, status change or approval expansion. RSK-004 dispositions unchanged.

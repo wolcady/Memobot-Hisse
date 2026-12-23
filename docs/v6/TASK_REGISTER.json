@@ -2392,18 +2392,21 @@
       "id": "V6-RSK-005",
       "phase_id": "V6-RSK",
       "title": "Sınırlı Kelly",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "plan_page": 35,
       "evidence": [
         "docs/v6/RSK-005-START.md",
         "docs/v6/RSK-005-BOUNDED-KELLY.md",
         "shared/bounded-kelly.ts",
         "server/us/bounded-kelly.test.ts (12/12 deterministic synthetic PASS)",
-        "Entry HEAD 463c74f5a68cd13c1dee03a4ca0936171a3c2bfd; RSK-004 acceptance-record CI 51345855453 SUCCESS. Exact implementation Windows CI pending."
+        "Entry HEAD 463c74f5a68cd13c1dee03a4ca0936171a3c2bfd; RSK-004 acceptance-record CI 51345855453 SUCCESS.",
+        "Exact task CI 51358380313 / job 158671851630 at 0bf4cc32faf2b29cf72cedde0ec917b4afab9967: governance, npm test (862 total, 856 pass, 6 skip, 0 fail) and build SUCCESS.",
+        "Research-only: synthetic evidence; real outcomes, costs, account evidence and performance UNKNOWN; no runtime/order wiring; V5 limits authoritative. GPU NO; target-PC resources UNKNOWN.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51358380313"
       ],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "acceptance": "Pure research-only bounded fractional Kelly contract accepted on synthetic evidence: lower-confidence-bound edge, empirical Kelly long-only/no leverage, approved fraction hard max 0.5 with clamp (no automatic risk increase), V5 and approved total caps, RSK-001 budget, cash reserve, turnover, no-trade band, whole-lot and fixed-cost checks, fail-closed evidence. Not wired to runtime.",
+      "commit_sha": "0bf4cc32faf2b29cf72cedde0ec917b4afab9967",
+      "ci_run_id": 51358380313,
       "resource_status": "UNKNOWN"
     },
     {
