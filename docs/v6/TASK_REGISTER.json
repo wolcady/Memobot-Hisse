@@ -2672,12 +2672,14 @@
       "id": "V6-ORC-006",
       "phase_id": "V6-ORC",
       "title": "Karar izi",
-      "status": "PLANNED",
+      "status": "DONE",
       "plan_page": 38,
-      "evidence": [],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "evidence": [
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51424153829"
+      ],
+      "acceptance": "shared/decision-trail-contract.ts: ORC fazinin son gorevi, Master Plan p.38 \"Karar izleri, feature/model SHA, agirlik, veto, model surumu, kullanici ayari ve fallback; audit replay\" satirinin saf sozlesme karsiligi. buildDecisionTrailRecord ORC-001..005'in zaten kabul edilmis cikti sekillerini (EngineScoreEnvelope'in modelSha/strategyWeights kurali, ORC-003/004'un veto verdict'i, ORC-003'un deterministik NO_TRADE fallback yolu) yalniz paketler/dogrular; hicbir skor/EV/agirlik/veto kendisi hesaplanmaz. assertFallbackDisciplineHolds \"deterministik fallback\" kabulunun somut, test edilebilir karsiligi: fallbackApplied=true iken action asla ENTER olamaz, fallback her zaman bos olmayan bir reason tasir, ve ENTER action'i asla ALLOW-disi bir vetoVerdict ile bir arada olamaz. compareDecisionTrailProvenance \"audit replay\" ilkesidir: saklanan izin feature/model/kullanici-ayari SHA'larini yeniden turetilmis bir kumeyle karsilastirir ve hangi kimliklerin kaydigini raporlar; orijinal skorlama/agirliklandirma/veto mantigini asla yeniden calistirmaz. 23 yeni odakli test PASS (toplam ORC 134/134: ORC-001 16 + ORC-002 21 + ORC-003 25 + ORC-004 26 + ORC-005 23 + ORC-006 23 = 134), npx tsc --noEmit ve npm run build temiz. CI run 51424153829 SUCCESS (Windows required job + governance/test/build adimlari). Hicbir runtime/order/risk-gate/aktivasyon baglantisi yok; Paper Only, 0 TL. V6-ORC fazinin 6/6 gorevi artik DONE; XPH-0041 (HIGH, blocking, V6-REL-002'ye yeniden hedefli) hala OPEN oldugundan faz seviyesi kapanis ayri dogrulama gerektirir (bkz. CROSS_PHASE_REGISTER.json ve scripts/v6-cross-phase.py self-test).",
+      "commit_sha": "af47afa0ec9a66a6ca14a9c025bf4a9c7b84e926",
+      "ci_run_id": 51424153829,
       "resource_status": "UNKNOWN"
     },
     {
