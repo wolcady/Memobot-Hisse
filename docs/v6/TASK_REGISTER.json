@@ -2686,13 +2686,18 @@
       "id": "V6-UIX-001",
       "phase_id": "V6-UIX",
       "title": "Kontrol Merkezi",
-      "status": "PLANNED",
+      "status": "VALIDATING",
       "plan_page": 39,
-      "evidence": [],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
-      "resource_status": "UNKNOWN"
+      "evidence": [
+        "shared/control-center-contract.ts",
+        "server/uix/uix-001-control-center-contract.test.ts",
+        "docs/v6/UXF-003-CONTROL-CENTER.md",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51433230550"
+      ],
+      "acceptance": "shared/control-center-contract.ts packages UXF-003 field groups (market_regime, engine_status, opportunities, positions, pnl, performance, feed_age, session) targeted at V6-UIX-001 into one ControlCenterSnapshot; assertNoCrossEngineLedgerMixing enforces per-engine separation, assertNoPlaceholderForUnknownField enforces no fabricated value under a non-AVAILABLE state, deriveSidebarAlerts reads already-built field states only. resources/cloud (UIX-004) and health/system_map (UIX-006) out of scope. 27 new focused tests PASS; full npm test 1227/1236 PASS (same 2 pre-existing Linux-only renderer failures, unrelated); tsc --noEmit clean; CI 51433230550 SUCCESS at f1736b36e3c311264c6ecd13962733e4a5e9ce0c. No runtime/order/risk-gate/activation change. VALIDATING, not DONE: V6-XPH-0032 (HIGH, blocking) targets this exact task and requires actual authenticated read-only telemetry with provenance -- unverifiable from this session (no real broker/market access); v6-cross-phase.py self-test correctly refuses DONE while XPH-0032 stays OPEN against it. Owner decision pending on how to proceed (retarget XPH-0032, as was done for XPH-0041, or hold here).",
+      "commit_sha": "f1736b36e3c311264c6ecd13962733e4a5e9ce0c",
+      "ci_run_id": 51433230550,
+      "resource_status": "NOT_APPLICABLE"
     },
     {
       "id": "V6-UIX-002",
