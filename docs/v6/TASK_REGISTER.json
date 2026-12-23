@@ -2630,12 +2630,14 @@
       "id": "V6-ORC-003",
       "phase_id": "V6-ORC",
       "title": "Veto önceliği",
-      "status": "PLANNED",
+      "status": "CI_PASSED",
       "plan_page": 38,
-      "evidence": [],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "evidence": [
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51416554415"
+      ],
+      "acceptance": "shared/veto-priority-decision-contract.ts: evaluateVetoPriorityDecision Master Plan sirasini (once hard veri/risk vetosu, sonra kalibre olasilik/EV, portfoy uygunlugu, eylem) uygular ve her adimda tek bir temiz ALLOW/READY_POSITIVE/SUITABLE olmadan NO_TRADE'e (0 confidence) kilitlenir -- faz kabulunun 'deterministik fallback' gereksinimi budur. evaluateHardVeto: BIST icin yalniz RSK-006 guard modu (tavsiye-amacli, shared-pool budget/exposure yok); US_EQUITY/US_OPTIONS icin V6-EXE-004'un crossEngineNewRiskGate'ini DEGISTIRMEDEN yeniden kullanir -- bu zaten RSK-006 guard + RSK-001 shared budget + RSK-003 combined exposure'i tek bir fail-closed ALLOW/NO_NEW_RISK karara birlestirir; V6-XPH-0041'in ORC-003'ten istedigi 'RSK-006 guard ve RSK-001 budgets'i EV/sizing'den once hard veto olarak uygulamak' tam olarak budur. evaluateCalibratedEv/evaluatePortfolioFit: zaten hesaplanmis bir EV ozetini (V6-PRB-003 EVResult sekli) ve ORC-002'nin korelasyon-duzeltilmis agirlik uygunluk kontrolunu okuyan kucuk saf adimlar -- hicbiri skor/EV/agirlik hesaplamaz. Confidence, EV ozetinin seffaf/deterministik bir fonksiyonu (expectedNetMinor / caller-supplied confidenceScaleMinor, [0,1]'e kirpilir); RSK-005 Kelly boyutlandirma kullanilmaz. NE YAPILMADI: hicbir runtime/order/decision/hesap yoluna baglanmadi; broker cagrisi, guard/latch/kill-switch kaydi persist etme, 'gercek PAPER path' regresyonu yok -- bu XPH-0041'in runtime entegrasyon yarisi, gercek broker/hesap erisimi gerektirir ve bu sandboxed oturumda hic olmadi. V6-XPH-0041 bu gorevden sonra da OPEN ve cozulmemis kaliyor -- CLOSED/DEFERRED/waived degil -- kullanicinin 'sert kapi' talimatina uygun olarak hicbir runtime wiring/order/aktivasyon degisikligi yapilmadi. 25 yeni odakli test PASS (toplam ORC 62/62). Tam npm test: 1128/1137 PASS, ayni 2 onceden var olan Linux-only renderer hatasi (PNG/Excel) bu degisiklikle ilgisiz -- Windows CI gercek kapidir. Yeni repo bagimliligi yok. ONEMLI: scripts/v6-cross-phase.py validator'i bu gorevi DONE olarak isaretlemeyi REDDEDER ('V6-XPH-0041 unresolved blocker/retest; reopen target task') cunku XPH-0041 blocking=true ve status=OPEN olarak dogrudan V6-ORC-003'u hedefliyor. Bu, kullanicinin orijinal 'sert kapi' talimatinin makine-dogrulamali karsiligidir: gorev XPH-0041 cozulmeden DONE olamaz. Status bu nedenle CI_PASSED olarak kaydedildi (kod tamam, iki CI de SUCCESS, ama governance kapisi acik kaldigi surece DONE degil). Ilerleme sayaclari (ORC 2/6, 117/146) bu yuzden ORC-002'den sonraki degerle ayni birakildi; ORC-003 gercek XPH-0041 cozumune kadar sayilmiyor.",
+      "commit_sha": "70a78449222eac0c802c64c6c78f93053294ae8d",
+      "ci_run_id": 51416554415,
       "resource_status": "UNKNOWN"
     },
     {
