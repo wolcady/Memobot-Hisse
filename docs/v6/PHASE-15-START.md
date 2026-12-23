@@ -43,3 +43,7 @@ Accepted at 8934414d33b6c1870b5f405f1e6e6d559b9586a4; CI #575 / run 51262243321,
 ## V6-PRB-005 acceptance
 
 Accepted at 8ab77e11cee00c3c9ff58a1bd886b92a1cfe5492; CI #577 / run 51264042705, job 158352705687, governance/full npm test/build SUCCESS. Five focused deterministic synthetic tests pass. Holdout Brier/ECE, fit-derived PSI, and permutation importance call the supplied model predictor after holdout feature shuffles. Feature availability and label maturity are enforced; invalid/leaked partitions abstain. High PSI only recommends V5; no switch is wired. SHAP NOT_RUN. No empirical stability/OOS, model superiority or production claim. No dependency/runtime/model/order integration; Main/V5 unchanged. CPU-only; GPU NO; target-PC measurement UNKNOWN.
+
+## V6-PRB-006 implementation — CI_PENDING
+
+Consumes immutable BQT-006 BIST shadow output only; all 96 rows and selected/rejected 16/80 identities and learning-journal parity are enforced. PENDING maps to CENSORED; NO_ENTRY, UNKNOWN and LOCKED_EXCLUDED remain distinct. Only CLOSED outcomes with observed finite net return and as-of quote/tape provenance contribute; no missing quote/fill inference or imputation. The separate counterfactual namespace has zero eligible training rows, no automatic training, no orders and no locked-OOS read. Five focused deterministic tests and local build passed; branch CI is pending. No empirical/economic claim.

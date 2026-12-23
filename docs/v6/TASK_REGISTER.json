@@ -2275,10 +2275,12 @@
       "id": "V6-PRB-006",
       "phase_id": "V6-PRB",
       "title": "Karşı-olgusal sonuç",
-      "status": "PLANNED",
+      "status": "CI_PENDING",
       "plan_page": 34,
-      "evidence": [],
-      "acceptance": null,
+      "evidence": [
+        "Five focused deterministic synthetic tests PASS; local npm run build PASS. Exact Windows branch CI pending."
+      ],
+      "acceptance": "Consume immutable BQT-006 BIST report only; preserve all 96 selected/rejected identities, 16/80 denominators, as-of and quote/tape provenance, costs, and explicit CLOSED/NO_ENTRY/CENSORED/UNKNOWN/LOCKED_EXCLUDED state distinctions. Include net returns only for observed CLOSED outcomes; no invented quote/fill, imputation, cross-engine transfer or automatic training. Keep a separate BIST counterfactual namespace and zero training eligibility. Synthetic technical acceptance only; no real-data/OOS or economic claim.",
       "commit_sha": null,
       "ci_run_id": null,
       "resource_status": "UNKNOWN"
