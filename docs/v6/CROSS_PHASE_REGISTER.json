@@ -2047,23 +2047,25 @@
       "title": "Quant Lab gerçek bilimsel kanıt ve model sicili entegrasyonu",
       "status": "OPEN",
       "source_task_id": "V6-UXF-004",
-      "target_task_id": "V6-UIX-005",
+      "target_task_id": "V6-REL-005",
       "relation": "BLOCKS",
       "severity": "HIGH",
       "blocking": true,
-      "owner": "V6-UIX",
+      "owner": "V6-REL",
       "acceptance": "Actual market-specific experiment, dataset/rights/manifest, locked OOS/cost, gate evidence, learning outcomes and registry provenance; incomplete/failed not validated; verified comparison and authorized local activation only under LRN-006. No synthetic results as real.",
       "evidence": [
         "docs/v6/UXF-004-QUANT-LAB.md",
         "docs/v6/UXF-004-QUANT-CONTRACT.json",
-        "scripts/v6-uxf-quant.py"
+        "scripts/v6-uxf-quant.py",
+        "V6-ADR-0056",
+        "Retargeted from V6-UIX-005 to V6-REL-005 per owner decision, alongside V6-XPH-0008/0037/0011's existing real-market-evidence gate there. Status/severity/blocking unchanged; not CLOSED/DEFERRED/waived."
       ],
       "finding_type": "QUANT_UI_EVIDENCE",
-      "target_phase_id": "V6-UIX",
+      "target_phase_id": "V6-REL",
       "verification": "PENDING_VERIFICATION",
       "temporary_mitigation": "Design only; default UNKNOWN, demo isolated, all actual gates and activation blocked.",
       "retest_plan": "UIX-005 verified VAL/FAC/LRN evidence and registry; UIX-004 job/manifest/partial states; UIX-007 browser and remote read-only. CLD/OPS/SEC rights and resource gates separately.",
-      "due_phase_id": "V6-UIX",
+      "due_phase_id": "V6-REL",
       "related_id": null,
       "history": [
         {

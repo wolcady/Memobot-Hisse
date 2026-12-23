@@ -2181,6 +2181,45 @@
           "ci_run_id": null
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0056",
+      "title": "Retarget V6-XPH-0033 (Quant Lab real scientific evidence) to V6-REL-005 and accept V6-UIX-005 on its pure contract",
+      "status": "DONE",
+      "phase_id": "V6-UIX",
+      "rationale": "V6-UIX-005 (Backtest Merkezi, Öğrenme, Model Yönetimi) delivered a pure, tested, CI-green field-packaging contract (shared/backtest-learning-contract.ts) implementing the two UXF-005 chart groups (backtest_chart, quant_chart) plus UXF-004's Model Registry and experiment history already targeted at this task. V6-XPH-0033 (HIGH, blocking) targets V6-UIX-005 directly and its full acceptance demands an actual market-specific experiment, dataset/rights/manifest, locked OOS/cost and registry provenance -- work this sandboxed session cannot perform (no real market/account data access). scripts/v6-cross-phase.py correctly refuses to let V6-UIX-005 be marked DONE while a blocking finding still targets it. The owner was given the same choice already used for V6-XPH-0032/0041 (V6-ADR-0055/0054) and V6-XPH-0008/0037/0011 (V6-ADR-0053), and chose the same class of resolution: move the blocker to V6-REL-005, the phase that already carries the project's real-market-evidence gate for Champion-Challenger/model comparison.",
+      "evidence": [
+        "docs/v6/CROSS_PHASE_REGISTER.json#V6-XPH-0033",
+        "docs/v6/TASK_REGISTER.json#V6-UIX-005",
+        "docs/v6/TASK_REGISTER.json#V6-REL-005",
+        "shared/backtest-learning-contract.ts",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51448144827"
+      ],
+      "owner": "V6-UIX",
+      "source_task_id": "V6-UIX-005",
+      "approval_ref": "2026-12-24 -- owner, given the explicit report that scripts/v6-cross-phase.py would reject marking V6-UIX-005 DONE and a choice of how to proceed, selected: \"V6-REL-005'e retarget\" (\"XPH-0008/0037/0011 emsaliyle aynı hedef (Model onayı -- gerçek piyasa/model karşılaştırması zaten orada takip ediliyor); OPEN/HIGH/blocking korunur, kapatılmaz.\").",
+      "category": "SCOPE",
+      "alternatives": [
+        "Leave V6-XPH-0033 targeted at V6-UIX-005 indefinitely (rejected: no further V6-UIX task performed from this session can supply a real market-specific experiment or registry; blocks V6-UIX-005 from DONE with no path forward here).",
+        "Attempt a real market-specific experiment or registry integration from this sandboxed session (rejected: no licensed/rights-cleared data or account access exists here; owner did not ask for this).",
+        "Close or waive V6-XPH-0033 outright (rejected: no real scientific evidence exists; the finding's own acceptance is unmet).",
+        "Retarget to V6-UIX-007 (also considered, per the finding's own retest_plan naming UIX-007 browser/read-only retests; not chosen -- owner selected V6-REL-005, matching the existing real-market-evidence gate already carried there by V6-XPH-0008/0037/0011).",
+        "Leave VALIDATING and skip V6-UIX-005 for now (also offered; not chosen)."
+      ],
+      "consequences": "V6-XPH-0033 keeps its original status (OPEN, not CLOSED/DEFERRED/waived), severity (HIGH) and blocking flag, and moves to target_task_id V6-REL-005 (Model onayı), target_phase_id/due_phase_id/owner V6-REL. With no blocking finding left targeting it, V6-UIX-005 moves to DONE in TASK_REGISTER.json (same commit/CI evidence, unchanged). V6-UIX progresses to 5/7; overall 126/146 (86.30%).",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "V6-XPH-0033 retargeted to V6-REL-005, alongside the existing real-market-evidence gate carried there by V6-XPH-0008/0037/0011; V6-UIX-005 accepted DONE on its pure contract; no real market-specific experiment or registry connection established from this session.",
+          "evidence": [
+            "docs/v6/CROSS_PHASE_REGISTER.json#V6-XPH-0033"
+          ],
+          "approval_ref": "2026-12-24 -- owner, given the explicit report that scripts/v6-cross-phase.py would reject marking V6-UIX-005 DONE and a choice of how to proceed, selected: \"V6-REL-005'e retarget\" (\"XPH-0008/0037/0011 emsaliyle aynı hedef (Model onayı -- gerçek piyasa/model karşılaştırması zaten orada takip ediliyor); OPEN/HIGH/blocking korunur, kapatılmaz.\").",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     }
   ]
 }

@@ -2357,6 +2357,43 @@
           "ci_run_id": null
         }
       ]
+    },
+    {
+      "id": "V6-CHG-0030",
+      "title": "Retarget V6-XPH-0033 to V6-REL-005 and accept V6-UIX-005 (Backtest ve Öğrenme) technically DONE",
+      "status": "IMPLEMENTED",
+      "phase_id": "V6-UIX",
+      "source_task_id": "V6-UIX-005",
+      "owner": "V6-UIX",
+      "category": "SCOPE",
+      "rationale": "V6-UIX-005 delivered a pure, CI-green backtest/quant chart, model registry and experiment history packaging contract implementing the chart groups and registry concepts already targeted at it. V6-XPH-0033 (HIGH, blocking) targets it directly and also demands real market-specific scientific evidence and registry integration this sandboxed session cannot perform. scripts/v6-cross-phase.py correctly refused to mark V6-UIX-005 DONE while the finding was active against it. Owner chose to move the blocker to V6-REL-005, where the equivalent real-market-evidence gate already exists for V6-XPH-0008/0037/0011.",
+      "before": "V6-XPH-0033 open against V6-UIX-005 (HIGH, blocking); TASK_REGISTER.json V6-UIX-005 status PLANNED (blocked from DONE); V6-UIX 4/7 DONE.",
+      "after": "V6-XPH-0033 retains its status (OPEN), severity (HIGH) and blocking flag (not CLOSED/DEFERRED/waived); target_task_id V6-REL-005, target_phase_id/due_phase_id/owner V6-REL. TASK_REGISTER.json V6-UIX-005 status DONE (commit 34cba94fd4026031cf84ffc6c7a1452f737f8a98 / CI 51448144827, unchanged). V6-UIX 5/7, overall 126/146 (86.30%).",
+      "impact": "146 tasks/24 phases unchanged. No runtime wiring, order, broker call, risk-gate change, model activation, paid resource or Main/V5 change. No real market-specific experiment, scientific evidence, or registry integration introduced or claimed; the real retest (actual market-specific experiment, dataset/rights/manifest, locked OOS/cost, gate evidence and registry provenance) is carried forward to V6-REL-005, not waived.",
+      "acceptance": "scripts/validate-v6-registers.py and scripts/v6-ci-gate.py verify PASS with the retargeted finding and the V6-UIX-005 status update; CI required steps (governance, npm test, npm run build) green.",
+      "decision_id": "V6-ADR-0056",
+      "affected_task_ids": [
+        "V6-UIX-005",
+        "V6-REL-005"
+      ],
+      "evidence": [
+        "docs/v6/CROSS_PHASE_REGISTER.json#V6-XPH-0033",
+        "V6-ADR-0056",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51448144827"
+      ],
+      "approval_ref": "2026-12-24 -- owner, given the explicit report that scripts/v6-cross-phase.py would reject marking V6-UIX-005 DONE and a choice of how to proceed, selected: \"V6-REL-005'e retarget\" (\"XPH-0008/0037/0011 emsaliyle aynı hedef (Model onayı -- gerçek piyasa/model karşılaştırması zaten orada takip ediliyor); OPEN/HIGH/blocking korunur, kapatılmaz.\").",
+      "history": [
+        {
+          "status": "IMPLEMENTED",
+          "reason": "V6-XPH-0033 retargeted under V6-ADR-0056; V6-UIX-005 accepted DONE.",
+          "evidence": [
+            "V6-ADR-0056"
+          ],
+          "approval_ref": "2026-12-24 -- owner, given the explicit report that scripts/v6-cross-phase.py would reject marking V6-UIX-005 DONE and a choice of how to proceed, selected: \"V6-REL-005'e retarget\" (\"XPH-0008/0037/0011 emsaliyle aynı hedef (Model onayı -- gerçek piyasa/model karşılaştırması zaten orada takip ediliyor); OPEN/HIGH/blocking korunur, kapatılmaz.\").",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     }
   ]
 }

@@ -2768,16 +2768,19 @@
       "id": "V6-UIX-005",
       "phase_id": "V6-UIX",
       "title": "Backtest ve Öğrenme",
-      "status": "PLANNED",
+      "status": "DONE",
       "plan_page": 39,
       "evidence": [
         "docs/v6/UXF-005-CHART-MANUAL.md",
-        "UXF-005 backtest/chart controls and evidence provenance, R44/R45 candidate only."
+        "UXF-005 backtest/chart controls and evidence provenance, R44/R45 candidate only.",
+        "shared/backtest-learning-contract.ts",
+        "server/uix/uix-005-backtest-learning-contract.test.ts",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51448144827"
       ],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
-      "resource_status": "UNKNOWN"
+      "acceptance": "BacktestLearningSnapshot (backtestChart + quantEvidence + modelRegistry[] + experimentHistory[]) UXF-005'in V6-UIX-005'i hedefleyen iki alan grubunu (backtest_chart: equity/drawdown/trades/strateji tekrarı/sonuç kökeni; quant_chart: faktör/model kanıtı, OOS, kalibrasyon) ve UXF-004'ün Model Registry (ayrı BIST/US/OPT champion/challenger) ile deney geçmişini (başarısız deneyler saklanır) paketler/doğrular; hiçbir equity değeri, kalibrasyon skoru, promotion/rollback kararı veya kapı sonucunu kendisi hesaplamaz. `LearningEngine` (BIST/US/OPT, V6-LRN-001), `DataProvenance`/`DriftStatus`/`CandidateMetrics`/`ExperimentCompleteness`/`PromotionResult`/`RollbackResult` (V6-LRN-004'ün champion-challenger-contract.ts'i) ve `FieldState`/`assertNoPlaceholderForUnknownField` (V6-UIX-001) yeniden kullanıldı. `assertNoFakeBacktestFinality` \"gerçek sonuç kökeni, partial/failed ayrımı\" kuralının mekanizması: isFinalResult yalnız runState DONE_VERIFIED iken true olabilir (V6-UIX-004'ün assertNoFakeCloudSuccess'inin backtest karşılığı). `assertAllElevenEvidenceGatesPresent` UXF-004'ün on bir kanıt kapısını (data rights..approval) birebir zorunlu kılar. `assertNoCrossEngineModelRegistryMixing` \"Separate BIST/US/OPT champion/challenger\" kuralını uygular. `assertChampionChallengerShareLockedEvidence` karşılaştırılan champion/challenger çiftinin aynı dataset/lockedOos'u paylaşmasını zorunlu kılar. `assertNoCrossExperimentMixing` (engine, candidateId) çiftinin tekrarını reddeder. 35 yeni test PASS, HEAD 34cba94fd4026031cf84ffc6c7a1452f737f8a98, CI 51448144827 SUCCESS. V6-XPH-0033 (HIGH, blocking, bu görevi doğrudan hedefliyordu; kabul şartı gerçek piyasaya özgü deney/dataset/OOS/registry kanıtı istiyordu) sahip kararıyla (V6-ADR-0056) V6-XPH-0008/0037/0011 emsaliyle aynı hedefe, V6-REL-005'e retarget edildi; OPEN/HIGH/blocking korunur, kapatılmadı. Hiçbir runtime/order/risk-gate/aktivasyon değişikliği yok; yeni bağımlılık yok (R44 Recharts hâlâ ayrı AUD-001 kararı bekliyor); Paper Only, 0 TL.",
+      "commit_sha": "34cba94fd4026031cf84ffc6c7a1452f737f8a98",
+      "ci_run_id": 51448144827,
+      "resource_status": "NOT_APPLICABLE"
     },
     {
       "id": "V6-UIX-006",
