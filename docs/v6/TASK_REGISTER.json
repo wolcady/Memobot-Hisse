@@ -2241,14 +2241,17 @@
       "id": "V6-PRB-004",
       "phase_id": "V6-PRB",
       "title": "Meta-label challenger",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 34,
       "evidence": [
-        "Five focused deterministic synthetic tests PASS; local TypeScript/Vite build PASS. Full local npm test: 788 pass, 7 skip, 2 renderer tests could not run because this Linux checkout lacks the Windows-only runtime/borsapy-venv/Scripts/python.exe; exact Windows branch CI pending."
+        "Five focused deterministic synthetic tests PASS; local TypeScript/Vite build PASS.",
+        "https://github.com/wolcady/Memobot-Hisse/commit/8934414d33b6c1870b5f405f1e6e6d559b9586a4",
+        "CI #575, job 158346868505: governance, full npm test and build SUCCESS.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51262243321"
       ],
       "acceptance": "Research-only meta-label comparison of regularized logistic and bounded deterministic RF on chronological fit/holdout data, with inverse-frequency fit-only class weights, engine/instrument isolation, leakage rejection and insufficient-class abstention. Map probability to accept/reject/reduced-size without changing or originating the base signal. External LightGBM/XGBoost/CatBoost status explicit NOT_RUN; no dependency, runtime, model or order integration. Synthetic technical evidence only; no empirical OOS or market-performance claim.",
-      "commit_sha": null,
-      "ci_run_id": null,
+      "commit_sha": "8934414d33b6c1870b5f405f1e6e6d559b9586a4",
+      "ci_run_id": 51262243321,
       "resource_status": "UNKNOWN"
     },
     {
