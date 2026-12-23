@@ -2282,7 +2282,7 @@
     {
       "id": "V6-XPH-0039",
       "title": "domutils 3.2.2 has six open Dependabot advisories (2 HIGH) in the mailparser e-mail/bulletin HTML parsing path on Main and v6-foundation",
-      "status": "OPEN",
+      "status": "VALIDATING",
       "source_task_id": "V6-RSK-006",
       "target_task_id": "V6-OPS-005",
       "relation": "AFFECTS",
@@ -2294,12 +2294,14 @@
         "https://github.com/wolcady/Memobot-Hisse/security/dependabot",
         "Dependabot alerts #2-#7 (package-lock.json, domutils 3.2.2, patched 4.1.0)",
         "Chain: mailparser 3.15.0 (latest 3.15.9 still pins html-to-text 10.0.1) -> html-to-text 10.0.1 (htmlparser2 ^10.1.0) -> htmlparser2 10.1.0 -> domutils 3.2.2; domutils 4.1.0 needs htmlparser2 12 line",
-        "2026-12-23 scratch-only test: npm override domutils 4.1.0 installs; mail/bulletin tests 6/6 and full suite 862 (853 pass, 7 skip, 2 known Linux renderer failures) unchanged; domhandler 5.0.3 and 6.0.1 coexist (compatibility risk). Not committed."
+        "2026-12-23 scratch-only test: npm override domutils 4.1.0 installs; mail/bulletin tests 6/6 and full suite 862 (853 pass, 7 skip, 2 known Linux renderer failures) unchanged; domhandler 5.0.3 and 6.0.1 coexist (compatibility risk). Not committed.",
+        "V6-ADR-0052",
+        "server/bulletins/mail-html-hardening.test.ts"
       ],
       "finding_type": "DEPENDENCY_SUPPLY_CHAIN",
       "target_phase_id": "V6-OPS",
       "verification": "PENDING_VERIFICATION",
-      "temporary_mitigation": "No change applied. Exposure is denial of service (CPU, quadratic time, stack overflow) from deeply nested or wide HTML in parsed e-mail. Main untouched; V5 runtime unchanged.",
+      "temporary_mitigation": "Fixed on v6-foundation by exact overrides (domutils 4.1.0, domhandler 6.0.1, htmlparser2 12.0.0 under html-to-text); mailparser 3.15.0 also pre-checks HTML length and 1,000-level nesting. Main remains on domutils 3.2.2 until REL-003.",
       "retest_plan": "At OPS-005: re-check upstream mailparser/html-to-text/htmlparser2 releases; if none, test npm override domutils 4.1.0 with mixed domhandler 5/6 compatibility, nested-HTML fuzz/bound tests, full npm test and Windows CI; re-query Dependabot/OSV.",
       "due_phase_id": "V6-OPS",
       "related_id": null,
@@ -2319,13 +2321,26 @@
           "retest_evidence": [],
           "approval_ref": null,
           "deferred_to_task_id": null
+        },
+        {
+          "status": "VALIDATING",
+          "reason": "Owner full-authority remediation applied on v6-foundation (V6-ADR-0052): npm audit 0, output parity, advisory functions no longer overflow or run quadratically. Verification pending target-host regression (OPS-005), REL-002 e-mail regression and REL-003 Main merge.",
+          "evidence": [
+            "V6-ADR-0052"
+          ],
+          "commit_sha": "f9a7e8a512132d26dd5a833110c7c8670cfa19eb",
+          "ci_run_id": 51362762378,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": "2026-12-23 18:05 — owner: 'Tum guvenlikle ilgili durumlari cozmen icin sana tam yetki veriyorum kaliteden odun verme ve master plana aykiri hareket etme' (full authority for security remediation; Master Plan constraints, including protected Main/V5, retained).",
+          "deferred_to_task_id": null
         }
       ]
     },
     {
       "id": "V6-XPH-0040",
       "title": "Pillow 13.0.0 pinned in requirements-borsapy.txt (BIST data runtime) matches GHSA-rr9w-vmjp-9cg9 with no patched release",
-      "status": "OPEN",
+      "status": "VALIDATING",
       "source_task_id": "V6-RSK-006",
       "target_task_id": "V6-OPS-005",
       "relation": "AFFECTS",
@@ -2336,12 +2351,15 @@
       "evidence": [
         "Dependabot alert #1 (pip, requirements-borsapy.txt, pillow <= 13.0.0, no patched version)",
         "https://github.com/wolcady/Memobot-Hisse/security/dependabot",
-        "V6-RISK-0012"
+        "V6-RISK-0012",
+        "V6-ADR-0052",
+        "scripts/v6-python-requirements.py",
+        "scripts/v6-osv-audit.py"
       ],
       "finding_type": "DEPENDENCY_SUPPLY_CHAIN",
       "target_phase_id": "V6-OPS",
       "verification": "PENDING_VERIFICATION",
-      "temporary_mitigation": "No change applied. Advisory affects ImageMath integer division/modulo (hardware exception); BIST data path processes market data, not untrusted image expressions (unverified).",
+      "temporary_mitigation": "No patched Pillow exists. ImageMath evaluation absent from repository code, borsapy 0.11.0 and openpyxl 3.1.5; renderer draws generated images only. Governance CI fails on any expression-evaluation use; OSV audit accepts only pillow 13.0.0 with GHSA-rr9w-vmjp-9cg9/CVE-2026-137940. Also covers requirements-ci-render-win-py312.lock.txt. Dependabot alert kept open.",
       "retest_plan": "At OPS-005: re-query PyPI/OSV for a fixed Pillow; check borsapy/Pillow call sites; update pin or record owner decision; re-run Dependabot.",
       "due_phase_id": "V6-OPS",
       "related_id": null,
@@ -2359,6 +2377,19 @@
           "acceptance_evidence": [],
           "retest_evidence": [],
           "approval_ref": null,
+          "deferred_to_task_id": null
+        },
+        {
+          "status": "VALIDATING",
+          "reason": "Owner accepted residual risk with guards (V6-ADR-0052). OPS-005 re-checks for a patched release and confirms target runtime usage; REL-001 re-tests.",
+          "evidence": [
+            "V6-ADR-0052"
+          ],
+          "commit_sha": "f9a7e8a512132d26dd5a833110c7c8670cfa19eb",
+          "ci_run_id": 51362762378,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": "2026-12-23 18:05 — owner: 'Tum guvenlikle ilgili durumlari cozmen icin sana tam yetki veriyorum kaliteden odun verme ve master plana aykiri hareket etme' (full authority for security remediation; Master Plan constraints, including protected Main/V5, retained).",
           "deferred_to_task_id": null
         }
       ]
@@ -2410,6 +2441,74 @@
           "acceptance_evidence": [],
           "retest_evidence": [],
           "approval_ref": null,
+          "deferred_to_task_id": null
+        }
+      ]
+    },
+    {
+      "id": "V6-XPH-0042",
+      "title": "tradingagents==0.7.1 runtime pin referenced a package absent from PyPI (dependency confusion)",
+      "status": "VALIDATING",
+      "source_task_id": "V6-RSK-006",
+      "target_task_id": "V6-OPS-005",
+      "relation": "AFFECTS",
+      "severity": "HIGH",
+      "blocking": false,
+      "owner": "V6-OPS",
+      "acceptance": "Target-host watchdog creates or verifies the us-research environment from the commit-pinned archive; installed tradingagents reports 0.7.1 with direct_url.json matching the pinned URL; runtime research smoke test passes; Main receives the same pin at REL-003.",
+      "evidence": [
+        "requirements-us-research.txt",
+        "scripts/v6-python-requirements.py",
+        "scripts/watchdog.mjs",
+        "V6-ADR-0052",
+        "https://github.com/TauricResearch/TradingAgents/tree/c4544913a14ed3df5f1ed7b9e8483270ce20682a",
+        "PyPI JSON API 2026-12-23: tradingagents, TradingAgents and trading-agents return 404",
+        "Observed archive sha256 d1fc7f149b0df3bd4f79f91ffd42569fda7555255bbc10eadfe0e508af625745 (pip direct_url.json)"
+      ],
+      "finding_type": "DEPENDENCY_SUPPLY_CHAIN",
+      "target_phase_id": "V6-OPS",
+      "verification": "PENDING_VERIFICATION",
+      "temporary_mitigation": "v6-foundation pins https://github.com/TauricResearch/TradingAgents/archive/c4544913a14ed3df5f1ed7b9e8483270ce20682a.zip; manifest lint forbids name-only resolution of tradingagents and non-commit URLs; watchdog accepts only PEP 610 matches. Main still declares the name-only pin until REL-003.",
+      "retest_plan": "OPS-005: run watchdog on the target host, confirm direct_url.json and version, run the research path; REL-002 regression.",
+      "due_phase_id": "V6-OPS",
+      "related_id": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "Security review: PyPI has no tradingagents distribution; pip -r would fail or install a squatted package.",
+          "evidence": [
+            "requirements-us-research.txt",
+            "scripts/v6-python-requirements.py",
+            "scripts/watchdog.mjs",
+            "V6-ADR-0052",
+            "https://github.com/TauricResearch/TradingAgents/tree/c4544913a14ed3df5f1ed7b9e8483270ce20682a",
+            "PyPI JSON API 2026-12-23: tradingagents, TradingAgents and trading-agents return 404",
+            "Observed archive sha256 d1fc7f149b0df3bd4f79f91ffd42569fda7555255bbc10eadfe0e508af625745 (pip direct_url.json)"
+          ],
+          "commit_sha": "f9a7e8a512132d26dd5a833110c7c8670cfa19eb",
+          "ci_run_id": 51362762378,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": "2026-12-23 18:05 — owner: 'Tum guvenlikle ilgili durumlari cozmen icin sana tam yetki veriyorum kaliteden odun verme ve master plana aykiri hareket etme' (full authority for security remediation; Master Plan constraints, including protected Main/V5, retained).",
+          "deferred_to_task_id": null
+        },
+        {
+          "status": "VALIDATING",
+          "reason": "Commit-pinned archive and verifier applied under V6-ADR-0052; end-to-end venv check PASS (correct commit accepted; other archive, name-only pin and wrong version rejected).",
+          "evidence": [
+            "requirements-us-research.txt",
+            "scripts/v6-python-requirements.py",
+            "scripts/watchdog.mjs",
+            "V6-ADR-0052",
+            "https://github.com/TauricResearch/TradingAgents/tree/c4544913a14ed3df5f1ed7b9e8483270ce20682a",
+            "PyPI JSON API 2026-12-23: tradingagents, TradingAgents and trading-agents return 404",
+            "Observed archive sha256 d1fc7f149b0df3bd4f79f91ffd42569fda7555255bbc10eadfe0e508af625745 (pip direct_url.json)"
+          ],
+          "commit_sha": "f9a7e8a512132d26dd5a833110c7c8670cfa19eb",
+          "ci_run_id": 51362762378,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": "2026-12-23 18:05 — owner: 'Tum guvenlikle ilgili durumlari cozmen icin sana tam yetki veriyorum kaliteden odun verme ve master plana aykiri hareket etme' (full authority for security remediation; Master Plan constraints, including protected Main/V5, retained).",
           "deferred_to_task_id": null
         }
       ]

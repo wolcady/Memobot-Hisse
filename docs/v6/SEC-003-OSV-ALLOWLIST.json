@@ -449,13 +449,13 @@
     },
     {
       "ecosystem": "npm",
-      "name": "@types/react-dom",
-      "version": "19.3.0"
+      "name": "@types/react",
+      "version": "19.3.3"
     },
     {
       "ecosystem": "npm",
-      "name": "@types/react",
-      "version": "19.3.3"
+      "name": "@types/react-dom",
+      "version": "19.3.0"
     },
     {
       "ecosystem": "npm",
@@ -515,22 +515,22 @@
     {
       "ecosystem": "npm",
       "name": "dom-serializer",
-      "version": "2.0.0"
+      "version": "3.2.0"
     },
     {
       "ecosystem": "npm",
       "name": "domelementtype",
-      "version": "2.3.0"
+      "version": "3.0.0"
     },
     {
       "ecosystem": "npm",
       "name": "domhandler",
-      "version": "5.0.3"
+      "version": "6.0.1"
     },
     {
       "ecosystem": "npm",
       "name": "domutils",
-      "version": "3.2.2"
+      "version": "4.1.0"
     },
     {
       "ecosystem": "npm",
@@ -545,12 +545,12 @@
     {
       "ecosystem": "npm",
       "name": "entities",
-      "version": "4.5.0"
+      "version": "8.1.0"
     },
     {
       "ecosystem": "npm",
       "name": "entities",
-      "version": "7.0.1"
+      "version": "9.0.0"
     },
     {
       "ecosystem": "npm",
@@ -590,7 +590,7 @@
     {
       "ecosystem": "npm",
       "name": "htmlparser2",
-      "version": "10.1.0"
+      "version": "12.0.0"
     },
     {
       "ecosystem": "npm",
@@ -704,6 +704,11 @@
     },
     {
       "ecosystem": "npm",
+      "name": "pg",
+      "version": "8.23.1"
+    },
+    {
+      "ecosystem": "npm",
       "name": "pg-cloudflare",
       "version": "1.4.1"
     },
@@ -734,11 +739,6 @@
     },
     {
       "ecosystem": "npm",
-      "name": "pg",
-      "version": "8.23.1"
-    },
-    {
-      "ecosystem": "npm",
       "name": "pgpass",
       "version": "1.0.5"
     },
@@ -754,6 +754,11 @@
     },
     {
       "ecosystem": "npm",
+      "name": "pino",
+      "version": "10.3.1"
+    },
+    {
+      "ecosystem": "npm",
       "name": "pino-abstract-transport",
       "version": "3.0.0"
     },
@@ -761,11 +766,6 @@
       "ecosystem": "npm",
       "name": "pino-std-serializers",
       "version": "7.1.0"
-    },
-    {
-      "ecosystem": "npm",
-      "name": "pino",
-      "version": "10.3.1"
     },
     {
       "ecosystem": "npm",
@@ -809,6 +809,11 @@
     },
     {
       "ecosystem": "npm",
+      "name": "react",
+      "version": "19.3.1"
+    },
+    {
+      "ecosystem": "npm",
       "name": "react-dom",
       "version": "19.3.1"
     },
@@ -819,18 +824,13 @@
     },
     {
       "ecosystem": "npm",
-      "name": "react-router-dom",
-      "version": "7.18.7"
-    },
-    {
-      "ecosystem": "npm",
       "name": "react-router",
       "version": "7.18.7"
     },
     {
       "ecosystem": "npm",
-      "name": "react",
-      "version": "19.3.1"
+      "name": "react-router-dom",
+      "version": "7.18.7"
     },
     {
       "ecosystem": "npm",

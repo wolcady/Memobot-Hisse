@@ -2010,6 +2010,62 @@
       ],
       "consequences": "License blocker removed for Riskfolio-Lib closure in personal use. Standalone VectorBT engine is not integrated by this decision; BQT-004 production-route REJECT unchanged. Exact license text: Apache-2.0 WITH Commons Clause 1.0 per vectorbt 1.2.2 release metadata/LICENSE (preflight source review CI 51330191923).",
       "supersedes": null
+    },
+    {
+      "id": "V6-ADR-0052",
+      "title": "Security remediation under owner full authority: DOM chain overrides, commit-pinned tradingagents, Pillow residual acceptance",
+      "status": "DONE",
+      "phase_id": "V6-RSK",
+      "rationale": "(1) domutils <=4.0.2 advisories (2 HIGH, 4 MEDIUM) in mailparser -> html-to-text -> htmlparser2 have no upstream chain release; exact npm overrides move html-to-text to htmlparser2 12.0.0 with one consistent domhandler 6.0.1 / domutils 4.1.0 / dom-serializer 3.2.0 / domelementtype 3.0.0 generation (npm audit 0, 191 packages, licenses unchanged MIT/BSD-2-Clause, output parity verified). (2) tradingagents==0.7.1 does not exist on PyPI (dependency-confusion exposure); pinned to the upstream v0.7.1 tag commit archive c4544913a14ed3df5f1ed7b9e8483270ce20682a (Apache-2.0, version 0.7.1 verified); watchdog verification accepts only commit-pinned GitHub archives matched through PEP 610 direct_url.json. (3) Pillow 13.0.0 GHSA-rr9w-vmjp-9cg9 has no patched release; ImageMath evaluation is not used by repository code, borsapy or openpyxl and the renderer draws only generated images, so residual risk is accepted with a governance guard and exact-tuple OSV acceptance. The Dependabot alert is intentionally not dismissed. (4) Main/V5 stay untouched per Master Plan; default-branch Dependabot alerts remain until the owner-approved REL-003 merge.",
+      "evidence": [
+        "docs/v6/SECURITY-REMEDIATION-2026-12-23.md",
+        "server/bulletins/mail-html-hardening.test.ts",
+        "scripts/v6-python-requirements.py",
+        "scripts/v6-osv-audit.py",
+        "package.json",
+        "package-lock.json",
+        "requirements-us-research.txt",
+        "scripts/watchdog.mjs",
+        "V6-XPH-0039",
+        "V6-XPH-0040",
+        "V6-XPH-0042"
+      ],
+      "owner": "V6-RSK",
+      "source_task_id": "V6-RSK-006",
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Owner full-authority security remediation implemented on v6-foundation.",
+          "evidence": [
+            "docs/v6/SECURITY-REMEDIATION-2026-12-23.md",
+            "server/bulletins/mail-html-hardening.test.ts",
+            "scripts/v6-python-requirements.py",
+            "scripts/v6-osv-audit.py",
+            "package.json",
+            "package-lock.json",
+            "requirements-us-research.txt",
+            "scripts/watchdog.mjs",
+            "V6-XPH-0039",
+            "V6-XPH-0040",
+            "V6-XPH-0042"
+          ],
+          "approval_ref": "2026-12-23 18:05 — owner: 'Tum guvenlikle ilgili durumlari cozmen icin sana tam yetki veriyorum kaliteden odun verme ve master plana aykiri hareket etme' (full authority for security remediation; Master Plan constraints, including protected Main/V5, retained).",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ],
+      "approval_ref": "2026-12-23 18:05 — owner: 'Tum guvenlikle ilgili durumlari cozmen icin sana tam yetki veriyorum kaliteden odun verme ve master plana aykiri hareket etme' (full authority for security remediation; Master Plan constraints, including protected Main/V5, retained).",
+      "category": "SECURITY",
+      "alternatives": [
+        "Override domutils only (rejected: mixes domhandler 5 and 6 generations).",
+        "Upgrade mailparser to 3.15.9 (rejected: no security fix, wider nodemailer 11 change).",
+        "Downgrade mailparser to 0.6.2 as npm audit suggests (rejected).",
+        "git+https VCS pin (rejected: requires Git on target host).",
+        "Dismiss Dependabot alerts (rejected: removes visibility; no patched Pillow exists).",
+        "Patch Main now (rejected: Master Plan protects Main until REL-003)."
+      ],
+      "consequences": "V6-XPH-0039, V6-XPH-0040 and V6-XPH-0042 move to VALIDATING; final verification at OPS-005 on the target host, REL-002 e-mail regression and REL-003 Main merge. Existing target-host us-research venv is re-verified by watchdog; a non-matching install is never upgraded in place (new venv from the pinned manifest). Adopt a patched Pillow as soon as one is published; acceptance is re-tested at OPS-005 and REL-001. No runtime activation, order, model, paid resource or Main/V5 change.",
+      "supersedes": null
     }
   ]
 }

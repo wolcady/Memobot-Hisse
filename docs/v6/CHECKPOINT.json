@@ -11,7 +11,7 @@
   "status": "DONE",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "V6-RSK-006 accepted at exact task HEAD 1bd74e10848dbb7e672b093e1944cdccbdd30404 / CI 51361754111, job 158683579540: governance, npm test (873/867/6 skip/0 fail) and build PASS. RSK technical scope 6/6 DONE; phase closed (docs/v6/PHASE-16-CLOSE.md, PHASE-16-HANDOFF.md). XPH-0003 retargeted to EXE-004; new XPH-0039/0040 -> OPS-005, XPH-0041 -> ORC-003; XPH-0038/RISK-0012 -> REL-001. 103/146, 16/24. Next: V6-EXE-001 after closure-record CI succeeds.",
+  "note": "V6-RSK-006 accepted at exact task HEAD 1bd74e10848dbb7e672b093e1944cdccbdd30404 / CI 51361754111, job 158683579540: governance, npm test (873/867/6 skip/0 fail) and build PASS. RSK technical scope 6/6 DONE; phase closed (docs/v6/PHASE-16-CLOSE.md, PHASE-16-HANDOFF.md). XPH-0003 retargeted to EXE-004; new XPH-0039/0040 -> OPS-005, XPH-0041 -> ORC-003; XPH-0038/RISK-0012 -> REL-001. 103/146, 16/24. Security remediation V6-ADR-0052 (domutils overrides, tradingagents commit pin, Pillow guard) applied on v6-foundation; XPH-0039/0040/0042 VALIDATING. Next: V6-EXE-001 after the remediation CI succeeds.",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",

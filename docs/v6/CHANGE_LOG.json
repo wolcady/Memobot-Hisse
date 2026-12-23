@@ -2181,6 +2181,63 @@
           "ci_run_id": 51283772618
         }
       ]
+    },
+    {
+      "id": "V6-CHG-0026",
+      "title": "Dependency security remediation on v6-foundation (DOM chain, tradingagents pin, Pillow guard)",
+      "status": "IMPLEMENTED",
+      "phase_id": "V6-RSK",
+      "source_task_id": "V6-RSK-006",
+      "owner": "V6-RSK",
+      "category": "SECURITY",
+      "rationale": "Resolve all open dependency security findings without violating Master Plan constraints.",
+      "before": "domutils 3.2.2 (6 advisories) in mail parsing; tradingagents==0.7.1 resolvable only by PyPI name that does not exist; watchdog rejected any URL requirement; Pillow 13.0.0 advisory unmanaged outside the Riskfolio benchmark exception.",
+      "after": "Exact npm overrides with consistent DOM generation and regression test; tradingagents pinned to v0.7.1 commit archive with PEP 610-verified watchdog check; manifest lint and Pillow expression-evaluation guard run in every governance CI; OSV audit accepts only the exact Pillow tuple.",
+      "impact": "146 tasks/24 phases unchanged. 191 npm packages (7 version changes), SEC-003 allowlist 200 and SEC-004 inventory updated. No runtime activation, order, model, paid resource or Main/V5 change.",
+      "acceptance": "Local: npm audit 0, focused hardening test 5/5 (vulnerable tree fails 2), full suite, build, governance and verifier self-tests PASS; end-to-end venv verification of commit-pinned install. Windows CI with SEC-003 OSV/SBOM/license steps required.",
+      "decision_id": "V6-ADR-0052",
+      "affected_task_ids": [
+        "V6-OPS-005",
+        "V6-REL-001",
+        "V6-REL-002",
+        "V6-REL-003"
+      ],
+      "evidence": [
+        "docs/v6/SECURITY-REMEDIATION-2026-12-23.md",
+        "server/bulletins/mail-html-hardening.test.ts",
+        "scripts/v6-python-requirements.py",
+        "scripts/v6-osv-audit.py",
+        "package.json",
+        "package-lock.json",
+        "requirements-us-research.txt",
+        "scripts/watchdog.mjs",
+        "V6-XPH-0039",
+        "V6-XPH-0040",
+        "V6-XPH-0042"
+      ],
+      "approval_ref": "2026-12-23 18:05 — owner: 'Tum guvenlikle ilgili durumlari cozmen icin sana tam yetki veriyorum kaliteden odun verme ve master plana aykiri hareket etme' (full authority for security remediation; Master Plan constraints, including protected Main/V5, retained).",
+      "history": [
+        {
+          "status": "IMPLEMENTED",
+          "reason": "Implemented under V6-ADR-0052.",
+          "evidence": [
+            "docs/v6/SECURITY-REMEDIATION-2026-12-23.md",
+            "server/bulletins/mail-html-hardening.test.ts",
+            "scripts/v6-python-requirements.py",
+            "scripts/v6-osv-audit.py",
+            "package.json",
+            "package-lock.json",
+            "requirements-us-research.txt",
+            "scripts/watchdog.mjs",
+            "V6-XPH-0039",
+            "V6-XPH-0040",
+            "V6-XPH-0042"
+          ],
+          "approval_ref": "2026-12-23 18:05 — owner: 'Tum guvenlikle ilgili durumlari cozmen icin sana tam yetki veriyorum kaliteden odun verme ve master plana aykiri hareket etme' (full authority for security remediation; Master Plan constraints, including protected Main/V5, retained).",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     }
   ]
 }

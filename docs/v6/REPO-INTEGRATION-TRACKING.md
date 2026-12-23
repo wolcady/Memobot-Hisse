@@ -466,3 +466,7 @@ Phase candidates V6-R16, V6-R26, V6-R27, V6-R28, V6-R29 and V6-R31 reviewed for 
 ## RSK phase reconciliation — 2026-12-23
 
 RSK closed 6/6. Candidates: V6-R26 skfolio (benchmarked, not integrated), V6-R27 Riskfolio-Lib (CI_PASSED, owner ACCEPT V6-ADR-0050, isolated offline comparator only; Pillow V6-RISK-0012 / V6-XPH-0038 → REL-001), V6-R28 PyPortfolioOpt (benchmarked, not integrated; HRP SciPy incompatibility), V6-R29 cvxpy (benchmark oracle only), V6-R16 scikit-learn and V6-R31 ruptures (not required by RSK scope; prior/other-phase dispositions unchanged). V6-R09 VectorBT personal-use ACCEPT (V6-ADR-0051), status unchanged. No runtime dependency added. Separate security findings V6-XPH-0039 (domutils) and V6-XPH-0040 (Pillow in requirements-borsapy.txt) → OPS-005.
+
+## Security remediation — 2026-12-23 (V6-ADR-0052)
+
+No new repository or library. Existing transitive npm packages moved by exact overrides (domutils 4.1.0, domhandler 6.0.1, htmlparser2 12.0.0, dom-serializer 3.2.0, domelementtype 3.0.0, entities 8.1.0/9.0.0); runtime `tradingagents` pinned to upstream v0.7.1 commit archive. Pillow 13.0.0 residual risk accepted with guards. Details: `docs/v6/SECURITY-REMEDIATION-2026-12-23.md`.

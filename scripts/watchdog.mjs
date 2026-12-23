@@ -78,9 +78,8 @@ function capturePython(path, source, hash, adopted = false) {
 }
 async function verifyPython(path, item, manifest, source) {
   await run(path, ['-I', '-c', item.imports], source, 60000)
-  await run(path, ['-I', '-c',
-    'import sys; from pathlib import Path; from importlib.metadata import version; from pip._vendor.packaging.requirements import Requirement; reqs=[Requirement(line.strip()) for line in Path(sys.argv[1]).read_text(encoding="utf-8").splitlines() if line.strip() and not line.lstrip().startswith("#")]; assert all(not r.url and r.specifier.contains(version(r.name), prereleases=True) for r in reqs if r.marker is None or r.marker.evaluate()), "Installed versions do not match requirements"',
-    manifest], source, 60000)
+  // Exact PyPI versions, or PEP 610 direct_url match for commit-pinned GitHub archives only.
+  await run(path, ['-I', join(source, 'scripts', 'v6-python-requirements.py'), manifest], source, 60000)
 }
 async function preparePython(source, initial = false) {
   const previous = read(pythonConfigPath) ?? {}

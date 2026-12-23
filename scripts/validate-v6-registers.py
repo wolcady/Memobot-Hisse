@@ -143,6 +143,9 @@ subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-source-rig
 # SEC-004: exact offline dependency license inventory.
 subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-dependency-licenses.py')], check=True)
 
+# V6-ADR-0052: runtime manifest supply-chain lint and Pillow expression-evaluation surface guard.
+subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-python-requirements.py'), '--self-test'], check=True)
+
 # SEC-005: offline zero-cost reference preflight.
 subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-zero-cost.py')], check=True)
 
