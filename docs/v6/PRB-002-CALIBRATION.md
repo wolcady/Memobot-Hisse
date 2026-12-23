@@ -27,3 +27,8 @@ Thirteen focused deterministic synthetic tests cover four methods, BIST/US/OPT i
 ## Resource and safety boundary
 
 Bounded CPU-only math. GPU: NO, because the fit and metric loops are small and deterministic. Target-PC resource measurement: UNKNOWN. No new dependency, external data/provider, runtime wiring, portfolio, learner, risk, model activation or order path. Main/V5 remain untouched. Paper Only, 0 TL.
+
+
+## Accepted technical evidence
+
+Implementation `2914ebcb5af0e4f7cd1f5e8b2716835eb6a6a5df`; CI #571 / https://github.com/wolcady/Memobot-Hisse/actions/runs/51251553570; job 158311932530. Governance, full npm test and build passed; 14 focused synthetic tests passed. The task is accepted only as deterministic implementation evidence. Empirical calibration and economic performance remain unverified.
