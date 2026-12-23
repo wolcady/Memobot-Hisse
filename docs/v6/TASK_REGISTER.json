@@ -2285,7 +2285,11 @@
         "Closure-record CI #580 failed governance because acceptance_evidence/retest_evidence were placed at the cross-phase top level; schema allows them only inside history. Corrected placement; implementation unchanged.",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/51266366686",
         "Corrected closure-record CI #581 / job 158362532111 SUCCESS: governance, full npm test and build PASS; schema placement correction verified without implementation changes.",
-        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51267034851"
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51267034851",
+        "Phase-close CI #582 and #583 failed because the first GitHub tree-API payloads used truncated local file output; full-size register blobs and the complete base tree were restored in commit 3db91c212705f498c5c6455de57863f824487bed. CI #584 / run 51283772618 / job 158417558418 then passed governance, full npm test and build. No implementation code changed.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51283160394",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51283396213",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51283772618"
       ],
       "acceptance": "Consume immutable BQT-006 BIST report only; preserve all 96 selected/rejected identities, 16/80 denominators, as-of and quote/tape provenance, costs, and explicit CLOSED/NO_ENTRY/CENSORED/UNKNOWN/LOCKED_EXCLUDED state distinctions. Include net returns only for observed CLOSED outcomes; no invented quote/fill, imputation, cross-engine transfer or automatic training. Keep a separate BIST counterfactual namespace and zero training eligibility. Synthetic technical acceptance only; no real-data/OOS or economic claim.",
       "commit_sha": "73567141854111c968081bcff199f78a63ca06e3",

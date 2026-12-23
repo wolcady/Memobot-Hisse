@@ -13,7 +13,7 @@
 | V6-PRB-005 | `8ab77e11cee00c3c9ff58a1bd886b92a1cfe5492` | [#577](https://github.com/wolcady/Memobot-Hisse/actions/runs/51264042705) | Brier/ECE, drift and permutation importance contract; no automatic model switch. |
 | V6-PRB-006 | `73567141854111c968081bcff199f78a63ca06e3` | [#579](https://github.com/wolcady/Memobot-Hisse/actions/runs/51265922988) | Immutable BQT-006 96-row counterfactual parity; synthetic only. |
 
-All listed implementation CIs passed governance, full npm test and build. PRB-006 closure-record CI #580 failed governance on evidence-field placement; correction CI [#581](https://github.com/wolcady/Memobot-Hisse/actions/runs/51267034851), job 158362532111, passed governance, full npm test and build. The current phase-close commit must also pass the same required CI before downstream work starts.
+All listed implementation CIs passed governance, full npm test and build. PRB-006 closure-record CI #580 failed governance on evidence-field placement; correction CI [#581](https://github.com/wolcady/Memobot-Hisse/actions/runs/51267034851), job 158362532111, passed governance, full npm test and build. The phase-close content was restored in commit `3db91c212705f498c5c6455de57863f824487bed`; CI #584 / run 51283772618 / job 158417558418 passed governance, full npm test and build. CI #582 and #583 failed because the initial tree-API payloads contained truncated large files; the full repository tree and all register contents were restored. This final record-only correction must also pass CI before RSK entry.
 
 ## Approved empirical follow-up
 
@@ -27,4 +27,4 @@ V6-XPH-0035 is CLOSED/VERIFIED after PRB-006 parity. XPH-0008 targets LRN-004, n
 
 ## Phase result and next step
 
-The phase register is set DONE for technical scope, subject to the phase-close commit’s required CI. PRB’s empirical acceptance evidence remains explicitly carried by XPH-0008 to LRN-004. After this commit’s CI succeeds, next phase is V6-RSK; first task V6-RSK-001. Read the RSK task/scope, hardware/resource, risk and repo integration records, verify current HEAD/Main/CI and Notion, then work on one task and one CI.
+The phase register is DONE for technical scope; the full-tree restoration at `3db91c212705f498c5c6455de57863f824487bed` passed CI #584 (governance, full npm test and build). PRB’s empirical acceptance evidence remains explicitly carried by XPH-0008 to LRN-004. Verify the current HEAD’s record-audit CI before RSK entry. After this commit’s CI succeeds, next phase is V6-RSK; first task V6-RSK-001. Read the RSK task/scope, hardware/resource, risk and repo integration records, verify current HEAD/Main/CI and Notion, then work on one task and one CI.

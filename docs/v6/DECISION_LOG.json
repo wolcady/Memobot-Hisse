@@ -1906,7 +1906,11 @@
         "docs/v6/PRB-006-COUNTERFACTUAL.md",
         "V6-XPH-0008",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/51267034851",
-        "2026-12-23 — kullanıcı açıkça onayladı: ‘aktarılsın benim için uygun’ ve ‘aktarılsın’. PRB teknik 6/6 kapanışı; gerçek PRB calibration/EV/locked-OOS doğrulaması XPH-0008 üzerinden LRN-004’e aktarılır. Retest zorunlu kalır; waiver, performans iddiası, canlı/model/emir yetkisi verilmez."
+        "2026-12-23 — kullanıcı açıkça onayladı: ‘aktarılsın benim için uygun’ ve ‘aktarılsın’. PRB teknik 6/6 kapanışı; gerçek PRB calibration/EV/locked-OOS doğrulaması XPH-0008 üzerinden LRN-004’e aktarılır. Retest zorunlu kalır; waiver, performans iddiası, canlı/model/emir yetkisi verilmez.",
+        "Phase-close CI #582 and #583 failed because the first GitHub tree-API payloads used truncated local file output; full-size register blobs and the complete base tree were restored in commit 3db91c212705f498c5c6455de57863f824487bed. CI #584 / run 51283772618 / job 158417558418 then passed governance, full npm test and build. No implementation code changed.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51283160394",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51283396213",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51283772618"
       ],
       "owner": "V6-PRB",
       "source_task_id": "V6-PRB-006",
@@ -1917,11 +1921,12 @@
           "evidence": [
             "V6-XPH-0008",
             "V6-PRB-001 through V6-PRB-006",
-            "2026-12-23 — kullanıcı açıkça onayladı: ‘aktarılsın benim için uygun’ ve ‘aktarılsın’. PRB teknik 6/6 kapanışı; gerçek PRB calibration/EV/locked-OOS doğrulaması XPH-0008 üzerinden LRN-004’e aktarılır. Retest zorunlu kalır; waiver, performans iddiası, canlı/model/emir yetkisi verilmez."
+            "2026-12-23 — kullanıcı açıkça onayladı: ‘aktarılsın benim için uygun’ ve ‘aktarılsın’. PRB teknik 6/6 kapanışı; gerçek PRB calibration/EV/locked-OOS doğrulaması XPH-0008 üzerinden LRN-004’e aktarılır. Retest zorunlu kalır; waiver, performans iddiası, canlı/model/emir yetkisi verilmez.",
+            "Phase-close CI #582 and #583 failed because the first GitHub tree-API payloads used truncated local file output; full-size register blobs and the complete base tree were restored in commit 3db91c212705f498c5c6455de57863f824487bed. CI #584 / run 51283772618 / job 158417558418 then passed governance, full npm test and build. No implementation code changed."
           ],
           "approval_ref": "2026-12-23 — kullanıcı açıkça onayladı: ‘aktarılsın benim için uygun’ ve ‘aktarılsın’. PRB teknik 6/6 kapanışı; gerçek PRB calibration/EV/locked-OOS doğrulaması XPH-0008 üzerinden LRN-004’e aktarılır. Retest zorunlu kalır; waiver, performans iddiası, canlı/model/emir yetkisi verilmez.",
-          "commit_sha": null,
-          "ci_run_id": null
+          "commit_sha": "3db91c212705f498c5c6455de57863f824487bed",
+          "ci_run_id": 51283772618
         }
       ],
       "approval_ref": "2026-12-23 — kullanıcı açıkça onayladı: ‘aktarılsın benim için uygun’ ve ‘aktarılsın’. PRB teknik 6/6 kapanışı; gerçek PRB calibration/EV/locked-OOS doğrulaması XPH-0008 üzerinden LRN-004’e aktarılır. Retest zorunlu kalır; waiver, performans iddiası, canlı/model/emir yetkisi verilmez.",
