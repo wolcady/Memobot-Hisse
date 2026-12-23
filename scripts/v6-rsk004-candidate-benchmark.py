@@ -36,7 +36,8 @@ def checked_json(url: str) -> dict:
         return json.loads(response.read(8_000_001))
 
 
-def query_osv(identities: list[dict]) -> None:
+def query_osv(identities: list[dict]) -> list[dict]:
+    findings = []
     for offset in range(0, len(identities), 100):
         batch = identities[offset:offset + 100]
         payload = {"queries": [{"package": {"name": p["name"], "ecosystem": "PyPI"}, "version": p["version"]} for p in batch]}
@@ -44,15 +45,14 @@ def query_osv(identities: list[dict]) -> None:
                                          headers={"Content-Type": "application/json", "Accept": "application/json"})
         with urllib.request.urlopen(request, timeout=60) as response:
             result = json.loads(response.read(8_000_001))
-        findings = [(p["name"], p["version"], vuln.get("id", "UNKNOWN"))
-                    for p, item in zip(batch, result.get("results", [])) for vuln in item.get("vulns", [])]
         if len(result.get("results", [])) != len(batch):
             raise RuntimeError("INCOMPLETE_OSV_RESPONSE")
-        if findings:
-            raise RuntimeError(f"OSV_ADVISORIES:{findings[:20]}")
+        findings.extend({"package": p["name"], "version": p["version"], "id": vuln.get("id", "UNKNOWN")}
+                        for p, item in zip(batch, result.get("results", [])) for vuln in item.get("vulns", []))
+    return findings
 
 
-def resolve_and_download(name: str, version: str, root: Path, python: Path) -> tuple[list[Path], list[dict]]:
+def resolve_and_download(name: str, version: str, root: Path, python: Path) -> tuple[list[Path], list[dict], list[dict]]:
     report_path = root / "resolve.json"
     resolved = run([str(python), "-m", "pip", "--isolated", "install", "--dry-run", "--report", str(report_path),
                     "--index-url", "https://pypi.org/simple", "--no-cache-dir", "--only-binary=:all:", f"{name}=={version}"])
@@ -95,8 +95,8 @@ def resolve_and_download(name: str, version: str, root: Path, python: Path) -> t
         if h.hexdigest() != digest:
             raise RuntimeError(f"DOWNLOADED_HASH_MISMATCH:{package}=={release}")
         checked.append({"name": package, "version": release, "sha256": digest})
-    query_osv(checked)
-    return sorted(wheelhouse.glob("*.whl")), checked
+    advisories = query_osv(checked)
+    return sorted(wheelhouse.glob("*.whl")), checked, advisories
 
 
 def candidate_code(candidate: str, fixture_path: str) -> str:
@@ -157,7 +157,12 @@ def benchmark(name: str, version: str, parent: Path) -> dict:
     python = environment / "Scripts" / "python.exe"
     # Resolve against the fresh candidate environment, not the runner's global
     # site packages; otherwise dry-run can omit globally satisfied dependencies.
-    wheel_paths, checked = resolve_and_download(name, version, root, python)
+    wheel_paths, checked, advisories = resolve_and_download(name, version, root, python)
+    if advisories:
+        return {"candidate": name, "version": version, "status": "BLOCKED_ADVISORY",
+                "advisories": advisories, "closure_count": len(checked),
+                "all_wheel_hashes_verified_against_pypi_and_bytes": True,
+                "candidate_package_installed_or_executed": False}
     installed = run([str(python), "-m", "pip", "--isolated", "install", "--no-index", "--no-deps", *map(str, wheel_paths)], timeout=600)
     if installed.returncode:
         raise RuntimeError(f"OFFLINE_INSTALL_FAILED:{name}:{installed.stderr[-2000:]}")
@@ -190,10 +195,11 @@ def main() -> int:
         root = Path(temp)
         for name, version in PINS:
             results.append(benchmark(name, version, root))
-    parity = all(item["parity"] == "PASS" for item in results)
+    parity = all(item.get("parity") == "PASS" or item.get("status") == "BLOCKED_ADVISORY" for item in results)
     output = {"task": "V6-RSK-004", "scope": "isolated exact-wheel-verified minimum-variance technical benchmark",
               "fixture": FIXTURE, "package_install_scope": "temporary candidate-specific venvs; offline wheels; deleted after run",
-              "results": results, "all_candidate_parity_pass": parity,
+                "results": results, "all_unblocked_candidate_parity_pass": parity,
+                "blocked_candidates": [r["candidate"] for r in results if r.get("status") == "BLOCKED_ADVISORY"],
               "limitations": ["Synthetic fixture only; no market-performance claim.",
                               "Peak memory is Python tracemalloc only and excludes native allocations.",
                               "Solver status reporting is package-specific.",
@@ -205,7 +211,10 @@ def main() -> int:
             stream.write("All candidate wheels were hash-checked against PyPI and their downloaded bytes before offline installation in separate temporary venvs.\n\n")
             stream.write("| Candidate | Parity | Max weight error | Time ms | Python heap peak bytes | Closure |\n|---|---:|---:|---:|---:|---:|\n")
             for result in results:
-                stream.write(f"| {result['candidate']} | {result['parity']} | {result['max_weight_abs_error']:.3g} | {result['elapsed_ms']:.3f} | {result['python_tracemalloc_peak_bytes']} | {result['closure_count']} |\n")
+                if result.get("status") == "BLOCKED_ADVISORY":
+                    stream.write(f"| {result['candidate']} | BLOCKED_ADVISORY | — | — | — | {result['closure_count']} |\n")
+                else:
+                    stream.write(f"| {result['candidate']} | {result['parity']} | {result['max_weight_abs_error']:.3g} | {result['elapsed_ms']:.3f} | {result['python_tracemalloc_peak_bytes']} | {result['closure_count']} |\n")
     return 0 if parity else 1
 
 
