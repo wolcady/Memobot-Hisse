@@ -38,3 +38,8 @@ One task, one logical commit, one priority CI; do not push while a CI is active.
 ## V6-RSK-002 start — 2026-12-23
 
 Remote entry HEAD `5ba795aae10faf3410d6304d656db99d112fd0e4`; latest exact CI #591 / `51292538983` SUCCESS. V6-RSK-001 accepted at exact task HEAD `0d5661f28d3091fca163a4119b8228ee96a392bb` / CI #588 `51291411418`. V6-RSK-002 is IN_PROGRESS under Master Plan scope: covariance estimators, beta, sector/correlation groups, VaR/CVaR/ES, drawdown and stress/gap. Task-scoped details: `docs/v6/RSK-002-START.md`; implementation and limitations: `docs/v6/RSK-002-COVARIANCE-STRESS.md`. No real PIT data, new dependency, runtime activation, orders, Main/V5 change or cost.
+
+
+## V6-RSK-003 start — 2026-12-23
+
+Entry HEAD `f3e2283d71b5fb0d0f198587db7cf4dffe09e730`; protected Main `d787b3c9808a5fc55255213a3ca35bc1cecc2cf7`; exact entry CI #593 / `51304946061` SUCCESS, with governance, npm test and build passed; no active run at start. RSK-001 and RSK-002 remain DONE; RSK is 2/6 and IN_PROGRESS. Scope: pure one-account snapshot contract for stock/option same-underlying delta exposure, gamma/vega/theta, premium-at-risk, option-only maximum loss and expiry/exercise flags. No provider, database, UI, runtime, order, dependency, or V5-limit change. Incoming XPH-0003 remains OPEN until consumer-level shared preflight and EXE regression are proven. Detailed scope: `docs/v6/RSK-003-START.md`; implementation/test limits: `docs/v6/RSK-003-OPTION-EXPOSURE.md`.
