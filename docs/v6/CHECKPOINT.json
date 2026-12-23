@@ -2,16 +2,16 @@
   "schema_version": "1.1.0",
   "plan_version": "1.1",
   "phase_id": "V6-PRB",
-  "task_id": "V6-PRB-005",
+  "task_id": "V6-PRB-006",
   "branch": "v6-foundation",
-  "base_sha": "187118f20d35ebd773a0a870a1570d3ec9313f99",
+  "base_sha": "f24a3f5944c5129dd98911bb816594e8d360ed31",
   "main_sha": "d787b3c9808a5fc55255213a3ca35bc1cecc2cf7",
-  "head_sha": "8ab77e11cee00c3c9ff58a1bd886b92a1cfe5492",
-  "ci_run_id": 51264042705,
+  "head_sha": "73567141854111c968081bcff199f78a63ca06e3",
+  "ci_run_id": 51265922988,
   "status": "DONE",
   "deployed_sha": null,
   "resource_status": "UNKNOWN",
-  "note": "V6-PRB-005 accepted at 8ab77e11cee00c3c9ff58a1bd886b92a1cfe5492 / CI #577 51264042705, job 158352705687 SUCCESS; governance, full npm test and build PASS. Five focused synthetic tests validate holdout Brier/ECE, fit-derived PSI, predictor-based deterministic permutation importance, high-drift V5 recommendation only, and leakage/identity abstention. SHAP NOT_RUN. No empirical stability/OOS or model superiority claim, no production fallback/model/runtime/order wiring; Main/V5 unchanged. CPU-only; target-PC measurement UNKNOWN.",
+  "note": "V6-PRB-006 accepted at 73567141854111c968081bcff199f78a63ca06e3 / CI #579 51265922988, job 158358905141 SUCCESS; governance, full npm test and build PASS. Five deterministic synthetic tests verify full 96-row BQT-006 identity/status parity, 16/80 selected/rejected denominator, final 64 CLOSED/8 NO_ENTRY/24 UNKNOWN, pending-to-censored retention, closed-only observed net returns with quote/tape as-of provenance, and zero training eligibility. V6-XPH-0035 PRB-006 retest CLOSED/VERIFIED with separate BIST namespace; no cross-engine transfer. No real-data/OOS or economic claim. XPH-0008 remains open at LRN-004; PRB phase is 6/6 technical tasks accepted but cannot be closed until incoming real locked-OOS gate is resolved. Main/V5 unchanged, no runtime/training/orders. CPU only; target-PC measurement UNKNOWN.",
   "hardware": {
     "revision_status": "CONFIRMED",
     "last_recorded_blob_sha": "551c41c761b4adc9f257fdfda372aee600f77974",
@@ -30,7 +30,7 @@
     "execution": "CI_ONLY",
     "runtime_change": false,
     "measurement": "UNKNOWN",
-    "reason": "Research-only bounded metrics, PSI and predictor-based permutation calls; no production caller, provider or dependency. Target-PC performance remains UNKNOWN.",
+    "reason": "Bounded in-memory report validation and summary over 96 synthetic BIST rows; no persistent runtime, provider or training. Target-PC performance remains UNKNOWN.",
     "shared_schedule": "NO_RUNTIME_CHANGE"
   }
 }
