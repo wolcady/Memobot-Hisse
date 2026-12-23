@@ -2434,12 +2434,14 @@
       "id": "V6-EXE-001",
       "phase_id": "V6-EXE",
       "title": "BIST öneri",
-      "status": "CI_PENDING",
+      "status": "DONE",
       "plan_page": 36,
-      "evidence": [],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "evidence": [
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51372375418"
+      ],
+      "acceptance": "15/15 focused tests PASS; governance/npm test/build SUCCESS; BQT-005 PAPER_CANDIDATE contract reused unchanged; no BIST order, no model activation, no broker path; zero coupling with manual trade history (construction + static source guard).",
+      "commit_sha": "61a24cb67cefb86a8e9bb938d84bb2facdcf4d17",
+      "ci_run_id": 51372375418,
       "resource_status": "UNKNOWN"
     },
     {
