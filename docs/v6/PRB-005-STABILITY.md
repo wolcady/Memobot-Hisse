@@ -17,3 +17,7 @@ No dependency/provider, runtime/model/risk/order connection or Main/V5 change. C
 ## Acceptance evidence
 
 Implementation SHA and CI details will be added after the branch CI gate succeeds.
+
+## Technical acceptance
+
+Implementation `8ab77e11cee00c3c9ff58a1bd886b92a1cfe5492`; CI #577 / https://github.com/wolcady/Memobot-Hisse/actions/runs/51264042705; job 158352705687. Governance, full npm test and build passed; five focused deterministic synthetic tests passed. This proves deterministic behavior only. Real feature stability, calibration, model superiority and OOS performance remain UNKNOWN.
