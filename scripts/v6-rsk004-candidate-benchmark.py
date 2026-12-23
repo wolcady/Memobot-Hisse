@@ -24,6 +24,7 @@ from pathlib import Path
 PINS = [("skfolio", "1.18.0"), ("riskfolio-lib", "7.4.1"), ("PyPortfolioOpt", "1.6.0")]
 PYPI = "https://pypi.org/pypi/"
 FIXTURE = {"assets": ["LOW_VOL", "HIGH_VOL"], "covariance": [[0.04, 0.0], [0.0, 0.09]], "rows": 100}
+BENCHMARK_SUPPORT = "packaging==25.0"
 
 
 def run(args: list[str], timeout: int = 300) -> subprocess.CompletedProcess[str]:
@@ -55,7 +56,8 @@ def query_osv(identities: list[dict]) -> list[dict]:
 def resolve_and_download(name: str, version: str, root: Path, python: Path) -> tuple[list[Path], list[dict], list[dict]]:
     report_path = root / "resolve.json"
     resolved = run([str(python), "-m", "pip", "--isolated", "install", "--dry-run", "--report", str(report_path),
-                    "--index-url", "https://pypi.org/simple", "--no-cache-dir", "--only-binary=:all:", f"{name}=={version}"])
+                    "--index-url", "https://pypi.org/simple", "--no-cache-dir", "--only-binary=:all:",
+                    f"{name}=={version}", BENCHMARK_SUPPORT])
     if resolved.returncode or not report_path.exists():
         raise RuntimeError(f"RESOLUTION_FAILED:{name}:{resolved.stderr[-1600:]}")
     installs = json.loads(report_path.read_text(encoding="utf-8")).get("install", [])
@@ -156,7 +158,8 @@ def benchmark(name: str, version: str, parent: Path) -> dict:
     venv.EnvBuilder(with_pip=True, clear=True).create(environment)
     python = environment / "Scripts" / "python.exe"
     # Resolve against the fresh candidate environment, not the runner's global
-    # site packages; otherwise dry-run can omit globally satisfied dependencies.
+    # site packages; add packaging explicitly because some candidate imports
+    # reach it through their API package without declaring the metadata edge.
     wheel_paths, checked, advisories = resolve_and_download(name, version, root, python)
     if advisories:
         return {"candidate": name, "version": version, "status": "BLOCKED_ADVISORY",
