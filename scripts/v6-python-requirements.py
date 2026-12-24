@@ -25,6 +25,9 @@ except ImportError:  # pragma: no cover
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNTIME_MANIFESTS = ("requirements-borsapy.txt", "requirements-us-research.txt")
+# Hash-pinned CI locks. They are not runtime locks, but where they name a package a
+# runtime manifest also names, CI must exercise the version the target host runs.
+CI_LOCKS = ("requirements-ci-governance-win-py312.lock.txt", "requirements-ci-render-win-py312.lock.txt")
 COMMIT_ARCHIVE = re.compile(r"https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/archive/[0-9a-f]{40}\.zip")
 # Packages that do not exist on PyPI must never be resolved by name (dependency confusion).
 URL_ONLY = {"tradingagents"}
@@ -77,6 +80,55 @@ def satisfied(req, version_of, direct_url_of):
 def installed_direct_url(name):
     text = md.distribution(name).read_text("direct_url.json")
     return json.loads(text) if text else None
+
+
+def lock_pins(text):
+    """Canonical name -> single pinned version, read from a hash-pinned CI lock."""
+    pins = {}
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        spec = line.split("--hash", 1)[0].strip().rstrip("\\").strip()
+        need(spec, "CI lock row carries no requirement: " + line)
+        req = Requirement(spec)
+        name = req.name.lower().replace("_", "-")
+        need(req.url is None, "CI lock may not use URL requirements: " + line)
+        exact = {s.version for s in req.specifier if s.operator == "=="}
+        need(len(exact) == 1, "CI lock requirement must pin exactly one version: " + line)
+        need(name not in pins, "duplicate requirement in CI lock: " + name)
+        pins[name] = exact.pop()
+    return pins
+
+
+def agreement(manifest_text, manifest_name, pins):
+    """A package named by both a runtime manifest and a CI lock may not drift apart.
+
+    The runtime manifest governs the target host; the lock governs what CI exercises.
+    If they disagree, CI tests a version the bot never runs. Checked in both directions:
+    a bump on either side leaves the lock's version outside the manifest's specifier.
+    """
+    shared = []
+    for req in requirements(manifest_text):
+        name = req.name.lower().replace("_", "-")
+        for lock, version in pins.get(name, ()):
+            need(req.url is None, name + " is commit-pinned in " + manifest_name + " but PyPI-pinned in " + lock)
+            need(req.specifier.contains(version, prereleases=True),
+                 name + " is pinned " + version + " in " + lock + " but " + manifest_name
+                 + " requires " + str(req.specifier))
+            shared.append((name, manifest_name, lock))
+    return shared
+
+
+def lock_agreement(root=ROOT):
+    pins = {}
+    for lock in CI_LOCKS:
+        for name, version in lock_pins((root / lock).read_text(encoding="utf-8")).items():
+            pins.setdefault(name, []).append((lock, version))
+    shared = []
+    for manifest in RUNTIME_MANIFESTS:
+        shared += agreement((root / manifest).read_text(encoding="utf-8"), manifest, pins)
+    return shared
 
 
 def verify_manifest(path):
@@ -133,7 +185,23 @@ def self_test():
         lint((ROOT / name).read_text(encoding="utf-8"))
     hits = scan_imagemath()
     need(not hits, "Pillow ImageMath evaluation used in: " + ", ".join(hits))
-    return 13
+
+    lock = "# comment\nPillow==13.0.0 --hash=sha256:" + "f" * 64 + "\n"
+    need(lock_pins(lock) == {"pillow": "13.0.0"}, "valid CI lock row rejected")
+    reject(lambda: lock_pins("pillow>=13 --hash=sha256:" + "f" * 64 + "\n"))        # not pinned
+    reject(lambda: lock_pins("x @ " + url + "\n"))                                  # URL in lock
+    reject(lambda: lock_pins("pillow==13.0.0\nPILLOW==13.0.0\n"))                   # duplicate
+
+    pins = {"pillow": [("lock", "13.0.0")], "openpyxl": [("lock", "3.1.5")]}
+    need(len(agreement("Pillow==13.0.0\nopenpyxl>=3.1,<4\n", "m", pins)) == 2, "agreeing pins rejected")
+    reject(lambda: agreement("Pillow==13.0.1\n", "m", pins))                        # manifest ahead of lock
+    reject(lambda: agreement("openpyxl>=3.2\n", "m", pins))                         # lock below manifest floor
+    reject(lambda: agreement("pillow @ " + url + "\n", "m", pins))                  # commit-pinned vs PyPI-pinned
+
+    # The rule must not be vacuous: the real files have to share something for it to govern.
+    covered = {name for name, _, _ in lock_agreement()}
+    need({"pillow", "openpyxl"} <= covered, "CI lock agreement covers nothing: " + ", ".join(sorted(covered)))
+    return 22
 
 
 def main(argv):
