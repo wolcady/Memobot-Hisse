@@ -372,6 +372,38 @@ jobs:
           retention-days: 1
           compression-level: 0
 
+  ops003-checkpoint-roundtrip:
+    name: OPS-003 checkpoint round-trip through persistent storage
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/v6-foundation' && contains(github.event.head_commit.message, '[ops003-checkpoint-roundtrip]') }}
+    needs: windows-validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Write deterministic checkpoint partitions and manifest
+        timeout-minutes: 3
+        run: python -I scripts/v6-ops003-checkpoint-roundtrip.py write ops003-checkpoint
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ops003-checkpoint
+          path: ops003-checkpoint
+          retention-days: 1
+          compression-level: 0
+      - name: Discard the local copy so recovery reads only from storage
+        run: rm -rf ops003-checkpoint
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: ops003-checkpoint
+          path: ops003-restored
+      - name: Verify restored bytes against the manifest
+        timeout-minutes: 3
+        run: python -I scripts/v6-ops003-checkpoint-roundtrip.py verify ops003-restored
+
   bqt002-qlib-preflight:
     name: BQT-002 Qlib Linux dependency preflight
     if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/v6-foundation' && contains(github.event.head_commit.message, '[bqt002-qlib-preflight]') }}
