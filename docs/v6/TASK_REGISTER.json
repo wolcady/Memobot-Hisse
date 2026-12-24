@@ -2925,13 +2925,18 @@
       "id": "V6-REP-006",
       "phase_id": "V6-REP",
       "title": "Model raporu",
-      "status": "PLANNED",
+      "status": "DONE",
       "plan_page": 40,
-      "evidence": [],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
-      "resource_status": "UNKNOWN"
+      "evidence": [
+        "shared/model-report-contract.ts",
+        "server/report/rep-006-model-report-contract.test.ts",
+        "https://github.com/wolcady/Memobot-Hisse/commit/83a59e006e58d4a1a9c599ff9739a8fb86b39262",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51531248157"
+      ],
+      "acceptance": "Master Plan s.40 kapsamı birebir: model raporları net EV, güven aralığı, örneklem, drift, karar ve neden; yanlış başarı iddiası ve simülasyon/gerçek karışımı yok. V6-LRN-004'ün (champion-challenger-contract.ts) ve V6-PRB-002/003/005'in zaten ürettiği değerler yalnız paketlenir ve raporlanabilirliği doğrulanır; hiçbir metrik, EV, kalibrasyon skoru, drift sınıflandırması veya promotion/rollback kararı yeniden hesaplanmaz. Beş zorunlu alan: (1) net EV — CandidateMetrics.netEvAfterCosts yeniden kullanıldı, assertEvSummaryConsistent ABSTAIN durumunda sayısal EV taşınmasını reddeder; (2) güven aralığı — assertConfidenceIntervalWellFormed, seviye (0,1) aralığında, lower <= point <= upper, hepsi sonlu; (3) örneklem — assertSampleEvidenceConsistent, `sufficient` çağıranın serbest boolean'ı değildir, observationCount >= minimumRequired karşılaştırmasıyla birebir uyuşmak zorundadır; assertNoClaimWithoutSample yetersiz örneklemde güven aralığı veya READY EV taşınmasını reddeder, yeterli örneklemde READY EV için aralığı zorunlu kılar; (4) drift — DriftStatus (PRB-005) yeniden kullanıldı; (5) karar ve neden — PromotionResult/RollbackResult yeniden kullanıldı, assertEveryDecisionCarriesReason nedensiz kararı reddeder. İki sert yasak: yanlış başarı iddiası yok — assertNoFalseSuccessClaim SUCCESS_CLAIMED için yedi koşulun tamamını şart koşar (REAL_AUTHORIZED_SNAPSHOT provenance, finished+complete deney, yeterli örneklem, READY EV, DRIFT_HIGH olmayan drift, PROMOTE kararı ve güven aralığının alt sınırının sıfırdan büyük olması); sıfırı içeren bir aralık, nokta tahmini pozitif olsa bile başarı değildir (V6-UIX-004 'sahte başarı yok' ve V6-UIX-005 assertNoFakeBacktestFinality disiplininin model raporundaki karşılığı). simülasyon/gerçek karışımı yok — assertNoProvenanceMixing bir raporun tüm bölümlerinin tek bir DataProvenance paylaşmasını şart koşar, (engine, modelId) tekrarını reddeder. modelActivationPerformed sabit false, çağıran geçersiz kılamaz; bu modül hiçbir modeli terfi ettirmez. 53 test PASS. CROSS_PHASE_REGISTER'da bu görevi hedefleyen kayıt yok.",
+      "commit_sha": "83a59e006e58d4a1a9c599ff9739a8fb86b39262",
+      "ci_run_id": 51531248157,
+      "resource_status": "NOT_APPLICABLE"
     },
     {
       "id": "V6-OPS-001",

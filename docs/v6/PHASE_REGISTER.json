@@ -428,7 +428,7 @@
       "id": "V6-REP",
       "number": 21,
       "title": "Raporlama, Telegram ve proje takibi",
-      "status": "PLANNED",
+      "status": "DONE",
       "dependencies": [
         "V6-UIX",
         "V6-LRN",
