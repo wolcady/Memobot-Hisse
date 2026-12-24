@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-V6-OPS-001 host baseline measurement — read-only, no network, no bot required.
+V6-OPS-001 host baseline measurement - read-only, no network, no bot required.
 
 .DESCRIPTION
 Measures the target-host facts that scripts/measure-hisse-resources.ps1 cannot:
@@ -18,7 +18,7 @@ Honesty rules, matching shared/host-measurement-contract.ts:
   - Anything not actually measurable is reported as the string UNKNOWN.
     A fabricated 0 is never emitted.
   - source is always TARGET_HOST because this script only runs on the host.
-    RESOURCE_BASELINE.md: "CI runner degerleri gercek PC olcumu sayilmaz" — do
+    RESOURCE_BASELINE.md: "CI runner degerleri gercek PC olcumu sayilmaz" - do
     not run this in CI and present the output as a host measurement.
   - assessment is fixed to OBSERVATION_NOT_ACCEPTANCE. This script does not
     accept anything, does not activate anything and changes no budget.
@@ -51,7 +51,7 @@ function Try-Measure {
     } catch { return 'UNKNOWN' }
 }
 
-Write-Host '=== MemoBot Hisse — V6-OPS-001 host baseline (read-only) ===' -ForegroundColor Cyan
+Write-Host '=== MemoBot Hisse - V6-OPS-001 host baseline (read-only) ===' -ForegroundColor Cyan
 Write-Host 'Nothing is sent anywhere. No activation, no budget change.' -ForegroundColor DarkGray
 Write-Host ''
 
@@ -173,7 +173,7 @@ $thermal = [ordered]@{
 # --- 6. Bounded CPU load sample ----------------------------------------------
 # A short, bounded sample of machine-wide CPU so a P95 exists at all. This is a
 # host observation, not the per-process live/research split, and not the live
-# decision latency — both of those need the bot running.
+# decision latency - both of those need the bot running.
 Write-Host ("[6/6] CPU sampling for {0}s..." -f $LoadSeconds)
 $cpuSamples = New-Object System.Collections.Generic.List[double]
 if ($LoadSeconds -gt 0) {
@@ -234,7 +234,7 @@ Write-Host '=== Summary ===' -ForegroundColor Cyan
 Write-Host ("CPU            : {0} ({1}C/{2}T)" -f $specs.cpuName, $specs.physicalCores, $specs.logicalProcessors)
 Write-Host ("RAM            : {0} GiB total, {1} GiB free" -f $specs.totalRamGiB, $specs.freeRamGiB)
 if ($gpu -ne 'UNKNOWN' -and $gpu) {
-    foreach ($g in $gpu) { Write-Host ("GPU            : {0} — VRAM {1} GiB total / {2} GiB used" -f $g.name, $g.vramTotalGiB, $g.vramUsedGiB) }
+    foreach ($g in $gpu) { Write-Host ("GPU            : {0} - VRAM {1} GiB total / {2} GiB used" -f $g.name, $g.vramTotalGiB, $g.vramUsedGiB) }
 } else {
     Write-Host 'GPU            : UNKNOWN (nvidia-smi not found on PATH)'
 }
