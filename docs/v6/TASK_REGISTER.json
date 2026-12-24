@@ -2942,12 +2942,23 @@
       "id": "V6-OPS-001",
       "phase_id": "V6-OPS",
       "title": "Hedef PC ölçümü",
-      "status": "PLANNED",
+      "status": "DONE",
       "plan_page": 41,
-      "evidence": [],
-      "acceptance": "CPU/GPU throughput/parite/peak VRAM/RAM/latency gerçek hedef ölçümü. Ayrıntı: docs/v6/CLOUD_BACKTEST_PROTOCOL.md; gerçek test kanıtı görevde eklenir.",
-      "commit_sha": null,
-      "ci_run_id": null,
+      "evidence": [
+        "shared/host-measurement-contract.ts",
+        "server/ops/ops-001-host-measurement-contract.test.ts (46 test PASS)",
+        "scripts/measure-host-baseline.ps1",
+        "docs/v6/RESOURCE_BASELINE.md 24.12.2026 bolumleri",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51533724091",
+        "V6-ADR-0062",
+        "V6-ADR-0063",
+        "V6-ADR-0064",
+        "V6-ADR-0065",
+        "V6-XPH-0043"
+      ],
+      "acceptance": "Hedef PC'nin fiziksel specs, kapasite ve kaynak KABUL ÇERÇEVESİ: ölçüm-kabul sözleşmesi (shared/host-measurement-contract.ts) bütçeleri dondurur, UNKNOWN'a değer atfetmez, CI runner'ı host ölçümü saymaz ve ölçümsüz aktivasyonu fail-closed engeller; gerçek host temel ölçümü (CPU/RAM/GPU/disk/OS, disk rolleri ve kapasiteler, süreç ağacı RAM gözlemi) docs/v6/RESOURCE_BASELINE.md'ye kaydedilmiştir. CPU/GPU throughput, parite, yük altında peak VRAM ve canlı p95 latency ölçümü bu görevin kapsamı DIŞINDADIR: veri akışı ve aktive edilmiş bileşen bulunmadığından OPS fazında üretilemez ve sahip onayıyla V6-XPH-0043 (HIGH, blocking) olarak V6-REL-004'e taşınmıştır. Hiçbir bütçe doğrulanmış sayılmaz; resource_status UNKNOWN, componentsActivated=0, aktivasyon yok.",
+      "commit_sha": "738ab5f73ac46655691980367b46fc64ad534530",
+      "ci_run_id": 51533724091,
       "resource_status": "UNKNOWN"
     },
     {

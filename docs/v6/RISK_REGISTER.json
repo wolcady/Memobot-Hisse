@@ -424,9 +424,9 @@
     },
     {
       "id": "V6-RISK-0011",
-      "phase_id": "V6-OPS",
+      "phase_id": "V6-REL",
       "title": "Teyitli hedef donanımın gerçek performans ölçümü UNKNOWN",
-      "mitigation": "V6-XPH-0001: 18.12.2026 fiziksel host açıldı, ilk aygıt/CPU/GPU/RAM kontrolü yapıldı. OPS-001 yük, termal, kaynak/latency ve disk rolü/kapasite doğrulaması PASS olmadan aktivasyon yok.",
+      "mitigation": "V6-XPH-0001 ve V6-XPH-0043 ile birlikte V6-REL-004 te olculur. Mevcut butceler, CPU fallback ve V5 izolasyonu degismeden korunur; gercek yuk, kaynak/latency ve throughput/parite PASS olmadan aktivasyon yok. componentsActivated=0.",
       "status": "OPEN",
       "evidence": [
         "09.12.2026 kullanıcı bildirimi: donanım specs değişti; yeni bileşen listesi erişilen kaynaklarda doğrulanamadı.",
@@ -443,11 +443,15 @@
         "docs/v6/BQT-005-SIGNALS.md — native synthetic signal contract only; prior gate, status, target and acceptance unchanged.",
         "docs/v6/BQT-005-SIGNALS.md — CI 50875734277/job 157033999226 SUCCESS; required governance, npm test and build PASS; exact SHA 046fa81288802dd818448cd1713fb58c3c96c7e7. Synthetic technical only, original gate/status unchanged.",
         "docs/v6/BQT-006-MONITOR.md — synthetic technical implementation; existing gate/status preserved until verified CI.",
-        "docs/v6/BQT-006-MONITOR.md — CI 50878314928/job 157042979789 SUCCESS: governance, npm test and build; exact implementation 23f4d060b9b2a1ed4937ae35f8f2822b573e00fc. No scientific or host risk closure."
+        "docs/v6/BQT-006-MONITOR.md — CI 50878314928/job 157042979789 SUCCESS: governance, npm test and build; exact implementation 23f4d060b9b2a1ed4937ae35f8f2822b573e00fc. No scientific or host risk closure.",
+        "V6-ADR-0065",
+        "V6-XPH-0043",
+        "24.12.2026: performans olcumu V6-OPS-001 kapsamindan cikarilip V6-XPH-0043 ile V6-REL-004 e tasindi; risk gercek performans olcumu yapilana kadar acik kalir, kapatilmadi.",
+        "24.12.2026 dogrulama: shared/ 26 V6 contract, runtime import 0; veri akisi ve aktive edilmis bilesen yok."
       ],
-      "owner": "V6-OPS",
+      "owner": "V6-REL",
       "source_task_id": "V6-GOV-004",
-      "target_task_id": "V6-OPS-001",
+      "target_task_id": "V6-REL-004",
       "severity": "HIGH",
       "likelihood": "UNKNOWN",
       "blocking": true,
@@ -474,6 +478,19 @@
             "DONANIM.md"
           ],
           "approval_ref": "2026-12-14 — kullanıcı açık teyidi: tüm önceki parçalar aynı, siparişler verildi ve geliyor; yalnız soğutucu Scythe Mugen 6 Dual Fan Black Edition olarak değişti; DONANIM.md güncellenebilir.",
+          "commit_sha": null,
+          "ci_run_id": null
+        },
+        {
+          "status": "OPEN",
+          "reason": "Riskin kosulu surmektedir: gercek performans olcumu hala UNKNOWN. Olcum, veri akisi ve aktive edilmis bilesen bulunmadigi icin OPS fazinda uretilemedi ve sahip onayiyla V6-REL-004 e tasindi; risk kapatilmadi, hedefi ve fazi olcumun yapilacagi yere tasindi. Severity HIGH ve blocking korundu.",
+          "evidence": [
+            "V6-ADR-0065",
+            "V6-XPH-0043",
+            "24.12.2026: performans olcumu V6-OPS-001 kapsamindan cikarilip V6-XPH-0043 ile V6-REL-004 e tasindi; risk gercek performans olcumu yapilana kadar acik kalir, kapatilmadi.",
+            "24.12.2026 dogrulama: shared/ 26 V6 contract, runtime import 0; veri akisi ve aktive edilmis bilesen yok."
+          ],
+          "approval_ref": "owner-approval 24.12.2026: \"alti ustu bunu olculebilecek uygun yere regate ediceksin bitecek suan bunlari olcme mantiksiz veri akisi vs yok\"",
           "commit_sha": null,
           "ci_run_id": null
         }

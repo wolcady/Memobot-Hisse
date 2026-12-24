@@ -2514,6 +2514,50 @@
           "ci_run_id": null
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0065",
+      "title": "OPS-001 kapsami kabul cercevesine daraltildi, olcum sarti V6-XPH-0043 ile REL-004 e tasindi",
+      "status": "DONE",
+      "phase_id": "V6-OPS",
+      "owner": "V6-OPS",
+      "source_task_id": "V6-OPS-001",
+      "category": "RESOURCE",
+      "rationale": "V6-OPS-001 in ozgun kabul metni alti gercek olcum istiyordu: CPU throughput, GPU throughput, parite, peak VRAM, RAM, latency. Bunlardan yalnizca RAM olculebildi. Kalan besi veri akisi ve aktive edilmis bilesen gerektirir: shared/ altindaki 26 V6 contract modulunden runtime tarafindan import edileni 0 dir, calisan surec .env bulunmayan V5 kabugudur ve hicbir is yapmaz. Ayrica protokolun saydigi GPU adaylarinin hicbiri requirements ta mevcut degildir, eklenmesi yeni bagimlilik onayi gerektirir; cpuMachinePercent sayaci da calismamaktadir. Sahip, veri akisi yokken olcumun anlamsiz oldugunu belirterek olcum sartinin olculebilecek yere tasinmasini ve plan sirasinin korunmasini talep etti. Kapsam daraltmasi acik bir karar olarak kaydedilir; sart silinmemis, V6-XPH-0043 ile HIGH ve blocking olarak V6-REL-004 e tasinmistir.",
+      "alternatives": [
+        "Olcumleri simdi bos kabuk uzerinde alip kabul saymak: kanitsiz PASS uretirdi (reddedildi).",
+        "OPS-001 i suresiz PLANNED birakmak: plan sirasi korunurken V6 ilerlemesi tamamen durur (reddedildi).",
+        "Plan sirasi disina cikip OPS-004/OPS-006 ile devam etmek: sahip tarafindan acikca reddedildi.",
+        "Kapsami kabul cercevesine daraltip olcum sartini V6-XPH-0043 ile REL-004 e tasimak (secildi)."
+      ],
+      "consequences": "V6-OPS-001 daraltilmis kapsamiyla kabul edilebilir ve plan sirasi korunur. Olcum borcu yok olmadi: V6-REL-004 artik iki HIGH blocking bulgu tasir (V6-XPH-0001 ve V6-XPH-0043) ve REL fazi bunlar olculmeden kapanamaz. OPS-001 in resource_status degeri UNKNOWN kalir; hicbir butce dogrulanmis sayilmaz, componentsActivated=0 ve aktivasyon yoktur. GPU tarafi icin ayri bagimlilik onayi, CPU tarafi icin cpuMachinePercent sayac duzeltmesi onkosul olarak kayitlidir.",
+      "evidence": [
+        "docs/v6/RESOURCE_BASELINE.md",
+        "docs/v6/CLOUD_BACKTEST_PROTOCOL.md",
+        "V6-XPH-0043",
+        "V6-ADR-0064",
+        "shared/host-measurement-contract.ts",
+        "server/ops/ops-001-host-measurement-contract.test.ts"
+      ],
+      "approval_ref": "owner-approval 24.12.2026: \"alti ustu bunu olculebilecek uygun yere regate ediceksin bitecek suan bunlari olcme mantiksiz veri akisi vs yok\" + \"plan sirasi disinda cikamazsin\"",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Sahip onayiyla kapsam daraltmasi ve olcum sartinin REL-004 e tasinmasi kaydedildi.",
+          "evidence": [
+            "docs/v6/RESOURCE_BASELINE.md",
+            "docs/v6/CLOUD_BACKTEST_PROTOCOL.md",
+            "V6-XPH-0043",
+            "V6-ADR-0064",
+            "shared/host-measurement-contract.ts",
+            "server/ops/ops-001-host-measurement-contract.test.ts"
+          ],
+          "approval_ref": "owner-approval 24.12.2026: \"alti ustu bunu olculebilecek uygun yere regate ediceksin bitecek suan bunlari olcme mantiksiz veri akisi vs yok\" + \"plan sirasi disinda cikamazsin\"",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     }
   ]
 }

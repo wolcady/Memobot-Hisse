@@ -2699,6 +2699,51 @@
           "ci_run_id": null
         }
       ]
+    },
+    {
+      "id": "V6-CHG-0039",
+      "title": "V6-OPS-001 kabul metni daraltildi; olcum sarti V6-XPH-0043 olarak V6-REL-004 e tasindi",
+      "status": "IMPLEMENTED",
+      "phase_id": "V6-OPS",
+      "owner": "V6-OPS",
+      "source_task_id": "V6-OPS-001",
+      "category": "RESOURCE",
+      "decision_id": "V6-ADR-0065",
+      "affected_task_ids": [
+        "V6-OPS-001",
+        "V6-REL-004"
+      ],
+      "before": "V6-OPS-001.acceptance = CPU/GPU throughput/parite/peak VRAM/RAM/latency gerçek hedef ölçümü. Ayrıntı: docs/v6/CLOUD_BACKTEST_PROTOCOL.md; gerçek test kanıtı görevde eklenir. | status PLANNED, evidence [], resource_status UNKNOWN.",
+      "after": "V6-OPS-001.acceptance kabul cercevesi + host temel olcumu kapsamina daraltildi ve kapsam disi birakilan olcum kalemleri ile tasindiklari yer (V6-XPH-0043 / V6-REL-004) metinde acikca adlandirildi; status DONE, evidence sozlesme/test/commit/CI ve RESOURCE_BASELINE.md kayitlari, resource_status UNKNOWN korundu. Yeni bulgu V6-XPH-0043 (HIGH, BLOCKS, blocking=true) V6-REL-004 hedefli olusturuldu.",
+      "impact": "Plan sirasi korunur ve OPS-001 kabul edilebilir. V6-REL-004 iki HIGH blocking bulgu tasir; REL fazi olcumler yapilmadan kapanamaz. Runtime, order, risk-gate, butceler ve aktivasyon davranisi degismedi; kod degisikligi yok, yalnizca sicil.",
+      "rationale": "Veri akisi ve aktive edilmis bilesen yokken olcum anlamsizdir ve kabul sayilsaydi kanitsiz PASS uretirdi; sart silinmek yerine olculebilecek yere tasindi.",
+      "acceptance": "V6-REL-004 te V6-XPH-0001 ve V6-XPH-0043 kabul olcumleri PASS; onkosullar: cpuMachinePercent sayac duzeltmesi ve GPU adaylari icin ayri bagimlilik onayi.",
+      "evidence": [
+        "docs/v6/RESOURCE_BASELINE.md",
+        "docs/v6/CLOUD_BACKTEST_PROTOCOL.md",
+        "V6-XPH-0043",
+        "V6-ADR-0064",
+        "shared/host-measurement-contract.ts",
+        "server/ops/ops-001-host-measurement-contract.test.ts"
+      ],
+      "approval_ref": "owner-approval 24.12.2026: \"alti ustu bunu olculebilecek uygun yere regate ediceksin bitecek suan bunlari olcme mantiksiz veri akisi vs yok\" + \"plan sirasi disinda cikamazsin\"",
+      "history": [
+        {
+          "status": "IMPLEMENTED",
+          "reason": "Kapsam daraltmasi ve bulgu tasimasi uygulandi.",
+          "evidence": [
+            "docs/v6/RESOURCE_BASELINE.md",
+            "docs/v6/CLOUD_BACKTEST_PROTOCOL.md",
+            "V6-XPH-0043",
+            "V6-ADR-0064",
+            "shared/host-measurement-contract.ts",
+            "server/ops/ops-001-host-measurement-contract.test.ts"
+          ],
+          "approval_ref": "owner-approval 24.12.2026: \"alti ustu bunu olculebilecek uygun yere regate ediceksin bitecek suan bunlari olcme mantiksiz veri akisi vs yok\" + \"plan sirasi disinda cikamazsin\"",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     }
   ]
 }

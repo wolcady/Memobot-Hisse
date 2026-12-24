@@ -2700,6 +2700,55 @@
           "deferred_to_task_id": null
         }
       ]
+    },
+    {
+      "id": "V6-XPH-0043",
+      "title": "OPS-001 CPU/GPU throughput, parite, yuk altinda peak VRAM ve canli p95 latency olcumu",
+      "status": "OPEN",
+      "source_task_id": "V6-OPS-001",
+      "target_task_id": "V6-REL-004",
+      "relation": "BLOCKS",
+      "severity": "HIGH",
+      "blocking": true,
+      "owner": "V6-REL",
+      "acceptance": "CPU/GPU throughput/parite/peak VRAM/RAM/latency gercek hedef olcumu (V6-OPS-001 in ozgun kabul metninden devralindi). Ayrinti: docs/v6/CLOUD_BACKTEST_PROTOCOL.md. Aktivasyon oncesi, gercek veri akisi ve aktive edilmis bilesenlerle olculur: CPU parite, peak VRAM/RAM, aktarim overhead, sure ve canli p95. GPU adaylarinin (CuPy, Numba-CUDA, PyTorch CUDA, XGBoost GPU, LightGBM GPU, ONNX Runtime GPU) hicbiri requirements ta yoktur; entegrasyon repo onayi/pin/lisans/guvenlik/Windows Python 3.12 uyumu ve ayri acik kullanici onayi olmadan yapilmaz. cpuMachinePercent sayaci duzeltilmeden CPU kabulu alinmaz.",
+      "evidence": [
+        "docs/v6/CLOUD_BACKTEST_PROTOCOL.md",
+        "docs/v6/RESOURCE_BASELINE.md 24.12.2026 bolumleri",
+        "V6-ADR-0064",
+        "V6-ADR-0065",
+        "24.12.2026 dogrulama: shared/ 26 V6 contract, runtime (server/, src/; test disi) import 0",
+        "24.12.2026 measure-hisse-resources.ps1: cpuMachinePercent ve cpuLogicalEquivalent tum orneklerde 0; ayni gun host baseline makine geneli ~%11 -> sayac calismiyor",
+        "24.12.2026 dogrulama: requirements-borsapy.txt ve requirements-us-research.txt icinde CuPy, Numba-CUDA, PyTorch CUDA, XGBoost GPU, LightGBM GPU, ONNX Runtime GPU yok"
+      ],
+      "finding_type": "RESOURCE_CONTROL",
+      "target_phase_id": "V6-REL",
+      "verification": "PENDING_VERIFICATION",
+      "temporary_mitigation": "Mevcut butceler (LIVE_RAM 4 / RESEARCH_RAM 8 / TOTAL_RAM 12 GiB, HEAVY_WORKERS 4, GPU_VRAM 3 GiB, HOT_DISK 150 GB) ve CPU fallback degismeden korunur; yeni yerel agir sinif, dinamik VRAM odunc alma ve aktivasyon yok. componentsActivated=0.",
+      "retest_plan": "V6-REL-004 te gercek veri akisi altinda: CPU/GPU throughput ve CPU parite benchmarki, yuk altinda peak VRAM/RAM, aktarim overhead ve sure, canli karar p95 latency. Onkosul: cpuMachinePercent sayac duzeltmesi ve GPU tarafi icin ayri bagimlilik onayi.",
+      "due_phase_id": "V6-REL",
+      "related_id": null,
+      "history": [
+        {
+          "status": "OPEN",
+          "reason": "V6-OPS-001 in kabul metnindeki olcum sarti, veri akisi ve aktive edilmis bilesen bulunmadigi icin OPS fazinda uretilemez; sahip onayiyla olcumun fiilen yapilabilecegi V6-REL-004 e tasindi. Sart silinmedi, severity ve blocking korundu.",
+          "evidence": [
+            "docs/v6/CLOUD_BACKTEST_PROTOCOL.md",
+            "docs/v6/RESOURCE_BASELINE.md 24.12.2026 bolumleri",
+            "V6-ADR-0064",
+            "V6-ADR-0065",
+            "24.12.2026 dogrulama: shared/ 26 V6 contract, runtime (server/, src/; test disi) import 0",
+            "24.12.2026 measure-hisse-resources.ps1: cpuMachinePercent ve cpuLogicalEquivalent tum orneklerde 0; ayni gun host baseline makine geneli ~%11 -> sayac calismiyor",
+            "24.12.2026 dogrulama: requirements-borsapy.txt ve requirements-us-research.txt icinde CuPy, Numba-CUDA, PyTorch CUDA, XGBoost GPU, LightGBM GPU, ONNX Runtime GPU yok"
+          ],
+          "commit_sha": null,
+          "ci_run_id": null,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": "owner-approval 24.12.2026: \"alti ustu bunu olculebilecek uygun yere regate ediceksin bitecek suan bunlari olcme mantiksiz veri akisi vs yok\" + \"plan sirasi disinda cikamazsin\"",
+          "deferred_to_task_id": null
+        }
+      ]
     }
   ]
 }
