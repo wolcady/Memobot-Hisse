@@ -2584,6 +2584,44 @@
       "impact": "No runtime/order/risk-gate/activation change; the V5 Gmail automation is unmodified and no mail was sent. V6-REP now has no open incoming findings.",
       "acceptance": "validate-v6-registers.py, v6-cross-phase.py self-test, v6-ci-gate.py verify/self-test all PASS after this change.",
       "decision_id": "V6-ADR-0061"
+    },
+    {
+      "id": "V6-CHG-0036",
+      "title": "Record F: dedication to Hisse and owner acceptance of the existing SMART reading",
+      "status": "IMPLEMENTED",
+      "phase_id": "V6-OPS",
+      "rationale": "Documents the owner's two inputs so the OPS-001 disk assessment rests on a recorded decision rather than an assumption, without changing any budget or closing any measurement gate that still needs real data.",
+      "evidence": [
+        "docs/v6/RESOURCE_BASELINE.md#24.12.2026",
+        "DONANIM.md#17-18.12.2026",
+        "docs/v6/PC-SETUP-HANDOFF.md"
+      ],
+      "owner": "V6-OPS",
+      "source_task_id": "V6-OPS-001",
+      "history": [
+        {
+          "status": "IMPLEMENTED",
+          "reason": "RESOURCE_BASELINE.md 24.12.2026 section added with the F: dedication, the SMART acceptance and an explicit list of what it does not close.",
+          "evidence": [
+            "docs/v6/RESOURCE_BASELINE.md#24.12.2026",
+            "DONANIM.md#17-18.12.2026",
+            "docs/v6/PC-SETUP-HANDOFF.md"
+          ],
+          "approval_ref": "Owner confirmation 24.12.2026 in direct answer to the open F: capacity question: \"bu arada F de olmamiz daha iyi sadece bu bot var F de baska bir sey olmayacak\" (F: is dedicated to this bot alone, nothing else will be there), followed by \"smarti tekrar almayacayiz ben onayliyorum onu uygun sekilde kapat\" (we will not re-measure SMART, I approve it, close it appropriately).",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ],
+      "approval_ref": "Owner confirmation 24.12.2026 in direct answer to the open F: capacity question: \"bu arada F de olmamiz daha iyi sadece bu bot var F de baska bir sey olmayacak\" (F: is dedicated to this bot alone, nothing else will be there), followed by \"smarti tekrar almayacayiz ben onayliyorum onu uygun sekilde kapat\" (we will not re-measure SMART, I approve it, close it appropriately).",
+      "category": "RESOURCE",
+      "affected_task_ids": [
+        "V6-OPS-001"
+      ],
+      "before": "F: capacity mismatch open (240 GB observed vs 464 GB planned, drive possibly shared); SSD health treated as an item to re-measure.",
+      "after": "F: recorded as dedicated to Hisse alone; existing SMART reading accepted by the owner with the A400 endurance exposure as an accepted residual risk and no re-measurement gate.",
+      "impact": "No budget, runtime, order, risk-gate or activation change. V6-XPH-0001 blocking, V6-RISK-0011 OPEN and BASE-DESKTOP-001/003 UNKNOWN all unchanged; F: free space and the 150 GB + WAL + staging fit remain unmeasured.",
+      "acceptance": "validate-v6-registers.py, v6-cross-phase.py self-test and v6-ci-gate.py verify/self-test all PASS after this change.",
+      "decision_id": "V6-ADR-0062"
     }
   ]
 }

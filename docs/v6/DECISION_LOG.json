@@ -2403,6 +2403,43 @@
         }
       ],
       "supersedes": null
+    },
+    {
+      "id": "V6-ADR-0062",
+      "title": "F: dedicated to Hisse; existing SMART reading accepted, no re-measurement gate",
+      "status": "DONE",
+      "phase_id": "V6-OPS",
+      "rationale": "The 18.12.2026 diagnostic left two disk questions open: the observed F: is a 240 GB Kingston A400 while the plan assumed 464 GB of active SATA, and SSD health/endurance was only read once. The owner has now settled both inputs. F: is dedicated to Memobot Hisse alone, so the 150 GB hot-disk budget no longer competes with another bot or data set and is plausible within 240 GB. The owner also accepts the existing SMART reading (C: 69%, F: 67% remaining, no fault or warning) as sufficient and does not require SMART to be measured again, accepting the A400's DRAM-less write-endurance exposure under 7/24 SQLite WAL and DuckDB load as a residual risk.",
+      "evidence": [
+        "docs/v6/RESOURCE_BASELINE.md#24.12.2026",
+        "DONANIM.md#17-18.12.2026",
+        "docs/v6/PC-SETUP-HANDOFF.md"
+      ],
+      "owner": "V6-OPS",
+      "source_task_id": "V6-OPS-001",
+      "category": "RESOURCE",
+      "alternatives": [
+        "Re-measure SMART as part of the OPS-001 host baseline -- declined by the owner; the existing reading is accepted and no separate measurement gate is kept for it.",
+        "Split hot data across drives now (active DB on F:, cache/staging on C:) -- left open as an option rather than adopted, since F: is no longer shared and capacity is plausible.",
+        "Treat the 240 GB vs 464 GB mismatch as a budget change -- rejected; no budget is changed by this decision."
+      ],
+      "consequences": "The F: capacity concern narrows from 'shared drive, capacity unproven' to 'dedicated drive, free space still to be measured'. SMART is no longer an open measurement item and the A400 endurance exposure is an owner-accepted residual risk. Nothing else changes: V6-XPH-0001 stays IN_PROGRESS and blocking, V6-RISK-0011 stays OPEN, BASE-DESKTOP-001/003 stay UNKNOWN, every resource budget is unchanged and no local component is activated. The real free space on F: and whether 150 GB of hot data plus WAL growth and staging/rollback fits within 240 GB remain unmeasured.",
+      "approval_ref": "Owner confirmation 24.12.2026 in direct answer to the open F: capacity question: \"bu arada F de olmamiz daha iyi sadece bu bot var F de baska bir sey olmayacak\" (F: is dedicated to this bot alone, nothing else will be there), followed by \"smarti tekrar almayacayiz ben onayliyorum onu uygun sekilde kapat\" (we will not re-measure SMART, I approve it, close it appropriately).",
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Owner settled the F: dedication and accepted the existing SMART reading; recorded in RESOURCE_BASELINE.md.",
+          "approval_ref": "Owner confirmation 24.12.2026 in direct answer to the open F: capacity question: \"bu arada F de olmamiz daha iyi sadece bu bot var F de baska bir sey olmayacak\" (F: is dedicated to this bot alone, nothing else will be there), followed by \"smarti tekrar almayacayiz ben onayliyorum onu uygun sekilde kapat\" (we will not re-measure SMART, I approve it, close it appropriately).",
+          "evidence": [
+            "docs/v6/RESOURCE_BASELINE.md#24.12.2026",
+            "DONANIM.md#17-18.12.2026",
+            "docs/v6/PC-SETUP-HANDOFF.md"
+          ],
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ],
+      "supersedes": null
     }
   ]
 }
