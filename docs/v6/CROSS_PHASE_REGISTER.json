@@ -8,11 +8,11 @@
       "title": "Teyitli hedef donanımın fiziksel host ölçümü bekleniyor",
       "status": "IN_PROGRESS",
       "source_task_id": "V6-GOV-004",
-      "target_task_id": "V6-OPS-001",
+      "target_task_id": "V6-REL-004",
       "relation": "BLOCKS",
       "severity": "HIGH",
       "blocking": true,
-      "owner": "OPS",
+      "owner": "V6-REL",
       "acceptance": "Yeni kullanıcı onaylı CPU/RAM/GPU/disk/OS sözleşmesi ve bütçeler sürümlenmiş; hedef PC'de ilgili bileşenlerin aktivasyon öncesi kaynak ve latency kabul ölçümü PASS.",
       "evidence": [
         "09.12.2026 kullanıcı bildirimi: donanım specs değişti; yeni bileşen listesi erişilen kaynaklarda doğrulanamadı.",
@@ -27,14 +27,18 @@
         "docs/v6/BQT-005-SIGNALS.md — native synthetic signal contract only; prior gate, status, target and acceptance unchanged.",
         "docs/v6/BQT-005-SIGNALS.md — CI 50875734277/job 157033999226 SUCCESS; required governance, npm test and build PASS; exact SHA 046fa81288802dd818448cd1713fb58c3c96c7e7. Synthetic technical only, original gate/status unchanged.",
         "docs/v6/BQT-006-MONITOR.md — synthetic technical implementation; existing gate/status preserved until verified CI.",
-        "docs/v6/BQT-006-MONITOR.md — CI 50878314928/job 157042979789 SUCCESS: governance, npm test and build; exact implementation 23f4d060b9b2a1ed4937ae35f8f2822b573e00fc. Original gate unchanged."
+        "docs/v6/BQT-006-MONITOR.md — CI 50878314928/job 157042979789 SUCCESS: governance, npm test and build; exact implementation 23f4d060b9b2a1ed4937ae35f8f2822b573e00fc. Original gate unchanged.",
+        "24.12.2026 hedef host uzerinde scripts/measure-hisse-resources.ps1 -DurationSeconds 180: 34 ornek, 0 gecersiz; baslangic tepesi 4.86 GiB private / 20 surec / 236 thread, kalici durum 1.72 GiB private / 0.37 GiB working set / 8 surec / ~100 thread; repo disk 1.07 GiB / 67463 dosya; sistem bos RAM ortalama 15.10 GiB. Script kendi hukmu: OBSERVATION_ONLY_NOT_TARGET_ACCEPTANCE.",
+        "24.12.2026 ayni kosuda cpuLogicalEquivalent ve cpuMachinePercent tamamen 0 dondu; host baseline makine geneli ~%11 olctugu icin sayac calismamis kabul edildi. liveVsResearch=UNKNOWN_NOT_CLASSIFIED, heavyWorkerLimit=UNKNOWN_NOT_ENFORCED, gpuVram=UNKNOWN_WDDM_NOT_MEASURED.",
+        "24.12.2026 dogrulama: shared/ altinda 26 V6 contract modulu var, bunlardan runtime (server/, src/; test disi) tarafindan import edileni 0. Calisan surec .env olmayan V5 kabugudur; OPS-001 kabulunun istedigi \"ilgili bilesenlerin aktivasyon oncesi\" yuk ve latency olcumu icin aktive edilmis bilesen bulunmuyor.",
+        "V6-REL-004 (Host ve rollback) hedefine tasindi: kabul metninin specs/butce kismi 24.12.2026 host olcumu, RESOURCE_BASELINE.md ve V6-ADR-0062/0063 ile karsilandi; geriye kalan yuk/latency/worker/VRAM kabulu yalnizca bilesenler runtime a baglandiktan sonra olculebilir. Bu oturumda uretilemez. V6-ADR-0064."
       ],
       "finding_type": "HARDWARE_REVISION",
-      "target_phase_id": "V6-OPS",
+      "target_phase_id": "V6-REL",
       "verification": "PENDING_VERIFICATION",
-      "temporary_mitigation": "18.12.2026 fiziksel kurulum ve ilk kontroller tamam; gerçek yük ve OPS-001 kaynak/latency kabulü UNKNOWN, disk rolleri/kapasitesi doğrulanacak. Yeni yerel aktivasyon ve kaynak artışı yok.",
-      "retest_plan": "Fiziksel specs, CPU package power/sıcaklık/throttling, CPU/RAM/VRAM/disk/worker/latency ölçümü, CLD kaynak sınıflandırması.",
-      "due_phase_id": "V6-OPS",
+      "temporary_mitigation": "24.12.2026: fiziksel specs, disk rolleri ve kapasiteler dogrulandi; termal/SMART sahip onayiyla kapatildi. Yerel aktivasyon yok, componentsActivated=0, yeni kaynak artisi yok. Yuk ve latency kabulu UNKNOWN olarak acik.",
+      "retest_plan": "Bilesenler runtime a baglandiktan sonra V6-REL-004 te: aktivasyon oncesi CPU/RAM canli-arastirma ayrimi, agir worker ve native thread butcesi, GPU VRAM atfi ve canli karar latency kabul olcumu; CLD kaynak siniflandirmasi. cpuMachinePercent sayaci duzeltilmeden CPU kabulu alinmaz.",
+      "due_phase_id": "V6-REL",
       "related_id": null,
       "history": [
         {

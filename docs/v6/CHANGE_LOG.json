@@ -2658,6 +2658,47 @@
       "impact": "No budget, runtime, order, risk-gate or activation change. V6-XPH-0001 stays IN_PROGRESS and blocking for per-process RAM split, worker budget under load and live decision latency.",
       "acceptance": "validate-v6-registers.py, v6-cross-phase.py self-test and v6-ci-gate.py verify/self-test all PASS after this change.",
       "decision_id": "V6-ADR-0063"
+    },
+    {
+      "id": "V6-CHG-0038",
+      "title": "V6-XPH-0001 hedefi V6-OPS-001 den V6-REL-004 e tasindi",
+      "status": "IMPLEMENTED",
+      "phase_id": "V6-OPS",
+      "owner": "V6-OPS",
+      "source_task_id": "V6-OPS-001",
+      "category": "RESOURCE",
+      "decision_id": "V6-ADR-0064",
+      "affected_task_ids": [
+        "V6-OPS-001",
+        "V6-REL-004"
+      ],
+      "before": "V6-XPH-0001: target_task_id=V6-OPS-001, target_phase_id=V6-OPS, owner=OPS, due_phase_id=V6-OPS; IN_PROGRESS, HIGH, blocking=true. V6-OPS-001 kabul edilemiyor.",
+      "after": "V6-XPH-0001: target_task_id=V6-REL-004, target_phase_id=V6-REL, owner=V6-REL, due_phase_id=V6-REL; status/severity/blocking ve kabul metni aynen korundu. Dort kanit satiri ve bir history kaydi eklendi; retest_plan aktivasyon sonrasi olculecek kalemlerle, temporary_mitigation 24.12.2026 durumuyla guncellendi.",
+      "impact": "V6-OPS-001 i hedefleyen blocking bulgu kalmadi. V6-REL fazi kapanis gatei bir HIGH blocking bulgu daha tasiyor. Runtime, order, risk-gate ve aktivasyon davranisi degismedi; kod degisikligi yok.",
+      "rationale": "Olcum sahibin musaitligine degil aktivasyona bagli: 26 contract tan 0 i runtime a bagli, componentsActivated=0. Dogru yer V6-REL-004.",
+      "acceptance": "V6-REL-004 te aktivasyon oncesi CPU canli-arastirma ayrimi, agir worker ve native thread butcesi, GPU VRAM atfi ve canli karar latency kabul olcumu PASS; cpuMachinePercent sayaci duzeltilmis.",
+      "evidence": [
+        "docs/v6/RESOURCE_BASELINE.md",
+        "V6-XPH-0001 history 24.12.2026",
+        "24.12.2026 measure-hisse-resources.ps1: 34 ornek, 0 gecersiz, OBSERVATION_ONLY_NOT_TARGET_ACCEPTANCE",
+        "24.12.2026 dogrulama: shared/ 26 contract, runtime import 0"
+      ],
+      "approval_ref": "owner-approval 24.12.2026: \"suan akis yok ki normal, simdi olcumu nerede uygun olacaksa oraya at\"",
+      "history": [
+        {
+          "status": "IMPLEMENTED",
+          "reason": "Retarget uygulandi, kabul metni degistirilmedi.",
+          "evidence": [
+            "docs/v6/RESOURCE_BASELINE.md",
+            "V6-XPH-0001 history 24.12.2026",
+            "24.12.2026 measure-hisse-resources.ps1: 34 ornek, 0 gecersiz, OBSERVATION_ONLY_NOT_TARGET_ACCEPTANCE",
+            "24.12.2026 dogrulama: shared/ 26 contract, runtime import 0"
+          ],
+          "approval_ref": "owner-approval 24.12.2026: \"suan akis yok ki normal, simdi olcumu nerede uygun olacaksa oraya at\"",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     }
   ]
 }

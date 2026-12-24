@@ -2474,6 +2474,46 @@
         }
       ],
       "supersedes": null
+    },
+    {
+      "id": "V6-ADR-0064",
+      "title": "XPH-0001 yuk ve latency kabulu aktivasyon asamasina (V6-REL-004) tasindi",
+      "status": "DONE",
+      "phase_id": "V6-OPS",
+      "owner": "V6-OPS",
+      "source_task_id": "V6-OPS-001",
+      "category": "RESOURCE",
+      "rationale": "V6-XPH-0001 kabulu iki sart iceriyor: (1) kullanici onayli CPU/RAM/GPU/disk/OS sozlesmesi ve surumlenmis butceler, (2) hedef PC de ilgili bilesenlerin aktivasyon oncesi kaynak ve latency kabul olcumu PASS. Birinci sart 24.12.2026 host olcumu, RESOURCE_BASELINE.md ve V6-ADR-0062/0063 ile karsilandi. Ikinci sart bugun olculemez: shared/ altindaki 26 V6 contract modulunden hicbiri runtime a bagli degil (server/ ve src/ icinde test disi import 0), calisan surec .env olmayan V5 kabugudur ve hicbir is yapmamaktadir. Idle bir kabukta alinan olcum bilesen butcelerini dogrulamaz; kabul olarak kaydedilirse kanitsiz bir PASS uretir. Olcumun dogru yeri, aktivasyonun fiilen gerceklestigi V6-REL-004 (Host ve rollback) gorevidir. Bulgu bolunmedi ve kabul metni degistirilmedi; projenin V6-XPH-0030/0031/0034 te kullandigi retarget kalibi uygulandi.",
+      "alternatives": [
+        "Bulguyu bolup specs kismini RESOLVED isaretlemek: kabul metnini yeniden yazmayi gerektirirdi, gate i zayiflatmis gorunurdu (reddedildi).",
+        "Idle olcumu sahip onayiyla kabul saymak: assertNoActivationWithoutMeasurement in engellemek icin var oldugu kanitsiz PASS (reddedildi).",
+        "XPH-0001 i oldugu gibi birakmak: OPS-001 suresiz bloklu kalir, oysa engel sahibin musaitligi degil aktivasyonun henuz olmamasidir (reddedildi).",
+        "Hedefi aktivasyonun gerceklestigi V6-REL-004 e tasimak, kabul metnini ve blocking i korumak (secildi)."
+      ],
+      "consequences": "V6-OPS-001 i blokyan bulgu kalmadi, gorev kabul edilebilir. OPS-002/003/005 kendi blocker lariyla acik kalmaya devam ediyor. V6-REL-004 e HIGH ve blocking bir bulgu eklendi; REL fazi kapanmadan once aktivasyon oncesi CPU canli-arastirma ayrimi, agir worker ve native thread butcesi, GPU VRAM atfi ve canli karar latency olcumu yapilmak zorunda. cpuMachinePercent sayaci duzeltilmeden CPU kabulu alinamaz. Hicbir butce dogrulanmis sayilmiyor; componentsActivated=0 degismedi.",
+      "evidence": [
+        "docs/v6/RESOURCE_BASELINE.md",
+        "V6-XPH-0001 history 24.12.2026",
+        "24.12.2026 measure-hisse-resources.ps1: 34 ornek, 0 gecersiz, OBSERVATION_ONLY_NOT_TARGET_ACCEPTANCE",
+        "24.12.2026 dogrulama: shared/ 26 contract, runtime import 0"
+      ],
+      "approval_ref": "owner-approval 24.12.2026: \"suan akis yok ki normal, simdi olcumu nerede uygun olacaksa oraya at\"",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Sahip onayi ile yuk/latency kabulu aktivasyon asamasina tasindi.",
+          "evidence": [
+            "docs/v6/RESOURCE_BASELINE.md",
+            "V6-XPH-0001 history 24.12.2026",
+            "24.12.2026 measure-hisse-resources.ps1: 34 ornek, 0 gecersiz, OBSERVATION_ONLY_NOT_TARGET_ACCEPTANCE",
+            "24.12.2026 dogrulama: shared/ 26 contract, runtime import 0"
+          ],
+          "approval_ref": "owner-approval 24.12.2026: \"suan akis yok ki normal, simdi olcumu nerede uygun olacaksa oraya at\"",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     }
   ]
 }
