@@ -58,3 +58,22 @@ Kullanıcı teyidi: **F: sürücüsü yalnız Memobot Hisse'ye ayrılmıştır; 
 **Disk sağlığı — sahip onayıyla kapatıldı:** Kullanıcı 24.12.2026'da mevcut SMART okumasını (C: %69, F: %67 kalan ömür, arıza/uyarı yok; 17–18.12.2026 kaydı) yeterli kabul etmiş ve **SMART'ın yeniden ölçülmesini gerekli görmemiştir**. Kingston A400'ün DRAM'siz giriş seviyesi SATA SSD olması ve 7/24 SQLite WAL + DuckDB yazma yükü altındaki yazma dayanıklılığı, sahibin kabul ettiği **artık risk** olarak kaydedilir; bu konu için ayrı bir ölçüm kapısı tutulmaz. Sıcak veriyi bölme (aktif DB F:, cache/staging C:) bir seçenek olarak açık bırakılmıştır, zorunluluk değildir.
 
 **Bu kayıt neyi kapatmaz:** F:'in gerçek boş alanı ve 150 GB sıcak veri + WAL büyümesi + staging/rollback toplamının 240 GB'a sığıp sığmadığı hâlâ ölçülmemiştir (`scripts/measure-host-baseline.ps1` bunu verir). Yük altında CPU/RAM/VRAM/worker ve canlı karar gecikmesi ölçümleri de yapılmamıştır. **V6-XPH-0001 IN_PROGRESS/blocking, V6-RISK-0011 OPEN, BASE-DESKTOP-001/003 UNKNOWN olarak devam eder; hiçbir bütçe değişmemiş, hiçbir bileşen aktive edilmemiştir.**
+
+## 24.12.2026 — Hedef host temel ölçümü (OPS-001 kısmi; kabul değil)
+`scripts/measure-host-baseline.ps1`, gerçek hedef hostta çalıştırıldı (source TARGET_HOST, assessment OBSERVATION_NOT_ACCEPTANCE). Rapor `%TEMP%` altında tutuldu, repoya ham çıktı alınmadı.
+
+**Fiziksel specs (ölçüldü):** Intel Core i7-14700F, 20 fiziksel / 28 mantıksal; 2 x 16 GiB DDR5 @ **6000 MHz** (XMP çalışıyor), toplam 31,84 GiB; NVIDIA RTX 3060 Ti, **8 GiB VRAM**, sürücü 621.47; Windows 11 Pro build 26300.
+
+**Disk rolleri — eski uyuşmazlık çözüldü:** Ölçülen kapasiteler plandaki rakamlarla birebir eşleşiyor, yalnız **roller terstir**:
+| Plan | Gerçek sürücü | Ölçülen |
+| --- | --- | --- |
+| "223 GB sistem SSD" | **F:** Kingston SA400S37240G (SATA SSD) | 240,1 GB = **223,6 GiB**, 238,9 GB (222,5 GiB) boş, %99,5 |
+| "464 GB aktif SATA SSD" | **C:** MLD M300 NVMe SSD | 499 GB = **464,7 GiB**, 332,5 GB boş, %66,6 |
+
+Yani plandaki rakamlar GiB değerleridir ve eksik/küçük donanım yoktur; planın sistem diski saydığı 223'lük birim fiilen veri diski F:, aktif SATA saydığı 464'lük birim ise sistem diski C: (ve SATA değil NVMe). **18.12.2026 kaydındaki "eski 464 GB aktif SATA kapasitesi varsayılmayacak" uyarısı bu ölçümle kapanmıştır.** Arşiv G: WDC WD20EZRX 2000,4 GB (%100 boş), harici soğuk yedek H: WD Elements 1000,2 GB (%91,6). Dört fiziksel diskin dördü de `HealthStatus: Healthy`. 150 GB sıcak veri sınırı (= 139,7 GiB) F:'in 222,5 GiB boş alanına sığar ve ~83 GiB WAL/staging/rollback payı bırakır; **Hisse'nin fiilî sıcak disk kullanımı hâlâ UNKNOWN** (F: şu an boş).
+
+**VRAM:** 8 GiB toplam, ölçüm anında 2,24 GiB kullanımda / 5,6 GiB boş, GPU 49°C, util %29. `nvidia-smi --query-compute-apps` **hiçbir compute süreci göstermedi (tümü [N/A])**; kullanımın tamamı masaüstü grafiğidir (explorer, Chrome, Edge, NVIDIA Overlay, Widgets, terminal ve masaüstü uygulamaları). Bu nedenle 2,24 GiB bir "ekran rezervi taban değeri" değil, **çok sayıda masaüstü uygulaması açıkken** ölçülmüş bir üst gözlemdir; 7/24 bot sunucusu modunda gerçek ekran payının belirgin biçimde altında kalması beklenir. Hisse 3 GiB / diğer bot 3 GiB / ekran-rezerv 2 GiB bütçeleri **değişmemiştir**; bu ölçüm bütçelerin aşıldığını göstermez, ancak ekran payının botlar çalışırken yeniden ölçülmesi OPS-002/OPS-006'da gereklidir.
+
+**Ölçülemeyenler:** CPU package power/sıcaklık/throttling bu araçta **UNKNOWN** (OpenHardwareMonitor WMI sağlayıcısı yok, ACPI termal zone açık değil) — HWiNFO referans olmaya devam eder; 17–18.12.2026 hafif kullanım okuması geçerlidir. SMART predict-fail UNKNOWN (yönetici hakkı gerekir); disk sağlığı V6-ADR-0062 ile sahip onayıyla zaten kapatılmıştır. CPU örneklemesi makine geneli ve **boşta/masaüstü kullanımı** altındadır (mean %11,1, P95 %18, peak %22, 27 örnek) — yük altı ölçüm değildir.
+
+**Durum:** Bu kayıt V6-XPH-0001'in "Fiziksel specs" ve disk/VRAM kapasitesi kısmını karşılar. **Yük altında CPU/RAM/VRAM/worker, süreç bazlı canlı/araştırma RAM ayrımı ve canlı karar gecikmesi hâlâ ölçülmemiştir** (bot çalışmasını gerektirir, `scripts/measure-hisse-resources.ps1`). **V6-XPH-0001 IN_PROGRESS/blocking, V6-RISK-0011 OPEN, BASE-DESKTOP-001/003 UNKNOWN devam eder; hiçbir bütçe değişmemiş, hiçbir bileşen aktive edilmemiştir.**
