@@ -2878,6 +2878,91 @@
           "ci_run_id": 51658106883
         }
       ]
+    },
+    {
+      "id": "V6-CHG-0043",
+      "title": "V6-XPH-0022 CLOSED/VERIFIED; V6-OPS-005 DONE",
+      "status": "IMPLEMENTED",
+      "phase_id": "V6-OPS",
+      "owner": "V6-OPS",
+      "source_task_id": "V6-OPS-005",
+      "category": "SECURITY",
+      "decision_id": "V6-ADR-0069",
+      "affected_task_ids": [
+        "V6-OPS-005",
+        "V6-OPS-006"
+      ],
+      "before": "V6-XPH-0022 OPEN HIGH blocking PENDING_VERIFICATION; V6-OPS-005 CI_PASSED; V6-OPS-006 PLANNED.",
+      "after": "V6-XPH-0022 CLOSED, verification VERIFIED, kapanis history kaydi commit 4c3c936 / CI 51668427763 ve dokuz kalemlik retest kaniti ile. V6-OPS-005 DONE. V6-OPS-006 plan-sirasi kapisina takilmadan baslayabilir.",
+      "impact": "V6-OPS fazinda blocking bulgu kalmadi. Alti non-blocking bulgu acik kalir ve faz kapanisinda ele alinmalidir. Runtime, order, risk-gate, bagimlilik ve aktivasyon davranisi degismedi.",
+      "rationale": "ADR-0010 un acikca biraktigi tek kalem, hedef hostta alinan salt-okunur envanterle karsilandi.",
+      "acceptance": "V6-ADR-0069 kosullari.",
+      "evidence": [
+        "25.12.2026 hedef host salt-okunur envanteri: Microsoft Windows 11 Pro 26300; Node v22.24.0; npm 10.9.9; npm top-level bagimlilik 19; BORSAPY_PYTHON python 3.12.10, 50 paket, manifestVerified=True; MEMOBOT_US_RESEARCH_PYTHON python 3.12.10, 144 paket, manifestVerified=True. Kosu hicbir sey kurmadi.",
+        "scripts/inventory-target-host.ps1 (kurulum/yukseltme/servis baslatma icermez; cikti gitignoreli runtime/ altina yazilir)",
+        "shared/security-inventory-contract.ts",
+        "server/ops/ops-005-security-inventory-contract.test.ts (40 test PASS)",
+        "V6-ADR-0010 (SEC-003 repo/CI kapsam kabulu)",
+        "docs/v6/SEC-003-OSV-ALLOWLIST.json",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51668427763"
+      ],
+      "approval_ref": "owner evidence 25.12.2026: scripts/inventory-target-host.ps1 hedef hostta calistirildi, runtime/inventory/target-host-20261224-213715.json; cikti \"Nothing was installed, upgraded or started by this script.\" ile biter",
+      "history": [
+        {
+          "status": "IMPLEMENTED",
+          "reason": "Kapanis ve OPS-005 kabulu uygulandi.",
+          "evidence": [
+            "25.12.2026 hedef host salt-okunur envanteri: Microsoft Windows 11 Pro 26300; Node v22.24.0; npm 10.9.9; npm top-level bagimlilik 19; BORSAPY_PYTHON python 3.12.10, 50 paket, manifestVerified=True; MEMOBOT_US_RESEARCH_PYTHON python 3.12.10, 144 paket, manifestVerified=True. Kosu hicbir sey kurmadi.",
+            "scripts/inventory-target-host.ps1 (kurulum/yukseltme/servis baslatma icermez; cikti gitignoreli runtime/ altina yazilir)",
+            "shared/security-inventory-contract.ts",
+            "server/ops/ops-005-security-inventory-contract.test.ts (40 test PASS)",
+            "V6-ADR-0010 (SEC-003 repo/CI kapsam kabulu)",
+            "docs/v6/SEC-003-OSV-ALLOWLIST.json",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/51668427763"
+          ],
+          "approval_ref": "owner evidence 25.12.2026: scripts/inventory-target-host.ps1 hedef hostta calistirildi, runtime/inventory/target-host-20261224-213715.json; cikti \"Nothing was installed, upgraded or started by this script.\" ile biter",
+          "commit_sha": "4c3c936ffcff3a8a11540b319c1e16a0032a25d1",
+          "ci_run_id": 51668427763
+        }
+      ]
+    },
+    {
+      "id": "V6-CHG-0044",
+      "title": "V6-XPH-0039 -> V6-REL-002, V6-XPH-0042 -> V6-REL-003 retarget",
+      "status": "IMPLEMENTED",
+      "phase_id": "V6-OPS",
+      "owner": "V6-OPS",
+      "source_task_id": "V6-OPS-005",
+      "category": "SECURITY",
+      "decision_id": "V6-ADR-0070",
+      "affected_task_ids": [
+        "V6-OPS-005",
+        "V6-REL-002",
+        "V6-REL-003"
+      ],
+      "before": "Her iki bulgu V6-OPS-005 hedefli, HIGH, non-blocking, VALIDATING; gorev kabul kapisi HIGH severityyi de saydigi icin V6-OPS-005 DONE edilemiyordu.",
+      "after": "V6-XPH-0039 target_task_id V6-REL-002, V6-XPH-0042 target_task_id V6-REL-003; her ikisinde target_phase_id/owner/due_phase_id V6-REL. Status (VALIDATING), severity (HIGH) ve blocking (false) degistirilmedi; kabul ve retest metinlerine dokunulmadi. V6-OPS-005 DONE.",
+      "impact": "V6-OPS fazinda HIGH bulgu kalmadi; V6-OPS-006 baslayabilir. V6-REL-002 ve V6-REL-003 birer HIGH bulgu daha tasiyor. Kod, runtime, bagimlilik ve aktivasyon degisikligi yok; yalnizca sicil.",
+      "rationale": "Her iki bulgunun kalan maddeleri kendi kabul/retest metinlerinde hedef gorevi acikca adlandiriyor.",
+      "acceptance": "V6-REL-002 e-posta regresyonu ve V6-REL-003 Main pin dogrulamasi.",
+      "evidence": [
+        "V6-ADR-0070",
+        "V6-XPH-0039",
+        "V6-XPH-0042"
+      ],
+      "approval_ref": "mekanik retarget: bulgularin kendi metinleri hedefi adlandiriyor (V6-XPH-0019 emsali)",
+      "history": [
+        {
+          "status": "IMPLEMENTED",
+          "reason": "Retarget uygulandi.",
+          "evidence": [
+            "V6-ADR-0070"
+          ],
+          "approval_ref": "mekanik retarget (V6-XPH-0019 emsali)",
+          "commit_sha": "4c3c936ffcff3a8a11540b319c1e16a0032a25d1",
+          "ci_run_id": 51668427763
+        }
+      ]
     }
   ]
 }

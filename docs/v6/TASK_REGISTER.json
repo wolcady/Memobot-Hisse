@@ -3023,15 +3023,17 @@
       "id": "V6-OPS-005",
       "phase_id": "V6-OPS",
       "title": "Güvenlik",
-      "status": "CI_PASSED",
+      "status": "DONE",
       "plan_page": 41,
       "evidence": [
         "shared/security-inventory-contract.ts",
         "server/ops/ops-005-security-inventory-contract.test.ts (40 test PASS)",
         "server/ops/ops-005-nested-html-bound.test.ts (10 test PASS)",
-        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51668427763"
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51668427763",
+        "scripts/inventory-target-host.ps1",
+        "V6-ADR-0069"
       ],
-      "acceptance": null,
+      "acceptance": "Güvenlik kabulü yapısal: salt-okunur hedef envanteri (paket kuran bir koşunun listesi envanter sayılmaz; kaynak TARGET_HOST olmak zorunda), lock mismatch'in üç ayrı kusuru, SEC-006 default DENY ile yedi yüzeyde egress (UNKNOWN yasaklı; REAL/PAPER işlem verisi hiçbir izinli sınıf altında çıkamaz; var olmayan yayın onayına dayanan approvalRef reddedilir), değiştirilemez commit-arşivi pini ve PEP 610 direct_url eşleşmesi, advisory'nin üç kapanış yolu (artık risk kabulü hem sahip onayı hem gerekçe ister). Gerçek kanıt: 25.12.2026 hedef host salt-okunur envanteri (Windows 11 Pro 26300, Node v22.24.0, npm 10.9.9, iki Python 3.12.10 ortamı, ikisinde de manifestVerified=True) ve npm audit 0 vulnerability. Gerçek egress yetkisi yok; hiçbir secret okunmadı, hiçbir envanter bu modül tarafından toplanmadı.",
       "commit_sha": "4c3c936ffcff3a8a11540b319c1e16a0032a25d1",
       "ci_run_id": 51668427763,
       "resource_status": "UNKNOWN"

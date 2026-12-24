@@ -2695,6 +2695,88 @@
           "ci_run_id": 51658106883
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0069",
+      "title": "V6-XPH-0022 CLOSED: hedef hostta salt-okunur runtime envanteri alindi",
+      "status": "DONE",
+      "phase_id": "V6-OPS",
+      "owner": "V6-OPS",
+      "source_task_id": "V6-OPS-005",
+      "category": "SECURITY",
+      "rationale": "V6-ADR-0010 SEC-003 kapsamini kabul ederken bu bulgu icin acikca tek bir kalem birakmisti: \"Actual runtime inventory/security\". Public identity scope, trusted/fork policy, SBOM/lisans ve OSV advisory kanitlari orada zaten kabul edilmisti. Eksik kalem 25.12.2026 tarihinde hedef hostta alinan salt-okunur envanterle karsilandi: Windows 11 Pro 26300, Node v22.24.0, npm 10.9.9, iki Python 3.12.10 ortami (50 ve 144 paket) ve her ikisinde manifestVerified=True. Envanterin salt-okunur olmasi bu bulgunun tam olarak dondugu noktadir: bekcinin bu oturumdaki ilk calistirilmasi yaklasik 130 paket KURMUSTU ve o kosunun listesi, kosunun kendi urettigi hali anlattigi icin gecerli kanit degildi; nitekim shared/security-inventory-contract.ts icindeki assertInventoryIsReadOnly tam da boyle bir listeyi reddeder. Yeni script hicbir sey kurmaz, yukseltmez ve baslatmaz; ciktisi gitignoreli runtime/ altina yazildigi icin ham host verisi public repoya girmez. Kalan retest kalemleri (lock mismatch, unsafe egress negative cases, authorized audit) sozlesme duzeyinde yapisal ve testlidir; npm audit her severity dahil 0 dondu.",
+      "alternatives": [
+        "Bekcinin kurulum yapan kosusunun paket listesini envanter saymak: sozlesmenin kendi kuralina gore gecersiz, kanitsiz PASS olurdu (reddedildi).",
+        "Envanteri REL fazina tasimak: olcum burada fiilen yapilabilirdi ve yapildi (reddedildi).",
+        "Tam paket listelerini sicile yazmak: gereksiz ve AGENTS.md nin ham veri kuraliyla gerilimli; yalnizca sayimlar ve surumler kaydedildi (secildi).",
+        "Hedef hostta salt-okunur envanter alip bulguyu kapatmak (secildi)."
+      ],
+      "consequences": "V6-XPH-0022 CLOSED/VERIFIED ve V6-OPS-005 DONE edilebilir. V6-OPS fazinda blocking bulgu kalmadi; V6-XPH-0039/0040/0042 (non-blocking, VALIDATING) ve V6-XPH-0006/0014/0018 (non-blocking, OPEN) acik kalir ve faz KAPANISINDA kapanis kapisi severityye bakmadan hepsini sayacagi icin ele alinmalari gerekir. Hicbir bilesen aktive edilmedi, hicbir bagimlilik degistirilmedi, gercek egress yetkisi verilmedi.",
+      "evidence": [
+        "25.12.2026 hedef host salt-okunur envanteri: Microsoft Windows 11 Pro 26300; Node v22.24.0; npm 10.9.9; npm top-level bagimlilik 19; BORSAPY_PYTHON python 3.12.10, 50 paket, manifestVerified=True; MEMOBOT_US_RESEARCH_PYTHON python 3.12.10, 144 paket, manifestVerified=True. Kosu hicbir sey kurmadi.",
+        "scripts/inventory-target-host.ps1 (kurulum/yukseltme/servis baslatma icermez; cikti gitignoreli runtime/ altina yazilir)",
+        "shared/security-inventory-contract.ts",
+        "server/ops/ops-005-security-inventory-contract.test.ts (40 test PASS)",
+        "V6-ADR-0010 (SEC-003 repo/CI kapsam kabulu)",
+        "docs/v6/SEC-003-OSV-ALLOWLIST.json",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51668427763"
+      ],
+      "approval_ref": "owner evidence 25.12.2026: scripts/inventory-target-host.ps1 hedef hostta calistirildi, runtime/inventory/target-host-20261224-213715.json; cikti \"Nothing was installed, upgraded or started by this script.\" ile biter",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "ADR-0010 un biraktigi tek kalem salt-okunur hedef envanteriyle karsilandi.",
+          "evidence": [
+            "25.12.2026 hedef host salt-okunur envanteri: Microsoft Windows 11 Pro 26300; Node v22.24.0; npm 10.9.9; npm top-level bagimlilik 19; BORSAPY_PYTHON python 3.12.10, 50 paket, manifestVerified=True; MEMOBOT_US_RESEARCH_PYTHON python 3.12.10, 144 paket, manifestVerified=True. Kosu hicbir sey kurmadi.",
+            "scripts/inventory-target-host.ps1 (kurulum/yukseltme/servis baslatma icermez; cikti gitignoreli runtime/ altina yazilir)",
+            "shared/security-inventory-contract.ts",
+            "server/ops/ops-005-security-inventory-contract.test.ts (40 test PASS)",
+            "V6-ADR-0010 (SEC-003 repo/CI kapsam kabulu)",
+            "docs/v6/SEC-003-OSV-ALLOWLIST.json",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/51668427763"
+          ],
+          "approval_ref": "owner evidence 25.12.2026: scripts/inventory-target-host.ps1 hedef hostta calistirildi, runtime/inventory/target-host-20261224-213715.json; cikti \"Nothing was installed, upgraded or started by this script.\" ile biter",
+          "commit_sha": "4c3c936ffcff3a8a11540b319c1e16a0032a25d1",
+          "ci_run_id": 51668427763
+        }
+      ]
+    },
+    {
+      "id": "V6-ADR-0070",
+      "title": "V6-XPH-0039 ve V6-XPH-0042 kendi metinlerinin adlandirdigi REL gorevlerine tasindi",
+      "status": "DONE",
+      "phase_id": "V6-OPS",
+      "owner": "V6-OPS",
+      "source_task_id": "V6-OPS-005",
+      "category": "SECURITY",
+      "rationale": "Gorev kabul kapisi blocking olmayan ama HIGH severityli bulgulari da sayar, bu yuzden V6-XPH-0039 ve V6-XPH-0042 V6-OPS-005 in DONE olmasini engelliyordu. Ikisinin de OPS-005 te yapilabilecek isi bitti ve kalan maddeleri kendi kayitlarinda acikca sonraki gorevleri adlandiriyor. V6-XPH-0039: bes kabul maddesinden dordu karsilandi, besincisi birebir \"REL-002 e-mail regression PASS\" diyor. V6-XPH-0042: ilk iki madde hedef hostta dogrulandi, kabul metninin son maddesi \"Main receives the same pin at REL-003\" diyor ve retest_plan \"REL-002 regression\" ekliyor; daha muhafazakar oldugu icin daha gec olan V6-REL-003 secildi, boylece Main pin maddesi de kapinin icinde kalir. Bu, V6-XPH-0019 un V6-REP-002 ye tasinmasiyla ayni mekanik durumdur: bulgunun kendi kaydi hedefi belirledigi icin yargi gerektirmez. Statu, severity ve blocking bayraklari degistirilmemistir; hicbiri CLOSED, DEFERRED ya da waived yapilmamistir.",
+      "alternatives": [
+        "Bulgulari OPS-005 te CLOSED etmek: kalan maddeler karsilanmadi, kanitsiz PASS olurdu (reddedildi).",
+        "OPS-005 i suresiz CI_PASSED birakmak: is bitti, kalan maddeler baska gorevlere ait (reddedildi).",
+        "V6-XPH-0042 yi REL-002 ye tasimak: Main pin maddesi kapi disinda kalirdi (reddedildi).",
+        "Her bulguyu kendi metninin adlandirdigi REL gorevine tasimak (secildi)."
+      ],
+      "consequences": "V6-OPS-005 DONE edilebilir ve V6-OPS-006 baslayabilir. V6-REL-002 e-posta regresyonu ve V6-REL-003 Main pin dogrulamasi bu bulgulari tasimaya devam eder; ikisi de HIGH olarak acik kalir. V6-OPS fazinda kalan bulgular: V6-XPH-0006, V6-XPH-0014, V6-XPH-0018 (hepsi non-blocking) ve V6-XPH-0040 (MEDIUM); faz kapanisinda kapanis kapisi severityye bakmadan hepsini sayacagi icin orada ele alinacaklar.",
+      "evidence": [
+        "Kalan tek madde kabul metninde acikca adlandirilmis: \"REL-002 e-mail regression PASS\". Diger dort madde 25.12.2026 V6-OPS-005 te karsilandi (sahip onayli override V6-ADR-0052, kurulu surumler diskten dogrulandi, mail/bulletin regresyonu 11/11, npm audit her severity 0, nested-HTML bound testleri 10/10).",
+        "Kalan maddeler kendi kayitlarinda sonraki gorevleri adlandiriyor: kabul metni \"Main receives the same pin at REL-003\", retest_plan \"REL-002 regression\". OPS-005 te karsilanan: bekci hedef hostta us-research ortamini commit-pinned arsivden dogruladi ve PEP 610 direct_url eslesmesi gecti (25.12.2026 salt-okunur envanterinde MEMOBOT_US_RESEARCH_PYTHON manifestVerified=True, 144 paket). Karsilanmayan: surum \"0.7.1\" ayrica dogrulanmadi (denetci URL gereksinimlerinde surum belirtecini yasaklar) ve research smoke testi calistirilmadi. Hedef, kabul metninin son maddesinin adlandirdigi V6-REL-003 e tasindi; REL-002 regresyonu ondan once gelir."
+      ],
+      "approval_ref": "mekanik retarget: her iki bulgunun kendi kabul/retest metni hedef gorevi acikca adlandiriyor (V6-XPH-0019 emsali)",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Iki HIGH bulgu kendi metinlerinin adlandirdigi REL gorevlerine tasindi.",
+          "evidence": [
+            "V6-XPH-0039",
+            "V6-XPH-0042"
+          ],
+          "approval_ref": "mekanik retarget: her iki bulgunun kendi kabul/retest metni hedef gorevi acikca adlandiriyor (V6-XPH-0019 emsali)",
+          "commit_sha": "4c3c936ffcff3a8a11540b319c1e16a0032a25d1",
+          "ci_run_id": 51668427763
+        }
+      ]
     }
   ]
 }

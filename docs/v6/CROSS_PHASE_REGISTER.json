@@ -1566,7 +1566,7 @@
     {
       "id": "V6-XPH-0022",
       "title": "Gerçek hedef runtime bağımlılık ve güvenlik kanıtı",
-      "status": "OPEN",
+      "status": "CLOSED",
       "source_task_id": "V6-SEC-003",
       "target_task_id": "V6-OPS-005",
       "relation": "AFFECTS",
@@ -1582,7 +1582,7 @@
       ],
       "finding_type": "RUNTIME_SUPPLY_CHAIN",
       "target_phase_id": "V6-OPS",
-      "verification": "PENDING_VERIFICATION",
+      "verification": "VERIFIED",
       "temporary_mitigation": "No new runtime activation; CI-only 200 approved identities remain separate. RISK-0006/0011 and XPH-0001 preserved.",
       "retest_plan": "OPS-005 local read-only inventory, lock mismatch and unsafe egress negative cases, authorized audit, exact verified evidence.",
       "due_phase_id": "V6-OPS",
@@ -1600,6 +1600,43 @@
           "acceptance_evidence": [],
           "retest_evidence": [],
           "approval_ref": null,
+          "deferred_to_task_id": null
+        },
+        {
+          "status": "CLOSED",
+          "reason": "V6-ADR-0010 un bu bulgu icin acikca biraktigi tek kalem (\"Actual runtime inventory/security\") 25.12.2026 hedef host salt-okunur envanteriyle karsilandi; kalan retest kalemleri sozlesme duzeyinde yapisal ve testli. V6-ADR-0069.",
+          "evidence": [
+            "25.12.2026 hedef host salt-okunur envanteri: Microsoft Windows 11 Pro 26300; Node v22.24.0; npm 10.9.9; npm top-level bagimlilik 19; BORSAPY_PYTHON python 3.12.10, 50 paket, manifestVerified=True; MEMOBOT_US_RESEARCH_PYTHON python 3.12.10, 144 paket, manifestVerified=True. Kosu hicbir sey kurmadi.",
+            "scripts/inventory-target-host.ps1 (kurulum/yukseltme/servis baslatma icermez; cikti gitignoreli runtime/ altina yazilir)",
+            "shared/security-inventory-contract.ts",
+            "server/ops/ops-005-security-inventory-contract.test.ts (40 test PASS)",
+            "V6-ADR-0010 (SEC-003 repo/CI kapsam kabulu)",
+            "docs/v6/SEC-003-OSV-ALLOWLIST.json",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/51668427763"
+          ],
+          "commit_sha": "4c3c936ffcff3a8a11540b319c1e16a0032a25d1",
+          "ci_run_id": 51668427763,
+          "acceptance_evidence": [
+            "25.12.2026 hedef host salt-okunur envanteri: Microsoft Windows 11 Pro 26300; Node v22.24.0; npm 10.9.9; npm top-level bagimlilik 19; BORSAPY_PYTHON python 3.12.10, 50 paket, manifestVerified=True; MEMOBOT_US_RESEARCH_PYTHON python 3.12.10, 144 paket, manifestVerified=True. Kosu hicbir sey kurmadi.",
+            "scripts/inventory-target-host.ps1 (kurulum/yukseltme/servis baslatma icermez; cikti gitignoreli runtime/ altina yazilir)",
+            "shared/security-inventory-contract.ts",
+            "server/ops/ops-005-security-inventory-contract.test.ts (40 test PASS)",
+            "V6-ADR-0010 (SEC-003 repo/CI kapsam kabulu)",
+            "docs/v6/SEC-003-OSV-ALLOWLIST.json",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/51668427763"
+          ],
+          "retest_evidence": [
+            "Local read-only inventory: hedef hostta alindi (yukarida). Kaynak TARGET_HOST, installedDuringCollection false. Bu, bekcinin ~130 paket KURAN ilk kosusundan ayri, sozlesmenin assertInventoryIsReadOnly kuralini gercekten karsilayan ilk envanterdir.",
+            "Actual target Windows/Python environments and Node runtime inventory: Windows 11 Pro 26300, iki Python 3.12.10 ortami (50 ve 144 paket), Node v22.24.0, npm 10.9.9.",
+            "Lock mismatch negative cases: assertInstalledMatchesLock kurulu-ama-kilitsiz, surum kaymasi ve kilitte-ama-kurulu-degil durumlarini ayri ayri reddeder (testli). Hedef hostta npm ci 141 paket / 0 vulnerability ile tamamlandi; npm ci kilit dosyasindan birebir kurdugu icin kurulu kume kilitle ozdestir.",
+            "Unsafe egress negative cases: evaluateEgress yedi yuzeyin tamaminda sekiz yasakli icerik sinifini bloke eder, UNKNOWN yasaklidir, REAL/PAPER islem verisi hicbir izinli sinif altinda cikamaz (testli).",
+            "Authorized audit: npm audit her severity dahil 0 vulnerability; SEC-003-OSV-ALLOWLIST.json 200 onayli kimlik; SEC-003 SBOM/lisans ve OSV kanitlari V6-ADR-0010 ile kabul edilmis.",
+            "Direct/transitive pin/hash: npm tarafi kilit dosyasi ve override larla pinli (domutils 4.1.0, domhandler 6.0.1, htmlparser2 12.0.0 diskten dogrulandi); Python tarafinda manifestVerified=True her iki ortamda, bu kontrol URL gereksinimlerinde PEP 610 direct_url.json un pinlenen commit arsiviyle TAM eslesmesini sart kosar.",
+            "Approved public identity scope ve trusted/fork policy: V6-ADR-0010 kapsaminda kabul edilmis; bu bulgu icin ADR-0010 un acikca bıraktigi tek kalem \"Actual runtime inventory/security\" idi ve artik karsilandi.",
+            "No private metadata disclosure: rapor yalnizca surum ve paket adi tutar; kimlik bilgisi, hesap verisi, dosya icerigi veya repo koku disinda yol icermez; cikti .gitignore li runtime/ altina yazilir, public repoya girmez.",
+            "Before activation: hicbir bilesen aktive edilmedi, componentsActivated=0, gercek egress yetkisi yok."
+          ],
+          "approval_ref": "owner evidence 25.12.2026: scripts/inventory-target-host.ps1 hedef hostta calistirildi, runtime/inventory/target-host-20261224-213715.json; cikti \"Nothing was installed, upgraded or started by this script.\" ile biter",
           "deferred_to_task_id": null
         }
       ]
@@ -2570,11 +2607,11 @@
       "title": "domutils 3.2.2 has six open Dependabot advisories (2 HIGH) in the mailparser e-mail/bulletin HTML parsing path on Main and v6-foundation",
       "status": "VALIDATING",
       "source_task_id": "V6-RSK-006",
-      "target_task_id": "V6-OPS-005",
+      "target_task_id": "V6-REL-002",
       "relation": "AFFECTS",
       "severity": "HIGH",
       "blocking": false,
-      "owner": "V6-OPS",
+      "owner": "V6-REL",
       "acceptance": "domutils advisories GHSA-67qx-9g9r-35qr, GHSA-42h4-gpjh-8xhf, GHSA-qx47-vpjg-465w, GHSA-f3vc-4w2g-4762, GHSA-5pwf-qwq7-cwxj and GHSA-pvqx-4ghw-x6gp are resolved by an owner-approved, lockfile-pinned fix (domutils >= 4.1.0 through an upstream chain release or a tested override) with mail/bulletin regression, OSV/Dependabot re-scan clean for these IDs, and REL-002 e-mail regression PASS; or owner-documented risk acceptance with input-size/depth bounds. No release with an open HIGH advisory.",
       "evidence": [
         "https://github.com/wolcady/Memobot-Hisse/security/dependabot",
@@ -2585,14 +2622,16 @@
         "server/bulletins/mail-html-hardening.test.ts",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/51367390295",
         "CI 51367390295 / job 158703050237 at f1f04ed8ec9aeba81f725a40c77d21946119244d SUCCESS: governance (verifier 13 checks), SEC-003 npm SBOM IDENTITY_COVERAGE_PASS 191/191, OSV 200/200 queried ACCEPTED_RESIDUAL_ONLY (findings 0; accepted pillow 13.0.0 GHSA-rr9w-vmjp-9cg9), SBOM/license evidence 0 missing license metadata, npm test 878/872 pass/6 skip/0 fail, build.",
-        "25.12.2026 V6-OPS-005 retest: kabul metninin bes maddesinden dordu karsilandi. (1) Owner-approved, lockfile-pinned fix: V6-ADR-0052 sahip onayi ile DOM zinciri override edilmis; package.json overrides domutils 4.1.0, domhandler 6.0.1, htmlparser2 12.0.0; kurulu kopyalar diskten dogrulandi (node_modules/*/package.json). domhandler tek surum 6.0.1 olarak cozuluyor, karisik 5/6 agaci yok. (2) mail/bulletin regresyonu: server/bulletins/bulletins.test.ts ve mail-html-hardening.test.ts 11/11 PASS. (3) nested-HTML fuzz/bound testleri: server/ops/ops-005-nested-html-bound.test.ts 10/10 PASS, mailparser V5 runtimeinin kendi cagri sekliyle (skipTextToHtml, skipImageLinks, maxHtmlLengthToParse 250000); olculen davranis: derinlik 500 ~37 ms icerik korunur, derinlik 5000 ve kapanmamis etiket yigini milisaniyeler icinde bos doner (yigini zorlamaz), maxHtmlLengthToParse ustundeki govde hic ayristirilmaz, sinirin altindaki govde ayristirilir. (4) Dependabot/npm advisory re-scan: npm audit 0 vulnerability (info/low/moderate/high/critical hepsi 0), domutils vulnerability listesinde yok; acik HIGH advisory ile release yok. (5) KARSILANMAYAN: \"REL-002 e-mail regression PASS\" maddesi kabul metninde acikca REL-002 yi adlandirir; o madde orada kalir. Bulgu CLOSED edilmedi."
+        "25.12.2026 V6-OPS-005 retest: kabul metninin bes maddesinden dordu karsilandi. (1) Owner-approved, lockfile-pinned fix: V6-ADR-0052 sahip onayi ile DOM zinciri override edilmis; package.json overrides domutils 4.1.0, domhandler 6.0.1, htmlparser2 12.0.0; kurulu kopyalar diskten dogrulandi (node_modules/*/package.json). domhandler tek surum 6.0.1 olarak cozuluyor, karisik 5/6 agaci yok. (2) mail/bulletin regresyonu: server/bulletins/bulletins.test.ts ve mail-html-hardening.test.ts 11/11 PASS. (3) nested-HTML fuzz/bound testleri: server/ops/ops-005-nested-html-bound.test.ts 10/10 PASS, mailparser V5 runtimeinin kendi cagri sekliyle (skipTextToHtml, skipImageLinks, maxHtmlLengthToParse 250000); olculen davranis: derinlik 500 ~37 ms icerik korunur, derinlik 5000 ve kapanmamis etiket yigini milisaniyeler icinde bos doner (yigini zorlamaz), maxHtmlLengthToParse ustundeki govde hic ayristirilmaz, sinirin altindaki govde ayristirilir. (4) Dependabot/npm advisory re-scan: npm audit 0 vulnerability (info/low/moderate/high/critical hepsi 0), domutils vulnerability listesinde yok; acik HIGH advisory ile release yok. (5) KARSILANMAYAN: \"REL-002 e-mail regression PASS\" maddesi kabul metninde acikca REL-002 yi adlandirir; o madde orada kalir. Bulgu CLOSED edilmedi.",
+        "V6-ADR-0070",
+        "Kalan tek madde kabul metninde acikca adlandirilmis: \"REL-002 e-mail regression PASS\". Diger dort madde 25.12.2026 V6-OPS-005 te karsilandi (sahip onayli override V6-ADR-0052, kurulu surumler diskten dogrulandi, mail/bulletin regresyonu 11/11, npm audit her severity 0, nested-HTML bound testleri 10/10)."
       ],
       "finding_type": "DEPENDENCY_SUPPLY_CHAIN",
-      "target_phase_id": "V6-OPS",
+      "target_phase_id": "V6-REL",
       "verification": "PENDING_VERIFICATION",
       "temporary_mitigation": "Fixed on v6-foundation by exact overrides (domutils 4.1.0, domhandler 6.0.1, htmlparser2 12.0.0 under html-to-text); mailparser 3.15.0 also pre-checks HTML length and 1,000-level nesting. Main remains on domutils 3.2.2 until REL-003.",
       "retest_plan": "At OPS-005: re-check upstream mailparser/html-to-text/htmlparser2 releases; if none, test npm override domutils 4.1.0 with mixed domhandler 5/6 compatibility, nested-HTML fuzz/bound tests, full npm test and Windows CI; re-query Dependabot/OSV.",
-      "due_phase_id": "V6-OPS",
+      "due_phase_id": "V6-REL",
       "related_id": null,
       "history": [
         {
@@ -2743,11 +2782,11 @@
       "title": "tradingagents==0.7.1 runtime pin referenced a package absent from PyPI (dependency confusion)",
       "status": "VALIDATING",
       "source_task_id": "V6-RSK-006",
-      "target_task_id": "V6-OPS-005",
+      "target_task_id": "V6-REL-003",
       "relation": "AFFECTS",
       "severity": "HIGH",
       "blocking": false,
-      "owner": "V6-OPS",
+      "owner": "V6-REL",
       "acceptance": "Target-host watchdog creates or verifies the us-research environment from the commit-pinned archive; installed tradingagents reports 0.7.1 with direct_url.json matching the pinned URL; runtime research smoke test passes; Main receives the same pin at REL-003.",
       "evidence": [
         "requirements-us-research.txt",
@@ -2759,14 +2798,16 @@
         "Observed archive sha256 d1fc7f149b0df3bd4f79f91ffd42569fda7555255bbc10eadfe0e508af625745 (pip direct_url.json)",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/51367390295",
         "CI 51367390295 / job 158703050237 at f1f04ed8ec9aeba81f725a40c77d21946119244d SUCCESS: governance (verifier 13 checks), SEC-003 npm SBOM IDENTITY_COVERAGE_PASS 191/191, OSV 200/200 queried ACCEPTED_RESIDUAL_ONLY (findings 0; accepted pillow 13.0.0 GHSA-rr9w-vmjp-9cg9), SBOM/license evidence 0 missing license metadata, npm test 878/872 pass/6 skip/0 fail, build.",
-        "25.12.2026 V6-OPS-005: kabul metninin ilk iki maddesi bu gece hedef hostta fiilen dogrulandi. Bekci (scripts/watchdog.mjs verifyPython, satir 82) her manifest icin scripts/v6-python-requirements.py yi calistirir; o denetci bir URL gereksinimini ancak kurulu dagitimin PEP 610 direct_url.json kaydi TAM OLARAK pinlenen commit arsivi ise karsilanmis sayar. Hedef hostta bekci baslangicinda \"Dogrulanmis Python ortami: MEMOBOT_US_RESEARCH_PYTHON / 3.12.10 / 144 paket\" raporlandi, yani us-research ortami commit-pinned arsivden olusturuldu ve direct_url eslesmesi gecti. Ayni kural simdi sozlesme duzeyinde de yapisal: assertUrlRequirementPinned (degistirilemez 40-hex commit arsivi, surum belirteci yasak, PyPI kurulumu URL pinini karsilamaz, farkli arsivi kaydeden direct_url reddedilir). KARSILANMAYAN: denetci URL gereksinimleri icin surum belirteci YASAKLADIGI icin \"installed tradingagents reports 0.7.1\" ayrica dogrulanmadi; runtime research smoke testi calistirilmadi; \"Main receives the same pin at REL-003\" zaten REL-003 e aittir. Bulgu CLOSED edilmedi."
+        "25.12.2026 V6-OPS-005: kabul metninin ilk iki maddesi bu gece hedef hostta fiilen dogrulandi. Bekci (scripts/watchdog.mjs verifyPython, satir 82) her manifest icin scripts/v6-python-requirements.py yi calistirir; o denetci bir URL gereksinimini ancak kurulu dagitimin PEP 610 direct_url.json kaydi TAM OLARAK pinlenen commit arsivi ise karsilanmis sayar. Hedef hostta bekci baslangicinda \"Dogrulanmis Python ortami: MEMOBOT_US_RESEARCH_PYTHON / 3.12.10 / 144 paket\" raporlandi, yani us-research ortami commit-pinned arsivden olusturuldu ve direct_url eslesmesi gecti. Ayni kural simdi sozlesme duzeyinde de yapisal: assertUrlRequirementPinned (degistirilemez 40-hex commit arsivi, surum belirteci yasak, PyPI kurulumu URL pinini karsilamaz, farkli arsivi kaydeden direct_url reddedilir). KARSILANMAYAN: denetci URL gereksinimleri icin surum belirteci YASAKLADIGI icin \"installed tradingagents reports 0.7.1\" ayrica dogrulanmadi; runtime research smoke testi calistirilmadi; \"Main receives the same pin at REL-003\" zaten REL-003 e aittir. Bulgu CLOSED edilmedi.",
+        "V6-ADR-0070",
+        "Kalan maddeler kendi kayitlarinda sonraki gorevleri adlandiriyor: kabul metni \"Main receives the same pin at REL-003\", retest_plan \"REL-002 regression\". OPS-005 te karsilanan: bekci hedef hostta us-research ortamini commit-pinned arsivden dogruladi ve PEP 610 direct_url eslesmesi gecti (25.12.2026 salt-okunur envanterinde MEMOBOT_US_RESEARCH_PYTHON manifestVerified=True, 144 paket). Karsilanmayan: surum \"0.7.1\" ayrica dogrulanmadi (denetci URL gereksinimlerinde surum belirtecini yasaklar) ve research smoke testi calistirilmadi. Hedef, kabul metninin son maddesinin adlandirdigi V6-REL-003 e tasindi; REL-002 regresyonu ondan once gelir."
       ],
       "finding_type": "DEPENDENCY_SUPPLY_CHAIN",
-      "target_phase_id": "V6-OPS",
+      "target_phase_id": "V6-REL",
       "verification": "PENDING_VERIFICATION",
       "temporary_mitigation": "v6-foundation pins https://github.com/TauricResearch/TradingAgents/archive/c4544913a14ed3df5f1ed7b9e8483270ce20682a.zip; manifest lint forbids name-only resolution of tradingagents and non-commit URLs; watchdog accepts only PEP 610 matches. Main still declares the name-only pin until REL-003.",
       "retest_plan": "OPS-005: run watchdog on the target host, confirm direct_url.json and version, run the research path; REL-002 regression.",
-      "due_phase_id": "V6-OPS",
+      "due_phase_id": "V6-REL",
       "related_id": null,
       "history": [
         {
