@@ -1577,7 +1577,8 @@
       "evidence": [
         "docs/v6/SEC-003-RUNTIME-DEPENDENCY-BOUNDARY.md",
         "docs/v6/SEC-003-OWNER-SETTINGS.md",
-        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48419252700"
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/48419252700",
+        "25.12.2026 V6-OPS-005: shared/security-inventory-contract.ts OPS-005 maddesinin uc kalemini yapisal hale getirdi (40 test PASS, CI 51668427763): local read-only inventory (paket kuran bir kosudan cikan liste envanter sayilmaz; kaynak TARGET_HOST olmak zorunda, CI runner envanteri hedef envanteri degildir), lock mismatch (kurulu-ama-kilitsiz, surum kaymasi ve kilitte-ama-kurulu-degil ayri ayri reddedilir) ve unsafe egress negative cases (SEC-006 default DENY; yedi yuzeyin tamaminda sekiz yasakli sinif bloke; UNKNOWN bilerek yasakli; gerceklesmis islem verisi REAL/PAPER hicbir izinli sinif altinda cikamaz; var olmayan bir yayin onayina dayanan approvalRef reddedilir). KARSILANMAYAN: gercek salt-okunur hedef envanteri hala yok. Bu gece bekcinin ilk calistirilmasi ~130 paket KURDU, dolayisiyla o kosunun paket listesi sozlesmenin kendi kuralina gore gecerli bir salt-okunur envanter kaniti degildir. Bulgu HIGH/blocking acik kalir."
       ],
       "finding_type": "RUNTIME_SUPPLY_CHAIN",
       "target_phase_id": "V6-OPS",
@@ -2547,7 +2548,8 @@
         "V6-ADR-0052",
         "server/bulletins/mail-html-hardening.test.ts",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/51367390295",
-        "CI 51367390295 / job 158703050237 at f1f04ed8ec9aeba81f725a40c77d21946119244d SUCCESS: governance (verifier 13 checks), SEC-003 npm SBOM IDENTITY_COVERAGE_PASS 191/191, OSV 200/200 queried ACCEPTED_RESIDUAL_ONLY (findings 0; accepted pillow 13.0.0 GHSA-rr9w-vmjp-9cg9), SBOM/license evidence 0 missing license metadata, npm test 878/872 pass/6 skip/0 fail, build."
+        "CI 51367390295 / job 158703050237 at f1f04ed8ec9aeba81f725a40c77d21946119244d SUCCESS: governance (verifier 13 checks), SEC-003 npm SBOM IDENTITY_COVERAGE_PASS 191/191, OSV 200/200 queried ACCEPTED_RESIDUAL_ONLY (findings 0; accepted pillow 13.0.0 GHSA-rr9w-vmjp-9cg9), SBOM/license evidence 0 missing license metadata, npm test 878/872 pass/6 skip/0 fail, build.",
+        "25.12.2026 V6-OPS-005 retest: kabul metninin bes maddesinden dordu karsilandi. (1) Owner-approved, lockfile-pinned fix: V6-ADR-0052 sahip onayi ile DOM zinciri override edilmis; package.json overrides domutils 4.1.0, domhandler 6.0.1, htmlparser2 12.0.0; kurulu kopyalar diskten dogrulandi (node_modules/*/package.json). domhandler tek surum 6.0.1 olarak cozuluyor, karisik 5/6 agaci yok. (2) mail/bulletin regresyonu: server/bulletins/bulletins.test.ts ve mail-html-hardening.test.ts 11/11 PASS. (3) nested-HTML fuzz/bound testleri: server/ops/ops-005-nested-html-bound.test.ts 10/10 PASS, mailparser V5 runtimeinin kendi cagri sekliyle (skipTextToHtml, skipImageLinks, maxHtmlLengthToParse 250000); olculen davranis: derinlik 500 ~37 ms icerik korunur, derinlik 5000 ve kapanmamis etiket yigini milisaniyeler icinde bos doner (yigini zorlamaz), maxHtmlLengthToParse ustundeki govde hic ayristirilmaz, sinirin altindaki govde ayristirilir. (4) Dependabot/npm advisory re-scan: npm audit 0 vulnerability (info/low/moderate/high/critical hepsi 0), domutils vulnerability listesinde yok; acik HIGH advisory ile release yok. (5) KARSILANMAYAN: \"REL-002 e-mail regression PASS\" maddesi kabul metninde acikca REL-002 yi adlandirir; o madde orada kalir. Bulgu CLOSED edilmedi."
       ],
       "finding_type": "DEPENDENCY_SUPPLY_CHAIN",
       "target_phase_id": "V6-OPS",
@@ -2607,7 +2609,8 @@
         "scripts/v6-python-requirements.py",
         "scripts/v6-osv-audit.py",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/51367390295",
-        "CI 51367390295 / job 158703050237 at f1f04ed8ec9aeba81f725a40c77d21946119244d SUCCESS: governance (verifier 13 checks), SEC-003 npm SBOM IDENTITY_COVERAGE_PASS 191/191, OSV 200/200 queried ACCEPTED_RESIDUAL_ONLY (findings 0; accepted pillow 13.0.0 GHSA-rr9w-vmjp-9cg9), SBOM/license evidence 0 missing license metadata, npm test 878/872 pass/6 skip/0 fail, build."
+        "CI 51367390295 / job 158703050237 at f1f04ed8ec9aeba81f725a40c77d21946119244d SUCCESS: governance (verifier 13 checks), SEC-003 npm SBOM IDENTITY_COVERAGE_PASS 191/191, OSV 200/200 queried ACCEPTED_RESIDUAL_ONLY (findings 0; accepted pillow 13.0.0 GHSA-rr9w-vmjp-9cg9), SBOM/license evidence 0 missing license metadata, npm test 878/872 pass/6 skip/0 fail, build.",
+        "25.12.2026 V6-OPS-005: kabul metninin ikinci sikkinin (\"borsapy runtime never evaluates untrusted ImageMath expressions\") kanit tarafi saglandi ve otomatiklesmis durumda: scripts/v6-python-requirements.py repo kodunu ImageMath/lambda_eval/unsafe_eval icin tarar ve bulursa FAIL verir; --self-test PASS (13 kontrol, \"no ImageMath evaluation in repository code\"). Bu denetci yalniz CI da degil, scripts/watchdog.mjs:82 de hedef hostta her manifest icin calisir. Tek PIL kullanimi server/research/render.py: \"from PIL import Image, ImageDraw, ImageFont\" — ImageMath yok. KARSILANMAYAN: kabul metni ayrica \"the owner accepts the residual risk\" der; bu sahibin acik karari olup verilmemistir. Duzeltilmis Pillow surumu arastirmasi da yapilamadi: api.osv.dev oturum proxysi tarafindan kapatilmistir (403). Bulgu CLOSED edilmedi."
       ],
       "finding_type": "DEPENDENCY_SUPPLY_CHAIN",
       "target_phase_id": "V6-OPS",
@@ -2719,7 +2722,8 @@
         "PyPI JSON API 2026-12-23: tradingagents, TradingAgents and trading-agents return 404",
         "Observed archive sha256 d1fc7f149b0df3bd4f79f91ffd42569fda7555255bbc10eadfe0e508af625745 (pip direct_url.json)",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/51367390295",
-        "CI 51367390295 / job 158703050237 at f1f04ed8ec9aeba81f725a40c77d21946119244d SUCCESS: governance (verifier 13 checks), SEC-003 npm SBOM IDENTITY_COVERAGE_PASS 191/191, OSV 200/200 queried ACCEPTED_RESIDUAL_ONLY (findings 0; accepted pillow 13.0.0 GHSA-rr9w-vmjp-9cg9), SBOM/license evidence 0 missing license metadata, npm test 878/872 pass/6 skip/0 fail, build."
+        "CI 51367390295 / job 158703050237 at f1f04ed8ec9aeba81f725a40c77d21946119244d SUCCESS: governance (verifier 13 checks), SEC-003 npm SBOM IDENTITY_COVERAGE_PASS 191/191, OSV 200/200 queried ACCEPTED_RESIDUAL_ONLY (findings 0; accepted pillow 13.0.0 GHSA-rr9w-vmjp-9cg9), SBOM/license evidence 0 missing license metadata, npm test 878/872 pass/6 skip/0 fail, build.",
+        "25.12.2026 V6-OPS-005: kabul metninin ilk iki maddesi bu gece hedef hostta fiilen dogrulandi. Bekci (scripts/watchdog.mjs verifyPython, satir 82) her manifest icin scripts/v6-python-requirements.py yi calistirir; o denetci bir URL gereksinimini ancak kurulu dagitimin PEP 610 direct_url.json kaydi TAM OLARAK pinlenen commit arsivi ise karsilanmis sayar. Hedef hostta bekci baslangicinda \"Dogrulanmis Python ortami: MEMOBOT_US_RESEARCH_PYTHON / 3.12.10 / 144 paket\" raporlandi, yani us-research ortami commit-pinned arsivden olusturuldu ve direct_url eslesmesi gecti. Ayni kural simdi sozlesme duzeyinde de yapisal: assertUrlRequirementPinned (degistirilemez 40-hex commit arsivi, surum belirteci yasak, PyPI kurulumu URL pinini karsilamaz, farkli arsivi kaydeden direct_url reddedilir). KARSILANMAYAN: denetci URL gereksinimleri icin surum belirteci YASAKLADIGI icin \"installed tradingagents reports 0.7.1\" ayrica dogrulanmadi; runtime research smoke testi calistirilmadi; \"Main receives the same pin at REL-003\" zaten REL-003 e aittir. Bulgu CLOSED edilmedi."
       ],
       "finding_type": "DEPENDENCY_SUPPLY_CHAIN",
       "target_phase_id": "V6-OPS",

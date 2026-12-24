@@ -3025,10 +3025,15 @@
       "title": "Güvenlik",
       "status": "PLANNED",
       "plan_page": 41,
-      "evidence": [],
+      "evidence": [
+        "shared/security-inventory-contract.ts",
+        "server/ops/ops-005-security-inventory-contract.test.ts (40 test PASS)",
+        "server/ops/ops-005-nested-html-bound.test.ts (10 test PASS)",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51668427763"
+      ],
       "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "commit_sha": "4c3c936ffcff3a8a11540b319c1e16a0032a25d1",
+      "ci_run_id": 51668427763,
       "resource_status": "UNKNOWN"
     },
     {
