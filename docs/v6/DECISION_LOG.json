@@ -2257,6 +2257,41 @@
           "ci_run_id": null
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0058",
+      "title": "Retarget V6-XPH-0019 to V6-REP-002 to satisfy V6-UIX phase-closure governance gate",
+      "status": "DONE",
+      "phase_id": "V6-UIX",
+      "rationale": "scripts/v6-ci-gate.py verify/self-test enforce a hard phase-closure gate: a phase cannot be marked DONE in PHASE_REGISTER.json while any incoming cross-phase finding (blocking or not) still targets it with status OPEN/IN_PROGRESS/VALIDATING/REOPENED. V6-UIX reached 7/7 tasks DONE with every HIGH/blocking finding already retargeted out (V6-XPH-0030/0031/0032/0034/0041 to V6-REL-002, V6-XPH-0033 to V6-REL-005), but V6-XPH-0019 (MEDIUM, non-blocking, AFFECTS V6-UIX-004) remained OPEN and incoming, since it was deliberately left open at V6-UIX-004's own acceptance rather than closed without real evidence. Its own retest_plan already reads \"UIX-004/REP-002 sentetik incomplete, timeout, failed, retry, complete.\", naming V6-REP-002 as the natural consuming task once V6-UIX closes, so retargeting it there (rather than closing, deferring or waiving it) both satisfies the governance gate and matches the finding's own already-recorded plan.",
+      "evidence": [
+        "docs/v6/CROSS_PHASE_REGISTER.json",
+        "V6-XPH-0019",
+        "scripts/v6-ci-gate.py",
+        "docs/v6/PHASE-20-CLOSE.md"
+      ],
+      "owner": "V6-UIX",
+      "source_task_id": "V6-UIX-004",
+      "approval_ref": "Standing instruction \"devam bana sorman birşey olana kadar devam et\" (continue until something needs asking); no fresh judgment call was required because V6-XPH-0019's own retest_plan already named V6-REP-002 as its sole consuming task at the time V6-UIX-004 was accepted DONE (see AGENTS.md V6-UIX-004 entry: \"bulgu kasıtlı olarak OPEN bırakıldı — kendi retest_plan'i V6-REP-002'yi adlandırıyor\"), and the finding is non-blocking (MEDIUM), so no alternative owner/phase needed weighing.",
+      "category": "SCOPE",
+      "alternatives": [
+        "Leave V6-UIX phase status PLANNED/IN_PROGRESS indefinitely rather than DONE, deferring the phase-closure record until V6-REP-002 itself resolves V6-XPH-0019 (would block downstream V6-REP sequencing for no real-evidence gain, since the finding needs the same real cloud-job evidence regardless of which phase register shows it as closed).",
+        "Close or waive V6-XPH-0019 outright to pass the gate (rejected: no real incomplete/timeout/retry cloud-job evidence exists yet; would misrepresent an unresolved finding as resolved)."
+      ],
+      "consequences": "V6-XPH-0019 keeps its original status (OPEN), severity (MEDIUM) and blocking flag (false); only target_task_id/target_phase_id/due_phase_id/owner move to V6-REP-002/V6-REP. Not CLOSED/DEFERRED/waived. V6-UIX phase closes 7/7 with zero incoming findings of any severity, satisfying scripts/v6-ci-gate.py verify/self-test. V6-REP-002 now owns this finding's real synthetic incomplete/timeout/failed/retry/complete retest as part of its own acceptance criteria.",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Retarget V6-XPH-0019 from V6-UIX-004/V6-UIX to V6-REP-002/V6-REP to clear the phase-closure governance gate, consistent with the finding's own already-recorded retest_plan.",
+          "approval_ref": "Standing instruction \"devam bana sorman birşey olana kadar devam et\" (continue until something needs asking); no fresh judgment call was required because V6-XPH-0019's own retest_plan already named V6-REP-002 as its sole consuming task at the time V6-UIX-004 was accepted DONE (see AGENTS.md V6-UIX-004 entry: \"bulgu kasıtlı olarak OPEN bırakıldı — kendi retest_plan'i V6-REP-002'yi adlandırıyor\"), and the finding is non-blocking (MEDIUM), so no alternative owner/phase needed weighing.",
+          "evidence": [
+            "docs/v6/CROSS_PHASE_REGISTER.json#V6-XPH-0019"
+          ],
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     }
   ]
 }

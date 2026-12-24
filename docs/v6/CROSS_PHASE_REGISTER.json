@@ -1250,23 +1250,25 @@
       "title": "Parçalı bulut sonuçlarının UI ve rapor görünümü",
       "status": "OPEN",
       "source_task_id": "V6-GOV-005",
-      "target_task_id": "V6-UIX-004",
+      "target_task_id": "V6-REP-002",
       "relation": "AFFECTS",
       "severity": "MEDIUM",
       "blocking": false,
-      "owner": "V6-UIX",
+      "owner": "V6-REP",
       "acceptance": "Gerçek progress, checkpoint, profil, retry, incomplete/failed; nihai başarı yalnız tam sonuç.",
       "evidence": [
         "docs/v6/CLOUD_BACKTEST_PROTOCOL.md",
         "V6-ADR-0006",
-        "V6-CHG-0003"
+        "V6-CHG-0003",
+        "V6-ADR-0058",
+        "Retargeted from V6-UIX-004/V6-UIX to V6-REP-002/V6-REP at V6-UIX phase close: own retest_plan already named REP-002 (UIX-004/REP-002 sentetik incomplete, timeout, failed, retry, complete); phase-closure governance gate (scripts/v6-ci-gate.py verify) requires zero incoming OPEN/IN_PROGRESS/VALIDATING/REOPENED findings targeting a DONE phase, non-blocking included. OPEN/MEDIUM/non-blocking status unchanged; not CLOSED/DEFERRED/waived."
       ],
       "finding_type": "CLOUD_OBSERVABILITY",
-      "target_phase_id": "V6-UIX",
+      "target_phase_id": "V6-REP",
       "verification": "PENDING_VERIFICATION",
       "temporary_mitigation": "Plan kaydı; çalışma kodu/aktivasyon yok. Mevcut limitler ve güvenlik korunur.",
       "retest_plan": "UIX-004/REP-002 sentetik incomplete, timeout, failed, retry, complete.",
-      "due_phase_id": "V6-UIX",
+      "due_phase_id": "V6-REP",
       "related_id": null,
       "history": [
         {

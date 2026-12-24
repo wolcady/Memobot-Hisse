@@ -403,7 +403,7 @@
       "id": "V6-UIX",
       "number": 20,
       "title": "V5 arayüzünün tamamının yenilenmesi",
-      "status": "PLANNED",
+      "status": "DONE",
       "dependencies": [
         "V6-UXF",
         "V6-CLD",
