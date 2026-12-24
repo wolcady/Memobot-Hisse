@@ -112,3 +112,28 @@ CLD-007'nin zaten onaylı bounded opt-in Ubuntu job'ı yeniden çalıştırıld�
 **Job'ın kendi beyanıyla ölçülmeyenler:** "No upload, real account quota, remote persistence, production lease or activation verified." Buna karşılık iki gerçek kanıt üretti: fiili child kesintisi + restart byte digest ve **iki bağımsız süreç yarışı + bayat rezervasyon vetosu** — yani atomik ortak lease'in sentetik ama gerçek koşan kanıtı.
 
 **V6-XPH-0016 durumu:** Kabul dört kalem istiyor. Karşılanan: **gerçek hosted kapasite** (yukarıdaki ölçüm) ve **atomik ortak lease'in** süreç-yarışı kanıtı. Karşılanmayan: **quant throughput** (hash/I/O örneği quant yükü değildir), **ölçülmüş soft deadline/upload rezervi** (job açıkça upload doğrulamadı), **timeout/OOM/disk enforcement** ve **gerçek hesap kotası**. Bulgu HIGH/blocking, VALIDATING olarak açık kalmaya devam ediyor; V6-OPS-002 `CI_PASSED`, DONE değil.
+
+## 24.12.2026 — OPS-002 runner bütçe ölçümü: quant throughput, guard enforcement, upload hazırlığı
+Sahip onaylı yeni opt-in job `OPS-002 bounded runner budget diagnostic` (CI `51650534262`, job `159656054095`, SUCCESS; `[ops002-runner-budget]` marker, 10 dk job / 5 dk adım tavanı, ubuntu-latest, CPU-only, yalnız stdlib, **yeni bağımlılık ve yeni action yok** — workflow hâlâ sadece checkout/setup-node/setup-python pinliyor). Python 3.12.16, 4 vCPU, peak RSS 33.012 KiB.
+
+| Ölçüm | Runner (gerçek) | Bu çalışma alanı (referans) |
+|---|---|---|
+| Quant float throughput | **1.336.960 örnek/sn** (120.000 örnek, wall 89,76 ms, süreç CPU 89,75 ms) | 2.313.113 örnek/sn (51,9 ms) |
+| 4 MiB artifact yazma + sync | **4.674.241.827 ns ≈ 4,67 sn** | 85,2 ms toplam hazırlık |
+| gzip sıkıştırma | 104.308.005 ns ≈ 104 ms | — |
+| sha256 digest | 3.899.886 ns ≈ 3,9 ms | — |
+| Yerel hazırlık toplamı | **4,78 sn** | 85,2 ms |
+
+**En önemli bulgu — upload rezervi sanıldığından büyük:** 4 MiB'lık bir artifact'ı dayanıklı biçimde (write + `os.sync()`) diske yazmak hosted runner'da **4,67 saniye** sürüyor; bu çalışma alanında aynı iş 85 ms. Yaklaşık 55 kat fark. Bu, soft deadline'ın bırakması gereken upload payının küçük bir yuvarlama değil, ölçülmesi gereken gerçek bir kalem olduğunu gösteriyor: yalnız yerel hazırlık, 4 MiB için ~4,8 sn'dir ve artifact boyutuyla birlikte büyür. Sıkıştırma oranı 1,0'dır çünkü yük bilerek rastgele bayttır (`INCOMPRESSIBLE_WORST_CASE`) — rezerv için en kötü hâl, tipik artifact değil.
+
+**Guard enforcement — üçü de gerçek çocuk süreçte, BEYAN değil UYGULAMA:**
+
+| Guard | Mekanizma | Eşik | Sonuç |
+|---|---|---|---|
+| TIMEOUT | sonlanmayan çocuğa subprocess timeout | 2,0 sn | **ENFORCED** — gözlenen 2.003.117.241 ns, çocuk sonlandırıldı |
+| OOM | `RLIMIT_AS` | 192 MiB | **ENFORCED** — `MEMORY_ERROR`, rc=7 |
+| DISK | `RLIMIT_FSIZE` | 2 MiB | **ENFORCED** — rc=8, yazma başarısız |
+
+Not: OOM kontrolü yalnız "sınırsız tahsis **tamamlanamaz**" şartını doğrular ve mekanizmayı sınıflandırır. Bu bilinçliydi — çalışma alanında mekanizma `INTERPRETER_ABORT` iken gerçek runner'da `MEMORY_ERROR` çıktı; ortama özgü bir sonuç koda gömülseydi test ya burada ya CI'da yanlış davranırdı.
+
+**V6-XPH-0016 güncel durum:** Kabul/retest kalemlerinden **karşılananlar**: gerçek hosted CPU/RAM/disk kapasitesi (24.12 önceki ölçüm), **gerçek quant throughput**, **timeout/OOM/disk enforcement**, atomik ortak lease'in süreç-yarışı kanıtı (CLD-007), 60–120 dk hedef ve 6 saat hard limitin yapısal zorlanması. **Karşılanmayanlar**: (1) ağ üzerinden artifact upload süresi — `actions/upload-artifact` gerektiriyor, pinlenmiş commit SHA'sı bu oturumdan doğrulanamadığı için adım bilerek eklenmedi, doğrulanmamış SHA pinlenmedi; (2) gerçek hesap kotası/entitlement — repo **public** ve fork değil, dolayısıyla GitHub'ın belgelenmiş politikasına göre standart runner dakikası ücretsizdir, ama bu politika bilgisidir, API ile doğrulanmış kota değildir (billing endpoint'i oturum proxy'si tarafından kapatılmıştır). Bulgu HIGH/blocking **VALIDATING** olarak açık; V6-OPS-002 `CI_PASSED`, DONE değil.
