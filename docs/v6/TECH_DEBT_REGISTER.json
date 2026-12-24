@@ -61,7 +61,10 @@
         "Closure job 148292156754: test 114 HTTP 500 after 10.2s; test 115 passed; 317 pass, 1 fail, 6 skip; governance PASS.",
         "docs/v6/AUD-006-V5-REFERENCE.md",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/48324017492",
-        "V6-XPH-0013"
+        "V6-XPH-0013",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51652338452",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51673757659",
+        "24-25.12.2026 V6-OPS fazinda iki yeni tekrar, ikisi de ayni testte: \"local settings persist encrypted, hide secrets, reject cross-origin writes and support removal\" (server/connections/connections.test.ts:37), AssertionError 500 !== 200, sure ~10,4 sn. Her ikisinde de ayni SHA uzerinde rerun PASS verdi. Bu faz boyunca yaklasik 15 CI kosusu yapildi, yani gozlenen tekrar orani kabaca %13. Her iki olayda da degisiklikler yalniz ubuntu joblarini ya da sicil dosyalarini etkiliyordu; hicbiri connections koduna ya da sifreleme yoluna dokunmadi, dolayisiyla regresyon degil kararsizlik olarak degerlendirildi. Onceki gozlemlerle ayni imza: ~10 sn civarinda DPAPI/kimlik testi, rerun ile gecis. Kok neden hala kesinlesmedi."
       ],
       "owner": "V6-AUD",
       "source_task_id": "V6-GOV-006",
