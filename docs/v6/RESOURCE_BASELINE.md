@@ -95,3 +95,20 @@ Bunun sonucu olarak **HWiNFO artık bekleyen bir referans değildir** ve `measur
 **Karar (V6-ADR-0064 / V6-CHG-0038):** V6-XPH-0001'in hedefi `V6-OPS-001` → **`V6-REL-004` (Host ve rollback)** olarak taşındı; `target_phase_id`, `owner` ve `due_phase_id` V6-REL'e güncellendi. **Kabul metni, severity (HIGH) ve `blocking=true` aynen korunmuştur** — bulgu bölünmemiş, hiçbir kapı gevşetilmemiştir. Projenin V6-XPH-0030/0031/0034'te kullandığı retarget kalıbı uygulanmış, kayıt evidence satırlarına yazılmıştır. `DEFERRED` statüsü bilinçli olarak **kullanılmamıştır**: faz kapanış gate'i yalnız OPEN/IN_PROGRESS/VALIDATING/REOPENED'ı blocking saydığı için DEFERRED, bulgunun V6-REL'i bloklamasını sessizce kaldırırdı.
 
 **Sonuç:** V6-OPS-001'i hedefleyen bulgu kalmadı (`report --phase V6-OPS` → OPS-001 hedefli: 0), görev kabul edilebilir. V6-REL fazı bir HIGH blocking bulgu daha taşır; V6-REL-004'te aktivasyon öncesi CPU canlı/araştırma ayrımı, ağır worker ve native thread bütçesi, GPU VRAM atfı ve canlı karar gecikmesi ölçülmek zorundadır. **Hiçbir bütçe doğrulanmış sayılmıyor, `componentsActivated=0` değişmedi, hiçbir bileşen aktive edilmedi.**
+
+## 24.12.2026 — Hosted runner gerçek kapasite ölçümü (V6-OPS-002, XPH-0016 kısmi)
+CLD-007'nin zaten onaylı bounded opt-in Ubuntu job'ı yeniden çalıştırıldı (CI `51646354396`, job `159642046862`, SUCCESS; `[cld007-linux-diagnostic]` marker, 5 dk tavan, yeni workflow/bağımlılık yok, CPU-only, ücretsiz). Ölçülen gerçek değerler:
+
+| Ölçüt | Ham | Okunabilir |
+|---|---|---|
+| `affinity_cpu_count` | 4 | 4 vCPU |
+| `mem_total_bytes` | 16.759.398.400 | 15,61 GiB |
+| `mem_available_bytes` | 15.353.102.336 | 14,30 GiB |
+| `disk_free_bytes` | 92.178.411.520 | **85,85 GiB** |
+| 16 × 256 KiB hash/I/O | wall 4.051.545 ns | 4,05 ms (süreç CPU 3,73 ms, peak RSS 31.852 KiB) |
+
+**Referans ile karşılaştırma — bir sapma var:** CLOUD_BACKTEST_PROTOCOL.md'nin 09.12.2026 referansı public runner için 4 vCPU/16 GB RAM diyor; ölçüm bunu doğruluyor. Ancak aynı referans "her ikisi **14 GB SSD**" diyor, oysa ölçülen boş disk **85,85 GiB** — yani kayıtlı referans gerçek kapasiteyi ciddi biçimde eksik gösteriyor. Bu, `assertRunnerCapacityMeasured`'ın referansı ölçüm yerine saymayı neden reddettiğinin somut gerekçesidir: protokolün kendi kuralı ("Gerçek kullanılabilir CPU/RAM/disk ve image overhead her job başlangıcında ölçülür") bu sapma yüzünden vardır. Referans satırı güncellenmedi — protokol metni ayrı bir kayıt konusudur; burada yalnız ölçülen değer ve sapma kaydedilmiştir.
+
+**Job'ın kendi beyanıyla ölçülmeyenler:** "No upload, real account quota, remote persistence, production lease or activation verified." Buna karşılık iki gerçek kanıt üretti: fiili child kesintisi + restart byte digest ve **iki bağımsız süreç yarışı + bayat rezervasyon vetosu** — yani atomik ortak lease'in sentetik ama gerçek koşan kanıtı.
+
+**V6-XPH-0016 durumu:** Kabul dört kalem istiyor. Karşılanan: **gerçek hosted kapasite** (yukarıdaki ölçüm) ve **atomik ortak lease'in** süreç-yarışı kanıtı. Karşılanmayan: **quant throughput** (hash/I/O örneği quant yükü değildir), **ölçülmüş soft deadline/upload rezervi** (job açıkça upload doğrulamadı), **timeout/OOM/disk enforcement** ve **gerçek hesap kotası**. Bulgu HIGH/blocking, VALIDATING olarak açık kalmaya devam ediyor; V6-OPS-002 `CI_PASSED`, DONE değil.
