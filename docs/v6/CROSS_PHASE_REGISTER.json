@@ -427,7 +427,8 @@
         "server/us/fundamental-research.ts",
         "Independent hardware activation prerequisite: V6-XPH-0001 (GOV-004 → OPS-001); not a same-source multi-target related_id.",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/48311901507",
-        "CI 48311901507/job 148330979534 failed in cross-phase validator: V6-XPH-0006 invalid related target. related_id is reserved for same-source multi-target findings; V6-XPH-0001 originates GOV-004, not AUD-004. Remove invalid structural link only; hardware blocker remains independent, referenced as evidence. No validator weakening."
+        "CI 48311901507/job 148330979534 failed in cross-phase validator: V6-XPH-0006 invalid related target. related_id is reserved for same-source multi-target findings; V6-XPH-0001 originates GOV-004, not AUD-004. Remove invalid structural link only; hardware blocker remains independent, referenced as evidence. No validator weakening.",
+        "24.12.2026 V6-OPS-002: shared/resource-optimization-contract.ts kabul kosullarini YAPISAL hale getirdi (72 test PASS, CI 51645734488 SUCCESS) fakat hicbirini OLCMEDI. Sozlesme, kabul icin olcumun bulunmasini sart kosar; olcumun kendisi ayri kanittir. Karsilanan: assertWorkerBudgetBounded butceyi LIVE+RESEARCH TOPLAMI uzerinden okur — bulgunun adlandirdigi bosluk tam olarak budur (her kapsam tek basina sinir icindeyken toplam asabilir); her kapsam sahip surecini ve native thread sinirini beyan etmek zorunda, null sinir sinirsiz demek oldugu icin reddedilir; assertQueueAgeBounded sinirli kuyruk yasini zorunlu kilar. Karsilanmayan: kendi retest_plan i \"OPS-001 confirmed target measurement\" ve OPS-006 pasif izleme istiyor; OPS-001 olcumu V6-XPH-0043 ile V6-REL-004 e tasindi, OPS-006 henuz yapilmadi. Bulgu CLOSED edilmedi."
       ],
       "finding_type": "RESOURCE_CONTROL",
       "target_phase_id": "V6-OPS",
@@ -1113,7 +1114,8 @@
         "V6-ADR-0031",
         "V6-CHG-0019",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/50658328050",
-        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50658328050/job/156315639457"
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50658328050/job/156315639457",
+        "24.12.2026 V6-OPS-002: shared/resource-optimization-contract.ts kabul kosullarini YAPISAL hale getirdi (72 test PASS, CI 51645734488 SUCCESS) fakat hicbirini OLCMEDI. Sozlesme, kabul icin olcumun bulunmasini sart kosar; olcumun kendisi ayri kanittir. Karsilanan: dort kalemin (gercek hosted kapasite/quant throughput, olculmus soft deadline/upload rezervi, timeout/OOM/disk enforcement, atomik ortak lease/kota) tamami yapisal olarak zorunlu; assertRunnerCapacityMeasured referans degerin olcum yerine gecmesini reddeder, assertHardLimitIsNotATarget 6 saati hedef saymayi engeller, assertSoftDeadlineLeavesUploadReserve olculmemis rezervle isi kabul etmez, assertGuardsEnforced DECLARED_ONLY guard i reddeder, assertLeaseAtomic cifte tahsisi reddeder, assertQuotaFailClosed UNKNOWN kotada fail-closed calisir. Karsilanmayan: gercek quant throughput, olculmus deadline/upload rezervi ve gercek timeout/OOM/disk enforcement kaniti hala yok. Bulgu CLOSED edilmedi."
       ],
       "finding_type": "CLOUD_RESOURCE",
       "target_phase_id": "V6-OPS",
@@ -1275,7 +1277,8 @@
       "evidence": [
         "docs/v6/CLOUD_BACKTEST_PROTOCOL.md",
         "V6-ADR-0006",
-        "V6-CHG-0003"
+        "V6-CHG-0003",
+        "24.12.2026 V6-OPS-002: shared/resource-optimization-contract.ts kabul kosullarini YAPISAL hale getirdi (72 test PASS, CI 51645734488 SUCCESS) fakat hicbirini OLCMEDI. Sozlesme, kabul icin olcumun bulunmasini sart kosar; olcumun kendisi ayri kanittir. Karsilanan: assertNoDynamicVramBorrowing tek talebi de es zamanli toplami da GPU_VRAM_GIB (3) sinirinda tutar, dynamicVramApproved sabit false; assertLeaseAtomic ve assertLeaseHistoryConsistent ortak lease i (iptal ve geri alma dahil) yapisal hale getirir; assertNoAutomaticHeavyLocalFallback otomatik agir yerel ve ucretli runner fallback ini reddeder, izinli tek yol onayli butce icinde CPU fallback tir. Karsilanmayan: \"OPS-001 gercek olcum\", GPU baskisi/iptal testi ve canli latency yok. Bulgu CLOSED edilmedi."
       ],
       "finding_type": "GPU_RESOURCE",
       "target_phase_id": "V6-OPS",
