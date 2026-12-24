@@ -361,6 +361,16 @@ jobs:
       - name: Bounded quant throughput, upload preparation and enforced guards
         timeout-minutes: 5
         run: python -I scripts/v6-ops002-runner-budget-diagnostic.py | tee ops002-runner-budget.json
+      - name: Prepare 4 MiB upload probe
+        timeout-minutes: 2
+        run: python -I scripts/v6-ops002-upload-probe.py
+      - name: OPS-002 measured artifact upload
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ops002-upload-probe
+          path: ops002-upload-probe.bin
+          retention-days: 1
+          compression-level: 0
 
   bqt002-qlib-preflight:
     name: BQT-002 Qlib Linux dependency preflight
