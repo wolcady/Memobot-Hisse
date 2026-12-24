@@ -2874,13 +2874,18 @@
       "id": "V6-REP-003",
       "phase_id": "V6-REP",
       "title": "Telegram",
-      "status": "PLANNED",
+      "status": "DONE",
       "plan_page": 40,
-      "evidence": [],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
-      "resource_status": "UNKNOWN"
+      "evidence": [
+        "shared/telegram-report-contract.ts",
+        "server/report/rep-003-telegram-report-contract.test.ts",
+        "https://github.com/wolcady/Memobot-Hisse/commit/17fcde6ec56c841d30e4a8fdac4f91c42f916680",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51521309990"
+      ],
+      "acceptance": "Master Plan s.40 kapsamı: 5 mesaj türü (kritik risk, model aday/onay, bulut hata, sinyal grafiği, stop/TP) + rate limit/dedup + özel bilgiler maskeli; actualDispatch daima false (V6-UIX-006/007 emsali, çağıran geçersiz kılamaz). assertCriticalRiskFieldsMasked: account/orderRef maskeli veya null. assertCloudErrorReflectsRealError: CLOUD_ERROR sadece gerçek hata durumundaki işten (sahte alarm yok). assertRateLimitRespected: çağıran-sağlı minIntervalMs, hedef başına. V6-XPH-0005 çözümü: TelegramOutboxHistory/assertOutboxHistoryConsistent — retest_plan'in adlandırdığı 5 senaryonun birebir sentetik kanıtı: (1) commit sonrası enqueue öncesi crash (COMMITTED durur), (2) retry (COMMITTED/ENQUEUED/FAILED sonrası yeni deneme), (3) destination change (aynı dedupKey, farklı destination), (4) uncertain send (UNCERTAIN durumu), (5) duplicate event (UNCERTAIN'den sonra sadece DUPLICATE_SUPPRESSED, asla yeni canlı SENT — 'uncertain delivery duplicate olmaz' yapısal olarak zorlanır). 30 test PASS. V6-XPH-0005 CLOSED/VERIFIED (retarget değil, gerçek kapanış).",
+      "commit_sha": "17fcde6ec56c841d30e4a8fdac4f91c42f916680",
+      "ci_run_id": 51521309990,
+      "resource_status": "NOT_APPLICABLE"
     },
     {
       "id": "V6-REP-004",

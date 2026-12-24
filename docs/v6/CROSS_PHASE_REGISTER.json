@@ -314,7 +314,7 @@
     {
       "id": "V6-XPH-0005",
       "title": "Opsiyon Telegram state commit ve enqueue arası crash penceresi",
-      "status": "OPEN",
+      "status": "CLOSED",
       "source_task_id": "V6-AUD-003",
       "target_task_id": "V6-REP-003",
       "relation": "AFFECTS",
@@ -325,7 +325,8 @@
       "evidence": [
         "docs/v6/AUD-003-UI-INVENTORY.md §4",
         "docs/v5-018-option-telegram.md",
-        "server/us/telegram.ts"
+        "server/us/telegram.ts",
+        "V6-ADR-0060: closed with synthetic crash/retry/destination-change/uncertain-send/duplicate-event outbox-history evidence at V6-REP-003 (shared/telegram-report-contract.ts assertOutboxHistoryConsistent; server/report/rep-003-telegram-report-contract.test.ts)."
       ],
       "finding_type": "REPORT_COMPATIBILITY",
       "target_phase_id": "V6-REP",
@@ -347,6 +348,29 @@
           "ci_run_id": null,
           "acceptance_evidence": [],
           "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        },
+        {
+          "status": "CLOSED",
+          "reason": "retest_plan explicitly names synthetic scenarios (\"Crash after commit before enqueue, retry, destination change, uncertain send and duplicate event tests\"), all of which are reproducible without live Telegram/broker access. TelegramOutboxHistory + assertOutboxHistoryConsistent models the exact state machine (COMMITTED/ENQUEUED/SENT/UNCERTAIN/FAILED/DUPLICATE_SUPPRESSED) and structurally forbids a live resend after an UNCERTAIN attempt, satisfying 'uncertain delivery duplicate olmaz'.",
+          "evidence": [
+            "shared/telegram-report-contract.ts",
+            "server/report/rep-003-telegram-report-contract.test.ts",
+            "https://github.com/wolcady/Memobot-Hisse/commit/17fcde6ec56c841d30e4a8fdac4f91c42f916680",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/51521309990"
+          ],
+          "commit_sha": "17fcde6ec56c841d30e4a8fdac4f91c42f916680",
+          "ci_run_id": 51521309990,
+          "acceptance_evidence": [
+            "'assertOutboxHistoryConsistent accepts crash-after-commit -> retry(enqueue) -> crash(failed) -> retry -> sent' PASS",
+            "'assertOutboxHistoryConsistent accepts an uncertain send correctly followed by a dedup-suppressed retry' PASS"
+          ],
+          "retest_evidence": [
+            "'assertOutboxHistoryConsistent rejects a second live send after an UNCERTAIN attempt' PASS",
+            "'assertOutboxHistoryConsistent rejects an attempt following a terminal SENT attempt' PASS",
+            "'buildTelegramDispatchSnapshot accepts the full synthetic V6-XPH-0005 crash/retry/dedup sequence embedded in a real snapshot' PASS"
+          ],
           "approval_ref": null,
           "deferred_to_task_id": null
         }

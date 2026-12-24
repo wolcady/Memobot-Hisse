@@ -2508,6 +2508,44 @@
       "impact": "No runtime/order/risk-gate/activation change; no new dependency; no live broker/market/cloud-provider connection. Closes the last cross-phase finding V6-REP-002 owns outright; V6-XPH-0004 (V6-REP-001) remains separately OPEN pending real evidence.",
       "acceptance": "Single existing CI (run 51519400496) SUCCESS; 29 new tests PASS including the full synthetic incomplete->timeout(failed)->retry->complete sequence; three governance validators clean.",
       "decision_id": "V6-ADR-0059"
+    },
+    {
+      "id": "V6-CHG-0034",
+      "title": "Close V6-XPH-0005 at V6-REP-003 with synthetic outbox crash/retry test evidence",
+      "status": "IMPLEMENTED",
+      "phase_id": "V6-REP",
+      "rationale": "V6-REP-003's Telegram dispatch-description module required an outbox-attempt lifecycle type; using it to prove V6-XPH-0005's named synthetic scenarios closes the finding rather than deferring it again.",
+      "evidence": [
+        "shared/telegram-report-contract.ts",
+        "server/report/rep-003-telegram-report-contract.test.ts",
+        "https://github.com/wolcady/Memobot-Hisse/commit/17fcde6ec56c841d30e4a8fdac4f91c42f916680",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51521309990"
+      ],
+      "owner": "V6-REP",
+      "source_task_id": "V6-REP-003",
+      "history": [
+        {
+          "status": "IMPLEMENTED",
+          "reason": "TelegramOutboxHistory + assertOutboxHistoryConsistent built and tested; V6-XPH-0005 closed.",
+          "evidence": [
+            "https://github.com/wolcady/Memobot-Hisse/commit/17fcde6ec56c841d30e4a8fdac4f91c42f916680",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/51521309990"
+          ],
+          "approval_ref": "V6-REP-003's own task scope (\"Telegram\") required a dispatch-description packaging/validation module; V6-XPH-0005's retest_plan (\"Crash after commit before enqueue, retry, destination change, uncertain send and duplicate event tests\") explicitly asks for synthetic, not live, evidence -- resolvable without real Telegram/broker access, same pattern as V6-XPH-0019 at V6-REP-002. Closing it with the test evidence this task's own module produces is the mechanical conclusion of the finding's own retest_plan, not a fresh judgment call; standing instruction \"devam bana sorman birşey olana kadar devam et\" covers it.",
+          "commit_sha": "17fcde6ec56c841d30e4a8fdac4f91c42f916680",
+          "ci_run_id": 51521309990
+        }
+      ],
+      "approval_ref": "V6-REP-003's own task scope (\"Telegram\") required a dispatch-description packaging/validation module; V6-XPH-0005's retest_plan (\"Crash after commit before enqueue, retry, destination change, uncertain send and duplicate event tests\") explicitly asks for synthetic, not live, evidence -- resolvable without real Telegram/broker access, same pattern as V6-XPH-0019 at V6-REP-002. Closing it with the test evidence this task's own module produces is the mechanical conclusion of the finding's own retest_plan, not a fresh judgment call; standing instruction \"devam bana sorman birşey olana kadar devam et\" covers it.",
+      "category": "SCOPE",
+      "affected_task_ids": [
+        "V6-REP-003"
+      ],
+      "before": "V6-XPH-0005 OPEN, non-blocking, targeting V6-REP-003, verification stale as VERIFIED despite status OPEN.",
+      "after": "V6-XPH-0005 CLOSED, verification VERIFIED, with passing synthetic test evidence for every retest_plan scenario.",
+      "impact": "No runtime/order/risk-gate/activation change. V6-REP phase-closure incoming-finding count reduced by one.",
+      "acceptance": "validate-v6-registers.py, v6-cross-phase.py self-test, v6-ci-gate.py verify/self-test all PASS after this change.",
+      "decision_id": "V6-ADR-0060"
     }
   ]
 }
