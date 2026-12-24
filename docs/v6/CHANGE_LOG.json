@@ -2950,7 +2950,7 @@
         "V6-XPH-0039",
         "V6-XPH-0042"
       ],
-      "approval_ref": "mekanik retarget: bulgularin kendi metinleri hedefi adlandiriyor (V6-XPH-0019 emsali)",
+      "approval_ref": "mekanik retarget: her iki bulgunun kendi kabul/retest metni hedef gorevi acikca adlandiriyor (V6-XPH-0019 emsali)",
       "history": [
         {
           "status": "IMPLEMENTED",
@@ -2958,7 +2958,7 @@
           "evidence": [
             "V6-ADR-0070"
           ],
-          "approval_ref": "mekanik retarget (V6-XPH-0019 emsali)",
+          "approval_ref": "mekanik retarget: her iki bulgunun kendi kabul/retest metni hedef gorevi acikca adlandiriyor (V6-XPH-0019 emsali)",
           "commit_sha": "4c3c936ffcff3a8a11540b319c1e16a0032a25d1",
           "ci_run_id": 51668427763
         }
