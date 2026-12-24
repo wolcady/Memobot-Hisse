@@ -157,3 +157,23 @@ Not: OOM kontrolü yalnız "sınırsız tahsis **tamamlanamaz**" şartını doğ
 | **Toplam** | **~6,8 sn** |
 
 Yani 4 MiB'lık bir artifact için soft deadline'ın bırakması gereken pay ~7 saniyedir ve artifact boyutuyla birlikte büyür. `assertSoftDeadlineLeavesUploadReserve`'ün ölçülmemiş rezervle işi kabul etmemesinin gerekçesi budur: pay, yuvarlama hatası mertebesinde değil.
+
+## 24.12.2026 — OPS-003 checkpoint round-trip: gerçek kalıcı depolamadan bayt bütünlüğü
+Yeni opt-in job `OPS-003 checkpoint round-trip through persistent storage` (CI `51658106883`, job `159681410055`, SUCCESS; `[ops003-checkpoint-roundtrip]` marker, 10 dk tavan, ubuntu-latest, yalnız stdlib, yeni npm/pip bağımlılığı yok).
+
+**Akış:** 4 × 262.144 baytlık deterministik parça + manifest yazıldı → gerçek artifact deposuna yüklendi → **yerel kopya silindi** (kurtarma yalnız depodan okuyabilsin diye) → geri indirildi → manifeste karşı doğrulandı.
+
+| Ölçüt | Sonuç |
+|---|---|
+| Doğrulanan parça | 4/4 |
+| Doğrulanan bayt | **1.048.576**, bayt bayt aynı |
+| Manifest bağlayıcı digest | `1ca891dc8b34a4f6…` — iki yanda birebir |
+| Depolanan boyut | 1.049.842 B |
+| GitHub'ın kendi digest'i | `sha256:763bf8edd872cae6…` |
+| Retention | `expired=false`, `expires_at 2026-12-25T20:06:24Z` (yapılandırılan 1 gün) |
+
+Doğrulama iki bağımsız tanığa dayanır: manifestteki digest ve baytların deterministik olarak yeniden üretilip karşılaştırılması. Kontrolün gerçekten ısırdığı yerelde kanıtlandı — tek bir parçada tek bayt çevrildiğinde `OPS-003 VERIFY FAIL: partition 2 digest changed in storage`, çıkış kodu 1.
+
+**V6-XPH-0015 bilançosu:** OPS-003 maddesi "gerçek yetkili kalıcı depolama/retention, checkpoint kurtarma, baytlar ve özgün bütünlük/retest" istiyordu — beşi de yukarıdaki koşuda gerçek kanıt taşıyor. Kabul metninin dört maddesi (manifest, atomik checksum, idempotent resume, eksik/çift/uyumsuz partition reddi) `shared/interruption-fallback-contract.ts` ile yapısal hale getirildi ve 46 testle kanıtlandı. VAL-001/002 paritesine dokunulmadı.
+
+**V6-XPH-0029 bilançosu:** Bu koşu onun "storage retention" kalemini karşılıyor (yukarıdaki `expires_at`). Karşılanmayan: **taze güvenilir hesap bütçesi ve kotası** — billing endpoint'i oturum proxy'si tarafından kapatıldığı için API ile doğrulanamıyor (`users/.../settings/billing/actions` → 403; `repos/.../actions/permissions` → 403). Repo public ve fork değil, dolayısıyla GitHub'ın belgelenmiş politikasına göre standart runner dakikası ücretsizdir, ancak bu politika bilgisidir, taze hesap kanıtı değildir. Bulgu HIGH/blocking açık kalıyor.

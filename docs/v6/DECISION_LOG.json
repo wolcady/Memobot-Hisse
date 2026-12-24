@@ -2607,6 +2607,49 @@
           "ci_run_id": 51652338452
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0067",
+      "title": "V6-XPH-0015 gercek round-trip kanitiyla CLOSED; V6-XPH-0029 acik kalir",
+      "status": "DONE",
+      "phase_id": "V6-OPS",
+      "owner": "V6-OPS",
+      "source_task_id": "V6-OPS-003",
+      "category": "RESOURCE",
+      "rationale": "V6-XPH-0015 in OPS-003 maddesi bes kalem sayar: gercek yetkili kalici depolama, retention, checkpoint kurtarma, baytlar ve ozgun butunluk/retest. Besi de gercek kanit tasiyor: deterministik parcalar gercek GitHub artifact deposuna yuklendi, YEREL KOPYA SILINDI (kurtarma yalniz depodan okuyabilsin diye), geri indirildi ve manifeste karsi 1.048.576 bayt bayt bayt ayni dogrulandi; retention expired=false ve expires_at ile olculdu. Butunluk kontrolunun gercekten isirdigi, tek bayt cevrilerek kanitlandi (VERIFY FAIL, cikis 1). Kabul metninin dort maddesi (manifest, atomik checksum, idempotent resume, eksik/cift/uyumsuz partition reddi) shared/interruption-fallback-contract.ts ile yapisal hale getirildi ve 46 testle kanitlandi. VAL-001/002 paritesine dokunulmadi. V6-XPH-0029 ise kapatilmiyor: OPS-003 maddesi taze guvenilir hesap butcesi ve kotasi istiyor, billing endpointi oturum proxysi tarafindan kapatildigi icin API ile dogrulanamiyor; repo public ve fork degil, standart runner dakikasi GitHub politikasina gore ucretsiz, ancak bu politika bilgisidir, taze hesap kaniti degildir.",
+      "alternatives": [
+        "XPH-0015 i de acik tutmak: bes kalemin besi de gercek olculmus kanit tasidigi icin gereksiz (reddedildi).",
+        "Iki bulguyu birlikte kapatmak: XPH-0029 un hesap butcesi kalemi dogrulanmadi, kanitsiz PASS olurdu (reddedildi).",
+        "Olcumu ileri bir goreve tasimak: round-trip burada fiilen yapilabilirdi ve yapildi (reddedildi).",
+        "XPH-0015 i gercek kanitla kapatmak, XPH-0029 u acik birakmak (secildi)."
+      ],
+      "consequences": "V6-XPH-0015 CLOSED/VERIFIED. V6-OPS-003 DONE edilemez cunku V6-XPH-0029 (HIGH, blocking) hala onu hedefliyor; gorev CI_PASSED kalir. XPH-0029 un kapanmasi icin sahibin taze GitHub billing/kota kaniti gerekir. Retention kalemi bu koşuyla karsilandi ve XPH-0029 un kanitina eklendi. Hicbir bütce degismedi, gercek egress yok, aktivasyon yok; is akisina besinci pinlenmis action (actions/download-artifact v4, SHA git ls-remote ile dogrulandi) eklendi, yeni npm/pip bagimliligi yoktur.",
+      "evidence": [
+        "shared/interruption-fallback-contract.ts",
+        "server/ops/ops-003-interruption-fallback-contract.test.ts (46 test PASS)",
+        "scripts/v6-ops003-checkpoint-roundtrip.py",
+        "docs/v6/RESOURCE_BASELINE.md 24.12.2026 OPS-003 bolumu",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51658106883",
+        "V6-XPH-0029"
+      ],
+      "approval_ref": "owner-approval 24.12.2026: \"Opt-in CI job'ini onayliyorum, olc\" (ayni olcum yaklasiminin OPS-003 karsiligi)",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "XPH-0015 bes kalemi gercek round-trip ile karsilandi; XPH-0029 acik birakildi.",
+          "evidence": [
+            "shared/interruption-fallback-contract.ts",
+            "server/ops/ops-003-interruption-fallback-contract.test.ts (46 test PASS)",
+            "scripts/v6-ops003-checkpoint-roundtrip.py",
+            "docs/v6/RESOURCE_BASELINE.md 24.12.2026 OPS-003 bolumu",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/51658106883"
+          ],
+          "approval_ref": "owner-approval 24.12.2026: \"Opt-in CI job'ini onayliyorum, olc\" (ayni olcum yaklasiminin OPS-003 karsiligi)",
+          "commit_sha": "8d6ed410d368efee945330ec3dc2c99e0573478f",
+          "ci_run_id": 51658106883
+        }
+      ]
     }
   ]
 }

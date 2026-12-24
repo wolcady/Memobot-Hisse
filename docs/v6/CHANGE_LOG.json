@@ -2791,6 +2791,48 @@
           "ci_run_id": 51652338452
         }
       ]
+    },
+    {
+      "id": "V6-CHG-0041",
+      "title": "V6-XPH-0015 CLOSED/VERIFIED; V6-OPS-003 CI_PASSED, XPH-0029 ile bloklu",
+      "status": "IMPLEMENTED",
+      "phase_id": "V6-OPS",
+      "owner": "V6-OPS",
+      "source_task_id": "V6-OPS-003",
+      "category": "RESOURCE",
+      "decision_id": "V6-ADR-0067",
+      "affected_task_ids": [
+        "V6-OPS-003"
+      ],
+      "before": "V6-XPH-0015 IN_PROGRESS HIGH blocking PENDING_VERIFICATION; V6-OPS-003 PLANNED.",
+      "after": "V6-XPH-0015 CLOSED, verification VERIFIED, kapanis history kaydi commit 8d6ed41 / CI 51658106883 ve yedi kalemlik retest kaniti ile. V6-OPS-003 CI_PASSED (DONE degil). V6-XPH-0029 degistirilmedi, retention kalemi icin kanit eklendi.",
+      "impact": "V6-OPS-003 u hedefleyen blocking bulgu sayisi ikiden bire indi. Gorev kabul edilemez durumda kalir. Runtime, order, risk-gate, butce ve aktivasyon davranisi degismedi; is akisina besinci pinlenmis action eklendi, yeni npm/pip bagimliligi yok.",
+      "rationale": "XPH-0015 in bes kalemi gercek olculdu; XPH-0029 un hesap butcesi/kotasi dogrulanamadi.",
+      "acceptance": "V6-ADR-0067 kosullari; XPH-0029 icin taze guvenilir hesap butcesi/kota kaniti.",
+      "evidence": [
+        "shared/interruption-fallback-contract.ts",
+        "server/ops/ops-003-interruption-fallback-contract.test.ts (46 test PASS)",
+        "scripts/v6-ops003-checkpoint-roundtrip.py",
+        "docs/v6/RESOURCE_BASELINE.md 24.12.2026 OPS-003 bolumu",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51658106883"
+      ],
+      "approval_ref": "owner-approval 24.12.2026: \"Opt-in CI job'ini onayliyorum, olc\" (ayni olcum yaklasiminin OPS-003 karsiligi)",
+      "history": [
+        {
+          "status": "IMPLEMENTED",
+          "reason": "Kapanis uygulandi, gorev CI_PASSED birakildi.",
+          "evidence": [
+            "shared/interruption-fallback-contract.ts",
+            "server/ops/ops-003-interruption-fallback-contract.test.ts (46 test PASS)",
+            "scripts/v6-ops003-checkpoint-roundtrip.py",
+            "docs/v6/RESOURCE_BASELINE.md 24.12.2026 OPS-003 bolumu",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/51658106883"
+          ],
+          "approval_ref": "owner-approval 24.12.2026: \"Opt-in CI job'ini onayliyorum, olc\" (ayni olcum yaklasiminin OPS-003 karsiligi)",
+          "commit_sha": "8d6ed410d368efee945330ec3dc2c99e0573478f",
+          "ci_run_id": 51658106883
+        }
+      ]
     }
   ]
 }

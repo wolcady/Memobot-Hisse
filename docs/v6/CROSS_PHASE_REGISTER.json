@@ -987,7 +987,7 @@
     {
       "id": "V6-XPH-0015",
       "title": "Kesintide checkpoint ve tam parça bütünlüğü",
-      "status": "IN_PROGRESS",
+      "status": "CLOSED",
       "source_task_id": "V6-GOV-005",
       "target_task_id": "V6-OPS-003",
       "relation": "BLOCKS",
@@ -1019,7 +1019,7 @@
       ],
       "finding_type": "CHECKPOINT_RESUME",
       "target_phase_id": "V6-OPS",
-      "verification": "PENDING_VERIFICATION",
+      "verification": "VERIFIED",
       "temporary_mitigation": "Plan kaydı; çalışma kodu/aktivasyon yok. Mevcut limitler ve güvenlik korunur.",
       "retest_plan": "Kesinti, expired/corrupt checkpoint, retry, CLD-006 artifact. CLD-006: repeat original integrity and interruption tests on authorized persistent artifact/checkpoint route, retention/expiry and verified restored bytes; VAL-001/002 scientific parity and PIT gates unchanged. CLD-007: verify actual authorized persistent storage/retention and lease, expiry, recovery/retry, original integrity tests and restored bytes; VAL-001/002 parity mandatory. V6-OPS-003: Actual authorized persistent storage/retention, checkpoint recovery, bytes and original integrity/retest mandatory; VAL-001/002 parity retained.",
       "due_phase_id": "V6-OPS",
@@ -1086,6 +1086,37 @@
           "acceptance_evidence": [],
           "retest_evidence": [],
           "approval_ref": "20.12.2026 — owner: 'onaylıyorum  val fazı için chat promptunu da hazırla' in direct response to scoped CLD-007 technical acceptance and active retarget XPH-0015/0029 to OPS-003, XPH-0016 to OPS-002 preserving HIGH blocking. No waiver, release or operational authorization.",
+          "deferred_to_task_id": null
+        },
+        {
+          "status": "CLOSED",
+          "reason": "OPS-003 maddesinin bes kalemi de gercek kanit tasiyor: gercek artifact deposuna yukleme, yerel kopyanin silinmesi, depodan geri okuma, 1.048.576 bayt bayt bayt ayni dogrulama ve olculmus retention. Kabul metninin dort maddesi 46 testle yapisal. V6-ADR-0067.",
+          "evidence": [
+            "shared/interruption-fallback-contract.ts",
+            "server/ops/ops-003-interruption-fallback-contract.test.ts (46 test PASS)",
+            "scripts/v6-ops003-checkpoint-roundtrip.py",
+            "docs/v6/RESOURCE_BASELINE.md 24.12.2026 OPS-003 bolumu",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/51658106883"
+          ],
+          "commit_sha": "8d6ed410d368efee945330ec3dc2c99e0573478f",
+          "ci_run_id": 51658106883,
+          "acceptance_evidence": [
+            "shared/interruption-fallback-contract.ts",
+            "server/ops/ops-003-interruption-fallback-contract.test.ts (46 test PASS)",
+            "scripts/v6-ops003-checkpoint-roundtrip.py",
+            "docs/v6/RESOURCE_BASELINE.md 24.12.2026 OPS-003 bolumu",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/51658106883"
+          ],
+          "retest_evidence": [
+            "Gercek yetkili kalici depolama: GitHub artifact deposu, 4 parca yuklendi (CI 51658106883 job 159681410055).",
+            "Retention olculdu: expired=false, expires_at 2026-12-25T20:06:24Z, yapilandirilan 1 gun; depolanan boyut 1.049.842 B, GitHub digest sha256:763bf8edd872cae6...",
+            "Checkpoint kurtarma: yerel kopya indirmeden ONCE silindi, kurtarma yalniz depodan okudu.",
+            "Baytlar: 4/4 parca, 1.048.576 bayt bayt bayt ayni; manifest baglayici digest 1ca891dc8b34a4f6... iki yanda birebir.",
+            "Ozgun butunluk/retest: iki bagimsiz tanik (manifest digesti + baytlarin deterministik yeniden uretimi). Kontrolun isirdigi kanitlandi: tek parcada tek bayt cevrildiginde VERIFY FAIL, cikis kodu 1.",
+            "Kabul metninin dort maddesi yapisal: assertManifestIntegrity (manifest, atomik checksum, eksik/cift/uyumsuz partition reddi), assertIdempotentResume (idempotent resume). 46 test PASS.",
+            "VAL-001/002 paritesine dokunulmadi."
+          ],
+          "approval_ref": "owner-approval 24.12.2026: \"Opt-in CI job'ini onayliyorum, olc\" (ayni olcum yaklasiminin OPS-003 karsiligi)",
           "deferred_to_task_id": null
         }
       ]
@@ -1987,7 +2018,8 @@
         "V6-ADR-0031",
         "V6-CHG-0019",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/50658328050",
-        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50658328050/job/156315639457"
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/50658328050/job/156315639457",
+        "24.12.2026 storage retention kalemi karsilandi: CI 51658106883 artifact ops003-checkpoint, expired=false, expires_at 2026-12-25T20:06:24Z (yapilandirilan 1 gun), 1.049.842 B, GitHub digest sha256:763bf8edd872cae6... Taze guvenilir hesap butcesi/kotasi HALA dogrulanmadi: billing endpointi oturum proxysi tarafindan kapatildi (users/.../settings/billing/actions 403, repos/.../actions/permissions 403). Repo public ve fork degil; standart runner dakikasi GitHub politikasina gore ucretsiz, ancak bu politika bilgisidir, taze hesap kaniti degildir."
       ],
       "finding_type": "ZERO_COST_BOUNDARY",
       "target_phase_id": "V6-OPS",

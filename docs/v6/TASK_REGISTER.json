@@ -2987,15 +2987,20 @@
       "id": "V6-OPS-003",
       "phase_id": "V6-OPS",
       "title": "Kesinti ve fallback",
-      "status": "PLANNED",
+      "status": "CI_PASSED",
       "plan_page": 41,
       "evidence": [
         "V6-XPH-0015 HIGH active blocking IN_PROGRESS; Actual authorized persistent storage/retention, checkpoint recovery, bytes and original integrity/retest mandatory; VAL-001/002 parity retained. V6-ADR-0031/V6-CHG-0019; https://github.com/wolcady/Memobot-Hisse/actions/runs/50658328050",
-        "V6-XPH-0029 HIGH active blocking IN_PROGRESS; Fresh trusted account budget, quota, storage retention, actual shared reservation/reconciliation/monitor/stop and SEC-006 byte-bound trusted egress mandatory; no real egress authorized. V6-ADR-0031/V6-CHG-0019; https://github.com/wolcady/Memobot-Hisse/actions/runs/50658328050"
+        "V6-XPH-0029 HIGH active blocking IN_PROGRESS; Fresh trusted account budget, quota, storage retention, actual shared reservation/reconciliation/monitor/stop and SEC-006 byte-bound trusted egress mandatory; no real egress authorized. V6-ADR-0031/V6-CHG-0019; https://github.com/wolcady/Memobot-Hisse/actions/runs/50658328050",
+        "shared/interruption-fallback-contract.ts",
+        "server/ops/ops-003-interruption-fallback-contract.test.ts (46 test PASS)",
+        "scripts/v6-ops003-checkpoint-roundtrip.py",
+        "docs/v6/RESOURCE_BASELINE.md 24.12.2026 OPS-003 bolumu",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51658106883"
       ],
       "acceptance": "Kesinti/kota/retention/checkpoint/artifact hatasında fail closed. Ayrıntı: docs/v6/CLOUD_BACKTEST_PROTOCOL.md; gerçek test kanıtı görevde eklenir.",
-      "commit_sha": null,
-      "ci_run_id": null,
+      "commit_sha": "8d6ed410d368efee945330ec3dc2c99e0573478f",
+      "ci_run_id": 51658106883,
       "resource_status": "UNKNOWN"
     },
     {
