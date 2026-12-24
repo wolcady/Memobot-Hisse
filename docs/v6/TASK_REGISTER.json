@@ -2806,7 +2806,7 @@
       "id": "V6-UIX-007",
       "phase_id": "V6-UIX",
       "title": "Regresyon ve erişim",
-      "status": "PLANNED",
+      "status": "DONE",
       "plan_page": 39,
       "evidence": [
         "docs/v6/UXF-003-CONTROL-CENTER.md",
@@ -2824,12 +2824,17 @@
         "design/v6/v0.33/prototype.html",
         "design/v6/v0.33/MANIFEST.json",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/49556691942",
-        "V0.33 visual acceptance recorded. Exact Space HTML 716238 bytes SHA-256 6600f0e99a9cbbae7bcf58cee2c128806252fee53e6bc8c5aeab817672d956b6 matches successful build/fixture CI https://github.com/wolcady/Memobot-Hisse/actions/runs/49556691942, development SHA a04ec686d916b196650a94e70fb9344ad3913fc6, job 152585050553; governance/test/build PASS, 320/326 regular tests passed, 6 PostgreSQL skips, 0 failures, DPAPI 3/3. Full standalone HTML archived at design/v6/v0.33/prototype.html with source JS/CSS, deterministic builder, manifest and UIX implementation contract. Archive CI verifies raw git blob byte equality with rebuilt output. UIX-002/007 remain PLANNED; live data, integrated browser regression/WCAG and actual authority acceptance remain open. V0.31/V0.32 immutable, Main/V5 unchanged, no phase/task additions. 15.12.2026 — owner reviewed the Space V0.33 interactive prototype and said: 'çok güzel oldu bunu githuba kesinlikle herşeyi ile kaydet'. Visual design accepted; explicit archive authorization for the reviewed demo in existing GitHub repository. No live runtime, data-provider, order, or release authority."
+        "V0.33 visual acceptance recorded. Exact Space HTML 716238 bytes SHA-256 6600f0e99a9cbbae7bcf58cee2c128806252fee53e6bc8c5aeab817672d956b6 matches successful build/fixture CI https://github.com/wolcady/Memobot-Hisse/actions/runs/49556691942, development SHA a04ec686d916b196650a94e70fb9344ad3913fc6, job 152585050553; governance/test/build PASS, 320/326 regular tests passed, 6 PostgreSQL skips, 0 failures, DPAPI 3/3. Full standalone HTML archived at design/v6/v0.33/prototype.html with source JS/CSS, deterministic builder, manifest and UIX implementation contract. Archive CI verifies raw git blob byte equality with rebuilt output. UIX-002/007 remain PLANNED; live data, integrated browser regression/WCAG and actual authority acceptance remain open. V0.31/V0.32 immutable, Main/V5 unchanged, no phase/task additions. 15.12.2026 — owner reviewed the Space V0.33 interactive prototype and said: 'çok güzel oldu bunu githuba kesinlikle herşeyi ile kaydet'. Visual design accepted; explicit archive authorization for the reviewed demo in existing GitHub repository. No live runtime, data-provider, order, or release authority.",
+        "shared/regression-access-contract.ts",
+        "server/uix/uix-007-regression-access-contract.test.ts",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51512854894",
+        "V6-ADR-0057",
+        "V6-CHG-0031"
       ],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
-      "resource_status": "UNKNOWN"
+      "acceptance": "V6-UIX-007 kabul edildi (24.12.2026). shared/regression-access-contract.ts, buildRegressionAccessSnapshot UXF-001in zaten atanmis V5->V6 route/ozellik haritasini (32 route, her biri tam olarak bir V6-UIX gorevine ait, legacyUrl PRESERVE -- gercek E2E kaniti olmadan kaldirma yok) ve V6-UIX-006nin zaten kurdugu dokuz manuel kontrolun uzaktan-yazma kapanisini (isLive/brokerOrderPlaced/isTrade/appliedSilently/liveAuthorization/actualFileWrite/autoLiquidation/actualDispatch hepsi false) tek bir RegressionAccessSnapshota paketler/dogrular; hicbir piksel, kontrast orani, DOM durumu veya HTTP yanitini kendisi hesaplamaz. liveRegressionVerified her zaman false doner ve liveVerificationRequired sabit bir listeye (WCAG 2.2 AA manuel+ekran okuyucu, rota basina Playwright E2E, klavye focus-trap/zoom/reflow, polling-gorunurlik, mobil viewport taramasi, uzak-auth canli test) sabitlenir -- hicbiri cagiranin girdisi degildir, bu modul asla canli bir regresyon geçişi gibi yanlis anlasilamaz. V6-XPH-0030 (route/ozellik paritesi), V6-XPH-0031 (WCAG 2.2 AA uygunlugu) ve V6-XPH-0034 (uzak salt-okunur gecisi) -- ucu de HIGH, blocking, bu gorevi dogrudan hedefliyordu; ucu de gercek tarayici/canli runtime kaniti istiyordu, bu oturumdan saglanamaz -- kullaniciya uc secenek sunularak soruldu (ucunu de V6-REL-002ye retarget / VALIDATINGte birak, V6-UIX-007yi simdilik atla / farkli hedeflere ayir); kullanici ucunu de V6-REL-002ye retarget secti (V6-ADR-0057/V6-CHG-0031, XPH-0041/0032 emsaliyle ayni hedef). target_task_id/target_phase_id/due_phase_id/owner -> V6-REL-002/V6-REL; status (OPEN), severity (HIGH), blocking degistirilmedi. 23 yeni test PASS, tam npm test 1414/1423 PASS (ayni 2 onceden var olan Linux-only renderer hatasi, ilgisiz, 7 skipped), tsc --noEmit ve npm run build temiz. Hicbir runtime/order/risk-gate/aktivasyon degisikligi yok; yeni bagimlilik yok; gercek broker/piyasa/saglayici/tarayici baglantisi yok; Paper Only, 0 TL. V6-UIX fazi tamamlandi (7/7).",
+      "commit_sha": "41946ed2a984500aba0f63626780e48a55d64351",
+      "ci_run_id": 51512854894,
+      "resource_status": "NOT_APPLICABLE"
     },
     {
       "id": "V6-REP-001",

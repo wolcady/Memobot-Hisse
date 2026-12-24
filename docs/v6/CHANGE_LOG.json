@@ -2394,6 +2394,45 @@
           "ci_run_id": null
         }
       ]
+    },
+    {
+      "id": "V6-CHG-0031",
+      "title": "Retarget V6-XPH-0030/0031/0034 to V6-REL-002 and accept V6-UIX-007 (Regresyon ve erisim) technically DONE",
+      "status": "IMPLEMENTED",
+      "phase_id": "V6-UIX",
+      "source_task_id": "V6-UIX-007",
+      "owner": "V6-UIX",
+      "category": "SCOPE",
+      "rationale": "V6-UIX-007 delivered a pure, CI-green static route-ownership and manual-access remote-write closure contract (shared/regression-access-contract.ts). V6-XPH-0030 (route/feature parity), V6-XPH-0031 (WCAG 2.2 AA conformance) and V6-XPH-0034 (remote read-only migration) all target it directly (HIGH, blocking) and all demand real browser/live-runtime evidence (Playwright E2E, manual keyboard/screen-reader pass, live auth tests) this sandboxed session cannot perform. scripts/v6-cross-phase.py correctly refused to mark V6-UIX-007 DONE while any of the three remained active against it. Owner chose to move all three blockers to V6-REL-002, the plan's own final regression gate, matching the V6-XPH-0041/0032 precedent and each finding's own retest_plan.",
+      "before": "V6-XPH-0030/0031/0034 open against V6-UIX-007 (HIGH, blocking); TASK_REGISTER.json V6-UIX-007 status PLANNED (blocked from DONE); V6-UIX 6/7 DONE.",
+      "after": "V6-XPH-0030/0031/0034 retain their status (OPEN), severity (HIGH) and blocking flag (not CLOSED/DEFERRED/waived); target_task_id V6-REL-002, target_phase_id/due_phase_id/owner V6-REL. TASK_REGISTER.json V6-UIX-007 status DONE (commit 41946ed2a984500aba0f63626780e48a55d64351 / CI 51512854894). V6-UIX 7/7 (phase complete), overall 128/146 (87.67%).",
+      "impact": "146 tasks/24 phases unchanged. No runtime wiring, order, broker call, risk-gate change, activation, paid resource or Main/V5 change. No real browser, Playwright, screen reader or live endpoint evidence introduced or claimed; the real retest (per-route E2E, WCAG 2.2 AA manual+automated conformance, live remote-auth test) is carried forward to V6-REL-002, not waived.",
+      "acceptance": "scripts/validate-v6-registers.py, scripts/v6-cross-phase.py self-test and scripts/v6-ci-gate.py verify PASS with the retargeted findings and the V6-UIX-007 status update; CI required steps (governance, npm test, npm run build) green.",
+      "decision_id": "V6-ADR-0057",
+      "affected_task_ids": [
+        "V6-UIX-007",
+        "V6-REL-002"
+      ],
+      "evidence": [
+        "docs/v6/CROSS_PHASE_REGISTER.json#V6-XPH-0030",
+        "docs/v6/CROSS_PHASE_REGISTER.json#V6-XPH-0031",
+        "docs/v6/CROSS_PHASE_REGISTER.json#V6-XPH-0034",
+        "V6-ADR-0057",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51512854894"
+      ],
+      "approval_ref": "User selected: \"Üçünü de V6-REL-002'ye retarget\" in response to AskUserQuestion presenting three options (retarget all three to V6-REL-002 / leave VALIDATING and skip V6-UIX-007 for now / split each to its own most-fitting phase).",
+      "history": [
+        {
+          "status": "IMPLEMENTED",
+          "reason": "V6-XPH-0030/0031/0034 retargeted under V6-ADR-0057; V6-UIX-007 accepted DONE; V6-UIX phase complete 7/7.",
+          "evidence": [
+            "V6-ADR-0057"
+          ],
+          "approval_ref": "User selected: \"Üçünü de V6-REL-002'ye retarget\" in response to AskUserQuestion presenting three options (retarget all three to V6-REL-002 / leave VALIDATING and skip V6-UIX-007 for now / split each to its own most-fitting phase).",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     }
   ]
 }

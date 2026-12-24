@@ -1918,23 +1918,25 @@
       "title": "V5 route ve işlev paritesi / V0.31",
       "status": "OPEN",
       "source_task_id": "V6-UXF-001",
-      "target_task_id": "V6-UIX-007",
+      "target_task_id": "V6-REL-002",
       "relation": "AFFECTS",
       "severity": "HIGH",
       "blocking": true,
-      "owner": "V6-UIX",
+      "owner": "V6-REL",
       "acceptance": "Every legacy route, 22 menu entries and 28 API contracts retain functional parity, deep links and authorization, report/Telegram compatibility; no removal before E2E evidence.",
       "evidence": [
         "docs/v6/UXF-001-NAVIGATION.md",
         "docs/v6/UXF-001-ROUTE-MAP.json",
-        "scripts/v6-uxf-navigation.py"
+        "scripts/v6-uxf-navigation.py",
+        "V6-ADR-0057",
+        "Retargeted to V6-REL-002 (Final regresyon): requires real browser/live-runtime evidence (Playwright E2E, WCAG 2.2 AA manual/screen-reader pass, live auth test) that this sandboxed session cannot produce. Original status/severity/blocking preserved; this finding is its own retest_plan already naming V6-REL-002."
       ],
       "finding_type": "UI_FUNCTION_PARITY",
-      "target_phase_id": "V6-UIX",
+      "target_phase_id": "V6-REL",
       "verification": "PENDING_VERIFICATION",
       "temporary_mitigation": "Preserve existing V5 routes and source; V0.31 reference only.",
       "retest_plan": "UIX-007/REL-002 browser, mocked API and authorization tests per route and feature, mobile/keyboard/theme/stale/error; REP-001/003/005 report and Telegram tests.",
-      "due_phase_id": "V6-UIX",
+      "due_phase_id": "V6-REL",
       "related_id": null,
       "history": [
         {
@@ -1959,11 +1961,11 @@
       "title": "V0.31 kontrast ve erişilebilir durumların gerçek tarayıcı kabulü",
       "status": "OPEN",
       "source_task_id": "V6-UXF-002",
-      "target_task_id": "V6-UIX-007",
+      "target_task_id": "V6-REL-002",
       "relation": "AFFECTS",
       "severity": "HIGH",
       "blocking": true,
-      "owner": "V6-UIX",
+      "owner": "V6-REL",
       "acceptance": "UIX-007 integrated computed contrast across all five themes, keyboard/focus/modal/drawer, responsive and state variants; verify UXF-006 prototype evidence and resolve real failures without unapproved visual changes. UIX-007 / XPH-0031 mandatory integrated WCAG 2.2 AA conformance evaluation: criterion-by-criterion A/AA coverage, all routes and complete user processes including five themes and responsive/mobile, manual keyboard/focus, screen reader/accessible names/status announcements, zoom/reflow, contrast (including previously excluded rendered samples), non-text controls, alternatives and error/state handling; automated checks plus manual evidence, justified N/A and remediation/retest of failures. Record results and limitations; no formal external certification claim or paid service. Preserve existing UIX-007 parity/remote read-only checks. REL-002 consumes final verification evidence; OPS-001 actual host/resource measurements separate.",
       "evidence": [
         "docs/v6/UXF-002-DESIGN-SYSTEM.md",
@@ -1973,14 +1975,16 @@
         "docs/v6/UXF-006-FINAL-RESULTS.json",
         "docs/v6/PHASE-08-CLOSE.md",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/49485887945",
-        "15.12.2026 — user: 'tamam bunu ekle uygun göreve sonrasında bu fazı kapatalım bda dan devam edicez biliyorsun oraya da bir devir promptu yaz'. Scoped V0.32 design/task closure authorization following verified technical results; not a statement of personal visual inspection, public release, runtime activation or WCAG conformance."
+        "15.12.2026 — user: 'tamam bunu ekle uygun göreve sonrasında bu fazı kapatalım bda dan devam edicez biliyorsun oraya da bir devir promptu yaz'. Scoped V0.32 design/task closure authorization following verified technical results; not a statement of personal visual inspection, public release, runtime activation or WCAG conformance.",
+        "V6-ADR-0057",
+        "Retargeted to V6-REL-002 (Final regresyon): requires real browser/live-runtime evidence (Playwright E2E, WCAG 2.2 AA manual/screen-reader pass, live auth test) that this sandboxed session cannot produce. Original status/severity/blocking preserved; this finding is its own retest_plan already naming V6-REL-002."
       ],
       "finding_type": "UI_ACCESSIBILITY",
-      "target_phase_id": "V6-UIX",
+      "target_phase_id": "V6-REL",
       "verification": "PENDING_VERIFICATION",
       "temporary_mitigation": "V0.32 scoped prototype acceptance; sampled browser evidence only, integrated WCAG 2.2 AA evaluation remains mandatory.",
       "retest_plan": "UXF-006 prototype browser/contrast remains mandatory in its own task evidence; UIX-007 integration retests 320/390/820/1440 widths, keyboard, focus, theme, reduced motion and error/empty/stale states; user review for visual correction. UIX-007 / XPH-0031 mandatory integrated WCAG 2.2 AA conformance evaluation: criterion-by-criterion A/AA coverage, all routes and complete user processes including five themes and responsive/mobile, manual keyboard/focus, screen reader/accessible names/status announcements, zoom/reflow, contrast (including previously excluded rendered samples), non-text controls, alternatives and error/state handling; automated checks plus manual evidence, justified N/A and remediation/retest of failures. Record results and limitations; no formal external certification claim or paid service. Preserve existing UIX-007 parity/remote read-only checks. REL-002 consumes final verification evidence; OPS-001 actual host/resource measurements separate.",
-      "due_phase_id": "V6-UIX",
+      "due_phase_id": "V6-REL",
       "related_id": null,
       "history": [
         {
@@ -2090,23 +2094,25 @@
       "title": "Grafik ve manuel yetki: V5 uzak yazma istisnalarının V6 salt-okunur geçişi",
       "status": "OPEN",
       "source_task_id": "V6-UXF-005",
-      "target_task_id": "V6-UIX-007",
+      "target_task_id": "V6-REL-002",
       "relation": "BLOCKS",
       "severity": "HIGH",
       "blocking": true,
-      "owner": "V6-UIX",
+      "owner": "V6-REL",
       "acceptance": "Actual server-side authenticated local write and remote GET/HEAD-only authorization for every POST/action including legacy portfolio/research/watchdog approve exceptions; direct negative requests, CSRF/identity, DPAPI, critical reauth/audit, no order permission expansion; chart/feature parity and kill semantics verified.",
       "evidence": [
         "docs/v6/UXF-005-CHART-MANUAL.md",
         "docs/v6/UXF-005-MANUAL-CONTRACT.json",
-        "scripts/v6-uxf-manual.py"
+        "scripts/v6-uxf-manual.py",
+        "V6-ADR-0057",
+        "Retargeted to V6-REL-002 (Final regresyon): requires real browser/live-runtime evidence (Playwright E2E, WCAG 2.2 AA manual/screen-reader pass, live auth test) that this sandboxed session cannot produce. Original status/severity/blocking preserved; this finding is its own retest_plan already naming V6-REL-002."
       ],
       "finding_type": "UI_AUTHORITY_MIGRATION",
-      "target_phase_id": "V6-UIX",
+      "target_phase_id": "V6-REL",
       "verification": "PENDING_VERIFICATION",
       "temporary_mitigation": "Design contract only; existing V5 runtime untouched; remote read-only target not yet enforced.",
       "retest_plan": "UIX-002/003/005/006 chart and control implementation; UIX-007 direct endpoint/action and browser E2E, remote deny, local allowed only under gates; OPS-004/005, EXE and REL-002 final safety retests.",
-      "due_phase_id": "V6-UIX",
+      "due_phase_id": "V6-REL",
       "related_id": null,
       "history": [
         {

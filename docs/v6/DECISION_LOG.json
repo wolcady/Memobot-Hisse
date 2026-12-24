@@ -2220,6 +2220,43 @@
           "ci_run_id": null
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0057",
+      "title": "Retarget V6-XPH-0030/0031/0034 to V6-REL-002 and accept V6-UIX-007 on its static route/access closure contract",
+      "status": "DONE",
+      "phase_id": "V6-UIX",
+      "rationale": "V6-UIX-007 (\"Regresyon ve erisim\") is directly targeted by three HIGH, blocking cross-phase findings: V6-XPH-0030 (V5 route/feature parity, requires real browser + mocked-API E2E per route), V6-XPH-0031 (integrated WCAG 2.2 AA conformance, requires real rendered contrast, manual keyboard/focus, screen reader evaluation), and V6-XPH-0034 (V5->V6 remote read-only migration, requires actual live authenticated/unauthenticated endpoint tests). None can be produced by this sandboxed session: there is no live rendered application to drive with Playwright, no screen reader to query, and no deployed remote endpoint to probe for auth. Each finding own retest_plan already names V6-REL-002 (\"Final regresyon\") as the consuming gate, matching the V6-XPH-0041/0032/0033 precedent of retargeting owner-approved blocking findings to the plan own final-regression/model-approval gates rather than closing or deferring them.",
+      "evidence": [
+        "docs/v6/CROSS_PHASE_REGISTER.json",
+        "V6-XPH-0030, V6-XPH-0031, V6-XPH-0034",
+        "shared/regression-access-contract.ts",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51512854894"
+      ],
+      "owner": "V6-UIX",
+      "source_task_id": "V6-UIX-007",
+      "approval_ref": "User selected: \"Üçünü de V6-REL-002'ye retarget\" in response to AskUserQuestion presenting three options (retarget all three to V6-REL-002 / leave VALIDATING and skip V6-UIX-007 for now / split each to its own most-fitting phase).",
+      "category": "SCOPE",
+      "alternatives": [
+        "Leave all three VALIDATING and skip V6-UIX-007 for now (phase would not reach 7/7).",
+        "Split each finding to its own most-fitting phase individually (e.g. OPS-004/005, EXE) instead of a single consolidated retarget to V6-REL-002."
+      ],
+      "consequences": "V6-XPH-0030/0031/0034 keep their original status (OPEN), severity (HIGH) and blocking flag; only target_task_id/target_phase_id/due_phase_id/owner move to V6-REL-002/V6-REL. No CLOSED/DEFERRED/waived. V6-UIX-007 is accepted DONE on its own static closure contract (route ownership + manual-access remote-write closure), which computes no pixel, contrast ratio, DOM state or HTTP response and explicitly records (never claims done) the live-verification work that remains: WCAG manual/screen-reader pass, per-route Playwright E2E, keyboard focus-trap/zoom/reflow, polling-visibility toggle, mobile viewport sweep, remote-auth live test. V6-REL-002 now consumes all of V6-XPH-0030/0031/0032/0033/0034/0041 as its final regression/model-approval evidence set.",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "User-approved retarget of three blocking findings to V6-REL-002; V6-UIX-007 accepted on its static closure contract.",
+          "approval_ref": "User selected: \"Üçünü de V6-REL-002'ye retarget\"",
+          "evidence": [
+            "docs/v6/CROSS_PHASE_REGISTER.json#V6-XPH-0030",
+            "docs/v6/CROSS_PHASE_REGISTER.json#V6-XPH-0031",
+            "docs/v6/CROSS_PHASE_REGISTER.json#V6-XPH-0034"
+          ],
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     }
   ]
 }
