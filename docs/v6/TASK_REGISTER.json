@@ -2891,13 +2891,18 @@
       "id": "V6-REP-004",
       "phase_id": "V6-REP",
       "title": "Run bağlantı ve ilerleme",
-      "status": "PLANNED",
+      "status": "DONE",
       "plan_page": 40,
-      "evidence": [],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
-      "resource_status": "UNKNOWN"
+      "evidence": [
+        "shared/project-tracking-contract.ts",
+        "server/report/rep-004-project-tracking-contract.test.ts",
+        "https://github.com/wolcady/Memobot-Hisse/commit/a52295f11018bf804033e2bf25f7dce9334c205d",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51526385683"
+      ],
+      "acceptance": "Master Plan s.40 kapsamı birebir: GitHub run/commit/model/experiment bağlantıları + ilerleme hesaplamasında görev CI vs gölge/aktivasyon ayrımı + özel işlem sonucu public issue'da yok. (1) Bağlantılar: zaten üretilmiş kimlikleri paketler/doğrular, hiçbirini hesaplamaz; commit SHA sicil şemasının kendi 40-hex kalıbıyla doğrulanır, runId pozitif tam sayı, assertEveryRunLinkHasCommitLink bir run referansının kendi commit referansı olmadan durmasını reddeder (bağlantısız CI iddiası yok); model/experiment bağlantılarında (engine, id) tekrarı reddedilir (ModelStatus V6-LRN model-registry-contract.ts'ten, ExperimentCompleteness V6-LRN-004 champion-challenger-contract.ts'ten yeniden kullanıldı). (2) İlerleme ayrımı — bu görevin asıl kuralı: TaskCiState (NOT_STARTED/CI_PENDING/CI_PASSED/ACCEPTED_DONE) ve DeploymentState (NOT_DEPLOYED/SHADOW/ACTIVATED) tamamen ayrı iki eksendir. assertDeploymentStateHasOwnEvidence: SHADOW kendi shadowEvidenceRef'ini, ACTIVATED ise V6-RSK'nin zaten hesapladığı ALLOWED releaseActivationGate sonucunu taşımak zorundadır (bu modül kapıyı yeniden çalıştırmaz, V6-ORC-006 compareDecisionTrailProvenance disiplini); NOT_DEPLOYED hiçbirini taşıyamaz (sessiz iddia yok); BLOCKED bir kapı aktivasyon kanıtı sayılmaz. assertDeploymentNeverExceedsCi: ACCEPTED_DONE olmayan görev gölgede/canlıda sayılamaz. computeProgressTotals ciAccepted/shadow/activated sayaçlarını hiçbir koşulda tek bir ilerleme rakamına toplamaz. (3) Public gizlilik: docs/v6/SEC-006-PUBLIC-POLICY.json'un izinli (6) ve yasaklı (8) içerik sözlükleri birebir yeniden kullanıldı; assertNoPrivateTradeResultInPublicIssue fail-closed — yasaklı sınıf (PRIVATE_TRADES dahil), gerçekleşmiş işlem verisi (REAL/PAPER, shared/trade-data-privacy.ts TradeDataClass) ve sınıflandırılmamış (UNKNOWN) veri public yüzeye çıkamaz; yalnız SIMULATED/INDICATIVE izinli bir sınıf altında geçebilir. 42 test PASS. CROSS_PHASE_REGISTER'da bu görevi hedefleyen kayıt yok (görev başlamadan önce ve kapatılmadan önce doğrulandı).",
+      "commit_sha": "a52295f11018bf804033e2bf25f7dce9334c205d",
+      "ci_run_id": 51526385683,
+      "resource_status": "NOT_APPLICABLE"
     },
     {
       "id": "V6-REP-005",
