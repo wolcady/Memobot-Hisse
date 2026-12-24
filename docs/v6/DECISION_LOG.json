@@ -2440,6 +2440,40 @@
         }
       ],
       "supersedes": null
+    },
+    {
+      "id": "V6-ADR-0063",
+      "title": "Close the thermal/throttling test items on 5 days of owner-observed continuous uptime",
+      "status": "DONE",
+      "phase_id": "V6-OPS",
+      "rationale": "The thermal question carried two open threads: the 17-18.12.2026 HWiNFO reading was light-use only and explicitly not an OPS acceptance, and measure-host-baseline.ps1 returned package power/temperature as UNKNOWN because no OpenHardwareMonitor WMI provider is installed and the ACPI thermal zone is not exposed. The owner reports the target host has now run continuously for 5 days with no thermal problem and closes these items. Five days of uninterrupted 7/24 operation is materially stronger evidence of sustained thermal stability than any single short reading this project could take, and the earlier diagnostic already showed no thermal throttling with ample headroom (package 43-49 C average/instant, core max 55 C, package power max ~55 W against PL1 65 W / PL2 219 W; GPU 49 C, hotspot max 68.6 C, WHEA 0).",
+      "evidence": [
+        "docs/v6/RESOURCE_BASELINE.md#24.12.2026",
+        "DONANIM.md#17-18.12.2026"
+      ],
+      "owner": "V6-OPS",
+      "source_task_id": "V6-OPS-001",
+      "category": "RESOURCE",
+      "alternatives": [
+        "Install an OpenHardwareMonitor/LibreHardwareMonitor WMI provider so the script can read package power and per-core temperature directly -- declined; it would add a dependency and the owner's sustained-uptime observation already answers the question.",
+        "Run a dedicated stress/thermal load test -- declined; DONANIM.md already states a separate concurrent stress test is not required, and 5 days of real operation is the evidence the owner accepts instead."
+      ],
+      "consequences": "Thermal behaviour and throttling are no longer an open measurement item and HWiNFO is no longer needed as a pending reference for them. Scope of what this closes: sustained thermal stability at the host's CURRENT load, which is desktop use plus the Kripto bot. It does not exercise Hisse's own heavy local components (backtest, Optuna, ML, GPU inference), which do not exist on this host yet; if those are ever activated, thermal behaviour under that specific load is covered by the normal passive monitoring and back-pressure rules in DONANIM.md, not by a new gate. No budget, runtime, order, risk-gate or activation change. V6-XPH-0001 stays IN_PROGRESS and blocking for its remaining parts: per-process live/research RAM split, worker/native-thread budget under real load, and live decision latency -- all of which need the Hisse bot running.",
+      "approval_ref": "Owner confirmation 24.12.2026: \"bilgisayar 5 gundur acik ve sicaklik hic problem olmadi kapat artik o testleri falan uygun sekilde\" -- the machine has been running continuously for 5 days with no thermal problem; the owner closes the thermal/temperature test items.",
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Owner closed the thermal/throttling items on 5 days of continuous uptime with no thermal problem.",
+          "approval_ref": "Owner confirmation 24.12.2026: \"bilgisayar 5 gundur acik ve sicaklik hic problem olmadi kapat artik o testleri falan uygun sekilde\" -- the machine has been running continuously for 5 days with no thermal problem; the owner closes the thermal/temperature test items.",
+          "evidence": [
+            "docs/v6/RESOURCE_BASELINE.md#24.12.2026",
+            "DONANIM.md#17-18.12.2026"
+          ],
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ],
+      "supersedes": null
     }
   ]
 }

@@ -2622,6 +2622,42 @@
       "impact": "No budget, runtime, order, risk-gate or activation change. V6-XPH-0001 blocking, V6-RISK-0011 OPEN and BASE-DESKTOP-001/003 UNKNOWN all unchanged; F: free space and the 150 GB + WAL + staging fit remain unmeasured.",
       "acceptance": "validate-v6-registers.py, v6-cross-phase.py self-test and v6-ci-gate.py verify/self-test all PASS after this change.",
       "decision_id": "V6-ADR-0062"
+    },
+    {
+      "id": "V6-CHG-0037",
+      "title": "Record owner closure of thermal/throttling items on 5 days of continuous uptime",
+      "status": "IMPLEMENTED",
+      "phase_id": "V6-OPS",
+      "rationale": "Records the owner's sustained-uptime observation so the thermal question rests on a recorded decision with an explicit scope, instead of leaving HWiNFO as an indefinitely pending reference.",
+      "evidence": [
+        "docs/v6/RESOURCE_BASELINE.md#24.12.2026",
+        "DONANIM.md#17-18.12.2026"
+      ],
+      "owner": "V6-OPS",
+      "source_task_id": "V6-OPS-001",
+      "history": [
+        {
+          "status": "IMPLEMENTED",
+          "reason": "RESOURCE_BASELINE.md gains a thermal closure note stating what the 5-day uptime does and does not cover.",
+          "evidence": [
+            "docs/v6/RESOURCE_BASELINE.md#24.12.2026",
+            "DONANIM.md#17-18.12.2026"
+          ],
+          "approval_ref": "Owner confirmation 24.12.2026: \"bilgisayar 5 gundur acik ve sicaklik hic problem olmadi kapat artik o testleri falan uygun sekilde\" -- the machine has been running continuously for 5 days with no thermal problem; the owner closes the thermal/temperature test items.",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ],
+      "approval_ref": "Owner confirmation 24.12.2026: \"bilgisayar 5 gundur acik ve sicaklik hic problem olmadi kapat artik o testleri falan uygun sekilde\" -- the machine has been running continuously for 5 days with no thermal problem; the owner closes the thermal/temperature test items.",
+      "category": "RESOURCE",
+      "affected_task_ids": [
+        "V6-OPS-001"
+      ],
+      "before": "Thermal open on two threads: HWiNFO light-use reading explicitly not an OPS acceptance, and package power/temperature UNKNOWN in measure-host-baseline.ps1.",
+      "after": "Thermal and throttling closed by owner on 5 days of continuous uptime with no thermal problem, scoped to the host's current load (desktop plus Kripto bot); Hisse's own heavy components are not yet on this host and fall under normal passive monitoring if ever activated.",
+      "impact": "No budget, runtime, order, risk-gate or activation change. V6-XPH-0001 stays IN_PROGRESS and blocking for per-process RAM split, worker budget under load and live decision latency.",
+      "acceptance": "validate-v6-registers.py, v6-cross-phase.py self-test and v6-ci-gate.py verify/self-test all PASS after this change.",
+      "decision_id": "V6-ADR-0063"
     }
   ]
 }
