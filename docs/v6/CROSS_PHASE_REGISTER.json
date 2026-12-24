@@ -1093,7 +1093,7 @@
     {
       "id": "V6-XPH-0016",
       "title": "Hosted runner kapasitesi ve süre bütçesi",
-      "status": "VALIDATING",
+      "status": "CLOSED",
       "source_task_id": "V6-GOV-005",
       "target_task_id": "V6-OPS-002",
       "relation": "BLOCKS",
@@ -1123,7 +1123,7 @@
       ],
       "finding_type": "CLOUD_RESOURCE",
       "target_phase_id": "V6-OPS",
-      "verification": "PENDING_VERIFICATION",
+      "verification": "VERIFIED",
       "temporary_mitigation": "Plan kaydı; çalışma kodu/aktivasyon yok. Mevcut limitler ve güvenlik korunur.",
       "retest_plan": "Benchmark, timeout/OOM/disk guard, lease, CLD-007 kota. CLD-007: verify actual authorized hosted capacity/throughput, measured deadline/upload reserve, timeout/OOM/disk guards, atomic shared lease and quota with XPH-0029; retain fail-closed behavior and no paid fallback. V6-OPS-002: Actual hosted capacity/quant throughput, soft deadline/upload reserve, timeout/OOM/disk enforcement and shared atomic lease/quota mandatory; synthetic runner measurement only.",
       "due_phase_id": "V6-OPS",
@@ -1174,6 +1174,34 @@
           "acceptance_evidence": [],
           "retest_evidence": [],
           "approval_ref": "20.12.2026 — owner: 'onaylıyorum  val fazı için chat promptunu da hazırla' in direct response to scoped CLD-007 technical acceptance and active retarget XPH-0015/0029 to OPS-003, XPH-0016 to OPS-002 preserving HIGH blocking. No waiver, release or operational authorization.",
+          "deferred_to_task_id": null
+        },
+        {
+          "status": "CLOSED",
+          "reason": "OPS-002 maddesinin bes kaleminden dordu gercek olculmus kanit tasiyor (hosted kapasite, quant throughput, timeout/OOM/disk enforcement, upload rezervi); besinci kalemin lease yarisi CLD-007 sentetik surec-yarisi kanitiyla maddenin kendi \"synthetic runner measurement only\" standardinda karsilandi. Kota yarisi bu bulgunun konusu degildir: retest_plan onu \"quota with XPH-0029\" diye adlandirir ve V6-XPH-0029 HIGH/blocking olarak V6-OPS-003 te acik kalir. V6-ADR-0066.",
+          "evidence": [
+            "docs/v6/RESOURCE_BASELINE.md 24.12.2026 OPS-002 bolumleri",
+            "V6-ADR-0066",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/51650534262",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/51652338452"
+          ],
+          "commit_sha": "0ab4871f2652f1efa6bb6a1ab4db6da5b35c2141",
+          "ci_run_id": 51652338452,
+          "acceptance_evidence": [
+            "docs/v6/RESOURCE_BASELINE.md 24.12.2026 OPS-002 bolumleri",
+            "V6-ADR-0066",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/51650534262",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/51652338452"
+          ],
+          "retest_evidence": [
+            "Gercek hosted kapasite: 4 vCPU, 15,61 GiB RAM, 85,85 GiB bos disk (CI 51646354396).",
+            "Quant throughput: 1.336.960 ornek/sn, 120.000 ornek, wall 89,76 ms (CI 51650534262).",
+            "Guard enforcement gercek cocuk sureclerde: TIMEOUT gozlenen 2.003.117.241 ns; OOM RLIMIT_AS MEMORY_ERROR rc=7; DISK RLIMIT_FSIZE rc=8 (CI 51650534262).",
+            "Upload rezervi: yerel hazirlik 4,78 sn + ag upload ~2 sn (+-1 sn, adim damgasi cozunurlugu) = ~6,8 sn / 4 MiB (CI 51652338452 job 159663145493 adim 6).",
+            "Atomik ortak lease: iki bagimsiz surec yarisi ve bayat rezervasyon vetosu (CLD-007).",
+            "60-120 dk hedef ve 6 saat hard limit assertHardLimitIsNotATarget ile yapisal olarak zorlanir."
+          ],
+          "approval_ref": "owner-approval 24.12.2026: \"Opt-in CI job'ini onayliyorum, olc\"",
           "deferred_to_task_id": null
         }
       ]

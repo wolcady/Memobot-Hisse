@@ -137,3 +137,23 @@ Sahip onaylı yeni opt-in job `OPS-002 bounded runner budget diagnostic` (CI `51
 Not: OOM kontrolü yalnız "sınırsız tahsis **tamamlanamaz**" şartını doğrular ve mekanizmayı sınıflandırır. Bu bilinçliydi — çalışma alanında mekanizma `INTERPRETER_ABORT` iken gerçek runner'da `MEMORY_ERROR` çıktı; ortama özgü bir sonuç koda gömülseydi test ya burada ya CI'da yanlış davranırdı.
 
 **V6-XPH-0016 güncel durum:** Kabul/retest kalemlerinden **karşılananlar**: gerçek hosted CPU/RAM/disk kapasitesi (24.12 önceki ölçüm), **gerçek quant throughput**, **timeout/OOM/disk enforcement**, atomik ortak lease'in süreç-yarışı kanıtı (CLD-007), 60–120 dk hedef ve 6 saat hard limitin yapısal zorlanması. **Karşılanmayanlar**: (1) ağ üzerinden artifact upload süresi — `actions/upload-artifact` gerektiriyor, pinlenmiş commit SHA'sı bu oturumdan doğrulanamadığı için adım bilerek eklenmedi, doğrulanmamış SHA pinlenmedi; (2) gerçek hesap kotası/entitlement — repo **public** ve fork değil, dolayısıyla GitHub'ın belgelenmiş politikasına göre standart runner dakikası ücretsizdir, ama bu politika bilgisidir, API ile doğrulanmış kota değildir (billing endpoint'i oturum proxy'si tarafından kapatılmıştır). Bulgu HIGH/blocking **VALIDATING** olarak açık; V6-OPS-002 `CI_PASSED`, DONE değil.
+
+## 24.12.2026 — Ölçülen artifact upload rezervi (XPH-0016 son kalem)
+`actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02` (v4) adımı eklendi ve ölçüm yapıldı: CI `51652338452`, job `159663145493`, adım 6 **19:28:34Z → 19:28:36Z = ~2 saniye**, 4 MiB sıkıştırılamaz yük, `compression-level: 0`, `retention-days: 1`.
+
+**SHA doğrulaması:** `git ls-remote https://github.com/actions/upload-artifact refs/tags/v4` → `ea165f8d65b6e75b540449e92b4886f43607fa02`, peeled ref yok, yani v4 lightweight tag ve bu değer doğrudan commit SHA'sı. Yöntem projenin kendi onaylı pinlerine karşı çapraz doğrulandı: aynı komut `actions/checkout` v4 için `11d5960a3267…` ve `actions/setup-python` v5 için `a26af69be951…` döndürdü — ikisi de `ci.yml`'de hâlihazırda pinli değerlerle birebir aynı.
+
+**Ölçümün sınırı açıkça kaydedilir:** GitHub adım damgaları 1 saniye çözünürlüktedir, dolayısıyla 2 sn değeri ±1 sn hassasiyetindedir ve action'ın kendi başlatma süresini içerir. Bu bir alt sınır değil, kaba bir üst gözlemdir.
+
+**Artifact'ı dışarı çıkarmanın toplam maliyeti (4 MiB, en kötü hâl):**
+
+| Aşama | Süre |
+|---|---|
+| Yazma + `os.sync()` | 4,67 sn |
+| gzip (oran 1,0; yük rastgele) | 0,10 sn |
+| sha256 digest | 0,004 sn |
+| **Yerel hazırlık toplamı** | **4,78 sn** |
+| Ağ üzerinden upload | **~2 sn** (±1 sn) |
+| **Toplam** | **~6,8 sn** |
+
+Yani 4 MiB'lık bir artifact için soft deadline'ın bırakması gereken pay ~7 saniyedir ve artifact boyutuyla birlikte büyür. `assertSoftDeadlineLeavesUploadReserve`'ün ölçülmemiş rezervle işi kabul etmemesinin gerekçesi budur: pay, yuvarlama hatası mertebesinde değil.

@@ -2965,17 +2965,22 @@
       "id": "V6-OPS-002",
       "phase_id": "V6-OPS",
       "title": "Kaynak optimizasyonu",
-      "status": "CI_PASSED",
+      "status": "DONE",
       "plan_page": 41,
       "evidence": [
         "V6-XPH-0016 HIGH active blocking VALIDATING; Actual hosted capacity/quant throughput, soft deadline/upload reserve, timeout/OOM/disk enforcement and shared atomic lease/quota mandatory; synthetic runner measurement only. V6-ADR-0031/V6-CHG-0019; https://github.com/wolcady/Memobot-Hisse/actions/runs/50658328050",
         "shared/resource-optimization-contract.ts",
         "server/ops/ops-002-resource-optimization-contract.test.ts (72 test PASS)",
-        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51645734488"
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51645734488",
+        "scripts/v6-ops002-runner-budget-diagnostic.py",
+        "scripts/v6-ops002-upload-probe.py",
+        "docs/v6/RESOURCE_BASELINE.md 24.12.2026 OPS-002 bolumleri",
+        "V6-ADR-0066",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51652338452"
       ],
       "acceptance": "Ortak lease, batch/thread/memory guard, CPU fallback; dinamik VRAM fizibilite ve ayrı onay. Ayrıntı: docs/v6/CLOUD_BACKTEST_PROTOCOL.md; gerçek test kanıtı görevde eklenir.",
-      "commit_sha": "5a5a52a2893f9287f13f26f8d257e655945cde70",
-      "ci_run_id": 51645734488,
+      "commit_sha": "0ab4871f2652f1efa6bb6a1ab4db6da5b35c2141",
+      "ci_run_id": 51652338452,
       "resource_status": "UNKNOWN"
     },
     {
