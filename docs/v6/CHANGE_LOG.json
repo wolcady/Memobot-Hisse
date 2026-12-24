@@ -3001,6 +3001,43 @@
           "ci_run_id": 51673096585
         }
       ]
+    },
+    {
+      "id": "V6-CHG-0046",
+      "title": "v6-python-requirements.py: CI lock ile runtime manifest surum mutabakati denetimi",
+      "status": "IMPLEMENTED",
+      "phase_id": "V6-OPS",
+      "category": "SECURITY",
+      "owner": "V6-OPS",
+      "source_task_id": "V6-OPS-005",
+      "decision_id": "V6-ADR-0072",
+      "approval_ref": "Sahip talimati 25.12.2026, kendi sozleriyle: \"hayir gordugun riski coz\".",
+      "affected_task_ids": [
+        "V6-OPS-005"
+      ],
+      "rationale": "V6-ADR-0072: lock ile manifest arasindaki surum ayrismasini hicbir mevcut denetim goremiyordu.",
+      "before": "Pillow surumu requirements-borsapy.txt ve requirements-ci-render-win-py312.lock.txt dosyalarinda ayri ayri duruyordu ve ikisini senkron tutan denetim yoktu; --self-test 13 kontrol kosuyordu.",
+      "after": "CI_LOCKS sabiti, lock_pins, agreement ve lock_agreement eklendi; --self-test 22 kontrol kosuyor. Bir paket hem runtime manifestinde hem CI lockunda geciyorsa, lockun pinledigi surum manifestin belirtecini karsilamak zorunda; ayrica bir paketin birinde commit-pinli digerinde PyPI-pinli olmasi reddediliyor.",
+      "impact": "Yalniz governance denetimi genisledi. Hicbir pin, bagimlilik, kod yolu, test davranisi ya da runtime degismedi; hedef hostta kosan verify_manifest yolu aynen duruyor. Gorsel islevi (render.py, Telegram grafikleri) etkilenmedi.",
+      "acceptance": "python3 scripts/v6-python-requirements.py --self-test PASS 22 kontrol; gercek dosyalarda pillow ve openpyxl kapsandigi dogrulanir; uc ayrisma yonu de reddedilir; uc validator PASS.",
+      "evidence": [
+        "V6-ADR-0072",
+        "scripts/v6-python-requirements.py",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51680998826"
+      ],
+      "history": [
+        {
+          "status": "IMPLEMENTED",
+          "reason": "Denetim eklendi ve kacis senaryolariyla dogrulandi.",
+          "evidence": [
+            "--self-test PASS 22 kontrol; pillow ve openpyxl fiilen kapsaniyor.",
+            "CI 51680998826 governance job: \"Python runtime requirement verifier PASS: 22 checks\"."
+          ],
+          "approval_ref": "Sahip talimati 25.12.2026, kendi sozleriyle: \"hayir gordugun riski coz\".",
+          "commit_sha": "b2eef073746aff03ccf5b305420d94665f251a2b",
+          "ci_run_id": 51680998826
+        }
+      ]
     }
   ]
 }

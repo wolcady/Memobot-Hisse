@@ -2817,6 +2817,48 @@
           "ci_run_id": 51673096585
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0072",
+      "title": "Runtime manifest ile CI lock arasinda surum ayrismasi denetimi eklendi",
+      "status": "DONE",
+      "phase_id": "V6-OPS",
+      "category": "SECURITY",
+      "owner": "V6-OPS",
+      "source_task_id": "V6-OPS-005",
+      "supersedes": null,
+      "approval_ref": "Sahip talimati 25.12.2026, kendi sozleriyle: \"hayir gordugun riski coz\".",
+      "rationale": "V6-XPH-0040 arastirmasi sirasinda, bulgunun kendisiyle ilgisi olmayan ayri bir acik goruldu: Pillow surumu iki yerde duruyor, requirements-borsapy.txt (hedef hostun calistirdigi) ve requirements-ci-render-win-py312.lock.txt (CInin kosturdugu), ve ikisini senkron tutan hicbir sey yoktu. Biri yukseltilip digeri unutulursa CI, botun hic calistirmadigi bir surumu test eder; bu sessiz bir yanlis guven kaynagidir. Mevcut denetimlerin bu acigi kapatmadigi ampirik olarak dogrulandi: scripts/v6-dependency-licenses.py lock satirlarini SEC-004 envanteriyle karsilastirir ama runtime manifest satirlarini bilerek cozmez (satir 28, installed_version None, status UNKNOWN_RUNTIME), dolayisiyla lock-manifest ayrismasini yapisal olarak goremez. Mesru gorunen bir yukseltme taklit edildi (lock surumu + hash + SBOM tutarli guncellendi, yalniz manifest geride birakildi): lisans betigi PASS verdi, yeni denetim yakaladi. Kural Pillowa ozel degildir; bir paket hem bir runtime manifestinde hem bir CI lockunda geciyorsa surumleri ayrisamaz.",
+      "consequences": "scripts/v6-python-requirements.py --self-test 13 yerine 22 kontrol kosuyor ve CIda scripts/validate-v6-registers.py uzerinden (satir 147, check=True) zorlaniyor. Hedef hostta kosan yol (verify_manifest, bekci satir 82) degismedi: CI locklari hostu ilgilendirmedigi icin denetim bilerek yalniz self-testtedir. Bundan sonra bir Pillow ya da openpyxl yukseltmesi manifest ve lock birlikte guncellenmeden CIdan gecemez. Denetim bos dusemez: self-test gercek dosyalarda pillow ve openpyxlin fiilen kapsandigini ayrica dogrular, yani dosya adi degisirse kural sessizce etkisizlesmez. Hicbir bagimlilik eklenmedi, cikarilmadi ya da surumu degistirildi; hicbir pin, kod ya da test davranisi degismedi.",
+      "alternatives": [
+        "Hicbir sey yapma: sahip acigin cozulmesini istedi; ayrica sessiz yanlis guven kaynagi olarak kalirdi.",
+        "Surumu tek dosyada tut: CI locku --require-hashes ile hash pinli olmak zorunda, runtime manifesti ise aralik kullanabiliyor; birlestirmek ya hostu gereksiz hash pinine ya da CIyi hashsiz kuruluma zorlardi.",
+        "Yalniz Pillowu ozel olarak denetle: ayni hata openpyxlde ve ileride eklenecek her ortak pakette tekrarlanirdi.",
+        "Denetimi hedef hostta da kostur: host CI locklarini kullanmaz, gereksiz ve yaniltici olurdu."
+      ],
+      "evidence": [
+        "scripts/v6-python-requirements.py",
+        "scripts/validate-v6-registers.py:147",
+        "scripts/v6-dependency-licenses.py:28",
+        "requirements-borsapy.txt",
+        "requirements-ci-render-win-py312.lock.txt",
+        "V6-XPH-0040",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51680998826"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Sahip talimatiyla, arastirma sirasinda gorulen senkron acigi kapatildi.",
+          "evidence": [
+            "Temiz kopya PASS; lock ileri, manifest ileri ve aralik asimi uc yonde de yakalandi.",
+            "Lisans betigi mesru gorunen yukseltmede PASS verirken yeni denetim ayrismayi yakaladi.",
+            "CI 51680998826 governance job: \"Python runtime requirement verifier PASS: 22 checks\"."
+          ],
+          "approval_ref": "Sahip talimati 25.12.2026, kendi sozleriyle: \"hayir gordugun riski coz\".",
+          "commit_sha": "b2eef073746aff03ccf5b305420d94665f251a2b",
+          "ci_run_id": 51680998826
+        }
+      ]
     }
   ]
 }
