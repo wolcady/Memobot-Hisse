@@ -2650,6 +2650,51 @@
           "ci_run_id": 51658106883
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0068",
+      "title": "V6-XPH-0029 CLOSED: $0 bloke butceler hard stop kanitini tamamladi",
+      "status": "DONE",
+      "phase_id": "V6-OPS",
+      "owner": "V6-OPS",
+      "source_task_id": "V6-OPS-003",
+      "category": "RESOURCE",
+      "rationale": "Bulgunun kabul metni dokuz kalem sayar ve eksik olan tek kalem 'billing hard stop/alerts' idi; billing API oturum proxysi tarafindan kapatildigi icin bu buradan dogrulanamiyordu. Sahip 25.12.2026 tarihli Budgets and alerts ekranini verdi: bes metered SKU ailesinin (Actions, Git LFS, Codespaces, Packages, All AI Credit SKUs) tamami $0.00 butce ve 'Usage blocked'. Bu, dahil kota bittigi anda kullanimin faturalanmadigini, durduruldugunu gosterir — aranan hard stop budur ve 'monitor/stop safely before charges' ile 'no paid fallback' maddelerini de ayni anda karsilar. Sahibin 'public repo sinirsiz kullanim' tespiti ile butcelerin hala bloke gorunmesi celiskili degildir: public repoda standart runner dakikasi metered degildir, hic olculmez ve butceye dokunmaz; butce yalnizca faturalanabilir kullanimi durdurur. Bu oturumun kendisi ampirik teyittir — yaklasik 15 CI kosusu yapildi ve Actions butcesi $0.00 spent kaldi. Overviewdeki brut metered rakamin tamamen included discount ile karsilanmasi da ayni mekanigin sonucudur: dahil kota butceden once uygulanir, faturalanabilir bakiye sifir kalir, butce devreye girmez; hard stop ise dahil kotanin bittigi ilk dolarda baglar.",
+      "alternatives": [
+        "Bulguyu acik tutmak: eksik tek kalem artik kanitli, acik tutmak icin gerekce kalmadi (reddedildi).",
+        "Sahibin sozlu tespitine dayanarak daha once kapatmak: kabul metni kota disinda hard stop ve monitor/stop da istiyordu, sozlu tespit bunlari kapsamiyordu (o an reddedildi, dogru karardi).",
+        "Tutarlari sicile yazmak: repo public; AGENTS.md ozel hesap bilgilerinin repoya yazilmasini yasaklar. Yalnizca niteliksel durum ve $0.00 butce degerleri kaydedildi (secildi).",
+        "Dokuz kalemin tamamini kanitla eslestirip CLOSED/VERIFIED etmek (secildi)."
+      ],
+      "consequences": "V6-XPH-0029 CLOSED/VERIFIED. V6-OPS-003 u hedefleyen blocking bulgu kalmadi ve gorev DONE edilebilir; bu, plan-sirasi kapisini acarak V6-OPS-005 ve V6-OPS-006 nin ilerlemesini mumkun kilar. V6-XPH-0022 (HIGH, blocking, V6-OPS-005) etkilenmez ve acik kalir. Hicbir butce artirilmadi, hicbir odeme yapilmadi, gercek egress yetkisi verilmedi; 0 TL kisiti degismedi.",
+      "evidence": [
+        "24.12.2026 sahip ekran goruntusu: GitHub Free + Copilot Free plani; odenecek tutar yok; brut metered kullanim tamamen included discount ile karsilanmis durumda (tutarlar public repoya yazilmadi).",
+        "25.12.2026 sahip ekran goruntusu (Budgets and alerts): bes hesap butcesi — Actions, Git LFS, Codespaces, Packages, All AI Credit SKUs — hepsi $0.00/$0.00 ve \"Usage blocked\".",
+        "docs/v6/RESOURCE_BASELINE.md 24.12.2026 bolumleri",
+        "shared/resource-optimization-contract.ts",
+        "shared/security-inventory-contract.ts",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51658106883",
+        "V6-XPH-0022"
+      ],
+      "approval_ref": "owner evidence 24-25.12.2026: billing Overview (plan GitHub Free + Copilot Free, odenecek tutar yok, brut metered kullanim tamamen included discount ile karsilanmis) ve Budgets and alerts ekrani (bes hesap butcesi); owner: \"public repo sinirsiz kullanim bunu teyit ettik zaten\"",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Eksik olan hard stop kalemi sahip ekraniyla kanitlandi; dokuz kalemin tamami karsilandi.",
+          "evidence": [
+            "24.12.2026 sahip ekran goruntusu: GitHub Free + Copilot Free plani; odenecek tutar yok; brut metered kullanim tamamen included discount ile karsilanmis durumda (tutarlar public repoya yazilmadi).",
+            "25.12.2026 sahip ekran goruntusu (Budgets and alerts): bes hesap butcesi — Actions, Git LFS, Codespaces, Packages, All AI Credit SKUs — hepsi $0.00/$0.00 ve \"Usage blocked\".",
+            "docs/v6/RESOURCE_BASELINE.md 24.12.2026 bolumleri",
+            "shared/resource-optimization-contract.ts",
+            "shared/security-inventory-contract.ts",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/51658106883"
+          ],
+          "approval_ref": "owner evidence 24-25.12.2026: billing Overview (plan GitHub Free + Copilot Free, odenecek tutar yok, brut metered kullanim tamamen included discount ile karsilanmis) ve Budgets and alerts ekrani (bes hesap butcesi); owner: \"public repo sinirsiz kullanim bunu teyit ettik zaten\"",
+          "commit_sha": "8d6ed410d368efee945330ec3dc2c99e0573478f",
+          "ci_run_id": 51658106883
+        }
+      ]
     }
   ]
 }

@@ -2833,6 +2833,51 @@
           "ci_run_id": 51658106883
         }
       ]
+    },
+    {
+      "id": "V6-CHG-0042",
+      "title": "V6-XPH-0029 CLOSED/VERIFIED; V6-OPS-003 DONE",
+      "status": "IMPLEMENTED",
+      "phase_id": "V6-OPS",
+      "owner": "V6-OPS",
+      "source_task_id": "V6-OPS-003",
+      "category": "RESOURCE",
+      "decision_id": "V6-ADR-0068",
+      "affected_task_ids": [
+        "V6-OPS-003",
+        "V6-OPS-005"
+      ],
+      "before": "V6-XPH-0029 IN_PROGRESS HIGH blocking PENDING_VERIFICATION; V6-OPS-003 CI_PASSED; V6-OPS-005 PLANNED (plan-sirasi kapisi).",
+      "after": "V6-XPH-0029 CLOSED, verification VERIFIED, kapanis history kaydi commit 8d6ed41 / CI 51658106883 ve on kalemlik retest kaniti ile. V6-OPS-003 DONE. V6-OPS-005 artik plan-sirasi kapisina takilmadan ilerleyebilir.",
+      "impact": "V6-OPS fazinda kalan tek blocking bulgu V6-XPH-0022 (V6-OPS-005 hedefli). Butce, odeme, egress ve aktivasyon davranisi degismedi; kod degisikligi yok, yalnizca sicil.",
+      "rationale": "Eksik tek kalem olan billing hard stop, bes $0 bloke butce ekraniyla kanitlandi.",
+      "acceptance": "V6-ADR-0068 kosullari.",
+      "evidence": [
+        "24.12.2026 sahip ekran goruntusu: GitHub Free + Copilot Free plani; odenecek tutar yok; brut metered kullanim tamamen included discount ile karsilanmis durumda (tutarlar public repoya yazilmadi).",
+        "25.12.2026 sahip ekran goruntusu (Budgets and alerts): bes hesap butcesi — Actions, Git LFS, Codespaces, Packages, All AI Credit SKUs — hepsi $0.00/$0.00 ve \"Usage blocked\".",
+        "docs/v6/RESOURCE_BASELINE.md 24.12.2026 bolumleri",
+        "shared/resource-optimization-contract.ts",
+        "shared/security-inventory-contract.ts",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51658106883"
+      ],
+      "approval_ref": "owner evidence 24-25.12.2026: billing Overview (plan GitHub Free + Copilot Free, odenecek tutar yok, brut metered kullanim tamamen included discount ile karsilanmis) ve Budgets and alerts ekrani (bes hesap butcesi); owner: \"public repo sinirsiz kullanim bunu teyit ettik zaten\"",
+      "history": [
+        {
+          "status": "IMPLEMENTED",
+          "reason": "Kapanis ve OPS-003 kabulu uygulandi.",
+          "evidence": [
+            "24.12.2026 sahip ekran goruntusu: GitHub Free + Copilot Free plani; odenecek tutar yok; brut metered kullanim tamamen included discount ile karsilanmis durumda (tutarlar public repoya yazilmadi).",
+            "25.12.2026 sahip ekran goruntusu (Budgets and alerts): bes hesap butcesi — Actions, Git LFS, Codespaces, Packages, All AI Credit SKUs — hepsi $0.00/$0.00 ve \"Usage blocked\".",
+            "docs/v6/RESOURCE_BASELINE.md 24.12.2026 bolumleri",
+            "shared/resource-optimization-contract.ts",
+            "shared/security-inventory-contract.ts",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/51658106883"
+          ],
+          "approval_ref": "owner evidence 24-25.12.2026: billing Overview (plan GitHub Free + Copilot Free, odenecek tutar yok, brut metered kullanim tamamen included discount ile karsilanmis) ve Budgets and alerts ekrani (bes hesap butcesi); owner: \"public repo sinirsiz kullanim bunu teyit ettik zaten\"",
+          "commit_sha": "8d6ed410d368efee945330ec3dc2c99e0573478f",
+          "ci_run_id": 51658106883
+        }
+      ]
     }
   ]
 }

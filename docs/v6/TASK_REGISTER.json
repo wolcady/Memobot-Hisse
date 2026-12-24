@@ -2987,7 +2987,7 @@
       "id": "V6-OPS-003",
       "phase_id": "V6-OPS",
       "title": "Kesinti ve fallback",
-      "status": "CI_PASSED",
+      "status": "DONE",
       "plan_page": 41,
       "evidence": [
         "V6-XPH-0015 HIGH active blocking IN_PROGRESS; Actual authorized persistent storage/retention, checkpoint recovery, bytes and original integrity/retest mandatory; VAL-001/002 parity retained. V6-ADR-0031/V6-CHG-0019; https://github.com/wolcady/Memobot-Hisse/actions/runs/50658328050",
@@ -2998,7 +2998,7 @@
         "docs/v6/RESOURCE_BASELINE.md 24.12.2026 OPS-003 bolumu",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/51658106883"
       ],
-      "acceptance": "Kesinti/kota/retention/checkpoint/artifact hatasında fail closed. Ayrıntı: docs/v6/CLOUD_BACKTEST_PROTOCOL.md; gerçek test kanıtı görevde eklenir.",
+      "acceptance": "Kesinti/kota/retention/checkpoint/artifact hatasında fail closed, yapısal olarak: manifest ve atomik checksum, idempotent resume, eksik/çift/uyumsuz partition reddi; izole geri yükleme hedefi ve tamper/partial/version-mismatch reddi; ölçülmemiş clock skew fail-closed; doğrulanmış olmayan modele asla fallback yok, yeni işlem veto edilir; evaluateInterruption hiçbir zaman CONTINUE'ya düşmez. Gerçek kanıt: 4 × 262.144 baytlık checkpoint gerçek artifact deposuna yüklendi, yerel kopya silindi, geri indirildi ve 1.048.576 bayt bayt bayt aynı doğrulandı; retention ölçüldü. resource_status UNKNOWN; hiçbir kurtarma uygulanmadı, gerçek egress yetkisi yok.",
       "commit_sha": "8d6ed410d368efee945330ec3dc2c99e0573478f",
       "ci_run_id": 51658106883,
       "resource_status": "UNKNOWN"
@@ -3023,7 +3023,7 @@
       "id": "V6-OPS-005",
       "phase_id": "V6-OPS",
       "title": "Güvenlik",
-      "status": "PLANNED",
+      "status": "CI_PASSED",
       "plan_page": 41,
       "evidence": [
         "shared/security-inventory-contract.ts",
