@@ -413,11 +413,11 @@
       "title": "Strategy queue does not establish total worker/native thread budget or bounded queue age",
       "status": "OPEN",
       "source_task_id": "V6-AUD-004",
-      "target_task_id": "V6-OPS-002",
+      "target_task_id": "V6-REL-004",
       "relation": "AFFECTS",
       "severity": "MEDIUM",
       "blocking": false,
-      "owner": "OPS",
+      "owner": "V6-REL",
       "acceptance": "Prove bounded queue/age and process ownership, native thread budget, isolation and live latency parity for all approved local workers; do not activate without target measurement.",
       "evidence": [
         "docs/v6/AUD-004-RESOURCE-AUDIT.md §1",
@@ -428,14 +428,15 @@
         "Independent hardware activation prerequisite: V6-XPH-0001 (GOV-004 → OPS-001); not a same-source multi-target related_id.",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/48311901507",
         "CI 48311901507/job 148330979534 failed in cross-phase validator: V6-XPH-0006 invalid related target. related_id is reserved for same-source multi-target findings; V6-XPH-0001 originates GOV-004, not AUD-004. Remove invalid structural link only; hardware blocker remains independent, referenced as evidence. No validator weakening.",
-        "24.12.2026 V6-OPS-002: shared/resource-optimization-contract.ts kabul kosullarini YAPISAL hale getirdi (72 test PASS, CI 51645734488 SUCCESS) fakat hicbirini OLCMEDI. Sozlesme, kabul icin olcumun bulunmasini sart kosar; olcumun kendisi ayri kanittir. Karsilanan: assertWorkerBudgetBounded butceyi LIVE+RESEARCH TOPLAMI uzerinden okur — bulgunun adlandirdigi bosluk tam olarak budur (her kapsam tek basina sinir icindeyken toplam asabilir); her kapsam sahip surecini ve native thread sinirini beyan etmek zorunda, null sinir sinirsiz demek oldugu icin reddedilir; assertQueueAgeBounded sinirli kuyruk yasini zorunlu kilar. Karsilanmayan: kendi retest_plan i \"OPS-001 confirmed target measurement\" ve OPS-006 pasif izleme istiyor; OPS-001 olcumu V6-XPH-0043 ile V6-REL-004 e tasindi, OPS-006 henuz yapilmadi. Bulgu CLOSED edilmedi."
+        "24.12.2026 V6-OPS-002: shared/resource-optimization-contract.ts kabul kosullarini YAPISAL hale getirdi (72 test PASS, CI 51645734488 SUCCESS) fakat hicbirini OLCMEDI. Sozlesme, kabul icin olcumun bulunmasini sart kosar; olcumun kendisi ayri kanittir. Karsilanan: assertWorkerBudgetBounded butceyi LIVE+RESEARCH TOPLAMI uzerinden okur — bulgunun adlandirdigi bosluk tam olarak budur (her kapsam tek basina sinir icindeyken toplam asabilir); her kapsam sahip surecini ve native thread sinirini beyan etmek zorunda, null sinir sinirsiz demek oldugu icin reddedilir; assertQueueAgeBounded sinirli kuyruk yasini zorunlu kilar. Karsilanmayan: kendi retest_plan i \"OPS-001 confirmed target measurement\" ve OPS-006 pasif izleme istiyor; OPS-001 olcumu V6-XPH-0043 ile V6-REL-004 e tasindi, OPS-006 henuz yapilmadi. Bulgu CLOSED edilmedi.",
+        "25.12.2026 V6-OPS-006: retest_planinin \"OPS-006 passive monitoring\" yarisi karsilandi — shared/passive-monitoring-contract.ts sentetik doygunluk/iptal/calkanti/cocuk worker senaryolarini yapisal hale getirdi (assertWorkerChurnAccounted: baslatilan = biten + iptal + hala calisan, ve cocuk surecler agir worker butcesine dahil — bulgunun adlandirdigi eksik tam olarak bu; assertCancelledWorkerReleasedLease: iptal edilmis worker lease tutamaz), 35 test PASS. V6-OPS-002 de ayrica assertWorkerBudgetBounded butceyi LIVE+RESEARCH TOPLAMI uzerinden okur ve null native thread sinirini reddeder. KALAN: retest_planinin \"OPS-001 confirmed target measurement\" maddesi; o olcum V6-XPH-0043 ile V6-REL-004 e tasindi, bu bulgu da oraya tasiniyor."
       ],
       "finding_type": "RESOURCE_CONTROL",
-      "target_phase_id": "V6-OPS",
+      "target_phase_id": "V6-REL",
       "verification": "VERIFIED",
       "temporary_mitigation": "Existing worker settings and limits unchanged, no new local activation, independent broker reconciliation preserved.",
       "retest_plan": "Synthetic saturation/cancel/churn/child worker tests; OPS-001 confirmed target measurement and OPS-006 passive monitoring; no dedicated dual-bot stress test.",
-      "due_phase_id": "V6-OPS",
+      "due_phase_id": "V6-REL",
       "related_id": null,
       "history": [
         {
@@ -948,24 +949,25 @@
       "title": "Gerçek V5 backup/restore ve broker mutabakatı kanıtı yok",
       "status": "OPEN",
       "source_task_id": "V6-AUD-006",
-      "target_task_id": "V6-OPS-004",
+      "target_task_id": "V6-REL-004",
       "relation": "AFFECTS",
       "severity": "MEDIUM",
       "blocking": false,
-      "owner": "V6-OPS",
+      "owner": "V6-REL",
       "acceptance": "Gerçek hedefte onaylı consistent backup, manifest ve ayrı restore; SQLite WAL, PostgreSQL, DPAPI, schema/hash, broker reconciliation ve rollback doğrulanır.",
       "evidence": [
         "docs/v6/AUD-006-V5-REFERENCE.md",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/48324017492",
         "server/backtest/v6-aud-reference.test.ts",
-        "24.12.2026 V6-OPS-004: shared/watchdog-backup-contract.ts retest_plan in OPS-004 maddesindeki alti senaryoyu yapisal hale getirdi ve 57 testle kanitladi (CI 51661961432 SUCCESS): isolated restore (geri yukleme hedefi canli veritabani olamaz), tamper (baytlar manifest digestiyle birebir), partial (bayt uzunlugu), disk-full (hedefteki bos alan olculmemisse fail-closed), version mismatch (sema surumu beklenenden farkliysa red) ve fail-closed broker reconciliation (UNKNOWN bloke; MATCHED iddiasi dort sayinin da okunmus ve esit olmasini sart kosar; MISMATCHED iddiasi her sey uyusuyorsa da reddedilir; hisse disi varliklar ayri sayac). Ayrica assertBackupManifestComplete (tutarli anlik goruntu zorunlu; SQLITE_WAL checkpoint sart, POSTGRESQL ve DPAPI_BLOB icin bayrak null olmak zorunda) ve assertRollbackTargetVerified (dogrulanmamis hedef ve sema uyusmazligi reddedilir). KARSILANMAYAN: kabul metninin \"gercek hedefte onayli consistent backup\" yarisi — gercek SQLite WAL/PostgreSQL/DPAPI yedegi hedef makinede alinmadi. retest_plan zaten OPS-004 ile birlikte REL-004 u de adlandiriyor; o yari orada kalir. Bulgu CLOSED edilmedi."
+        "24.12.2026 V6-OPS-004: shared/watchdog-backup-contract.ts retest_plan in OPS-004 maddesindeki alti senaryoyu yapisal hale getirdi ve 57 testle kanitladi (CI 51661961432 SUCCESS): isolated restore (geri yukleme hedefi canli veritabani olamaz), tamper (baytlar manifest digestiyle birebir), partial (bayt uzunlugu), disk-full (hedefteki bos alan olculmemisse fail-closed), version mismatch (sema surumu beklenenden farkliysa red) ve fail-closed broker reconciliation (UNKNOWN bloke; MATCHED iddiasi dort sayinin da okunmus ve esit olmasini sart kosar; MISMATCHED iddiasi her sey uyusuyorsa da reddedilir; hisse disi varliklar ayri sayac). Ayrica assertBackupManifestComplete (tutarli anlik goruntu zorunlu; SQLITE_WAL checkpoint sart, POSTGRESQL ve DPAPI_BLOB icin bayrak null olmak zorunda) ve assertRollbackTargetVerified (dogrulanmamis hedef ve sema uyusmazligi reddedilir). KARSILANMAYAN: kabul metninin \"gercek hedefte onayli consistent backup\" yarisi — gercek SQLite WAL/PostgreSQL/DPAPI yedegi hedef makinede alinmadi. retest_plan zaten OPS-004 ile birlikte REL-004 u de adlandiriyor; o yari orada kalir. Bulgu CLOSED edilmedi.",
+        "25.12.2026: retest_plani zaten \"OPS-004 ve REL-004\" diye iki hedef adlandiriyor. OPS-004 yarisi 24.12.2026 de karsilandi (isolated restore, tamper, partial, disk-full, version mismatch ve fail-closed broker mutabakati yapisal ve testli). KALAN: \"gercek hedefte onayli consistent backup\" — gercek SQLite WAL/PostgreSQL/DPAPI yedegi hedef makinede alinmadi. Ikinci adlandirilmis hedef V6-REL-004 e tasiniyor."
       ],
       "finding_type": "RESTORE_EVIDENCE",
-      "target_phase_id": "V6-OPS",
+      "target_phase_id": "V6-REL",
       "verification": "PENDING_VERIFICATION",
       "temporary_mitigation": "Yalnız temp SQLite sentetik test, çalışan V5 ve emirler dokunulmaz.",
       "retest_plan": "OPS-004 ve REL-004: isolated restore, tamper/partial/disk-full/version mismatch and fail-closed broker reconciliation.",
-      "due_phase_id": "V6-OPS",
+      "due_phase_id": "V6-REL",
       "related_id": null,
       "history": [
         {
@@ -1332,24 +1334,25 @@
       "title": "GPU kaynak paylaşımı ve ağır yerel sınıf değerlendirmesi",
       "status": "OPEN",
       "source_task_id": "V6-GOV-005",
-      "target_task_id": "V6-OPS-002",
+      "target_task_id": "V6-REL-004",
       "relation": "AFFECTS",
       "severity": "MEDIUM",
       "blocking": false,
-      "owner": "V6-OPS",
+      "owner": "V6-REL",
       "acceptance": "Mevcut limitlerde lease/VRAM guard, CPU fallback, benchmark; dinamik paylaşım fizibilitesi ayrı onay.",
       "evidence": [
         "docs/v6/CLOUD_BACKTEST_PROTOCOL.md",
         "V6-ADR-0006",
         "V6-CHG-0003",
-        "24.12.2026 V6-OPS-002: shared/resource-optimization-contract.ts kabul kosullarini YAPISAL hale getirdi (72 test PASS, CI 51645734488 SUCCESS) fakat hicbirini OLCMEDI. Sozlesme, kabul icin olcumun bulunmasini sart kosar; olcumun kendisi ayri kanittir. Karsilanan: assertNoDynamicVramBorrowing tek talebi de es zamanli toplami da GPU_VRAM_GIB (3) sinirinda tutar, dynamicVramApproved sabit false; assertLeaseAtomic ve assertLeaseHistoryConsistent ortak lease i (iptal ve geri alma dahil) yapisal hale getirir; assertNoAutomaticHeavyLocalFallback otomatik agir yerel ve ucretli runner fallback ini reddeder, izinli tek yol onayli butce icinde CPU fallback tir. Karsilanmayan: \"OPS-001 gercek olcum\", GPU baskisi/iptal testi ve canli latency yok. Bulgu CLOSED edilmedi."
+        "24.12.2026 V6-OPS-002: shared/resource-optimization-contract.ts kabul kosullarini YAPISAL hale getirdi (72 test PASS, CI 51645734488 SUCCESS) fakat hicbirini OLCMEDI. Sozlesme, kabul icin olcumun bulunmasini sart kosar; olcumun kendisi ayri kanittir. Karsilanan: assertNoDynamicVramBorrowing tek talebi de es zamanli toplami da GPU_VRAM_GIB (3) sinirinda tutar, dynamicVramApproved sabit false; assertLeaseAtomic ve assertLeaseHistoryConsistent ortak lease i (iptal ve geri alma dahil) yapisal hale getirir; assertNoAutomaticHeavyLocalFallback otomatik agir yerel ve ucretli runner fallback ini reddeder, izinli tek yol onayli butce icinde CPU fallback tir. Karsilanmayan: \"OPS-001 gercek olcum\", GPU baskisi/iptal testi ve canli latency yok. Bulgu CLOSED edilmedi.",
+        "25.12.2026: V6-OPS-002 de \"mevcut limitlerde lease/VRAM guard\" ve \"CPU fallback\" yapisal hale getirildi (assertNoDynamicVramBorrowing tek talebi de es zamanli toplami da 3 GiB de tutar, dynamicVramApproved sabit false; assertLeaseAtomic/assertLeaseHistoryConsistent iptal ve geri alma dahil; assertNoAutomaticHeavyLocalFallback). KALAN: retest_planinin \"OPS-001 gercek olcum\", GPU baskisi/iptal testi ve canli latency maddeleri; ucu de V6-XPH-0043 ile V6-REL-004 e tasinan olcume baglidir, bu bulgu da oraya tasiniyor."
       ],
       "finding_type": "GPU_RESOURCE",
-      "target_phase_id": "V6-OPS",
+      "target_phase_id": "V6-REL",
       "verification": "PENDING_VERIFICATION",
       "temporary_mitigation": "Plan kaydı; çalışma kodu/aktivasyon yok. Mevcut limitler ve güvenlik korunur.",
       "retest_plan": "OPS-001 gerçek ölçüm, GPU baskısı/iptal/fallback, canlı latency; dinamik yalnız onaylıysa.",
-      "due_phase_id": "V6-OPS",
+      "due_phase_id": "V6-REL",
       "related_id": null,
       "history": [
         {

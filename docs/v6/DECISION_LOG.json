@@ -2777,6 +2777,46 @@
           "ci_run_id": 51668427763
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0071",
+      "title": "V6-XPH-0006, V6-XPH-0014 ve V6-XPH-0018 V6-REL-004 e tasindi",
+      "status": "DONE",
+      "phase_id": "V6-OPS",
+      "owner": "V6-OPS",
+      "source_task_id": "V6-OPS-006",
+      "category": "RESOURCE",
+      "rationale": "V6-OPS fazinin alti gorevi de DONE; faz kapanis kapisi severityye bakmadan her acik gelen bulguyu saydigi icin dort MEDIUM bulgu kapanisi tutuyordu. Bunlardan ucunun kalan isi ayni tek sebebe baglidir: V6-OPS-001 in gercek hedef olcumu. O olcum bu oturumda V6-XPH-0043 ile V6-REL-004 e tasinmisti (veri akisi ve aktive edilmis bilesen olmadigi icin OPS fazinda uretilemiyordu). V6-XPH-0006 nin retest_plani \"OPS-001 confirmed target measurement and OPS-006 passive monitoring\" der; OPS-006 yarisi bu gorevde karsilandi. V6-XPH-0014 un retest_plani zaten \"OPS-004 ve REL-004\" diye iki hedef adlandirir; OPS-004 yarisi karsilandi. V6-XPH-0018 in retest_plani \"OPS-001 gercek olcum\" ile baslar. Ucu de kendi kayitlarinin isaret ettigi yere, V6-REL-004 e tasiniyor; bu, V6-XPH-0019 un V6-REP-002 ye tasinmasiyla ayni mekanik durumdur. Statu, severity ve blocking degistirilmedi; hicbiri CLOSED, DEFERRED ya da waived yapilmadi ve hicbir kabul metni duzenlenmedi. Dorduncu bulgu V6-XPH-0040 bu kararin disindadir: kalan maddesi sahibin artik risk kabulu ya da yeni bir Pillow pini olup ikisi de sahibin kararidir, ve kaydi hicbir sonraki gorevi adlandirmaz.",
+      "alternatives": [
+        "Uc bulguyu OPS fazinda CLOSED etmek: kalan maddeler karsilanmadi, kanitsiz PASS olurdu (reddedildi).",
+        "Fazi acik bulgularla DONE isaretlemek: kapanis kapisi buna zaten izin vermez (reddedildi).",
+        "V6-XPH-0040 i de ayni ADR ile tasimak: kaydi sonraki gorev adlandirmadigi icin mekanik degil, sahibin karari gerekir (reddedildi, ayri ele alinacak).",
+        "Ucunu de kendi kayitlarinin isaret ettigi V6-REL-004 e tasimak (secildi)."
+      ],
+      "consequences": "V6-OPS fazinda yalniz V6-XPH-0040 acik kalir; o cozulmeden faz DONE edilemez. V6-REL-004 artik V6-XPH-0001, V6-XPH-0043, V6-RISK-0011 ile birlikte bu uc bulguyu da tasir — gercek hedef olcumu REL-004 te toplanmis durumdadir. Hicbir butce, bagimlilik, runtime ya da aktivasyon degisikligi yok.",
+      "evidence": [
+        "V6-XPH-0043",
+        "V6-ADR-0064",
+        "V6-ADR-0065",
+        "shared/passive-monitoring-contract.ts",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51673096585"
+      ],
+      "approval_ref": "mekanik retarget: her bulgunun kendi retest_plani kalan isi V6-OPS-001 olcumune ya da REL-004 e bagliyor; o olcum V6-XPH-0043 ile V6-REL-004 e tasinmisti (V6-XPH-0019 emsali)",
+      "supersedes": null,
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Uc MEDIUM bulgu kendi kayitlarinin isaret ettigi V6-REL-004 e tasindi.",
+          "evidence": [
+            "V6-XPH-0006",
+            "V6-XPH-0014",
+            "V6-XPH-0018"
+          ],
+          "approval_ref": "mekanik retarget: her bulgunun kendi retest_plani kalan isi V6-OPS-001 olcumune ya da REL-004 e bagliyor; o olcum V6-XPH-0043 ile V6-REL-004 e tasinmisti (V6-XPH-0019 emsali)",
+          "commit_sha": "c7f786384345d9b73b645c8eb482aeb2a6e3bad8",
+          "ci_run_id": 51673096585
+        }
+      ]
     }
   ]
 }

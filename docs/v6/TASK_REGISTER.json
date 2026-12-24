@@ -3042,12 +3042,16 @@
       "id": "V6-OPS-006",
       "phase_id": "V6-OPS",
       "title": "Pasif izleme ve recovery",
-      "status": "PLANNED",
+      "status": "DONE",
       "plan_page": 41,
-      "evidence": [],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "evidence": [
+        "shared/passive-monitoring-contract.ts",
+        "server/ops/ops-006-passive-monitoring-contract.test.ts (35 test PASS)",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51673096585"
+      ],
+      "acceptance": "Pasif izlemenin ne olmadığı yapısal: hiçbir gözlem aktivasyon kanıtı olarak işaretlenemez (aylarca sorunsuz görünmek ölçüm değildir); ulaşılamayan bileşen zaman damgası taşıyamaz; izleyici ağır worker yuvası tüketemez. Backpressure: eşik aşıldığında CONTINUE backpressure'ın yokluğudur, sınır içindeyken iş düşürmek de reddedilir. Worker defteri: başlatılan = biten + iptal + hâlâ çalışan, ve çocuk süreçler ağır worker bütçesine dahildir; iptal edilmiş worker lease'ini tutamaz. Altı recovery senaryosunun (ağ kopuşu, crash, restart, disk dolu, lease, backpressure) tamamı uygulanmış, fail-closed sonuçlanmış ve kendi kanıt referansını taşımış olmalıdır. Ölçülmemiş bağlantı yeni iş kabul ettirmez. Ayrı çift bot soak/stres testi yürütülmedi (plan zorunlu kılmıyor); hiçbir bileşen aktive edilmedi, componentsActivated=0.",
+      "commit_sha": "c7f786384345d9b73b645c8eb482aeb2a6e3bad8",
+      "ci_run_id": 51673096585,
       "resource_status": "UNKNOWN"
     },
     {

@@ -2963,6 +2963,44 @@
           "ci_run_id": 51668427763
         }
       ]
+    },
+    {
+      "id": "V6-CHG-0045",
+      "title": "V6-XPH-0006/0014/0018 -> V6-REL-004 retarget",
+      "status": "IMPLEMENTED",
+      "phase_id": "V6-OPS",
+      "owner": "V6-OPS",
+      "source_task_id": "V6-OPS-006",
+      "category": "RESOURCE",
+      "decision_id": "V6-ADR-0071",
+      "affected_task_ids": [
+        "V6-OPS-002",
+        "V6-OPS-004",
+        "V6-OPS-006",
+        "V6-REL-004"
+      ],
+      "before": "V6-XPH-0006 ve V6-XPH-0018 V6-OPS-002 hedefli, V6-XPH-0014 V6-OPS-004 hedefli; ucu de MEDIUM, non-blocking, OPEN. V6-OPS fazi kapanamiyordu.",
+      "after": "Ucunun de target_task_id V6-REL-004; target_phase_id/owner/due_phase_id V6-REL. Statu (OPEN), severity (MEDIUM) ve blocking (false) degistirilmedi; kabul ve retest metinlerine dokunulmadi. Her birine OPS fazinda neyin karsilandigini ve neyin kaldigini soyleyen birer kanit satiri eklendi.",
+      "impact": "V6-OPS fazinda yalniz V6-XPH-0040 acik kalir. V6-REL-004 uc MEDIUM bulgu daha tasir. Kod, runtime, bagimlilik ve aktivasyon degisikligi yok; yalnizca sicil.",
+      "rationale": "Ucunun de kalan isi V6-OPS-001 olcumune baglidir ve o olcum V6-XPH-0043 ile V6-REL-004 e tasinmisti.",
+      "acceptance": "V6-REL-004 te gercek hedef olcumu ve bagli retest maddeleri.",
+      "evidence": [
+        "V6-ADR-0071",
+        "V6-XPH-0043"
+      ],
+      "approval_ref": "mekanik retarget: her bulgunun kendi retest_plani kalan isi V6-OPS-001 olcumune ya da REL-004 e bagliyor; o olcum V6-XPH-0043 ile V6-REL-004 e tasinmisti (V6-XPH-0019 emsali)",
+      "history": [
+        {
+          "status": "IMPLEMENTED",
+          "reason": "Retarget uygulandi.",
+          "evidence": [
+            "V6-ADR-0071"
+          ],
+          "approval_ref": "mekanik retarget: her bulgunun kendi retest_plani kalan isi V6-OPS-001 olcumune ya da REL-004 e bagliyor; o olcum V6-XPH-0043 ile V6-REL-004 e tasinmisti (V6-XPH-0019 emsali)",
+          "commit_sha": "c7f786384345d9b73b645c8eb482aeb2a6e3bad8",
+          "ci_run_id": 51673096585
+        }
+      ]
     }
   ]
 }
