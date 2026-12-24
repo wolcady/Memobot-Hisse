@@ -2908,13 +2908,18 @@
       "id": "V6-REP-005",
       "phase_id": "V6-REP",
       "title": "Gmail uyumluluğu",
-      "status": "PLANNED",
+      "status": "DONE",
       "plan_page": 40,
-      "evidence": [],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
-      "resource_status": "UNKNOWN"
+      "evidence": [
+        "shared/gmail-compatibility-contract.ts",
+        "server/report/rep-005-gmail-compatibility-contract.test.ts",
+        "https://github.com/wolcady/Memobot-Hisse/commit/6ee83787d042aa22f48e2954447e6ea01d9d5995",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51528801056"
+      ],
+      "acceptance": "Master Plan s.40 kapsamı birebir: mevcut Gmail analiz otomasyonu ile uyumluluk testleri, örnek rapor fixture, arşiv ve aynı gün tekrar gönderim idempotency. V5'in çalışan otomasyonu (server/report/smtp.ts, server/report/runtime.ts) HİÇ değiştirilmedi; yalnız kendi kuralları yapısal değişmez haline getirildi: assertGmailMailboxEligible (runtime.ts'in imap.gmail.com + gmail.com kapısı), assertGmailMessageCompatible (smtp.ts'in gün başına deterministik messageId'si, sabit konu, tam iki ek — sabit dosya adı ve contentType ile; Gmail analiz otomasyonunun ayrıştırdığı alanlar), assertDeliveryHistoryIdempotent (reports tablosunun claim'i state IN ('PENDING','RETRY') SENT bir günü hiçbir zaman yeniden talep edemez — SENT terminal, SENDING yalnız PENDING/RETRY'den talep edilebilir, WAITING'den asla), assertArchiveRetainsOneRowPerDay (INSERT OR IGNORE disiplini, gün başına tek satır), assertV5CombinedReportUnmodified (birleşik rapor kimliği memobot_bist_us_daily_v1 / schema_version 3 değişmeden geçer — REP-001'in schema 2 BIST gövdesi için yaptığının birleşik rapor karşılığı). V6-XPH-0004 çözümü: bulgunun kendi retest_plan'inin dört senaryosu da fixture ile kanıtlandı — (1) US-only holiday: assertUsOnlyHolidayConsistent, ABD tatili HOLIDAY beyan edilmek zorunda, UNAVAILABLE'a düşürülemez, tatil seansı işlem kaydı taşıyamaz (eksik kayıt sıfır/başarı sayılmaz); (2) >50 orders: assertOrderScopeDisclosed, belgelenmiş 50'lik pencere aşıldığında kesme açıkça beyan edilmek zorunda, sessizce tam kapsam gösterilemez, kapsam brüt USD — asla net; (3) frozen historical fixture: assertFrozenFixtureUnchanged, sha256 digest birebir eşleşme; (4) Gmail idempotency: yukarıdaki teslim durum makinesi. 53 test PASS. Hiçbir SMTP/IMAP bağlantısı kurulmadı, hiçbir e-posta gönderilmedi; actualMailSent sabit false. V6-XPH-0004 CLOSED/VERIFIED (V6-ADR-0061/V6-CHG-0035).",
+      "commit_sha": "6ee83787d042aa22f48e2954447e6ea01d9d5995",
+      "ci_run_id": 51528801056,
+      "resource_status": "NOT_APPLICABLE"
     },
     {
       "id": "V6-REP-006",

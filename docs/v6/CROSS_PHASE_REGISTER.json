@@ -271,9 +271,9 @@
     {
       "id": "V6-XPH-0004",
       "title": "Birleşik rapor BIST kapanış tetikleyicisine ve ABD son 50 yerel emir kapsamına bağlı",
-      "status": "OPEN",
+      "status": "CLOSED",
       "source_task_id": "V6-AUD-003",
-      "target_task_id": "V6-REP-001",
+      "target_task_id": "V6-REP-005",
       "relation": "AFFECTS",
       "severity": "MEDIUM",
       "blocking": false,
@@ -283,7 +283,8 @@
         "docs/v6/AUD-003-UI-INVENTORY.md §3",
         "server/report/runtime.ts",
         "server/us/closing-report.ts",
-        "docs/v5-020-option-report.md"
+        "docs/v5-020-option-report.md",
+        "V6-ADR-0061: closed at V6-REP-005, the second of the two targets its own retest_plan names, with fixture evidence for all four named scenarios (US-only holiday, >50 orders, frozen historical fixture, Gmail idempotency); shared/gmail-compatibility-contract.ts and server/report/rep-005-gmail-compatibility-contract.test.ts."
       ],
       "finding_type": "REPORT_COMPATIBILITY",
       "target_phase_id": "V6-REP",
@@ -306,6 +307,33 @@
           "ci_run_id": null,
           "acceptance_evidence": [],
           "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        },
+        {
+          "status": "CLOSED",
+          "reason": "retest_plan names REP-001 and REP-005 as its two targets and four fixture-reproducible scenarios. REP-001 made gross/net and holiday/partial coverage structural (returnScope never defaulted). REP-005 completes the remaining three plus Gmail idempotency against the real V5 contract: assertUsOnlyHolidayConsistent forbids downgrading a US holiday to UNAVAILABLE or carrying trade records on it; assertOrderScopeDisclosed forbids a silent full-coverage claim past the documented 50-order window and forbids a NET return scope; assertFrozenFixtureUnchanged compares sha256 digests of the frozen historical fixture; assertDeliveryHistoryIdempotent makes a same-day resend structurally impossible (SENT terminal, claim only from PENDING/RETRY). The V5 automation itself was not modified.",
+          "evidence": [
+            "shared/gmail-compatibility-contract.ts",
+            "server/report/rep-005-gmail-compatibility-contract.test.ts",
+            "https://github.com/wolcady/Memobot-Hisse/commit/6ee83787d042aa22f48e2954447e6ea01d9d5995",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/51528801056"
+          ],
+          "commit_sha": "6ee83787d042aa22f48e2954447e6ea01d9d5995",
+          "ci_run_id": 51528801056,
+          "acceptance_evidence": [
+            "'assertUsOnlyHolidayConsistent accepts a BIST session open while the US is on holiday' PASS",
+            "'assertOrderScopeDisclosed accepts a truncated >50 scope that declares its note' PASS",
+            "'assertFrozenFixtureUnchanged accepts a byte-identical frozen historical fixture' PASS",
+            "'buildGmailCompatibilitySnapshot accepts the full synthetic V6-XPH-0004 scenario set in one snapshot' PASS"
+          ],
+          "retest_evidence": [
+            "'assertUsOnlyHolidayConsistent rejects a US holiday silently downgraded to UNAVAILABLE' PASS",
+            "'assertUsOnlyHolidayConsistent rejects trade records on a US holiday (missing is never zero-success)' PASS",
+            "'assertOrderScopeDisclosed rejects a >50 scope that silently claims full coverage' PASS",
+            "'assertFrozenFixtureUnchanged rejects any drift from the frozen fixture' PASS",
+            "'assertDeliveryHistoryIdempotent rejects a same-day resend after SENT' PASS"
+          ],
           "approval_ref": null,
           "deferred_to_task_id": null
         }

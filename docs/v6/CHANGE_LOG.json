@@ -2546,6 +2546,44 @@
       "impact": "No runtime/order/risk-gate/activation change. V6-REP phase-closure incoming-finding count reduced by one.",
       "acceptance": "validate-v6-registers.py, v6-cross-phase.py self-test, v6-ci-gate.py verify/self-test all PASS after this change.",
       "decision_id": "V6-ADR-0060"
+    },
+    {
+      "id": "V6-CHG-0035",
+      "title": "Close V6-XPH-0004 at V6-REP-005 with Gmail compatibility fixture evidence",
+      "status": "IMPLEMENTED",
+      "phase_id": "V6-REP",
+      "rationale": "V6-REP-005's Gmail compatibility module makes the existing V5 automation's own rules structural and proves all four scenarios V6-XPH-0004's retest_plan names, closing the finding at the second of its two named targets.",
+      "evidence": [
+        "shared/gmail-compatibility-contract.ts",
+        "server/report/rep-005-gmail-compatibility-contract.test.ts",
+        "https://github.com/wolcady/Memobot-Hisse/commit/6ee83787d042aa22f48e2954447e6ea01d9d5995",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51528801056"
+      ],
+      "owner": "V6-REP",
+      "source_task_id": "V6-REP-005",
+      "history": [
+        {
+          "status": "IMPLEMENTED",
+          "reason": "Gmail mailbox/message/delivery/archive guards and the four XPH-0004 scenario guards built and tested; finding closed.",
+          "evidence": [
+            "https://github.com/wolcady/Memobot-Hisse/commit/6ee83787d042aa22f48e2954447e6ea01d9d5995",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/51528801056"
+          ],
+          "approval_ref": "V6-REP-005's own task scope (\"Mevcut Gmail analiz otomasyonu ile uyumluluk testleri; örnek rapor fixture, arşiv ve aynı gün tekrar gönderim idempotency\") is itself fixture-based, and V6-XPH-0004's retest_plan (\"REP-001 ve REP-005: US-only holiday, >50 orders, frozen historical fixture, Gmail idempotency\") names four scenarios that are all reproducible with fixtures in this session -- the second of its two named targets (REP-005) is now reached. REP-001 already made gross/net and holiday/partial coverage structural; the remaining three scenarios plus Gmail idempotency are completed here with passing tests against the real V5 contract, so the finding's own retest_plan is satisfied in full. Same pattern as V6-XPH-0019 at V6-REP-002 and V6-XPH-0005 at V6-REP-003; standing instruction \"devam bana sorman birşey olana kadar devam et\" covers it.",
+          "commit_sha": "6ee83787d042aa22f48e2954447e6ea01d9d5995",
+          "ci_run_id": 51528801056
+        }
+      ],
+      "approval_ref": "V6-REP-005's own task scope (\"Mevcut Gmail analiz otomasyonu ile uyumluluk testleri; örnek rapor fixture, arşiv ve aynı gün tekrar gönderim idempotency\") is itself fixture-based, and V6-XPH-0004's retest_plan (\"REP-001 ve REP-005: US-only holiday, >50 orders, frozen historical fixture, Gmail idempotency\") names four scenarios that are all reproducible with fixtures in this session -- the second of its two named targets (REP-005) is now reached. REP-001 already made gross/net and holiday/partial coverage structural; the remaining three scenarios plus Gmail idempotency are completed here with passing tests against the real V5 contract, so the finding's own retest_plan is satisfied in full. Same pattern as V6-XPH-0019 at V6-REP-002 and V6-XPH-0005 at V6-REP-003; standing instruction \"devam bana sorman birşey olana kadar devam et\" covers it.",
+      "category": "SCOPE",
+      "affected_task_ids": [
+        "V6-REP-005"
+      ],
+      "before": "V6-XPH-0004 OPEN, non-blocking, targeting V6-REP-001, with only REP-001's gross/net and holiday/partial coverage guards in place.",
+      "after": "V6-XPH-0004 CLOSED, verification VERIFIED, retargeted to V6-REP-005 where all four named retest_plan scenarios have passing fixture evidence.",
+      "impact": "No runtime/order/risk-gate/activation change; the V5 Gmail automation is unmodified and no mail was sent. V6-REP now has no open incoming findings.",
+      "acceptance": "validate-v6-registers.py, v6-cross-phase.py self-test, v6-ci-gate.py verify/self-test all PASS after this change.",
+      "decision_id": "V6-ADR-0061"
     }
   ]
 }

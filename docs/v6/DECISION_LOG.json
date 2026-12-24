@@ -2366,6 +2366,43 @@
         }
       ],
       "supersedes": null
+    },
+    {
+      "id": "V6-ADR-0061",
+      "title": "Close V6-XPH-0004 at V6-REP-005 with fixture evidence for all four named scenarios",
+      "status": "DONE",
+      "phase_id": "V6-REP",
+      "rationale": "V6-XPH-0004's retest_plan names two targets (REP-001 and REP-005) and four scenarios (US-only holiday, >50 orders, frozen historical fixture, Gmail idempotency). At REP-001 only gross/net and holiday/partial coverage could be made structural, so the finding was deliberately left OPEN. REP-005 is the second named target and its own scope is fixture-based (\"örnek rapor fixture, arşiv ve aynı gün tekrar gönderim idempotency\"), so the remaining three scenarios plus Gmail idempotency are now proven with passing tests against the real V5 Gmail automation contract, which itself was not modified.",
+      "evidence": [
+        "shared/gmail-compatibility-contract.ts",
+        "server/report/rep-005-gmail-compatibility-contract.test.ts",
+        "https://github.com/wolcady/Memobot-Hisse/commit/6ee83787d042aa22f48e2954447e6ea01d9d5995",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51528801056",
+        "docs/v6/CROSS_PHASE_REGISTER.json#V6-XPH-0004"
+      ],
+      "owner": "V6-REP",
+      "source_task_id": "V6-REP-005",
+      "category": "SCOPE",
+      "alternatives": [
+        "Retarget V6-XPH-0004 to a later phase pending a real Gmail/SMTP delivery test -- rejected, since the finding's own retest_plan asks for fixtures and names REP-005 as its final target, and a real send would change nothing the fixtures do not already prove.",
+        "Leave V6-XPH-0004 OPEN against V6-REP-005 -- rejected, since every named scenario now has real passing-test evidence and leaving it open would block V6-REP phase closure without cause."
+      ],
+      "consequences": "V6-XPH-0004 is CLOSED/VERIFIED and no longer an incoming finding against V6-REP at phase-closure time; with V6-XPH-0019 and V6-XPH-0005 already closed, V6-REP now has no open incoming findings. The V5 Gmail automation remains byte-for-byte unchanged and no live delivery was attempted or authorized.",
+      "approval_ref": "V6-REP-005's own task scope (\"Mevcut Gmail analiz otomasyonu ile uyumluluk testleri; örnek rapor fixture, arşiv ve aynı gün tekrar gönderim idempotency\") is itself fixture-based, and V6-XPH-0004's retest_plan (\"REP-001 ve REP-005: US-only holiday, >50 orders, frozen historical fixture, Gmail idempotency\") names four scenarios that are all reproducible with fixtures in this session -- the second of its two named targets (REP-005) is now reached. REP-001 already made gross/net and holiday/partial coverage structural; the remaining three scenarios plus Gmail idempotency are completed here with passing tests against the real V5 contract, so the finding's own retest_plan is satisfied in full. Same pattern as V6-XPH-0019 at V6-REP-002 and V6-XPH-0005 at V6-REP-003; standing instruction \"devam bana sorman birşey olana kadar devam et\" covers it.",
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Implemented and verified via passing fixture tests for all four named scenarios; finding closed.",
+          "approval_ref": "V6-REP-005's own task scope (\"Mevcut Gmail analiz otomasyonu ile uyumluluk testleri; örnek rapor fixture, arşiv ve aynı gün tekrar gönderim idempotency\") is itself fixture-based, and V6-XPH-0004's retest_plan (\"REP-001 ve REP-005: US-only holiday, >50 orders, frozen historical fixture, Gmail idempotency\") names four scenarios that are all reproducible with fixtures in this session -- the second of its two named targets (REP-005) is now reached. REP-001 already made gross/net and holiday/partial coverage structural; the remaining three scenarios plus Gmail idempotency are completed here with passing tests against the real V5 contract, so the finding's own retest_plan is satisfied in full. Same pattern as V6-XPH-0019 at V6-REP-002 and V6-XPH-0005 at V6-REP-003; standing instruction \"devam bana sorman birşey olana kadar devam et\" covers it.",
+          "evidence": [
+            "https://github.com/wolcady/Memobot-Hisse/commit/6ee83787d042aa22f48e2954447e6ea01d9d5995",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/51528801056"
+          ],
+          "commit_sha": "6ee83787d042aa22f48e2954447e6ea01d9d5995",
+          "ci_run_id": 51528801056
+        }
+      ],
+      "supersedes": null
     }
   ]
 }
