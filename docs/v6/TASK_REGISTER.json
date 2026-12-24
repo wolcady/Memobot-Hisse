@@ -2840,13 +2840,18 @@
       "id": "V6-REP-001",
       "phase_id": "V6-REP",
       "title": "MD/JSON sözleşmesi",
-      "status": "PLANNED",
+      "status": "DONE",
       "plan_page": 40,
-      "evidence": [],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
-      "resource_status": "UNKNOWN"
+      "evidence": [
+        "shared/daily-report-contract.ts",
+        "server/report/rep-001-daily-report-contract.test.ts",
+        "https://github.com/wolcady/Memobot-Hisse/commit/a497249438081c7bf71de8d7728d873628eff633",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51517299769"
+      ],
+      "acceptance": "V5 mevcut günlük kapanış MD/JSON sözleşmesi (server/report/content.ts, report_type memobot_bist_daily_v1, schema_version 2) hiç değiştirilmedi: assertV5ReportUnmodified yalnız report_type/schema_version eşleşmesini doğrular, gövdeyi aynen geçirir. Yeni, ayrı sürümlü quant_report alanı (memobot_quant_daily_v1, schema_version 1) üç motorun (BIST/US_EQUITY/US_OPTIONS, shared/risk-budget.ts riskBudgetEngines) tam kümesini zorunlu kılar (assertExactlyThreeEngineSections). sim/PAPER ayrı: motor+dataClass başına en fazla bir bucket, gerçek olmayan bucketlarda realizedCount/returnScope null/NOT_APPLICABLE (assertNoCrossEngineTradeBucketMixing). holiday/partial coverage: HOLIDAY/PARTIAL/FULL/UNKNOWN yapısal olarak ayrık — holiday seansında işlem kaydı olamaz, partial seans sıfırdan farklı missing/total beyan etmeli (assertHolidayCoverageConsistent). V6-XPH-0004 (MEDIUM, non-blocking, bu görevi hedefliyordu) \"gross/net kapsamı açık\" kabul şartı için her REAL bucket'ta returnScope (GROSS_ONLY/NET) hiçbir zaman varsayılan bırakılmaz — server/us/closing-report.ts'nin zaten belgelenmiş \"gross USD, not net account PnL\" kapsamını yapısal hale getirir. Bulgunun kendi retest_plan'i (frozen historical fixture, >50 emir, Gmail idempotency) REP-001/REP-005 arasında gerçek entegrasyon kanıtı istiyor — bu oturumdan sağlanamaz, OPEN/non-blocking bırakıldı. 29 yeni test PASS, tam npm test 1443/1452 PASS (aynı 2 önceden var olan ilgisiz Linux-only renderer hatası, 7 skipped), tsc --noEmit ve npm run build temiz. Hiçbir runtime/order/risk-gate/aktivasyon değişikliği yok; yeni bağımlılık yok; Paper Only, 0 TL.",
+      "commit_sha": "a497249438081c7bf71de8d7728d873628eff633",
+      "ci_run_id": 51517299769,
+      "resource_status": "NOT_APPLICABLE"
     },
     {
       "id": "V6-REP-002",
