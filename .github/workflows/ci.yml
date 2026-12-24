@@ -345,6 +345,23 @@ jobs:
         timeout-minutes: 2
         run: python scripts/v6-cld007-linux-diagnostic.py
 
+  ops002-runner-budget:
+    name: OPS-002 bounded runner budget diagnostic
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/v6-foundation' && contains(github.event.head_commit.message, '[ops002-runner-budget]') }}
+    needs: windows-validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Bounded quant throughput, upload preparation and enforced guards
+        timeout-minutes: 5
+        run: python -I scripts/v6-ops002-runner-budget-diagnostic.py | tee ops002-runner-budget.json
+
   bqt002-qlib-preflight:
     name: BQT-002 Qlib Linux dependency preflight
     if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/v6-foundation' && contains(github.event.head_commit.message, '[bqt002-qlib-preflight]') }}
