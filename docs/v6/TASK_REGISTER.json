@@ -3007,12 +3007,16 @@
       "id": "V6-OPS-004",
       "phase_id": "V6-OPS",
       "title": "Bekçi ve backup",
-      "status": "PLANNED",
+      "status": "DONE",
       "plan_page": 41,
-      "evidence": [],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "evidence": [
+        "shared/watchdog-backup-contract.ts",
+        "server/ops/ops-004-watchdog-backup-contract.test.ts (57 test PASS)",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51661961432"
+      ],
+      "acceptance": "Bekçinin kendi kuralları yapısal değişmez: tek-örnek kilidi (yaşayan sahip devralınamaz), atomik durum yazımı (temp+rename), origin pinleme, güvenli update (temiz ağaç + main + 40-hex + runtime'ın kendi updateSafe'i), supervisor secret'sız sağlık yanıtı kanıt sayılmaz, yeniden başlatma backoff'u (10 sn / spawn hatasında 30 sn) ve graceful shutdown (90 sn; force yoksa kill edilmez, hata fırlatılır). Backup/restore/rollback kabulü: tutarlı anlık görüntü ve manifest, izole restore hedefi, tamper/partial/disk-full/version-mismatch fail-closed, fail-closed broker mutabakatı (UNKNOWN bloke), doğrulanmış rollback hedefi. V5 bekçisi değiştirilmedi. Gerçek hedefte onaylı backup/restore ve gerçek broker mutabakatı kapsam DIŞINDADIR: V6-XPH-0014'ün retest_plan'i bunu REL-004 ile birlikte adlandırır ve o yarı orada kalır. resource_status UNKNOWN; hiçbir yedek alınmadı, hiçbir geri yükleme yapılmadı, hiçbir broker'a bağlanılmadı.",
+      "commit_sha": "3abaa676fd92707769d2ce635a698d179f487da8",
+      "ci_run_id": 51661961432,
       "resource_status": "UNKNOWN"
     },
     {
