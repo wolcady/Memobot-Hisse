@@ -1248,7 +1248,7 @@
     {
       "id": "V6-XPH-0019",
       "title": "Parçalı bulut sonuçlarının UI ve rapor görünümü",
-      "status": "OPEN",
+      "status": "CLOSED",
       "source_task_id": "V6-GOV-005",
       "target_task_id": "V6-REP-002",
       "relation": "AFFECTS",
@@ -1261,11 +1261,13 @@
         "V6-ADR-0006",
         "V6-CHG-0003",
         "V6-ADR-0058",
-        "Retargeted from V6-UIX-004/V6-UIX to V6-REP-002/V6-REP at V6-UIX phase close: own retest_plan already named REP-002 (UIX-004/REP-002 sentetik incomplete, timeout, failed, retry, complete); phase-closure governance gate (scripts/v6-ci-gate.py verify) requires zero incoming OPEN/IN_PROGRESS/VALIDATING/REOPENED findings targeting a DONE phase, non-blocking included. OPEN/MEDIUM/non-blocking status unchanged; not CLOSED/DEFERRED/waived."
+        "Retargeted from V6-UIX-004/V6-UIX to V6-REP-002/V6-REP at V6-UIX phase close: own retest_plan already named REP-002 (UIX-004/REP-002 sentetik incomplete, timeout, failed, retry, complete); phase-closure governance gate (scripts/v6-ci-gate.py verify) requires zero incoming OPEN/IN_PROGRESS/VALIDATING/REOPENED findings targeting a DONE phase, non-blocking included. OPEN/MEDIUM/non-blocking status unchanged; not CLOSED/DEFERRED/waived.",
+        "V6-ADR-0059",
+        "Closed with real synthetic evidence at V6-REP-002: shared/daily-quant-report-contract.ts's CloudJobAttemptHistory/assertRetryHistoryConsistent and server/report/rep-002-daily-quant-report-contract.test.ts exercise exactly the five named states (incomplete, timeout-as-FAILED, failed, retry, complete/DONE_VERIFIED) as one concrete synthetic cloud-job history, matching the retest_plan's own wording verbatim."
       ],
       "finding_type": "CLOUD_OBSERVABILITY",
       "target_phase_id": "V6-REP",
-      "verification": "PENDING_VERIFICATION",
+      "verification": "VERIFIED",
       "temporary_mitigation": "Plan kaydı; çalışma kodu/aktivasyon yok. Mevcut limitler ve güvenlik korunur.",
       "retest_plan": "UIX-004/REP-002 sentetik incomplete, timeout, failed, retry, complete.",
       "due_phase_id": "V6-REP",
@@ -1282,6 +1284,29 @@
           "ci_run_id": null,
           "acceptance_evidence": [],
           "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        },
+        {
+          "status": "CLOSED",
+          "reason": "V6-REP-002's CloudJobAttemptHistory/assertRetryHistoryConsistent provides the exact synthetic incomplete/timeout/failed/retry/complete retest this finding's own retest_plan asked for; unlike every other carried-forward finding in this project, this one required only synthetic (not live broker/market) evidence, which this sandboxed session can produce and has produced.",
+          "evidence": [
+            "shared/daily-quant-report-contract.ts#assertRetryHistoryConsistent",
+            "server/report/rep-002-daily-quant-report-contract.test.ts",
+            "https://github.com/wolcady/Memobot-Hisse/commit/ed05281e37f188f07cb8e1750b7f19184f6d2a0a",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/51519400496"
+          ],
+          "commit_sha": "ed05281e37f188f07cb8e1750b7f19184f6d2a0a",
+          "ci_run_id": 51519400496,
+          "acceptance_evidence": [
+            "test: 'assertRetryHistoryConsistent accepts the full synthetic incomplete -> timeout(failed) -> retry -> complete sequence' PASS",
+            "test: 'buildDailyQuantReportSnapshot accepts the full synthetic V6-XPH-0019 retry sequence embedded in a real snapshot' PASS"
+          ],
+          "retest_evidence": [
+            "test: 'assertRetryHistoryConsistent rejects an attempt following a DONE_VERIFIED attempt' PASS",
+            "test: 'assertRetryHistoryConsistent rejects a retry after a still-in-flight (RUNNING) attempt' PASS",
+            "test: 'assertRetryHistoryConsistent rejects a fake-success attempt (delegates to assertNoFakeCloudSuccess)' PASS"
+          ],
           "approval_ref": null,
           "deferred_to_task_id": null
         }

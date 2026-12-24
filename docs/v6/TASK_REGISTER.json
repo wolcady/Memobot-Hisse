@@ -2857,13 +2857,18 @@
       "id": "V6-REP-002",
       "phase_id": "V6-REP",
       "title": "Günlük Quant raporu",
-      "status": "PLANNED",
+      "status": "DONE",
       "plan_page": 40,
-      "evidence": [],
-      "acceptance": "Parçalar, incomplete/failed, kapasite ve kaynak gerekçesi raporu. Ayrıntı: docs/v6/CLOUD_BACKTEST_PROTOCOL.md; gerçek test kanıtı görevde eklenir.",
-      "commit_sha": null,
-      "ci_run_id": null,
-      "resource_status": "UNKNOWN"
+      "evidence": [
+        "shared/daily-quant-report-contract.ts",
+        "server/report/rep-002-daily-quant-report-contract.test.ts",
+        "https://github.com/wolcady/Memobot-Hisse/commit/ed05281e37f188f07cb8e1750b7f19184f6d2a0a",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51519400496"
+      ],
+      "acceptance": "Veri sağlığı (FeedStatusEntry/SessionCoverage), sinyal/veto (VetoPriorityDecisionResult), risk/portföy (RiskBudgetSnapshot), PnL (TradeDataBucket, V6-REP-001'den yeniden kullanıldı), model katkısı (EngineTelemetrySummary), EV/kalibrasyon+drift (CandidateMetrics, ExperimentCompleteness), cloud iş/deney+kaynak/kota (CloudJobView, ResourceUsageView) ve açık proje bulguları (OpenFindingSummary) tek bir DailyQuantReportSnapshot'a paketlendi/doğrulandı; hiçbir alt değer yeniden hesaplanmadı. V6-XPH-0019'un kendi retest_plan'i (\"UIX-004/REP-002 sentetik incomplete, timeout, failed, retry, complete\") sentetik kanıt istiyordu — bu oturumdan sağlanabilir türden tek bulgu; CloudJobAttemptHistory/assertRetryHistoryConsistent tam olarak bu beş durumu (incomplete, timeout (FAILED+timeout errorMessage), failed, retry, complete/DONE_VERIFIED) kapsayan sentetik bir dizi ile gerçek test kanıtıyla doğruladı; bulgu CLOSED/VERIFIED edildi (retarget değil). assertNoBlockingFindingOmitted: canlı bir bloklayan bulgu sessizce rapor dışı bırakılamaz. 29 yeni test PASS; tam npm test 1472/1481 PASS (aynı 2 önceden var olan ilgisiz Linux-only renderer hatası, 7 skipped); tsc --noEmit ve npm run build temiz.",
+      "commit_sha": "ed05281e37f188f07cb8e1750b7f19184f6d2a0a",
+      "ci_run_id": 51519400496,
+      "resource_status": "NOT_APPLICABLE"
     },
     {
       "id": "V6-REP-003",

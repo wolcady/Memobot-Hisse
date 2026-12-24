@@ -2470,6 +2470,44 @@
           "ci_run_id": null
         }
       ]
+    },
+    {
+      "id": "V6-CHG-0033",
+      "title": "Close V6-XPH-0019 at V6-REP-002 with synthetic retry-lifecycle test evidence",
+      "status": "IMPLEMENTED",
+      "phase_id": "V6-REP",
+      "rationale": "V6-XPH-0019's own retest_plan asked for synthetic (not live) incomplete/timeout/failed/retry/complete cloud-job evidence; V6-REP-002's own module now provides exactly that, with real passing tests.",
+      "evidence": [
+        "docs/v6/CROSS_PHASE_REGISTER.json",
+        "shared/daily-quant-report-contract.ts",
+        "server/report/rep-002-daily-quant-report-contract.test.ts",
+        "https://github.com/wolcady/Memobot-Hisse/commit/ed05281e37f188f07cb8e1750b7f19184f6d2a0a",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51519400496"
+      ],
+      "owner": "V6-REP",
+      "source_task_id": "V6-REP-002",
+      "history": [
+        {
+          "status": "IMPLEMENTED",
+          "reason": "Register update implementing V6-ADR-0059's closure of V6-XPH-0019.",
+          "evidence": [
+            "docs/v6/CROSS_PHASE_REGISTER.json#V6-XPH-0019"
+          ],
+          "approval_ref": "V6-REP-002's own task scope (\"cloud iş/deney\") required a cloud-job packaging/validation module; V6-XPH-0019's retest_plan (\"UIX-004/REP-002 sentetik incomplete, timeout, failed, retry, complete\") explicitly asks for synthetic, not live, evidence -- the one carried-forward finding in this project resolvable without real broker/market/cloud-provider access. Closing it with the test evidence this task's own module produces is the mechanical conclusion of the finding's own retest_plan, not a fresh judgment call; standing instruction \"devam bana sorman birşey olana kadar devam et\" covers it.",
+          "commit_sha": "ed05281e37f188f07cb8e1750b7f19184f6d2a0a",
+          "ci_run_id": 51519400496
+        }
+      ],
+      "approval_ref": "V6-REP-002's own task scope (\"cloud iş/deney\") required a cloud-job packaging/validation module; V6-XPH-0019's retest_plan (\"UIX-004/REP-002 sentetik incomplete, timeout, failed, retry, complete\") explicitly asks for synthetic, not live, evidence -- the one carried-forward finding in this project resolvable without real broker/market/cloud-provider access. Closing it with the test evidence this task's own module produces is the mechanical conclusion of the finding's own retest_plan, not a fresh judgment call; standing instruction \"devam bana sorman birşey olana kadar devam et\" covers it.",
+      "category": "SCOPE",
+      "affected_task_ids": [
+        "V6-REP-002"
+      ],
+      "before": "V6-XPH-0019 status OPEN, verification PENDING_VERIFICATION, targeting V6-REP-002 (retargeted from V6-UIX-004 at V6-UIX phase close, V6-ADR-0058).",
+      "after": "V6-XPH-0019 status CLOSED, verification VERIFIED, with a new history entry citing shared/daily-quant-report-contract.ts's CloudJobAttemptHistory/assertRetryHistoryConsistent and the matching passing synthetic retry-lifecycle test names (incomplete, timeout-as-FAILED, failed, retry, complete/DONE_VERIFIED).",
+      "impact": "No runtime/order/risk-gate/activation change; no new dependency; no live broker/market/cloud-provider connection. Closes the last cross-phase finding V6-REP-002 owns outright; V6-XPH-0004 (V6-REP-001) remains separately OPEN pending real evidence.",
+      "acceptance": "Single existing CI (run 51519400496) SUCCESS; 29 new tests PASS including the full synthetic incomplete->timeout(failed)->retry->complete sequence; three governance validators clean.",
+      "decision_id": "V6-ADR-0059"
     }
   ]
 }
