@@ -7,7 +7,7 @@ import { usDecisionSignals, usExchanges, usMarketPath, usResearchMetrics } from 
 import type {
   UsAsset, UsDailyBar, UsExchange, UsFundamental, UsFundamentalBatch, UsFundamentalPolicy, UsFundamentalResearch, UsFundamentalScreen, UsMarketView, UsPriceHistory,
   UsScanReport, UsScanSettings, UsScanView, UsScanPerformance, UsOverviewView, UsOptionScanProgress, UsOptionEventGate, UsOptionChainAudit,
-  UsPaperLimits, UsPaperPreflight, UsPaperSettingsView,
+  UsPaperLimits, UsPaperPortfolio, UsPaperPreflight, UsPaperSettingsView, UsRiskGuardObservation,
 } from '../../shared/us-market.ts'
 import type { BorsapyWorker } from '../bist/borsapy.ts'
 import type { ReplayBar } from '../backtest/strategy-replay.ts'
@@ -336,6 +336,8 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
       scanId: report?.id ?? null,
       symbols: report?.results.filter(row => usDecisionSignals(row).some(strategy => strategy.direction === 'AL')).map(row => row.symbol) ?? [],
       last: read<UsPaperPreflight>('paper-last-check') ?? null,
+      // V6-RSK-006 gozlem kaydi. Yazilip hicbir gorunumde okunmasaydi, hedef hostta dogrulanamazdi.
+      riskGuard: read<UsRiskGuardObservation>('risk-guard-last-observation') ?? null,
       automatic: paperEnabled(),
       canAutomate: automate,
       orderError: paperError,
@@ -364,25 +366,34 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
       now: Date.now(), sectorOf: key => saved.get(key)?.sic?.slice(0, 2),
     })
     save('paper-last-check', check)
-    // V6-RSK-006 gozlem modu: guard burada gercek durumla calisir ve hukmunu kaydeder, fakat karari
-    // DEGISTIRMEZ. Yetkili kapi yukaridaki usPaperPreflight'tir. Zorlamaya gecis ayri bir adimdir
-    // (sahip karari, 25.12.2026) ve hostta gercek veriyle dogrulandiktan sonra yapilacaktir.
-    if (guard) {
-      try {
-        const observation = observeUsEquity(guard, {
-          now: Date.now(), tradingDay: riskDay(Date.now()), portfolio,
-          orders: paper.ledgerRows(), limits: GUARD_LIMITS,
-        })
-        save('risk-guard-last-observation', {
-          at: new Date().toISOString(), enforced: false,
-          mode: observation.outcome?.modes.US_EQUITY ?? null,
-          skipped: observation.skipped ?? null,
-          reasons: observation.outcome?.result.pools[0]?.reasons ?? [],
-          reconciliation: observation.outcome?.result.pools[0]?.reconciliation ?? null,
-        })
-      } catch { /* Gozlem karari etkilemez; basarisizligi bir sonraki UI istegi raporlar. */ }
-    }
+    recordGuardObservation(portfolio)
     return check
+  }
+
+  /**
+   * V6-RSK-006 gozlem modu: guard gercek durumla calisir ve hukmunu kaydeder, fakat karari
+   * DEGISTIRMEZ. Yetkili kapi usPaperPreflight'tir. Zorlamaya gecis ayri bir adimdir (sahip karari,
+   * 25.12.2026) ve hedef hostta gercek veriyle dogrulandiktan sonra yapilacaktir.
+   *
+   * Iki karar noktasindan da cagrilir: elle preflight ve otomatik PAPER emir yolu. Ikincisi emri
+   * fiilen gonderen yoldur, bu yuzden gozlemin orada da calismasi gerekir.
+   */
+  function recordGuardObservation(portfolio: UsPaperPortfolio) {
+    if (!guard) return
+    try {
+      const observation = observeUsEquity(guard, {
+        now: Date.now(), tradingDay: riskDay(Date.now()), portfolio,
+        orders: paper.ledgerRows(), limits: GUARD_LIMITS,
+      })
+      save('risk-guard-last-observation', {
+        at: new Date().toISOString(), enforced: false,
+        mode: observation.outcome?.modes.US_EQUITY ?? null,
+        skipped: observation.skipped ?? null,
+        reasons: observation.outcome?.result.pools[0]?.reasons ?? [],
+        reconciliation: observation.outcome?.result.pools[0]?.reconciliation ?? null,
+        lossFraction: observation.outcome?.result.pools[0]?.lossFraction ?? null,
+      })
+    } catch { /* Gozlem karari etkilemez; basarisizligi bir sonraki UI istegi raporlar. */ }
   }
   function paperEnabled() {
     return automate && read<boolean>('paper-auto') === true
@@ -444,6 +455,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
           sectorOf: symbol => current.get(symbol)?.sic?.slice(0, 2),
         })
         save('paper-last-check', check)
+        recordGuardObservation(portfolio)
         if (check.status === 'READY' && await paper.submit({
           provider, check, accountRef: portfolio.account.accountRef, marketBarEnd: report.marketBarEnd, feed: report.settings.feed,
         })) return

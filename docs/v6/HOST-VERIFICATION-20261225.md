@@ -6,6 +6,105 @@ için biriktirilmiş liste. Sahip saat 18:00 civarında makinenin başında olac
 Hiçbir madde tahmin kabul etmez: her birinin beklenen çıktısı yazılıdır ve beklenen çıktı gelmezse
 o madde başarısızdır, "muhtemelen çalışıyordur" denmez.
 
+## Tek hamlede çalıştır
+
+Aşağıdaki blok otomatikleştirilebilir maddelerin tamamını sırayla koşturur ve sonucu tek dosyaya
+yazar: `F:\Bots\Memobot-Hisse\runtime\host-check-<tarih>.txt`. Dosyayı olduğu gibi paylaş, geri
+kalanı ben değerlendiririm. Bir madde patlarsa script durmaz, o maddeyi HATA diye işaretleyip devam
+eder — tek bir arıza yüzünden diğer kontrolleri kaybetmemek için.
+
+Önce 0. maddeyi (pull + yeniden başlat) yap, sonra bunu çalıştır.
+
+```powershell
+cd F:\Bots\Memobot-Hisse
+$ErrorActionPreference = 'Continue'
+$base = 'http://127.0.0.1:3017'
+$out  = "runtime\host-check-$(Get-Date -Format yyyyMMdd-HHmm).txt"
+function Say($t) { $t | Tee-Object -FilePath $out -Append }
+function Try-Step($name, $block) {
+  Say ""
+  Say "===== $name ====="
+  try { & $block | Out-String | ForEach-Object { Say $_ } }
+  catch { Say ("HATA: " + $_.Exception.Message) }
+}
+
+Say "MemoBot Hisse host kontrolu  $(Get-Date -Format s)"
+Try-Step "0. surum" { git log --oneline -3; git status --short }
+
+Try-Step "1. tum evren taramasi (11 dk surebilir)" {
+  $u = Invoke-RestMethod "$base/api/bist/borsapy?view=universe" -TimeoutSec 900
+  "status: " + $u.status
+  $u.result | Select-Object total, covered, uncovered, complete, startedAt, finishedAt | Format-List
+  $u.result.chunks | Select-Object index, symbols, outcome, status, checked | Format-Table
+  "sinyal satiri: " + $u.result.rows.Count
+}
+
+Try-Step "3. monitor kapsami" {
+  $m = Invoke-RestMethod "$base/api/bist/monitor" -TimeoutSec 120
+  $m.coverage | Format-List
+  "missing: " + ($m.coverage.missing -join ', ')
+}
+
+Try-Step "4. PostgreSQL karar arsivi" {
+  # Sembol zorunlu; portfoyde ne varsa onu kullan, yoksa THYAO.
+  $sym = 'THYAO'
+  try { $h = (Invoke-RestMethod "$base/api/bist/portfolio" -TimeoutSec 60).holdings
+        if ($h -and $h.Count -gt 0) { $sym = $h[0].symbol } } catch {}
+  "sembol: $sym"
+  $d = Invoke-RestMethod "$base/api/bist/decisions?symbol=$sym&frame=1d" -TimeoutSec 180
+  "canRecord: " + $d.canRecord
+  if ($d.error) { "error: " + $d.error }
+}
+
+Try-Step "7a. guard ucu" { Invoke-RestMethod "$base/api/risk/guard" -TimeoutSec 60 | ConvertTo-Json -Depth 5 }
+
+Try-Step "7b. guard trip / reset" {
+  $g = "$base/api/risk/guard"
+  "--- trip ---"
+  Invoke-RestMethod $g -Method Post -ContentType 'application/json' -TimeoutSec 60 `
+    -Body '{"action":"trip","scope":"US_EQUITY","by":"wolcady","reason":"host kontrolu"}' | ConvertTo-Json -Depth 5
+  "--- gerekcesiz reset (409 beklenir) ---"
+  try {
+    Invoke-RestMethod $g -Method Post -ContentType 'application/json' -TimeoutSec 60 `
+      -Body '{"action":"reset","scope":"US_EQUITY","by":"wolcady","reason":"   "}' | ConvertTo-Json -Depth 5
+    "BEKLENMEDIK: reddedilmedi"
+  } catch { "beklendigi gibi reddedildi: " + $_.Exception.Response.StatusCode.value__ }
+  "--- gecerli reset ---"
+  Invoke-RestMethod $g -Method Post -ContentType 'application/json' -TimeoutSec 60 `
+    -Body '{"action":"reset","scope":"US_EQUITY","by":"wolcady","reason":"kontrol bitti"}' | ConvertTo-Json -Depth 5
+  "--- gecmis silinmemis olmali ---"
+  (Invoke-RestMethod $g -TimeoutSec 60).history | ConvertTo-Json -Depth 5
+}
+
+Try-Step "7c. guard gozlem kaydi" {
+  $u = Invoke-RestMethod "$base/api/us/market?paper=1" -TimeoutSec 180
+  if ($u.riskGuard) { $u.riskGuard | ConvertTo-Json -Depth 5 }
+  else { "gozlem kaydi yok: ABD PAPER preflight bu oturumda hic calismamis olabilir" }
+}
+
+Try-Step "kaynak" {
+  Get-Process node -ErrorAction SilentlyContinue |
+    Select-Object Id, @{n='RAM_MB';e={[int]($_.WorkingSet64/1MB)}}, CPU | Format-Table
+  Get-Process python* -ErrorAction SilentlyContinue |
+    Select-Object Id, @{n='RAM_MB';e={[int]($_.WorkingSet64/1MB)}}, CPU | Format-Table
+}
+
+Say ""
+Say "===== bitti ====="
+"Rapor: $out"
+```
+
+### Ayrıca gözle bakılacaklar (script yapamaz)
+
+Script bittikten sonra arayüzde üç şey:
+
+1. **Teknik Stratejiler → Evren: "Tüm uygun hisseler"** — sembol sayısı 100 değil ~575 olmalı; sonuç
+   PARTIAL ise `missing` listesi dolu olmalı. Kaç sembolde sonuç üretildiğini not et. (madde 2)
+2. **Telegram** — bir test bildirimi ve bir grafik gelsin; 403 çözüldü mü. (madde 5)
+3. **SEC EDGAR** — bağlantı "Yapılandırıldı" mı, ABD temel verisi akıyor mu. (madde 6)
+
+Üçünün de ekran görüntüsü yeter.
+
 ## 0. Önce yeni kodu al
 
 Bekçi yalnız `origin main`'i çeker, çalışma ağacı ise `v6-foundation` dalındadır (bu oturumda

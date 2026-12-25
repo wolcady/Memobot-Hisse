@@ -152,11 +152,26 @@ export interface UsPaperPreflight {
     strategy?: UsTechnicalStrategy; strategyVersion?: string } | null
 }
 
+/**
+ * V6-RSK-006 guard gozlem kaydi. `enforced` daima false: guard bu asamada hicbir karari
+ * engellemez, yalniz hukmunu kaydeder (sahip karari 25.12.2026).
+ */
+export interface UsRiskGuardObservation {
+  at: string
+  enforced: false
+  mode: 'ALLOW' | 'NO_NEW_RISK' | 'HALT' | null
+  skipped: string | null
+  reasons: string[]
+  reconciliation: 'MATCHED' | 'MISMATCH' | 'UNKNOWN' | 'NOT_APPLICABLE' | null
+  lossFraction: number | null
+}
+
 export interface UsPaperSettingsView {
   limits: UsPaperLimits | null
   scanId: string | null
   symbols: string[]
   last: UsPaperPreflight | null
+  riskGuard: UsRiskGuardObservation | null
   automatic: boolean
   orderError: string | null
   canAutomate: boolean
