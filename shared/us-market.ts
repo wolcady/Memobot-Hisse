@@ -965,6 +965,8 @@ export interface UsOptionView {
   access?: {mode:'LOCAL'|'REMOTE_READ_ONLY'; canControl:boolean}
   generatedAt?:string
   learning?:UsOptionLearningView
+  /** V6-RSK-006 gozlem kaydi; risk degerlendirmesi bu oturumda hic kosmadiysa null. */
+  riskGuard?: UsRiskGuardObservation | null
   portfolio?: UsOptionPortfolioView
   risk?: UsOptionRiskView
   eventCalendar?: UsOptionCalendarView

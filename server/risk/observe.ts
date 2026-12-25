@@ -14,11 +14,11 @@
 
 import { portfolioRefreshMs } from '../../shared/portfolio.ts'
 import type { GuardLimits, GuardMark } from '../../shared/risk-guard.ts'
-import type { UsPaperOrder, UsPaperPortfolio } from '../../shared/us-market.ts'
-import { bistModelPool, usPool } from './pools.ts'
-import { alpacaEquityBroker } from './collect.ts'
+import type { UsOptionBrokerSnapshot, UsOptionPortfolioView, UsPaperOrder, UsPaperPortfolio } from '../../shared/us-market.ts'
+import { bistModelPool, minorOf, usPool } from './pools.ts'
+import { alpacaEquityBroker, alpacaOptionBroker, optionLedgerInput } from './collect.ts'
 import { canAnchor, deriveEquityLedger } from './equity-ledger.ts'
-import { runGuardCycle, type GuardCycleOutcome, type GuardState } from './cycle.ts'
+import { recordDayOpenIfInWindow, runGuardCycle, type GuardCycleOutcome, type GuardState } from './cycle.ts'
 
 export const US_EQUITY_POOL = 'us-equity'
 
@@ -192,4 +192,70 @@ export function observeBistModel(state: GuardState, input: {
     },
   })
   return { outcome: runGuardCycle(state, { now: input.now, pools: [pool], limits: BIST_GUARD_LIMITS }) }
+}
+
+export const US_OPTIONS_POOL = 'us-options'
+
+/**
+ * Opsiyon kagit defterini gozlemler.
+ *
+ * Ozkaynak defterin kendi rakamidir, ABD hissesindeki gibi broker'in degil: opsiyon kagit portfoyu
+ * `server/us/option-portfolio.ts` icinde simule edilir, Alpaca hesabi onun karsiligi degildir. O modul
+ * zaten kendi butunluk kontrolunu yapiyor ve eksik ya da bayat markta `equityUsd`'yi null birakiyor;
+ * burada o kural tasiniyor, yeniden hesaplanmiyor.
+ *
+ * Gun basi ozkaynagi icin broker tarafinda karsilik yok (`last_equity` tum hesabi kapsar, yalniz
+ * opsiyon defterini degil), bu yuzden gunun ilk dogrulanmis gozlemi seans acilis penceresinde
+ * kaydedilir. Pencere kacirilirsa o gun icin gun basi bilinmez kalir ve havuz NO_NEW_RISK'te durur —
+ * yanlis bir referans noktasi eksik olandan cok daha kotudur.
+ */
+export function observeUsOptions(state: GuardState, input: {
+  now: number
+  tradingDay: string
+  view: UsOptionPortfolioView | null
+  positions: readonly { symbol: string; quantity: number }[] | null
+  openOrderIds: readonly string[]
+  broker: UsOptionBrokerSnapshot | null
+  /** Seans acilis ani; verilmezse gun basi gozlemi kaydedilmez. */
+  sessionOpenMs?: number
+  openWindowMs?: number
+}): UsEquityObservation {
+  const ledger = optionLedgerInput(input.view, input.positions, input.openOrderIds)
+  if (!ledger) return { outcome: null, skipped: 'LEDGER_UNAVAILABLE' }
+
+  // Gunun ilk dogrulanmis ozkaynagini bir kez kaydet; yalniz acilis penceresi icinde.
+  if (input.sessionOpenMs !== undefined && input.openWindowMs !== undefined && ledger.equityMajor !== null) {
+    const equityMinor = minorOf(ledger.equityMajor)
+    if (equityMinor !== null) {
+      recordDayOpenIfInWindow(state, {
+        poolId: US_OPTIONS_POOL, day: input.tradingDay,
+        equity: { minor: equityMinor, source: ledger.source, observedAt: ledger.observedAt },
+        sessionOpenMs: input.sessionOpenMs, windowMs: input.openWindowMs,
+      })
+    }
+  }
+
+  const marks: Record<string, GuardMark> = {}
+  for (const row of input.broker?.positions ?? []) {
+    const quantity = row.quantity
+    const value = row.marketValueUsd
+    if (!row.symbol?.trim() || quantity === null || value === null || quantity === 0) continue
+    const priceMinor = Math.round((value / quantity) * 100)
+    if (!Number.isSafeInteger(priceMinor) || priceMinor <= 0) continue
+    marks[row.symbol] = { priceMinor, observedAt: input.broker!.observedAt, source: 'alpaca-paper-option-marks' }
+  }
+
+  const pool = usPool(US_OPTIONS_POOL, ['US_OPTIONS'], {
+    tradingDay: input.tradingDay,
+    ledger,
+    broker: alpacaOptionBroker(input.broker, ledger.cashMajor),
+    marks,
+    brokerStartOfDayMajor: null,
+    persisted: {
+      dayOpenEquity: state.dayOpenEquity(US_OPTIONS_POOL, input.tradingDay),
+      latch: state.latch(US_OPTIONS_POOL, input.tradingDay),
+      mismatchSince: state.mismatchSince(US_OPTIONS_POOL),
+    },
+  })
+  return { outcome: runGuardCycle(state, { now: input.now, pools: [pool], limits: GUARD_LIMITS }) }
 }

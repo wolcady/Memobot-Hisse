@@ -118,7 +118,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
   let nextRangeCycle = 0
   const paper = startPaperOrders(database)
   const notices = startUsNotices(database, telegram)
-  const options = startUsOptions(database)
+  const options = startUsOptions(database, guard)
   const optionPaper=startOptionPaperOrders(database)
   let optionsTask: Promise<void> | undefined
   let nextOptionCheck = 0

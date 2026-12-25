@@ -1,7 +1,7 @@
 import type { DatabaseSync } from 'node:sqlite'
 import { defaultUsOptionSettings } from '../../shared/us-market.ts'
 import type {
-  UsAsset, UsExchange, UsOptionDecision, UsOptionEventGate, UsOptionFeed, UsOptionRecommendation, UsOptionSettings, UsOptionView, UsScanReport, UsStockFeed,
+  UsAsset, UsExchange, UsOptionDecision, UsOptionEventGate, UsOptionFeed, UsOptionRecommendation, UsOptionSettings, UsOptionView, UsRiskGuardObservation, UsScanReport, UsStockFeed,
 } from '../../shared/us-market.ts'
 import type { alpacaPaperClient } from './alpaca.ts'
 import { auditOptionChain } from './option-chain.ts'
@@ -10,6 +10,8 @@ import { evaluateOptionLiquidity,liquidityShortlist } from './option-liquidity.t
 import { evaluateOptionScore,summarizeOptionScores } from './option-score.ts'
 import { parseOptionExit } from './option-exit.ts'
 import { optionRiskSchema,parseOptionRisk,riskDay,riskReturns,optionRiskSnapshot,evaluateOptionRisk } from './option-risk.ts'
+import { observeUsOptions } from '../risk/observe.ts'
+import type { GuardState } from '../risk/cycle.ts'
 import type { UsOptionRiskEvidence } from '../../shared/us-market.ts'
 import { fetchMonitorSource,monitorOption,sessionQuote,snapshotQuote,type MonitorSource } from './option-monitor.ts'
 import { optionLearningSchema,optionLearningView,optionLearningEvidence,recordLearningOutcome } from './option-learning.ts'
@@ -40,7 +42,7 @@ type Recommendation = UsOptionRecommendation
 const maxOpen = 24
 type Quote = { at: string; bid: number; ask: number }
 
-export function startUsOptions(database: () => DatabaseSync) {
+export function startUsOptions(database: () => DatabaseSync, guard?: GuardState) {
   const calendarCache=optionReferenceCache<Awaited<ReturnType<Provider['calendar']>>>()
   function sessions(provider:Provider,exchange:UsExchange,day:string,from=day){
     return calendarCache(exchange+'/'+from+'/'+day,()=>provider.calendar(exchange,from,day))
@@ -63,6 +65,20 @@ export function startUsOptions(database: () => DatabaseSync) {
     return database().prepare("SELECT value FROM us_option_records WHERE status IN ('TARGET', 'STOP', 'INVALIDATED', 'TIME_EXIT', 'EXPIRY_EXIT') ORDER BY at DESC LIMIT 300").all()
       .map(row => JSON.parse(String(row.value)) as Recommendation)
   }
+  let lastGuardObservation: UsRiskGuardObservation | null = null
+  /** Gozlem kaydini gorunume uygun sade bir sekle indirger; yazilip okunmayan kayit dogrulanamaz. */
+  function summarizeGuard(observation: ReturnType<typeof observeUsOptions>): UsRiskGuardObservation {
+    const pool = observation.outcome?.result.pools[0]
+    return {
+      at: new Date().toISOString(), enforced: false,
+      mode: observation.outcome?.modes.US_OPTIONS ?? null,
+      skipped: observation.skipped ?? null,
+      reasons: pool?.reasons ?? [],
+      reconciliation: pool?.reconciliation ?? null,
+      lossFraction: pool?.lossFraction ?? null,
+    }
+  }
+
   function riskRecords(now:number){
     const cutoff=new Date(now-2*86400000).toISOString()
     return database().prepare("SELECT value FROM us_option_records WHERE status='OPEN' OR (status!='OPEN' AND json_extract(value,'$.closedAt')>=?)").all(cutoff)
@@ -79,7 +95,7 @@ export function startUsOptions(database: () => DatabaseSync) {
     return book
   }
   function view(error: string | null): UsOptionView {
-    return { settings: settings(), risk:riskBook(Date.now()), portfolio:portfolio(Date.now()), learning:optionLearningView(database(),Date.now()), records: records(), model: optionModel(training(), new Date().toISOString()).model, error }
+    return { settings: settings(), risk:riskBook(Date.now()), portfolio:portfolio(Date.now()), learning:optionLearningView(database(),Date.now()), records: records(), model: optionModel(training(), new Date().toISOString()).model, riskGuard: lastGuardObservation, error }
   }
   const decode = (row: { value?: unknown } | undefined) => row ? JSON.parse(String(row.value)) as Recommendation : undefined
   function current(key: string) {
@@ -192,6 +208,21 @@ export function startUsOptions(database: () => DatabaseSync) {
       }
       riskSummary.passed=riskProfiles.size
       final.audit.riskSummary=riskSummary
+      // V6-RSK-006 gozlem modu: guard burada calisir ve hukmunu kaydeder, fakat oneriyi DEGISTIRMEZ.
+      // Yetkili kapi yukaridaki evaluateOptionRisk'tir (sahip karari 25.12.2026: once gozlem).
+      // Bu yol zaten cok sayida saglayici cagrisi yapiyor, bir okuma daha marjinal.
+      if(guard){
+        try{
+          const open=rows.filter(r=>r.status==='OPEN'&&r.portfolioEntry)
+            .map(r=>({symbol:r.contract.symbol,quantity:r.portfolioEntry!.quantity}))
+          const snapshot=await provider.optionPositions().catch(()=>null)
+          lastGuardObservation=summarizeGuard(observeUsOptions(guard,{
+            now:admittedAt,tradingDay:riskDay(admittedAt),view:account,positions:open,
+            openOrderIds:open.map(o=>o.symbol),broker:snapshot,
+            sessionOpenMs:Date.parse(session.core_start),openWindowMs:15*60_000,
+          }))
+        }catch{ /* Gozlem oneriyi etkilemez. */ }
+      }
       let recommendation=selectOption(final.contracts.filter(c=>riskProfiles.has(c.symbol)),row,choice,scan,config,training(),admittedAt,final.greekProfiles,volatilityProfiles,liquidityProfiles,scoreProfiles)
       if(!recommendation)return finish({...optionWait('Risk bütçesinden geçen sözleşme yok: '+Object.keys(riskSummary.rejected).join(', ')),chainAudit:final.audit})
       const riskEvidence=riskProfiles.get(recommendation.contract.symbol)!

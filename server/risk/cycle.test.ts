@@ -312,3 +312,51 @@ test('a GLOBAL kill switch halts the BIST model portfolio too', async () => {
     assert.equal(out.outcome?.modes.BIST, 'HALT')
   })
 })
+
+const optionView = { state: 'READY', cashUsd: 5_000, equityUsd: 5_400, observedAt: FRESH } as never
+
+test('the options pool carries the ledger equity, not the brokerage account equity', async () => {
+  const { observeUsOptions, US_OPTIONS_POOL } = await import('./observe.ts')
+  withState(state => {
+    const positions = [{ symbol: 'AAPL260116C00150000', quantity: 2 }]
+    const broker = {
+      observedAt: FRESH, orderLimitReached: false, orders: [],
+      positions: [{ symbol: 'AAPL260116C00150000', side: 'long', quantity: 2, marketValueUsd: 400 }],
+    }
+    state.recordDayOpenEquity({ poolId: US_OPTIONS_POOL, day: DAY, equityMinor: 600_000, source: 'ledger', observedAt: FRESH })
+    const out = observeUsOptions(state, { now: NOW, tradingDay: DAY, view: optionView,
+      positions, openOrderIds: [], broker: broker as never })
+    // 5.400 USD / 6.000 USD → %10 zarar: kill eşiğinin üstünde.
+    assert.ok(out.outcome!.result.pools[0].lossFraction! > 0.06)
+    assert.equal(out.outcome?.modes.US_OPTIONS, 'HALT')
+  })
+})
+
+test('an options ledger with an integrity error yields no observation at all', async () => {
+  const { observeUsOptions } = await import('./observe.ts')
+  withState(state => {
+    const out = observeUsOptions(state, { now: NOW, tradingDay: DAY,
+      view: { ...(optionView as object), state: 'INTEGRITY_ERROR' } as never,
+      positions: [], openOrderIds: [], broker: null })
+    assert.equal(out.outcome, null)
+    assert.equal(out.skipped, 'LEDGER_UNAVAILABLE')
+  })
+})
+
+test('an options day-open equity is recorded only inside the opening window', async () => {
+  const { observeUsOptions, US_OPTIONS_POOL } = await import('./observe.ts')
+  withState(state => {
+    const open = Date.parse('2026-12-25T14:30:00.000Z')
+    // Gözlem anı pencerenin dışında (FRESH 13:29, açılıştan önce) → kayıt olmaz.
+    observeUsOptions(state, { now: NOW, tradingDay: DAY, view: optionView, positions: [], openOrderIds: [],
+      broker: null, sessionOpenMs: open, openWindowMs: 15 * 60_000 })
+    assert.equal(state.dayOpenEquity(US_OPTIONS_POOL, DAY), null)
+
+    // Pencere içinde bir gözlem → bir kez kaydedilir.
+    const inside = '2026-12-25T14:33:00.000Z'
+    observeUsOptions(state, { now: Date.parse(inside), tradingDay: DAY,
+      view: { ...(optionView as object), observedAt: inside } as never,
+      positions: [], openOrderIds: [], broker: null, sessionOpenMs: open, openWindowMs: 15 * 60_000 })
+    assert.equal(state.dayOpenEquity(US_OPTIONS_POOL, DAY)?.equityMinor, 540_000)
+  })
+})
