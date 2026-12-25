@@ -3234,6 +3234,42 @@
           "ci_run_id": null
         }
       ]
+    },
+    {
+      "id": "V6-CHG-0052",
+      "title": "Risk guard runtime'a zorlayici hale getirildi (gozlem -> hard veto)",
+      "status": "DONE",
+      "phase_id": "V6-REL",
+      "category": "RISK",
+      "owner": "V6-REL",
+      "source_task_id": "V6-REL-002",
+      "decision_id": "V6-ADR-0078",
+      "approval_ref": "Sahip onayi 26.12.2026: \"2 sonra 1 yapalim\" (2: risk-gate zorlama, 1: Playwright E2E -- bu sirayla).",
+      "affected_task_ids": [
+        "V6-REL-002"
+      ],
+      "rationale": "V6-XPH-0041 saf RSK-001..006 sozlesmelerinin runtime'a zorlayici (hard veto) olarak baglanmasini istiyordu; gozlem modu ve host dogrulamasi (ADR-0075) tamamlanmisti.",
+      "before": "Uc karar noktasinda (ABD opsiyon, ABD hisse PAPER, BIST model portfoyu) guard calisiyor ve hukmunu kaydediyordu (enforced:false) ama hicbir kararı degistirmiyordu; yetkili kapi yalniz V5'in kendi preflight/evaluateOptionRisk'iydi.",
+      "after": "shared/risk-guard.ts'e tek paylasilan fail-closed fonksiyon (guardBlocksNewRisk) eklendi: yalniz ALLOW izin verir, NO_NEW_RISK/HALT/hukum-yok hepsi bloklar. Uc cagri noktasi bunu kullanarak YENI giris/BUY/emiri gercekten durduruyor; mevcut pozisyon/cikis/bekleyen emir iptali etkilenmiyor. enforced:true.",
+      "impact": "V5'in kendi risk kapisi degismedi, yerinde kaliyor. guard yapilandirilmamissa (guard undefined) davranis eskisiyle aynidir. Yeni bagimlilik yok; ek broker cagrisi yok (zaten var olan gozlem okumalari kullanildi). Paper Only, 0 TL, Main/V5 korundu.",
+      "acceptance": "guardBlocksNewRisk icin 4 yeni test; tam npm test 2219/2226 PASS; tsc/build temiz; dort governance validator PASS.",
+      "evidence": [
+        "CI 51865763319 SUCCESS",
+        "server/us/risk-guard.test.ts yeni testler"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Kod yazildi, test edildi, commit edildi, CI yesil.",
+          "evidence": [
+            "tam npm test PASS, tsc --noEmit ve npm run build temiz",
+            "dort governance validator PASS"
+          ],
+          "commit_sha": "f4ef202aa8482dfbc0a9b1a487b15d04e4c7aef6",
+          "ci_run_id": 51865763319,
+          "approval_ref": "Sahip onayi 26.12.2026: \"2 sonra 1 yapalim\" (2: risk-gate zorlama, 1: Playwright E2E -- bu sirayla)."
+        }
+      ]
     }
   ]
 }

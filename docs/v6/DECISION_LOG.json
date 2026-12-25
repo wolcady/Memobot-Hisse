@@ -3060,6 +3060,45 @@
           "ci_run_id": null
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0078",
+      "title": "V6 risk guard gozlem modundan zorlamaya gecirildi (XPH-0041)",
+      "status": "DONE",
+      "phase_id": "V6-REL",
+      "category": "RISK",
+      "owner": "V6-REL",
+      "source_task_id": "V6-REL-002",
+      "supersedes": null,
+      "approval_ref": "Sahip onayi 26.12.2026: \"2 sonra 1 yapalim\" (2: risk-gate zorlama, 1: Playwright E2E -- bu sirayla).",
+      "rationale": "ADR-0075'in ucuncu adimi (zorlamaya ayri adimda gecilsin) ve hostta dogrulama (HOST-VERIFICATION-20261225.md madde 7) tamamlandiktan sonra sahip zorlamayi acikca onayladi. (V6-ADR-0075'in ucuncu adimini tamamlar; o karar DONE kaliyor, buradaki supersedes degil, devam.)",
+      "consequences": "Uc gercek karar noktasinda (ABD opsiyon oneri uretimi, ABD hisse otomatik PAPER emir gonderimi, BIST haftalik model revizyonu) guard artik ALLOW disi bir mod (veya hic hukum alinamamasi: outcome null/skipped) donduruyorsa YENI giris durur. Mevcut pozisyon, bekleyen emir iptali, cikis/EXIT/HOLD/WAIT_DATA etkilenmez. V5'in kendi preflight/evaluateOptionRisk kapisi degismedi; guard bunun ustune ikinci, bagimsiz bir kapidir. guard hic yapilandirilmamissa davranis oncekiyle aynidir.",
+      "alternatives": [
+        "Gozlem modunda birakmak (reddedildi: sahip acikca zorlamayi onayladi)",
+        "Guard'i ORC-003'un saf karar sirasina yeniden organize etmek: EXE-002/003/004'un preflight/selectOption akislarini yeniden yazmayi gerektirirdi (reddedildi, kapsam disi risk)",
+        "Her uc havuzda ayri mantik yazmak (reddedildi, tutarsizlik riski)",
+        "Tek paylasilan saf fonksiyon (guardBlocksNewRisk) + uc cagri noktasinda ayni fail-closed kural (secildi)"
+      ],
+      "evidence": [
+        "shared/risk-guard.ts: guardBlocksNewRisk",
+        "server/us/options-ledger.ts, server/us/runtime.ts, server/model-portfolio/runtime.ts: uc cagri noktasi, enforced:true",
+        "server/us/risk-guard.test.ts: guardBlocksNewRisk icin 4 yeni test",
+        "tam npm test 2219/2226 PASS (ayni 7 onceden var olan ilgisiz Linux-only renderer skip)",
+        "tsc --noEmit ve npm run build temiz; dort governance validator PASS"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Zorlama kodu yazildi, test edildi, CI yesil.",
+          "evidence": [
+            "tam npm test PASS, tsc --noEmit ve npm run build temiz",
+            "dort governance validator PASS"
+          ],
+          "commit_sha": "f4ef202aa8482dfbc0a9b1a487b15d04e4c7aef6",
+          "ci_run_id": 51865763319,
+          "approval_ref": "Sahip onayi 26.12.2026: \"2 sonra 1 yapalim\"."
+        }
+      ]
     }
   ]
 }

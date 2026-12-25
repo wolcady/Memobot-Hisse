@@ -2972,7 +2972,7 @@
     {
       "id": "V6-XPH-0041",
       "title": "RSK-001..006 risk contracts are pure and unwired: runtime hard-veto integration and regression required before any activation",
-      "status": "IN_PROGRESS",
+      "status": "VALIDATING",
       "source_task_id": "V6-RSK-006",
       "target_task_id": "V6-REL-002",
       "relation": "DEPENDS_ON",
@@ -2990,7 +2990,8 @@
         "docs/v6/RSK-006-RISK-GUARD.md",
         "V6-XPH-0003",
         "V6-ADR-0054 -- owner-directed 2026-12-23 retarget to V6-REL-002 (Final regresyon), the plan's own BIST/ABD/OPT final-regression gate; no real broker/runtime connection attempted or claimed.",
-        "25.12.2026 kapsam tespiti (kapatma degil): bu bulgu \"iki modulu birbirine bagla\" isi degil, eksik runtime altyapisini kurma isidir. shared/risk-guard.ts GuardInput su girdileri ister: havuz defteri (pozisyon, nakit, acik emir), marks, onayli hedef agirliklar, mismatchSince, latch, killSwitches ve resets. Runtime taramasi: kill switch server/ altinda HIC YOK (yalniz V6 sozlesmelerinde ve UXF-005 tasarim kalemi olarak var); havuzlar arasi gunluk zarar latch i ve reconciliation durumu da yok. Buna karsilik V5 in kendi risk kapisi GERCEK ve BAGLI: server/us/options-ledger.ts:189 evaluateOptionRisk i gercek hesap nakdi, kayitlar ve defterle cagirir; gunluk zarar butcesi (maxDailyLossPercent / DAILY_LOSS_BUDGET), pozisyon ve prim limitleri isler. Sonuc: V6 risk katmani mevcut V5 kapisinin YERINE degil USTUNE eklenmelidir ve once eksik sinyaller (kill switch, havuz latch i, reconciliation durumu) gercek runtime ozelligi olarak kurulmalidir. Aksi halde guard a uydurma girdi verilir ki bu yasaktir."
+        "25.12.2026 kapsam tespiti (kapatma degil): bu bulgu \"iki modulu birbirine bagla\" isi degil, eksik runtime altyapisini kurma isidir. shared/risk-guard.ts GuardInput su girdileri ister: havuz defteri (pozisyon, nakit, acik emir), marks, onayli hedef agirliklar, mismatchSince, latch, killSwitches ve resets. Runtime taramasi: kill switch server/ altinda HIC YOK (yalniz V6 sozlesmelerinde ve UXF-005 tasarim kalemi olarak var); havuzlar arasi gunluk zarar latch i ve reconciliation durumu da yok. Buna karsilik V5 in kendi risk kapisi GERCEK ve BAGLI: server/us/options-ledger.ts:189 evaluateOptionRisk i gercek hesap nakdi, kayitlar ve defterle cagirir; gunluk zarar butcesi (maxDailyLossPercent / DAILY_LOSS_BUDGET), pozisyon ve prim limitleri isler. Sonuc: V6 risk katmani mevcut V5 kapisinin YERINE degil USTUNE eklenmelidir ve once eksik sinyaller (kill switch, havuz latch i, reconciliation durumu) gercek runtime ozelligi olarak kurulmalidir. Aksi halde guard a uydurma girdi verilir ki bu yasaktir.",
+        "26.12.2026: zorlama kodu yazildi (shared/risk-guard.ts guardBlocksNewRisk; uc cagri noktasi enforced:true). Mevcut pozisyon/cikis etkilenmiyor, yalniz yeni giris/BUY/emir duruyor. 4 yeni test; tam npm test PASS; CI 51865763319 SUCCESS. Hedef hostta gercek NO_NEW_RISK/HALT senaryosunda emrin fiilen durdugunu canli dogrulama henuz yapilmadi."
       ],
       "finding_type": "INTEGRATION_GAP",
       "target_phase_id": "V6-REL",
@@ -3035,6 +3036,21 @@
           "acceptance_evidence": [],
           "retest_evidence": [],
           "approval_ref": "V6-ADR-0075 / V6-CHG-0049 (sahip karari 25.12.2026: once gozlem, zorlama ayri adim).",
+          "deferred_to_task_id": null
+        },
+        {
+          "status": "VALIDATING",
+          "reason": "Zorlama (hard veto) uc gercek karar noktasina baglandi ve CI yesil; hedef hostta canli dogrulama bekliyor.",
+          "evidence": [
+            "shared/risk-guard.ts guardBlocksNewRisk; server/us/options-ledger.ts, server/us/runtime.ts, server/model-portfolio/runtime.ts",
+            "server/us/risk-guard.test.ts 4 yeni test",
+            "tam npm test 2219/2226 PASS; tsc/build temiz; dort governance validator PASS"
+          ],
+          "commit_sha": "f4ef202aa8482dfbc0a9b1a487b15d04e4c7aef6",
+          "ci_run_id": 51865763319,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": "Sahip onayi 26.12.2026: \"2 sonra 1 yapalim\" (V6-ADR-0078/V6-CHG-0052).",
           "deferred_to_task_id": null
         }
       ]
