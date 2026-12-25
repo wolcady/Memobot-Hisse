@@ -28,6 +28,7 @@ import type { TechnicalBaseline } from './scoring.ts'
 import { FeedFailure } from './source.ts'
 import type { DailyBar, MonitorFeed, MonitorSource, ScanSymbol } from './source.ts'
 import { monitorStore } from './store.ts'
+import { recordFundamentalVintages } from '../quant/fundamental-archive.ts'
 import { verifiedSessionMargins } from '../research/margin.ts'
 import { analyzeMarket } from '../analysis/market.ts'
 import { renderPicture } from '../research/picture.ts'
@@ -214,6 +215,14 @@ export function startMonitor(source: MonitorSource, {
       })
       signal.throwIfAborted()
       const verifiedAt = iso(clock())
+      // Temel veri vintage arsivi: saglayici mali tablolari canli veriyor ve hicbir yerde
+      // saklanmiyordu. Point-in-time bir faktor ya da backtest, bir degerin NE ZAMAN bilindigini
+      // bilmeden kurulamaz; arsiv ancak ileriye dogru birikir, geriye donuk doldurma yok. Veri
+      // zaten buradan geciyor, bu yuzden ek bir cagri maliyeti olmadan yaziliyor.
+      if (financials?.size) {
+        try { recordFundamentalVintages(store.open(), financials, clock) }
+        catch { /* Arsiv yazimi taramayi durdurmaz; tarama asil istir. */ }
+      }
       for (const row of fundamentals) {
         const snapshot = financials?.get(row.symbol)
         const old = state.fundamentalScores.get(row.symbol)
