@@ -177,3 +177,16 @@ Doğrulama iki bağımsız tanığa dayanır: manifestteki digest ve baytların 
 **V6-XPH-0015 bilançosu:** OPS-003 maddesi "gerçek yetkili kalıcı depolama/retention, checkpoint kurtarma, baytlar ve özgün bütünlük/retest" istiyordu — beşi de yukarıdaki koşuda gerçek kanıt taşıyor. Kabul metninin dört maddesi (manifest, atomik checksum, idempotent resume, eksik/çift/uyumsuz partition reddi) `shared/interruption-fallback-contract.ts` ile yapısal hale getirildi ve 46 testle kanıtlandı. VAL-001/002 paritesine dokunulmadı.
 
 **V6-XPH-0029 bilançosu:** Bu koşu onun "storage retention" kalemini karşılıyor (yukarıdaki `expires_at`). Karşılanmayan: **taze güvenilir hesap bütçesi ve kotası** — billing endpoint'i oturum proxy'si tarafından kapatıldığı için API ile doğrulanamıyor (`users/.../settings/billing/actions` → 403; `repos/.../actions/permissions` → 403). Repo public ve fork değil, dolayısıyla GitHub'ın belgelenmiş politikasına göre standart runner dakikası ücretsizdir, ancak bu politika bilgisidir, taze hesap kanıtı değildir. Bulgu HIGH/blocking açık kalıyor.
+
+## 25.12.2026 — Hedef hostta ilk gerçek BIST tarama ölçümü (borsapy, kimlik bilgisiz)
+
+Sahip botu kendi makinesinde çalıştırdı ve `POST /api/bist/opportunities` ile gerçek taramayı tetikledi.
+
+- `GET /api/bist/borsapy?view=catalog` → `status: READY`, `listSource: borsapy` (fallback snapshot değil), `referenceDate: 2026-12-25`.
+- Evren: `members` 100, `bist30` 30, **`all` 575**. `all` içinde olup `members` dışında kalan **475 sembol**; her `members` üyesi `all` içinde.
+- Tarama sonucu: `status: PARTIAL`, `total: 100`, `checked: 100`. `sampledAt 2026-12-25T06:37:56.521Z` → `fetchedAt 2026-12-25T06:39:52.741Z` = **116 saniye**, yani **sembol başına ~1,16 sn**.
+- `PARTIAL` beklenen durumdur: `server/bist/opportunities.ts:84` raporu ancak kapanış günü 18:30+03:00 sonrasında taze sayar; tarama saat 09:39'da tetiklendi.
+
+Türetilen sınır (ölçümden, tahminden değil): batch timeout `server/bist/borsapy.ts:74` ile 240 sn. 1,16 sn/sembol hızında tek batch'e en çok ~207 sembol sığar; 575 sembollük tam evren tek parçada **timeout olur** (~667 sn ≈ 11,1 dk gerekir). Tam evren taraması parçalanmak zorundadır.
+
+Not: bu ölçüm BIST veri yolunun hiçbir kimlik bilgisi gerektirmediğini de doğrular — borsapy yalnız `BORSAPY_PYTHON` ister. `data-agent` sağlayıcı yolu ayrıdır ve `SOURCE_NOT_CONFIGURED` olarak kalmıştır.
