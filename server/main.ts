@@ -56,8 +56,11 @@ const monitorSource = borsapyMonitorSource(env)
 const sharedWorkers = sharedStrategyWorkers(pythonWorker(env))
 const technicalWorker = sharedWorkers.bist
 const telegram = startMonitorTelegram(connections.telegramSettings)
+// V6-RSK-006 guard durumu: kill switch, gunluk zarar latch'i ve mutabakat uyusmazligi.
+// Kendi SQLite dosyasinda durur; guvenlik mekanizmasi istege bagli bir bilesene baglanamaz.
+const guardState = openGuardState()
 const usMarket = startUsMarket(connections.paperCredentials, connections.secContact, sharedWorkers.us,
-  { telegram, researchCredentials: connections.researchCredentials })
+  { telegram, researchCredentials: connections.researchCredentials, guard: guardState })
 const bulletins = startBulletins(env, host)
 const brokerMail = startBrokerMail(connections.gmailSettings)
 const monitor = startMonitor(monitorSource, {
@@ -110,9 +113,6 @@ const closingReports = startClosingReports({ research: day => research.report(da
   usClosing: usMarket.closingReport,
   bistModel: day => ({ view: modelPortfolio.view(), mark: modelPortfolio.dailyMark(day) }),
 })
-// V6-RSK-006 guard durumu: kill switch, gunluk zarar latch'i ve mutabakat uyusmazligi.
-// Kendi SQLite dosyasinda durur; guvenlik mekanizmasi istege bagli bir bilesene baglanamaz.
-const guardState = openGuardState()
 const server = createServer(async (request, response) => {
   if (await serveWatchdog(request, response, usMarket.updateSafe, usMarket.optionsReady)) return
   if (await serveGuard(request, response, guardState)) return

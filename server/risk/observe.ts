@@ -1,0 +1,127 @@
+/**
+ * V6-RSK-006 gözlem modu: guard'ı gerçek karar anında çalıştırır, ama kararı engellemez.
+ *
+ * Sahip kararı (25.12.2026): guard önce gözlem modunda koşsun, hostta gerçek veriyle doğrulansın,
+ * zorlamaya ayrı bir adımda geçilsin. Bu modül o gözlem adımıdır — durumu hesaplar ve kalıcı hâle
+ * getirir, hükmü döndürür, fakat çağıran onu henüz uygulamaz. V5'in mevcut kapısı (usPaperPreflight,
+ * evaluateOptionRisk) yerinde ve tek yetkili kapı olarak kalır.
+ *
+ * Neden zamanlayıcı değil de karar anı: `provider.portfolio()` zaten tam olarak karar verilirken
+ * çağrılıyor. Guard'ı oraya bağlamak ek broker çağrısı, ek timer ve ek kota tüketimi doğurmaz, üstelik
+ * hüküm tam gerektiği anda tazedir. Kill switch'in işi yeni riski durdurmaktır ve yeni risk yalnız
+ * karar noktalarında doğar; boştayken değerlendirme yapılmaması bu yüzden bir eksiklik değildir.
+ */
+
+import type { GuardLimits, GuardMark } from '../../shared/risk-guard.ts'
+import type { UsPaperOrder, UsPaperPortfolio } from '../../shared/us-market.ts'
+import { usPool } from './pools.ts'
+import { alpacaEquityBroker } from './collect.ts'
+import { canAnchor, deriveEquityLedger } from './equity-ledger.ts'
+import { runGuardCycle, type GuardCycleOutcome, type GuardState } from './cycle.ts'
+
+export const US_EQUITY_POOL = 'us-equity'
+
+/**
+ * Broker'ın kendi pozisyon değerlemesinden mark üretir. Bu uydurma değil, broker'ın verdiği
+ * `market_value` alanıdır; tek enstrümanın kotasyonu tüm havuzu değerlemeye yetmediği için kullanılır.
+ * Adet sıfırsa ya da değer okunamıyorsa mark **atlanır** ve özkaynak null olur.
+ */
+export function marksFromBrokerValues(portfolio: UsPaperPortfolio): Record<string, GuardMark> {
+  const marks: Record<string, GuardMark> = {}
+  for (const row of portfolio.positions) {
+    const quantity = row.quantity
+    const value = row.marketValueUsd
+    if (!row.symbol?.trim() || quantity === null || value === null || quantity === 0) continue
+    const price = value / quantity
+    if (!Number.isFinite(price) || price <= 0) continue
+    const priceMinor = Math.round(price * 100)
+    if (!Number.isSafeInteger(priceMinor) || priceMinor <= 0) continue
+    marks[row.symbol] = { priceMinor, observedAt: portfolio.account.session.at, source: 'alpaca-paper-marks' }
+  }
+  return marks
+}
+
+export interface UsEquityObservation {
+  outcome: GuardCycleOutcome | null
+  /** Gözlem neden yapılamadıysa; hüküm yoksa dolu olur. */
+  skipped?: string
+}
+
+/**
+ * ABD hisse havuzunu gerçek durumdan kurar, guard'ı çalıştırır ve dönen kayıtları saklar.
+ *
+ * Özkaynak broker'ın kendi rakamıdır (`equity`, `last_equity`). Defter mutabakat içindir, özkaynak
+ * için değil: zarar limiti gerçek hesap özkaynağı üzerinden ölçülmelidir, botun kendi defteri broker
+ * ile ayrışmışsa bile. Ayrışmanın kendisi zaten mutabakat tarafında uyuşmazlık olarak raporlanır.
+ */
+export function observeUsEquity(state: GuardState, input: {
+  now: number
+  tradingDay: string
+  portfolio: UsPaperPortfolio | null
+  orders: readonly UsPaperOrder[] | null
+  limits: GuardLimits
+}): UsEquityObservation {
+  const portfolio = input.portfolio
+  const accountRef = portfolio?.account.accountRef ?? null
+  if (!portfolio || !accountRef) return { outcome: null, skipped: 'ACCOUNT_REF_UNKNOWN' }
+
+  // Çapa yoksa ve defter boşsa, broker'ın o anki nakdi çapa olarak yazılır. Açık pozisyon varken
+  // yazılmaz: mevcut pozisyonların maliyetini iki kez saymak olurdu.
+  let anchor = state.ledgerAnchor(US_EQUITY_POOL, accountRef)
+  if (!anchor && canAnchor(input.orders) && portfolio.account.cashUsd !== null) {
+    state.setLedgerAnchor({
+      poolId: US_EQUITY_POOL, accountRef, cashMajor: portfolio.account.cashUsd,
+      anchoredAt: new Date(input.now).toISOString(),
+    })
+    anchor = state.ledgerAnchor(US_EQUITY_POOL, accountRef)
+  }
+
+  const derived = deriveEquityLedger(input.orders, anchor, accountRef, portfolio.account.session.at)
+  const pool = usPool(US_EQUITY_POOL, ['US_EQUITY'], {
+    tradingDay: input.tradingDay,
+    ledger: derived ? {
+      cashMajor: derived.cashMajor,
+      positions: derived.positions,
+      openOrderIds: derived.openOrderIds,
+      // Özkaynak broker'ın kendi rakamı; defterin türettiği değer değil.
+      equityMajor: portfolio.account.equityUsd,
+      source: 'alpaca-paper-account',
+      observedAt: portfolio.account.session.at,
+    } : null,
+    broker: alpacaEquityBroker(portfolio),
+    marks: marksFromBrokerValues(portfolio),
+    brokerStartOfDayMajor: portfolio.account.priorEquityUsd,
+    persisted: {
+      dayOpenEquity: state.dayOpenEquity(US_EQUITY_POOL, input.tradingDay),
+      latch: state.latch(US_EQUITY_POOL, input.tradingDay),
+      mismatchSince: state.mismatchSince(US_EQUITY_POOL),
+    },
+  })
+
+  return { outcome: runGuardCycle(state, { now: input.now, pools: [pool], limits: input.limits }) }
+}
+
+/**
+ * Guard limitleri. Her değerin kaynağı açıkça belirtilmiştir; hiçbiri serbestçe seçilmemiştir.
+ *
+ *  - `dailyLossLatchFraction` %3: `shared/us-market.ts:521`'deki zaten onaylı `maxDailyLossPercent: 3`
+ *    ile birebir aynıdır. V5'in bugünkü davranışı bu eşikte korunur.
+ *  - `killLossFraction` %6: onaylı limitin iki katı; sahip kararı (25.12.2026). İki kademe ayrı kalır —
+ *    %3'te yeni risk durur, %6'da motor HALT'a geçer ve yalnız operatör resetiyle kalkar.
+ *  - `cashToleranceMinor` 100 cent: sahip kararı (25.12.2026). Opsiyon defteri kendi içinde tam eşitlik
+ *    kullanır, fakat hisse defterinin nakdi ortalama fiyatlardan türetildiği için kuruş düzeyinde meşru
+ *    yuvarlama olabilir; 1 USD bunu yutar ama en az bir hisselik gerçek fill farkını yakalar.
+ *  - `maxMismatchMs` ve `maxEvidenceAgeMs` 5 dakika: `server/us/paper-orders.ts`'in bir tutarsızlığı
+ *    gerçek saymadan önce beklediği mevcut pencereyle (`5 * 60_000`) aynıdır.
+ *  - `maxWeightDrift` 1: sapma değerlendirilmez. Onaylı hedef ağırlık kaydı runtime'da yok, bu yüzden
+ *    `targets` her havuzda null ve guard bunu "sapma değerlendirilmedi" olarak raporluyor. Değerin en
+ *    gevşek geçerli değer olması, burada bir sapma limiti iddia edilmediğini açık eder.
+ */
+export const GUARD_LIMITS: GuardLimits = {
+  maxEvidenceAgeMs: 5 * 60_000,
+  dailyLossLatchFraction: 0.03,
+  killLossFraction: 0.06,
+  cashToleranceMinor: 100,
+  maxWeightDrift: 1,
+  maxMismatchMs: 5 * 60_000,
+}

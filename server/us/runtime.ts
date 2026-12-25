@@ -14,6 +14,9 @@ import type { ReplayBar } from '../backtest/strategy-replay.ts'
 import { localBulletinRequest } from '../bulletins/runtime.ts'
 import type { MonitorTelegram } from '../monitor/telegram.ts'
 import { uiRequest } from '../ui-request.ts'
+import { riskDay } from './option-risk.ts'
+import { observeUsEquity, GUARD_LIMITS } from '../risk/observe.ts'
+import type { GuardState } from '../risk/cycle.ts'
 import { optionAccess } from './option-access.ts'
 import { alpacaPaperClient, alpacaPaperCredentials, AlpacaRequestError, closedDailyBars } from './alpaca.ts'
 import { trackUsDecision, type UsDecisionMemory } from './decision-v2.ts'
@@ -88,8 +91,8 @@ async function readBody(request: IncomingMessage): Promise<{
 
 export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCredentials>,
   secContact: () => string | undefined, worker: BorsapyWorker, {
-    file = resolve('runtime', 'us-market.sqlite'), client = alpacaPaperClient, automate = true, telegram, researchCredentials,
-  }: { file?: string; client?: typeof alpacaPaperClient; automate?: boolean; telegram?: MonitorTelegram; researchCredentials?: () => ResearchCredentials | undefined } = {}) {
+    file = resolve('runtime', 'us-market.sqlite'), client = alpacaPaperClient, automate = true, telegram, researchCredentials, guard,
+  }: { file?: string; client?: typeof alpacaPaperClient; automate?: boolean; telegram?: MonitorTelegram; researchCredentials?: () => ResearchCredentials | undefined; guard?: GuardState } = {}) {
   let db: DatabaseSync | undefined
   let refreshing: Promise<void> | undefined
   const sec = startSec(secContact)
@@ -361,6 +364,24 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
       now: Date.now(), sectorOf: key => saved.get(key)?.sic?.slice(0, 2),
     })
     save('paper-last-check', check)
+    // V6-RSK-006 gozlem modu: guard burada gercek durumla calisir ve hukmunu kaydeder, fakat karari
+    // DEGISTIRMEZ. Yetkili kapi yukaridaki usPaperPreflight'tir. Zorlamaya gecis ayri bir adimdir
+    // (sahip karari, 25.12.2026) ve hostta gercek veriyle dogrulandiktan sonra yapilacaktir.
+    if (guard) {
+      try {
+        const observation = observeUsEquity(guard, {
+          now: Date.now(), tradingDay: riskDay(Date.now()), portfolio,
+          orders: paper.ledgerRows(), limits: GUARD_LIMITS,
+        })
+        save('risk-guard-last-observation', {
+          at: new Date().toISOString(), enforced: false,
+          mode: observation.outcome?.modes.US_EQUITY ?? null,
+          skipped: observation.skipped ?? null,
+          reasons: observation.outcome?.result.pools[0]?.reasons ?? [],
+          reconciliation: observation.outcome?.result.pools[0]?.reconciliation ?? null,
+        })
+      } catch { /* Gozlem karari etkilemez; basarisizligi bir sonraki UI istegi raporlar. */ }
+    }
     return check
   }
   function paperEnabled() {
