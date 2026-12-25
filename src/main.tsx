@@ -20,6 +20,8 @@ import { MarketPrices } from './pages/MarketPrices'
 import { Notifications } from './pages/Notifications'
 import { Opportunities } from './pages/Opportunities'
 import { ControlCenter } from './pages/ControlCenter'
+import { QuantMarket } from './pages/QuantMarket'
+import { RiskGuard } from './pages/RiskGuard'
 import { Overview } from './pages/Overview'
 import { Performance } from './pages/Performance'
 import { Scanner } from './pages/Scanner'
@@ -47,6 +49,8 @@ createRoot(document.getElementById('root')!).render(
           <Route element={<Shell />}>
             <Route index element={<Overview />} />
             <Route path="kontrol-merkezi" element={<ControlCenter />} />
+            <Route path="kantitatif-piyasa" element={<QuantMarket />} />
+            <Route path="risk-kill-switch" element={<RiskGuard />} />
             <Route path="gunluk-analiz" element={<DailyAnalysis />} />
             <Route path="istatistiksel-modeller" element={<ModelLibrary />} />
             <Route path="portfoy" element={<Portfolio />} />

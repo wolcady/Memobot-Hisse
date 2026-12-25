@@ -1,6 +1,7 @@
 import {
   Activity, ArrowUpRight, Bell, Bookmark, ChartCandlestick, CheckCircle2, ChevronRight, ChevronsLeft, ChevronsRight,
-  Cpu, Database, Gauge, History, Landmark, ListChecks, Menu, MessageCircle, Moon, Search, Settings2, Sun, Target, Wallet, X,
+  Cpu, Database, Gauge, History, Landmark, ListChecks, Menu, MessageCircle, Moon, Search, Settings2, ShieldAlert, Sigma,
+  Sun, Target, Wallet, X,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -46,12 +47,14 @@ const navGroups: { label: string; items: NavItem[] }[] = [
       { to: '/backtest', label: 'Tarihsel Doğrulama', icon: History },
       { to: '/performans', label: 'Başarı Oranı', icon: Target },
       { to: '/istatistiksel-modeller', label: 'İstatistiksel Modeller', icon: Activity },
+      { to: '/kantitatif-piyasa', label: 'Kantitatif Piyasa', icon: Sigma },
     ],
   },
   {
     label: 'Sistem', items: [
       { to: '/ajanlar', label: 'Ajanlar', icon: Cpu },
       { to: '/bildirimler', label: 'Raporlar', icon: Bell },
+      { to: '/risk-kill-switch', label: 'Risk Kill Switch', icon: ShieldAlert },
       { to: '/ayarlar', label: 'Ayarlar', icon: Settings2 },
     ],
   },
