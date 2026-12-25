@@ -4,7 +4,7 @@ import { test } from 'node:test'
 import pg from 'pg'
 import { initialBistStatus } from '../../shared/bist.ts'
 import type { BistCandle, BistInstrument } from '../../shared/bist.ts'
-import { initialStrategySelection } from '../../shared/strategy.ts'
+import { initialStrategySelection, strategies } from '../../shared/strategy.ts'
 import { iso, localDay, monday, readCalendar, shiftDay } from '../bist/calendar.ts'
 import { startBistRuntime } from '../bist/runtime.ts'
 import { postgresStore } from '../bist/store.ts'
@@ -73,7 +73,8 @@ test('PostgreSQL validates the selected provider scope, snapshots exact candle e
       settings.eodFrames.S04 = '1d'
       const first = await runtime.run(universe, symbol, settings)
       ids.push(first.id)
-      assert.equal(first.decisions.length, 16)
+      // Her strateji için bir karar; sabit sayı yazılmaz, yoksa yeni strateji eklendiğinde sessizce bayatlar.
+      assert.equal(first.decisions.length, strategies.length)
       const signal = first.decisions.find(({ id }) => id === 'S04')!
       assert.equal(signal.recommendation, 'AL')
       assert.equal(signal.asOf, candles.at(-1)?.sourceAt)
