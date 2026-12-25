@@ -12,6 +12,7 @@ import { parseOptionExit } from './option-exit.ts'
 import { optionRiskSchema,parseOptionRisk,riskDay,riskReturns,optionRiskSnapshot,evaluateOptionRisk } from './option-risk.ts'
 import { observeUsOptions } from '../risk/observe.ts'
 import type { GuardState } from '../risk/cycle.ts'
+import { guardBlocksNewRisk } from '../../shared/risk-guard.ts'
 import type { UsOptionRiskEvidence } from '../../shared/us-market.ts'
 import { fetchMonitorSource,monitorOption,sessionQuote,snapshotQuote,type MonitorSource } from './option-monitor.ts'
 import { optionLearningSchema,optionLearningView,optionLearningEvidence,recordLearningOutcome } from './option-learning.ts'
@@ -66,11 +67,15 @@ export function startUsOptions(database: () => DatabaseSync, guard?: GuardState)
       .map(row => JSON.parse(String(row.value)) as Recommendation)
   }
   let lastGuardObservation: UsRiskGuardObservation | null = null
-  /** Gozlem kaydini gorunume uygun sade bir sekle indirger; yazilip okunmayan kayit dogrulanamaz. */
+  /**
+   * Gozlem kaydini gorunume uygun sade bir sekle indirger; yazilip okunmayan kayit dogrulanamaz.
+   * `enforced: true` (26.12.2026, V6-XPH-0041, sahip onayi "2 sonra 1 yapalim"): guard artik
+   * cagiranda (asagida) gercek bir veto uretir, yalniz hukmunu kaydetmez.
+   */
   function summarizeGuard(observation: ReturnType<typeof observeUsOptions>): UsRiskGuardObservation {
     const pool = observation.outcome?.result.pools[0]
     return {
-      at: new Date().toISOString(), enforced: false,
+      at: new Date().toISOString(), enforced: true,
       mode: observation.outcome?.modes.US_OPTIONS ?? null,
       skipped: observation.skipped ?? null,
       reasons: pool?.reasons ?? [],
@@ -208,20 +213,33 @@ export function startUsOptions(database: () => DatabaseSync, guard?: GuardState)
       }
       riskSummary.passed=riskProfiles.size
       final.audit.riskSummary=riskSummary
-      // V6-RSK-006 gozlem modu: guard burada calisir ve hukmunu kaydeder, fakat oneriyi DEGISTIRMEZ.
-      // Yetkili kapi yukaridaki evaluateOptionRisk'tir (sahip karari 25.12.2026: once gozlem).
-      // Bu yol zaten cok sayida saglayici cagrisi yapiyor, bir okuma daha marjinal.
+      // V6-RSK-006 guard entegrasyonu: artik gozlem modunda degil, zorlar (sahip karari 26.12.2026,
+      // "2 sonra 1 yapalim" onayi; V6-XPH-0041). Yetkili kapi hala yukaridaki evaluateOptionRisk'tir
+      // (sozlesme/limit reddi orada olur); guard bunun ustune ikinci, bagimsiz bir YENI POZISYON
+      // kapisidir. Mevcut acik pozisyonlari/cikislari etkilemez, yalniz yeni oneriyi durdurur.
+      // Fail-closed: guard yapilandirilmamissa davranis degismez; yapilandirilmis ama hukum
+      // alinamiyorsa (outcome null/skipped) veya degerlendirme patlarsa sonuc da bloktur.
+      let blockedByGuard=false
       if(guard){
         try{
           const open=rows.filter(r=>r.status==='OPEN'&&r.portfolioEntry)
             .map(r=>({symbol:r.contract.symbol,quantity:r.portfolioEntry!.quantity}))
           const snapshot=await provider.optionPositions().catch(()=>null)
-          lastGuardObservation=summarizeGuard(observeUsOptions(guard,{
+          const observation=observeUsOptions(guard,{
             now:admittedAt,tradingDay:riskDay(admittedAt),view:account,positions:open,
             openOrderIds:open.map(o=>o.symbol),broker:snapshot,
             sessionOpenMs:Date.parse(session.core_start),openWindowMs:15*60_000,
-          }))
-        }catch{ /* Gozlem oneriyi etkilemez. */ }
+          })
+          lastGuardObservation=summarizeGuard(observation)
+          blockedByGuard=guardBlocksNewRisk(observation.outcome?.modes.US_OPTIONS??null)
+        }catch{
+          lastGuardObservation={at:new Date().toISOString(),enforced:true,mode:null,skipped:'OBSERVATION_ERROR',reasons:[],reconciliation:null,lossFraction:null}
+          blockedByGuard=true
+        }
+      }
+      if(blockedByGuard){
+        const guardDetail=lastGuardObservation?.skipped??((lastGuardObservation?.reasons??[]).join(', ')||'neden yok')
+        return finish({...optionWait('Risk guard yeni pozisyonu durdurdu: '+(lastGuardObservation?.mode??'bilinmiyor')+' ('+guardDetail+').'),chainAudit:final.audit})
       }
       let recommendation=selectOption(final.contracts.filter(c=>riskProfiles.has(c.symbol)),row,choice,scan,config,training(),admittedAt,final.greekProfiles,volatilityProfiles,liquidityProfiles,scoreProfiles)
       if(!recommendation)return finish({...optionWait('Risk bütçesinden geçen sözleşme yok: '+Object.keys(riskSummary.rejected).join(', ')),chainAudit:final.audit})

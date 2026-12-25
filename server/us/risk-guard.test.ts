@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { evaluateRiskGuard } from '../../shared/risk-guard.ts'
+import { evaluateRiskGuard, guardBlocksNewRisk } from '../../shared/risk-guard.ts'
 import type { GuardInput, GuardPool } from '../../shared/risk-guard.ts'
 
 const NOW = Date.parse('2026-12-23T15:00:00Z')
@@ -175,4 +175,35 @@ test('deterministic and input is not mutated', () => {
   const snapshot = JSON.stringify(i)
   assert.deepEqual(evaluateRiskGuard(i), evaluateRiskGuard(i))
   assert.equal(JSON.stringify(i), snapshot)
+})
+
+// V6-XPH-0041 (26.12.2026): guardBlocksNewRisk is the single runtime decision point that turns a
+// per-engine mode into an allow/block verdict for new entries. Fail-closed is the entire point —
+// only an explicit ALLOW may let a new position open; everything else, including an absent
+// judgement, blocks.
+test('guardBlocksNewRisk: only ALLOW lets a new position open', () => {
+  assert.equal(guardBlocksNewRisk('ALLOW'), false)
+  assert.equal(guardBlocksNewRisk('NO_NEW_RISK'), true)
+  assert.equal(guardBlocksNewRisk('HALT'), true)
+})
+
+test('guardBlocksNewRisk: a missing judgement (no outcome, skipped observation) fails closed', () => {
+  assert.equal(guardBlocksNewRisk(null), true)
+})
+
+test('guardBlocksNewRisk: a real HALT (kill switch tripped) from evaluateRiskGuard blocks new risk', () => {
+  const tripped = evaluateRiskGuard(input({
+    killSwitches: [{ scope: 'US_EQUITY', state: 'TRIPPED', at: at(1_000), by: 'OPERATOR', reason: 'test' }],
+  }))
+  const usEngine = tripped.engines.find(e => e.engine === 'US_EQUITY')!
+  assert.equal(usEngine.mode, 'HALT')
+  assert.equal(guardBlocksNewRisk(usEngine.mode), true)
+  // Sibling engine in a different pool is unaffected by another engine's kill switch.
+  const bistEngine = tripped.engines.find(e => e.engine === 'BIST')!
+  assert.equal(guardBlocksNewRisk(bistEngine.mode), false)
+})
+
+test('guardBlocksNewRisk: a clean, fully-evidenced pool allows new risk', () => {
+  const clean = evaluateRiskGuard(input())
+  for (const engine of clean.engines) assert.equal(guardBlocksNewRisk(engine.mode), false, engine.engine)
 })

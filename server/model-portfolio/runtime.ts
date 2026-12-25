@@ -9,6 +9,7 @@ import { adjacentSession, sessionFor, weekEnd } from '../monitor/calendar.ts'
 import type { BistGuardObservation } from '../../shared/model-portfolio.ts'
 import { observeBistModel } from '../risk/observe.ts'
 import type { GuardState } from '../risk/cycle.ts'
+import { guardBlocksNewRisk } from '../../shared/risk-guard.ts'
 import { shadowMinimumTurnover } from '../../shared/daily-analysis.ts'
 import { sessionDates } from '../analysis/market.ts'
 import { verifiedSessionMargins } from '../research/margin.ts'
@@ -94,11 +95,15 @@ export function startModelPortfolio({ dates, reports, price, liquidity, clock = 
     }
   }
   let lastGuardObservation: BistGuardObservation | null = null
-  /** Gozlem kaydini gorunume uygun sade bir sekle indirger. Yazilip okunmayan kayit dogrulanamaz. */
+  /**
+   * Gozlem kaydini gorunume uygun sade bir sekle indirger. Yazilip okunmayan kayit dogrulanamaz.
+   * `enforced: true` (26.12.2026, V6-XPH-0041, sahip onayi "2 sonra 1 yapalim"): guard artik
+   * cagiranda (asagida) yeni BUY kararlarini gercekten durdurur, yalniz hukmunu kaydetmez.
+   */
   function summarize(observation: ReturnType<typeof observeBistModel>): BistGuardObservation {
     const pool = observation.outcome?.result.pools[0]
     return {
-      at: iso(clock()), enforced: false,
+      at: iso(clock()), enforced: true,
       mode: observation.outcome?.modes.BIST ?? null,
       skipped: observation.skipped ?? null,
       reasons: pool?.reasons ?? [],
@@ -162,15 +167,18 @@ export function startModelPortfolio({ dates, reports, price, liquidity, clock = 
           if (mark !== undefined) { row.mark = mark; row.markDay = close.sessionDate }
         }
         balance.value = balance.cash + balance.positions.reduce((sum, row) => sum + row.units * row.mark, 0)
-        // V6-RSK-006 gozlem modu: guard burada calisir ve hukmunu kaydeder, fakat revizyonu
-        // DEGISTIRMEZ (sahip karari 25.12.2026: once gozlem, zorlama ayri adim). Marklar zaten
-        // yukarida hesaplandi, bu yuzden ek fiyat okumasi yok.
+        // V6-RSK-006 guard entegrasyonu: artik gozlem modunda degil, zorlar (sahip karari
+        // 26.12.2026, "2 sonra 1 yapalim" onayi; V6-XPH-0041). Marklar zaten yukarida hesaplandi,
+        // bu yuzden ek fiyat okumasi yok. Fail-closed: guard yapilandirilmamissa davranis degismez;
+        // hukum alinamiyorsa (outcome null/skipped) veya degerlendirme patlarsa da blok uygulanir.
+        // Yalniz yeni BUY kararlarini durdurur; mevcut pozisyon/EXIT/HOLD/WAIT_DATA etkilenmez.
+        let blockedByGuard = false
         if (guard) {
           try {
             const complete = marks.size === balance.positions.length
             const previous = adjacentSession(close.sessionDate, -1)
             const priorClose = previous ? dailyMark(previous.date) : null
-            lastGuardObservation = summarize(observeBistModel(guard, {
+            const observation = observeBistModel(guard, {
               now, tradingDay: close.sessionDate, cashMajor: balance.cash,
               positions: balance.positions.map(row => ({ symbol: row.symbol, quantity: row.units })),
               // Eksik mark varsa hicbir mark gecilmez: kismi bir degerleme ozkaynak degildir.
@@ -178,8 +186,13 @@ export function startModelPortfolio({ dates, reports, price, liquidity, clock = 
                 [symbol, { priceMinor: Math.round(value * 100), observedAt: decisionCutoff, source: 'bist-model-archive' }])) : {},
               observedAt: decisionCutoff,
               startOfDayMajor: priorClose?.complete ? priorClose.value : null,
-            }))
-          } catch { /* Gozlem revizyonu etkilemez. */ }
+            })
+            lastGuardObservation = summarize(observation)
+            blockedByGuard = guardBlocksNewRisk(observation.outcome?.modes.BIST ?? null)
+          } catch {
+            lastGuardObservation = { at: iso(clock()), enforced: true, mode: null, skipped: 'OBSERVATION_ERROR', reasons: [], lossFraction: null }
+            blockedByGuard = true
+          }
         }
         const holdings = balance.positions.map(row => ({ ...row, weight: row.units * row.mark / balance.value }))
         const candidates = new Map<string, ModelPortfolioCandidate>(close.candidates.filter(row =>
@@ -207,7 +220,9 @@ export function startModelPortfolio({ dates, reports, price, liquidity, clock = 
                 current?.reason ?? 'Kesin çıkış koşulu oluşmadı; pozisyon korunuyor.' })
         }
         // A stale mark may change budget calculations. Keep existing holdings and allow verified exits.
-        const eligible = [...candidates.values()].filter(row => marks.size === holdings.length || row.decision !== 'BUY')
+        // Risk guard blocks only new BUY decisions (XPH-0041); existing holdings/exits are unaffected.
+        const eligible = [...candidates.values()].filter(row =>
+          (marks.size === holdings.length || row.decision !== 'BUY') && (!blockedByGuard || row.decision !== 'BUY'))
         const plan = modelPortfolioPlan(holdings, eligible, previewRules)
         const stops = Object.fromEntries(close.candidates.filter(row => Number.isFinite(row.stop) && row.stop > 0)
           .map(row => [row.symbol, row.stop]))

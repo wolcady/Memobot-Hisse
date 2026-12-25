@@ -275,9 +275,12 @@ E-posta girildikten sonra ABD temel verilerinin akıp akmadığı.
 Beklenen: SEC bağlantısı "Yapılandırıldı"; ABD tarafında temel veri gelmeye başlıyor. Gelmiyorsa
 hata metnini al.
 
-## 7. V6 risk guard — gözlem modu
+## 7. V6 risk guard — artık zorluyor (26.12.2026 güncellemesi)
 
-Guard bu turda runtime'a bağlandı ama **kararı engellemiyor** (sahip kararı: önce gözlem).
+Guard bu turda runtime'a bağlandı; 25.12.2026'da **kararı engellemiyordu** (gözlem modu). 26.12.2026'da
+"2 sonra 1 yapalım" onayıyla zorlamaya geçildi (V6-XPH-0041, V6-ADR-0078/V6-CHG-0052): `enforced`
+artık **true** ve `mode` ALLOW değilse (veya hiç hüküm alınamıyorsa) üç havuzda da **yeni** pozisyon/
+BUY/emir durur. Mevcut pozisyon, bekleyen emir iptali veya koruma etkilenmez — yalnız yeni giriş.
 
 **7a. Kill switch ucu.** Tarayıcıda `http://localhost:3017/api/risk/guard` açılır.
 
@@ -298,15 +301,17 @@ denenirse 409 vermeli. `history` her iki işlemi de tutmalı (silinmez).
 **7c. Gözlem kaydı.** ABD PAPER preflight'ı bir kez çalıştıktan sonra ABD ekranındaki
 `risk-guard-last-observation` değeri.
 
-Beklenen: `enforced: false`, bir `mode` (ALLOW / NO_NEW_RISK / HALT) ve `reconciliation`.
-İlk koşuda `mode` büyük olasılıkla `NO_NEW_RISK` ve gerekçe `EQUITY_EVIDENCE_UNKNOWN_OR_STALE`
-olacaktır — gün başı özkaynağı henüz gözlenmediği için; bu beklenen davranış, hata değil.
-`skipped: ACCOUNT_REF_UNKNOWN` görülürse Alpaca hesabı okunamamış demektir.
+Beklenen: `enforced: true`, bir `mode` (ALLOW / NO_NEW_RISK / HALT) ve `reconciliation`. İlk koşuda
+`mode` büyük olasılıkla `NO_NEW_RISK` ve gerekçe `EQUITY_EVIDENCE_UNKNOWN_OR_STALE` olacaktır — gün
+başı özkaynağı henüz gözlenmediği için; bu durumda **yeni PAPER emri gerçekten gönderilmez** (eski
+davranıştan fark budur). `skipped: ACCOUNT_REF_UNKNOWN` görülürse Alpaca hesabı okunamamış demektir;
+bu da bloktur.
 
 **7d/7e. Diğer iki havuz.** BIST model portföyü ve opsiyon havuzu da artık kendi karar noktalarında
 gözlemliyor ve kendi görünümlerinde raporluyor. İkisinde de "gözlem yok" çıkması beklenebilir: BIST
 yalnız haftalık revizyon turunda, opsiyon yalnız risk değerlendirmesi koştuğunda yazar. Çıkarsa
-`enforced` alanı **false** olmalı — guard hiçbir kararı engellemiyor.
+`enforced` alanı **true** olmalı; `mode` ALLOW değilse BIST'te yeni BUY kararı, opsiyonda yeni
+öneri üretilmez (mevcut pozisyon/çıkış etkilenmez).
 
 **7f. Mutabakat.** ABD hisse kaydındaki `reconciliation` alanı.
 

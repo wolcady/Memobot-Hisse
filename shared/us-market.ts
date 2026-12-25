@@ -153,12 +153,14 @@ export interface UsPaperPreflight {
 }
 
 /**
- * V6-RSK-006 guard gozlem kaydi. `enforced` daima false: guard bu asamada hicbir karari
- * engellemez, yalniz hukmunu kaydeder (sahip karari 25.12.2026).
+ * V6-RSK-006 guard gozlem kaydi. `enforced` guard yapilandirildiginda (true) artik gercek bir veto
+ * uretir: mode ALLOW degilse veya hic hukum alinamadiysa (skipped doluysa) yeni pozisyon/emir
+ * durur; mevcut pozisyonlar/cikislar etkilenmez (sahip karari 25.12.2026: once gozlem+host
+ * dogrulamasi; 26.12.2026 "2 sonra 1 yapalim" onayiyla zorlamaya gecildi, V6-XPH-0041).
  */
 export interface UsRiskGuardObservation {
   at: string
-  enforced: false
+  enforced: boolean
   mode: 'ALLOW' | 'NO_NEW_RISK' | 'HALT' | null
   skipped: string | null
   reasons: string[]

@@ -281,3 +281,21 @@ export function evaluateRiskGuard(input: GuardInput): GuardResult {
     recommendation: 'NONE',
   }
 }
+
+/**
+ * V6-XPH-0041 (26.12.2026, sahip onayi "2 sonra 1 yapalim"): runtime karar noktalarinin yeni risk
+ * (yeni pozisyon/emir/BUY) acip acamayacagina karar vermek icin cagirdigi TEK yer. Guard'in kendisi
+ * `recommendation: 'NONE'` dondurur (bu sozlesme hicbir eylemi kendisi komuta etmez); bu fonksiyon
+ * cagiranin "motor basina nihai mod" degerinden (GuardCycleOutcome.modes[engine]) acik bir
+ * izin/engel kararina cevirir.
+ *
+ * Fail-closed: yalniz tam olarak 'ALLOW' izin verir. Hukum hic alinamadiysa (mode null — outcome
+ * yok, gozlem atlandi/patladi) veya mode 'NO_NEW_RISK'/'HALT' ise sonuc bloktur. Varsayilan izin
+ * hicbir kosulda uygulanmaz ("veri yoksa yeni risk yok").
+ *
+ * Mevcut pozisyonlarin korunmasini, bekleyen emir iptalini veya cikisi ETKILEMEZ — yalniz cagiranin
+ * zaten YENI giris olarak ayirdigi yolu durdurur; o ayrim bu fonksiyonun disindadir.
+ */
+export function guardBlocksNewRisk(mode: GuardMode | null): boolean {
+  return mode !== 'ALLOW'
+}

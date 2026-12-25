@@ -17,6 +17,7 @@ import { uiRequest } from '../ui-request.ts'
 import { riskDay } from './option-risk.ts'
 import { observeUsEquity, GUARD_LIMITS } from '../risk/observe.ts'
 import type { GuardState } from '../risk/cycle.ts'
+import { guardBlocksNewRisk } from '../../shared/risk-guard.ts'
 import { optionAccess } from './option-access.ts'
 import { alpacaPaperClient, alpacaPaperCredentials, AlpacaRequestError, closedDailyBars } from './alpaca.ts'
 import { trackUsDecision, type UsDecisionMemory } from './decision-v2.ts'
@@ -373,29 +374,47 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
   }
 
   /**
-   * V6-RSK-006 gozlem modu: guard gercek durumla calisir ve hukmunu kaydeder, fakat karari
-   * DEGISTIRMEZ. Yetkili kapi usPaperPreflight'tir. Zorlamaya gecis ayri bir adimdir (sahip karari,
-   * 25.12.2026) ve hedef hostta gercek veriyle dogrulandiktan sonra yapilacaktir.
+   * V6-RSK-006 guard entegrasyonu: artik gozlem modunda degil, zorlar (sahip karari 25.12.2026'da
+   * gozlem+host dogrulamasi tamamlandiktan sonra, "2 sonra 1 yapalim" onayiyla 26.12.2026'da
+   * etkinlestirildi; V6-XPH-0041, V6-ADR-0075/V6-ADR-00xx). Yetkili kapi hala usPaperPreflight'tir
+   * (sozlesme ihlali/limit asimi orada reddedilir); guard bunun USTUNE ikinci, bagimsiz bir kapidir
+   * ve yalnizca YENI pozisyon acilisini durdurur — mevcut pozisyon, bekleyen emir iptali veya koruma
+   * hicbir sekilde etkilenmez (kill switch'in "yeni risk yok" semantigi).
    *
-   * Iki karar noktasindan da cagrilir: elle preflight ve otomatik PAPER emir yolu. Ikincisi emri
-   * fiilen gonderen yoldur, bu yuzden gozlemin orada da calismasi gerekir.
+   * Iki karar noktasindan da cagrilir: elle preflight (salt okunur, emir gondermez — donus degeri
+   * yalniz kayit icin kullanilir, bloklamaz) ve otomatik PAPER emir yolu (emri fiilen gonderen yol —
+   * donus degeri orada submit'i bloke eder). Guard hic yapilandirilmamissa (guard undefined) davranis
+   * tamamen oncekiyle aynidir (bloklamaz).
+   *
+   * Fail-closed: guard ALLOW disi bir mod dondururse (NO_NEW_RISK/HALT) VEYA hukmu hic veremiyorsa
+   * (outcome null / skipped, ornegin tazelik penceresi kacti) VEYA degerlendirme beklenmedik sekilde
+   * patlarsa, sonuc bloktur. "Veri yoksa yeni risk yok" kuralinin tersi (varsayilan izin) hicbir
+   * kosulda uygulanmaz.
    */
-  function recordGuardObservation(portfolio: UsPaperPortfolio) {
-    if (!guard) return
+  function recordGuardObservation(portfolio: UsPaperPortfolio): boolean {
+    if (!guard) return false
     try {
       const observation = observeUsEquity(guard, {
         now: Date.now(), tradingDay: riskDay(Date.now()), portfolio,
         orders: paper.ledgerRows(), limits: GUARD_LIMITS,
       })
+      const mode = observation.outcome?.modes.US_EQUITY ?? null
       save('risk-guard-last-observation', {
-        at: new Date().toISOString(), enforced: false,
-        mode: observation.outcome?.modes.US_EQUITY ?? null,
+        at: new Date().toISOString(), enforced: true,
+        mode,
         skipped: observation.skipped ?? null,
         reasons: observation.outcome?.result.pools[0]?.reasons ?? [],
         reconciliation: observation.outcome?.result.pools[0]?.reconciliation ?? null,
         lossFraction: observation.outcome?.result.pools[0]?.lossFraction ?? null,
       })
-    } catch { /* Gozlem karari etkilemez; basarisizligi bir sonraki UI istegi raporlar. */ }
+      return guardBlocksNewRisk(mode)
+    } catch {
+      save('risk-guard-last-observation', {
+        at: new Date().toISOString(), enforced: true, mode: null, skipped: 'OBSERVATION_ERROR',
+        reasons: [], reconciliation: null, lossFraction: null,
+      })
+      return true
+    }
   }
   function paperEnabled() {
     return automate && read<boolean>('paper-auto') === true
@@ -457,8 +476,8 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
           sectorOf: symbol => current.get(symbol)?.sic?.slice(0, 2),
         })
         save('paper-last-check', check)
-        recordGuardObservation(portfolio)
-        if (check.status === 'READY' && await paper.submit({
+        const blockedByGuard = recordGuardObservation(portfolio)
+        if (check.status === 'READY' && !blockedByGuard && await paper.submit({
           provider, check, accountRef: portfolio.account.accountRef, marketBarEnd: report.marketBarEnd, feed: report.settings.feed,
         })) return
       }
