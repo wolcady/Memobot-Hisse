@@ -16,10 +16,11 @@ param(
 #           Arsiv (us_price_daily) bu commit'te kuruldu; observed_at tasiyor, yani PIT kesimi
 #           yapilabiliyor. Indirme burada gercekten iner.
 #
-#   BIST -- borsapy gunluk serisi bolunmeye gore duzeltilmis (borsapy_reader.py:256 kendi yorumu).
-#           Duzeltmesiz istenebiliyor mu HENUZ OLCULMEDI. research_prices write-once oldugu icin
-#           yanlis damgalanmis bir indirme kalicidir; bu yuzden BIST tarafinda bu komut once OLCER
-#           ve hicbir sey indirmez. Olcum sonucuna gore indirme ayri bir adimdir.
+#   BIST -- borsapy 0.11.0 kaynagi okundu: adjust=False ham fiyat, actions=True bolunme ve nakit
+#           temettu veriyor. Duzeltme esasi arsivde anahtarin parcasi, damga indirme ani.
+#           Sermaye islemi kapsami KISMI: BONUS ve RIGHTS bu kaynakta yok.
+#           Lisans: V6-ADR-0077 sahip beyanli izin; dogrulanmis saglayici yetkisi degil, yeniden
+#           dagitim ve public yayin kapsam disi.
 #
 # Anahtarlar hicbir yere yazdirilmaz; sifreli baglanti deposundan okunur.
 
@@ -45,7 +46,7 @@ function Get-RunPlan {
         $plan['US'] = if ($Span) { 'MEASURE_SPAN' } else { 'DOWNLOAD' }
     }
     if ($SideValue -in @('BIST', 'Both')) {
-        $plan['BIST'] = 'PROBE_ONLY_ADJUSTMENT_UNMEASURED'
+        $plan['BIST'] = if ($Span) { 'MEASURE_SPAN' } else { 'DOWNLOAD' }
     }
     return $plan
 }
@@ -53,7 +54,7 @@ function Get-RunPlan {
 if ($SelfTest) {
     $both = Get-RunPlan -SideValue 'Both' -Span $false
     if ($both['US'] -ne 'DOWNLOAD') { throw 'SELF_TEST_US_PLAN' }
-    if ($both['BIST'] -ne 'PROBE_ONLY_ADJUSTMENT_UNMEASURED') { throw 'SELF_TEST_BIST_PLAN' }
+    if ($both['BIST'] -ne 'DOWNLOAD') { throw 'SELF_TEST_BIST_PLAN' }
     $spanPlan = Get-RunPlan -SideValue 'US' -Span $true
     if ($spanPlan['US'] -ne 'MEASURE_SPAN') { throw 'SELF_TEST_SPAN_PLAN' }
     if ($spanPlan.Contains('BIST')) { throw 'SELF_TEST_SIDE_FILTER' }
@@ -79,14 +80,17 @@ if ($plan.Contains('US')) {
 }
 
 if ($plan.Contains('BIST')) {
-    # Olcum, indirme degil. Sonucu 'verdict' alaninda; ADJUSTED_ONLY cikarsa duzeltmesiz seri
-    # alinamiyor demektir ve gecmise tarihli damga kullanilamaz.
-    $probe = Join-Path $PSScriptRoot 'bist-history-probe.ps1'
-    if (-not (Test-Path $probe)) { throw "BIST_PROBE_MISSING: $probe" }
-    $report.results['BIST'] = [ordered]@{
-        note   = 'Olcum yapildi, hicbir sey arsivlenmedi.'
-        probe  = (& $probe -LiveProbe -Start $Start | Out-String).Trim()
+    $script = Join-Path $repo 'scripts\backfill-bist-prices.ts'
+    if (-not (Test-Path $script)) { throw "BIST_BACKFILL_SCRIPT_MISSING: $script" }
+    if ($plan['BIST'] -eq 'MEASURE_SPAN') {
+        $bistArgs = @('--span', '--adjustment', $Adjustment)
+    } else {
+        if (-not $Symbols) { throw 'BIST tarafi icin -Symbols gerekli (ornek: -Symbols THYAO,ASELS)' }
+        $bistArgs = @('--symbols', $Symbols, '--since', $Start, '--adjustment', $Adjustment)
     }
+    $output = & node $script @bistArgs 2>&1
+    # Cikis kodu: 0 tam, 1 kismi (cokmus sembol var), 2 gecersiz girdi.
+    $report.results['BIST'] = [ordered]@{ exitCode = $LASTEXITCODE; output = ($output -join [Environment]::NewLine) }
 }
 
 $report['finishedUtc'] = [DateTime]::UtcNow.ToString('o')

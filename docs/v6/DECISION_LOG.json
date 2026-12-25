@@ -3025,6 +3025,41 @@
           "ci_run_id": null
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0077",
+      "title": "BIST gecmis verisi icin sahip beyanli lisans kabulu",
+      "status": "DONE",
+      "phase_id": "V6-REL",
+      "category": "SECURITY",
+      "owner": "V6-REL",
+      "source_task_id": "V6-REL-002",
+      "supersedes": null,
+      "approval_ref": "Sahip karari 25.12.2026: 'Ikisinin de izni ver license takilma sorunluluk bende' — TradingView ve Is Yatirim verisinin borsapy uzerinden gecmise donuk toplu indirilmesi ve saklanmasi icin acik izin; sorumluluk sahipte.",
+      "rationale": "V6-SRC-0003 (TradingView) ve V6-SRC-0004 (Is Yatirim) BLOCKED_LICENSE idi; kayitli sartlar toplu erisim, saklama, otomatik toplama ve ML kullanimini adlandiriyor. Sahip bu kapsami acikca onayladi ve sorumlulugu ustlendi. ADR-0011'in kisisel/ticari olmayan kapsami ve ADR-0074 emsali (lisans bulgularinin sahip beyaniyla kapatilmasi) ile ayni disiplin.",
+      "consequences": "Kabul DOGRULANMIS yetki degil, SAHIP BEYANIDIR; bu kayit saglayici izni yerine gecmez. Kaynak durumu BLOCKED_LICENSE yerine CANDIDATE olarak guncellendi ve kanit satirinda yetkinin dogrulanmadigi acikca duruyor (V6-SRC-0006 Alpaca IEX ile ayni kalip). Kapsam: kisisel, ticari olmayan arastirma; yeniden dagitim ve public yayin KAPSAM DISI ve ayri onay ister. Indirilen ham veri repo/CI loglarina yazilmaz.",
+      "alternatives": [
+        "Indirmeden ileriye donuk birikmeyi beklemek: reddedildi, sahip gecmis veriyi istedi.",
+        "Yalniz sermaye islemlerini cekmek: reddedildi, sahip ikisine de izin verdi.",
+        "Kaynak durumunu DONE/dogrulanmis yazmak: reddedildi, yetki dogrulanmadi."
+      ],
+      "evidence": [
+        "docs/v6/SOURCE_REGISTER.json",
+        "docs/v6/SEC-004-SOURCE-RIGHTS.md",
+        "server/bist/price-archive.ts"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Sahip acik izni kaydedildi; dogrulanmis saglayici yetkisi degildir.",
+          "evidence": [
+            "docs/v6/SOURCE_REGISTER.json"
+          ],
+          "approval_ref": "Sahip karari 25.12.2026: 'Ikisinin de izni ver license takilma sorunluluk bende' — TradingView ve Is Yatirim verisinin borsapy uzerinden gecmise donuk toplu indirilmesi ve saklanmasi icin acik izin; sorumluluk sahipte.",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     }
   ]
 }

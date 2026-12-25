@@ -28,8 +28,13 @@ type Input = { view: 'catalog' | 'monitor-catalog' } | { view: 'scan'; symbols: 
   { view: 'monitor-financials'; symbols: string[]; regulated: string[] } |
   { view: 'monitor-quotes'; symbols: string[] } |
   { view: 'monitor-index' | 'monitor-fx'; through: string; limit: number } |
+  { view: 'archive-history'; symbol: string; since: string; adjust?: boolean } |
+  { view: 'archive-actions'; symbol: string; since: string } |
   { view: 'archive-intraday'; requests: IntradayRequestRow[] } | SupertrendBatchInput | EmaV2BatchInput | AlphaV2BatchInput
 interface Output extends BorsapyFinancials {
+  bars?: unknown[]
+  actions?: unknown[]
+  adjustment?: string
   members?: string[]
   names?: Record<string, string>
   all?: string[]

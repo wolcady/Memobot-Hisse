@@ -106,6 +106,15 @@ export async function startConnections(base: ConnectionEnvironment) {
       } catch (error) {
         const inputError = error instanceof ConnectionInputError
         const alpacaError = error instanceof AlpacaRequestError
+        // Beklenmeyen bir hatanin sebebi daha once tamamen atiliyordu; Windows CI'daki ~%13
+        // kararsizligin (V6-DEBT-0002) yillarca kok nedeni bulunamamasinin sebebi buydu. Sunucu
+        // tarafina sebebi yaz: kullaniciya giden metin degismez ve hicbir deger/anahtar sizmaz,
+        // yalniz hata sinifi ve kodu gorunur.
+        if (!inputError && !alpacaError) {
+          const code = error && typeof error === 'object' && 'code' in error ? String(error.code) : 'NO_CODE'
+          const kind = error instanceof Error ? error.name : typeof error
+          console.error('[connections] ayar kaydi basarisiz: ' + kind + ' ' + code)
+        }
         reply(inputError ? 400 : alpacaError ? 502 : 500, {
           error: inputError || alpacaError ? error.message : 'Ayarlar kaydedilemedi. Depolama erişimini kontrol edin; başka bir uygulama açıksa kapatıp yeniden başlatın.',
         })

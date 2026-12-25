@@ -1,6 +1,6 @@
 import { spawn } from 'node:child_process'
 import { createCipheriv, createDecipheriv, randomBytes } from 'node:crypto'
-import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { connectionGroups, newsTokenName } from '../../shared/connections.ts'
@@ -18,6 +18,51 @@ const maxStored = 256_000
 
 function isMissing(error: unknown) {
   return Boolean(error && typeof error === 'object' && 'code' in error && error.code === 'ENOENT')
+}
+
+function isAlreadyPresent(error: unknown) {
+  return Boolean(error && typeof error === 'object' && 'code' in error && error.code === 'EEXIST')
+}
+
+/**
+ * Kilit isaretcisi icin sinirli bekleme ve bayat isaretci devralma.
+ *
+ * Windows'ta silinmis bir dosya, tum tanitici kapanana kadar dizin girdisinde kalabilir; bu yuzden
+ * ARDISIK iki kayit bile 'wx' ile EEXIST alabilir. Eski kod tek denemede vazgeciyordu ve hata
+ * runtime.ts:109'da genel bir 500'e donusuyordu, gercek sebep hicbir yere yazilmadan. Windows CI'da
+ * yillardir gorulen ~%13 kararsizlik (V6-DEBT-0002, connections.test.ts:37 500 !== 200) buydu;
+ * Linux'ta unlink aninda oldugu icin hic tekrarlanmadi.
+ *
+ * Bekleme sinirli: baska bir pencere gercekten kaydediyorsa cagiran bunu ogrenmeli, sonsuza kadar
+ * beklememeli. Coken bir kosudan kalan isaretci ise canli bir kilit degildir ve devralinir.
+ */
+const markerWaitMs = 2_000
+const staleMarkerMs = 30_000
+
+async function markerAgeMs(marker: string): Promise<number | null> {
+  try { return Date.now() - (await stat(marker)).mtimeMs } catch { return null }
+}
+
+async function acquireMarker(marker: string): Promise<void> {
+  const deadline = Date.now() + markerWaitMs
+  for (;;) {
+    try {
+      await writeFile(marker, '', { flag: 'wx', mode: 0o600 })
+      return
+    } catch (error) {
+      if (!isAlreadyPresent(error)) throw error
+      const age = await markerAgeMs(marker)
+      // Coken kosudan kalan isaretci; canli kilit degil.
+      if (age !== null && age > staleMarkerMs) {
+        await rm(marker, { force: true }).catch(() => {})
+        continue
+      }
+      if (Date.now() >= deadline) {
+        throw new Error('Ayarlar su anda baska bir pencere tarafindan kaydediliyor. Birazdan tekrar deneyin.')
+      }
+      await new Promise<void>(resolve => setTimeout(resolve, 25))
+    }
+  }
 }
 
 function protectWindows(data: Buffer, decrypt: boolean) {
@@ -123,7 +168,7 @@ export function connectionStore(env: ConnectionEnvironment) {
       await mkdir(directory, { recursive: true, mode: 0o700 })
       const marker = join(directory, 'connections.v1.lock')
       const temporary = join(directory, 'connections-' + randomBytes(10).toString('hex') + '.tmp')
-      await writeFile(marker, '', { flag: 'wx', mode: 0o600 })
+      await acquireMarker(marker)
       try {
         const current = await read()
         if ((current === null) !== (lastValue === null) || (current && lastValue && !current.equals(lastValue))) {

@@ -44,7 +44,7 @@
     {
       "id": "V6-SRC-0003",
       "title": "TradingView data service",
-      "status": "BLOCKED_LICENSE",
+      "status": "CANDIDATE",
       "url": "https://www.tradingview.com/policies/",
       "license": null,
       "evidence": [
@@ -54,13 +54,15 @@
         "docs/v6/SEC-004-RIGHTS-POLICY.json",
         "V6-ADR-0011: personal non-commercial purpose only; operation-specific rights unverified unless independently established; no eligibility upgrade.",
         "docs/v6/BDA-001-PROVIDER-REVIEW.md",
-        "BDA-001 read-only comparison 10.12.2026; no entitlement upgrade, actual rate/latency/PIT UNKNOWN."
+        "BDA-001 read-only comparison 10.12.2026; no entitlement upgrade, actual rate/latency/PIT UNKNOWN.",
+        "25.12.2026 V6-ADR-0077: sahip beyanli izin, kisisel/ticari olmayan arastirma kapsami; saglayici yetkisi DOGRULANMADI, yeniden dagitim ve public yayin kapsam disi.",
+        "V6-ADR-0077"
       ]
     },
     {
       "id": "V6-SRC-0004",
       "title": "Is Yatirim historical prices",
-      "status": "BLOCKED_LICENSE",
+      "status": "CANDIDATE",
       "url": "https://www.isyatirim.com.tr/tr-tr/analiz/hisse/Sayfalar/Tarihsel-Fiyat-Bilgileri.aspx",
       "license": null,
       "evidence": [
@@ -72,7 +74,9 @@
         "docs/v6/BDA-001-PROVIDER-REVIEW.md",
         "BDA-001 read-only comparison 10.12.2026; no entitlement upgrade, actual rate/latency/PIT UNKNOWN.",
         "docs/v6/BDA-001-DATA-ARCHITECTURE.md",
-        "2026-12-10 user approved the BIST/US target data architecture and explicitly clarified Bürküt is a secondary validation/fallback source, not primary. User reports existing Bürküt API working and retention permitted; record as user-reported, not independently verified provider contract or benchmark. Main planned BIST routes are borsapy delayed price and Is Yatirim fundamentals; US Alpaca Basic IEX and SEC EDGAR. No repeat broad search, no mandatory Bürküt-only benchmark. BDA-001 still BLOCKED_LICENSE: exact permitted upstream feed scope and genuine matched comparison not evidenced. Architecture approval is not authorization to activate an unverified source."
+        "2026-12-10 user approved the BIST/US target data architecture and explicitly clarified Bürküt is a secondary validation/fallback source, not primary. User reports existing Bürküt API working and retention permitted; record as user-reported, not independently verified provider contract or benchmark. Main planned BIST routes are borsapy delayed price and Is Yatirim fundamentals; US Alpaca Basic IEX and SEC EDGAR. No repeat broad search, no mandatory Bürküt-only benchmark. BDA-001 still BLOCKED_LICENSE: exact permitted upstream feed scope and genuine matched comparison not evidenced. Architecture approval is not authorization to activate an unverified source.",
+        "25.12.2026 V6-ADR-0077: sahip beyanli izin, kisisel/ticari olmayan arastirma kapsami; saglayici yetkisi DOGRULANMADI, yeniden dagitim ve public yayin kapsam disi.",
+        "V6-ADR-0077"
       ]
     },
     {

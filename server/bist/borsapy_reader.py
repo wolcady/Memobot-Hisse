@@ -252,6 +252,76 @@ def opportunity_metric(symbol, by_day, windows):
             "volumeRatio": volume / average_volume}
 
 
+def archive_history(symbol, since, adjust):
+    """Gecmise donuk gunluk seri. history()'den ayri bir fonksiyon, cunku farkli bir is yapiyor:
+    o canli taramanin tamamlanmis mumlarini verir, bu ise arsiv icin ham gecmisi ceker.
+
+    adjust=False ham (duzeltmemis) fiyat dondurur; borsapy bunu Is Yatirim bolunme verisiyle geri
+    alir. adjust=True bolunmeye gore duzeltilmis seridir ve borsapy'nin VARSAYILANIDIR -- bu yuzden
+    bugune kadar hep o alinmis.
+    """
+    try:
+        data = bp.Ticker(symbol).history(start=since, interval="1d", adjust=adjust)
+    except Exception as err:
+        message = str(err).lower()
+        if "429" in message or "too many requests" in message:
+            return "RATE_LIMITED", []
+        if any(code in message for code in ("401", "403", "forbidden", "permission denied", "not entitled")):
+            return "ACCESS_DENIED", []
+        if any(term in message for term in ("symbol_error", "invalid_symbol", "unknown_symbol", "no data received")):
+            return "NO_DATA", []
+        return "SOURCE_UNAVAILABLE", []
+    columns = ["Open", "High", "Low", "Close", "Volume"]
+    if data.empty:
+        return "NO_DATA", []
+    if not all(col in data for col in columns):
+        return "SCHEMA_ERROR", []
+    keys = data.index
+    if getattr(keys, "tz", None) is not None:
+        keys = keys.tz_convert(IST)
+    rows = []
+    for stamp, o, h, l, c, v in data[columns].itertuples(name=None):
+        day = stamp.date() if hasattr(stamp, "date") else None
+        if day is None:
+            continue
+        o, h, l, c = map(finite, (o, h, l, c))
+        if None in (o, h, l, c) or l <= 0 or l > min(o, c) or h < max(o, c):
+            continue
+        volume = finite(v)
+        volume = int(volume) if volume is not None and 0 <= volume <= 2**53 - 1 and volume.is_integer() else 0
+        rows.append({"symbol": symbol, "day": day.isoformat(), "open": o, "high": h, "low": l, "close": c, "volume": volume})
+    return ("READY" if rows else "NO_DATA"), rows
+
+
+def archive_actions(symbol, since):
+    """Sermaye islemleri: bolunme ve nakit temettu. actions=True bu iki sutunu ekler.
+    BONUS (bedelsiz) ve RIGHTS (ruchan) bu kaynakta YOKTUR; kapsam bu yuzden kismidir."""
+    try:
+        data = bp.Ticker(symbol).history(start=since, interval="1d", actions=True)
+    except Exception as err:
+        message = str(err).lower()
+        if "429" in message or "too many requests" in message:
+            return "RATE_LIMITED", []
+        return "SOURCE_UNAVAILABLE", []
+    if data.empty:
+        return "NO_DATA", []
+    out = []
+    keys = data.index
+    if getattr(keys, "tz", None) is not None:
+        keys = keys.tz_convert(IST)
+    for stamp, row in zip(keys, data.to_dict("records")):
+        day = stamp.date() if hasattr(stamp, "date") else None
+        if day is None:
+            continue
+        split = finite(row.get("Stock Splits"))
+        dividend = finite(row.get("Dividends"))
+        if split is not None and split > 0:
+            out.append({"symbol": symbol, "effectiveDay": day.isoformat(), "kind": "SPLIT", "amount": split})
+        if dividend is not None and dividend > 0:
+            out.append({"symbol": symbol, "effectiveDay": day.isoformat(), "kind": "CASH_DIVIDEND", "amount": dividend})
+    return ("READY" if out else "NO_DATA"), out
+
+
 def opportunities(symbols, cutoff):
     # One reference daily history and one split-adjusted daily history per
     # stock suffice for both scales. No stock supplies the exchange calendar.
@@ -587,6 +657,16 @@ def read(request):
                 raise ValueError("Invalid history range")
             status, _, series = scan_histories(symbols, "1d", cutoff, limit, daily_through=through)
             result = {"status": status, "series": series}
+    elif view == "archive-history":
+        symbol = validated_symbols([request["symbol"]])[0]
+        adjust = bool(request.get("adjust", False))
+        status, rows = archive_history(symbol, request["since"], adjust)
+        result = {"status": status, "bars": rows, "adjustment": "split" if adjust else "raw"}
+    elif view == "archive-actions":
+        symbol = validated_symbols([request["symbol"]])[0]
+        status, actions = archive_actions(symbol, request["since"])
+        result = {"status": status, "actions": actions,
+                  "coveredKinds": ["SPLIT", "CASH_DIVIDEND"], "missingKinds": ["BONUS", "RIGHTS"]}
     elif view in ("scan", "opportunities"):
         members = validated_symbols(request["symbols"], minimum=100)
         if view == "opportunities":
