@@ -82,6 +82,18 @@ Try-Step "7c. guard gozlem kaydi" {
   else { "gozlem kaydi yok: ABD PAPER preflight bu oturumda hic calismamis olabilir" }
 }
 
+Try-Step "7d. BIST model portfoy gozlemi" {
+  $m = Invoke-RestMethod "$base/api/bist/model-portfolio" -TimeoutSec 180
+  if ($m.riskGuard) { $m.riskGuard | ConvertTo-Json -Depth 5 }
+  else { "gozlem yok: haftalik revizyon turu bu oturumda hic kosmamis (beklenebilir)" }
+}
+
+Try-Step "7e. opsiyon havuzu gozlemi" {
+  $o = Invoke-RestMethod "$base/api/us/market?options=1" -TimeoutSec 180
+  if ($o.riskGuard) { $o.riskGuard | ConvertTo-Json -Depth 5 }
+  else { "gozlem yok: opsiyon risk degerlendirmesi bu oturumda hic kosmamis (beklenebilir)" }
+}
+
 Try-Step "kaynak" {
   Get-Process node -ErrorAction SilentlyContinue |
     Select-Object Id, @{n='RAM_MB';e={[int]($_.WorkingSet64/1MB)}}, CPU | Format-Table
@@ -208,7 +220,12 @@ Beklenen: `enforced: false`, bir `mode` (ALLOW / NO_NEW_RISK / HALT) ve `reconci
 olacaktır — gün başı özkaynağı henüz gözlenmediği için; bu beklenen davranış, hata değil.
 `skipped: ACCOUNT_REF_UNKNOWN` görülürse Alpaca hesabı okunamamış demektir.
 
-**7d. Mutabakat.** Aynı kayıttaki `reconciliation` alanı.
+**7d/7e. Diğer iki havuz.** BIST model portföyü ve opsiyon havuzu da artık kendi karar noktalarında
+gözlemliyor ve kendi görünümlerinde raporluyor. İkisinde de "gözlem yok" çıkması beklenebilir: BIST
+yalnız haftalık revizyon turunda, opsiyon yalnız risk değerlendirmesi koştuğunda yazar. Çıkarsa
+`enforced` alanı **false** olmalı — guard hiçbir kararı engellemiyor.
+
+**7f. Mutabakat.** ABD hisse kaydındaki `reconciliation` alanı.
 
 Beklenen: defter ile Alpaca pozisyonları örtüşüyorsa `MATCHED`; Alpaca'da elle açılmış bir pozisyon
 varsa `MISMATCH` (bu kasıtlı — defter botun ne yaptığını bilir, hesapta başka kimin ne yaptığını
