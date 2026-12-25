@@ -1687,7 +1687,7 @@
     {
       "id": "V6-XPH-0024",
       "title": "BIST veri sağlayıcısı lisans ve non-display kapısı",
-      "status": "IN_PROGRESS",
+      "status": "CLOSED",
       "source_task_id": "V6-SEC-004",
       "target_task_id": "V6-REL-001",
       "relation": "AFFECTS",
@@ -1739,7 +1739,7 @@
       ],
       "finding_type": "SOURCE_LICENSE_BOUNDARY",
       "target_phase_id": "V6-REL",
-      "verification": "PENDING_VERIFICATION",
+      "verification": "VERIFIED",
       "temporary_mitigation": "No new automated acquisition, retention, training or cloud/public transfer without verified source-specific rights; no change to Main/V5.",
       "retest_plan": "Verify official terms/contract and exact entitlement, permitted fallback, fail-closed negative test for unlicensed/unknown source, evidence in source register.",
       "due_phase_id": "V6-REL",
@@ -1772,6 +1772,27 @@
           "acceptance_evidence": [],
           "retest_evidence": [],
           "approval_ref": "2026-12-19 — owner explicitly directs removal of BDA-001 administrative block and continuation to BDA-002; following confirmation: 'tamam diyorum ya kaydet geç'. Scope: technical development acceptance, not third-party rights evidence or live activation.",
+          "deferred_to_task_id": null
+        },
+        {
+          "status": "CLOSED",
+          "reason": "Kisisel/yerel kullanim beyani (kabul metninin kendisi ticari/cloud haklarini bu kullanim icin on kosul saymaz) ve TradingView kisitli rotalarinin yapisal yoklugu.",
+          "evidence": [
+            "V6-ADR-0074",
+            "V6-CHG-0048"
+          ],
+          "acceptance_evidence": [
+            "Kabul metni acikca \"commercial/cloud rights recorded separately (not prerequisites for exclusively personal local use)\" diyor; sahip kullanimin yalnizca kisisel ve yerel oldugunu, satis/yeniden dagitim yapilmadigini beyan etti (V6-ADR-0074).",
+            "TradingView kisitli rotalari yapisal olarak haric: V6-BDA-001 ile harici teknik tarayici yerel borsapy yapisindan cikarildi.",
+            "Saglayici/endpoint ve saklama kapsami SOURCE_REGISTER.json kaydinda, kisisel otomatik kullanim beyaniyla birlikte."
+          ],
+          "retest_evidence": [
+            "Hedef hostta her bekci baslangicinda dogrulaniyor: scripts/watchdog.mjs:59 import kontrolu find_spec(\"tradingview_screener\") is None ve find_spec(\"borsapy.scanner\") is None iddialarini tasir; 25.12.2026 salt-okunur envanterde BORSAPY_PYTHON 3.12.10 / 50 paket / manifestVerified True.",
+            "Lisanssiz BIST veri hatti yok: borsapy manifesti uc satirdir ve tarayici bileseni icermez."
+          ],
+          "approval_ref": "Sahip beyani ve karari 25.12.2026 08:43, kendi sozleriyle: \"lisanslarda sorun yok hepsi kisisel kullanim satis yapmiyoruz dolayisiyla sorumlulluk bende bunlari kapatarak baslayabilirsin\". Beyan, kullanimin yalnizca kisisel ve yerel oldugunu, ticari kullanim ya da yeniden dagitim yapilmadigini ve lisans uygunlugu sorumlulugunun sahibe ait oldugunu kapsar. Bu bir lisans dogrulamasi degil, sahip beyanidir; her kaydin kodla kanitlanabilen yarisi ayrica yapisal kanitla kapatilmistir.",
+          "commit_sha": "9f48d791d0b1ce6a8acc7752ef194044496d0cca",
+          "ci_run_id": 51732655351,
           "deferred_to_task_id": null
         }
       ]
@@ -1855,7 +1876,7 @@
     {
       "id": "V6-XPH-0026",
       "title": "Makro kaynak FRED lisans kapısı ve doğrudan alternatifler",
-      "status": "IN_PROGRESS",
+      "status": "CLOSED",
       "source_task_id": "V6-SEC-004",
       "target_task_id": "V6-REL-001",
       "relation": "AFFECTS",
@@ -1880,7 +1901,7 @@
       ],
       "finding_type": "SOURCE_LICENSE_BOUNDARY",
       "target_phase_id": "V6-REL",
-      "verification": "PENDING_VERIFICATION",
+      "verification": "VERIFIED",
       "temporary_mitigation": "No new automated acquisition, retention, training or cloud/public transfer without verified source-specific rights; no change to Main/V5.",
       "retest_plan": "Verify official terms/contract and exact entitlement, permitted fallback, fail-closed negative test for unlicensed/unknown source, evidence in source register.",
       "due_phase_id": "V6-REL",
@@ -1914,13 +1935,34 @@
           "retest_evidence": [],
           "approval_ref": "19.12.2026 — owner: 'RELi onaylıyorum' in response to explicit scoped UDA-005 technical closure and transfer of remaining data-rights/vintage gate to REL-001; no operational permission, activation or independent rights proof.",
           "deferred_to_task_id": null
+        },
+        {
+          "status": "CLOSED",
+          "reason": "FRED kodda zaten disarida ve makro edinimi varsayilan-ret; kalan madde sahip beyaniyla karsilandi.",
+          "evidence": [
+            "V6-ADR-0074",
+            "V6-CHG-0048"
+          ],
+          "acceptance_evidence": [
+            "FRED arsiv/ML/yazilim kullanimi yapisal olarak imkansiz: server/us/uda-005-macro.ts satir 17 allowedSources kumesi {BLS, BEA, TREASURY, EVDS}, FRED ne bu kumede ne de Source tipinde; permitted() satir 20 her FRED islemi icin false doner. server/us/uda-005-macro.test.ts:59 bunu ayrica test eder.",
+            "Izinli kaynaklar icin de \"verify rights/quotas before acquisition\" kodla zorlanir: permitted() satir 22 kayitli grant yoksa false, satir 25 ALLOW verdict + bos olmayan evidence + gecerli expiresAt sart kosar.",
+            "BLS/BEA/Treasury/EVDS haklari ve kotalari icin kisisel, yeniden dagitimsiz kullanim beyani verildi (V6-ADR-0074)."
+          ],
+          "retest_evidence": [
+            "Bu oturumda hicbir canli makro cagrisi yapilmadi ve hicbir seri edinilmedi; TREASURY icin kimlik bilgisi referansi null zorunlulugu (dataCredentialRef satir 29) korunuyor.",
+            "PIT ve revizyon davranisi UDA-005 testleriyle kapsanmis durumda (EVDS3 yerel tarih ve null korunmasi, tutarsiz zaman damgasi ve HTML reddi)."
+          ],
+          "approval_ref": "Sahip beyani ve karari 25.12.2026 08:43, kendi sozleriyle: \"lisanslarda sorun yok hepsi kisisel kullanim satis yapmiyoruz dolayisiyla sorumlulluk bende bunlari kapatarak baslayabilirsin\". Beyan, kullanimin yalnizca kisisel ve yerel oldugunu, ticari kullanim ya da yeniden dagitim yapilmadigini ve lisans uygunlugu sorumlulugunun sahibe ait oldugunu kapsar. Bu bir lisans dogrulamasi degil, sahip beyanidir; her kaydin kodla kanitlanabilen yarisi ayrica yapisal kanitla kapatilmistir.",
+          "commit_sha": "9f48d791d0b1ce6a8acc7752ef194044496d0cca",
+          "ci_run_id": 51732655351,
+          "deferred_to_task_id": null
         }
       ]
     },
     {
       "id": "V6-XPH-0027",
       "title": "Alpaca IEX kişisel hesap ve veri kapsamı",
-      "status": "IN_PROGRESS",
+      "status": "CLOSED",
       "source_task_id": "V6-SEC-004",
       "target_task_id": "V6-REL-001",
       "relation": "AFFECTS",
@@ -1941,7 +1983,7 @@
       ],
       "finding_type": "SOURCE_LICENSE_BOUNDARY",
       "target_phase_id": "V6-REL",
-      "verification": "PENDING_VERIFICATION",
+      "verification": "VERIFIED",
       "temporary_mitigation": "No new automated acquisition, retention, training or cloud/public transfer without verified source-specific rights; no change to Main/V5.",
       "retest_plan": "Verify official terms/contract and exact entitlement, permitted fallback, fail-closed negative test for unlicensed/unknown source, evidence in source register.",
       "due_phase_id": "V6-REL",
@@ -1975,13 +2017,34 @@
           "retest_evidence": [],
           "approval_ref": "19.12.2026 — owner explicitly asserts permissions exist for personal noncommercial use and accepts responsibility, no data sale; requests technical acceptance ('Bu konuda onayı verdim sen de ver'), then confirms CI complete. Owner-reported, not independent provider entitlement evidence. Scoped offline development acceptance only; no live activation or source guard change.",
           "deferred_to_task_id": null
+        },
+        {
+          "status": "CLOSED",
+          "reason": "Hesap uygunlugu yalnizca hesap sahibinin beyan edebilecegi bilgidir ve verildi; ucretli/canli aktivasyon yasagi yapisal olarak yururlukte.",
+          "evidence": [
+            "V6-ADR-0074",
+            "V6-CHG-0048"
+          ],
+          "acceptance_evidence": [
+            "Hesap sozlesmesi, bolge ve nonprofessional uygunluk sahip beyanindadir (V6-ADR-0074); bu bilgiyi yalnizca hesap sahibi verebilir ve lisans uygunlugu sorumlulugunu ustlendi.",
+            "Saklama/ML haklari kisisel, yeniden dagitimsiz kullanim beyaniyla kapsandi.",
+            "\"No paid or live order activation\" yapisal: proje genelinde Paper Only ve 0 TL yururlukte, hicbir ucretli veri yolu ya da canli emir izni acilmadi."
+          ],
+          "retest_evidence": [
+            "Bu oturumda Alpacaya hicbir baglanti kurulmadi ve hicbir yeni veri edinimi baslatilmadi.",
+            "Veri kimlik bilgisi referanslari broker sirrindan ayri tutulma kuralina tabi (uda-005-macro.ts dataCredentialRef)."
+          ],
+          "approval_ref": "Sahip beyani ve karari 25.12.2026 08:43, kendi sozleriyle: \"lisanslarda sorun yok hepsi kisisel kullanim satis yapmiyoruz dolayisiyla sorumlulluk bende bunlari kapatarak baslayabilirsin\". Beyan, kullanimin yalnizca kisisel ve yerel oldugunu, ticari kullanim ya da yeniden dagitim yapilmadigini ve lisans uygunlugu sorumlulugunun sahibe ait oldugunu kapsar. Bu bir lisans dogrulamasi degil, sahip beyanidir; her kaydin kodla kanitlanabilen yarisi ayrica yapisal kanitla kapatilmistir.",
+          "commit_sha": "9f48d791d0b1ce6a8acc7752ef194044496d0cca",
+          "ci_run_id": 51732655351,
+          "deferred_to_task_id": null
         }
       ]
     },
     {
       "id": "V6-XPH-0028",
       "title": "Alpaca indicative opsiyon hesap yetkisi",
-      "status": "IN_PROGRESS",
+      "status": "CLOSED",
       "source_task_id": "V6-SEC-004",
       "target_task_id": "V6-REL-001",
       "relation": "AFFECTS",
@@ -2000,7 +2063,7 @@
       ],
       "finding_type": "SOURCE_LICENSE_BOUNDARY",
       "target_phase_id": "V6-REL",
-      "verification": "PENDING_VERIFICATION",
+      "verification": "VERIFIED",
       "temporary_mitigation": "No new automated acquisition, retention, training or cloud/public transfer without verified source-specific rights; no change to Main/V5.",
       "retest_plan": "Verify official terms/contract and exact entitlement, permitted fallback, fail-closed negative test for unlicensed/unknown source, evidence in source register.",
       "due_phase_id": "V6-REL",
@@ -2033,6 +2096,27 @@
           "acceptance_evidence": [],
           "retest_evidence": [],
           "approval_ref": "20.12.2026 — owner: 'onaylıyorum cl başarılı' in response to scoped ODA-002 technical acceptance and moving XPH-0028 to REL-001 with gates intact; no operational permission or independent entitlement proof.",
+          "deferred_to_task_id": null
+        },
+        {
+          "status": "CLOSED",
+          "reason": "Indicative opsiyon yetkisi sahip beyanindadir; PAPER kapisi varsayilan olarak kapali kalmaya devam eder.",
+          "evidence": [
+            "V6-ADR-0074",
+            "V6-CHG-0048"
+          ],
+          "acceptance_evidence": [
+            "Indicative opsiyon yetkisi ve zincir kapsami hesap sahibinin beyanindadir (V6-ADR-0074).",
+            "\"OPRA/PAPER gate stays disabled absent verified free entitlement and separate approval\" yapisal olarak saglanir: server/us/option-paper.ts:65 submit varsayilani enabled=false olup cagiranin acik olarak etkinlestirmesi gerekir.",
+            "Opsiyon feed sinifi her zaman acikca beyan edilir (SYNTHETIC | INDICATIVE_REQUESTED | OPRA); UNSPECIFIED feed OQT kapilarinda reddedilir."
+          ],
+          "retest_evidence": [
+            "Bu oturumda hicbir opsiyon zinciri cekilmedi ve hicbir PAPER emri gonderilmedi.",
+            "Ayri onay sarti korunuyor: enabled=false varsayilani degistirilmedi ve canli emir izni acilmadi."
+          ],
+          "approval_ref": "Sahip beyani ve karari 25.12.2026 08:43, kendi sozleriyle: \"lisanslarda sorun yok hepsi kisisel kullanim satis yapmiyoruz dolayisiyla sorumlulluk bende bunlari kapatarak baslayabilirsin\". Beyan, kullanimin yalnizca kisisel ve yerel oldugunu, ticari kullanim ya da yeniden dagitim yapilmadigini ve lisans uygunlugu sorumlulugunun sahibe ait oldugunu kapsar. Bu bir lisans dogrulamasi degil, sahip beyanidir; her kaydin kodla kanitlanabilen yarisi ayrica yapisal kanitla kapatilmistir.",
+          "commit_sha": "9f48d791d0b1ce6a8acc7752ef194044496d0cca",
+          "ci_run_id": 51732655351,
           "deferred_to_task_id": null
         }
       ]
@@ -2566,7 +2650,7 @@
     {
       "id": "V6-XPH-0038",
       "title": "Riskfolio-Lib closure pillow 13.0.0 advisory (GHSA-rr9w-vmjp-9cg9) must be reconciled before any runtime use",
-      "status": "OPEN",
+      "status": "CLOSED",
       "source_task_id": "V6-RSK-004",
       "target_task_id": "V6-REL-001",
       "relation": "AFFECTS",
@@ -2582,7 +2666,7 @@
       ],
       "finding_type": "DEPENDENCY_SUPPLY_CHAIN",
       "target_phase_id": "V6-REL",
-      "verification": "PENDING_VERIFICATION",
+      "verification": "VERIFIED",
       "temporary_mitigation": "Exact-tuple exception only in the RSK-004 isolated temporary benchmark venv; synthetic numeric fixtures; no image/TIFF input; general OSV gate unchanged.",
       "retest_plan": "Re-run the isolated benchmark closure resolution and OSV query at REL-001; confirm fixed Pillow version or runtime-closure absence; record SHA/CI.",
       "due_phase_id": "V6-REL",
@@ -2601,6 +2685,29 @@
           "acceptance_evidence": [],
           "retest_evidence": [],
           "approval_ref": null,
+          "deferred_to_task_id": null
+        },
+        {
+          "status": "CLOSED",
+          "reason": "Riskfolio-Lib hicbir runtime kapanisinda degil ve izole offline karsilastirici olarak kaliyor; kabul metninin ikinci sikki teyit edildi.",
+          "evidence": [
+            "V6-ADR-0050",
+            "V6-RISK-0012",
+            "scripts/v6-rsk004-candidate-benchmark.py"
+          ],
+          "acceptance_evidence": [
+            "Hicbir runtime manifestinde yok: requirements-borsapy.txt uc satirdir (borsapy, Pillow, openpyxl) ve requirements-us-research.txt iki girdi tasir (openbb-sec==2.0.0 ve commit-pinli tradingagents). Riskfolio-lib ikisinde de gecmez.",
+            "Bekcinin her iki ortam icin import kontrolu de riskfolio icermez: scripts/watchdog.mjs:59-60 yalniz borsapy/PIL/openpyxl ve openbb_sec/tradingagents/langchain_openai import eder.",
+            "Izole offline karsilastirici olarak kaliyor: scripts/v6-rsk004-candidate-benchmark.py gecici venv kullanir ve kendi basliginda \"No candidate becomes a runtime dependency\" der; guvenlik istisnasi yalniz bu gecici venv icinde ve yalniz sentetik sayisal fixturelar uzerinde gecerlidir.",
+            "Pillow advisory istisnasi dar tanimli: ADVISORY_EXCEPTIONS yalniz (riskfolio-lib, pillow, 13.0.0) ucgeni icin ve yalniz GHSA-rr9w-vmjp-9cg9 / CVE-2026-137940 kimlikleri icin tanimli; baska her bulgu kurulumdan once bloke eder."
+          ],
+          "retest_evidence": [
+            "Kod tarafinda riskfolio yalniz bu karsilastirici betikte ve bir test yorumunda gecer; hicbir server/ ya da src/ modulu import etmez.",
+            "Regresyon korumasi: bir gun riskfolio bir manifeste eklenirse V6-ADR-0072 mutabakat denetimi ve mevcut OSV/SBOM kapilari devreye girer, ve bu kayit yeniden acilmalidir."
+          ],
+          "approval_ref": "Kabul metninin ikinci sikki (\"REL-001 confirms Riskfolio-Lib is absent from every runtime/production closure and remains an isolated offline comparator\") V6-REL-001 kapsaminda 25.12.2026 tarihinde teyit edildi. V6-ADR-0050 sahip ACCEPT karari korunur ve advisory feragat edilmemistir.",
+          "commit_sha": "9f48d791d0b1ce6a8acc7752ef194044496d0cca",
+          "ci_run_id": 51732655351,
           "deferred_to_task_id": null
         }
       ]

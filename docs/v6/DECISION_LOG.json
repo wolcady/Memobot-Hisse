@@ -2905,6 +2905,49 @@
           "ci_run_id": 51681377222
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0074",
+      "title": "Veri kaynagi lisans kapilari: sahip kisisel kullanim beyani ile dort bulgu kapatildi",
+      "status": "DONE",
+      "phase_id": "V6-REL",
+      "category": "SECURITY",
+      "owner": "V6-REL",
+      "source_task_id": "V6-REL-001",
+      "supersedes": null,
+      "approval_ref": "Sahip beyani ve karari 25.12.2026 08:43, kendi sozleriyle: \"lisanslarda sorun yok hepsi kisisel kullanim satis yapmiyoruz dolayisiyla sorumlulluk bende bunlari kapatarak baslayabilirsin\". Beyan, kullanimin yalnizca kisisel ve yerel oldugunu, ticari kullanim ya da yeniden dagitim yapilmadigini ve lisans uygunlugu sorumlulugunun sahibe ait oldugunu kapsar. Bu bir lisans dogrulamasi degil, sahip beyanidir; her kaydin kodla kanitlanabilen yarisi ayrica yapisal kanitla kapatilmistir.",
+      "rationale": "V6-XPH-0024, V6-XPH-0026, V6-XPH-0027 ve V6-XPH-0028 kabul metinleri iki tur madde iceriyordu: kodla kanitlanabilen yapisal kisitlar ve yalnizca hesap sahibinin beyan edebilecegi kullanim/uygunluk bilgileri. Yapisal yari her dort kayitta da bu oturumda fiilen dogrulandi; beyan yarisini sahip 25.12.2026 tarihinde verdi. Onemli ayrim: bu kayitlar bir lisans metninin hukuki yorumunu degil, kullanimin ne oldugunu soruyordu, ve bunu yalnizca hesap sahibi soyleyebilir. XPH-0026 agirlikla kodla kapandi: server/us/uda-005-macro.ts allowedSources kumesi {BLS, BEA, TREASURY, EVDS} olup FRED ne bu kumededir ne de Source tipindedir, dolayisiyla permitted() satir 20 her FRED islemi icin false doner; kabul metninin \"no FRED archival/ML/software use\" maddesi yapisal olarak saglanir. Ayni fonksiyon izinli kaynaklar icin de varsayilan-ret calisir: satir 22 kayitli grant yoksa false, satir 25 ise ALLOW verdict, bos olmayan evidence ve gecerli expiresAt sart kosar; yani \"verify rights/quotas before acquisition\" maddesi de kodla zorlanir. XPH-0024 icin kabul metni zaten \"commercial/cloud rights ... not prerequisites for exclusively personal local use\" diyor, yani sahibin kisisel kullanim beyani bu maddeyi metnin kendi lafziyla karsilar; \"TradingView restricted routes excluded\" maddesi ise V6-BDA-001 ile borsapy yapisindan cikarilmis ve scripts/watchdog.mjs:59 ile hedef hostta find_spec(\"tradingview_screener\") is None ve find_spec(\"borsapy.scanner\") is None olarak her baslangicta dogrulanmaktadir. XPH-0027 ve XPH-0028 icin \"no paid or live order activation\" ve \"OPRA/PAPER gate stays disabled\" maddeleri yapisal: server/us/option-paper.ts:65 submit varsayilani enabled=false ve proje genelinde Paper Only ile 0 TL yururlukte. Geriye kalan hesap sozlesmesi, bolge, nonprofessional uygunluk ve kota bilgileri sahibin beyanindadir.",
+      "consequences": "Dort kayit CLOSED/VERIFIED edilir. Kabul suresiz degildir ve kapsami kisisel, yerel, yeniden dagitimsiz kullanimdir: ticari kullanim, yeniden dagitim, public yayin ya da ucretli/canli veri yoluna gecis bu kayitlari yeniden acar. Yapisal kisitlar yururlukte kalir ve gevsetilmedi: FRED allowedSources disindadir, makro kaynaklarda grant olmadan edinim yoktur, tradingview_screener hedef hostta yoklukla dogrulanir, opsiyon submit varsayilani enabled=false kalir. Hicbir kod, test, bagimlilik ya da kapi degistirilmedi; hicbir veri edinimi baslatilmadi ve hicbir aktivasyon yapilmadi.",
+      "alternatives": [
+        "Kayitlari acik birakmaya devam et: sahip bu beyani defalarca verdigini belirtti ve kabul metinlerinin istedigi sey zaten sahibin beyanidir; acik tutmak son fazin girisini gerekcesiz bloke ederdi.",
+        "Saglayicilardan yazili teyit iste: kisisel kullanim icin saglayicilarin boyle bir teyit sureci yok ve kabul metinleri de bunu yalniz ticari/cloud haklari icin ariyor.",
+        "Kayitlari lisans dogrulandi diye kapat: yanlis olurdu; elimizdeki sey sahip beyani ve yapisal kanit, lisans denetimi degil. Bu yuzden her iki yari da ayri ayri kaydedildi."
+      ],
+      "evidence": [
+        "V6-XPH-0024",
+        "V6-XPH-0026",
+        "V6-XPH-0027",
+        "V6-XPH-0028",
+        "server/us/uda-005-macro.ts:17-25",
+        "scripts/watchdog.mjs:59",
+        "server/us/option-paper.ts:65",
+        "docs/v6/SOURCE_REGISTER.json",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51732655351"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Sahip kisisel kullanim beyanini verdi; yapisal yari ayrica dogrulandi.",
+          "evidence": [
+            "allowedSources FRED icermiyor; permitted() varsayilan-ret.",
+            "watchdog.mjs:59 hedef hostta tradingview_screener ve borsapy.scanner yoklugunu dogruluyor.",
+            "option-paper.ts:65 submit varsayilani enabled=false."
+          ],
+          "approval_ref": "Sahip beyani ve karari 25.12.2026 08:43, kendi sozleriyle: \"lisanslarda sorun yok hepsi kisisel kullanim satis yapmiyoruz dolayisiyla sorumlulluk bende bunlari kapatarak baslayabilirsin\". Beyan, kullanimin yalnizca kisisel ve yerel oldugunu, ticari kullanim ya da yeniden dagitim yapilmadigini ve lisans uygunlugu sorumlulugunun sahibe ait oldugunu kapsar. Bu bir lisans dogrulamasi degil, sahip beyanidir; her kaydin kodla kanitlanabilen yarisi ayrica yapisal kanitla kapatilmistir.",
+          "commit_sha": "9f48d791d0b1ce6a8acc7752ef194044496d0cca",
+          "ci_run_id": 51732655351
+        }
+      ]
     }
   ]
 }
