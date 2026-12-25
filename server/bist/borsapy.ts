@@ -18,6 +18,7 @@ import type { AlphaV2BatchInput, AlphaV2Summary } from '../strategy/alpha-trend-
 import type { EmaV2BatchInput, EmaV2Summary } from '../strategy/ema-v2.ts'
 import type { SupertrendBatchInput, SupertrendSummary } from '../strategy/supertrend.ts'
 import type { FundamentalSnapshot, ScanQuote } from '../monitor/source.ts'
+import { scanUniverse, type UniverseScanResult } from './universe-scan.ts'
 
 type Environment = Record<string, string | undefined>
 type Input = { view: 'catalog' | 'monitor-catalog' } | { view: 'scan'; symbols: string[]; frame: MarketCandleFrame } |
@@ -148,6 +149,24 @@ export function startBorsapy(env: Environment, run = pythonWorker(env), clock = 
           { view: 'opportunities', symbols: list.members }, 5 * minute)
       return { list, raw }
     },
+    /**
+     * Tüm evrenin parçalı taraması (V6-BDA-002). `members` yerine katalogun `all` alanını kullanır;
+     * BIST-100 fırsat raporuna dokunmaz. Parçalama ölçümden zorunludur — bkz. universe-scan.ts.
+     */
+    async universeScan(): Promise<{ status: BorsapyStatus; referenceDate: string; result: UniverseScanResult | null }> {
+      const list = publicCatalog(await universe())
+      if (list.status !== 'READY' || !list.all.length) {
+        return { status: list.status === 'READY' ? 'NO_DATA' : list.status, referenceDate: list.referenceDate, result: null }
+      }
+      const day = opportunityCloseDay(clock())
+      const result = await scanUniverse({
+        universe: list.all,
+        clock,
+        run: (symbols) => query('scan/universe/' + day + '/' + symbols.join(','),
+          { view: 'opportunities', symbols }, 5 * minute),
+      })
+      return { status: 'READY', referenceDate: list.referenceDate, result }
+    },
     async scan(frame: MarketCandleFrame): Promise<MarketCandleReport> {
       const list = publicCatalog(await universe())
       const key = 'scan/' + frame + '/' + list.members.join(',')
@@ -203,6 +222,7 @@ export async function serveBorsapy(req: IncomingMessage, res: ServerResponse, ru
   const view = params.get('view'), symbol = params.get('symbol'), frame = params.get('frame')
   let read: () => Promise<unknown>
   if (view === 'catalog') read = runtime.catalog
+  else if (view === 'universe') read = runtime.universeScan
   else if (view === 'scan' && isMarketCandleFrame(frame)) read = () => runtime.scan(frame)
   else if (view === 'history' && validSymbol(symbol) && isMarketCandleFrame(frame)) read = () => runtime.history(symbol, frame)
   else if (view === 'financials' && validSymbol(symbol)) read = () => runtime.financials(symbol)

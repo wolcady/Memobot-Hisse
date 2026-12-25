@@ -111,6 +111,13 @@ export interface UniverseScanInput {
  * boş sayılmaz. Kısmi kapsama hiçbir koşulda `complete` döndürmez — "sahte başarı yok" kuralının
  * bu yoldaki karşılığı. Bir parçanın hatası sonraki parçaları durdurmaz; her parça kendi sonucunu
  * taşır, böylece tek bir geçici hata tüm taramayı çöpe atmaz.
+ *
+ * Parçalar **sırayla** çalışır ve bu zorunludur, tercih değil: `borsapy.ts`'deki `query` bir toplu
+ * sorguyu, bekleyen anahtarlardan biri `scan/` ile başlıyorsa BUSY ile reddeder. Paralel çağrılar
+ * birbirini bloke ederdi. Ayrıca rate limiter kaynak başınadır ve tüm toplu fiyat sorguları aynı
+ * `prices` kaynağını paylaşır: bir parça sınıra çarparsa kalan parçalar 5 dakika boyunca anında
+ * reddedilir. Bu koruma kasıtlıdır; tarama sağlayıcıyı zorlamaya devam etmez, sonucu dürüstçe
+ * sıfır kapsama olarak bildirir.
  */
 export async function scanUniverse(input: UniverseScanInput): Promise<UniverseScanResult> {
   const clock = input.clock ?? Date.now

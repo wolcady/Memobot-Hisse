@@ -70,3 +70,56 @@ test('uses the financial group of banks and insurers and keeps native history se
   assert.equal((await runtime.history('YENI', '15m')).status, 'READY')
   assert.equal((await runtime.history('YENI', '1w')).status, 'STALE')
 })
+
+test('the universe scan uses the catalogue all list, not the hundred index members', async () => {
+  // 240 sembollük evren: 120'lik iki parça. members yalnız 100 tanesidir.
+  const wide = Array.from({ length: 240 }, (_, i) => 'U' + String(i).padStart(3, '0'))
+  const seen: string[][] = []
+  const runtime = startBorsapy({}, async input => {
+    if (input.view === 'catalog') return { ...catalog, all: wide }
+    assert.equal(input.view, 'opportunities')
+    seen.push(input.symbols)
+    const metrics = input.symbols.map(symbol => ({
+      symbol, close: 110, previousClose: 100, priorHigh: 105, volumeRatio: 2 }))
+    return { status: 'READY', checked: input.symbols.length,
+      periods: { daily: { date: '2026-11-27', metrics }, weekly: { date: null, metrics: [] } } }
+  }, () => now)
+
+  const report = await runtime.universeScan()
+  assert.equal(report.status, 'READY')
+  assert.equal(report.result?.total, 240)
+  assert.equal(report.result?.covered, 240)
+  assert.equal(report.result?.complete, true)
+  // İki parça hâlinde istendi ve hiçbir parça tavanı zorlamadı.
+  assert.equal(seen.length, 2)
+  assert.deepEqual(seen.map(part => part.length), [120, 120])
+  // Taranan küme members değil all: 240 sembolün hepsi sinyal verdi.
+  assert.equal(report.result?.rows.length, 240)
+})
+
+test('the universe scan reports a partial cohort honestly instead of claiming completion', async () => {
+  const wide = Array.from({ length: 240 }, (_, i) => 'U' + String(i).padStart(3, '0'))
+  const runtime = startBorsapy({}, async input => {
+    if (input.view === 'catalog') return { ...catalog, all: wide }
+    if (input.view === 'opportunities' && input.symbols[0] === wide[0]) return { status: 'RATE_LIMITED' }
+    return { status: 'READY', checked: (input as { symbols: string[] }).symbols.length,
+      periods: { daily: { date: '2026-11-27', metrics: [] }, weekly: { date: null, metrics: [] } } }
+  }, () => now)
+
+  const report = await runtime.universeScan()
+  // Rate limiter kaynak başınadır ve tüm toplu fiyat sorgularının kaynağı 'prices'. Bir parça
+  // sınıra çarpınca kalan parçalar 5 dakika boyunca anında reddedilir; bu koruma kasıtlıdır,
+  // tarama sağlayıcıyı zorlamaya devam etmez. Sonuç dürüstçe sıfır kapsama olarak raporlanır.
+  assert.equal(report.result?.complete, false)
+  assert.equal(report.result?.covered, 0)
+  assert.equal(report.result?.uncovered, 240)
+  assert.ok(report.result?.chunks.every(chunk => chunk.outcome === 'FAILED'))
+  assert.ok(report.result?.chunks.every(chunk => chunk.status === 'RATE_LIMITED'))
+})
+
+test('the universe scan preserves a missing runtime and never invents a result', async () => {
+  const runtime = startBorsapy({}, async () => ({ status: 'RUNTIME_MISSING' }))
+  const report = await runtime.universeScan()
+  assert.equal(report.status, 'RUNTIME_MISSING')
+  assert.equal(report.result, null)
+})
