@@ -116,6 +116,18 @@ export interface UsPaperPortfolio {
   hasOtherAssets: boolean
 }
 
+/**
+ * Opsiyon tarafının broker anlık görüntüsü (V6-RSK-006 mutabakatı için). `UsPaperPortfolio`
+ * bilerek yalnız hisseyi taşır; bu ayrı tip, opsiyon pozisyonlarının hisse listesine karışmasını
+ * yapısal olarak engeller.
+ */
+export interface UsOptionBrokerSnapshot {
+  observedAt: string
+  positions: { symbol: string; side: string; quantity: number | null; marketValueUsd: number | null }[]
+  orders: { id: string; symbol: string; side: string; status: string; quantity: number | null }[]
+  orderLimitReached: boolean
+}
+
 export const usPaperLimits = {
   maxPositionUsd: 'İşlem başına azami tutar (USD)',
   maxTradeRiskUsd: 'İşlem başına azami planlı risk (USD)',

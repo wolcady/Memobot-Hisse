@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { usExchanges } from '../../shared/us-market.ts'
 import type {
-  UsAsset, UsDailyBar, UsExchange, UsOptionChain, UsOptionFeed, UsPaperOrder, UsPaperPortfolio, UsPaperStatus, UsPriceHistory, UsStockFeed,
+  UsAsset, UsDailyBar, UsExchange, UsOptionBrokerSnapshot, UsOptionChain, UsOptionFeed, UsPaperOrder, UsPaperPortfolio, UsPaperStatus, UsPriceHistory, UsStockFeed,
 } from '../../shared/us-market.ts'
 import type { ConnectionEnvironment } from '../connections/store.ts'
 import { collectOptionChain, optionIdentity } from './option-chain.ts'
@@ -300,6 +300,42 @@ export function alpacaPaperClient(access: Credentials, request: typeof fetch = f
         })),
         orderLimitReached: orders.length === 500,
         hasOtherAssets: equityPositions.length !== positions.length || equityOrders.length !== orders.length,
+      }
+    },
+    /**
+     * Opsiyon pozisyon ve açık emirleri. `portfolio()` bilerek yalnız `us_equity` süzer ve bu yüzden
+     * opsiyon tarafını hiç göstermez; V6 risk guard'ı ise ABD havuzları için gerçek bir broker
+     * anlık görüntüsü ister, yoksa mutabakat yapılamadığı için havuzu NO_NEW_RISK'te tutar.
+     *
+     * Aynı uçtan ikinci bir okumadır; `portfolio()` değiştirilmedi, böylece mevcut hisse yolu ve
+     * onun `hasOtherAssets` bayrağı aynen kalır. Eksik veya bozuk alan sessizce atlanmaz: anlık
+     * görüntünün tamamı reddedilir, çünkü yarısı okunabilen bir pozisyon listesi mutabakat için
+     * okunabilir sayılamaz.
+     */
+    async optionPositions(): Promise<UsOptionBrokerSnapshot> {
+      const [positions, orders] = await Promise.all([
+        get<unknown>(paperOrigin, '/v2/positions'),
+        get<unknown>(paperOrigin, '/v2/orders', new URLSearchParams({ status: 'open', limit: '500' })),
+      ])
+      if (!Array.isArray(positions) || !Array.isArray(orders)) {
+        throw new AlpacaRequestError('Alpaca opsiyon pozisyon veya emir listesi doğrulanamadı.')
+      }
+      const optionPositions = positions.filter(row => row?.asset_class === 'us_option')
+      const optionOrders = orders.filter(row => row?.asset_class === 'us_option')
+      if (optionPositions.some(row => typeof row.symbol !== 'string' || typeof row.side !== 'string' || cash(row.qty) === null) ||
+        optionOrders.some(row => typeof row.id !== 'string' || typeof row.symbol !== 'string' ||
+          typeof row.side !== 'string' || typeof row.status !== 'string' || cash(row.qty) === null)) {
+        throw new AlpacaRequestError('Alpaca opsiyon pozisyon veya emir alanları eksik.')
+      }
+      return {
+        observedAt: new Date().toISOString(),
+        positions: optionPositions.map(row => ({
+          symbol: row.symbol, side: row.side, quantity: cash(row.qty), marketValueUsd: cash(row.market_value),
+        })),
+        orders: optionOrders.map(row => ({
+          id: row.id, symbol: row.symbol, side: row.side, status: row.status, quantity: cash(row.qty),
+        })),
+        orderLimitReached: orders.length === 500,
       }
     },
     async quote(symbol: string, feed: UsStockFeed) {
