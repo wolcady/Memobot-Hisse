@@ -1,4 +1,6 @@
 import { serveWatchdog, supervisorSecret, watchdogEvent } from './watchdog.ts'
+import { openGuardState } from './risk/guard-state.ts'
+import { serveGuard } from './risk/http.ts'
 import { cache } from './research/storage.ts'
 import { startResearch } from './research/runtime.ts'
 import { serveResearch } from './research/http.ts'
@@ -108,8 +110,12 @@ const closingReports = startClosingReports({ research: day => research.report(da
   usClosing: usMarket.closingReport,
   bistModel: day => ({ view: modelPortfolio.view(), mark: modelPortfolio.dailyMark(day) }),
 })
+// V6-RSK-006 guard durumu: kill switch, gunluk zarar latch'i ve mutabakat uyusmazligi.
+// Kendi SQLite dosyasinda durur; guvenlik mekanizmasi istege bagli bir bilesene baglanamaz.
+const guardState = openGuardState()
 const server = createServer(async (request, response) => {
   if (await serveWatchdog(request, response, usMarket.updateSafe, usMarket.optionsReady)) return
+  if (await serveGuard(request, response, guardState)) return
   if (await serveResearch(request,response,research) || await connections.serve(request, response) ||
     await usMarket.serve(request, response) || await strategyReplay.serve(request, response) ||
     await servePortfolio(request, response, portfolio)) return
