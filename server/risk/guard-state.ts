@@ -71,6 +71,13 @@ export function openGuardState(file = resolve('runtime', 'risk-guard.sqlite')) {
       pool_id TEXT PRIMARY KEY,
       mismatch_since TEXT
     );
+    CREATE TABLE IF NOT EXISTS ledger_anchors (
+      pool_id TEXT NOT NULL,
+      account_ref TEXT NOT NULL,
+      cash_major REAL NOT NULL,
+      anchored_at TEXT NOT NULL,
+      PRIMARY KEY (pool_id, account_ref)
+    );
     CREATE TABLE IF NOT EXISTS day_open_equity (
       pool_id TEXT NOT NULL,
       day TEXT NOT NULL,
@@ -176,6 +183,26 @@ export function openGuardState(file = resolve('runtime', 'risk-guard.sqlite')) {
       db.prepare(`INSERT INTO reconciliation (pool_id, mismatch_since) VALUES (?, ?)
         ON CONFLICT(pool_id) DO UPDATE SET mismatch_since = COALESCE(reconciliation.mismatch_since, excluded.mismatch_since)`)
         .run(text(poolId, 80), observedAt)
+    },
+
+    /** Havuzun bu PAPER hesabı için nakit çapası; yoksa null. */
+    ledgerAnchor(poolId: string, accountRef: string): { accountRef: string; cashMajor: number; anchoredAt: string } | null {
+      const row = db.prepare('SELECT account_ref, cash_major, anchored_at FROM ledger_anchors WHERE pool_id = ? AND account_ref = ?')
+        .get(text(poolId, 80), text(accountRef, 120)) as { account_ref: string; cash_major: number; anchored_at: string } | undefined
+      return row ? { accountRef: row.account_ref, cashMajor: row.cash_major, anchoredAt: row.anchored_at } : null
+    },
+
+    /**
+     * Nakit çapasını yazar. Hesap başına bir kez: çapa gün içinde yeniden tanımlanabilseydi, defter
+     * ile broker arasındaki birikmiş fark her yazımda sıfırlanır ve nakit mutabakatı hiçbir sapmayı
+     * yakalayamazdı. Hesap değişirse yeni hesabın kendi çapası olur, eskisi silinmez.
+     */
+    setLedgerAnchor(input: { poolId: string; accountRef: string; cashMajor: number; anchoredAt: string }) {
+      if (!isoTime(input.anchoredAt)) throw new Error('Geçersiz zaman damgası.')
+      if (typeof input.cashMajor !== 'number' || !Number.isFinite(input.cashMajor)) throw new Error('Geçersiz nakit tutarı.')
+      db.prepare(`INSERT INTO ledger_anchors (pool_id, account_ref, cash_major, anchored_at) VALUES (?, ?, ?, ?)
+        ON CONFLICT(pool_id, account_ref) DO NOTHING`)
+        .run(text(input.poolId, 80), text(input.accountRef, 120), input.cashMajor, input.anchoredAt)
     },
 
     /**

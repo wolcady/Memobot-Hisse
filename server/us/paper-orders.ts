@@ -87,14 +87,24 @@ export function startPaperOrders(database: () => DatabaseSync) {
   function releaseLease(owner: string) {
     database().prepare('DELETE FROM us_paper_lease WHERE id = 1 AND owner = ?').run(owner)
   }
+  function publicRow(raw: unknown): UsPaperOrder {
+    const { id, symbol, createdAt, updatedAt, marketBarEnd, scanId, state, plan, filledQty,
+      entryAvg, exitQty, exitAvg, realizedGrossUsd, brokerStatus, detail, fillObservedAt, exitObservedAt } = JSON.parse(String(raw)) as PaperRecord
+    return { id, symbol, createdAt, updatedAt, marketBarEnd, scanId, state, plan, filledQty,
+      entryAvg, exitQty, exitAvg, realizedGrossUsd, brokerStatus, detail, fillObservedAt, exitObservedAt } satisfies UsPaperOrder
+  }
   function list() {
     return database().prepare('SELECT value FROM us_paper_orders ORDER BY created_at DESC LIMIT 50').all()
-      .map(row => {
-        const { id, symbol, createdAt, updatedAt, marketBarEnd, scanId, state, plan, filledQty,
-          entryAvg, exitQty, exitAvg, realizedGrossUsd, brokerStatus, detail, fillObservedAt, exitObservedAt } = JSON.parse(String(row.value)) as PaperRecord
-        return { id, symbol, createdAt, updatedAt, marketBarEnd, scanId, state, plan, filledQty,
-          entryAvg, exitQty, exitAvg, realizedGrossUsd, brokerStatus, detail, fillObservedAt, exitObservedAt } satisfies UsPaperOrder
-      })
+      .map(row => publicRow(row.value))
+  }
+  /**
+   * Defter türetmesi için **tam** geçmiş. `list()` bilerek son 50 kayıtla sınırlıdır çünkü o bir
+   * arayüz görünümüdür; ondan pozisyon defteri türetmek 50'den eski bir açık pozisyonu sessizce
+   * yok sayardı. Mutabakatın anlamı tam da bunu yakalamak olduğu için burada sınır yok.
+   */
+  function ledgerRows() {
+    return database().prepare('SELECT value FROM us_paper_orders ORDER BY created_at').all()
+      .map(row => publicRow(row.value))
   }
   function active() {
     const row = database().prepare('SELECT value FROM us_paper_orders WHERE active = 1 ORDER BY created_at LIMIT 1').get()
@@ -199,5 +209,5 @@ export function startPaperOrders(database: () => DatabaseSync) {
     }
     return true
   }
-  return { list, active, reconcile, submit, withLease, releaseLease }
+  return { list, ledgerRows, active, reconcile, submit, withLease, releaseLease }
 }
