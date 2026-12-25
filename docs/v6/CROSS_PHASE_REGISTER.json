@@ -2715,7 +2715,7 @@
     {
       "id": "V6-XPH-0039",
       "title": "domutils 3.2.2 has six open Dependabot advisories (2 HIGH) in the mailparser e-mail/bulletin HTML parsing path on Main and v6-foundation",
-      "status": "VALIDATING",
+      "status": "CLOSED",
       "source_task_id": "V6-RSK-006",
       "target_task_id": "V6-REL-002",
       "relation": "AFFECTS",
@@ -2738,7 +2738,7 @@
       ],
       "finding_type": "DEPENDENCY_SUPPLY_CHAIN",
       "target_phase_id": "V6-REL",
-      "verification": "PENDING_VERIFICATION",
+      "verification": "VERIFIED",
       "temporary_mitigation": "Fixed on v6-foundation by exact overrides (domutils 4.1.0, domhandler 6.0.1, htmlparser2 12.0.0 under html-to-text); mailparser 3.15.0 also pre-checks HTML length and 1,000-level nesting. Main remains on domutils 3.2.2 until REL-003.",
       "retest_plan": "At OPS-005: re-check upstream mailparser/html-to-text/htmlparser2 releases; if none, test npm override domutils 4.1.0 with mixed domhandler 5/6 compatibility, nested-HTML fuzz/bound tests, full npm test and Windows CI; re-query Dependabot/OSV.",
       "due_phase_id": "V6-REL",
@@ -2771,6 +2771,27 @@
           "acceptance_evidence": [],
           "retest_evidence": [],
           "approval_ref": "2026-12-23 18:05 — owner: 'Tum guvenlikle ilgili durumlari cozmen icin sana tam yetki veriyorum kaliteden odun verme ve master plana aykiri hareket etme' (full authority for security remediation; Master Plan constraints, including protected Main/V5, retained).",
+          "deferred_to_task_id": null
+        },
+        {
+          "status": "CLOSED",
+          "reason": "domutils 4.1.0 lockfile override yururlukte, audit temiz, mail/bulten regresyonu PASS.",
+          "evidence": [
+            "V6-ADR-0052",
+            "package.json overrides",
+            "package-lock.json"
+          ],
+          "acceptance_evidence": [
+            "Sahip onayli lockfile pini yururlukte: package.json overrides domutils 4.1.0, domhandler 6.0.1, htmlparser2 12.0.0, dom-serializer 3.2.0; kurulu surumler domutils 4.1.0 ve tek bir domhandler 6.0.1 (karisik 5/6 yok).",
+            "npm audit her severity icin 0: info/low/moderate/high/critical hepsi 0, toplam 0. Alti advisory kimliginin hicbiri kalmadi.",
+            "Mail/bulten regresyonu PASS: server/mail ve server/bulletins testleri 11/11."
+          ],
+          "retest_evidence": [
+            "Ayrica OPS-005 kapsaminda sinirlilik testi eklendi (server/ops/ops-005-nested-html-bound.test.ts, 10 test): V5 runtimein kendi simpleParser secenekleriyle ic ice HTML derinligi ve maxHtmlLengthToParse sinirlari dogrulandi."
+          ],
+          "approval_ref": "V6-ADR-0052 sahip onayli override; 25.12.2026 V6-REL-002 kapsaminda regresyon ve audit ile teyit edildi.",
+          "commit_sha": "04b35a2639e631b1600e3d36e9d834795c1c5e3d",
+          "ci_run_id": 51734538116,
           "deferred_to_task_id": null
         }
       ]
