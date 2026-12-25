@@ -29,6 +29,7 @@ import { FeedFailure } from './source.ts'
 import type { DailyBar, MonitorFeed, MonitorSource, ScanSymbol } from './source.ts'
 import { monitorStore } from './store.ts'
 import { recordFundamentalVintages } from '../quant/fundamental-archive.ts'
+import { recordUniverseObservation } from '../quant/universe-archive.ts'
 import { verifiedSessionMargins } from '../research/margin.ts'
 import { analyzeMarket } from '../analysis/market.ts'
 import { renderPicture } from '../research/picture.ts'
@@ -223,6 +224,15 @@ export function startMonitor(source: MonitorSource, {
         try { recordFundamentalVintages(store.open(), financials, clock) }
         catch { /* Arsiv yazimi taramayi durdurmaz; tarama asil istir. */ }
       }
+      // Endeks uyeligi gozlemi. BistPit survivorship-bias'siz bir evren istiyor ve arsivde yalnizca
+      // bugunun listesi vardi. Gecmis uyelik degisimleri hicbir kaynaktan geri alinamaz, bu yuzden
+      // kayit bugun baslamazsa o gun de kaybedilir.
+      try {
+        recordUniverseObservation(store.open(), {
+          day: localDay(clock()), observedAt: verifiedAt,
+          rows: state.symbols.map(row => ({ symbol: row.symbol, indexes: row.indexes })),
+        })
+      } catch { /* Arsiv yazimi taramayi durdurmaz. */ }
       for (const row of fundamentals) {
         const snapshot = financials?.get(row.symbol)
         const old = state.fundamentalScores.get(row.symbol)
