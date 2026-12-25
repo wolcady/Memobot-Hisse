@@ -81,6 +81,40 @@ E-posta girildikten sonra ABD temel verilerinin akıp akmadığı.
 Beklenen: SEC bağlantısı "Yapılandırıldı"; ABD tarafında temel veri gelmeye başlıyor. Gelmiyorsa
 hata metnini al.
 
+## 7. V6 risk guard — gözlem modu
+
+Guard bu turda runtime'a bağlandı ama **kararı engellemiyor** (sahip kararı: önce gözlem).
+
+**7a. Kill switch ucu.** Tarayıcıda `http://localhost:3017/api/risk/guard` açılır.
+
+Beklenen: `{"killSwitches":[],"history":[]}`. Uzaktan (Tailscale) açılırsa da aynı yanıt gelmeli;
+POST ise yalnız yerelden kabul edilir.
+
+**7b. Elle trip ve reset.** PowerShell'de:
+
+```powershell
+$u = 'http://localhost:3017/api/risk/guard'
+Invoke-RestMethod $u -Method Post -ContentType 'application/json' -Body '{"action":"trip","scope":"US_EQUITY","by":"wolcady","reason":"test"}'
+Invoke-RestMethod $u -Method Post -ContentType 'application/json' -Body '{"action":"reset","scope":"US_EQUITY","by":"wolcady","reason":"test bitti"}'
+```
+
+Beklenen: ilk çağrı `killSwitches` içinde TRIPPED döndürür, ikincisi boşaltır. Gerekçesiz reset
+denenirse 409 vermeli. `history` her iki işlemi de tutmalı (silinmez).
+
+**7c. Gözlem kaydı.** ABD PAPER preflight'ı bir kez çalıştıktan sonra ABD ekranındaki
+`risk-guard-last-observation` değeri.
+
+Beklenen: `enforced: false`, bir `mode` (ALLOW / NO_NEW_RISK / HALT) ve `reconciliation`.
+İlk koşuda `mode` büyük olasılıkla `NO_NEW_RISK` ve gerekçe `EQUITY_EVIDENCE_UNKNOWN_OR_STALE`
+olacaktır — gün başı özkaynağı henüz gözlenmediği için; bu beklenen davranış, hata değil.
+`skipped: ACCOUNT_REF_UNKNOWN` görülürse Alpaca hesabı okunamamış demektir.
+
+**7d. Mutabakat.** Aynı kayıttaki `reconciliation` alanı.
+
+Beklenen: defter ile Alpaca pozisyonları örtüşüyorsa `MATCHED`; Alpaca'da elle açılmış bir pozisyon
+varsa `MISMATCH` (bu kasıtlı — defter botun ne yaptığını bilir, hesapta başka kimin ne yaptığını
+bilemez). `UNKNOWN` ise broker anlık görüntüsü alınamamış.
+
 ## Not: bu oturumda çalışma alanında doğrulananlar
 
 Aşağıdakiler burada koşturuldu, hedef hostta tekrar gerekmez; yalnız bağlam için:

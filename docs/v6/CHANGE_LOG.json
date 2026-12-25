@@ -3109,6 +3109,42 @@
           "ci_run_id": 51732655351
         }
       ]
+    },
+    {
+      "id": "V6-CHG-0049",
+      "title": "Risk guard runtime baglantisi: havuz toplayici, dongu, ABD hisse defteri ve opsiyon pozisyon okumasi",
+      "status": "DONE",
+      "phase_id": "V6-REL",
+      "category": "RISK",
+      "owner": "V6-REL",
+      "source_task_id": "V6-REL-002",
+      "decision_id": "V6-ADR-0075",
+      "approval_ref": "Sahip karari 25.12.2026: (1) guard once gozlem modunda kossun, hostta dogrulansin, zorlamaya ayri adimda gecilsin; (2) opsiyon pozisyonlari da okunsun; (3) ABD hisse defteri dolu fillerden kurulsun; (4) kill esigi %6; (5) nakit toleransi 1 USD.",
+      "affected_task_ids": [
+        "V6-REL-002"
+      ],
+      "rationale": "V6-XPH-0041'in istedigi runtime sinyalleri (kill switch, zarar latch'i, mutabakat durumu) yoktu; sozlesme beslenemiyordu.",
+      "before": "shared/risk-guard.ts saf sozlesme olarak duruyordu; runtime'da kill switch yoktu, capraz havuz latch'i ve mutabakat durumu uretilmiyordu. ABD hissesinde yerel pozisyon defteri yoktu. alpaca.ts opsiyon pozisyonlarini hic okumuyordu.",
+      "after": "server/risk/ altinda kalici durum (kendi SQLite'i), operator ucu, havuz toplayici, dongu, runtime adaptorleri ve ABD hisse defteri. Guard ABD PAPER preflight noktasinda gozlem modunda kosuyor; karari degistirmiyor, hukmu risk-guard-last-observation altinda enforced:false ile kaydediliyor.",
+      "impact": "Hicbir karar degismedi; V5 kapilari yerinde. Ek broker cagrisi, yeni timer ve yeni bagimlilik yok. Opsiyon pozisyon okumasi mevcut /v2/positions ucuna ikinci bir okumadir; portfolio() degismedi. Paper Only, 0 TL, Main/V5 korundu. GPU: NO.",
+      "acceptance": "Zorlamaya gecis ve hedef hostta dogrulama (docs/v6/HOST-VERIFICATION-20261225.md madde 7) ayri adim olarak bekliyor. V6-XPH-0041 OPEN kaliyor.",
+      "evidence": [
+        "CI 51770397419 / 51771100180 / 51772685404 / 51773548448 / 51774691410 SUCCESS",
+        "89 risk testi; tam paket 2096/2099."
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Gozlem modu baglandi ve CI yesil.",
+          "evidence": [
+            "Sunucu acilisi ve /api/risk/guard yaniti dogrulandi.",
+            "tsc --noEmit ve npm run build temiz."
+          ],
+          "commit_sha": "cbe0c428e57972b981b8d78ba0930d4273f9c2cd",
+          "ci_run_id": 51774691410,
+          "approval_ref": "Sahip karari 25.12.2026: (1) guard once gozlem modunda kossun, hostta dogrulansin, zorlamaya ayri adimda gecilsin; (2) opsiyon pozisyonlari da okunsun; (3) ABD hisse defteri dolu fillerden kurulsun; (4) kill esigi %6; (5) nakit toleransi 1 USD."
+        }
+      ]
     }
   ]
 }

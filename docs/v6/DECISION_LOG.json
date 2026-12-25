@@ -2948,6 +2948,44 @@
           "ci_run_id": 51732655351
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0075",
+      "title": "V6 risk guard runtime'a gozlem modunda baglandi; iki esik sahip karariyla belirlendi",
+      "status": "DONE",
+      "phase_id": "V6-REL",
+      "category": "RISK",
+      "owner": "V6-REL",
+      "source_task_id": "V6-REL-002",
+      "supersedes": null,
+      "approval_ref": "Sahip karari 25.12.2026: (1) guard once gozlem modunda kossun, hostta dogrulansin, zorlamaya ayri adimda gecilsin; (2) opsiyon pozisyonlari da okunsun; (3) ABD hisse defteri dolu fillerden kurulsun; (4) kill esigi %6; (5) nakit toleransi 1 USD.",
+      "rationale": "Guard sozlesmesi V6-RSK-006'dan beri vardi ama runtime'da kill switch, capraz havuz zarar latch'i ve mutabakat durumu hic yoktu; V6-XPH-0041 bunu istiyordu. Uc gercek havuz belirlendi (BIST model portfoyu, ABD hisse Alpaca PAPER, ABD opsiyon kagit defteri). Esiklerin kaynagi: latch %3 zaten onayli maxDailyLossPercent (us-market.ts:521); kalici uyusmazlik ve kanit yasi 5 dk, paper-orders.ts'in bir tutarsizligi gercek saymadan once bekledigi mevcut pencere; kill %6 ve nakit toleransi 1 USD sahip karari. Sapma degerlendirilmiyor: onayli hedef agirlik kaydi yok, targets null.",
+      "consequences": "Yetkili kapi usPaperPreflight ve evaluateOptionRisk olarak kaliyor; guard hicbir karari degistirmiyor. Gozlem modunda bile latch ve trip kalici yaziliyor, bu yuzden esikler yazim oncesi sahibe soruldu. ABD hissesinde yerel pozisyon defteri kuruldu (dolu fillerden turetme + hesap basina tek nakit capasi). Alpaca'ya opsiyon pozisyonu okumasi eklendi; portfolio() degismedi. Opsiyon havuzunun broker tarafi artik okunabilir. Aynı PAPER hesabinda elle acilan pozisyon kasitli olarak MISMATCH gorunur.",
+      "alternatives": [
+        "ABD hissesini kapsam disi birakmak: mutabakat hic yapilmaz (reddedildi)",
+        "Broker'i kendisiyle karsilastirmak: sahte guvence, uydurma kanit olurdu (reddedildi)",
+        "Zamanlayici ile periyodik degerlendirme: ek broker cagrisi, timer ve kota tuketimi (reddedildi)",
+        "Dolu fillerden gercek defter ve karar aninda gozlem (secildi, sahip karari)"
+      ],
+      "evidence": [
+        "server/risk/guard-state.ts, pools.ts, cycle.ts, collect.ts, equity-ledger.ts, observe.ts, http.ts",
+        "89 odakli risk testi PASS; tam paket 2096/2099 (iki onceden var olan Linux-only renderer hatasi).",
+        "Canli sunucuda dogrulandi: trip kaydedildi, gerekcesiz reset 409, gecerli reset temizledi."
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Guard gozlem modunda runtime'a baglandi; esikler sahip karariyla sabitlendi.",
+          "evidence": [
+            "Guard ucu /api/risk/guard yerel-only POST, uzaktan GET/HEAD (V6-XPH-0034 ile tutarli).",
+            "Esik kaynaklari: %3 us-market.ts:521 onayli; 5 dk paper-orders.ts mevcut penceresi; %6 ve 1 USD sahip karari.",
+            "Kendi taslagimda iki gercek hata yakalandi ve duzeltildi: bozuk pozisyon listesi sessizce bos listeye dusuyordu; aciga satista isaret atilsa kisa pozisyon uzunla mutabik gorunecekti."
+          ],
+          "commit_sha": "cbe0c428e57972b981b8d78ba0930d4273f9c2cd",
+          "ci_run_id": 51774691410,
+          "approval_ref": "Sahip karari 25.12.2026 (gozlem modu, opsiyon okumasi, defter kurulmasi, %6 kill, 1 USD tolerans)."
+        }
+      ]
     }
   ]
 }
