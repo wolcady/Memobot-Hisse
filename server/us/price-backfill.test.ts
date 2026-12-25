@@ -29,6 +29,24 @@ function stubClient(pages: Record<string, AlpacaBar[]>, onCall?: (symbols: reado
   } as never
 }
 
+test('indirme istenen esasi aynen saglayiciya gecirir, sessizce split-adjusted istemez', async () => {
+  // Gercek host hatasi: alpaca.ts'in dailyBatch'i uzun sure 'adjustment' parametresi almiyordu
+  // ve Alpaca'ya her zaman sabit 'split' gonderiyordu; arsiv istenen esasla (orn. 'raw')
+  // etiketleniyordu ama alinan veri her zaman split-adjusted'ti -- yanlis etiketli kayit.
+  const seen: string[] = []
+  const client = {
+    async dailyBatch(symbols: readonly string[], _feed: string, _start: string, _end: string, adjustment?: string) {
+      seen.push(adjustment ?? 'UNDEFINED')
+      return new Map(symbols.map(symbol => [symbol, [bar('2026-12-01', 1)]]))
+    },
+  } as never
+  for (const adjustment of ['raw', 'split', 'dividend', 'all'] as const) {
+    seen.length = 0
+    await runUsPriceBackfill(db(), client, { ...plan, adjustment }, {})
+    assert.equal(seen[0], adjustment)
+  }
+})
+
 test('plan kaynak sinirlarina gore dogrulanir', () => {
   assert.doesNotThrow(() => assertPlanWithinSourceLimits(plan))
   assert.throws(() => assertPlanWithinSourceLimits({ ...plan, symbols: [] }), /names no symbols/)

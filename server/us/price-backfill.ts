@@ -114,7 +114,7 @@ export async function runUsPriceBackfill(
     if (index > 0) await sleep(gap)
     let rows: Map<string, AlpacaBar[]>
     try {
-      rows = await client.dailyBatch(batch, plan.feed, plan.start, plan.end) as Map<string, AlpacaBar[]>
+      rows = await client.dailyBatch(batch, plan.feed, plan.start, plan.end, plan.adjustment) as Map<string, AlpacaBar[]>
     } catch (error) {
       outcome.failedBatches.push({ symbols: batch, reason: error instanceof Error ? error.message : String(error) })
       continue

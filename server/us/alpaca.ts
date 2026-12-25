@@ -4,6 +4,7 @@ import type {
   UsAsset, UsDailyBar, UsExchange, UsOptionBrokerSnapshot, UsOptionChain, UsOptionFeed, UsPaperOrder, UsPaperPortfolio, UsPaperStatus, UsPriceHistory, UsStockFeed,
 } from '../../shared/us-market.ts'
 import type { ConnectionEnvironment } from '../connections/store.ts'
+import type { UsPriceAdjustment } from './price-archive.ts'
 import { collectOptionChain, optionIdentity } from './option-chain.ts'
 import { optionPaperPayload,parseOptionPaperFill,type OptionPaperPlan } from './option-paper.ts'
 import { parseOptionGreeks } from './option-greeks.ts'
@@ -421,10 +422,14 @@ export function alpacaPaperClient(access: Credentials, request: typeof fetch = f
         low52: complete ? Math.min(...bars.map(bar => bar.low)) : null,
       }
     },
-    async dailyBatch(symbols: readonly string[], feed: UsStockFeed, start: string, end: string) {
+    async dailyBatch(symbols: readonly string[], feed: UsStockFeed, start: string, end: string, adjustment: UsPriceAdjustment = 'split') {
+      // Varsayilan 'split' mevcut canli tarama/siralama cagrilarinin davranisini degistirmez
+      // (onlar her zaman split-adjusted istiyordu, parametre yoktu). Yalnizca ABD gecmis arsivi
+      // (price-backfill.ts) kendi esasini acikca geciriyor -- bu dizi olmadan 'raw'/'dividend'/'all'
+      // istegi sessizce split-adjusted veri getirip arsivde yanlis etiketle kaydedilirdi.
       if (!symbols.length || symbols.length > 32) throw new AlpacaRequestError('Günlük fiyat paketi geçersiz.')
       const query = new URLSearchParams({ symbols: symbols.join(','), timeframe: '1Day', start, end,
-        limit: '10000', adjustment: 'split', feed })
+        limit: '10000', adjustment, feed })
       const result = new Map(symbols.map(symbol => [symbol, [] as AlpacaBar[]]))
       const tokens = new Set<string>()
       for (;;) {
