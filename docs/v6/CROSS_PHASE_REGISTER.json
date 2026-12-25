@@ -865,7 +865,7 @@
     {
       "id": "V6-XPH-0012",
       "title": "Altı PostgreSQL entegrasyon testi test DB yokluğunda atlanıyor",
-      "status": "OPEN",
+      "status": "CLOSED",
       "source_task_id": "V6-AUD-006",
       "target_task_id": "V6-REL-002",
       "relation": "AFFECTS",
@@ -899,6 +899,28 @@
           "acceptance_evidence": [],
           "retest_evidence": [],
           "approval_ref": null,
+          "deferred_to_task_id": null
+        },
+        {
+          "status": "CLOSED",
+          "reason": "Alti test izole sentetik PostgreSQL rol/DB ile gercekten kosturuldu ve 6/6 gecti; atlanmanin gizledigi bayat bir beklenti de duzeltildi.",
+          "evidence": [
+            "server/strategy/runtime.test.ts",
+            "https://github.com/wolcady/Memobot-Hisse/actions/runs/51749382108"
+          ],
+          "acceptance_evidence": [
+            "Izole sentetik kurulum: ayri PostgreSQL 16.16 kumesi, kendi memobot_test rol/veritabani, fixture-<uuid> sentetik saglayici; canli veritabani kullanilmadi.",
+            "Alti DB testi (agent, backtest/runtime, fundamental/runtime, decision/runtime, news, strategy/runtime) kosturuldu: 19/19 PASS, 0 atlanan.",
+            "Tam paket BIST_TEST_DATABASE_URL ile: 1987 test, 1984 PASS, 1 atlanan; tek hatalar onceden var olan ve ilgisiz iki Linux-only renderer testi (442, 447). tsc --noEmit temiz."
+          ],
+          "retest_evidence": [
+            "Kapi dogrulandi: BIST_TEST_DATABASE_URL olmadan ayni dosyalar 12 PASS / 5 atlanan, degiskenle 17/17. Yani test DB yoksa kapsama gercekten UNKNOWN kaliyor.",
+            "Atlanmanin gizledigi hata bulundu ve giderildi: strategy/runtime.test.ts 16 karar bekliyordu, shared/strategy.ts 17 strateji tanimliyor (S16 ve S17 sonradan eklenmis). Beklenti sabit sayi yerine strategies.length e baglandi, boylece yeni strateji eklendiginde sessizce bayatlayamaz.",
+            "Kalan sinir: CI kendi PostgreSQL ornegini saglamadigi icin bu alti test CI da halen atlanir; bu kayit testlerin kosabilirligini ve gectigini kanitlar, surekli CI kapsamasini degil."
+          ],
+          "approval_ref": "25.12.2026 V6-REL-002 kapsaminda izole sentetik kurulumla dogrulandi.",
+          "commit_sha": "1f097d0368e663f7632c4c4d9f1a8b5546791b2b",
+          "ci_run_id": 51749382108,
           "deferred_to_task_id": null
         }
       ]
