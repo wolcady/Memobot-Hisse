@@ -189,4 +189,6 @@ Sahip botu kendi makinesinde çalıştırdı ve `POST /api/bist/opportunities` i
 
 Türetilen sınır (ölçümden, tahminden değil): batch timeout `server/bist/borsapy.ts:74` ile 240 sn. 1,16 sn/sembol hızında tek batch'e en çok ~207 sembol sığar; 575 sembollük tam evren tek parçada **timeout olur** (~667 sn ≈ 11,1 dk gerekir). Tam evren taraması parçalanmak zorundadır.
 
+Kapsama ve sonuç: `periods.daily` için `missing` **0**, yani 100 sembolün tamamında veri geldi; `rows` **13**, çünkü `server/bist/opportunities.ts:54-56` yalnız en az bir sinyal eşleşen hisseyi listeye alır. Boru hattı uçtan uca çalıştı: veri çekildi, doğrulandı, sinyaller eşleşti ve rapor `runtime/firsatlar.sqlite` dosyasına yazıldı. Semboller buraya yazılmaz (ham runtime verisi repoya girmez); yalnız sayımlar kayda geçer.
+
 Not: bu ölçüm BIST veri yolunun hiçbir kimlik bilgisi gerektirmediğini de doğrular — borsapy yalnız `BORSAPY_PYTHON` ister. `data-agent` sağlayıcı yolu ayrıdır ve `SOURCE_NOT_CONFIGURED` olarak kalmıştır.
