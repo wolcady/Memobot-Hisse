@@ -1,6 +1,6 @@
 import {
   Activity, ArrowUpRight, Bell, Bookmark, ChartCandlestick, CheckCircle2, ChevronRight, ChevronsLeft, ChevronsRight,
-  Cpu, Database, History, Landmark, ListChecks, Menu, MessageCircle, Moon, Search, Settings2, Sun, Target, Wallet, X,
+  Cpu, Database, Gauge, History, Landmark, ListChecks, Menu, MessageCircle, Moon, Search, Settings2, Sun, Target, Wallet, X,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -18,6 +18,7 @@ type NavItem = { to: string; label: string; icon: LucideIcon }
 const navGroups: { label: string; items: NavItem[] }[] = [
   {
     label: 'Piyasa', items: [
+      { to: '/kontrol-merkezi', label: 'Kontrol Merkezi', icon: Gauge },
       { to: '/', label: 'Otomatik Tarama', icon: ListChecks },
       { to: '/gunluk-analiz', label: 'Günlük Analiz', icon: MessageCircle },
       { to: '/fiyatlar', label: 'Piyasa Fiyatları', icon: ChartCandlestick },

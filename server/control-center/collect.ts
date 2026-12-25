@@ -20,6 +20,7 @@ import type {
   MarketRegimeView, OpportunitySummaryView, PerformanceView, PnlView, PositionSummaryView, SessionView,
 } from '../../shared/control-center-contract.ts'
 import type { FieldState } from '../../shared/control-center-contract.ts'
+import { fieldStateCarriesValue } from '../../shared/control-center-contract.ts'
 import type { MonitorView } from '../../shared/monitor.ts'
 import type { ModelPortfolioView } from '../../shared/model-portfolio.ts'
 import type { UsOptionPortfolioView, UsPaperPortfolio } from '../../shared/us-market.ts'
@@ -29,7 +30,7 @@ import type { UsOptionPortfolioView, UsPaperPortfolio } from '../../shared/us-ma
  * boolean alan değer taşıyamaz. Bunu her alanda tek tek hatırlamak yerine burada bir kez zorluyoruz;
  * unutulan bir alan, bilinmeyeni biliniyormuş gibi gösterirdi.
  */
-const carries = (state: FieldState) => state === 'AVAILABLE' || state === 'EMPTY' || state === 'DEMO'
+const carries = fieldStateCarriesValue
 function only<T>(state: FieldState, value: T): T | null { return carries(state) ? value : null }
 
 /** Tarama durumundan bağlantı durumu. Hiçbiri "iyimser" eşlenmez: belirsiz her durum UNKNOWN'dır. */

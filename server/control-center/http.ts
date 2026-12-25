@@ -7,10 +7,8 @@
  */
 
 import type { IncomingMessage, ServerResponse } from 'node:http'
-import { buildControlCenterSnapshot } from '../../shared/control-center-contract.ts'
+import { buildControlCenterSnapshot, controlCenterPath } from '../../shared/control-center-contract.ts'
 import { collectControlCenter, type ControlCenterSources } from './collect.ts'
-
-export const controlCenterPath = '/api/control-center'
 
 export function serveControlCenter(
   request: IncomingMessage,

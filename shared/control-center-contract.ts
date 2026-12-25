@@ -32,6 +32,9 @@
 import { riskBudgetEngines, type RiskBudgetEngine } from './risk-budget.ts'
 import type { TradeDataClass } from './trade-data-privacy.ts'
 
+/** Kontrol Merkezi anlık görüntüsünün sunulduğu yol; arayüz ve sunucu aynı sabiti kullanır. */
+export const controlCenterPath = '/api/control-center'
+
 export type ControlCenterEngine = RiskBudgetEngine
 
 /** UXF-003 "Data state / authorization": every field carries one of these, never an inferred healthy default. */
@@ -154,12 +157,24 @@ function assertStateField(state: unknown, label: string): void {
 }
 
 /**
+ * Bir alan durumunun değer taşıyıp taşıyamayacağı. AVAILABLE gerçek veri, EMPTY doğrulanmış sıfır,
+ * DEMO açıkça örnek veri; kalan durumlar kanıtın yokluğudur ve sayı taşıyamaz.
+ *
+ * Tek kaynak: sözleşmenin kendi denetimi, sunucu toplayıcısı ve arayüz bu aynı yüklemi kullanır.
+ * Üçü ayrı ayrı yazıldığında biri değişip diğerleri kalabilir ve arayüz, sunucunun reddedeceği bir
+ * değeri gösterebilir -- tam olarak bu modülün engellemek için var olduğu şey.
+ */
+export function fieldStateCarriesValue(state: FieldState): boolean {
+  return state === 'AVAILABLE' || state === 'EMPTY' || state === 'DEMO'
+}
+
+/**
  * UXF-003 "no numeric placeholder for unknown": a field whose state is not AVAILABLE (and, for a
  * verified zero count, not EMPTY) must carry null for every numeric/value field it names -- never
  * a fabricated 0 standing in for missing data.
  */
 export function assertNoPlaceholderForUnknownField(label: string, state: FieldState, values: Array<number | boolean | string | null>): void {
-  const allowsValue = state === 'AVAILABLE' || state === 'EMPTY' || state === 'DEMO'
+  const allowsValue = fieldStateCarriesValue(state)
   if (allowsValue) return
   for (const v of values) {
     if (v !== null) {
