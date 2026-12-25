@@ -3076,12 +3076,14 @@
       "id": "V6-REL-002",
       "phase_id": "V6-REL",
       "title": "Final regresyon",
-      "status": "PLANNED",
+      "status": "IN_PROGRESS",
       "plan_page": 42,
-      "evidence": [],
+      "evidence": [
+        "Risk guard uc havuzda gozlem modunda runtime a baglandi (V6-ADR-0075 / V6-CHG-0049); zorlama ve hedef host dogrulamasi bekliyor. Bak: docs/v6/HOST-VERIFICATION-20261225.md madde 7."
+      ],
       "acceptance": "Mevcut regresyonlar + timeout/resume/parite/incomplete veto. Ayrıntı: docs/v6/CLOUD_BACKTEST_PROTOCOL.md; gerçek test kanıtı görevde eklenir.",
-      "commit_sha": null,
-      "ci_run_id": null,
+      "commit_sha": "0021ba81805f949718da4a21e1a9b7661afb0738",
+      "ci_run_id": 51783565708,
       "resource_status": "UNKNOWN"
     },
     {
