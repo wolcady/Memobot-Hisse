@@ -1,6 +1,6 @@
 import type { DatabaseSync } from 'node:sqlite'
 import type { UsStockFeed } from '../../shared/us-market.ts'
-import { bistDailySeries } from '../bist/price-archive.ts'
+import { bistArchiveAdjustments, bistDailySeries, type BistAdjustment } from '../bist/price-archive.ts'
 import { usDailySeries, type UsPriceAdjustment } from '../us/price-archive.ts'
 import type { EquitySeries, MarketHistory, PriceRow, Session } from './history.ts'
 
@@ -26,9 +26,17 @@ export function bistArchiveHistory(
   const reference = options.reference ?? 'https://www.borsaistanbul.com/en/sayfa/929/opening-and-closing-dates-and-times'
   const equities = new Map<string, EquitySeries>()
   const days = new Set<string>()
+  const basesUsed = new Set<BistAdjustment>()
   let updatedAt: string | null = null
   for (const symbol of symbols) {
-    const bars = bistDailySeries(db, symbol, { source: options.source, adjustment: 'split', knownBy: cutoff })
+    // Arsivde hangi esas gercekten mevcutsa onu kullan -- indirme calismasi varsayilan olarak
+    // 'raw' yazabilir, sabit 'split' aramak gercek veriyi sessizce atlardi (bos sonuc, hata degil).
+    const available = bistArchiveAdjustments(db, symbol)
+    const basis: BistAdjustment | undefined = available.includes('split') ? 'split' :
+      available.includes('raw') ? 'raw' : undefined
+    if (!basis) continue
+    basesUsed.add(basis)
+    const bars = bistDailySeries(db, symbol, { source: options.source, adjustment: basis, knownBy: cutoff })
       .filter((bar) => bar.day >= from && bar.day <= through)
     const rows = new Map<string, PriceRow>()
     for (const bar of bars) {
@@ -39,11 +47,12 @@ export function bistArchiveHistory(
     if (rows.size) equities.set(symbol, { adjustment: null, rows, noTrade: new Set() })
   }
   return {
-    source: { name: options.source, version: 'archive-split', updatedAt, reference },
+    source: { name: options.source, version: `archive-${[...basesUsed].sort().join('+') || 'none'}`, updatedAt, reference },
     calendar: buildCalendar(days, from, through, '10:00:00+03:00', '18:00:00+03:00', reference),
     universe: null, equities, indexes: new Map(),
     warnings: [
-      'BIST arsivi split-adjusted (borsapy) fiyat sagliyor; bedelsiz (BONUS) ve ruchan (RIGHTS) ' +
+      `Fiyat esasi: ${[...basesUsed].sort().join(', ') || 'yok'} (arsivde hangisi mevcutsa o kullanildi; ` +
+        'raw ise bolunme/temettu etkisi fiyatta duzeltilmemis olabilir). Bedelsiz (BONUS) ve ruchan (RIGHTS) ' +
         'sermaye artislari arsivde izlenmiyor (kapsam PARTIAL) -- bu yuzden adjustment dogrulanmis sayilmiyor (null).',
       'Takvim, arsivde en az bir sembolun gercekten gozlendigi gunlerden turetildi; resmi borsa ' +
         'tatil takvimiyle bagimsiz dogrulanmadi.',

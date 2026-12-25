@@ -69,3 +69,13 @@ test('usArchiveHistory: raw esasta adjustment null, split/all gibi saglayici-duz
     { feed: 'iex', adjustment: 'split' })
   assert.match(split.equities.get('AAPL')!.adjustment ?? '', /split/)
 })
+
+test('bistArchiveHistory: raw esas da okunur (indirme varsayilan split degil raw yazabilir)', () => {
+  const db = bistDb()
+  recordBistDailyBars(db, [
+    { symbol: 'ASELS', day: '2026-02-02', open: 50, high: 52, low: 49, close: 51, volume: 800 },
+  ], { source: 'borsapy', adjustment: 'raw', observedAt: '2026-02-02T19:00:00Z' })
+  const history = bistArchiveHistory(db, ['ASELS'], '2026-02-01', '2026-02-05', '2026-02-02T19:00:00Z', { source: 'borsapy' })
+  assert.equal(history.equities.get('ASELS')!.rows.size, 1)
+  assert.match(history.source!.version ?? '', /raw/)
+})
