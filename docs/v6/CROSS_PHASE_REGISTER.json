@@ -2671,7 +2671,7 @@
     {
       "id": "V6-XPH-0040",
       "title": "Pillow 13.0.0 pinned in requirements-borsapy.txt (BIST data runtime) matches GHSA-rr9w-vmjp-9cg9 with no patched release",
-      "status": "VALIDATING",
+      "status": "CLOSED",
       "source_task_id": "V6-RSK-006",
       "target_task_id": "V6-OPS-005",
       "relation": "AFFECTS",
@@ -2697,7 +2697,7 @@
       ],
       "finding_type": "DEPENDENCY_SUPPLY_CHAIN",
       "target_phase_id": "V6-OPS",
-      "verification": "PENDING_VERIFICATION",
+      "verification": "VERIFIED",
       "temporary_mitigation": "No patched Pillow exists. ImageMath evaluation absent from repository code, borsapy 0.11.0 and openpyxl 3.1.5; renderer draws generated images only. Governance CI fails on any expression-evaluation use; OSV audit accepts only pillow 13.0.0 with GHSA-rr9w-vmjp-9cg9/CVE-2026-137940. Also covers requirements-ci-render-win-py312.lock.txt. Dependabot alert kept open.",
       "retest_plan": "At OPS-005: re-query PyPI/OSV for a fixed Pillow; check borsapy/Pillow call sites; update pin or record owner decision; re-run Dependabot.",
       "due_phase_id": "V6-OPS",
@@ -2729,6 +2729,29 @@
           "acceptance_evidence": [],
           "retest_evidence": [],
           "approval_ref": "2026-12-23 18:05 — owner: 'Tum guvenlikle ilgili durumlari cozmen icin sana tam yetki veriyorum kaliteden odun verme ve master plana aykiri hareket etme' (full authority for security remediation; Master Plan constraints, including protected Main/V5, retained).",
+          "deferred_to_task_id": null
+        },
+        {
+          "status": "CLOSED",
+          "reason": "Kabul metninin ikinci sikki tamamlandi: ImageMath degerlendirmesinin hic yapilmadigi belgelendi ve otomatiklesti, sahip de artik riski acikca kabul etti (V6-ADR-0073).",
+          "evidence": [
+            "V6-ADR-0073",
+            "V6-CHG-0047"
+          ],
+          "acceptance_evidence": [
+            "Yamali surum yok: PyPI pillow/json okundu, 13.0.0 (16.10.2026) en son, sonrasi bos; Dependabot first_patched_version None. Kabul metninin birinci sikki mevcut degil.",
+            "ImageMath degerlendirmesi yok: scripts/v6-python-requirements.py --self-test PASS, \"no ImageMath evaluation in repository code\"; CI 51680998826 governance job logu 22 kontrol.",
+            "Tek PIL kullanimi server/research/render.py: from PIL import Image, ImageDraw, ImageFont — ImageMath yok.",
+            "Sahip kabulu: V6-ADR-0073 approval_ref, 25.12.2026 08:28."
+          ],
+          "retest_evidence": [
+            "Denetci yalniz CIda degil hedef hostta da kosuyor: scripts/watchdog.mjs:82 her manifest icin calistirir; 25.12.2026 salt-okunur envanterde iki Python ortami da manifestVerified True.",
+            "Ikinci bagimsiz bariyer dogrulandi: depodaki tum Python kodunda Image.open, TIFF isleme, frombytes ve fromarray hic yok; render.py Pillowu yalniz yazma yonunde kullanir, dolayisiyla duzenlenmis TIFF sartinin giris noktasi yoktur.",
+            "Regresyon korumasi: V6-ADR-0072 mutabakat denetimi, ileride bir Pillow yukseltmesinin manifest ve CI lockunda birlikte yapilmasini zorunlu kilar."
+          ],
+          "approval_ref": "Sahip karari 25.12.2026 08:28, kendi sozuyle: \"kabul\". Karar, Pillowun kaldirilamayacagi, yamali surumun mevcut olmadigi, acigin cokmeyle sinirli oldugu ve iki bagimsiz bariyerin bulundugu ayrintisiyla sunulduktan ve sahip \"sence ne yapalim en verimlisi ne olur\" diye sordugunda kabul onerildikten sonra verilmistir.",
+          "commit_sha": "f6900b29c92b39961fa416f6fbc418cfbc89d599",
+          "ci_run_id": 51681377222,
           "deferred_to_task_id": null
         }
       ]

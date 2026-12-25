@@ -2859,6 +2859,52 @@
           "ci_run_id": 51680998826
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0073",
+      "title": "GHSA-rr9w-vmjp-9cg9 artik riski kabul edildi; Pillow 13.0.0 ve goruntu islevi korunuyor",
+      "status": "DONE",
+      "phase_id": "V6-OPS",
+      "category": "SECURITY",
+      "owner": "V6-OPS",
+      "source_task_id": "V6-OPS-005",
+      "supersedes": null,
+      "approval_ref": "Sahip karari 25.12.2026 08:28, kendi sozuyle: \"kabul\". Karar, Pillowun kaldirilamayacagi, yamali surumun mevcut olmadigi, acigin cokmeyle sinirli oldugu ve iki bagimsiz bariyerin bulundugu ayrintisiyla sunulduktan ve sahip \"sence ne yapalim en verimlisi ne olur\" diye sordugunda kabul onerildikten sonra verilmistir.",
+      "rationale": "V6-XPH-0040 kabul metni iki sik sunuyordu. Birincisi mevcut degil: PyPI pillow/json dogrudan okundu, 13.0.0 (16.10.2026) en son surum, sonrasi bos; Dependabot first_patched_version: None. Ikinci sikkin kanit tarafi V6-OPS-005 ile saglanmisti; geriye yalniz sahibin acik kabulu kaliyordu ve bu kabul verildi. Dayanaklar: (1) CVE-2026-137940 MEDIUM olup kusur ImageMath DIV_I/MOD_I makrolarinda INT32_MIN / -1 tasmasidir, sonucu cokme (FPE), kod calistirma ya da veri sizmasi degildir; (2) istismar ImageMath bolme/modulo cagrisi gerektirir, depoda yoktur ve scripts/v6-python-requirements.py eklenirse FAIL verir, hem CIda (validate-v6-registers.py:147 uzerinden) hem scripts/watchdog.mjs:82 ile hedef hostta; (3) istismar ayrica duzenlenmis bir TIFFten gelen mode-I goruntu gerektirir, oysa depodaki hicbir Python Image.open cagirmaz, TIFF islemez ve server/research/render.py Pillowu yalniz yazma yonunde kullanir (girdi stdinden JSON, goruntu Image.new ile sifirdan, cikti PNG), yani bu sartin giris noktasi yoktur; (4) Pillow kaldirilamaz, cunku render.py PILi dogrudan import eder, picture.ts:5 onu BORSAPY_PYTHON ile spawn eder ve cikti V6-REP-003 (DONE) Telegram grafiklerinde kullanilir; (5) ayni acik depo genelinde zaten V6-ADR-0052 ile kabul edilmistir (OSV denetimi ACCEPTED_RESIDUAL_ONLY, bulgu 0), bu kayit yalniz requirements-borsapy.txt dosyasini ayrica ele alir, dolayisiyla ayni riski bir yerde kabul edip burada son fazi bloke etmek tutarsizdi. Erisilebilir bir yol bulunsaydi bile en kotu hal bir render alt surecinin cokmesi, yani eksik bir grafik gorseli olurdu; para, emir ya da veri etkilenmezdi.",
+      "consequences": "Pillow 13.0.0 pini requirements-borsapy.txt dosyasinda kalir; V6-REP-003 Telegram grafikleri calismaya devam eder. V6-XPH-0040 CLOSED/VERIFIED edilir ve V6-OPS fazinin acik gelen bulgusu kalmaz. Kabul suresiz bir muafiyet degildir ve iki sekilde sona erer: ImageMath kullanimi eklenirse denetci CIda ve hedef hostta kirmizi verir, ya da yamali bir Pillow surumu yayinlanirsa pin guncellenir; V6-ADR-0072 ile eklenen mutabakat denetimi o yukseltmenin manifest ve CI lockunda birlikte yapilmasini zorunlu kilar, yani yarim birakilamaz. Hicbir bagimlilik eklenmedi, cikarilmadi ya da surumu degistirildi; hicbir kod, test, pin ya da runtime davranisi degismedi. V6-RISK-0012 / V6-XPH-0038 Riskfolio istisnasi bu dosyayi kapsamaz ve degistirilmemistir.",
+      "alternatives": [
+        "Yamali Pillow surumune yukselt: mevcut degil, PyPIda 13.0.0 sonrasi surum yok, dolayisiyla bitis tarihi olmayan bir bekleme olurdu.",
+        "Pillowu borsapy manifestinden cikar ve gorseli baska yolla uret: V6-REP-003u yeniden acmak, ayri bagimlilik onayi ve kayda deger is demek; cokmeyle sinirli bir riske karsi orantisiz bulundu.",
+        "Bulguyu DEFERRED yap: fazin kapanis engel kumesinden sessizce dusururdu ve karari kaydetmezdi; bu yuzden kullanilmadi.",
+        "Faz kapanisini beklet: son faz V6-RELi (6 gorev) suresiz rehin birakirdi."
+      ],
+      "evidence": [
+        "V6-XPH-0040",
+        "https://pypi.org/pypi/pillow/json",
+        "CVE-2026-137940 / GHSA-rr9w-vmjp-9cg9",
+        "scripts/v6-python-requirements.py",
+        "scripts/watchdog.mjs:82",
+        "server/research/render.py",
+        "server/research/picture.ts:5",
+        "requirements-borsapy.txt",
+        "V6-ADR-0052",
+        "V6-ADR-0072",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51681377222"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "Sahip artik riski kabul etti; Pillow pini ve goruntu islevi korunuyor.",
+          "evidence": [
+            "PyPI: yamali surum yok, 13.0.0 en son (16.10.2026).",
+            "Dependabot uyarisi: CVE-2026-137940 MEDIUM, ImageMath tamsayi bolme/modulo donanim istisnasi.",
+            "Iki bagimsiz bariyer: ImageMath cagrisi yok (denetci zorluyor) ve hicbir goruntu acilmiyor (mimari)."
+          ],
+          "approval_ref": "Sahip karari 25.12.2026 08:28, kendi sozuyle: \"kabul\". Karar, Pillowun kaldirilamayacagi, yamali surumun mevcut olmadigi, acigin cokmeyle sinirli oldugu ve iki bagimsiz bariyerin bulundugu ayrintisiyla sunulduktan ve sahip \"sence ne yapalim en verimlisi ne olur\" diye sordugunda kabul onerildikten sonra verilmistir.",
+          "commit_sha": "f6900b29c92b39961fa416f6fbc418cfbc89d599",
+          "ci_run_id": 51681377222
+        }
+      ]
     }
   ]
 }

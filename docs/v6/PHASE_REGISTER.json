@@ -448,7 +448,7 @@
       "id": "V6-OPS",
       "number": 22,
       "title": "Kaynak, güvenlik ve Bekçi sertleştirme",
-      "status": "PLANNED",
+      "status": "DONE",
       "dependencies": [
         "V6-CLD",
         "V6-UIX",

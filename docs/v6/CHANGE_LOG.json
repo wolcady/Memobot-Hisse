@@ -3038,6 +3038,42 @@
           "ci_run_id": 51680998826
         }
       ]
+    },
+    {
+      "id": "V6-CHG-0047",
+      "title": "V6-XPH-0040 CLOSED ve V6-OPS fazi DONE",
+      "status": "IMPLEMENTED",
+      "phase_id": "V6-OPS",
+      "category": "SECURITY",
+      "owner": "V6-OPS",
+      "source_task_id": "V6-OPS-005",
+      "decision_id": "V6-ADR-0073",
+      "approval_ref": "Sahip karari 25.12.2026 08:28, kendi sozuyle: \"kabul\". Karar, Pillowun kaldirilamayacagi, yamali surumun mevcut olmadigi, acigin cokmeyle sinirli oldugu ve iki bagimsiz bariyerin bulundugu ayrintisiyla sunulduktan ve sahip \"sence ne yapalim en verimlisi ne olur\" diye sordugunda kabul onerildikten sonra verilmistir.",
+      "affected_task_ids": [
+        "V6-OPS-005"
+      ],
+      "rationale": "V6-ADR-0073 ile sahip artik riski kabul ettigi icin kabul metninin ikinci sikki tamamlandi.",
+      "before": "V6-XPH-0040 status VALIDATING; kanit tarafi saglanmis, sahip kabulu verilmemisti. V6-OPS fazi PLANNED ve bu tek kayit yuzunden kapanamiyordu.",
+      "after": "V6-XPH-0040 status CLOSED, verification VERIFIED. V6-OPS fazinda acik gelen bulgu kalmadi ve faz DONE.",
+      "impact": "Kayit disinda hicbir sey degismedi: kod, test, pin, manifest ve denetci aynen duruyor. Pillow 13.0.0 kalir, Telegram grafikleri calismaya devam eder, denetci ImageMath yasagini zorlamaya devam eder.",
+      "acceptance": "Uc validator PASS ve v6-cross-phase.py report --phase V6-OPS ciktisinda closure_ready true, acik gelen bulgu yok.",
+      "evidence": [
+        "V6-ADR-0073",
+        "V6-XPH-0040",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51681377222"
+      ],
+      "history": [
+        {
+          "status": "IMPLEMENTED",
+          "reason": "Bulgu kapatildi, kabul kaydedildi, faz kapatildi.",
+          "evidence": [
+            "v6-cross-phase.py report --phase V6-OPS: closure_ready true."
+          ],
+          "approval_ref": "Sahip karari 25.12.2026 08:28, kendi sozuyle: \"kabul\". Karar, Pillowun kaldirilamayacagi, yamali surumun mevcut olmadigi, acigin cokmeyle sinirli oldugu ve iki bagimsiz bariyerin bulundugu ayrintisiyla sunulduktan ve sahip \"sence ne yapalim en verimlisi ne olur\" diye sordugunda kabul onerildikten sonra verilmistir.",
+          "commit_sha": "f6900b29c92b39961fa416f6fbc418cfbc89d599",
+          "ci_run_id": 51681377222
+        }
+      ]
     }
   ]
 }
