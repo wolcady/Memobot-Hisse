@@ -2321,7 +2321,8 @@
         "docs/v6/UXF-001-ROUTE-MAP.json",
         "scripts/v6-uxf-navigation.py",
         "V6-ADR-0057",
-        "Retargeted to V6-REL-002 (Final regresyon): requires real browser/live-runtime evidence (Playwright E2E, WCAG 2.2 AA manual/screen-reader pass, live auth test) that this sandboxed session cannot produce. Original status/severity/blocking preserved; this finding is its own retest_plan already naming V6-REL-002."
+        "Retargeted to V6-REL-002 (Final regresyon): requires real browser/live-runtime evidence (Playwright E2E, WCAG 2.2 AA manual/screen-reader pass, live auth test) that this sandboxed session cannot produce. Original status/severity/blocking preserved; this finding is its own retest_plan already naming V6-REL-002.",
+        "26.12.2026 built-in-browser smoke test: tum 32 legacy route (UXF-001-ROUTE-MAP.json) canli hostta (localhost:3017, HEAD a62474e) tek tek gezildi, hepsi gercek icerik render etti (bos/crash yok), 404 fallback (*) 'Sayfa bulunamadi' dogru gosterdi, /firsatlar ve /tarama beklenen sekilde / 'ye yonlendi (Navigate). Sifir yeni console hatasi. Bu yalnizca route-seviyesi duman testi -- 22 menu/28 API sozlesmesi, Playwright E2E, mobil/klavye/tema, deep link/yetki ve rapor/Telegram uyumu kapsami disinda; kapanis icin hala gerekli."
       ],
       "finding_type": "UI_FUNCTION_PARITY",
       "target_phase_id": "V6-REL",
@@ -2411,7 +2412,8 @@
         "docs/v6/UXF-003-CONTROL-CENTER.md",
         "docs/v6/UXF-003-CONTROL-CONTRACT.json",
         "scripts/v6-uxf-control.py",
-        "V6-ADR-0055 -- owner-directed 2026-12-23 retarget to V6-REL-002 (Final regresyon), same destination as V6-XPH-0041; no real broker/market telemetry connection attempted or claimed."
+        "V6-ADR-0055 -- owner-directed 2026-12-23 retarget to V6-REL-002 (Final regresyon), same destination as V6-XPH-0041; no real broker/market telemetry connection attempted or claimed.",
+        "26.12.2026 built-in-browser smoke test: /kontrol-merkezi canli hostta acildi, her ucu motor (BIST/ABD Hisse/ABD Opsiyon) tum tablolarda (baglanti/seans/veri akisi/firsat, pozisyon, PnL, sonuc, veri tazeligi) ayri satirda ve GERCEKTEN FARKLI FieldState degerleriyle goruldu (orn. BIST baglanti=Bos/veri akisi=Bayat/firsat=Guncel; ABD Hisse tumu Bilinmiyor; ABD Opsiyon baglanti=Bos/veri akisi=Guncel) -- tekdüze placeholder degil. Defter ayrimi dogrulandi (BIST VIRTUAL_MODEL/SIMULATED, ABD Hisse PAPER_BROKER_VERIFIED/PAPER, ABD Opsiyon VIRTUAL_MODEL/SIMULATED). Firsat adaylari motor basina farkli ve ayri olcum durumuyla goruldu (BIST aday=3 dogrulanmis -- ayni anda Otomatik Tarama sayfasindaki '3 aday' rozetiyle birebir tutarli; ABD Hisse aday bilinmiyor; ABD Opsiyon aday=0 olculmus). Bu, sahte/placeholder degil gercekten ayrisik calisan bir UI katmani oldugunu gosterir. Ancak bu retest_plan'in istedigi 'gercek yetkili broker/piyasa hesap erisimi' degil -- botun kendi (yetkisiz islem yapmayan) ic durumu okunuyor; kapanis icin hala gercek broker/piyasa kimlik dogrulamasi gerekli."
       ],
       "finding_type": "UI_TELEMETRY_CONTRACT",
       "target_phase_id": "V6-REL",
