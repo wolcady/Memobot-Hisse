@@ -94,6 +94,29 @@ Try-Step "7e. opsiyon havuzu gozlemi" {
   else { "gozlem yok: opsiyon risk degerlendirmesi bu oturumda hic kosmamis (beklenebilir)" }
 }
 
+Try-Step "8. Kontrol Merkezi (yeni)" {
+  $c = Invoke-RestMethod "$base/api/control-center" -TimeoutSec 120
+  $c.engineStatuses | Format-Table engine, connectionState, feedState, sessionState, opportunityState
+  $c.opportunities  | Format-Table engine, state, count
+  $c.positions      | Format-Table engine, ledgerType, state, quantity, partialCoverage
+  $c.sessions       | Format-Table market, state, isHoliday, isEarlyClose
+}
+
+Try-Step "9. Quant kutuphanesi (yeni, 1-2 dk surebilir)" {
+  $q = Invoke-RestMethod "$base/api/quant/bist-market?horizon=5&days=60" -TimeoutSec 600
+  "universe: " + $q.universe + "  horizon: " + $q.horizon + "  lookbackDays: " + $q.lookbackDays
+  "sourceHash: " + $q.sourceHash
+  $q.coverage | Format-List
+  if ($q.coverage.skipReasons) { "atlama nedenleri:"; $q.coverage.skipReasons | ConvertTo-Json -Depth 3 }
+  $q.snapshot.indexes | ConvertTo-Json -Depth 4
+  "sektor satiri: " + $q.snapshot.sectors.Count
+}
+
+Try-Step "9b. Quant - tum evren" {
+  $qa = Invoke-RestMethod "$base/api/quant/bist-market?horizon=5&days=60&universe=all" -TimeoutSec 900
+  $qa.coverage | Format-List
+}
+
 Try-Step "kaynak" {
   Get-Process node -ErrorAction SilentlyContinue |
     Select-Object Id, @{n='RAM_MB';e={[int]($_.WorkingSet64/1MB)}}, CPU | Format-Table
@@ -105,6 +128,33 @@ Say ""
 Say "===== bitti ====="
 "Rapor: $out"
 ```
+
+### 8-9 numaralı maddelerin beklenen sonucu
+
+**8. Kontrol Merkezi.** Bu uç bugün yazıldı; `git pull` yapılmadan **404** döner, o yüzden 404
+görürsen pull eksiktir.
+
+Beklenen: BIST satırında `connectionState` AVAILABLE (tarama koşuyorsa) ve `feedState` AVAILABLE.
+`opportunityState` AVAILABLE ya da EMPTY olmalı — **UNKNOWN çıkarsa** tarama hiç koşmamış demektir,
+bu bir hata değil ama not et. ABD hissesi `UNKNOWN` dönecek, bu kasıtlı: Alpaca hesabı her sayfa
+yüklemesinde çekilmiyor. Opsiyon satırı defterin gerçek durumunu göstermeli.
+
+Dikkat: `state` değeri AVAILABLE/EMPTY/DEMO değilken **hiçbir sayı görünmemeli**. Görürsen söyle,
+bu sözleşme ihlalidir.
+
+**9. Quant kütüphanesi.** Asıl ölçüt `coverage`:
+
+- `symbolsRequested` ~100 (tüm evrende ~575)
+- `symbolsWithBars` buna yakın olmalı. **Çok düşükse** arşivde o semboller için günlük çubuk yok
+  demektir; `skipReasons` nedenini söyler.
+- `barsSkipped` ve `skipReasons`: `OBSERVED_BEFORE_SESSION` ya da `INVALID_CLOSE` çıkarsa arşivdeki
+  veri kalitesini gösterir, gizlenmiyor.
+- `snapshot.indexes` içindeki değerler `status: "OK"` taşımalı. `UNKNOWN` + `INSUFFICIENT_CROSS_SECTION`
+  çıkarsa yeterli sembol yok demektir.
+- Reel getiri alanları `UNKNOWN` dönecek, bu beklenen: USDTRY/CPI serileri arşivde yok ve
+  uydurulmadı.
+
+Bu çıktı, quant kütüphanesinin gerçek BIST arşivinle çalıştığının kanıtı olacak.
 
 ### Ayrıca gözle bakılacaklar (script yapamaz)
 
@@ -178,7 +228,14 @@ adresindeki parola kaçışını kontrol et (`@ : / # ?` karakterleri URL'de boz
 \dt
 ```
 
-## 5. Telegram
+## 5. Telegram — KAPSAM DIŞI (25.12.2026, sahip kararı)
+
+Sahip 25.12.2026 15:59'da "telegram benim hatam onu boşver dönünce çözeceğim" dedi; bu madde bu
+listeden çıkarıldı. Gözlenen durum kayda geçsin: bağlantı "Tanımlı", son erişim 09:51:38 başarılı,
+**son teslim yok**, son hata 25.12.2026 15:48:34 ve mesaj `Telegram HTTP 403 · Sohbet iznini kontrol
+et`. Yani token geçerli, gönderim reddediliyor — sohbet izni/üyelik tarafında.
+
+## 5b. Telegram (eski madde, referans)
 
 Sahip 403'ü düzelttikten sonra: Ayarlar → "Deneme mesajı gönder" ve "Deneme görseli gönder".
 
