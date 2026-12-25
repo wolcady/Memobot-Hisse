@@ -27,14 +27,29 @@ param(
 $ErrorActionPreference = 'Stop'
 $repo = Resolve-Path (Join-Path $PSScriptRoot '..')
 
+function Invoke-NodeCaptured {
+    # Node bazen stderr'a zararsiz tani bilgisi yazar (orn. node:sqlite deneysel uyarisi).
+    # $ErrorActionPreference='Stop' ile 2>&1 birlikte kullanilinca PowerShell 5.1 bu satiri
+    # sonlandirici hataya cevirir ve gercek cikis kodunu hic goremeyiz. Dogru olan kaynak
+    # $LASTEXITCODE'dur (alttaki CLI'nin kendi 0/1/2/3 sozlesmesi); bu yuzden yakalama sirasinda
+    # hata tercihi gecici olarak gevsetiliyor, cagiran yine de cikis koduna gore karar veriyor.
+    param([string]$ScriptPath, [string[]]$Arguments)
+    $previous = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        $output = & node $ScriptPath @Arguments 2>&1
+    } finally {
+        $ErrorActionPreference = $previous
+    }
+    [ordered]@{ exitCode = $LASTEXITCODE; output = ($output -join [Environment]::NewLine) }
+}
+
 function Invoke-UsBackfill {
     param([string[]]$Arguments)
     $script = Join-Path $repo 'scripts\backfill-us-prices.ts'
     if (-not (Test-Path $script)) { throw "US_BACKFILL_SCRIPT_MISSING: $script" }
-    $output = & node $script @Arguments 2>&1
-    $code = $LASTEXITCODE
     # Cikis kodu anlamlidir: 0 tam, 1 kismi (basarisiz parti var), 2 gecersiz girdi, 3 baglanti yok.
-    [ordered]@{ exitCode = $code; output = ($output -join [Environment]::NewLine) }
+    Invoke-NodeCaptured -ScriptPath $script -Arguments $Arguments
 }
 
 function Get-RunPlan {
@@ -72,9 +87,11 @@ if ($plan.Contains('US')) {
         $report.results['US'] = Invoke-UsBackfill -Arguments @('--span', '--feed', $Feed, '--adjustment', $Adjustment)
     } else {
         if (-not $Symbols) { throw 'US tarafi icin -Symbols gerekli (ornek: -Symbols AAPL,MSFT)' }
-        if (-not $End) { throw 'US tarafi icin -End gerekli (ornek: -End 2026-12-24)' }
+        # -End verilmezse bugune (UTC) kadar istenir; alttaki CLI'nin kendisi hala acik bir
+        # tarih bekler (sessiz "simdi" varsayimi yok), yalnizca bu kabukta doldurulur.
+        $effectiveEnd = if ($End) { $End } else { [DateTime]::UtcNow.ToString('yyyy-MM-dd') }
         $report.results['US'] = Invoke-UsBackfill -Arguments @(
-            '--symbols', $Symbols, '--start', $Start, '--end', $End,
+            '--symbols', $Symbols, '--start', $Start, '--end', $effectiveEnd,
             '--feed', $Feed, '--adjustment', $Adjustment)
     }
 }
@@ -88,9 +105,8 @@ if ($plan.Contains('BIST')) {
         if (-not $Symbols) { throw 'BIST tarafi icin -Symbols gerekli (ornek: -Symbols THYAO,ASELS)' }
         $bistArgs = @('--symbols', $Symbols, '--since', $Start, '--adjustment', $Adjustment)
     }
-    $output = & node $script @bistArgs 2>&1
     # Cikis kodu: 0 tam, 1 kismi (cokmus sembol var), 2 gecersiz girdi.
-    $report.results['BIST'] = [ordered]@{ exitCode = $LASTEXITCODE; output = ($output -join [Environment]::NewLine) }
+    $report.results['BIST'] = Invoke-NodeCaptured -ScriptPath $script -Arguments $bistArgs
 }
 
 $report['finishedUtc'] = [DateTime]::UtcNow.ToString('o')
