@@ -32,6 +32,11 @@ const has = (name: string) => process.argv.includes('--' + name)
 async function main(): Promise<number> {
   const file = arg('database') ?? resolve('runtime', 'us-market.sqlite')
   const db = new DatabaseSync(file)
+  // Canli bot ayni dosyaya (us-market.sqlite) kendi tarama dongusunde yaziyor olabilir; onun
+  // kendi baglantisi (server/us/runtime.ts) PRAGMA busy_timeout=3000 koyup bekliyor, bu CLI
+  // koymazsa aninda "database is locked" ile coker. Canli yazma bu betikten daha uzun surebilecek
+  // bir toplu indirme oldugu icin daha genis bir pencere veriliyor.
+  db.exec('PRAGMA busy_timeout=15000;')
   db.exec(usPriceArchiveSchema)
 
   const feed = (arg('feed') ?? 'iex') as UsStockFeed

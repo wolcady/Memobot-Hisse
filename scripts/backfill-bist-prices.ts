@@ -29,6 +29,10 @@ const has = (name: string) => process.argv.includes('--' + name)
 async function main(): Promise<number> {
   const file = arg('database') ?? resolve('runtime', 'monitor.sqlite')
   const db = new DatabaseSync(file)
+  // Ayni gerekce: canli bot monitor.sqlite'a kendi tarama dongusunde yaziyor olabilir; onun
+  // baglantisi bekliyor, bu CLI busy_timeout olmadan aninda cokerdi (US tarafinda gercekten
+  // gozlendi). Toplu indirme canli yazmadan daha uzun surebilir, pencere ona gore genis tutuldu.
+  db.exec('PRAGMA busy_timeout=15000;')
   db.exec(bistPriceArchiveSchema)
 
   const adjustment = (arg('adjustment') ?? 'raw') as BistAdjustment
