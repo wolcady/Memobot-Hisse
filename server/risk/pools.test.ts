@@ -244,3 +244,25 @@ test('three real pools coexist and each engine resolves to exactly one of them',
   // Broker'ı okunamayan opsiyon havuzu yeni risk alamaz; diğer iki havuz bundan etkilenmez.
   assert.equal(byEngine.get('US_OPTIONS')!.mode, 'NO_NEW_RISK')
 })
+
+test('the BIST evidence window spans two candles, so a valid mark is not read as stale', async () => {
+  const { BIST_GUARD_LIMITS, GUARD_LIMITS } = await import('./observe.ts')
+  const { portfolioRefreshMs } = await import('../../shared/portfolio.ts')
+  assert.equal(BIST_GUARD_LIMITS.maxEvidenceAgeMs, 2 * portfolioRefreshMs)
+  assert.ok(BIST_GUARD_LIMITS.maxEvidenceAgeMs > GUARD_LIMITS.maxEvidenceAgeMs)
+  // Eşikler aynı kalmalı; farklı olan yalnız kanıt yaşı.
+  assert.equal(BIST_GUARD_LIMITS.dailyLossLatchFraction, GUARD_LIMITS.dailyLossLatchFraction)
+  assert.equal(BIST_GUARD_LIMITS.killLossFraction, GUARD_LIMITS.killLossFraction)
+
+  // 20 dakikalık bir mark: ABD penceresinde bayat, BIST penceresinde geçerli.
+  const at = new Date(NOW - 20 * 60_000).toISOString()
+  const build = () => bistModelPool('bist-model', {
+    tradingDay: DAY, cashObservedAt: at, marks: { THYAO: mark(300_00, at) },
+    account: { cashMajor: 0, positions: [{ symbol: 'THYAO', quantity: 100 }] },
+    persisted: { dayOpenEquity: { equityMinor: 3_000_000, source: 'bist-model', observedAt: at }, latch: null, mismatchSince: null },
+  })
+  const tight = evaluateRiskGuard({ now: NOW, pools: [build()], limits: GUARD_LIMITS, killSwitches: [], resets: [] })
+  assert.ok(tight.pools[0].reasons.includes('EQUITY_EVIDENCE_UNKNOWN_OR_STALE'))
+  const bist = evaluateRiskGuard({ now: NOW, pools: [build()], limits: BIST_GUARD_LIMITS, killSwitches: [], resets: [] })
+  assert.equal(bist.pools[0].mode, 'ALLOW')
+})

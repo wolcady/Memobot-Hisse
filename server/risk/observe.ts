@@ -12,6 +12,7 @@
  * karar noktalarında doğar; boştayken değerlendirme yapılmaması bu yüzden bir eksiklik değildir.
  */
 
+import { portfolioRefreshMs } from '../../shared/portfolio.ts'
 import type { GuardLimits, GuardMark } from '../../shared/risk-guard.ts'
 import type { UsPaperOrder, UsPaperPortfolio } from '../../shared/us-market.ts'
 import { usPool } from './pools.ts'
@@ -124,4 +125,26 @@ export const GUARD_LIMITS: GuardLimits = {
   cashToleranceMinor: 100,
   maxWeightDrift: 1,
   maxMismatchMs: 5 * 60_000,
+}
+
+/**
+ * BIST havuzunun limitleri. Zarar ve mutabakat eşikleri ABD ile aynıdır; **kanıt yaşı farklıdır** ve
+ * bunun somut bir gerekçesi var.
+ *
+ * `GUARD_LIMITS` 5 dakikalık pencereyi `paper-orders.ts`'ten alır: Alpaca anlık görüntüsü karar anında
+ * çekilir, saniyeler içinde tazedir. BIST ise öyle değil — fiyatlar 15 dakikalık mumlarla gelir
+ * (`shared/portfolio.ts`'in onaylı `portfolioRefreshMs` sabiti) ve `server/portfolio/runtime.ts` son
+ * mumun henüz gelmemiş olabileceğini açıkça ele alır ("Son 15 dakikalık mum bekleniyor", o durumda bir
+ * önceki fiyatı kullanır). Yani en kötü hâlde geçerli bir mark bir tam mum eskidir.
+ *
+ * 5 dakikalık pencere BIST'e uygulansaydı her mark bayat sayılır, özkaynak hiç hesaplanamaz ve havuz
+ * kalıcı olarak NO_NEW_RISK'te kalırdı — guard işini yapmış değil, işlevini kaybetmiş olurdu. Bu yüzden
+ * pencere iki mum süresidir: bir mum beklemede olabilir, biri de gerçekten kullanılan mumdur.
+ *
+ * Her havuz kendi turunda değerlendirildiği için bu ayrım sözleşmeyi zorlamaz: `runGuardCycle` tek bir
+ * limits kümesi alır ve ABD havuzu kendi turunda kendi penceresiyle değerlendirilmeye devam eder.
+ */
+export const BIST_GUARD_LIMITS: GuardLimits = {
+  ...GUARD_LIMITS,
+  maxEvidenceAgeMs: 2 * portfolioRefreshMs,
 }
