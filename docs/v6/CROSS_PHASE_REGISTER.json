@@ -1749,6 +1749,7 @@
           "reason": "On denetimin kod tarafi yapildi ve gercek bir hata buldu: uc arastirma workflow'u setup-python'i 36 karakterlik bozuk bir dizgeye pinliyordu. Kapanmadi: repo geneli SHA politikasinin acilmasi sahip ayarini bekliyor.",
           "evidence": [
             "Uc workflow actions/setup-python@a26af69be951a213d495a4e4022e16d87065 (36 karakter) kullaniyordu; gercek v5 SHA'sinin ortasindan dort karakter dusmus hali. Gecerli bir commit SHA'si olmadigi icin GitHub cozemez.",
+            "Asil kaynak: bozuk pin scripts/test-v6-cld001.py icindeki expected_workflow() beklenen metninde duruyordu ve CI testi onu dogru diye dayatiyordu. Workflow'u duzelten biri CI'dan hatali oldugu cevabini alirdi; duzeltme bu yuzden once orada yapildi.",
             "Bu workflow'lar main'de bulunmadigi icin GitHub onlari workflow olarak tanimiyor ve hic kosmamislar; hata ilk dispatch'te ya da tam olarak Main gecisinde cikacakti.",
             "Bes pinin tamami git ls-remote ile uzaktan dogrulandi: checkout v4, setup-node v4, setup-python v5, upload-artifact v4, download-artifact v4 - hepsi iddia ettikleri tag'e birebir cozuluyor.",
             "scripts/v6-action-pins.py eklendi ve validate-v6-registers.py uzerinden CI'da zorlanıyor: tam SHA, surum yorumu ve action basina tek SHA. 20 referans PASS.",
