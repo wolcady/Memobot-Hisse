@@ -29,12 +29,12 @@ const dayString = (s: unknown): s is string => typeof s === 'string' && /^\d{4}-
   Number.isFinite(Date.parse(s)) && iso(Date.parse(s)).slice(0, 10) === s
 const positive = (n: unknown): n is number => typeof n === 'number' && Number.isFinite(n) && n > 0
 
-function validMetric(row: OpportunityMetric) {
+export function validMetric(row: OpportunityMetric) {
   return row && validSymbol(row.symbol) && positive(row.close) && positive(row.previousClose) &&
     positive(row.priorHigh) && row.priorHigh >= row.previousClose && positive(row.volumeRatio)
 }
 
-function matchSignals(row: OpportunityMetric): OpportunitySignal[] {
+export function matchSignals(row: OpportunityMetric): OpportunitySignal[] {
   const signals: OpportunitySignal[] = []
   if (row.close > row.priorHigh) signals.push('breakout')
   if (row.close > row.previousClose && row.volumeRatio >= 1.5) signals.push('volume')
