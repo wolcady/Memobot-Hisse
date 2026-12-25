@@ -2370,7 +2370,8 @@
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/49485887945",
         "15.12.2026 — user: 'tamam bunu ekle uygun göreve sonrasında bu fazı kapatalım bda dan devam edicez biliyorsun oraya da bir devir promptu yaz'. Scoped V0.32 design/task closure authorization following verified technical results; not a statement of personal visual inspection, public release, runtime activation or WCAG conformance.",
         "V6-ADR-0057",
-        "Retargeted to V6-REL-002 (Final regresyon): requires real browser/live-runtime evidence (Playwright E2E, WCAG 2.2 AA manual/screen-reader pass, live auth test) that this sandboxed session cannot produce. Original status/severity/blocking preserved; this finding is its own retest_plan already naming V6-REL-002."
+        "Retargeted to V6-REL-002 (Final regresyon): requires real browser/live-runtime evidence (Playwright E2E, WCAG 2.2 AA manual/screen-reader pass, live auth test) that this sandboxed session cannot produce. Original status/severity/blocking preserved; this finding is its own retest_plan already naming V6-REL-002.",
+        "26.12.2026 built-in-browser otomatik erisilebilirlik-agaci orneklemesi: /portfoy, /risk-kill-switch, /ayarlar, /backtest sayfalarinda tum etkilesimli ogeler (link, buton, combobox, textbox) Chrome'un gercek erisilebilirlik agacinda dogru erisilebilir ada/label'a sahip bulundu (etiketsiz 'generic' kontrol yok). Bu yalnizca otomatik, orneklenmis bir isim/rol kontrolu -- kontrast oranlari, odak sirasi, ekran okuyucu anons akisi, zoom/reflow ve tam A/AA kriter-kriter degerlendirmesi hala eksik; kapanis icin gercek ekran okuyucu + manuel klavye/odak testi sart."
       ],
       "finding_type": "UI_ACCESSIBILITY",
       "target_phase_id": "V6-REL",
@@ -2499,7 +2500,8 @@
         "docs/v6/UXF-005-MANUAL-CONTRACT.json",
         "scripts/v6-uxf-manual.py",
         "V6-ADR-0057",
-        "Retargeted to V6-REL-002 (Final regresyon): requires real browser/live-runtime evidence (Playwright E2E, WCAG 2.2 AA manual/screen-reader pass, live auth test) that this sandboxed session cannot produce. Original status/severity/blocking preserved; this finding is its own retest_plan already naming V6-REL-002."
+        "Retargeted to V6-REL-002 (Final regresyon): requires real browser/live-runtime evidence (Playwright E2E, WCAG 2.2 AA manual/screen-reader pass, live auth test) that this sandboxed session cannot produce. Original status/severity/blocking preserved; this finding is its own retest_plan already naming V6-REL-002.",
+        "26.12.2026 kod incelemesi: server/ui-request.ts -- portfolioWriteRequest() ve uiRequest() halihazirda gercekten uygulanmis: POST istekleri icin sec-fetch-site=cross-site reddedilir; yerel olmayan (Tailscale) kimlikli istekler yalnizca ayni-origin GET/HEAD ile sinirlidir (tailscaleReadRequest sadece GET/HEAD izin verir); POST yalnizca gercek yerel istek (localBulletinRequest: hem soket hem host yerel) VEYA Tailscale kimligi + tam origin eslesmesiyle gecer. Bu, bulgunun 'remote read-only target not yet enforced' notunu kismen eskitiyor -- mekanizma koda yazilmis durumda. Ancak gercek capraz-origin reddi testi (farkli bir origin'den POST denemesi), CSRF/DPAPI/reauth-audit ve tum legacy POST/action uc noktalarinin tek tek taranmasi hala yapilmadi -- bu, tarayicinin kendi fetch'inin origin/sec-fetch-site basliklarini script'ten degistirememesi yuzunden ayni sayfa icinden sahiden test edilemiyor; gercek capraz-origin E2E kurulumu gerekli."
       ],
       "finding_type": "UI_AUTHORITY_MIGRATION",
       "target_phase_id": "V6-REL",
