@@ -37,6 +37,7 @@ import { newOptionScan, endOptionScan, recordOptionScan, optionScanFresh, option
 import { paperOrderSchema, startPaperOrders } from './paper-orders.ts'
 import { parseUsPaperLimits, usPaperPreflight, UsPaperRiskInputError } from './paper-risk.ts'
 import { startUsRangeArchive, usRangeArchiveSchema } from './range-archive.ts'
+import { usPriceArchiveSchema } from './price-archive.ts'
 import { SecRequestError, startSec } from './sec.ts'
 import { startUsNotices, usNoticeSchema } from './telegram.ts'
 import { createUsTechnicalHistoryCache, initialUsScanSettings, parseUsScanSettings, runUsTechnicalScan, UsScanInputError } from './technical.ts'
@@ -186,6 +187,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     next.exec(usForwardSchema)
     next.exec(usForwardModelSchema)
     next.exec(usRangeArchiveSchema)
+    next.exec(usPriceArchiveSchema)
     next.exec(usDisclosureSchema)
     return db = next
   }
