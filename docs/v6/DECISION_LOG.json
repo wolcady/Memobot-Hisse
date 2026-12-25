@@ -2986,6 +2986,45 @@
           "approval_ref": "Sahip karari 25.12.2026 (gozlem modu, opsiyon okumasi, defter kurulmasi, %6 kill, 1 USD tolerans)."
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0076",
+      "title": "BIST gunluk arsivi: duzeltme esasi anahtarda, sermaye islemleri kismi",
+      "status": "DONE",
+      "phase_id": "V6-REL",
+      "category": "DESIGN",
+      "owner": "V6-REL",
+      "source_task_id": "V6-REL-002",
+      "supersedes": null,
+      "approval_ref": "Sahip talebi 25.12.2026: 'Bisti de coz bi sekilde'. Kapsam: BIST arsiv yapisi ve sermaye islemi kaydi kuruldu; toplu indirme lisans karari beklemede.",
+      "rationale": "borsapy 0.11.0 kaynagi okundu (ticker.py:676-684): history() adjust (varsayilan True = bolunme duzeltmeli), adjust=False (ham fiyat) ve actions=True (bolunme + nakit temettu) tasiyor. Okuyucu hicbirini gecmiyor, bu yuzden bugune kadar hep duzeltilmis seri alinmis. Daha once 'sermaye islemleri hicbir kaynakta yok' diye kaydedilmisti; bu yanlis, dort turden ikisi mevcut.",
+      "consequences": "bist_price_daily duzeltme esasini ANAHTARDA tasir, iki esas karismaz, okurken esas secmek zorunlu. bist_corporate_actions SPLIT ve CASH_DIVIDEND tutar; kapsam daima PARTIAL doner cunku BONUS ve RIGHTS yok, dolayisiyla BistPit tek basina doymaz. Toplu indirme calistirilmadi: ust kaynaklar V6-SRC-0003 (TradingView) ve V6-SRC-0004 (Is Yatirim) BLOCKED_LICENSE ve ikisi de toplu erisim/saklama/ML kullanimini acikca adlandiriyor; bu sahibin karari.",
+      "alternatives": [
+        "research_prices icine geriye donuk yazmak: reddedildi, write-once ve farkli esaslar ayirt edilemez hale gelirdi.",
+        "Kapsami COMPLETE yazmak: reddedildi, olmayan BONUS/RIGHTS kayitlarini yok saymak olurdu.",
+        "Toplu indirmeyi simdi calistirmak: reddedildi, lisans kapisi sahibin."
+      ],
+      "evidence": [
+        "server/bist/price-archive.ts",
+        "server/bist/price-archive.test.ts 14 test PASS",
+        "borsapy 0.11.0 sdist ticker.py:676-684, 697-718, 803-808 salt okunur inceleme",
+        "docs/v6/SOURCE_REGISTER.json V6-SRC-0003 / V6-SRC-0004 BLOCKED_LICENSE"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "BIST arsiv yapisi kuruldu ve testlerle dogrulandi; toplu indirme calistirilmadi, lisans kapisi sahibin.",
+          "evidence": [
+            "server/bist/price-archive.ts",
+            "server/bist/price-archive.test.ts",
+            "borsapy 0.11.0 sdist ticker.py:676-684, 697-718, 803-808 salt okunur inceleme",
+            "docs/v6/SOURCE_REGISTER.json V6-SRC-0003 / V6-SRC-0004 BLOCKED_LICENSE"
+          ],
+          "approval_ref": "Sahip talebi 25.12.2026: 'Bisti de coz bi sekilde'. Kapsam: BIST arsiv yapisi ve sermaye islemi kaydi kuruldu; toplu indirme lisans karari beklemede.",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     }
   ]
 }

@@ -1,4 +1,5 @@
 import { install,remember } from '../research/storage.ts'
+import { bistPriceArchiveSchema } from '../bist/price-archive.ts'
 import { installDelivery, delivery } from './delivery.ts'
 import { mkdirSync } from 'node:fs'
 import { gzipSync, gunzipSync } from 'node:zlib'
@@ -45,6 +46,7 @@ export function monitorStore(file: string) {
       `)
       installDelivery(created)
       install(created)
+      created.exec(bistPriceArchiveSchema)
       db = created
       return db
     } catch (error) {

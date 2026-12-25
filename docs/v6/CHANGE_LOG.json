@@ -3145,6 +3145,44 @@
           "approval_ref": "Sahip karari 25.12.2026: (1) guard once gozlem modunda kossun, hostta dogrulansin, zorlamaya ayri adimda gecilsin; (2) opsiyon pozisyonlari da okunsun; (3) ABD hisse defteri dolu fillerden kurulsun; (4) kill esigi %6; (5) nakit toleransi 1 USD."
         }
       ]
+    },
+    {
+      "id": "V6-CHG-0050",
+      "title": "BIST gunluk fiyat ve sermaye islemi arsivi eklendi",
+      "status": "IMPLEMENTED",
+      "phase_id": "V6-REL",
+      "category": "DESIGN",
+      "owner": "V6-REL",
+      "source_task_id": "V6-REL-002",
+      "decision_id": "V6-ADR-0076",
+      "approval_ref": "Sahip talebi 25.12.2026: 'Bisti de coz bi sekilde'. Kapsam: BIST arsiv yapisi ve sermaye islemi kaydi kuruldu; toplu indirme lisans karari beklemede.",
+      "affected_task_ids": [
+        "V6-REL-002"
+      ],
+      "rationale": "ABD tarafindaki us_price_daily ile ayni tasarim; BIST tarafinda PIT damgasi ve duzeltme esasi tasiyan bir arsiv yoktu.",
+      "before": "BIST gunluk fiyat yalniz research_prices'ta, duzeltme esasi kaydedilmeden. Sermaye islemleri hicbir yerde.",
+      "after": "bist_price_daily (symbol, day, source, adjustment, observed_at) ve bist_corporate_actions (symbol, effective_day, kind, source, observed_at); ikisi de write-once.",
+      "impact": "Yeni bagimlilik yok, runtime/emir/risk-gate degisikligi yok, indirme calistirilmadi. Kapsam PARTIAL.",
+      "acceptance": "14 test PASS; tsc ve build temiz.",
+      "evidence": [
+        "server/bist/price-archive.ts",
+        "server/bist/price-archive.test.ts"
+      ],
+      "history": [
+        {
+          "status": "IMPLEMENTED",
+          "reason": "Arsiv yapisi kuruldu ve testlerle dogrulandi; kapanis kaniti (SHA/CI) ikinci commit ile.",
+          "evidence": [
+            "server/bist/price-archive.ts",
+            "server/bist/price-archive.test.ts",
+            "borsapy 0.11.0 sdist ticker.py:676-684, 697-718, 803-808 salt okunur inceleme",
+            "docs/v6/SOURCE_REGISTER.json V6-SRC-0003 / V6-SRC-0004 BLOCKED_LICENSE"
+          ],
+          "approval_ref": "Sahip talebi 25.12.2026: 'Bisti de coz bi sekilde'. Kapsam: BIST arsiv yapisi ve sermaye islemi kaydi kuruldu; toplu indirme lisans karari beklemede.",
+          "commit_sha": null,
+          "ci_run_id": null
+        }
+      ]
     }
   ]
 }
