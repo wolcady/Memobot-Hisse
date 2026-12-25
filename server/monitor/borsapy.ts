@@ -8,9 +8,13 @@ import type { DailyBar, FundamentalSnapshot, MonitorSource } from './source.ts'
 type BatchRequest = Extract<Parameters<BorsapyWorker>[0], { symbols: string[] }>
 type WorkerOutput = Awaited<ReturnType<BorsapyWorker>>
 // Reserve time in the 14-minute tick for each stage and the report.
-const financialBatches = { size: 50, parallel: 4, budget: 390_000 }
-const dailyBatches = { size: 100, parallel: 2, budget: 240_000 }
-const quoteBatches = { size: 100, parallel: 2, budget: 120_000 }
+export const financialBatches = { size: 50, parallel: 4, budget: 390_000 }
+// Tüm evren (25.12.2026 ölçümünde 575 sembol) 6 grup eder. İki işçiyle 3 tur gerekir ve 240 sn
+// bütçeye sığmaz, her döngü PARTIAL kalırdı. Dört işçiyle 2 tur olur. Bütçe ve 14 dakikalık tick
+// payı değişmez; eşzamanlı işçi tavanı da aşılmaz, çünkü aşamalar sırayla koşar ve finansal
+// aşaması zaten parallel: 4 kullanır.
+export const dailyBatches = { size: 100, parallel: 4, budget: 240_000 }
+export const quoteBatches = { size: 100, parallel: 2, budget: 120_000 }
 
 export const borsapyDelayMinutes = 15
 
