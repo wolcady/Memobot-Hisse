@@ -2949,7 +2949,7 @@
     {
       "id": "V6-XPH-0041",
       "title": "RSK-001..006 risk contracts are pure and unwired: runtime hard-veto integration and regression required before any activation",
-      "status": "OPEN",
+      "status": "IN_PROGRESS",
       "source_task_id": "V6-RSK-006",
       "target_task_id": "V6-REL-002",
       "relation": "DEPENDS_ON",
@@ -2995,6 +2995,23 @@
           "acceptance_evidence": [],
           "retest_evidence": [],
           "approval_ref": null,
+          "deferred_to_task_id": null
+        },
+        {
+          "status": "IN_PROGRESS",
+          "reason": "Bulgunun istedigi uc runtime sinyali kuruldu ve uc havuz da gercek karar noktalarinda gozlem modunda kosuyor. Kapanmadi: zorlama ve hedef host dogrulamasi yapilmadi.",
+          "evidence": [
+            "Kalici durum: kill switch (otomatik duser, asla otomatik resetlenmez), gunluk zarar latch'i, mutabakat uyusmazligi baslangici, gun basi ozkaynak, nakit capasi. Kendi SQLite dosyasinda.",
+            "Havuzlar: BIST model portfoyu (haftalik revizyon turu), ABD hisse (iki PAPER preflight yolu), ABD opsiyon (risk degerlendirmesi). Ucunde de enforced:false.",
+            "ABD hissesinde yerel pozisyon defteri yoktu; dolu fillerden turetildi. V5 reconcile emir yasam dongusunu mutabik kilar, portfoy duzeyini degil.",
+            "Alpaca optionPositions() eklendi; portfolio() degismedi.",
+            "97 risk testi; tam paket 2104/2107 (iki onceden var olan Linux-only renderer hatasi)."
+          ],
+          "commit_sha": "6f124369e065690fbd918f45491dd9080c480204",
+          "ci_run_id": 51780820149,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": "V6-ADR-0075 / V6-CHG-0049 (sahip karari 25.12.2026: once gozlem, zorlama ayri adim).",
           "deferred_to_task_id": null
         }
       ]
