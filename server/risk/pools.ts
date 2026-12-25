@@ -94,6 +94,12 @@ export interface BistModelPoolInput {
   marks: Readonly<Record<string, GuardMark>>
   /** Nakit gözleminin kaynağı ve anı; pozisyonsuz havuzda tazeliği bu belirler. */
   cashObservedAt: string
+  /**
+   * Bir önceki seansın kapanış değerlemesi. Portföy günü önceki kapanışla açar, bu yüzden bu gerçek
+   * bir gün başı gözlemidir — Alpaca'nın `last_equity` alanının BIST karşılığı. Eksik mark yüzünden
+   * o değerleme eksikse null gelmeli; kısmi bir toplam gün başı değeri değildir.
+   */
+  startOfDayMajor?: number | null
   persisted: PersistedGuardRecords
 }
 
@@ -116,7 +122,8 @@ export function bistModelPool(id: string, input: BistModelPoolInput): GuardPool 
     engines: ['BIST'],
     tradingDay: input.tradingDay,
     equity: {
-      startOfDayMinor: input.persisted.dayOpenEquity?.equityMinor ?? null,
+      // Önceki kapanış değerlemesi varsa o kullanılır; yoksa gün içinde kaydedilmiş gözleme düşülür.
+      startOfDayMinor: minorOf(input.startOfDayMajor ?? null) ?? input.persisted.dayOpenEquity?.equityMinor ?? null,
       currentMinor: current?.minor ?? null,
       source: current ? 'bist-model' : null,
       observedAt: current ? observedAt : null,

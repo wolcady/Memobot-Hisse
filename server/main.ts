@@ -96,6 +96,7 @@ const strategyReplay = startStrategyReplay({ bistSignals: monitor.journal.signal
   us: usMarket.replay, python: env.BORSAPY_PYTHON })
 const research = startResearch({monitor,source:monitorSource,candles:intradayPilot.reportCandles,auto:true})
 const modelPortfolio = startModelPortfolio({
+  guard: guardState,
   dates: monitor.journal.dates, reports: monitor.journal.reports,
   liquidity: (symbol, day, cutoff) => archivedModelLiquidity(monitor.store.open(), symbol, day, cutoff),
   price: (symbol, day, cutoff) => {

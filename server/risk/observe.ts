@@ -15,7 +15,7 @@
 import { portfolioRefreshMs } from '../../shared/portfolio.ts'
 import type { GuardLimits, GuardMark } from '../../shared/risk-guard.ts'
 import type { UsPaperOrder, UsPaperPortfolio } from '../../shared/us-market.ts'
-import { usPool } from './pools.ts'
+import { bistModelPool, usPool } from './pools.ts'
 import { alpacaEquityBroker } from './collect.ts'
 import { canAnchor, deriveEquityLedger } from './equity-ledger.ts'
 import { runGuardCycle, type GuardCycleOutcome, type GuardState } from './cycle.ts'
@@ -147,4 +147,49 @@ export const GUARD_LIMITS: GuardLimits = {
 export const BIST_GUARD_LIMITS: GuardLimits = {
   ...GUARD_LIMITS,
   maxEvidenceAgeMs: 2 * portfolioRefreshMs,
+}
+
+export const BIST_MODEL_POOL = 'bist-model'
+
+export interface BistObservation {
+  outcome: GuardCycleOutcome | null
+  skipped?: string
+}
+
+/**
+ * BIST model portföyünü gözlemler. Sözleşme BIST havuzunu bağımsız, TRY ve broker'sız sayar; bu
+ * doğru, çünkü model portföy kâğıt üstünde uzlaşır ve hiçbir aracıya emir göndermez. Dolayısıyla
+ * burada mutabakat yoktur (NOT_APPLICABLE) — guard'ın BIST'teki işi kill switch ve günlük zarar
+ * latch'idir.
+ *
+ * Gün başı özkaynağı çağıranın verdiği **önceki seans kapanış değerlemesidir**. Bunun uydurma olmayan
+ * tek doğru kaynak olmasının nedeni: model portföy haftalık uzlaşır, gün içi fiyat yolu yoktur ve
+ * revizyon kararı kapanıştan sonra verilir. Önceki haftanın uzlaşmış değerini "gün başı" diye
+ * kullanmak, bir haftanın zararını günlük zarar gibi etiketlemek olurdu; o yüzden yapılmaz.
+ *
+ * Eksik mark varsa çağıran null geçmelidir: kısmi bir değerleme özkaynak değildir ve guard bu durumda
+ * zaten kapanır.
+ */
+export function observeBistModel(state: GuardState, input: {
+  now: number
+  tradingDay: string
+  cashMajor: number
+  positions: readonly { symbol: string; quantity: number }[]
+  marks: Record<string, GuardMark>
+  observedAt: string
+  startOfDayMajor: number | null
+}): BistObservation {
+  const pool = bistModelPool(BIST_MODEL_POOL, {
+    tradingDay: input.tradingDay,
+    account: { cashMajor: input.cashMajor, positions: input.positions },
+    marks: input.marks,
+    cashObservedAt: input.observedAt,
+    startOfDayMajor: input.startOfDayMajor,
+    persisted: {
+      dayOpenEquity: state.dayOpenEquity(BIST_MODEL_POOL, input.tradingDay),
+      latch: state.latch(BIST_MODEL_POOL, input.tradingDay),
+      mismatchSince: state.mismatchSince(BIST_MODEL_POOL),
+    },
+  })
+  return { outcome: runGuardCycle(state, { now: input.now, pools: [pool], limits: BIST_GUARD_LIMITS }) }
 }

@@ -36,6 +36,8 @@ export interface ModelPortfolioView {
   state: 'POLICY_PENDING' | 'RUNNING'
   account?: ModelPortfolioAccount
   revisions?: ModelPortfolioRevision[]
+  /** V6-RSK-006 gozlem kaydi; henuz hic revizyon turu kosmadiysa null. */
+  riskGuard?: BistGuardObservation | null
   nextReview?: { sessionDate: string; closeAt: string } | null
   preview: {
     day: string
@@ -58,6 +60,19 @@ export interface ModelPortfolioPosition {
   mark: number
   markDay: string
   score: number
+}
+
+/**
+ * V6-RSK-006 guard gozlem kaydi (BIST model portfoyu). `enforced` daima false: guard bu asamada
+ * revizyonu engellemez, yalniz hukmunu kaydeder (sahip karari 25.12.2026).
+ */
+export interface BistGuardObservation {
+  at: string
+  enforced: false
+  mode: 'ALLOW' | 'NO_NEW_RISK' | 'HALT' | null
+  skipped: string | null
+  reasons: string[]
+  lossFraction: number | null
 }
 
 export interface ModelPortfolioAccount {

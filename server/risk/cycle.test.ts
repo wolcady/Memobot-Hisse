@@ -256,3 +256,59 @@ test('one pool halting does not change the verdict of the other', () => {
     assert.equal(out.modes.US_EQUITY, 'ALLOW')
   })
 })
+
+test('the BIST observation uses the prior close as start of day, which is what makes the loss computable', async () => {
+  const { observeBistModel, BIST_MODEL_POOL } = await import('./observe.ts')
+  withState(state => {
+    const marks = { THYAO: mark(280_00) }
+    const positions = [{ symbol: 'THYAO', quantity: 100 }]
+
+    // Önceki kapanış değerlemesi yoksa zarar oranı hesaplanamaz ve havuz kapanır.
+    const blind = observeBistModel(state, { now: NOW, tradingDay: DAY, cashMajor: 0, positions, marks,
+      observedAt: FRESH, startOfDayMajor: null })
+    assert.equal(blind.outcome?.modes.BIST, 'NO_NEW_RISK')
+    assert.ok(blind.outcome?.result.pools[0].reasons.includes('EQUITY_EVIDENCE_UNKNOWN_OR_STALE'))
+    assert.equal(blind.outcome?.result.pools[0].lossFraction, null)
+
+    // 30.000 TL önceki kapanış → 28.000 TL şimdi: %6,67, kill eşiğinin üstünde.
+    const seen = observeBistModel(state, { now: NOW, tradingDay: DAY, cashMajor: 0, positions, marks,
+      observedAt: FRESH, startOfDayMajor: 30_000 })
+    assert.ok(seen.outcome!.result.pools[0].lossFraction! > 0.06)
+    assert.equal(seen.outcome?.modes.BIST, 'HALT')
+    assert.equal(state.latch(BIST_MODEL_POOL, DAY)?.day, DAY, 'latch kalıcı yazılmalı')
+  })
+})
+
+test('BIST reconciliation is not applicable, and that is not reported as agreement with a broker', async () => {
+  const { observeBistModel } = await import('./observe.ts')
+  withState(state => {
+    const out = observeBistModel(state, { now: NOW, tradingDay: DAY, cashMajor: 0,
+      positions: [{ symbol: 'THYAO', quantity: 100 }], marks: { THYAO: mark(300_00) },
+      observedAt: FRESH, startOfDayMajor: 30_000 })
+    assert.equal(out.outcome?.result.pools[0].reconciliation, 'NOT_APPLICABLE')
+    assert.equal(out.outcome?.modes.BIST, 'ALLOW')
+  })
+})
+
+test('an incomplete mark set leaves BIST equity unknown rather than partially valued', async () => {
+  const { observeBistModel } = await import('./observe.ts')
+  withState(state => {
+    // Çağıran eksik markta hiç mark geçmez; burada o durum doğrudan sınanıyor.
+    const out = observeBistModel(state, { now: NOW, tradingDay: DAY, cashMajor: 5_000,
+      positions: [{ symbol: 'THYAO', quantity: 100 }, { symbol: 'GARAN', quantity: 50 }],
+      marks: {}, observedAt: FRESH, startOfDayMajor: 30_000 })
+    assert.equal(out.outcome?.result.pools[0].lossFraction, null)
+    assert.notEqual(out.outcome?.modes.BIST, 'ALLOW')
+  })
+})
+
+test('a GLOBAL kill switch halts the BIST model portfolio too', async () => {
+  const { observeBistModel } = await import('./observe.ts')
+  withState(state => {
+    state.trip({ scope: 'GLOBAL', at: FRESH, by: 'wolcady', reason: 'elle durduruldu' })
+    const out = observeBistModel(state, { now: NOW, tradingDay: DAY, cashMajor: 0,
+      positions: [{ symbol: 'THYAO', quantity: 100 }], marks: { THYAO: mark(300_00) },
+      observedAt: FRESH, startOfDayMajor: 30_000 })
+    assert.equal(out.outcome?.modes.BIST, 'HALT')
+  })
+})

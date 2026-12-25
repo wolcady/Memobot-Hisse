@@ -6,6 +6,9 @@ import type { ModelPortfolioAccount, ModelPortfolioCandidate, ModelPortfolioLiqu
 import type { MonitorReport } from '../../shared/monitor.ts'
 import { iso, localDay, monday, shiftDay } from '../bist/calendar.ts'
 import { adjacentSession, sessionFor, weekEnd } from '../monitor/calendar.ts'
+import type { BistGuardObservation } from '../../shared/model-portfolio.ts'
+import { observeBistModel } from '../risk/observe.ts'
+import type { GuardState } from '../risk/cycle.ts'
 import { shadowMinimumTurnover } from '../../shared/daily-analysis.ts'
 import { sessionDates } from '../analysis/market.ts'
 import { verifiedSessionMargins } from '../research/margin.ts'
@@ -68,10 +71,12 @@ interface PortfolioSources {
   clock?: () => number
   file?: string
   auto?: boolean
+  /** V6-RSK-006 guard durumu. Verilmezse gozlem hic calismaz; tur aynen eskisi gibi isler. */
+  guard?: GuardState
 }
 
 export function startModelPortfolio({ dates, reports, price, liquidity, clock = Date.now,
-  file = resolve('runtime', 'bist-model-portfolio.sqlite'), auto = true }: PortfolioSources) {
+  file = resolve('runtime', 'bist-model-portfolio.sqlite'), auto = true, guard }: PortfolioSources) {
   let db: DatabaseSync | undefined
   function open() {
     if (db) return db
@@ -88,6 +93,19 @@ export function startModelPortfolio({ dates, reports, price, liquidity, clock = 
       throw error
     }
   }
+  let lastGuardObservation: BistGuardObservation | null = null
+  /** Gozlem kaydini gorunume uygun sade bir sekle indirger. Yazilip okunmayan kayit dogrulanamaz. */
+  function summarize(observation: ReturnType<typeof observeBistModel>): BistGuardObservation {
+    const pool = observation.outcome?.result.pools[0]
+    return {
+      at: iso(clock()), enforced: false,
+      mode: observation.outcome?.modes.BIST ?? null,
+      skipped: observation.skipped ?? null,
+      reasons: pool?.reasons ?? [],
+      lossFraction: pool?.lossFraction ?? null,
+    }
+  }
+
   function account(): ModelPortfolioAccount {
     const row = open().prepare('SELECT value FROM model_account WHERE id=1').get()
     return row ? JSON.parse(String(row.value)) : initialModelAccount()
@@ -144,6 +162,25 @@ export function startModelPortfolio({ dates, reports, price, liquidity, clock = 
           if (mark !== undefined) { row.mark = mark; row.markDay = close.sessionDate }
         }
         balance.value = balance.cash + balance.positions.reduce((sum, row) => sum + row.units * row.mark, 0)
+        // V6-RSK-006 gozlem modu: guard burada calisir ve hukmunu kaydeder, fakat revizyonu
+        // DEGISTIRMEZ (sahip karari 25.12.2026: once gozlem, zorlama ayri adim). Marklar zaten
+        // yukarida hesaplandi, bu yuzden ek fiyat okumasi yok.
+        if (guard) {
+          try {
+            const complete = marks.size === balance.positions.length
+            const previous = adjacentSession(close.sessionDate, -1)
+            const priorClose = previous ? dailyMark(previous.date) : null
+            lastGuardObservation = summarize(observeBistModel(guard, {
+              now, tradingDay: close.sessionDate, cashMajor: balance.cash,
+              positions: balance.positions.map(row => ({ symbol: row.symbol, quantity: row.units })),
+              // Eksik mark varsa hicbir mark gecilmez: kismi bir degerleme ozkaynak degildir.
+              marks: complete ? Object.fromEntries([...marks].map(([symbol, value]) =>
+                [symbol, { priceMinor: Math.round(value * 100), observedAt: decisionCutoff, source: 'bist-model-archive' }])) : {},
+              observedAt: decisionCutoff,
+              startOfDayMajor: priorClose?.complete ? priorClose.value : null,
+            }))
+          } catch { /* Gozlem revizyonu etkilemez. */ }
+        }
         const holdings = balance.positions.map(row => ({ ...row, weight: row.units * row.mark / balance.value }))
         const candidates = new Map<string, ModelPortfolioCandidate>(close.candidates.filter(row =>
           row.sector && row.publishedAt <= close.publishedAt &&
@@ -212,7 +249,8 @@ export function startModelPortfolio({ dates, reports, price, liquidity, clock = 
         session = adjacentSession(session.date, 1)
       }
       return { ...modelPortfolioPreview(dates().slice(0, 10).flatMap(reports)), state: 'RUNNING', account: account(),
-        revisions: history, nextReview: session ? { sessionDate: session.date, closeAt: session.closeAt } : null }
+        revisions: history, riskGuard: lastGuardObservation,
+        nextReview: session ? { sessionDate: session.date, closeAt: session.closeAt } : null }
     },
     stop() { clearInterval(timer); db?.close(); db = undefined },
   }
