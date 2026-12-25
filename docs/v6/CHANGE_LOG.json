@@ -3199,12 +3199,14 @@
       ],
       "rationale": "server/backtest/history.ts#bistHistory() canli BistCandle semasini (provider/quality/delaySeconds/corporateActionsVerified) bekliyor; bist_price_daily/us_price_daily arsivleri bu alanlari hic tasimiyor. Bu alanlari uydurmak 'yalan veri' olurdu; bunun yerine MarketHistory dogrudan, arsivin gercekten bildigini dogru etiketleyerek kuruldu.",
       "before": "us_price_daily / bist_price_daily arsivleri backtest motoruna hic baglanmamisti (server/backtest/*.ts icinde sifir referans).",
-      "after": "server/backtest/archive-history.ts: bistArchiveHistory() ve usArchiveHistory(). BIST tarafi split-adjusted bar okur, adjustment=null (bedelsiz/ruchan arsivde yok, dogrulanmis sayilmaz, kapsam PARTIAL uyarisi tasir). ABD tarafi saglayici-tarafi esasi (raw/split/dividend/all) metin olarak dogru etiketler. Takvim, arsivde gercekten gozlenen gunlerden turetilir (resmi tatil takvimi degil); PIT kesimi mevcut bistDailySeries/usDailySeries knownBy ile.",
+      "after": "server/backtest/archive-history.ts: bistArchiveHistory() ve usArchiveHistory(). BIST tarafi split-adjusted bar okur, adjustment=null (bedelsiz/ruchan arsivde yok, dogrulanmis sayilmaz, kapsam PARTIAL uyarisi tasir). ABD tarafi saglayici-tarafi esasi (raw/split/dividend/all) metin olarak dogru etiketler. Takvim, arsivde gercekten gozlenen gunlerden turetilir (resmi tatil takvimi degil); PIT kesimi mevcut bistDailySeries/usDailySeries knownBy ile. server/backtest/runtime.ts: BIST_BACKTEST_ARCHIVE_DB env degiskeni ayarlanirsa /api/bist/backtests canli uctan bu arsivi okur -- kalici baglanti yok, istek basina kisa omurlu acip kapatir (busy_timeout=15000), canli botun ayni dosyaya (varsayilan runtime/monitor.sqlite) yazmasiyla kilit catismasini onlemek icin.",
       "impact": "Yeni bagimlilik yok, runtime/emir/risk-gate degisikligi yok, canli bistHistory()/BistCandle sozlesmesi degistirilmedi (paralel, ayri yol).",
-      "acceptance": "3 yeni test PASS (PIT kesimi, bos sembol, raw/split esas etiketleme); tsc ve build temiz; tam npm test 2213/2220 PASS (ayni 7 onceden var olan ilgisiz skip).",
+      "acceptance": "4 yeni test PASS (PIT kesimi, bos sembol, raw/split esas etiketleme, canli endpoint uctan uca arsiv okuma); tsc ve build temiz; tam npm test 2214/2221 PASS (ayni 7 onceden var olan ilgisiz skip).",
       "evidence": [
         "server/backtest/archive-history.ts",
-        "server/backtest/archive-history.test.ts"
+        "server/backtest/archive-history.test.ts",
+        "server/backtest/runtime.ts",
+        "server/backtest/runtime.test.ts"
       ],
       "history": [
         {
@@ -3212,7 +3214,9 @@
           "reason": "Arsiv tabanli backtest yukleyicisi eklendi ve testlerle dogrulandi; kapanis kaniti (SHA/CI) ikinci commit ile.",
           "evidence": [
             "server/backtest/archive-history.ts",
-            "server/backtest/archive-history.test.ts"
+            "server/backtest/archive-history.test.ts",
+            "server/backtest/runtime.ts",
+            "server/backtest/runtime.test.ts"
           ],
           "approval_ref": "Sahip talebi 26.12.2026: 'lisans ve kullanim haklari bizde, getirip durma' -- Secenek 1 onaylandi.",
           "commit_sha": null,

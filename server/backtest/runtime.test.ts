@@ -147,3 +147,34 @@ test('HTTP and PostgreSQL archive reproducible returns, preserve original decisi
         priceStore.close(), rm(temp, { recursive: true, force: true })])
     }
   })
+
+test('BIST_BACKTEST_ARCHIVE_DB: canli endpoint arsivden okur (kisa omurlu baglanti, kalici tutulmaz)', async () => {
+  const { mkdtemp, rm } = await import('node:fs/promises')
+  const { join } = await import('node:path')
+  const { tmpdir } = await import('node:os')
+  const { DatabaseSync } = await import('node:sqlite')
+  const { bistPriceArchiveSchema, recordBistDailyBars } = await import('../bist/price-archive.ts')
+  const temp = await mkdtemp(join(tmpdir(), 'memobot-archive-runtime-test-'))
+  const dbPath = join(temp, 'monitor.sqlite')
+  const db = new DatabaseSync(dbPath)
+  db.exec(bistPriceArchiveSchema)
+  recordBistDailyBars(db, [
+    { symbol: 'BTTEST', day: '2026-11-20', open: 10, high: 11, low: 9, close: 10.5, volume: 500 },
+  ], { source: 'borsapy', adjustment: 'split', observedAt: '2026-11-20T19:00:00Z' })
+  db.close()
+  try {
+    const clock = () => Date.parse(outcomeCutoff)
+    const runtime = startBacktestRuntime({ BIST_BACKTEST_ARCHIVE_DB: dbPath }, startBistRuntime({}), clock)
+    try {
+      const check = await runtime.prepare(testConfig())
+      assert.equal(check.symbols[0].prices, 1)
+      assert.equal(check.symbols[0].firstPrice, '2026-11-20')
+      // Bedelsiz/ruchan arsivde yok; adjustment dogrulanmis sayilmaz.
+      assert.equal(check.symbols[0].adjustment, null)
+    } finally {
+      await runtime.stop()
+    }
+  } finally {
+    await rm(temp, { recursive: true, force: true })
+  }
+})

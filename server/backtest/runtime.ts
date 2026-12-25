@@ -1,10 +1,13 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
+import { DatabaseSync } from 'node:sqlite'
 import { backtestHorizons, backtestLabels, backtestPath, backtestScopes } from '../../shared/backtest.ts'
 import type { BacktestConfig, BacktestLabel, BacktestPageData } from '../../shared/backtest.ts'
 import { strategyCatalog } from '../../shared/strategy.ts'
 import { iso, localDay, shiftDay } from '../bist/calendar.ts'
 import { object, validSymbol } from '../bist/provider.ts'
 import type { AgentRuntime } from '../bist/runtime.ts'
+import { bistPriceArchiveSchema } from '../bist/price-archive.ts'
+import { bistArchiveHistory } from './archive-history.ts'
 import { finalizeBacktest, prepareBacktest, selectedSymbols } from './engine.ts'
 import { bistHistory, calendarDate, localHistory } from './history.ts'
 import { backtestStore, observationPageSize } from './store.ts'
@@ -60,10 +63,26 @@ export function readBacktestConfig(value: unknown, now = Date.now()): BacktestCo
   }
 }
 
+function readArchiveMarket(path: string, source: string, config: BacktestConfig, cutoff: string) {
+  const db = new DatabaseSync(path)
+  try {
+    db.exec('PRAGMA busy_timeout=15000;')
+    db.exec(bistPriceArchiveSchema)
+    return bistArchiveHistory(db, config.symbols, config.from, shiftDay(config.through, 80), cutoff, { source })
+  } finally {
+    db.close()
+  }
+}
+
 export function startBacktestRuntime(env: Record<string, string | undefined>, data: AgentRuntime, clock = Date.now) {
   const database = env.DATABASE_URL && /^postgres(?:ql)?:\/\//.test(env.DATABASE_URL) ? env.DATABASE_URL : undefined
   const store = database ? backtestStore(database) : undefined
   const filename = env.BIST_BACKTEST_HISTORY_FILE?.trim()
+  // Canli bot ayni dosyaya (varsayilan runtime/monitor.sqlite) kendi tarama dongusunde yaziyor
+  // olabilir; bu yuzden kalici bir baglanti tutmuyoruz, her istek icin kisa omurlu acip kapatiyoruz
+  // (scripts/backfill-bist-prices.ts'teki ayni busy_timeout gerekcesi).
+  const archiveDbPath = env.BIST_BACKTEST_ARCHIVE_DB?.trim()
+  const archiveSource = env.BIST_BACKTEST_ARCHIVE_SOURCE?.trim() || 'borsapy'
   let active = 0
 
   async function prepared(input: unknown) {
@@ -77,6 +96,7 @@ export function startBacktestRuntime(env: Record<string, string | undefined>, da
       const cutoff = iso(now)
       const prices = store ? store.prices : async () => []
       const market = filename ? await localHistory(filename, cutoff) :
+        archiveDbPath ? readArchiveMarket(archiveDbPath, archiveSource, config, cutoff) :
         await bistHistory(env, data, prices, config.symbols, config.from, shiftDay(config.through, 80), cutoff)
       const symbols = selectedSymbols(config, market)
       const archive = store && symbols.length ? await store.inputs(config, symbols, cutoff) : emptyArchive
