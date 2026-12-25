@@ -30,7 +30,7 @@ def actual():
 def verify(inv, npm, locks, runtime):
     require(inv["schema_version"]=="1.0.0" and inv["scope"]=="REPOSITORY_LOCK_AND_CI_METADATA_ONLY","scope")
     require(inv["distribution_authorized"] is False and inv["runtime_activation_authorized"] is False,"authorization")
-    require(inv["npm"]==npm and len(npm)==191 and all(r["license"] and r["integrity"] for r in npm),"npm lock/license drift")
+    require(inv["npm"]==npm and len(npm)==193 and all(r["license"] and r["integrity"] for r in npm),"npm lock/license drift")
     require(len(inv["python_ci"])==len(locks)==9 and {r["name"] for r in inv["python_ci"]}==set(locks),"Python identity drift")
     for row in inv["python_ci"]:
         require(all(row[k]==v for k,v in locks[row["name"]].items()),"Python lock drift")
@@ -75,6 +75,6 @@ def main():
             pass
         else:
             raise AssertionError("invalid inventory accepted")
-    print(f"SEC-004 dependency inventory PASS: 191 npm, 9 CI Python, 5 unresolved runtime declarations; {installed_note}; no distribution authorization.")
+    print(f"SEC-004 dependency inventory PASS: 193 npm, 9 CI Python, 5 unresolved runtime declarations; {installed_note}; no distribution authorization.")
 if __name__=="__main__":
     main()

@@ -810,3 +810,25 @@ jobs:
                       checks+=1
               print("QLIB_BENCHMARK",json.dumps({"class":cls.__name__,"shape":list(frame.shape),"median_seconds":statistics.median(durations),"max_seconds":max(durations),"peak_rss_kib":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,"close_ratio_checks":checks,"finite_fraction":float(np.isfinite(frame.to_numpy()).mean())}),flush=True)
           PY
+
+  r43-playwright-e2e:
+    name: R43 Playwright E2E (route parity + accessibility sampling)
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/v6-foundation' && contains(github.event.head_commit.message, '[r43-e2e]') }}
+    needs: windows-validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Build static app (no backend attached; dev/preview wiring deliberately unused)
+        run: npm run build
+      - name: Install Chromium only (devDependency already pinned via package.json)
+        run: npx playwright install --with-deps chromium
+      - name: Route parity + accessibility sampling against the static build
+        run: npm run test:e2e
