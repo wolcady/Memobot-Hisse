@@ -71,6 +71,14 @@ export function openGuardState(file = resolve('runtime', 'risk-guard.sqlite')) {
       pool_id TEXT PRIMARY KEY,
       mismatch_since TEXT
     );
+    CREATE TABLE IF NOT EXISTS day_open_equity (
+      pool_id TEXT NOT NULL,
+      day TEXT NOT NULL,
+      equity_minor INTEGER NOT NULL,
+      source TEXT NOT NULL,
+      observed_at TEXT NOT NULL,
+      PRIMARY KEY (pool_id, day)
+    );
   `)
 
   return {
@@ -168,6 +176,36 @@ export function openGuardState(file = resolve('runtime', 'risk-guard.sqlite')) {
       db.prepare(`INSERT INTO reconciliation (pool_id, mismatch_since) VALUES (?, ?)
         ON CONFLICT(pool_id) DO UPDATE SET mismatch_since = COALESCE(reconciliation.mismatch_since, excluded.mismatch_since)`)
         .run(text(poolId, 80), observedAt)
+    },
+
+    /**
+     * Havuzun o güne ait gün başı özkaynağı; yoksa null.
+     *
+     * Neden saklanıyor: guard `startOfDayMinor` olmadan zarar oranını hesaplayamaz, hesaplayamayınca
+     * da EQUITY_EVIDENCE_UNKNOWN_OR_STALE verip havuzu kalıcı olarak NO_NEW_RISK'te tutar. Alpaca
+     * `last_equity` alanını kendisi verir, ama yerel kâğıt portföylerin böyle bir alanı yoktur; onlar
+     * için gün başı değeri ancak **o gün gözlenerek** bilinebilir. Burada tutulan şey bir gözlemdir,
+     * türetilmiş bir tahmin değil: yalnız gerçek, taze ve eksiksiz bir özkaynak okunabildiğinde yazılır.
+     */
+    dayOpenEquity(poolId: string, tradingDay: string): { equityMinor: number; source: string; observedAt: string } | null {
+      if (!day.test(tradingDay)) throw new Error('Geçersiz işlem günü.')
+      const row = db.prepare('SELECT equity_minor, source, observed_at FROM day_open_equity WHERE pool_id = ? AND day = ?')
+        .get(text(poolId, 80), tradingDay) as { equity_minor: number; source: string; observed_at: string } | undefined
+      return row ? { equityMinor: row.equity_minor, source: row.source, observedAt: row.observed_at } : null
+    },
+
+    /**
+     * Günün ilk doğrulanmış özkaynağını yazar. Aynı gün için zaten varsa **değiştirilmez**: gün başı
+     * değeri gün içinde yeniden tanımlanabilseydi, zarar oranı her ölçümde sıfırlanır ve latch hiç
+     * tetiklenmezdi. Bu, latch'in kendi "gevşetilemez" kuralının referans noktasındaki karşılığıdır.
+     */
+    recordDayOpenEquity(input: { poolId: string; day: string; equityMinor: number; source: string; observedAt: string }) {
+      if (!day.test(input.day)) throw new Error('Geçersiz işlem günü.')
+      if (!isoTime(input.observedAt)) throw new Error('Geçersiz zaman damgası.')
+      if (!Number.isSafeInteger(input.equityMinor) || input.equityMinor <= 0) throw new Error('Geçersiz özkaynak tutarı.')
+      db.prepare(`INSERT INTO day_open_equity (pool_id, day, equity_minor, source, observed_at) VALUES (?, ?, ?, ?, ?)
+        ON CONFLICT(pool_id, day) DO NOTHING`)
+        .run(text(input.poolId, 80), input.day, input.equityMinor, text(input.source, 120), input.observedAt)
     },
 
     /** Mutabakat sağlandı: uyuşmazlık başlangıcı temizlenir. */
