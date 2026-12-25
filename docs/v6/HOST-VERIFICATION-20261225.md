@@ -117,6 +117,18 @@ Try-Step "9b. Quant - tum evren" {
   $qa.coverage | Format-List
 }
 
+Try-Step "10. Quant faktorleri (yeni)" {
+  $f = Invoke-RestMethod "$base/api/quant/factors?limit=10&days=90" -TimeoutSec 600
+  "istenen: " + $f.requested + "  hesaplanan: " + $f.computed
+  if ($f.failures.Count) { "basarisiz:"; $f.failures | Format-Table symbol, reason }
+  $f.rows | Select-Object -First 3 | ForEach-Object {
+    $v = $_.factors.values
+    "{0}  cubuk={1}  momentum20={2}  volatility20={3}  sma20gap={4}" -f $_.symbol, $_.bars,
+      $v.momentum20.status, $v.volatility20.status, $v.technicalSma20Gap.status
+  }
+  "temel faktorler: " + $f.fundamentalFactors.status
+}
+
 Try-Step "kaynak" {
   Get-Process node -ErrorAction SilentlyContinue |
     Select-Object Id, @{n='RAM_MB';e={[int]($_.WorkingSet64/1MB)}}, CPU | Format-Table
@@ -155,6 +167,20 @@ bu sözleşme ihlalidir.
   uydurulmadı.
 
 Bu çıktı, quant kütüphanesinin gerçek BIST arşivinle çalıştığının kanıtı olacak.
+
+**10. Quant faktörleri.** Bu da bugün yazıldı; pull öncesi 404 döner.
+
+Beklenen: `computed` istenen sayıya yakın olmalı. Fiyat tabanlı faktörler (`momentum20`,
+`reversal1`, `volatility20`, `beta20`, `technicalSma20Gap`, `volumeRelative20`,
+`liquidityNotional20`) **`OK`** dönmeli — bunlar gerçek hesaplanmış değerlerdir.
+
+`temel faktorler: MISSING` çıkması **beklenen ve doğru**. Sebebi yanıtın içinde yazılı: FAC-001 ham
+bilanço kalemleri istiyor (özkaynak, aktif, borç, net kâr, hasılat, pay sayısı), arşivdeki temel
+kayıtları ise hesaplanmış oranlar tutuyor. İkisi farklı veri; kayıtlı bir oranı ham kalem yerine
+koymak uydurma olurdu, o yüzden yapılmadı. Bu, çözülmesi gereken ayrı bir iş: ham mali tabloların
+vintage olarak arşivlenmesi. Geriye dönük doldurma mümkün değil, arşiv ileriye doğru birikir.
+
+`NO_BARS_IN_ARCHIVE` çok sayıda sembolde çıkarsa günlük çubuk arşivi o semboller için boş demektir.
 
 ### Ayrıca gözle bakılacaklar (script yapamaz)
 

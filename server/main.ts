@@ -2,7 +2,7 @@ import { serveWatchdog, supervisorSecret, watchdogEvent } from './watchdog.ts'
 import { openGuardState } from './risk/guard-state.ts'
 import { serveGuard } from './risk/http.ts'
 import { serveControlCenter } from './control-center/http.ts'
-import { serveQuantMarket } from './quant/http.ts'
+import { serveQuantFactors, serveQuantMarket, type QuantSources } from './quant/http.ts'
 import { sessionDates } from './analysis/market.ts'
 import { localDay } from './bist/calendar.ts'
 import { cache } from './research/storage.ts'
@@ -118,6 +118,13 @@ const closingReports = startClosingReports({ research: day => research.report(da
   usClosing: usMarket.closingReport,
   bistModel: day => ({ view: modelPortfolio.view(), mark: modelPortfolio.dailyMark(day) }),
 })
+// V6 quant kutuphanesinin arsiv kaynaklari; iki uc da ayni kaynaklari kullanir.
+const quantSources: QuantSources = {
+  db: () => monitor.store.open(),
+  catalog: () => borsapy.catalog(),
+  sectors: () => Object.fromEntries((monitor.view().universe ?? []).map(row => [row.symbol, row.sector])),
+  sessionDays: (count: number) => sessionDates(localDay(Date.now()), count),
+}
 const server = createServer(async (request, response) => {
   if (await serveWatchdog(request, response, usMarket.updateSafe, usMarket.optionsReady)) return
   if (await serveGuard(request, response, guardState)) return
@@ -133,12 +140,8 @@ const server = createServer(async (request, response) => {
   if (serveBistStatus(request, response, runtime) || serveBulletins(request, response, bulletins, tailscaleRead) ||
     await serveStrategySettings(request, response, monitor) || serveMonitor(request, response, monitor) ||
     serveClosingReports(request, response, closingReports) ||
-    await serveQuantMarket(request, response, {
-      db: () => monitor.store.open(),
-      catalog: () => borsapy.catalog(),
-      sectors: () => Object.fromEntries((monitor.view().universe ?? []).map(row => [row.symbol, row.sector])),
-      sessionDays: count => sessionDates(localDay(Date.now()), count),
-    }) ||
+await serveQuantFactors(request, response, quantSources) ||
+    await serveQuantMarket(request, response, quantSources) ||
     serveControlCenter(request, response, () => ({
       monitor: monitor.view(), model: modelPortfolio.view(),
       // Alpaca hesabi her sayfa yuklemesinde cekilmez; Kontrol Merkezi onu durust sekilde UNKNOWN
