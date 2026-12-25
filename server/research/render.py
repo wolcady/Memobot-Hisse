@@ -17,9 +17,26 @@ if sys.argv[1] == "xlsx":
 from PIL import Image, ImageDraw, ImageFont
 from functools import lru_cache
 
+# Yazi tipi adaylari sirayla denenir. Windows yolu bilerek basta: hedef hostta ciktinin birebir
+# ayni kalmasi icin once o bulunur. Daha once yalniz bu mutlak yol vardi, bu yuzden Arial tam orada
+# degilse (farkli Windows surumu ya da Windows disi bir sistem) gorsel hic uretilemiyordu.
+FONTS = (
+    "C:/Windows/Fonts/arial.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+    "/System/Library/Fonts/Supplemental/Arial.ttf",
+)
+
+
 @lru_cache
 def font(size):
-    return ImageFont.truetype("C:/Windows/Fonts/arial.ttf", size)
+    for path in FONTS:
+        try:
+            return ImageFont.truetype(path, size)
+        except OSError:
+            continue
+    # Hicbiri yoksa gorsel yine uretilir; yazi tipi olcegi kaybolur ama sessizce bos cikti vermez.
+    return ImageFont.load_default()
 
 premium = data.get("premium", [])
 premium_plan = data.get("premiumPlan")
