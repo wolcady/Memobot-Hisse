@@ -146,6 +146,12 @@ subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-dependency
 # V6-ADR-0052: runtime manifest supply-chain lint and Pillow expression-evaluation surface guard.
 subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-python-requirements.py'), '--self-test'], check=True)
 
+# V6-XPH-0023: her Action pin'i tam SHA olmali. 25.12.2026'da uc arastirma workflow'u
+# setup-python'i 36 karakterlik bozuk bir dizgeye pinliyordu; bu workflow'lar main'de bulunmadigi
+# icin hic kosmamislardi ve hata tam olarak Main gecisinde ortaya cikacakti. Uzaktan tag dogrulamasi
+# bilerek burada degil: dis servise bagli bir CI kontrolu, servis erisilemedigi an yaniltir.
+subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-action-pins.py'), '--self-test'], check=True)
+
 # SEC-005: offline zero-cost reference preflight.
 subprocess.run([sys.executable, str(ROOT.parents[1] / 'scripts' / 'v6-zero-cost.py')], check=True)
 

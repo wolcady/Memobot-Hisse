@@ -1709,7 +1709,7 @@
     {
       "id": "V6-XPH-0023",
       "title": "Main geçişinde repo geneli SHA ve CI politika kapısı",
-      "status": "OPEN",
+      "status": "IN_PROGRESS",
       "source_task_id": "V6-SEC-003",
       "target_task_id": "V6-REL-003",
       "relation": "AFFECTS",
@@ -1739,6 +1739,23 @@
           ],
           "commit_sha": null,
           "ci_run_id": null,
+          "acceptance_evidence": [],
+          "retest_evidence": [],
+          "approval_ref": null,
+          "deferred_to_task_id": null
+        },
+        {
+          "status": "IN_PROGRESS",
+          "reason": "On denetimin kod tarafi yapildi ve gercek bir hata buldu: uc arastirma workflow'u setup-python'i 36 karakterlik bozuk bir dizgeye pinliyordu. Kapanmadi: repo geneli SHA politikasinin acilmasi sahip ayarini bekliyor.",
+          "evidence": [
+            "Uc workflow actions/setup-python@a26af69be951a213d495a4e4022e16d87065 (36 karakter) kullaniyordu; gercek v5 SHA'sinin ortasindan dort karakter dusmus hali. Gecerli bir commit SHA'si olmadigi icin GitHub cozemez.",
+            "Bu workflow'lar main'de bulunmadigi icin GitHub onlari workflow olarak tanimiyor ve hic kosmamislar; hata ilk dispatch'te ya da tam olarak Main gecisinde cikacakti.",
+            "Bes pinin tamami git ls-remote ile uzaktan dogrulandi: checkout v4, setup-node v4, setup-python v5, upload-artifact v4, download-artifact v4 - hepsi iddia ettikleri tag'e birebir cozuluyor.",
+            "scripts/v6-action-pins.py eklendi ve validate-v6-registers.py uzerinden CI'da zorlanıyor: tam SHA, surum yorumu ve action basina tek SHA. 20 referans PASS.",
+            "Uzaktan tag dogrulamasi ayri bir adim (--verify-remote); dis servise bagli bir CI kontrolu servis erisilemediginde yaniltir."
+          ],
+          "commit_sha": "85c39a629453d2cafec83aa12c748d90ccf073f4",
+          "ci_run_id": 51782589616,
           "acceptance_evidence": [],
           "retest_evidence": [],
           "approval_ref": null,
