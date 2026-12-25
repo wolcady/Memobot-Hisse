@@ -1,6 +1,7 @@
 import { serveWatchdog, supervisorSecret, watchdogEvent } from './watchdog.ts'
 import { openGuardState } from './risk/guard-state.ts'
 import { serveGuard } from './risk/http.ts'
+import { serveControlCenter } from './control-center/http.ts'
 import { cache } from './research/storage.ts'
 import { startResearch } from './research/runtime.ts'
 import { serveResearch } from './research/http.ts'
@@ -129,6 +130,14 @@ const server = createServer(async (request, response) => {
   if (serveBistStatus(request, response, runtime) || serveBulletins(request, response, bulletins, tailscaleRead) ||
     await serveStrategySettings(request, response, monitor) || serveMonitor(request, response, monitor) ||
     serveClosingReports(request, response, closingReports) ||
+    serveControlCenter(request, response, () => ({
+      monitor: monitor.view(), model: modelPortfolio.view(),
+      // Alpaca hesabi her sayfa yuklemesinde cekilmez; Kontrol Merkezi onu durust sekilde UNKNOWN
+      // raporlar. Yapilandirilmis olup olmadigi ayri bir bilgidir ve DISABLED ile UNKNOWN'i ayirir.
+      usPaper: null, usConfigured: connections.paperCredentials() !== undefined,
+      options: usMarket.optionPortfolio(),
+      bistStaleAfterMs: 30 * 60_000, usStaleAfterMs: 5 * 60_000,
+    })) ||
     serveModelPortfolio(request, response, modelPortfolio.view) ||
     serveIntradayPilot(request, response, intradayPilot) ||
     await serveDailyAnalysis(request, response, dailyAnalysis) ||

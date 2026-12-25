@@ -1285,6 +1285,13 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
   return {
     closingReport,
     modelView,
+    /**
+     * Kontrol Merkezi kaynaklari. Opsiyon defteri yerel SQLite'tan okunur ve ucuzdur. Alpaca hesabi
+     * bilerek burada yok: her sayfa yuklemesinde bir broker cagrisi, kota ve gecikme maliyeti
+     * demektir. Kontrol Merkezi onu UNKNOWN olarak raporlar; bu dogrudur, cunku o an gercekten
+     * okunmus bir deger yoktur.
+     */
+    optionPortfolio: () => options.portfolioSnapshot(),
     optionsReady() {
       try{return !closing&&optionStorageReady(database())}catch{return false}
     },

@@ -313,5 +313,7 @@ export function startUsOptions(database: () => DatabaseSync, guard?: GuardState)
     try{config=parseOptionBacktest(input)}catch(error){throw new UsOptionInputError(error instanceof Error?error.message:'Backtest ayarı geçersiz.')}
     return runOptionBacktest(database(),config,Date.now())
   }
-  return { settings, saveSettings, view, recommend, follow, hasOpen, backtest }
+  return { settings, saveSettings, view, recommend, follow, hasOpen, backtest,
+    /** Kontrol Merkezi icin ucuz yerel okuma; ag cagrisi yapmaz. */
+    portfolioSnapshot: () => { try { return portfolio(Date.now()) } catch { return null } } }
 }
