@@ -1441,7 +1441,7 @@
     {
       "id": "V6-XPH-0020",
       "title": "Bulut veri aktarımı için sınıflandırma ve izin kapısı",
-      "status": "IN_PROGRESS",
+      "status": "CLOSED",
       "source_task_id": "V6-SEC-002",
       "target_task_id": "V6-REL-001",
       "relation": "AFFECTS",
@@ -1464,7 +1464,7 @@
       ],
       "finding_type": "PUBLIC_DATA_BOUNDARY",
       "target_phase_id": "V6-REL",
-      "verification": "PENDING_VERIFICATION",
+      "verification": "VERIFIED",
       "temporary_mitigation": "Tasarım ve izin matrisi kaydı; yeni repo/yayın/aktarım yok. Gerçek izin veya sınıflandırma eksikse aktarım bloke.",
       "retest_plan": "CLD-003: sentetik allow, private/restricted/unknown deny; kaynak ve lisans/entitlement eksikliği, ham veri veya credential sızıntısı negatif testleri. Integrate SEC-006 exact publication approval/manifest/payload binding and canonical block reasons with trusted runtime evidence; synthetic positives only until separate owner approval. REL-001: verify actual trusted source-specific rights, exact route/destination approval and manifest/payload-bound enforcement; repeat applicable negative tests before operational authorization.",
       "due_phase_id": "V6-REL",
@@ -1499,13 +1499,33 @@
           "retest_evidence": [],
           "approval_ref": "20.12.2026 — owner: 'XPH-0020'nin bloklayıcı statüsü korunarak REL-001'e taşınmasını ve CLD-003 teknik kabulünü onaylıyorum.' Scoped technical acceptance; no operational permission, waiver or independent evidence.",
           "deferred_to_task_id": null
+        },
+        {
+          "status": "CLOSED",
+          "reason": "Giris kapisi kodlandi: shared/cloud-data-admission-contract.ts evaluateResearchInputAdmission.",
+          "evidence": [
+            "shared/cloud-data-admission-contract.ts",
+            "server/rel/rel-001-cloud-data-admission.test.ts"
+          ],
+          "acceptance_evidence": [
+            "Yalniz sentetik ya da tek kayitli kaynaktan izinli toplulastirma kabul edilir; cok kaynakli soy CLD-004 e kadar reddedilir.",
+            "Dort islem hakki (ACQUIRE/RETAIN/CLOUD/REDISTRIBUTE) ayri ayri ALLOW, kanitli ve suresi gecmemis olmali; UNKNOWN da DENY gibi bloklar.",
+            "UNKNOWN ve ozel veri fail-closed; ucretsiz yol dogrulanmamissa BLOCKED_FREE_DATA, haklar eksikse BLOCKED_LICENSE, ozel veride BLOCKED_PRIVATE_DATA."
+          ],
+          "retest_evidence": [
+            "22 odakli test PASS (server/rel/rel-001-cloud-data-admission.test.ts); CI 51735955286 governance/test/build SUCCESS."
+          ],
+          "approval_ref": "Sahip talimati 25.12.2026 08:54: \"uygundur yaz kapat\"; kapilar kodlandi ve 22 odakli testle dogrulandi.",
+          "commit_sha": "fe05edf3a296a46483ed3f2373d755da39fa69b7",
+          "ci_run_id": 51735955286,
+          "deferred_to_task_id": null
         }
       ]
     },
     {
       "id": "V6-XPH-0021",
       "title": "Bulut artifact ve model adayı yayın sınırı",
-      "status": "IN_PROGRESS",
+      "status": "CLOSED",
       "source_task_id": "V6-SEC-002",
       "target_task_id": "V6-REL-001",
       "relation": "AFFECTS",
@@ -1528,7 +1548,7 @@
       ],
       "finding_type": "PUBLIC_ARTIFACT_BOUNDARY",
       "target_phase_id": "V6-REL",
-      "verification": "PENDING_VERIFICATION",
+      "verification": "VERIFIED",
       "temporary_mitigation": "Tasarım ve izin matrisi kaydı; yeni repo/yayın/aktarım yok. Gerçek izin veya sınıflandırma eksikse aktarım bloke.",
       "retest_plan": "CLD-006: sentetik manifest, private payload, unknown license, secret-like output, unsafe checkpoint ve incomplete/invalid hash negatif testleri. Integrate SEC-006 exact publication approval/manifest/payload binding and canonical block reasons with trusted runtime evidence; synthetic positives only until separate owner approval. REL-001: verify actual trusted classification, exact SEC-006 byte/manifest/surface/approval binding, safe target candidate and no automatic activation; REL-003 separate publication/release approval, original negative tests mandatory.",
       "due_phase_id": "V6-REL",
@@ -1562,6 +1582,26 @@
           "acceptance_evidence": [],
           "retest_evidence": [],
           "approval_ref": "20.12.2026 — owner: 'Onayliyorum devam' in direct response to CLD-006 scoped technical acceptance and preserving HIGH blocking while actively retargeting XPH-0015 to CLD-007 and XPH-0021 to REL-001. No waiver or operational/publication authorization.",
+          "deferred_to_task_id": null
+        },
+        {
+          "status": "CLOSED",
+          "reason": "Cikis kapisi V6-OPS-005 te kurulu yedi yuzeyi kapsiyor; model adayi hash/dogrulama ve aktivasyon yasagi eklendi.",
+          "evidence": [
+            "shared/cloud-data-admission-contract.ts",
+            "server/rel/rel-001-cloud-data-admission.test.ts"
+          ],
+          "acceptance_evidence": [
+            "Log, cache, checkpoint ve artifact dahil yedi yuzeyin hepsi ayni siniflandirma kapisindan gecer (evaluateEgress, V6-OPS-005); default DENY ve UNKNOWN yasakli sinif.",
+            "Ozel ya da lisansi belirsiz icerik yayinlanamaz; yalniz izinli manifest/sonuc siniflari gecer.",
+            "Model adayi sha256 digest ve dogrulama kaydi olmadan yayinlanamaz; aktivasyon istegi tasiyan yayin reddedilir (assertModelCandidatePublishable)."
+          ],
+          "retest_evidence": [
+            "Yedi yuzeyin her biri icin ayri test PASS; aktivasyon istegi ve eksik digest/dogrulama reddi test edildi."
+          ],
+          "approval_ref": "Sahip talimati 25.12.2026 08:54: \"uygundur yaz kapat\"; kapilar kodlandi ve 22 odakli testle dogrulandi.",
+          "commit_sha": "fe05edf3a296a46483ed3f2373d755da39fa69b7",
+          "ci_run_id": 51735955286,
           "deferred_to_task_id": null
         }
       ]

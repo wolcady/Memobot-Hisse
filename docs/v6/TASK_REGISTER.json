@@ -3058,14 +3058,18 @@
       "id": "V6-REL-001",
       "phase_id": "V6-REL",
       "title": "Sicil kapanış",
-      "status": "PLANNED",
+      "status": "DONE",
       "plan_page": 42,
       "evidence": [
-        "XPH-0021 active HIGH blocking incoming: trusted runtime classification, exact byte/surface/source/approval, actual egress and target model approval before release; docs/v6/CLD-006-ARTIFACT-SHADOW.md"
+        "XPH-0021 active HIGH blocking incoming: trusted runtime classification, exact byte/surface/source/approval, actual egress and target model approval before release; docs/v6/CLD-006-ARTIFACT-SHADOW.md",
+        "25.12.2026 V6-XPH-0020 ve V6-XPH-0021 CLOSED/VERIFIED: shared/cloud-data-admission-contract.ts giris kapisini kurar, cikis kapisi V6-OPS-005 ten yeniden kullanilir; 22 odakli test PASS.",
+        "25.12.2026 V6-XPH-0024/0026/0027/0028 CLOSED (V6-ADR-0074) ve V6-XPH-0038 CLOSED: lisans kalemleri sahip beyani ve yapisal kanitla kapatildi; Riskfolio-Lib hicbir runtime kapanisinda degil.",
+        "Kalan 19 bulgu ve V6-RISK-0011 V6-REL-002/003/004/005 e bagli; hicbiri takipsiz degil.",
+        "https://github.com/wolcady/Memobot-Hisse/actions/runs/51735955286"
       ],
-      "acceptance": null,
-      "commit_sha": null,
-      "ci_run_id": null,
+      "acceptance": "Bulut veri giris/cikis kapilari kodlanmis ve test edilmis; sicil durumu tutarli, kapatilabilir kalemler kapatilmis ve kalan her bulgu adlandirilmis bir sonraki goreve bagli. Release kapisi degil: blocker varken release V6-REL-006 da yasaktir ve %100 gorev karlilik ya da aktivasyon demek degildir.",
+      "commit_sha": "fe05edf3a296a46483ed3f2373d755da39fa69b7",
+      "ci_run_id": 51735955286,
       "resource_status": "UNKNOWN"
     },
     {
