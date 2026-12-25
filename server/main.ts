@@ -2,6 +2,9 @@ import { serveWatchdog, supervisorSecret, watchdogEvent } from './watchdog.ts'
 import { openGuardState } from './risk/guard-state.ts'
 import { serveGuard } from './risk/http.ts'
 import { serveControlCenter } from './control-center/http.ts'
+import { serveQuantMarket } from './quant/http.ts'
+import { sessionDates } from './analysis/market.ts'
+import { localDay } from './bist/calendar.ts'
 import { cache } from './research/storage.ts'
 import { startResearch } from './research/runtime.ts'
 import { serveResearch } from './research/http.ts'
@@ -130,6 +133,12 @@ const server = createServer(async (request, response) => {
   if (serveBistStatus(request, response, runtime) || serveBulletins(request, response, bulletins, tailscaleRead) ||
     await serveStrategySettings(request, response, monitor) || serveMonitor(request, response, monitor) ||
     serveClosingReports(request, response, closingReports) ||
+    await serveQuantMarket(request, response, {
+      db: () => monitor.store.open(),
+      catalog: () => borsapy.catalog(),
+      sectors: () => Object.fromEntries((monitor.view().universe ?? []).map(row => [row.symbol, row.sector])),
+      sessionDays: count => sessionDates(localDay(Date.now()), count),
+    }) ||
     serveControlCenter(request, response, () => ({
       monitor: monitor.view(), model: modelPortfolio.view(),
       // Alpaca hesabi her sayfa yuklemesinde cekilmez; Kontrol Merkezi onu durust sekilde UNKNOWN
