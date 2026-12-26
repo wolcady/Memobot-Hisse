@@ -940,7 +940,8 @@
       "evidence": [
         "docs/v6/AUD-006-V5-REFERENCE.md",
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/48324017492",
-        "server/backtest/v6-aud-reference.test.ts"
+        "server/backtest/v6-aud-reference.test.ts",
+        "26.12.2026 -- kok neden bulundu ve duzeltildi, commit 167f0ae (CI 51953604839 SUCCESS): server/connections/store.ts protectWindows tek denemeli, sabit 10sn zaman asimiyla PowerShell spawn ediyordu; CI runner in soguk baslangici (ilk .NET System.Security JIT i, yuklu/paylasimli runner da gecikme) bu payi ara sira asip gercek bir DPAPI bozulmasi olmadan save/read i 500 ile dusuruyordu (bkz. V6-OPS-002 deki connections.test.ts:37 kararsizlik kaydi). Zaman asimi 15sn ye cikarildi ve basarisizlikta 250ms sonra bir kez daha denenen protectWindows sarmalayicisi eklendi (saf/yan etkisiz kripto cagrisi oldugundan tekrar guvenli); ikinci basarisizlikta gercek hata yukseltilir. Ardindan retest_plan in istedigi \"temiz Windows runner tekrarlari\": ayni CI run unun Windows is i ust uste iki kez manuel rerun edildi (job 160631794282 ve devami), ucu de (ilk calisma + 2 tekrar) SUCCESS, hic DPAPI/500 hatasi gorulmedi. retest_plan in ikinci adlandirilmis hedefi (\"OPS-004 account-bound encrypted restore\") V6-XPH-0014 kapsaminda ayri ve acik kaliyor -- bu yalnizca DPAPI CI kararsizligi kismini kapsiyor, gercek hedef hostta hesaba bagli yedek/geri yukleme kanitini degil. Durum/severity/blocking degismedi."
       ],
       "finding_type": "DPAPI_STABILITY",
       "target_phase_id": "V6-REL",
