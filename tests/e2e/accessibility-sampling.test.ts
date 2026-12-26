@@ -3,6 +3,10 @@
 // -- bu oturumda built-in browser'da elle yapilan read_page(filter:interactive) kontrolunun gercek
 // Chromium erisilebilirlik agaci uzerinden calisan, tekrarlanabilir hali. Kapsam sinirlamasi
 // docs/v6/REPO-REVIEW-R43-E2E.md'de: yalnizca statik build, gercek hosta baglanti yok.
+//
+// Not: `page.accessibility.snapshot()` (eski CDP tabanli API) playwright 1.66'da kaldirilmis
+// (`Cannot read properties of undefined (reading 'snapshot')`); onun yerine guncel
+// `locator.ariaSnapshot()` (YAML benzeri erisilebilirlik agaci metni) kullanilir.
 import assert from 'node:assert/strict'
 import { test, before, after } from 'node:test'
 import { chromium, type Browser, type Page } from 'playwright'
@@ -28,18 +32,25 @@ after(async () => {
   await server?.close()
 })
 
-function collectInteractive(node: ReturnType<Page['accessibility']['snapshot']> extends Promise<infer T> ? T : never, out: { role: string; name: string }[] = []) {
-  if (!node) return out
-  if (INTERACTIVE_ROLES.has(node.role)) out.push({ role: node.role, name: (node.name ?? '').trim() })
-  for (const child of node.children ?? []) collectInteractive(child, out)
+// `ariaSnapshot()` satirlari: "  - button \"Kaydet\" [disabled]" ya da isimsizse "  - button".
+const LINE = /^\s*-\s*([a-zA-Z][a-zA-Z0-9]*)(?:\s+"([^"]*)")?/
+
+function parseInteractive(ariaYaml: string): { role: string; name: string }[] {
+  const out: { role: string; name: string }[] = []
+  for (const line of ariaYaml.split('\n')) {
+    const m = LINE.exec(line)
+    if (!m) continue
+    const [, role, name] = m
+    if (INTERACTIVE_ROLES.has(role)) out.push({ role, name: (name ?? '').trim() })
+  }
   return out
 }
 
 for (const route of SAMPLED_ROUTES) {
   test(`erisilebilir isim orneklemesi: ${route}`, async () => {
     await page.goto(`${server.url}/#${route}`, { waitUntil: 'networkidle' })
-    const snapshot = await page.accessibility.snapshot({ interestingOnly: true })
-    const interactive = collectInteractive(snapshot)
+    const ariaYaml = await page.locator('body').ariaSnapshot()
+    const interactive = parseInteractive(ariaYaml)
     assert.ok(interactive.length > 0, `sayfada hic etkilesimli kontrol bulunamadi: ${route}`)
     const unnamed = interactive.filter(el => el.name.length === 0)
     assert.equal(unnamed.length, 0,
