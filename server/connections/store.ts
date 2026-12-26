@@ -65,7 +65,16 @@ async function acquireMarker(marker: string): Promise<void> {
   }
 }
 
-function protectWindows(data: Buffer, decrypt: boolean) {
+/**
+ * V6-XPH-0013 kok neden: tek deneme, sabit 10 saniye zaman asimi. PowerShell'in soguk baslangici
+ * (ilk .NET System.Security derlemesi JIT'i, yuklu bir CI runner'da antivirus/Defender taramasi)
+ * bu payi ozellikle paylasimli runner'larda ara sira asabilir; bu DPAPI'nin kendisinin bozuk oldugu
+ * anlamina gelmez, tek seferlik bir sureç baslatma gecikmesidir. protectWindowsOnce saf/yan etkisiz
+ * bir kripto cagrisi oldugundan (ayni veriyi tekrar sifrelemek/cozmek guvenlidir), bir kere basarisiz
+ * olursa kisa bir bekleme sonrasi bir kez daha denenir; ikinci denemede de basarisiz olursa gercek
+ * bir DPAPI hatasi oldugu kabul edilip hata yukseltilir -- sessizce yutulmaz.
+ */
+function protectWindowsOnce(data: Buffer, decrypt: boolean) {
   const operation = decrypt ? 'Unprotect' : 'Protect'
   const script = "$ErrorActionPreference='Stop'; Add-Type -AssemblyName System.Security; " +
     '$data=[Convert]::FromBase64String([Console]::In.ReadToEnd()); ' +
@@ -78,7 +87,7 @@ function protectWindows(data: Buffer, decrypt: boolean) {
     const child = spawn('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', script],
       { windowsHide: true, stdio: ['pipe', 'pipe', 'ignore'] })
     let output = ''
-    const timeout = setTimeout(() => child.kill(), 10_000)
+    const timeout = setTimeout(() => child.kill(), 15_000)
     child.stdout.setEncoding('ascii').on('data', (chunk: string) => {
       output += chunk
       if (output.length > maxStored * 2) child.kill()
@@ -92,6 +101,15 @@ function protectWindows(data: Buffer, decrypt: boolean) {
     child.stdin.on('error', () => {})
     child.stdin.end(data.toString('base64'))
   })
+}
+
+async function protectWindows(data: Buffer, decrypt: boolean) {
+  try {
+    return await protectWindowsOnce(data, decrypt)
+  } catch {
+    await new Promise<void>(resolve => setTimeout(resolve, 250))
+    return protectWindowsOnce(data, decrypt)
+  }
 }
 
 export function connectionStore(env: ConnectionEnvironment) {
