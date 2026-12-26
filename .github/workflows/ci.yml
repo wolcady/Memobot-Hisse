@@ -325,6 +325,8 @@ jobs:
           python scripts/v6-bda-scaling-benchmark.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - run: node --check scripts/watchdog.mjs
+      - run: node --check scripts/v6-backup-restore.mjs
+      - run: node scripts/v6-backup-restore.mjs --self-test
       - run: npm test
       - run: npm run build
 

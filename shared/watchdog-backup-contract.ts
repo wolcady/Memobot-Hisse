@@ -227,8 +227,18 @@ export function assertGracefulShutdownBeforeKill(attempt: ShutdownAttempt): void
 // V6-XPH-0014 — backup, restore, rollback
 // ---------------------------------------------------------------------------
 
-/** Bulgunun kendi kabul metninin saydığı üç depolama sınıfı. */
-export type BackupEngine = 'SQLITE_WAL' | 'POSTGRESQL' | 'DPAPI_BLOB'
+/**
+ * Bulgunun kendi kabul metninin saydığı depolama sınıfları, artı `SQLITE_FILE`.
+ *
+ * `SQLITE_FILE`: projenin gerçek çalışma biçimi. `node:sqlite`'ın `DatabaseSync`'i varsayılan
+ * olarak klasik rollback-journal modunda çalışır (`journal_mode=delete`); hiçbir server
+ * modülü `PRAGMA journal_mode=WAL` ayarlamaz (doğrulandı: scripts/v6-backup-restore.mjs'in
+ * geliştirilmesi sırasında tüm server/*.ts taranmış, WAL referansı bulunamamıştır). Bu yüzden
+ * `SQLITE_WAL` bu projenin hiçbir veritabanı için doğru sınıflandırma değildir; `SQLITE_FILE`
+ * `VACUUM INTO` ile alınan tutarlı tek-dosya anlık görüntüyü adlandırır ve `walCheckpointed`
+ * için (WAL dışı her motor gibi) `null` taşır — checkpoint kavramı bu motora uygulanmaz.
+ */
+export type BackupEngine = 'SQLITE_WAL' | 'SQLITE_FILE' | 'POSTGRESQL' | 'DPAPI_BLOB'
 
 export interface BackupManifest {
   engine: BackupEngine
