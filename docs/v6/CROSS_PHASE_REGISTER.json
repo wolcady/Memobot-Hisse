@@ -31,13 +31,14 @@
         "24.12.2026 hedef host uzerinde scripts/measure-hisse-resources.ps1 -DurationSeconds 180: 34 ornek, 0 gecersiz; baslangic tepesi 4.86 GiB private / 20 surec / 236 thread, kalici durum 1.72 GiB private / 0.37 GiB working set / 8 surec / ~100 thread; repo disk 1.07 GiB / 67463 dosya; sistem bos RAM ortalama 15.10 GiB. Script kendi hukmu: OBSERVATION_ONLY_NOT_TARGET_ACCEPTANCE.",
         "24.12.2026 ayni kosuda cpuLogicalEquivalent ve cpuMachinePercent tamamen 0 dondu; host baseline makine geneli ~%11 olctugu icin sayac calismamis kabul edildi. liveVsResearch=UNKNOWN_NOT_CLASSIFIED, heavyWorkerLimit=UNKNOWN_NOT_ENFORCED, gpuVram=UNKNOWN_WDDM_NOT_MEASURED.",
         "24.12.2026 dogrulama: shared/ altinda 26 V6 contract modulu var, bunlardan runtime (server/, src/; test disi) tarafindan import edileni 0. Calisan surec .env olmayan V5 kabugudur; OPS-001 kabulunun istedigi \"ilgili bilesenlerin aktivasyon oncesi\" yuk ve latency olcumu icin aktive edilmis bilesen bulunmuyor.",
-        "V6-REL-004 (Host ve rollback) hedefine tasindi: kabul metninin specs/butce kismi 24.12.2026 host olcumu, RESOURCE_BASELINE.md ve V6-ADR-0062/0063 ile karsilandi; geriye kalan yuk/latency/worker/VRAM kabulu yalnizca bilesenler runtime a baglandiktan sonra olculebilir. Bu oturumda uretilemez. V6-ADR-0064."
+        "V6-REL-004 (Host ve rollback) hedefine tasindi: kabul metninin specs/butce kismi 24.12.2026 host olcumu, RESOURCE_BASELINE.md ve V6-ADR-0062/0063 ile karsilandi; geriye kalan yuk/latency/worker/VRAM kabulu yalnizca bilesenler runtime a baglandiktan sonra olculebilir. Bu oturumda uretilemez. V6-ADR-0064.",
+        "26.12.2026 -- V6-XPH-0043 ile ayni sahip onayli bulgu bu kayda da uygulandi: taranan tum quant/backtest modulleri botun gercek olceginde GPU faydasi gostermiyor, GPU kutuphanesi arastirilmadi/onaylanmadi. GPU_VRAM 3 GiB butcesi sozlesme/dondurulmus deger olarak degismeden kaliyor (hic bir zaman asilmayacak cunku atfedilecek aktif bir GPU bileseni yok); retest_plan daki \"GPU VRAM atfi\" olcum sarti bu nedenle kapsam disi birakildi, CPU/RAM olcumu degismedi. Durum IN_PROGRESS/HIGH/blocking korundu."
       ],
       "finding_type": "HARDWARE_REVISION",
       "target_phase_id": "V6-REL",
       "verification": "PENDING_VERIFICATION",
       "temporary_mitigation": "24.12.2026: fiziksel specs, disk rolleri ve kapasiteler dogrulandi; termal/SMART sahip onayiyla kapatildi. Yerel aktivasyon yok, componentsActivated=0, yeni kaynak artisi yok. Yuk ve latency kabulu UNKNOWN olarak acik.",
-      "retest_plan": "Bilesenler runtime a baglandiktan sonra V6-REL-004 te: aktivasyon oncesi CPU/RAM canli-arastirma ayrimi, agir worker ve native thread butcesi, GPU VRAM atfi ve canli karar latency kabul olcumu; CLD kaynak siniflandirmasi. cpuMachinePercent sayaci duzeltilmeden CPU kabulu alinmaz.",
+      "retest_plan": "Bilesenler runtime a baglandiktan sonra V6-REL-004 te: aktivasyon oncesi CPU/RAM canli-arastirma ayrimi, agir worker ve native thread butcesi, canli karar latency kabul olcumu (GPU VRAM atfi kapsam disi -- bkz. V6-XPH-0043, 26.12.2026 GPU: NO gerekceli kapanisi); CLD kaynak siniflandirmasi. cpuMachinePercent sayaci duzeltilmeden CPU kabulu alinmaz.",
       "due_phase_id": "V6-REL",
       "related_id": null,
       "history": [
@@ -3146,7 +3147,7 @@
       "severity": "HIGH",
       "blocking": true,
       "owner": "V6-REL",
-      "acceptance": "CPU/GPU throughput/parite/peak VRAM/RAM/latency gercek hedef olcumu (V6-OPS-001 in ozgun kabul metninden devralindi). Ayrinti: docs/v6/CLOUD_BACKTEST_PROTOCOL.md. Aktivasyon oncesi, gercek veri akisi ve aktive edilmis bilesenlerle olculur: CPU parite, peak VRAM/RAM, aktarim overhead, sure ve canli p95. GPU adaylarinin (CuPy, Numba-CUDA, PyTorch CUDA, XGBoost GPU, LightGBM GPU, ONNX Runtime GPU) hicbiri requirements ta yoktur; entegrasyon repo onayi/pin/lisans/guvenlik/Windows Python 3.12 uyumu ve ayri acik kullanici onayi olmadan yapilmaz. cpuMachinePercent sayaci duzeltilmeden CPU kabulu alinmaz.",
+      "acceptance": "CPU/GPU throughput/parite/peak VRAM/RAM/latency gercek hedef olcumu (V6-OPS-001 in ozgun kabul metninden devralindi). Ayrinti: docs/v6/CLOUD_BACKTEST_PROTOCOL.md. Aktivasyon oncesi, gercek veri akisi ve aktive edilmis bilesenlerle olculur: CPU parite, peak VRAM/RAM, aktarim overhead, sure ve canli p95. GPU: NO, gerekceli -- sahip onayiyla 26.12.2026 kapatildi: taranan tum quant/backtest modulleri (server/backtest/engine.ts olay-tabanli satir taramasi, shared/risk-statistics.ts kucuk portfoy kovaryansi, PRB-005/006 permutasyon/bootstrap dongulerinin kucuk tekrar sayilari, pybroker audit tek-islem donguleru) botun gercek olceginde (tek BIST piyasasi, sinirli ABD hisse/opsiyon, yuksek frekansli veri veya binlerce varlikli evren yok) bulk matris/Monte Carlo/ML egitim olcegine ulasmiyor; GPU transfer/kernel baslatma maliyeti olasi kazanci asar. Hicbir GPU kutuphanesi (CuPy/Numba-CUDA/PyTorch CUDA/XGBoost GPU/LightGBM GPU/ONNX Runtime GPU) arastirilmadi/onaylanmadi -- olculebilir fayda kanitlanamadigindan AUD-001/ADR-0005 geregi onaya sunulmadi. cpuMachinePercent sayaci duzeltilmeden CPU kabulu alinmaz.",
       "evidence": [
         "docs/v6/CLOUD_BACKTEST_PROTOCOL.md",
         "docs/v6/RESOURCE_BASELINE.md 24.12.2026 bolumleri",
@@ -3154,13 +3155,14 @@
         "V6-ADR-0065",
         "24.12.2026 dogrulama: shared/ 26 V6 contract, runtime (server/, src/; test disi) import 0",
         "24.12.2026 measure-hisse-resources.ps1: cpuMachinePercent ve cpuLogicalEquivalent tum orneklerde 0; ayni gun host baseline makine geneli ~%11 -> sayac calismiyor",
-        "24.12.2026 dogrulama: requirements-borsapy.txt ve requirements-us-research.txt icinde CuPy, Numba-CUDA, PyTorch CUDA, XGBoost GPU, LightGBM GPU, ONNX Runtime GPU yok"
+        "24.12.2026 dogrulama: requirements-borsapy.txt ve requirements-us-research.txt icinde CuPy, Numba-CUDA, PyTorch CUDA, XGBoost GPU, LightGBM GPU, ONNX Runtime GPU yok",
+        "26.12.2026 -- sahip onayi: GPU tarafi \"GPU: NO\" gerekceli olarak kapatildi, kutuphane secimi/onayi yapilmadi. Tarama kapsami: server/backtest/engine.ts (prepareBacktest/finalizeBacktest -- ikili arama ve Map okumalariyla olay-tabanli, O(aday x ufuk), matris/vektor degil), shared/risk-statistics.ts (sampleCovariance/ledoitWolfCovariance -- portfoydeki birkac pozisyon uzerinden kucuk NxN matris, N onlarca mertebesinde), server/backtest/v6-prb005-stability.ts (permutasyon/bootstrap donguleri, kucuk tekrar sayisi ve holdout boyutu), server/backtest/strategy_replay_pybroker.py (tek-islem denetim donguleru). Hicbiri bulk lineer cebir, buyuk olcekli Monte Carlo veya ML egitim donguleru degil; grep ile de dogrulandi -- hicbir shared/ V6 quant/backtest sozlesmesi canli server kodundan import edilmiyor (zaten aktive edilmemis). Bu nedenle olculebilir bir GPU faydasi kanitlanamaz ve ADR-0005 in kendi kurali (\"GPU faydasi beklenmeyen islerde CPU yeterlidir\") burada CPU lehine tamdir. CPU throughput/parite ve canli p95 latency olcumu (GPU/VRAM haric) REL-004 te acik kaldi; cpuMachinePercent sayac duzeltmesi onkosulu degismedi. Durum OPEN/HIGH/blocking korundu -- bu yalniz kapsam daraltmasidir, kapanis degil."
       ],
       "finding_type": "RESOURCE_CONTROL",
       "target_phase_id": "V6-REL",
       "verification": "PENDING_VERIFICATION",
       "temporary_mitigation": "Mevcut butceler (LIVE_RAM 4 / RESEARCH_RAM 8 / TOTAL_RAM 12 GiB, HEAVY_WORKERS 4, GPU_VRAM 3 GiB, HOT_DISK 150 GB) ve CPU fallback degismeden korunur; yeni yerel agir sinif, dinamik VRAM odunc alma ve aktivasyon yok. componentsActivated=0.",
-      "retest_plan": "V6-REL-004 te gercek veri akisi altinda: CPU/GPU throughput ve CPU parite benchmarki, yuk altinda peak VRAM/RAM, aktarim overhead ve sure, canli karar p95 latency. Onkosul: cpuMachinePercent sayac duzeltmesi ve GPU tarafi icin ayri bagimlilik onayi.",
+      "retest_plan": "V6-REL-004 te gercek veri akisi altinda: CPU throughput ve CPU parite benchmarki, yuk altinda peak RAM, canli karar p95 latency (GPU/VRAM olcumu kapsam disi -- GPU: NO, gerekceli, bkz. acceptance). Onkosul: cpuMachinePercent sayac duzeltmesi.",
       "due_phase_id": "V6-REL",
       "related_id": null,
       "history": [
