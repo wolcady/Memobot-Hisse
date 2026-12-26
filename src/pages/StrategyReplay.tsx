@@ -141,7 +141,7 @@ export function StrategyReplay() {
           {report.variants.length > 0 && <p>{report.selectedVariant ?
             'Önceki dönemde seçilen katsayılar · stop ' + fmt(report.selectedVariant.stopFactor) + ' · hedef ' + fmt(report.selectedVariant.targetFactor) :
             'Önceki dönemde katsayı seçmek için en az 5 zaman damgalı kapanış gerekiyor.'}</p>}
-          {report.variants.length > 0 && <div className="fundamental-table-wrap"><table className="fundamental-table">
+          {report.variants.length > 0 && <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Stop/hedef katsayı varyantları"><table className="fundamental-table">
             <thead><tr><th scope="col">Stop katsayısı</th><th scope="col">Hedef katsayısı</th><th scope="col">Önceki dönem kapanış / Ort. R</th>
               <th scope="col">Ayrı dönem kapanış / Ort. R</th></tr></thead>
             <tbody>{report.variants.map(item => <tr key={item.stopFactor + '/' + item.targetFactor}>
@@ -156,7 +156,7 @@ export function StrategyReplay() {
     {report && report.rows.length > 0 && <section className="panel">
       <PanelHeading title="Sinyal ve simülasyon ayrıntıları" />
       <div className="settings-body">
-        <div className="fundamental-table-wrap"><table className="fundamental-table">
+        <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Sinyal ve simülasyon ayrıntıları"><table className="fundamental-table">
           <thead><tr><th scope="col">Karar</th><th scope="col">Strateji</th><th scope="col">Giriş / çıkış</th>
             <th scope="col">Sanal sonuç</th><th scope="col">Net ve kıyas (%)</th></tr></thead>
           <tbody>{report.rows.slice(page * limit, (page + 1) * limit).map(row => <tr key={row.id}>

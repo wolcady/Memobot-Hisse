@@ -131,13 +131,13 @@ export function UsMarket() {
       <PanelHeading title="PAPER pozisyonları ve açık emirler" />
       <div className="settings-body">
         <h3>Pozisyonlar</h3>
-        {portfolio.positions.length ? <div className="fundamental-table-wrap"><table className="fundamental-table">
+        {portfolio.positions.length ? <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Pozisyonlar"><table className="fundamental-table">
           <thead><tr><th scope="col">Sembol</th><th scope="col">Yön</th><th scope="col">Miktar</th><th scope="col">Değer</th><th scope="col">Açık kâr / zarar</th></tr></thead>
           <tbody>{portfolio.positions.map(row => <tr key={row.symbol}><td>{row.symbol}</td><td>{row.side === 'long' ? 'Uzun' : row.side === 'short' ? 'Kısa' : row.side}</td>
             <td>{row.quantity ?? '—'}</td><td>{money(row.marketValueUsd)}</td><td>{money(row.unrealizedUsd)}</td></tr>)}</tbody>
         </table></div> : <p>Açık PAPER hisse pozisyonu yok.</p>}
         <h3>Açık emirler</h3>
-        {portfolio.orders.length ? <div className="fundamental-table-wrap"><table className="fundamental-table">
+        {portfolio.orders.length ? <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Açık emirler"><table className="fundamental-table">
           <thead><tr><th scope="col">Sembol</th><th scope="col">Yön</th><th scope="col">Durum</th><th scope="col">Miktar</th><th scope="col">Dolan miktar</th></tr></thead>
           <tbody>{portfolio.orders.map(row => <tr key={row.id}><td>{row.symbol}</td><td>{row.side === 'buy' ? 'Alış' : row.side === 'sell' ? 'Satış' : row.side}</td>
             <td>{row.status}</td><td>{row.quantity ?? '—'}</td><td>{row.filledQuantity ?? '—'}</td></tr>)}</tbody>
@@ -173,7 +173,7 @@ export function UsMarket() {
           <option value="iex">IEX</option><option value="sip">SIP</option>
         </select></label>
         {assets.length > 0 ? <>
-          <div className="fundamental-table-wrap"><table className="fundamental-table">
+          <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Alpaca varlık listesi"><table className="fundamental-table">
             <thead><tr><th scope="col">Sembol</th><th scope="col">Şirket / varlık</th><th scope="col">Kotasyon</th><th scope="col">PAPER erişimi</th><th scope="col">İncele</th></tr></thead>
             <tbody>{assets.slice(page * pageSize, (page + 1) * pageSize).map(asset =>
               <tr key={asset.symbol}><td>{asset.symbol}</td><td>{asset.name}</td><td>{asset.exchange}</td><td>{asset.paperTradable ? 'Açık' : 'Kapalı'}</td>

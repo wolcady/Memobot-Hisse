@@ -58,7 +58,7 @@ export function ModelLibrary() {
         </form>
         {loading && <LoadingState text="Kapanış ölçümleri alınıyor…" />}
         {notice && <p role="alert" className="notice tone-orange">{notice}</p>}
-        {result?.symbol && !loading && <div className="fundamental-table-wrap">
+        {result?.symbol && !loading && <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label={result.symbol + ' ölçümleri'}>
           <table className="fundamental-table"><caption>{result.symbol} · {result.day ? dateText(result.day) : 'Kapanış tarihi yok'}</caption>
             <thead><tr><th scope="col">Model</th><th scope="col">Ölçüm</th><th scope="col">Değer</th><th scope="col">N</th></tr></thead>
             <tbody>{result.observed.map(row => <tr key={row.id + row.metric}><th scope="row">{row.id}</th><td>{row.metric}</td>
@@ -74,7 +74,7 @@ export function ModelLibrary() {
       <div className="analysis-body">
         {blocked.has(filter) && <p className="notice tone-orange">Bu stratejinin Binance verileri spot BIST akışında bulunmuyor.</p>}
         {(filter === 'research.pairs_trading' || filter === 'S18') && <p className="muted-text">Strateji araştırma aşamasında. Hazır bileşenler ortak ölçüm ekranında görülebilir.</p>}
-        <div className="fundamental-table-wrap"><table className="fundamental-table">
+        <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Model kataloğu"><table className="fundamental-table">
           <thead><tr><th scope="col">Model</th><th scope="col">Durum</th><th scope="col">Girdi</th><th scope="col">Strateji bağlantısı</th><th scope="col">V2 rolü ve puan onayı</th></tr></thead>
           <tbody>{filtered.map(row => {
             const links = modelLinkCatalog.filter(link => link.model === row.id && (!activeKey || link.strategyKey === activeKey))
@@ -104,7 +104,7 @@ export function ModelLibrary() {
     </section>
     <section className="panel">
       <PanelHeading title="Strateji örneklemi" description="Takvim günü pencereleri · kapanan model örnekleri · %95 Wilson aralığı." actions={<Select label="İstatistik dönemi" value={String(days)} onChange={value => setDays(Number(value))} options={[7, 30, 90].map(value => ({ value: String(value), label: value + ' gün' }))} />} />
-      <div className="analysis-body fundamental-table-wrap"><table className="fundamental-table">
+      <div className="analysis-body fundamental-table-wrap" role="region" tabIndex={0} aria-label="Strateji örneklemi"><table className="fundamental-table">
         <caption>{periods[0] ? dateText(periods[0].period.from) + ' – ' + dateText(periods[0].period.through) : 'Doğrulanmış dönem yok'}</caption>
         <thead><tr>{['Strateji','Aday','Tetik','Açık','Kapalı','Belirsiz / eksik','Başarı ve %95 aralık','Getiri % ort. / medyan','Beklenti R / PF','MFE / MAE (R)','Tutma (seans)'].map(text => <th scope="col" key={text}>{text}</th>)}</tr></thead>
         <tbody>{periods.map(({ row, period: p }) =>

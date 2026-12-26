@@ -86,7 +86,7 @@ export function ControlCenter() {
 
       <section className="panel">
         <PanelHeading title="Motor durumu" description="Bağlantı, seans, veri akışı ve fırsat üretimi ayrı ayrı." />
-        <div className="fundamental-table-wrap">
+        <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Motor durumu">
           <table className="fundamental-table">
           <thead><tr><th>Motor</th><th>Bağlantı</th><th>Seans</th><th>Veri akışı</th><th>Fırsat</th></tr></thead>
           <tbody>
@@ -110,7 +110,7 @@ export function ControlCenter() {
 
       <section className="panel">
         <PanelHeading title="Pozisyonlar" description="Her motor kendi defteriyle. Model portföy ile gerçek defter ayrı satırlardır ve toplanmaz." />
-        <div className="fundamental-table-wrap">
+        <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Pozisyonlar">
           <table className="fundamental-table">
           <thead><tr><th>Motor</th><th>Defter</th><th>Veri sınıfı</th><th>Adet</th><th>Para</th><th>Mark yaşı</th><th>Durum</th></tr></thead>
           <tbody>
@@ -133,7 +133,7 @@ export function ControlCenter() {
 
       <section className="panel">
         <PanelHeading title="Kâr ve zarar" description="Gerçekleşen ve gerçekleşmemiş ayrı. Farklı para birimleri tek sayıya indirgenmez." />
-        <div className="fundamental-table-wrap">
+        <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Kâr ve zarar">
           <table className="fundamental-table">
           <thead><tr><th>Motor</th><th>Defter</th><th>Gerçekleşen</th><th>Gerçekleşmemiş</th><th>Para</th><th>Komisyon</th><th>Durum</th></tr></thead>
           <tbody>
@@ -156,7 +156,7 @@ export function ControlCenter() {
 
       <section className="panel">
         <PanelHeading title="Sonuçlar" description="Kazanç ve kayıp adedi, payda açıklanmadan oran olarak sunulmaz." />
-        <div className="fundamental-table-wrap">
+        <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Sonuçlar">
           <table className="fundamental-table">
           <thead><tr><th>Motor</th><th>Dönem</th><th>Tür</th><th>Kazanan</th><th>Kaybeden</th><th>Düşüş</th><th>Durum</th></tr></thead>
           <tbody>
@@ -179,7 +179,7 @@ export function ControlCenter() {
 
       <section className="panel">
         <PanelHeading title="Veri tazeliği" description="Gözlem ve alınma anı ayrı; eşik hangi kaynaktan geldiği yazılı." />
-        <div className="fundamental-table-wrap">
+        <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Veri tazeliği">
           <table className="fundamental-table">
           <thead><tr><th>Motor</th><th>Kaynak</th><th>Gözlem</th><th>Alınma</th><th>Eşik kaynağı</th><th>Hak sınıfı</th><th>Durum</th></tr></thead>
           <tbody>

@@ -163,7 +163,7 @@ export function UsFundamentalFilters() {
           </section>
         })()}
         {rows.length ? <>
-          <div className="fundamental-table-wrap"><table className="fundamental-table">
+          <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Temel filtre sonuçları"><table className="fundamental-table">
             <thead><tr><th scope="col">Sembol</th><th scope="col">SIC</th><th scope="col">Karar</th><th scope="col">Puan</th><th scope="col">Kapsam / dönem</th><th scope="col">Gerekçe</th></tr></thead>
             <tbody>{rows.slice(page * pageSize, (page + 1) * pageSize).map(row => <tr key={row.symbol}>
               <td>{row.symbol}</td><td>{row.sic ?? '—'}</td><td><Badge tone={row.state === 'PASS' ? 'teal' : 'muted'}>{states[row.state]}</Badge></td>

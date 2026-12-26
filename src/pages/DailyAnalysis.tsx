@@ -151,7 +151,7 @@ function questionAnswer(question: string, view: DailyAnalysisView, candidates: M
 function ShadowTable({ rows }: { rows: ShadowRank[] }) {
   const candidates = rows.filter(row => row.baselineRank !== null)
   const list = [...rows.slice(0, 10), ...candidates.filter(row => row.rank > 10)]
-  return <div className="fundamental-table-wrap">
+  return <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Gölge mod sıralaması">
     <table className="fundamental-table analysis-ranks">
       <thead><tr><th scope="col">Pay</th><th scope="col">BIST sırası</th><th scope="col">Sektör sırası</th>
         <th scope="col">5 seans farkı</th><th scope="col">Aday sırası</th><th scope="col">Hacim puanı (Z)</th></tr></thead>
@@ -234,7 +234,7 @@ function SessionAnalysis({ view }: { view: DailyAnalysisView }) {
       <PanelHeading title="BorsaDirekt KAP değerlendirmesi" description={view.brokerMail.checkedAt ?
         'Gmail kontrolü ' + shortTime(view.brokerMail.checkedAt) : undefined} />
       <div className="analysis-body">
-        {view.disclosures?.length ? <div className="fundamental-table-wrap"><table className="fundamental-table">
+        {view.disclosures?.length ? <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="BorsaDirekt KAP değerlendirmesi"><table className="fundamental-table">
           <thead><tr><th scope="col">Pay</th><th scope="col">Alınma</th><th scope="col">Yön</th><th scope="col">Gerekçe</th></tr></thead>
           <tbody>{view.disclosures.map(row => <tr key={row.id + row.symbol}>
             <th scope="row">{row.symbol}</th><td>{timeText(row.receivedAt)}</td><td>{row.impact}</td>

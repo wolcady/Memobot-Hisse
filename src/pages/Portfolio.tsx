@@ -226,7 +226,7 @@ export function Portfolio() {
       </div>
       <section className="panel">
         <PanelHeading title="Açık pozisyonlar" description="Hareketli ortalama maliyet ve son kapanmış mumun fiyatı." />
-        <div className="portfolio-body">{data.holdings.length ? <div className="fundamental-table-wrap">
+        <div className="portfolio-body">{data.holdings.length ? <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Açık pozisyonlar">
           <table className="fundamental-table"><thead><tr><th>Hisse</th><th>Adet</th><th>Ort. maliyet</th><th>Son fiyat</th>
             <th>Değer</th><th>Gerçekleşmemiş sonuç</th><th>Ağırlık</th><th>Risk katkısı</th></tr></thead>
             <tbody>{data.holdings.map(row => <tr key={row.symbol}><th scope="row"><Link to={'/hisse/' + row.symbol}>{row.symbol}</Link><span>{row.sector}</span></th>
@@ -246,16 +246,16 @@ export function Portfolio() {
             { value: 'BOT', label: 'MemoBot destekli gerçek işlemler' }, { value: 'MODEL', label: 'Yalnızca model sinyalleri' },
             { value: 'UNKNOWN', label: 'Kökeni bilinmeyen işlemler' }]} />
           {!!analytics?.decisionSummary?.length&&<details><summary>Karar kaynağına göre sonuç</summary>
-            <div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>İlk karar</th><th>Pozisyon</th><th>Satış</th><th>Komisyon</th><th>Gerçekleşen</th><th>Açık kâr/zarar</th><th>Ort. gün</th></tr></thead>
+            <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Karar kaynağına göre sonuç"><table className="fundamental-table"><thead><tr><th>İlk karar</th><th>Pozisyon</th><th>Satış</th><th>Komisyon</th><th>Gerçekleşen</th><th>Açık kâr/zarar</th><th>Ort. gün</th></tr></thead>
               <tbody>{analytics.decisionSummary.map(row=><tr key={row.source}><th scope="row">{row.source==='OWN'?'Kendi kararım':row.source==='MEMOBOT'?'MemoBot':'Bilinmiyor'}</th>
                 <td>{row.positions}</td><td>{row.sells}</td><td>{tl(row.fees)}</td><td>{tl(row.realized)}</td><td>{tl(row.unrealized)}</td><td>{value(row.avgCalendarDays)}</td></tr>)}</tbody></table></div>
             <p>Ek alım ve satışlar, pozisyonun açılışındaki karar kaynağı altında toplanır.</p></details>}
-          {filter === 'MODEL' ? analytics?.modelOnly.length ? <div className="fundamental-table-wrap">
+          {filter === 'MODEL' ? analytics?.modelOnly.length ? <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Model sinyalleri">
             <table className="fundamental-table"><thead><tr><th>Tarih</th><th>Hisse</th><th>Strateji</th><th>Durum</th><th>Açık kapanış %</th><th>Kapalı model %</th></tr></thead>
               <tbody>{analytics.modelOnly.map(row => <tr key={row.id}><td>{dateText(row.day)}</td><th scope="row">{row.symbol}</th>
                 <td>{row.strategy ?? 'Bilinmiyor'}</td><td>{signalStatusLabels[row.status as keyof typeof signalStatusLabels]}</td>
                 <td>{value(row.openCloseReturnPercent)}</td><td>{value(row.returnPercent)}</td></tr>)}</tbody>
-            </table></div> : <p className="muted-text">Model sinyali kaydı yok.</p> : listed?.length ? <div className="fundamental-table-wrap">
+            </table></div> : <p className="muted-text">Model sinyali kaydı yok.</p> : listed?.length ? <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="İşlemler">
           <table className="fundamental-table"><thead><tr><th>Tarih</th><th>Hisse</th><th>İşlem</th><th>Adet</th><th>Fiyat</th><th>Komisyon</th><th>Kaynak</th><th>Sonuç</th><th>Düzenle</th></tr></thead>
             <tbody>{listed.map(row => <tr key={row.id}><td>{dateText(row.date)} {row.executedAt && shortTime(row.executedAt)}</td><th scope="row">{row.symbol}</th>
               <td>{row.operation ? portfolioOperationLabels[row.operation] : row.side === 'BUY' ? 'Alım' : 'Satım'}</td><td>{row.quantity}</td><td>{tl(row.price)}</td><td>{tl(row.fee)}</td>
@@ -269,7 +269,7 @@ export function Portfolio() {
       </section>
       {Boolean(analytics?.matches.length) && <section className="panel">
         <PanelHeading title="Model ve gerçek alış karşılaştırması" />
-        <div className="portfolio-body fundamental-table-wrap"><table className="fundamental-table">
+        <div className="portfolio-body fundamental-table-wrap" role="region" tabIndex={0} aria-label="Model ve gerçek alış karşılaştırması"><table className="fundamental-table">
           <thead><tr><th>Hisse / sinyal</th><th>Model / gerçekleşen</th><th>Gecikme (sn)</th><th>Fiyat farkı %</th><th>Satılan adet</th><th>Gerçek net %</th><th>Model brüt %</th><th>R farkı</th></tr></thead>
           <tbody>{analytics?.matches.map(row => <tr key={row.tradeId}><th scope="row">{row.symbol}<span>{row.signalId}</span></th>
             <td>{tl(row.modelEntry)} / {tl(row.executedPrice)}</td><td>{value(row.delaySeconds)}</td><td>{value(row.priceDifferencePercent)}</td>

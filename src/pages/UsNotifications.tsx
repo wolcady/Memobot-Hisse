@@ -57,7 +57,7 @@ export function UsNotifications() {
       <PanelHeading title="Gönderim kaydı" actions={<button type="button" className="button secondary small" disabled={busy}
         onClick={() => void load(false)}>Yenile</button>} />
       <div className="settings-body">
-        {view?.records.length ? <div className="fundamental-table-wrap"><table className="fundamental-table">
+        {view?.records.length ? <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Gönderim kaydı"><table className="fundamental-table">
           <thead><tr><th scope="col">Bildirim</th><th scope="col">Zaman</th><th scope="col">Durum</th></tr></thead>
           <tbody>{view.records.map(row => <tr key={row.id}><td>{row.label}</td><td>{time.format(new Date(row.at))}</td>
             <td>{row.state}{row.detail && <span>{row.detail}</span>}</td></tr>)}</tbody>

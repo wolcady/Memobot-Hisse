@@ -50,7 +50,7 @@ export function UsModelPortfolio() {
           <div><dt>Portföy ortak dönem getirisi</dt><dd>{first && last && marks.length > 1 ? pct(last.value / first.value - 1) : '—'}</dd></div>
         </dl>
         <p>Son değerleme: {view?.marks.at(-1)?.day ?? 'Bekleniyor'} · {view?.marks.at(-1)?.complete ? 'Tam kapsam' : 'Eksik veya bekleyen veri'}</p>
-        <div className="fundamental-table-wrap"><table className="fundamental-table">
+        <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Model portföy pozisyonları"><table className="fundamental-table">
           <thead><tr>{['Hisse','Sektör (SIC)','Adet','Maliyet','Son fiyat','Tarih','Getiri'].map(x => <th key={x}>{x}</th>)}</tr></thead>
           <tbody>{account.positions.map(row => <tr key={row.symbol}><th>{row.symbol}</th><td>{row.sector}</td><td>{row.units}</td><td>{usd.format(row.unitCost)}</td><td>{usd.format(row.mark)}</td><td>{row.markDay}</td><td>{pct(row.mark / row.unitCost - 1)}</td></tr>)}</tbody>
         </table></div>
@@ -60,7 +60,7 @@ export function UsModelPortfolio() {
     {revision && <section className="panel model-portfolio-panel">
       <PanelHeading title="Haftalık revizyon" actions={<select value={revision.day} onChange={e => setWeek(e.target.value)}>{view?.revisions.map(row => <option key={row.day}>{row.day}</option>)}</select>} />
       <p>{revision.executeDay} · {revision.settledAt ? 'Gerçekleşme kaydedildi' : 'Bekliyor'}</p>
-      <div className="fundamental-table-wrap"><table className="fundamental-table">
+      <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Haftalık revizyon kararları"><table className="fundamental-table">
         <thead><tr>{['Hisse','Karar','Puan','Hedef ağırlık','Gerekçe','Gerçekleşme'].map(x => <th key={x}>{x}</th>)}</tr></thead>
         <tbody>{revision.decisions.map(row => { const fill = revision.fills.find(x => x.symbol === row.symbol); return <tr key={row.symbol}>
           <th>{row.symbol}</th><td><Badge tone={row.action === 'AL' ? 'green' : row.action === 'ÇIKAR' ? 'red' : 'muted'}>{row.action}</Badge></td><td>{row.score ?? '—'}</td><td>{pct(row.targetWeight)}</td><td>{row.reason}</td><td>{fill?.price != null ? fill.units + ' × ' + usd.format(fill.price) : fill?.reason ?? '—'}</td></tr> })}</tbody>

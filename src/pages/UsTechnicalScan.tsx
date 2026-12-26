@@ -115,7 +115,7 @@ export function UsTechnicalScan() {
           <p>{ranking.latest.tradingDay} · {ranking.latest.phase === 'open' ? 'Açılış' : 'Kapanış'} · {ranking.latest.feed.toUpperCase()} · {time.format(new Date(ranking.latest.observedAt))}</p>
           <p>{ranking.latest.rankedCount}/{ranking.latest.eligible} puanlandı · {ranking.latest.unavailableCount} veri eksik · {ranking.latest.top.length} takip adayı</p>
           <details><summary>Teknik sıralama ve 52 haftalık seviyeler</summary>
-            <div className="fundamental-table-wrap"><table className="fundamental-table">
+            <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Teknik sıralama ve 52 haftalık seviyeler"><table className="fundamental-table">
               <thead><tr><th>Sıra</th><th>Hisse</th><th>Puan</th><th>Günlük / Açılış</th><th>52 hafta zirve / dip</th><th>Zirveden / dipten uzaklık</th><th>52 hafta puanı</th><th>MA50 / MA200</th></tr></thead>
               <tbody>{ranking.latest.top.map((row, index) => <tr key={row.symbol}>
                 <td>{index + 1}</td><th scope="row">{row.symbol}</th><td>{row.score}/100</td>
@@ -166,7 +166,7 @@ export function UsTechnicalScan() {
               {' · Net katılım ' + percent(report.sectorParticipation.netBreadthPercent)}
               {' · ' + ({ INSUFFICIENT: 'Yetersiz veri', POSITIVE: 'Pozitif', NEGATIVE: 'Negatif', MIXED: 'Karışık' }[report.sectorParticipation.state])}
               {' · Karar puanına dahil değil'}</p>}
-            <div className="fundamental-table-wrap"><table className="fundamental-table">
+            <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Sektör ETF katılımı"><table className="fundamental-table">
               <thead><tr><th scope="col">ETF</th><th scope="col">Açılıştan değişim</th>
                 <th scope="col">Hacim</th><th scope="col">Yaklaşık işlem tutarı</th></tr></thead>
               <tbody>{report.marketPulse.sectors.map(item => <tr key={item.symbol}>
@@ -178,7 +178,7 @@ export function UsTechnicalScan() {
           {report.decisionVersion && <>
             <h3>Hisse kararları</h3>
             <p>{report.decisionVersion} · 15 dakika · {report.settings.feed === 'sip' ? '15 dakika gecikmeli SIP' : 'IEX'}</p>
-            <div className="fundamental-table-wrap"><table className="fundamental-table">
+            <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Hisse kararları"><table className="fundamental-table">
               <thead><tr><th scope="col">Sembol</th><th scope="col">Karar ve puan</th><th scope="col">Puan bileşenleri</th>
                 <th scope="col">USD işlem planı</th><th scope="col">Ana gerekçe</th></tr></thead>
               <tbody>{report.results.map(row => {
@@ -224,7 +224,7 @@ export function UsTechnicalScan() {
             </>}
             <h3>Strateji tetikleri</h3>
           </>}
-          <div className="fundamental-table-wrap"><table className="fundamental-table">
+          <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Strateji tetikleri"><table className="fundamental-table">
             <thead><tr><th scope="col">Sembol</th><th scope="col">Strateji ve sürüm</th><th scope="col">Tetik ve puan</th>
               <th scope="col">Destek / direnç</th><th scope="col">Giriş / zarar kes / kâr al referansı</th><th scope="col">Rejim ve gerekçe</th></tr></thead>
             <tbody>{report.results.flatMap(row => row.signals.map(signal => <tr key={row.symbol + '/' + signal.strategy}>

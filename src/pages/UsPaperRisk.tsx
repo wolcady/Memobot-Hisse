@@ -105,7 +105,7 @@ export function UsPaperRisk() {
         </div>
         {view?.reconciling && <p role="status">Alpaca PAPER emirleri kontrol ediliyor…</p>}
         {view?.orderError && <p role="status">{view.orderError}</p>}
-        {view && view.orders.length > 0 ? <div className="fundamental-table-wrap"><table className="fundamental-table">
+        {view && view.orders.length > 0 ? <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="PAPER emir ve sonuçları"><table className="fundamental-table">
           <thead><tr><th scope="col">Sembol ve zaman</th><th scope="col">Durum</th><th scope="col">Giriş / çıkış dolumu</th>
             <th scope="col">Ortalama giriş / çıkış</th><th scope="col">Brüt gerçekleşen sonuç</th><th scope="col">Plan</th></tr></thead>
           <tbody>{view.orders.map(order => <tr key={order.id}>

@@ -55,7 +55,7 @@ export function ModelPortfolio() {
         <div><dt>BIST 100 ortak dönem getirisi</dt><dd>{benchmarkReturn === null ? '—' : percent(benchmarkReturn)}</dd></div>
         <div><dt>Portföy ortak dönem getirisi</dt><dd>{pairedPortfolioReturn === null ? '—' : percent(pairedPortfolioReturn)}</dd></div>
       </dl>
-      {account.positions.length > 0 && <div className="fundamental-table-wrap"><table className="fundamental-table">
+      {account.positions.length > 0 && <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Açık pozisyonlar ve son doğrulanmış kapanış"><table className="fundamental-table">
         <caption>Açık pozisyonlar ve son doğrulanmış kapanış</caption>
         <thead><tr>{['Hisse','Sektör','Adet','Sanal maliyet','Son fiyat','Stop','Son fiyat tarihi','Getiri'].map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
         <tbody>{account.positions.map(row => <tr key={row.symbol}>
@@ -71,7 +71,7 @@ export function ModelPortfolio() {
           {revisions.map(row => <option key={row.week} value={row.week}>{dateText(row.day)}</option>)}
         </select>} />
       <p className="muted-text">Sanal açılış seansı {dateText(revision.executeDay)} · {revision.settledAt ? 'Gerçekleşmeler kaydedildi' : 'Gerçekleşme bekleniyor'}</p>
-      <div className="fundamental-table-wrap"><table className="fundamental-table">
+      <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="AL, TUT ve ÇIKAR kararları"><table className="fundamental-table">
         <caption>AL, TUT ve ÇIKAR kararları</caption>
         <thead><tr>{['Hisse','Karar','Önceki ağırlık','Hedef ağırlık','Gerekçe','Gerçekleşme'].map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
         <tbody>{revision.decisions.map(row => {
@@ -106,7 +106,7 @@ export function ModelPortfolio() {
             <div><dt>Hedef nakit</dt><dd>{percent(preview.targetCash)}</dd></div>
           </dl>
           <p className="muted-text">Örnek sınırlar · En çok {preview.rules.size} hisse · Hisse başına {percent(preview.rules.positionLimit)} · Sektör başına {percent(preview.rules.sectorLimit)}. Haftalık kayıt henüz yok.</p>
-          <div className="fundamental-table-wrap">
+          <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Örnek kararlar ve hedef ağırlıklar">
             <table className="fundamental-table">
               <caption>Örnek kararlar ve hedef ağırlıklar</caption>
               <thead><tr><th scope="col">Hisse</th><th scope="col">Sektör</th><th scope="col">Karar</th>

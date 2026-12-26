@@ -179,7 +179,7 @@ export function UsOptions() {
           <progress max={Math.max(1,view.scan.total)} value={view.scan.outcomes.length} aria-label="Opsiyon tarama ilerlemesi"/>
           <p>{view.scan.outcomes.length}/{view.scan.total} sonuçlandı · {view.scan.pending.length} bekliyor · {view.scan.outcomes.filter(row=>row.status==='TRACKING').length} takipte · {view.scan.outcomes.filter(row=>row.status==='WAIT').length} bekle · {view.scan.outcomes.filter(row=>row.status==='SKIPPED').length} atlandı · {view.scan.outcomes.filter(row=>row.status==='ERROR').length} hata</p>
           <details><summary>Tarama sonuçları ve gerekçeler</summary>
-            <div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th scope="col">Dayanak</th><th scope="col">Sonuç</th><th scope="col">Gerekçe</th></tr></thead><tbody>
+            <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Dayanak sonuçları ve gerekçeleri"><table className="fundamental-table"><thead><tr><th scope="col">Dayanak</th><th scope="col">Sonuç</th><th scope="col">Gerekçe</th></tr></thead><tbody>
               {view.scan.outcomes.map(row=><tr key={row.symbol}><td>{row.symbol}{view.scan?.directions?.[row.symbol]?.primaryStrategy&&<span> · {usOptionStrategyLabels[view.scan.directions[row.symbol].primaryStrategy!]}</span>}</td><td>{{WAIT:'BEKLE',TRACKING:'Takipte',SKIPPED:'Atlandı',ERROR:'Hata'}[row.status]}</td><td>{row.reason}</td></tr>)}
               {view.scan.pending.map(symbol=><tr key={symbol}><td>{symbol}{view.scan?.directions?.[symbol]?.primaryStrategy&&<span> · {usOptionStrategyLabels[view.scan.directions[symbol].primaryStrategy!]}</span>}</td><td>Kuyrukta</td><td>Değerlendirme bekleniyor</td></tr>)}
             </tbody></table></div>
@@ -195,7 +195,7 @@ export function UsOptions() {
           const percent=(value:number|null)=>value===null?'—':decimal.format(value)+'%'
           return <>
             <p><strong>{({RISK_ON:'Risk-on',RISK_OFF:'Risk-off',MIXED:'Karma / nötr',INSUFFICIENT:'Yetersiz veri'})[m.state]}</strong> · Yön puanı: {m.score??'—'} / ±100 · {m.asOf?time.format(new Date(m.asOf)):'—'}</p>
-            <div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>SPY</th><th>QQQ</th><th>IWM</th><th>Sektör katılımı</th><th>VIX kapanışı</th></tr></thead><tbody><tr><td>{percent(m.spy)}</td><td>{percent(m.qqq)}</td><td>{percent(m.iwm)}</td><td>{percent(m.sectorBreadth)} · kapsam {decimal.format(m.sectorCoverage*100)}%</td><td>{m.vix?decimal.format(m.vix.close)+' · '+m.vix.day:'—'}</td></tr></tbody></table></div>
+            <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Piyasa nabzı göstergeleri"><table className="fundamental-table"><thead><tr><th>SPY</th><th>QQQ</th><th>IWM</th><th>Sektör katılımı</th><th>VIX kapanışı</th></tr></thead><tbody><tr><td>{percent(m.spy)}</td><td>{percent(m.qqq)}</td><td>{percent(m.iwm)}</td><td>{percent(m.sectorBreadth)} · kapsam {decimal.format(m.sectorCoverage*100)}%</td><td>{m.vix?decimal.format(m.vix.close)+' · '+m.vix.day:'—'}</td></tr></tbody></table></div>
             <p>Volatilite: {({LOW:'Düşük',NORMAL:'Normal',HIGH:'Yüksek',EXTREME:'Aşırı',UNKNOWN:'Bilinmiyor'})[m.volatility]} · {m.vix?'Günlük kapanış, anlık VIX değildir.':'Güncel günlük kapanış bekleniyor.'}</p>
             {m.reasons.map(reason=><p key={reason}>{reason}</p>)}
           </>
@@ -209,7 +209,7 @@ export function UsOptions() {
         <p>Takvim: {view?.eventCalendar?.status==='CURRENT'?'Güncel':view?.eventCalendar?.configured?'Doğrulanamadı':'Kaynak yapılandırılmadı'} · {view?.eventCalendar?.observedAt?time.format(new Date(view.eventCalendar.observedAt)):'—'}</p>
         {view?.eventCalendar?.error&&<p role="status">{view.eventCalendar.error}</p>}
         <p>Eksik kaynaklar yeni önerileri engeller; mevcut sanal pozisyon takibi devam eder. Bilanço: önceki gün ile sonraki iki gün. Makro: 60 dk önce ve 30 dk sonra. Haber yön tahmini değil risk filtresidir.</p>
-        {view?.scan?.eventGates&&<div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Dayanak</th><th>SEC</th><th>Haber</th><th>Takvim</th><th>Sonuç</th></tr></thead><tbody>
+        {view?.scan?.eventGates&&<div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Olay kapıları"><table className="fundamental-table"><thead><tr><th>Dayanak</th><th>SEC</th><th>Haber</th><th>Takvim</th><th>Sonuç</th></tr></thead><tbody>
           {Object.values(view.scan.eventGates).map(gate=><tr key={gate.symbol}><td>{gate.symbol}</td><td>{gate.sec}</td><td>{gate.news}</td><td>{gate.calendar}</td><td>{gate.status==='PASS'?'Geçti':gate.reasons.join(' ')}{gate.events.map((event,i)=><span key={i}> · {event.source}: {event.title} ({event.at})</span>)}</td></tr>)}
         </tbody></table></div>}
       </div>
@@ -218,7 +218,7 @@ export function UsOptions() {
       <PanelHeading title="Opsiyon zinciri kalite kontrolü" description="Vade, kullanım fiyatı, yön, kimlik, kotasyon ve spread denetimi" />
       <div className="settings-body">
         {view?.scan?.chainAudits&&Object.keys(view.scan.chainAudits).length>0?
-          <div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Dayanak</th><th>Yön / akış</th><th>Sayfa</th><th>Zincir</th><th>Uygun / alınan</th><th>Greeks geçen / incelenen</th><th>Eleme</th></tr></thead><tbody>
+          <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Zincir denetimi özeti"><table className="fundamental-table"><thead><tr><th>Dayanak</th><th>Yön / akış</th><th>Sayfa</th><th>Zincir</th><th>Uygun / alınan</th><th>Greeks geçen / incelenen</th><th>Eleme</th></tr></thead><tbody>
             {Object.values(view.scan.chainAudits).map(a=><tr key={a.underlying}><td>{a.underlying}</td><td>{a.side} / {a.feed}</td><td>{a.fetch.pages}</td><td>{a.fetch.complete?'Tam':'Eksik / engelli'}</td><td>{a.eligible} / {a.received}</td><td>{a.greekCoverage?a.greekCoverage.passed+' / '+a.greekCoverage.evaluated:'—'}</td><td>{Object.entries(a.rejected).map(([key,count])=>key+': '+count).join(' · ')||'—'}{a.fetch.conflicts>0?' · Çelişki: '+a.fetch.conflicts:''}</td></tr>)}
           </tbody></table></div>:<p>İlk zincir kontrolü bekleniyor.</p>}
         <p>Eksik veya çelişkili zincirlerden yeni öneri üretilmez. Dayanak kökü eşleşmeyen seriler dışarıda bırakılır. Sözleşme büyüklüğü ve teslimat türü ayrıca doğrulanmalıdır.</p>
@@ -228,7 +228,7 @@ export function UsOptions() {
       <PanelHeading title="IV geçmişi ve volatilite kontrolü" description="30 günlük ATM IV · gözlemlenen günlük örnekler" />
       <div className="settings-body">
         <p>Geçmiş yalnızca tamamlanmış zincirlerden oluşur; 52 haftalık Rank/Percentile için en az 200 geçmiş gün ve 330 takvim günü kapsamı gerekir. Yeni veri yoksa eski değer kullanılmaz.</p>
-        {view?.scan?.chainAudits&&<div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Dayanak / yön</th><th>ATM 30G</th><th>Örnek</th><th>IV Rank</th><th>IV Percentile</th><th>HV20 / HV60</th></tr></thead><tbody>{Object.values(view.scan.chainAudits).map(a=>{const v=a.volatilityContext;const f=(n:number|null|undefined)=>n==null?'—':decimal.format(n*100)+'%';return <tr key={a.underlying}><td>{a.underlying} / {a.side}</td><td>{f(v?.atm30)}</td><td>{v?.historyDays??'—'}</td><td>{v?.ivRank==null?'—':decimal.format(v.ivRank)}</td><td>{v?.ivPercentile==null?'—':decimal.format(v.ivPercentile)+'%'}</td><td>{f(v?.hv20)} / {f(v?.hv60)}</td></tr>})}</tbody></table></div>}
+        {view?.scan?.chainAudits&&<div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Volatilite bağlamı"><table className="fundamental-table"><thead><tr><th>Dayanak / yön</th><th>ATM 30G</th><th>Örnek</th><th>IV Rank</th><th>IV Percentile</th><th>HV20 / HV60</th></tr></thead><tbody>{Object.values(view.scan.chainAudits).map(a=>{const v=a.volatilityContext;const f=(n:number|null|undefined)=>n==null?'—':decimal.format(n*100)+'%';return <tr key={a.underlying}><td>{a.underlying} / {a.side}</td><td>{f(v?.atm30)}</td><td>{v?.historyDays??'—'}</td><td>{v?.ivRank==null?'—':decimal.format(v.ivRank)}</td><td>{v?.ivPercentile==null?'—':decimal.format(v.ivPercentile)+'%'}</td><td>{f(v?.hv20)} / {f(v?.hv60)}</td></tr>})}</tbody></table></div>}
       </div>
     </section></>}
     {tab==='settings'&&<><section className="panel">
@@ -244,7 +244,7 @@ export function UsOptions() {
         <p>Yalnızca eksiksiz iz kaydıyla doğrulanan kapanışlar öğrenme örneğidir. Model önerileri puanları, risk limitlerini veya emir kararını değiştirmez. V5-016 tam tarihsel giriş backtesti henüz yok.</p>
         {view?.learning&&<>
           <p>Doğrulanmış örnek: {view.learning.verified} · Reddedilen: {view.learning.rejected} · Eski / etiketsiz: {view.learning.legacyUnverified} · Akış başına son {view.learning.sampleLimit} örnek, 365 gün · Maliyet: {view.learning.feePerContractUsd} USD + {view.learning.slippageBps} bps / yön</p>
-          <div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Strateji / yön / akış</th><th>Grup</th><th>Örnek</th><th>Net başarı</th><th>Ort. net getiri</th><th>Wilson alt sınır</th><th>Test örneği</th><th>Brier temel / model</th><th>Durum</th></tr></thead><tbody>
+          <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Strateji grup başarı istatistikleri"><table className="fundamental-table"><thead><tr><th>Strateji / yön / akış</th><th>Grup</th><th>Örnek</th><th>Net başarı</th><th>Ort. net getiri</th><th>Wilson alt sınır</th><th>Test örneği</th><th>Brier temel / model</th><th>Durum</th></tr></thead><tbody>
           {view.learning.cohorts.map(c=><tr key={c.features.cohortKey}><td>{c.features.strategy} / {c.features.side} / {c.features.feed} / {c.features.stockFeed}</td><td>{c.features.dteBand} · {c.features.deltaBand} · {c.features.volatility} · {c.features.regime}</td><td>{c.samples}</td><td>{decimal.format(c.netWinRate)}%</td><td>{decimal.format(c.meanNetReturnPercent)}%</td><td>{decimal.format(c.wilsonLowerPercent)}%</td><td>{c.holdout}</td><td>{c.baselineBrier===null?'—':greekDecimal.format(c.baselineBrier)} / {c.modelBrier===null?'—':greekDecimal.format(c.modelBrier)}</td><td>{{COLLECTING:'Veri birikiyor',NO_ADVANTAGE:'Üstünlük yok',REVIEW_POSITIVE:'Olumlu inceleme',REVIEW_NEGATIVE:'Olumsuz inceleme'}[c.status]}</td></tr>)}
           </tbody></table></div>
           {!view.learning.cohorts.length&&<p>Henüz doğrulanmış öğrenme grubu yok.</p>}
@@ -266,10 +266,10 @@ export function UsOptions() {
         {backtest&&<>
           <p>Durum: {backtest.state} · {backtest.settings.feed} · {backtest.from.slice(0,10)} – {backtest.through.slice(0,10)} · {backtest.settings.feePerContractUsd} USD / sözleşme / yön · {backtest.settings.slippageBps} bps / yön</p>
           <p>Toplam kabul: {backtest.coverage.admissions} · Yeniden oynatılan: {backtest.coverage.replayed} · Eski: {backtest.coverage.legacy} · Açık: {backtest.coverage.open} · Ölçülemeyen: {backtest.coverage.unmeasured} · İz sınırı: {backtest.coverage.overflow} · Uyuşmazlık: {backtest.coverage.mismatch} · Hesap sınırı: {backtest.coverage.budgetExcluded}</p>
-          <div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Strateji</th><th>İşlem</th><th>Başarı</th><th>Brüt PnL</th><th>Maliyet</th><th>Net PnL</th><th>Ort. getiri</th><th>Profit factor</th><th>Kapanış bazlı düşüş</th></tr></thead><tbody>
+          <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Backtest strateji özeti"><table className="fundamental-table"><thead><tr><th>Strateji</th><th>İşlem</th><th>Başarı</th><th>Brüt PnL</th><th>Maliyet</th><th>Net PnL</th><th>Ort. getiri</th><th>Profit factor</th><th>Kapanış bazlı düşüş</th></tr></thead><tbody>
           {[{strategy:'TOPLAM',metrics:backtest.metrics},...backtest.strategies].map(({strategy,metrics:m})=><tr key={strategy}><td>{strategy}</td><td>{m.trades}</td><td>{m.winRate===null?'—':decimal.format(m.winRate)+'%'}</td><td>{m.trades?money(m.grossPnlUsd):'—'}</td><td>{m.trades?money(m.costsUsd):'—'}</td><td>{m.trades?money(m.netPnlUsd):'—'}</td><td>{m.averageReturnPercent===null?'—':decimal.format(m.averageReturnPercent)+'%'}</td><td>{m.profitFactor===null?'—':decimal.format(m.profitFactor)}</td><td>{money(m.realizedDrawdownUsd)}</td></tr>)}
           </tbody></table></div>
-          <details><summary>Ölçülen işlemler ({backtest.trades.length})</summary><div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Dayanak / yön</th><th>Strateji</th><th>Kapanış</th><th>Adet</th><th>Giriş / çıkış</th><th>Net PnL</th><th>Gözlem</th></tr></thead><tbody>{backtest.trades.map(t=><tr key={t.id}><td>{t.symbol} / {t.side}</td><td>{t.strategy}</td><td>{t.exitReason} · {time.format(new Date(t.closedAt))}</td><td>{t.quantity}</td><td>{money(t.entry)} / {money(t.exit)}</td><td>{money(t.netPnlUsd)}</td><td>{t.observations}</td></tr>)}</tbody></table></div></details>
+          <details><summary>Ölçülen işlemler ({backtest.trades.length})</summary><div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Ölçülen işlemler"><table className="fundamental-table"><thead><tr><th>Dayanak / yön</th><th>Strateji</th><th>Kapanış</th><th>Adet</th><th>Giriş / çıkış</th><th>Net PnL</th><th>Gözlem</th></tr></thead><tbody>{backtest.trades.map(t=><tr key={t.id}><td>{t.symbol} / {t.side}</td><td>{t.strategy}</td><td>{t.exitReason} · {time.format(new Date(t.closedAt))}</td><td>{t.quantity}</td><td>{money(t.entry)} / {money(t.exit)}</td><td>{money(t.netPnlUsd)}</td><td>{t.observations}</td></tr>)}</tbody></table></div></details>
           {backtest.warnings.map(w=><p key={w}>{w}</p>)}
         </>}
       </div>
@@ -278,7 +278,7 @@ export function UsOptions() {
       <PanelHeading title="Dinamik çıkış ve vade yönetimi" description="Break-even · Trailing Stop · Süre sınırı · Vade öncesi çıkış" />
       <div className="settings-body">
         <p>Plan her yeni pozisyon için sabitlenir. Açık pozisyonlarda ayar değişikliği geriye dönük uygulanmaz. Aktif stop yalnızca yükselir; çıkış gözlenen yeni bid fiyatıyla ölçülür, stop fiyatı garanti değildir.</p>
-        <div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Dayanak</th><th>Mod</th><th>İlk / aktif stop</th><th>Gözlenen zirve bid</th><th>Süre sonu</th><th>Vade öncesi gün</th></tr></thead><tbody>
+        <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Dinamik çıkış planları"><table className="fundamental-table"><thead><tr><th>Dayanak</th><th>Mod</th><th>İlk / aktif stop</th><th>Gözlenen zirve bid</th><th>Süre sonu</th><th>Vade öncesi gün</th></tr></thead><tbody>
           {(view?.records??[]).filter(r=>r.status==='OPEN').map(r=><tr key={r.id}><td>{r.symbol}</td><td>{r.exitPlan?.mode??'Eski sabit stop'}</td><td>{money(r.stop)} / {money(r.exitPlan?.activeStop??r.stop)}</td><td>{money(r.exitPlan?.peakBid??null)}</td><td>{r.exitPlan?time.format(new Date(r.exitPlan.timeDeadline)):'—'}</td><td>{r.exitPlan?.policy.exitBeforeExpiryDays??'—'}</td></tr>)}
         </tbody></table></div>
         <p>Vade veya süre sınırına ulaşıldığında yeni ve geçerli normal seans kotasyonu beklenir. Vade sonrasında ölçülemeyen kapanışlar PnL üretmez; otomatik egzersiz veya gerçek emir yok.</p>
@@ -287,7 +287,7 @@ export function UsOptions() {
     {tab==='positions'&&<><section className="panel">
       <PanelHeading title="Açık pozisyonların otonom takibi" description="Yaklaşık 60 saniyelik yenileme hedefi · normal seans · aynı fiyat akışı" />
       <div className="settings-body">
-        <div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Sözleşme</th><th>Son gözlem / durum</th><th>Prim (bid)</th><th>Dayanak</th><th>IV / değişim</th><th>Delta</th><th>Brüt PnL</th><th>Risk uyarıları</th></tr></thead><tbody>
+        <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Açık pozisyonlar"><table className="fundamental-table"><thead><tr><th>Sözleşme</th><th>Son gözlem / durum</th><th>Prim (bid)</th><th>Dayanak</th><th>IV / değişim</th><th>Delta</th><th>Brüt PnL</th><th>Risk uyarıları</th></tr></thead><tbody>
         {(view?.records??[]).filter(r=>r.status==='OPEN').map(r=>{const m=r.monitoring;return <tr key={r.id}><td><button type="button" className="button secondary small" onClick={()=>openCard(r.id)}>{r.contract.symbol}</button></td><td>{m?time.format(new Date(m.observedAt))+' · '+m.state:'İlk takip bekleniyor'}</td><td>{money(m?.bid??null)}</td><td>{money(m?.underlying??null)}</td><td>{m?.iv==null?'—':decimal.format(m.iv*100)+'%'} / {m?.ivChangePoints==null?'—':decimal.format(m.ivChangePoints)+' puan'}</td><td>{m?.greeks?.delta==null?'—':greekDecimal.format(m.greeks.delta)}</td><td>{money(m?.unrealizedPnlUsd??null)}</td><td>{m?.alerts.join(' · ')||'—'}</td></tr>})}
         </tbody></table></div>
         <p>Son gözlemdeki değerler anlık gerçekleşme garantisi değildir; model hesaplanma zamanı bilinmiyor. Veri eksikliğinde güncel değer boş bırakılır. Risk uyarıları bilgi amaçlı; ayrı dinamik çıkış motoru aktif stopu ve süre/vade kurallarını uygular.</p>
@@ -300,11 +300,11 @@ export function UsOptions() {
           const p=view.portfolio
           return <>
             <p>Durum: {({NOT_STARTED:'İlk işlem bekleniyor',READY:'Güncel',INCOMPLETE_VALUATION:'Değerleme eksik',INTEGRITY_ERROR:'Muhasebe hatası — yeni işlem kapalı'})[p.state]} · {time.format(new Date(p.observedAt))}</p>
-            <div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Başlangıç sermayesi</th><th>Kullanılabilir nakit</th><th>Açık maliyet</th><th>Açık değer</th><th>Portföy değeri</th></tr></thead><tbody><tr><td>{money(p.initialCapitalUsd)}</td><td>{money(p.cashUsd)}</td><td>{money(p.openCostUsd)}</td><td>{money(p.openValueUsd)}</td><td>{money(p.equityUsd)}</td></tr></tbody></table></div>
-            <div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Gerçekleşmiş PnL</th><th>Gerçekleşmemiş PnL</th><th>Toplam PnL</th><th>Getiri</th><th>İhtiyatlı değer alt sınırı</th></tr></thead><tbody><tr><td>{money(p.realizedPnlUsd)}</td><td>{money(p.unrealizedPnlUsd)}</td><td>{money(p.totalPnlUsd)}</td><td>{p.returnPercent===null?'—':decimal.format(p.returnPercent)+'%'}</td><td>{money(p.conservativeEquityUsd)}</td></tr></tbody></table></div>
+            <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Portföy özeti"><table className="fundamental-table"><thead><tr><th>Başlangıç sermayesi</th><th>Kullanılabilir nakit</th><th>Açık maliyet</th><th>Açık değer</th><th>Portföy değeri</th></tr></thead><tbody><tr><td>{money(p.initialCapitalUsd)}</td><td>{money(p.cashUsd)}</td><td>{money(p.openCostUsd)}</td><td>{money(p.openValueUsd)}</td><td>{money(p.equityUsd)}</td></tr></tbody></table></div>
+            <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="PnL özeti"><table className="fundamental-table"><thead><tr><th>Gerçekleşmiş PnL</th><th>Gerçekleşmemiş PnL</th><th>Toplam PnL</th><th>Getiri</th><th>İhtiyatlı değer alt sınırı</th></tr></thead><tbody><tr><td>{money(p.realizedPnlUsd)}</td><td>{money(p.unrealizedPnlUsd)}</td><td>{money(p.totalPnlUsd)}</td><td>{p.returnPercent===null?'—':decimal.format(p.returnPercent)+'%'}</td><td>{money(p.conservativeEquityUsd)}</td></tr></tbody></table></div>
             <p>Açık {p.openCount} · Ölçülen kapanış {p.closedMeasuredCount} · Eski portföy dışı kayıt {p.legacyRecords} · Eski kotasyon {p.staleMarks} · Ölçülemeyen vade {p.unresolvedExpiries} ({money(p.unresolvedCostUsd)} ayrılmış maliyet)</p>
             <p>Komisyon/slippage modeli henüz yok; ask giriş, bid çıkış ve değerleme. Güncel olmayan değerler toplam PnL olarak gösterilmez. {p.reasons.join(' · ')}</p>
-            <details><summary>Son 60 nakit hareketi</summary><div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Zaman</th><th>Kayıt</th><th>Hareket</th><th>Nakit değişimi</th><th>Gerçekleşen PnL</th></tr></thead><tbody>{p.movements.map(m=><tr key={m.recordId+'/'+m.kind}><td>{time.format(new Date(m.at))}</td><td>{m.recordId}</td><td>{({BUY:'Prim ödemesi',SELL:'Ölçülen çıkış',UNMEASURED:'Vade ölçülemedi'})[m.kind]}</td><td>{money(m.cashChangeUsd)}</td><td>{money(m.realizedPnlUsd)}</td></tr>)}</tbody></table></div></details>
+            <details><summary>Son 60 nakit hareketi</summary><div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Son 60 nakit hareketi"><table className="fundamental-table"><thead><tr><th>Zaman</th><th>Kayıt</th><th>Hareket</th><th>Nakit değişimi</th><th>Gerçekleşen PnL</th></tr></thead><tbody>{p.movements.map(m=><tr key={m.recordId+'/'+m.kind}><td>{time.format(new Date(m.at))}</td><td>{m.recordId}</td><td>{({BUY:'Prim ödemesi',SELL:'Ölçülen çıkış',UNMEASURED:'Vade ölçülemedi'})[m.kind]}</td><td>{money(m.cashChangeUsd)}</td><td>{money(m.realizedPnlUsd)}</td></tr>)}</tbody></table></div></details>
           </>
         })():<p>Portföy verisi bekleniyor.</p>}
         <p>İlk işlemde sermaye sabitlenir. Sonraki risk ayarı değişiklikleri nakit eklemez. Eski öneriler geriye dönük fonlanmaz.</p>
@@ -320,14 +320,14 @@ export function UsOptions() {
           <p>{view.risk.dailyLocked?'Günlük zarar kilidi aktif.':view.risk.reasons.length?'Yeni öneri engelli.':'Genel risk kapısı açık.'} {view.risk.reasons.join(' · ')}</p>
         </>}
         <p>Bu günlük net PnL değildir. Risk referansı başlangıç portföy sermayesini aşamaz; yeni pozisyon ayrıca kullanılabilir nakitle sınırlıdır. Eski miktarsız kayıtlar ve eksik korelasyon ihtiyatlı ele alınır.</p>
-        {view?.scan?.chainAudits&&<div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Dayanak</th><th>Risk incelenen</th><th>Geçen</th><th>Seçilen adet</th><th>Engeller</th></tr></thead><tbody>{Object.values(view.scan.chainAudits).filter(a=>a.riskSummary).map(a=><tr key={a.underlying}><td>{a.underlying}</td><td>{a.riskSummary!.evaluated}</td><td>{a.riskSummary!.passed}</td><td>{a.riskSummary!.bestQuantity??'—'}</td><td>{Object.entries(a.riskSummary!.rejected).map(([k,v])=>k+': '+v).join(' · ')||'—'}</td></tr>)}</tbody></table></div>}
+        {view?.scan?.chainAudits&&<div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Risk denetimi özeti"><table className="fundamental-table"><thead><tr><th>Dayanak</th><th>Risk incelenen</th><th>Geçen</th><th>Seçilen adet</th><th>Engeller</th></tr></thead><tbody>{Object.values(view.scan.chainAudits).filter(a=>a.riskSummary).map(a=><tr key={a.underlying}><td>{a.underlying}</td><td>{a.riskSummary!.evaluated}</td><td>{a.riskSummary!.passed}</td><td>{a.riskSummary!.bestQuantity??'—'}</td><td>{Object.entries(a.riskSummary!.rejected).map(([k,v])=>k+': '+v).join(' · ')||'—'}</td></tr>)}</tbody></table></div>}
       </div>
     </section></>}
     {tab==='decisions'&&<><section className="panel">
       <PanelHeading title="Nihai opsiyon karar motoru" description="100 puan · 70 puan öneri eşiği · Bağımsız veto kapıları" />
       <div className="settings-body">
         <p>Teknik 25 · Greeks 20 · Volatilite 20 · Likidite 15 · Piyasa 10 · Kâr/risk 10. Puan, kazanma olasılığı değildir. Eksik IV geçmişi ek puan almaz. Veto puandan önce gelir.</p>
-        {view?.scan?.chainAudits&&<div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Dayanak</th><th>Puanlanan</th><th>Eşiği geçen</th><th>Veto</th><th>En iyi adaylar</th></tr></thead><tbody>{Object.values(view.scan.chainAudits).filter(a=>a.scoreSummary).map(a=><tr key={a.underlying}><td>{a.underlying}</td><td>{a.scoreSummary!.evaluated}</td><td>{a.scoreSummary!.qualified}</td><td>{a.scoreSummary!.vetoed}</td><td>{a.scoreSummary!.best.map(item=>item.symbol+' '+(item.score.total===null?'VETO':decimal.format(item.score.total))+' · '+item.score.status).join(' / ')}</td></tr>)}</tbody></table></div>}
+        {view?.scan?.chainAudits&&<div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Puanlama denetimi özeti"><table className="fundamental-table"><thead><tr><th>Dayanak</th><th>Puanlanan</th><th>Eşiği geçen</th><th>Veto</th><th>En iyi adaylar</th></tr></thead><tbody>{Object.values(view.scan.chainAudits).filter(a=>a.scoreSummary).map(a=><tr key={a.underlying}><td>{a.underlying}</td><td>{a.scoreSummary!.evaluated}</td><td>{a.scoreSummary!.qualified}</td><td>{a.scoreSummary!.vetoed}</td><td>{a.scoreSummary!.best.map(item=>item.symbol+' '+(item.score.total===null?'VETO':decimal.format(item.score.total))+' · '+item.score.status).join(' / ')}</td></tr>)}</tbody></table></div>}
         <p>İlk kural sürümü; eşik ve ağırlıkların tarihsel performans doğrulaması bekleniyor.</p>
       </div>
     </section></>}
@@ -335,14 +335,14 @@ export function UsOptions() {
       <PanelHeading title="Sözleşme seçimi ve likidite" description="Standart teslimat · Open Interest · Önceki seans hacmi · Kotasyon miktarı" />
       <div className="settings-body">
         <p>Başlangıç kapıları: OI ≥100, önceki seans hacmi ≥20, iki taraflı miktar ≥1, makas en çok %15 veya daha sıkı profil sınırı. Standart 100 hisse teslimatı ve 100 çarpan doğrulanır.</p>
-        {view?.scan?.chainAudits&&<div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Dayanak</th><th>Ön eleme</th><th>Likidite geçen</th><th>Hacim tarihi</th><th>Engel</th></tr></thead><tbody>{Object.values(view.scan.chainAudits).filter(a=>a.liquidity).map(a=><tr key={a.underlying}><td>{a.underlying}</td><td>{a.liquidity!.shortlisted}</td><td>{a.liquidity!.passed}</td><td>{a.liquidity!.volumeDay??'—'}</td><td>{a.liquidity!.sourceError??(Object.entries(a.liquidity!.rejected).map(([key,n])=>key+': '+n).join(' · ')||'—')}</td></tr>)}</tbody></table></div>}
+        {view?.scan?.chainAudits&&<div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Likidite denetimi özeti"><table className="fundamental-table"><thead><tr><th>Dayanak</th><th>Ön eleme</th><th>Likidite geçen</th><th>Hacim tarihi</th><th>Engel</th></tr></thead><tbody>{Object.values(view.scan.chainAudits).filter(a=>a.liquidity).map(a=><tr key={a.underlying}><td>{a.underlying}</td><td>{a.liquidity!.shortlisted}</td><td>{a.liquidity!.passed}</td><td>{a.liquidity!.volumeDay??'—'}</td><td>{a.liquidity!.sourceError??(Object.entries(a.liquidity!.rejected).map(([key,n])=>key+': '+n).join(' · ')||'—')}</td></tr>)}</tbody></table></div>}
         <p>En fazla 100 ön adayın geçmiş hacmi toplu sorgulanır. Eksik veriler sıfır kabul edilmez. İlk kural eşikleri backtest bekliyor.</p>
       </div>
     </section></>}
     {tab==='decisions'&&<><section className="panel">
       <PanelHeading title="Bağımsız opsiyon stratejileri" description="15 dakikalık kapanmış dayanak mumları · CALL ve PUT · İlk kural sürümü" />
       <div className="settings-body">
-        <div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Strateji</th><th>CALL tetikleri</th><th>PUT tetikleri</th><th>Birincil seçim</th></tr></thead><tbody>
+        <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Strateji tetikleri"><table className="fundamental-table"><thead><tr><th>Strateji</th><th>CALL tetikleri</th><th>PUT tetikleri</th><th>Birincil seçim</th></tr></thead><tbody>
           {usOptionStrategyIds.map(id=>{
             const evidence=Object.values(view?.scan?.directions??{}).filter(item=>item.version==='option-setups-v1')
             const ready=!!view?.scan?.marketContext&&view.scan.marketContext.state!=='INSUFFICIENT'
@@ -360,10 +360,10 @@ export function UsOptions() {
           <p>Katalog: {({READY:'Güncel',STALE:'Eski · yeni öneri engelli',UNAVAILABLE:'Veri bekleniyor'})[view.universe.state]} · {view.universe.observedAt?time.format(new Date(view.universe.observedAt)):'—'}</p>
           <p>Opsiyona uygunluğu doğrulanan Top 100 hisseleri: {view.universe.state==='READY'?view.universe.stocks.filter(row=>row.eligibility==='OPTIONABLE').length:'—'} · Katalogda eşleşen: {view.universe.stocks.length}</p>
           {view.universe.error&&<p role="status">{view.universe.error}</p>}
-          <div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>ETF</th><th>Kotasyon borsası</th><th>Opsiyon uygunluğu</th></tr></thead><tbody>
+          <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="ETF opsiyon uygunluğu"><table className="fundamental-table"><thead><tr><th>ETF</th><th>Kotasyon borsası</th><th>Opsiyon uygunluğu</th></tr></thead><tbody>
             {view.universe.etfs.map(row=><tr key={row.symbol}><td>{row.symbol}</td><td>{row.asset?.listingExchange??'—'}</td><td>{view.universe?.state!=='READY'?'Doğrulanmadı':row.asset?.eligibility==='OPTIONABLE'?'Uygun':row.asset?.eligibility==='NOT_OPTIONABLE'?'Uygun değil':'Bilinmiyor'}</td></tr>)}
           </tbody></table></div>
-          <details><summary>Top 100 hisse uygunluğu</summary><div className="fundamental-table-wrap"><table className="fundamental-table"><thead><tr><th>Hisse</th><th>Borsa</th><th>Durum</th></tr></thead><tbody>
+          <details><summary>Top 100 hisse uygunluğu</summary><div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Top 100 hisse uygunluğu"><table className="fundamental-table"><thead><tr><th>Hisse</th><th>Borsa</th><th>Durum</th></tr></thead><tbody>
             {view.universe.stocks.map(row=><tr key={row.symbol}><td>{row.symbol}</td><td>{row.listingExchange}</td><td>{view.universe?.state!=='READY'?'Doğrulanmadı':row.eligibility==='OPTIONABLE'?'Uygun':row.eligibility==='NOT_OPTIONABLE'?'Uygun değil':'Bilinmiyor'}</td></tr>)}
           </tbody></table></div></details>
         </>:<p>Opsiyon varlık kataloğu bekleniyor.</p>}
@@ -445,7 +445,7 @@ export function UsOptions() {
         </div>
         <button type="button" className="button secondary small" onClick={()=>setFilters(emptyOptionFilter)}>Filtreleri temizle</button>
         <p>{archive.length} / {view?.records.length??0} kayıt · tüm açık ve son 60 kapalı</p>
-        {archive.length ? <div className="fundamental-table-wrap"><table className="fundamental-table">
+        {archive.length ? <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Sanal takip arşivi"><table className="fundamental-table">
           <thead><tr><th scope="col">Dayanak ve sözleşme</th><th scope="col">Vade</th><th scope="col">Sanal sonuç</th>
             <th scope="col">Dayanak yönü</th><th scope="col">Detay</th></tr></thead>
           <tbody>{archive.map(record => <tr key={record.id}>
@@ -469,7 +469,7 @@ export function UsOptions() {
         {chain.truncated && <p>Zincir eksik veya veri bütünlüğü geçersiz; öneride kullanılamaz.</p>}
         {chain.fetchEvidence&&<p>Sayfa: {chain.fetchEvidence.pages} · Alınan: {chain.fetchEvidence.uniqueCount} · Kök dışı: {chain.fetchEvidence.excludedRoot} · Çelişki: {chain.fetchEvidence.conflicts}</p>}
         {rows.length ? <>
-          <div className="fundamental-table-wrap"><table className="fundamental-table">
+          <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Opsiyon zinciri satırları"><table className="fundamental-table">
             <thead><tr><th scope="col">Sözleşme</th><th scope="col">Yön</th><th scope="col">Kullanım fiyatı</th>
               <th scope="col">Alış / miktar</th><th scope="col">Satış / miktar</th><th scope="col">IV</th><th scope="col">Delta</th><th scope="col">Gamma</th><th scope="col">Theta</th><th scope="col">Vega</th><th scope="col">Rho</th><th scope="col">Kotasyon zamanı</th></tr></thead>
             <tbody>{rows.slice(page * pageSize, (page + 1) * pageSize).map(row => <tr key={row.symbol}>
@@ -502,14 +502,14 @@ function OptionCard({ record }: { record: UsOptionRecommendation }) {
     <div className="settings-body">
       <p>{record.strategy} · {record.strategyVersion} · {record.reason}</p>
       {record.learningEvidence&&<p>Giriş anındaki gölge model: {record.learningEvidence.cohort?record.learningEvidence.cohort.status+' · n='+record.learningEvidence.cohort.samples+' · düzeltilmiş net başarı tahmini %'+decimal.format(record.learningEvidence.cohort.estimatedWinPercent):'Karşılaştırılabilir doğrulanmış veri yok'} · Karara etkisi yok.</p>}
-      {record.exitPlan&&<div className="fundamental-table-wrap">
+      {record.exitPlan&&<div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Dinamik çıkış planı">
         <h4>Dinamik çıkış planı · {record.exitPlan.mode}</h4>
         <p>İlk stop: {money(record.exitPlan.initialStop)} · Aktif stop: {money(record.exitPlan.activeStop)} · Zirve bid: {money(record.exitPlan.peakBid)} · Kapanış gerekçesi: {record.exitPlan.reason??'—'}</p>
         <p>Break-even {record.exitPlan.policy.breakEvenEnabled?'%'+record.exitPlan.policy.breakEvenTriggerPercent:'Kapalı'} · Trailing {record.exitPlan.policy.trailingEnabled?'%'+record.exitPlan.policy.trailingTriggerPercent+' / mesafe %'+record.exitPlan.policy.trailingDistancePercent:'Kapalı'} · Süre sonu: {time.format(new Date(record.exitPlan.timeDeadline))} · Vade öncesi {record.exitPlan.policy.exitBeforeExpiryDays} gün</p>
         <details><summary>Stop değişiklikleri ({record.exitPlan.changes.length})</summary><table className="fundamental-table"><thead><tr><th>Zaman</th><th>Önceki stop</th><th>Yeni stop</th><th>Mod</th></tr></thead><tbody>{record.exitPlan.changes.slice().reverse().map(change=><tr key={change.quoteAt}><td>{time.format(new Date(change.at))}</td><td>{money(change.from)}</td><td>{money(change.to)}</td><td>{change.mode}</td></tr>)}</tbody></table></details>
         <p>Brüt başa baş, komisyon dahil değildir. Gap ve kayma nedeniyle aktif stopun altında çıkış olabilir.</p>
       </div>}
-      {record.monitoring&&<div className="fundamental-table-wrap">
+      {record.monitoring&&<div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Son pozisyon gözlemi">
         <h4>Son pozisyon gözlemi: {record.monitoring.state} · {time.format(new Date(record.monitoring.observedAt))}</h4>
         <p>Kaynak: {record.monitoring.source} · Kotasyon: {record.monitoring.quoteAt?time.format(new Date(record.monitoring.quoteAt)):'—'} · Bid/ask: {money(record.monitoring.bid)} / {money(record.monitoring.ask)} · Dayanak: {money(record.monitoring.underlying)}</p>
         <p>IV: {record.monitoring.iv===null?'—':decimal.format(record.monitoring.iv*100)+'%'} · IV değişimi: {record.monitoring.ivChangePoints===null?'—':decimal.format(record.monitoring.ivChangePoints)+' puan'} · Vade: {record.monitoring.daysToExpiry} gün · Kalan prim değeri riski: {money(record.monitoring.remainingPremiumRiskUsd)}</p>
@@ -519,18 +519,18 @@ function OptionCard({ record }: { record: UsOptionRecommendation }) {
         <details><summary>Son 20 fiyat ve model gözlemi</summary><table className="fundamental-table"><thead><tr><th>Kotasyon</th><th>Bid</th><th>Dayanak</th><th>IV</th><th>Delta</th></tr></thead><tbody>{record.monitoring.points.slice(-20).reverse().map(p=><tr key={p.quoteAt}><td>{time.format(new Date(p.quoteAt))}</td><td>{money(p.bid)}</td><td>{money(p.underlying)}</td><td>{p.iv===null?'—':decimal.format(p.iv*100)+'%'}</td><td>{p.delta===null?'—':greekDecimal.format(p.delta)}</td></tr>)}</tbody></table></details>
       </div>}
       {record.portfolioEntry?<p>Sanal portföy: {record.portfolioEntry.quantity} sözleşme · Giriş maliyeti {money(record.portfolioEntry.costUsd)} · {record.status==='OPEN'?'Açık':record.exitBid===null?'Çıkış ölçülemedi':'Ölçülen brüt PnL '+money(Math.round((record.exitBid*record.portfolioEntry.multiplier*record.portfolioEntry.quantity-record.portfolioEntry.costUsd)*100)/100)}</p>:<p>Eski takip kaydı · Sanal USD portföyüne dahil değil.</p>}
-      {record.riskEvidence&&<div className="fundamental-table-wrap">
+      {record.riskEvidence&&<div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Risk ve pozisyon büyüklüğü">
         <h4>Risk ve pozisyon büyüklüğü</h4><p>Sözleşme adedi: {record.riskEvidence.quantity} · Toplam prim: {money(record.riskEvidence.premiumUsd)} · Azami prim kaybı: {money(record.riskEvidence.maximumLossUsd)} · Planlanan stop kaybı: {money(record.riskEvidence.plannedStopLossUsd)}</p>
         <p>Korelasyonlu mevcut prim: {money(record.riskEvidence.correlatedPremiumUsd)} · Bilinmeyen korelasyon: {record.riskEvidence.unknownCorrelationCount} · En yüksek yönlü korelasyon: {record.riskEvidence.maxSignedCorrelation===null?'—':decimal.format(record.riskEvidence.maxSignedCorrelation)}. Komisyon hariç; stop garanti değildir.</p>
       </div>}
-      {record.scoreEvidence&&<div className="fundamental-table-wrap">
+      {record.scoreEvidence&&<div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Nihai karar ve puanlama">
         <h4>Nihai karar: {record.scoreEvidence.total===null?'VETO':decimal.format(record.scoreEvidence.total)+'/100'}</h4>
         {record.scoreEvidence.components&&<table className="fundamental-table"><thead><tr><th>Teknik /25</th><th>Greeks /20</th><th>IV /20</th><th>Likidite /15</th><th>Piyasa /10</th><th>Kâr/risk /10</th></tr></thead><tbody><tr>{Object.values(record.scoreEvidence.components).map((value,i)=><td key={i}>{decimal.format(value)}</td>)}</tr></tbody></table>}
         <p>Dayanak K/R: {record.scoreEvidence.underlyingRewardRisk===null?'—':decimal.format(record.scoreEvidence.underlyingRewardRisk)} · Makas stresli prim K/R: {record.scoreEvidence.premiumRewardRisk===null?'—':decimal.format(record.scoreEvidence.premiumRewardRisk)} · Eşik {record.scoreEvidence.threshold}</p>
         {record.scoreEvidence.missing.length>0&&<p>Eksik alt göstergeler: {record.scoreEvidence.missing.join(', ')}</p>}
         {record.scoreEvidence.reasons.map(reason=><p key={reason}>{reason}</p>)}
       </div>}
-      {record.liquidityEvidence&&<div className="fundamental-table-wrap">
+      {record.liquidityEvidence&&<div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Sözleşme likiditesi">
         <h4>Sözleşme likiditesi</h4><p>OI: {record.liquidityEvidence.openInterest} ({record.liquidityEvidence.openInterestDate}) · Önceki seans hacmi: {record.liquidityEvidence.previousSessionVolume} ({record.liquidityEvidence.volumeDay}) · Alış/satış miktarı: {record.liquidityEvidence.bidSize}/{record.liquidityEvidence.askSize} · Likidite puanı: {decimal.format(record.liquidityEvidence.liquidityScore)}/100</p>
         <p>Çarpan: {record.liquidityEvidence.multiplier} · Teslimat: {record.liquidityEvidence.deliverableShares} hisse · Bir sözleşme prim maliyeti: {money(record.liquidityEvidence.premiumCostUsd)} · Makas maliyeti: {money(record.liquidityEvidence.spreadCostUsd)} · Vade: {record.liquidityEvidence.dte} gün</p>
         <p>{record.liquidityEvidence.indicative?'Gösterge fiyatı/miktarı; gerçek emir defteri veya gerçekleşme garantisi değildir.':'OPRA kotasyonu; gerçekleşme garantisi değildir.'} Komisyon hariç.</p>
@@ -560,7 +560,7 @@ function OptionCard({ record }: { record: UsOptionRecommendation }) {
 
 function VolatilityPanel({evidence:v}:{evidence:NonNullable<UsOptionRecommendation['volatilityEvidence']>}){
  const c=v.context,iv=(n:number|null)=>n===null?'—':decimal.format(n*100)+'%'
- return <div className="fundamental-table-wrap">
+ return <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="IV ve gerçekleşmiş volatilite">
   <h4>IV ve gerçekleşmiş volatilite</h4>
   <table className="fundamental-table"><thead><tr><th>Sözleşme IV</th><th>ATM 30G IV</th><th>IV Rank</th><th>IV Percentile</th><th>HV20 / HV60</th><th>IV/HV20</th></tr></thead><tbody><tr><td>{iv(v.contractIv)}</td><td>{iv(c.atm30)}</td><td>{c.ivRank===null?'—':decimal.format(c.ivRank)}</td><td>{c.ivPercentile===null?'—':decimal.format(c.ivPercentile)+'%'}</td><td>{iv(c.hv20)} / {iv(c.hv60)}</td><td>{v.ivHv20===null?'—':decimal.format(v.ivHv20)+'x'}</td></tr></tbody></table>
   <p>Geçmiş: {c.historyDays} günlük gözlem / {c.historySpanDays} takvim günü · {c.historyStatus==='READY'?'Yeterli':c.historyStatus==='FLAT'?'Sabit seri':'Yetersiz veya mevcut ATM örneği yok'}. CALL/PUT ve veri akışları ayrı.</p>
@@ -570,7 +570,7 @@ function VolatilityPanel({evidence:v}:{evidence:NonNullable<UsOptionRecommendati
 }
 
 function GreeksPanel({evidence:g}:{evidence:NonNullable<UsOptionRecommendation['greeksEvidence']>}){
-  return <div className="fundamental-table-wrap">
+  return <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Greeks duyarlılık analizi">
     <h4>Greeks duyarlılık analizi</h4>
     <table className="fundamental-table"><thead><tr><th>Delta</th><th>Gamma</th><th>Theta</th><th>Vega</th><th>Rho</th></tr></thead><tbody><tr>{(['delta','gamma','theta','vega','rho'] as const).map(key=><td key={key}>{greekDecimal.format(g[key])}</td>)}</tr></tbody></table>
     <p>Dayanak ±%{g.shockPercent} senaryosu · Yön lehine {money(g.favorablePremiumChange)} · Yön aleyhine {money(g.adversePremiumChange)} · Delta değişimi {greekDecimal.format(g.deltaChange)} · Gamma hassasiyeti {g.gammaRisk==='HIGH'?'Yüksek':'Normal'}</p>

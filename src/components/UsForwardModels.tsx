@@ -74,7 +74,7 @@ export function UsForwardModels({ cohorts }: { cohorts: UsForwardView['cohorts']
         {' · Değerlendirme '}{model.evaluateFrom} – {model.evaluateThrough}</p>
       <p>İleri örnek {evaluation.sample} / {evaluation.sessions} seans · Brier referans {show(evaluation.baselineBrier)}
         {' · Model '}{show(evaluation.modelBrier)}{' · Seans başına ortalama Brier iyileşmesi '}{show(evaluation.pairedSessionGain)}</p>
-      <div className="fundamental-table-wrap"><table className="fundamental-table">
+      <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Karar puanı ve model olasılığı dağılımı"><table className="fundamental-table">
         <thead><tr><th scope="col">Karar puanı</th><th scope="col">Eğitim örneği</th><th scope="col">Model olasılığı</th>
           <th scope="col">İstatistik puanı önizlemesi</th></tr></thead>
         <tbody>{model.buckets.map((bucket, index) => <tr key={bucket.minimum}>

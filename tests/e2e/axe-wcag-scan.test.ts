@@ -59,9 +59,12 @@ async function newThemedPage(ctx: BrowserContext, theme: 'dark' | 'light'): Prom
   return page
 }
 
-function formatViolations(route: string, violations: { id: string; impact?: string | null; nodes: unknown[]; help: string }[]): string {
+function formatViolations(route: string, violations: { id: string; impact?: string | null; nodes: { target: string[]; failureSummary?: string | null }[]; help: string }[]): string {
   return violations
-    .map((v) => `  [${v.impact ?? 'bilinmiyor'}] ${v.id} (${v.nodes.length} node) -- ${v.help}`)
+    .map((v) => {
+      const targets = v.nodes.map((n) => `    - ${n.target.join(' ')}${n.failureSummary ? ` (${n.failureSummary.replace(/\n/g, ' ')})` : ''}`).join('\n')
+      return `  [${v.impact ?? 'bilinmiyor'}] ${v.id} (${v.nodes.length} node) -- ${v.help}\n${targets}`
+    })
     .join('\n')
 }
 

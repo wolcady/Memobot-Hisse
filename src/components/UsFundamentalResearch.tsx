@@ -47,7 +47,7 @@ export function UsFundamentalResearch({ symbol, fiscalEnd }: { symbol: string; f
       <h4>OpenBB · SEC karşılaştırması</h4>
       <p>{view.openbb.fiscalEnd} · USD · OpenBB SEC {view.openbb.version} · {time.format(new Date(view.openbb.at))}</p>
       <p>OpenBB ilk yıllık bildirimi kullanır. Sonraki düzeltmeler ve alan eşleştirmeleri fark oluşturabilir.</p>
-      <div className="fundamental-table-wrap"><table className="fundamental-table">
+      <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="OpenBB SEC karşılaştırması"><table className="fundamental-table">
         <thead><tr><th scope="col">Ölçüm</th><th scope="col">SEC EDGAR</th><th scope="col">OpenBB</th><th scope="col">Fark</th></tr></thead>
         <tbody>{view.openbb.comparisons.map(row => <tr key={row.metric}>
           <th scope="row">{usResearchMetrics[row.metric]}</th><td>{value(row.edgar)}</td><td>{value(row.openbb)}</td>

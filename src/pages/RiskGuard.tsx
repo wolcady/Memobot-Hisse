@@ -35,7 +35,7 @@ export function RiskGuard() {
 
       <section className="panel">
         <PanelHeading title="Mevcut durum" description="Kapsam başına tek kayıt: GLOBAL ve üç motor." />
-        <div className="fundamental-table-wrap">
+        <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Mevcut durum">
           <table className="fundamental-table">
             <thead><tr><th>Kapsam</th><th>Durum</th><th>Zaman</th><th>Kim</th><th>Gerekçe</th></tr></thead>
             <tbody>
@@ -84,7 +84,7 @@ export function RiskGuard() {
 
       <section className="panel">
         <PanelHeading title="Geçmiş" description="Append-only; son 50 işlem. Hiçbir kayıt silinmez." />
-        <div className="fundamental-table-wrap">
+        <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Geçmiş">
           <table className="fundamental-table">
             <thead><tr><th>Tür</th><th>Kapsam</th><th>Zaman</th><th>Kim</th><th>Gerekçe</th></tr></thead>
             <tbody>

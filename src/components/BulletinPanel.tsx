@@ -102,7 +102,7 @@ export function BulletinPanel() {
                   <ul className="bulletin-points">{signals.map(({ text, tableOpinion }) =>
                     <li key={text}><strong>{tableOpinion?.opinion}</strong> · {text}</li>)}</ul>
                 </details>}
-                {Boolean(item.analysis?.transactions.length) && <div className="fundamental-table-wrap">
+                {Boolean(item.analysis?.transactions.length) && <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Günlük geri alım ve satım işlemleri">
                   <table className="fundamental-table">
                     <caption>Günlük geri alım ve satım işlemleri</caption>
                     <thead><tr><th>Hisse</th><th>Tür</th><th>Pay</th><th>Ortalama fiyat</th></tr></thead>

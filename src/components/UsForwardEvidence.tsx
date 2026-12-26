@@ -46,7 +46,7 @@ export function UsForwardEvidence() {
           {' · Geç tamamlanan '}{view.totals.late}{' · Eksik veri '}{view.totals.insufficient}{' · Giriş oluşmayan '}{view.totals.noTrigger}</p>
         {!!view.cohorts.length && <>
           <h3>Zamanında tamamlanan örnekler</h3>
-          <div className="fundamental-table-wrap"><table className="fundamental-table">
+          <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Zamanında tamamlanan örnekler"><table className="fundamental-table">
             <thead><tr><th scope="col">Strateji ve sürümler</th><th scope="col">Akış</th><th scope="col">Örnek / seans</th>
               <th scope="col">Başarı</th><th scope="col">Ortalama net R</th><th scope="col">İhtiyatlı stop</th></tr></thead>
             <tbody>{view.cohorts.map(row => <tr key={row.id}>
@@ -72,7 +72,7 @@ export function UsForwardEvidence() {
         </details>) : <p>Henüz karşılaştırılabilir gölge mod kapanışı yok.</p>}
         {view.records.length ? <>
           <h3>Son {view.records.length} kurulum</h3>
-          <div className="fundamental-table-wrap"><table className="fundamental-table">
+          <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Son kurulumlar"><table className="fundamental-table">
             <thead><tr><th scope="col">Sembol ve yayın</th><th scope="col">Giriş / stop / hedef (USD)</th><th scope="col">Sonuç</th>
               <th scope="col">Net R / SPY</th><th scope="col">Gözlem zamanı</th></tr></thead>
             <tbody>{view.records.map(row => <tr key={row.id}>

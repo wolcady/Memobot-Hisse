@@ -59,7 +59,7 @@ export function QuantMarket() {
         {market.error && <p className="muted"><AlertTriangle size={14} /> {market.error}</p>}
         {!snapshot && !market.error && <p className="muted">Henüz anlık görüntü alınmadı. "Anlık görüntü al" düğmesine basın.</p>}
         {indexes && (
-          <div className="fundamental-table-wrap">
+          <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Endeks tablosu">
             <table className="fundamental-table">
               <thead><tr><th>Endeks</th><th>Nominal (TRY)</th><th>USD bazlı</th><th>Enflasyon düzeltmeli</th></tr></thead>
               <tbody>
@@ -76,7 +76,7 @@ export function QuantMarket() {
           </div>
         )}
         {breadth && (
-          <div className="fundamental-table-wrap">
+          <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Piyasa genişliği">
             <table className="fundamental-table">
               <thead><tr><th>Grup</th><th>Uygun</th><th>Kapsanan</th><th>Yükselen</th><th>Düşen</th><th>Medyan getiri</th></tr></thead>
               <tbody>
@@ -95,7 +95,7 @@ export function QuantMarket() {
           </div>
         )}
         {sectors && sectors.length > 0 && (
-          <div className="fundamental-table-wrap">
+          <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Sektör dağılımı">
             <table className="fundamental-table">
               <thead><tr><th>Sektör</th><th>Uygun</th><th>Kapsanan</th><th>Yükselen payı</th><th>Medyan getiri</th></tr></thead>
               <tbody>
@@ -126,7 +126,7 @@ export function QuantMarket() {
           <p className="muted"><Badge tone="orange">Bilanço eksik</Badge> {factorBody.fundamentalFactors.reason}</p>
         )}
         {factorBody?.rows && factorBody.rows.length > 0 && (
-          <div className="fundamental-table-wrap">
+          <div className="fundamental-table-wrap" role="region" tabIndex={0} aria-label="Faktör tablosu">
             <table className="fundamental-table">
               <thead><tr><th>Sembol</th><th>Momentum 20</th><th>Dönüş 1</th><th>Oynaklık 20</th><th>SMA20 farkı</th><th>Hacim (göreli)</th></tr></thead>
               <tbody>
