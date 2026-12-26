@@ -32,6 +32,7 @@ import {
 import * as nodeOs from 'node:os'
 import { homedir } from 'node:os'
 import { basename, join, resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import {
   assertBackupManifestComplete,
   assertRestoreIsSafe,
@@ -284,7 +285,11 @@ function selfTest() {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+// `file://${process.argv[1]}` breaks on Windows (backslashes, missing host/slash normalization),
+// which silently skipped main() there -- a real bug caught by a failed host run, not this sandbox
+// (Linux path separators happened to make the broken comparison pass). pathToFileURL is the
+// correct, platform-safe way to compare "am I the entry module" on every OS.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   main().catch(error => {
     console.error('FAIL-CLOSED:', error.message)
     process.exitCode = 1
