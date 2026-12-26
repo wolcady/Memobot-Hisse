@@ -25,6 +25,7 @@
     "unpdf": "^2.2.3"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@types/mailparser": "^3.9.0",
     "@types/node": "^22.20.7",
     "@types/pg": "^8.23.1",

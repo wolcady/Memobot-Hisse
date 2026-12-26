@@ -9,6 +9,12 @@
   },
   "npm": [
     {
+      "path": "node_modules/@axe-core/playwright",
+      "version": "4.14.1",
+      "integrity": "sha512-cSN1ijrWLnlOof22sPN4RtWGSoPpt7GzOVyOKomyhnPsy1fPNoRdBiJAUziuCRs8KoK50kKufiMUFt7itAuwOg==",
+      "license": "MPL-2.0"
+    },
+    {
       "path": "node_modules/@babel/code-frame",
       "version": "7.29.7",
       "integrity": "sha512-Aup7aUOfpbAUg2ROOJN6Iw5f9DMBlzu0mIkm/malLQFN/YQgO48wCj0Kxa3sEHJvPVFg7siR+qRInwXd2qhQKw==",
@@ -577,6 +583,12 @@
       "version": "1.0.0",
       "integrity": "sha512-kNOjDqAh7px0XWNI+4QbzoiR/nTkHAWNud2uvnJquD1/x5a7EQZMJT0AczqK0Qn67oY/TTQ1LbUKajZpp3I9tQ==",
       "license": "MIT"
+    },
+    {
+      "path": "node_modules/axe-core",
+      "version": "4.14.1",
+      "integrity": "sha512-FHfa+lmNjQZfJz1q8wKqIDwC6DExcHt/pkjNQb09a3NPjCKg2rhu5qb2S4r76ASyFNNtuFooJpZe37OgudVGtQ==",
+      "license": "MPL-2.0"
     },
     {
       "path": "node_modules/baseline-browser-mapping",
