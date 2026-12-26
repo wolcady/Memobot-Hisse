@@ -3099,6 +3099,45 @@
           "approval_ref": "Sahip onayi 26.12.2026: \"2 sonra 1 yapalim\"."
         }
       ]
+    },
+    {
+      "id": "V6-ADR-0079",
+      "title": "Playwright tam E2E kapsami onaylandi, route-parity + erisilebilirlik ornekleme CI kuruldu (XPH-0030/0031)",
+      "status": "DONE",
+      "phase_id": "V6-REL",
+      "category": "DESIGN",
+      "owner": "V6-REL",
+      "source_task_id": "V6-REL-002",
+      "supersedes": null,
+      "approval_ref": "Sahip onayi 26.12.2026: AUD-001 sekiz basliklik Playwright E2E degerlendirmesi (docs/v6/REPO-REVIEW-R43-E2E.md) sunuldu, kullanici kuruluma onay verdi.",
+      "rationale": "V6-R43 (playwright-core@1.66.0) oncesi yalniz izole JS-only CI golden-image prototipi (UXF-006) icin onayliydi; gercek E2E runtime kullanimi icin \"ayri kapsam gerekir\" diye kaydedilmisti. XPH-0030 (V5 rota/ozellik paritesi) ve XPH-0031 (WCAG erisilebilirlik ornekleme) gercek tarayici kaniti istiyor; bu oturumda elle yapilan tek seferlik kontrol tekrarlanamaz. AUD-001 sekiz basliklik degerlendirme (docs/v6/REPO-REVIEW-R43-E2E.md) sunuldu: hedef surumde (1.66.1) bilinen CVE yok (CVE-2025-59288 <1.55.1'i etkiliyor), Snyk healthy/active, paket kucuk (~3-8MB), tarayici ikili indirme yalniz CI'da (bu sandboxta degil, cdn.playwright.dev agentproxy allowlistinde yok), gercek uretim hostuna sifir etki. Kullanici onayladi.",
+      "consequences": "playwright@1.66.1 (playwright-core dahil) devDependency olarak eklendi. Yeni opt-in CI job r43-playwright-e2e (ubuntu-latest, yalniz commit marker [r43-e2e]): dist/ statik build (vite preview/dev KASITLI kullanilmadi -- dataAgent eklentisi gercek backend runtime baglar) uzerinde tests/e2e/route-parity.test.ts (32 UXF-001 rotasi + 404 geri dusus) ve tests/e2e/accessibility-sampling.test.ts (locator.ariaSnapshot ile 4 ornek rotada erisilebilir isim orneklemesi) calisir. Bu, XPH-0030/0031 icin ilk otomatik/tekrarlanabilir regresyon kaniti; WCAG 2.2 AA tam gecisi (gercek ekran okuyucu + manuel) veya V5 ile tam ozellik paritesinin kendisi degil -- retest_plani zaten adlandirdigi kalan kapsam (gercek host/broker baglantili testler) ayri kalir. SEC-004 npm envanteri 191->193 guncellendi (playwright + playwright-core).",
+      "alternatives": [
+        "Mevcut dar V6-R43 onayini (yalniz izole CI prototipi) degistirmeden birakip gercek E2E icin ALT-UXF-01 native CDPyi genisletmek (reddedildi: Playwrightin zaten cozdugu bekleme/retry/erisilebilirlik agaci semantigini sifirdan yazmak gerekirdi)",
+        "Selenium (zaten ALT-UXF-02 olarak REJECTED)",
+        "vite preview kullanarak gercek backend runtimei de CIda calistirmak (reddedildi: gereksiz risk/karmasiklik, sadece UI/erisilebilirlik kanitlamak icin backend gerekmiyor)",
+        "Tam playwright paketini (playwright-core + browser indirme CLIsi) devDependency olarak ekleyip yalniz CI'da kurmak, statik dist/ build servis etmek (secildi)"
+      ],
+      "evidence": [
+        "docs/v6/REPO-REVIEW-R43-E2E.md: sekiz basliklik AUD-001 degerlendirmesi",
+        "tests/e2e/static-server.ts, route-parity.test.ts, accessibility-sampling.test.ts",
+        ".github/workflows/ci.yml: r43-playwright-e2e job",
+        "docs/v6/SEC-004-DEPENDENCY-LICENSES.json + scripts/v6-dependency-licenses.py: npm envanteri 191->193",
+        "tam npm test 2219/2226 PASS (ayni 7 onceden var olan ilgisiz Linux-only renderer skip), tsc --noEmit ve npm run build temiz, tum governance validatorlari PASS"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "CI yesil: route-parity (32 rota + 404) ve accessibility-sampling (4 rota) testlerinin hepsi gecti. Ilk deneme (51867706817) page.accessibility.snapshot kaldirilmis API oldugu icin 4 testte dustu; ariaSnapshot APIsine gecilip duzeltildi (51868290401).",
+          "evidence": [
+            "tests/e2e/*.test.ts: 37/37 PASS (route-parity 33+1+1+1 iceren, accessibility-sampling 4)",
+            "tam npm test 2219/2226 PASS, tsc --noEmit ve npm run build temiz"
+          ],
+          "commit_sha": "1d060b1ceacae6e36773b8c1e652eea00ccac503",
+          "ci_run_id": 51868290401,
+          "approval_ref": "Sahip onayi 26.12.2026: AUD-001 sekiz basliklik Playwright E2E degerlendirmesi (docs/v6/REPO-REVIEW-R43-E2E.md) sunuldu, kullanici kuruluma onay verdi."
+        }
+      ]
     }
   ]
 }

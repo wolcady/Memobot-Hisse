@@ -576,7 +576,7 @@
       "title": "playwright",
       "url": "https://github.com/microsoft/playwright",
       "status": "CI_PASSED",
-      "pin": "playwright-core@1.66.0",
+      "pin": "playwright@1.66.1",
       "license": "Apache-2.0",
       "evidence": [
         "docs/v6/REPO-REVIEW-UXF.md",
@@ -602,7 +602,9 @@
         "https://github.com/wolcady/Memobot-Hisse/actions/runs/49485887945",
         "docs/v6/UXF-006-FINAL-RESULTS.json",
         "CI_PASSED exclusively for isolated 1.66.0 JS-only prototype test; native codec excluded, no full-package security clearance or installation/activation approval; UIX requires new scope review.",
-        "2026-12-21 UXF retrospective — INTEGRATE_NOW (retain existing approved isolated JS-only playwright-core@1.66.0 CI test only; no new integration). UXF-006 CI 49485887945/job 152340381481, 520/520 renders, 40/40 CDP golden, 28/28 states, 81 bundled identities zero OSV hits at observation; native codec physically excluded, compiler UNKNOWN; 1.61.1 REJECTED_SECURITY (43 advisory matches, CI 49482813253). UIX-007 requires separately scoped benchmark/approval for actual runtime test coverage, XPH-0030/0031/0034 open. ALT-UXF-01 native CDP protocol retained without external package; external adoption REJECT. ALT-UXF-02 Selenium REJECT. See docs/v6/REPO-INTEGRATION-TRACKING.md for exact target, acceptance/retake and rollback. Existing pin/status/license/approval unchanged."
+        "2026-12-21 UXF retrospective — INTEGRATE_NOW (retain existing approved isolated JS-only playwright-core@1.66.0 CI test only; no new integration). UXF-006 CI 49485887945/job 152340381481, 520/520 renders, 40/40 CDP golden, 28/28 states, 81 bundled identities zero OSV hits at observation; native codec physically excluded, compiler UNKNOWN; 1.61.1 REJECTED_SECURITY (43 advisory matches, CI 49482813253). UIX-007 requires separately scoped benchmark/approval for actual runtime test coverage, XPH-0030/0031/0034 open. ALT-UXF-01 native CDP protocol retained without external package; external adoption REJECT. ALT-UXF-02 Selenium REJECT. See docs/v6/REPO-INTEGRATION-TRACKING.md for exact target, acceptance/retake and rollback. Existing pin/status/license/approval unchanged.",
+        "Sahip onayi 26.12.2026: V6-R43 UXF-006 isolated JS-only CI prototype onayindan ayri, yeni ve ayrica kapsamli bir onay -- gercek E2E runtime kullanimi icin. AUD-001 sekiz basliklik degerlendirme docs/v6/REPO-REVIEW-R43-E2E.md. Full playwright@1.66.1 paketi (playwright-core dahil) devDependency olarak eklendi; CVE-2025-59288 (<1.55.1) hedef surumde uygulanamaz; Snyk no-known-issues, healthy/active bakim. Yalniz CI'da kurulur (sandbox'ta degil); dist/ statik build servis edilir, vite preview/dev KASITLI kullanilmadi (vite.config.ts dataAgent eklentisi gercek backend runtime baglar); gercek uretim hostuna (port 3017) baglanti yok.",
+        "CI 51868290401 (HEAD 1d060b1ceacae6e36773b8c1e652eea00ccac503) SUCCESS: r43-playwright-e2e job, tests/e2e/route-parity.test.ts (32 UXF-001 rotasi + bilinmeyen-rota 404 geri dusus, hepsi PASS) ve tests/e2e/accessibility-sampling.test.ts (4 ornek rota, locator.ariaSnapshot() ile erisilebilir isim orneklemesi, hepsi PASS). Ilk deneme (CI 51867706817) page.accessibility.snapshot() kaldirilmis CDP API oldugu icin 4 erisilebilirlik testinde dustu; ariaSnapshot() API'sine gecilip duzeltildi. XPH-0030/0031 icin ilk otomatik/tekrarlanabilir regresyon kaniti -- onceki tek seferlik manuel tarayici kontrolunun yerini almiyor, onu CI'da tekrarlanabilir hale getiriyor."
       ]
     },
     {

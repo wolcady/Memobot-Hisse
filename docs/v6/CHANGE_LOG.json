@@ -3270,6 +3270,42 @@
           "approval_ref": "Sahip onayi 26.12.2026: \"2 sonra 1 yapalim\" (2: risk-gate zorlama, 1: Playwright E2E -- bu sirayla)."
         }
       ]
+    },
+    {
+      "id": "V6-CHG-0053",
+      "title": "Playwright tam E2E (route-parity + erisilebilirlik ornekleme) CIya eklendi",
+      "status": "DONE",
+      "phase_id": "V6-REL",
+      "category": "DESIGN",
+      "owner": "V6-REL",
+      "source_task_id": "V6-REL-002",
+      "decision_id": "V6-ADR-0079",
+      "approval_ref": "Sahip onayi 26.12.2026: AUD-001 sekiz basliklik Playwright E2E degerlendirmesi (docs/v6/REPO-REVIEW-R43-E2E.md) sunuldu, kullanici kuruluma onay verdi.",
+      "affected_task_ids": [
+        "V6-REL-002"
+      ],
+      "rationale": "XPH-0030 (V5 rota/ozellik paritesi) ve XPH-0031 (WCAG erisilebilirlik ornekleme) gercek tarayici kaniti istiyor; V6-R43 nin mevcut onayi yalniz izole JS-only CI prototipini (UXF-006) kapsiyordu. AUD-001 sekiz basliklik degerlendirme sunuldu, kullanici gercek E2E kullanimina onay verdi.",
+      "before": "playwright hicbir devDependency olarak yoktu; XPH-0030/0031 icin tek kanit bu oturumda elle yapilan tek seferlik tarayici kontroluydu (tekrarlanamaz).",
+      "after": "playwright@1.66.1 devDependency eklendi (yalniz CI da kurulur, sandbox ta degil). Yeni opt-in r43-playwright-e2e CI job (commit marker [r43-e2e]) dist/ statik build uzerinde (vite preview/dev KASITLI kullanilmadi) tests/e2e/route-parity.test.ts (32 UXF-001 rotasi + 404 geri dusus) ve tests/e2e/accessibility-sampling.test.ts (4 ornek rotada locator.ariaSnapshot ile erisilebilir isim orneklemesi) calistiriyor.",
+      "impact": "Yalniz devDependency + yeni CI job; BIST/ABD hisse/ABD opsiyon motorlarina, risk kapisina, emir yoluna veya herhangi bir runtime koduna sifir etki. Gercek uretim hostuna (port 3017) hicbir sekilde baglanmaz. SEC-004 npm envanteri 191->193 guncellendi. Paper Only, 0 TL, Main/V5 korundu.",
+      "acceptance": "tam npm test 2219/2226 PASS (ayni 7 onceden var olan ilgisiz Linux-only renderer skip); tsc --noEmit ve npm run build temiz; tum governance validatorlari PASS; r43-playwright-e2e job 37/37 PASS.",
+      "evidence": [
+        "CI 51868290401 SUCCESS (ilk deneme 51867706817 ariaSnapshot gecisiyle duzeltildi)",
+        "tests/e2e/route-parity.test.ts, accessibility-sampling.test.ts"
+      ],
+      "history": [
+        {
+          "status": "DONE",
+          "reason": "CI yesil: route-parity ve accessibility-sampling testlerinin hepsi gecti.",
+          "evidence": [
+            "tam npm test PASS, tsc --noEmit ve npm run build temiz",
+            "tum governance validatorlari PASS"
+          ],
+          "commit_sha": "1d060b1ceacae6e36773b8c1e652eea00ccac503",
+          "ci_run_id": 51868290401,
+          "approval_ref": "Sahip onayi 26.12.2026: AUD-001 sekiz basliklik Playwright E2E degerlendirmesi (docs/v6/REPO-REVIEW-R43-E2E.md) sunuldu, kullanici kuruluma onay verdi."
+        }
+      ]
     }
   ]
 }
