@@ -139,6 +139,13 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
   let queuedPaperReport: UsScanReport | undefined
   let paperError: string | null = null
   let nextReconciliation = 0
+  // V6-XPH-0032: Kontrol Merkezi icin dusuk maliyetli hesap anlik goruntusu. Sayfa yuklemesinden
+  // tetiklenmez (broker cagri/kota/gecikme maliyeti); kendi periyodu vardir ve en kotu durumda
+  // Kontrol Merkezi'nin 5 dakikalik tazelik esigi icinde kalir.
+  let accountSnapshot: UsPaperPortfolio | null = null
+  let accountSnapshotError: string | null = null
+  let accountSnapshotRefresh: Promise<void> | undefined
+  let nextAccountSnapshotRefresh = 0
   let rankingTask: Promise<void> | undefined
   let rankingController: AbortController | undefined
   let rankingError: string | null = null
@@ -924,6 +931,26 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     const row = database().prepare("SELECT value FROM market_state WHERE key LIKE 'vix/close/%' AND json_extract(value,'$.observedAt') <= ? ORDER BY key DESC LIMIT 1").get(at)
     return row ? JSON.parse(String(row.value)) as VixClose : null
   }
+  /**
+   * V6-XPH-0032: Kontrol Merkezi'nin dogru raporlayabilmesi icin Alpaca PAPER hesabinin dusuk
+   * maliyetli, periyodik bir anlik goruntusu. Hic bir HTTP istegine bagli degildir; her 2 dakikada
+   * bir dener (Kontrol Merkezi'nin 5 dakikalik tazelik esiginin icinde kalir). Basarisizlikta onceki
+   * anlik goruntu korunur -- bir hata, elde bulunan son dogru veriyi silmez.
+   */
+  function refreshAccountSnapshot() {
+    const now = Date.now()
+    if (closing || accountSnapshotRefresh || now < nextAccountSnapshotRefresh) return
+    const access = credentials()
+    if (!access) { accountSnapshot = null; accountSnapshotError = null; return }
+    nextAccountSnapshotRefresh = now + 2 * 60_000
+    accountSnapshotRefresh = client(access).portfolio().then(portfolio => {
+      if (closing) return
+      accountSnapshot = portfolio
+      accountSnapshotError = null
+    }).catch(error => {
+      accountSnapshotError = error instanceof AlpacaRequestError ? error.message : 'PAPER hesap anlık görüntüsü alınamadı.'
+    }).finally(() => { accountSnapshotRefresh = undefined })
+  }
   let calendarRefresh: Promise<void> | undefined
   let nextCalendarRefresh = 0
   function refreshOverviewCalendar() {
@@ -944,6 +971,7 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     refreshVix()
     refreshOptionUniverse()
     refreshEventCalendar()
+    try { refreshAccountSnapshot() } catch { accountSnapshotError = 'PAPER hesap anlık görüntüsü döngüsü başarısız.' }
     scheduledModelPortfolio()
     void scheduledRanking().catch(() => { rankingError = 'Geniş evren zamanlaması başarısız.' })
     void scheduledScan().catch(() => { scanError = 'Otomatik tarama ayarları okunamadı.' })
@@ -1307,12 +1335,17 @@ export function startUsMarket(credentials: () => ReturnType<typeof alpacaPaperCr
     closingReport,
     modelView,
     /**
-     * Kontrol Merkezi kaynaklari. Opsiyon defteri yerel SQLite'tan okunur ve ucuzdur. Alpaca hesabi
-     * bilerek burada yok: her sayfa yuklemesinde bir broker cagrisi, kota ve gecikme maliyeti
-     * demektir. Kontrol Merkezi onu UNKNOWN olarak raporlar; bu dogrudur, cunku o an gercekten
-     * okunmus bir deger yoktur.
+     * Kontrol Merkezi kaynaklari. Opsiyon defteri yerel SQLite'tan okunur ve ucuzdur.
      */
     optionPortfolio: () => options.portfolioSnapshot(),
+    /**
+     * V6-XPH-0032: Alpaca PAPER hesabinin son basarili anlik goruntusu (bkz. refreshAccountSnapshot).
+     * Sayfa yuklemesinden tetiklenmez -- kendi 2 dakikalik arka plan dongusu vardir, bu yuzden ucuzdur.
+     * Henuz hic basarili bir okuma olmadiysa (yapilandirilmamis, baslangicta, veya surekli hata) null
+     * doner; Kontrol Merkezi bunu dogru sekilde UNKNOWN olarak raporlar -- uydurma AVAILABLE yok.
+     */
+    paperAccountSnapshot: () => accountSnapshot,
+    paperAccountSnapshotError: () => accountSnapshotError,
     optionsReady() {
       try{return !closing&&optionStorageReady(database())}catch{return false}
     },

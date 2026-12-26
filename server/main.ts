@@ -144,9 +144,12 @@ await serveQuantFactors(request, response, quantSources) ||
     await serveQuantMarket(request, response, quantSources) ||
     serveControlCenter(request, response, () => ({
       monitor: monitor.view(), model: modelPortfolio.view(),
-      // Alpaca hesabi her sayfa yuklemesinde cekilmez; Kontrol Merkezi onu durust sekilde UNKNOWN
-      // raporlar. Yapilandirilmis olup olmadigi ayri bir bilgidir ve DISABLED ile UNKNOWN'i ayirir.
-      usPaper: null, usConfigured: connections.paperCredentials() !== undefined,
+      // V6-XPH-0032: Alpaca hesabi artik usMarket'in kendi 2 dakikalik arka plan dongusunden
+      // (refreshAccountSnapshot) gelen son basarili anlik goruntu; sayfa yuklemesi yeni bir
+      // broker cagrisi tetiklemez. Henuz hic basarili okuma yoksa null kalir ve Kontrol Merkezi
+      // onu durust sekilde UNKNOWN raporlar. Yapilandirilmis olup olmadigi ayri bir bilgidir ve
+      // DISABLED ile UNKNOWN'i ayirir.
+      usPaper: usMarket.paperAccountSnapshot(), usConfigured: connections.paperCredentials() !== undefined,
       options: usMarket.optionPortfolio(),
       bistStaleAfterMs: 30 * 60_000, usStaleAfterMs: 5 * 60_000,
     })) ||
